@@ -846,6 +846,10 @@ The synonyms the `Identifier` vocabulary resolves: each canonical kind mapped to
 
 The synonyms the `Literal` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
 
+### `packages/types/src/vocabulary/macro.ts::Macro`
+
+The base vocabulary type of the macro namespace: a macro's own syntax, as rustc's macro parser holds it, beneath a root of its own rather than in the host's levels. Each feature adds its macro variants.
+
 ### `packages/types/src/vocabulary/modifier.ts::ModifierSynonyms`
 
 The synonyms the `Modifier` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
@@ -2357,6 +2361,34 @@ A union slots share: `Expression.Any`, `Element.Spread.Any` and `Element.Attribu
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/declaration.ts::Declaration::Member`
 
 The alias syntactic-metaprogramming adds beneath `declaration.member`: a macro call in a type body.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro`
+
+The syntactic-metaprogramming macro of the vocabulary.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Clause`
+
+The `Clause` namespace of the macro namespace. It declares no kind of its own: `macro.clause.case.match`, a `macro_rules!` rule, sits beneath it, its `matcher` and its `transcriber` each a token tree (rustc's `MacroMatcher => MacroTranscriber`).
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Group`
+
+The `macro.group` node: the delimited tokens a macro call's arguments and an attribute's input hold, rustc's `DelimArgs`. Its `tokens` take literals, identifiers and nested groups, never a metavariable or a repetition, so `m!(a, b)` reads `macro.group.paren{tokens: [a, ",", b]}`. The delimiter is the refinement: `.paren`, `.bracket` or `.brace`.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Identifier`
+
+The `Identifier` namespace of the macro namespace. It declares no kind of its own; it holds `macro.identifier.metavariable` and its refinements.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Identifier::Metavariable`
+
+The `macro.identifier.metavariable` node: a `$x` in a macro rule's transcriber, rustc's `MetaVar`. It is one name, so it reads and builds as that name's text, `{ $value: 'x' }`. Its refinements are a matcher's `$x:expr` declarations, rustc's `MetaVarDecl`, one path per fragment. Each holds the `$x` it declares in `name`, so it has no `$value`.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::Repetition`
+
+The `macro.repetition` node: a macro rule's `$( … )` with its `separator` and `tokens`, rustc's `SequenceRepetition`. The kleene operator is the refinement: `.zero_or_more` (`*`), `.one_or_more` (`+`) or `.zero_or_one` (`?`). A matcher's repetition and a transcriber's sit on each path as two kinds, so a `tokens` slot takes either, and the build refuses the one its holder doesn't nest.
+
+### `packages/types/src/vocabulary/features/syntactic-metaprogramming/macro.ts::Macro::TokenTree`
+
+The `macro.token_tree` node: a macro rule's delimited tree, rustc's `Delimited`, the matcher's and the transcriber's alike. The delimiter is the refinement: `.paren`, `.bracket` or `.brace`. Each family nests only its own trees, so a nested tree goes into `tokens` as a structure only, and a built tree there is a type error.
 
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/pattern.ts::Pattern`
 

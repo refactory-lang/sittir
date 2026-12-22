@@ -423,18 +423,6 @@ pub enum AnyNode {
     BlockCommentDocInner(BlockCommentDocInnerNode),
     #[kind(kind::BLOCK_COMMENT_REGULAR)]
     BlockCommentRegular(BlockCommentRegularNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_PAREN)]
-    TokenTreePatternParen(TokenTreePatternParenNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACKET)]
-    TokenTreePatternBracket(TokenTreePatternBracketNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACE)]
-    TokenTreePatternBrace(TokenTreePatternBraceNode),
-    #[kind(kind::TOKEN_TREE_PAREN)]
-    TokenTreeParen(TokenTreeParenNode),
-    #[kind(kind::TOKEN_TREE_BRACKET)]
-    TokenTreeBracket(TokenTreeBracketNode),
-    #[kind(kind::TOKEN_TREE_BRACE)]
-    TokenTreeBrace(TokenTreeBraceNode),
     #[kind(kind::DELIM_TOKEN_TREE_PAREN)]
     DelimTokenTreeParen(DelimTokenTreeParenNode),
     #[kind(kind::DELIM_TOKEN_TREE_BRACKET)]
@@ -525,6 +513,12 @@ pub enum AnyNode {
     ParametersElementsReceiverGroup(ParametersElementsReceiverGroupNode),
     #[kind(kind::_ERROR_SENTINEL)]
     ErrorSentinel(ErrorSentinelNode),
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
     #[kind(display(kind::QUALIFIED_IDENTIFIER))]
     QualifiedIdentifier(QualifiedIdentifierNode),
     #[kind(display(kind::_MACRO_TYPE))]
@@ -1065,12 +1059,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::BlockCommentDocOuter(t) => t.prepare(ctx),
             AnyNode::BlockCommentDocInner(t) => t.prepare(ctx),
             AnyNode::BlockCommentRegular(t) => t.prepare(ctx),
-            AnyNode::TokenTreePatternParen(t) => t.prepare(ctx),
-            AnyNode::TokenTreePatternBracket(t) => t.prepare(ctx),
-            AnyNode::TokenTreePatternBrace(t) => t.prepare(ctx),
-            AnyNode::TokenTreeParen(t) => t.prepare(ctx),
-            AnyNode::TokenTreeBracket(t) => t.prepare(ctx),
-            AnyNode::TokenTreeBrace(t) => t.prepare(ctx),
             AnyNode::DelimTokenTreeParen(t) => t.prepare(ctx),
             AnyNode::DelimTokenTreeBracket(t) => t.prepare(ctx),
             AnyNode::DelimTokenTreeBrace(t) => t.prepare(ctx),
@@ -1116,6 +1104,9 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ParametersElementsReceiver(t) => t.prepare(ctx),
             AnyNode::ParametersElementsReceiverGroup(t) => t.prepare(ctx),
             AnyNode::ErrorSentinel(t) => t.prepare(ctx),
+            AnyNode::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            AnyNode::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            AnyNode::BraceTokenTreeMacro(t) => t.prepare(ctx),
             AnyNode::QualifiedIdentifier(t) => t.prepare(ctx),
             AnyNode::MacroType(t) => t.prepare(ctx),
             AnyNode::ClosureParameter(t) => t.prepare(ctx),
@@ -1482,12 +1473,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::BlockCommentDocOuter(t) => t.gap_edges(),
             AnyNode::BlockCommentDocInner(t) => t.gap_edges(),
             AnyNode::BlockCommentRegular(t) => t.gap_edges(),
-            AnyNode::TokenTreePatternParen(t) => t.gap_edges(),
-            AnyNode::TokenTreePatternBracket(t) => t.gap_edges(),
-            AnyNode::TokenTreePatternBrace(t) => t.gap_edges(),
-            AnyNode::TokenTreeParen(t) => t.gap_edges(),
-            AnyNode::TokenTreeBracket(t) => t.gap_edges(),
-            AnyNode::TokenTreeBrace(t) => t.gap_edges(),
             AnyNode::DelimTokenTreeParen(t) => t.gap_edges(),
             AnyNode::DelimTokenTreeBracket(t) => t.gap_edges(),
             AnyNode::DelimTokenTreeBrace(t) => t.gap_edges(),
@@ -1533,6 +1518,9 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ParametersElementsReceiver(t) => t.gap_edges(),
             AnyNode::ParametersElementsReceiverGroup(t) => t.gap_edges(),
             AnyNode::ErrorSentinel(t) => t.gap_edges(),
+            AnyNode::ParenTokenTreeMacro(t) => t.gap_edges(),
+            AnyNode::BracketTokenTreeMacro(t) => t.gap_edges(),
+            AnyNode::BraceTokenTreeMacro(t) => t.gap_edges(),
             AnyNode::QualifiedIdentifier(t) => t.gap_edges(),
             AnyNode::MacroType(t) => t.gap_edges(),
             AnyNode::ClosureParameter(t) => t.gap_edges(),
@@ -1899,12 +1887,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::BlockCommentDocOuter(t) => t.snapshot_edge(),
             AnyNode::BlockCommentDocInner(t) => t.snapshot_edge(),
             AnyNode::BlockCommentRegular(t) => t.snapshot_edge(),
-            AnyNode::TokenTreePatternParen(t) => t.snapshot_edge(),
-            AnyNode::TokenTreePatternBracket(t) => t.snapshot_edge(),
-            AnyNode::TokenTreePatternBrace(t) => t.snapshot_edge(),
-            AnyNode::TokenTreeParen(t) => t.snapshot_edge(),
-            AnyNode::TokenTreeBracket(t) => t.snapshot_edge(),
-            AnyNode::TokenTreeBrace(t) => t.snapshot_edge(),
             AnyNode::DelimTokenTreeParen(t) => t.snapshot_edge(),
             AnyNode::DelimTokenTreeBracket(t) => t.snapshot_edge(),
             AnyNode::DelimTokenTreeBrace(t) => t.snapshot_edge(),
@@ -1950,6 +1932,9 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ParametersElementsReceiver(t) => t.snapshot_edge(),
             AnyNode::ParametersElementsReceiverGroup(t) => t.snapshot_edge(),
             AnyNode::ErrorSentinel(t) => t.snapshot_edge(),
+            AnyNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            AnyNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            AnyNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
             AnyNode::QualifiedIdentifier(t) => t.snapshot_edge(),
             AnyNode::MacroType(t) => t.snapshot_edge(),
             AnyNode::ClosureParameter(t) => t.snapshot_edge(),
@@ -2316,12 +2301,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::BlockCommentDocOuter(t) => t.source_coordinate(),
             AnyNode::BlockCommentDocInner(t) => t.source_coordinate(),
             AnyNode::BlockCommentRegular(t) => t.source_coordinate(),
-            AnyNode::TokenTreePatternParen(t) => t.source_coordinate(),
-            AnyNode::TokenTreePatternBracket(t) => t.source_coordinate(),
-            AnyNode::TokenTreePatternBrace(t) => t.source_coordinate(),
-            AnyNode::TokenTreeParen(t) => t.source_coordinate(),
-            AnyNode::TokenTreeBracket(t) => t.source_coordinate(),
-            AnyNode::TokenTreeBrace(t) => t.source_coordinate(),
             AnyNode::DelimTokenTreeParen(t) => t.source_coordinate(),
             AnyNode::DelimTokenTreeBracket(t) => t.source_coordinate(),
             AnyNode::DelimTokenTreeBrace(t) => t.source_coordinate(),
@@ -2367,6 +2346,9 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ParametersElementsReceiver(t) => t.source_coordinate(),
             AnyNode::ParametersElementsReceiverGroup(t) => t.source_coordinate(),
             AnyNode::ErrorSentinel(t) => t.source_coordinate(),
+            AnyNode::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            AnyNode::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            AnyNode::BraceTokenTreeMacro(t) => t.source_coordinate(),
             AnyNode::QualifiedIdentifier(t) => t.source_coordinate(),
             AnyNode::MacroType(t) => t.source_coordinate(),
             AnyNode::ClosureParameter(t) => t.source_coordinate(),
@@ -3279,41 +3261,41 @@ impl ::sittir_core::render::Render for MacroDefinitionNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TokenTreePatternNodeRecord)]
 pub enum TokenTreePatternNode {
-    #[kind(kind::TOKEN_TREE_PATTERN_PAREN)]
-    TokenTreePatternParen(TokenTreePatternParenNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACKET)]
-    TokenTreePatternBracket(TokenTreePatternBracketNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACE)]
-    TokenTreePatternBrace(TokenTreePatternBraceNode),
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
 }
 
 impl ::sittir_core::prepare::Prepare for TokenTreePatternNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TokenTreePatternNode::TokenTreePatternParen(t) => t.prepare(ctx),
-            TokenTreePatternNode::TokenTreePatternBracket(t) => t.prepare(ctx),
-            TokenTreePatternNode::TokenTreePatternBrace(t) => t.prepare(ctx),
+            TokenTreePatternNode::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            TokenTreePatternNode::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            TokenTreePatternNode::BraceTokenTreeMacro(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            TokenTreePatternNode::TokenTreePatternParen(t) => t.gap_edges(),
-            TokenTreePatternNode::TokenTreePatternBracket(t) => t.gap_edges(),
-            TokenTreePatternNode::TokenTreePatternBrace(t) => t.gap_edges(),
+            TokenTreePatternNode::ParenTokenTreeMacro(t) => t.gap_edges(),
+            TokenTreePatternNode::BracketTokenTreeMacro(t) => t.gap_edges(),
+            TokenTreePatternNode::BraceTokenTreeMacro(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            TokenTreePatternNode::TokenTreePatternParen(t) => t.snapshot_edge(),
-            TokenTreePatternNode::TokenTreePatternBracket(t) => t.snapshot_edge(),
-            TokenTreePatternNode::TokenTreePatternBrace(t) => t.snapshot_edge(),
+            TokenTreePatternNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenTreePatternNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenTreePatternNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            TokenTreePatternNode::TokenTreePatternParen(t) => t.source_coordinate(),
-            TokenTreePatternNode::TokenTreePatternBracket(t) => t.source_coordinate(),
-            TokenTreePatternNode::TokenTreePatternBrace(t) => t.source_coordinate(),
+            TokenTreePatternNode::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            TokenTreePatternNode::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            TokenTreePatternNode::BraceTokenTreeMacro(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3327,9 +3309,9 @@ impl ::sittir_core::prepare::Prepare for TokenTreePatternNode {
 impl ::sittir_core::view::KindOf for TokenTreePatternNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3344,9 +3326,9 @@ impl ::sittir_core::render::Render for TokenTreePatternNode {
 impl ::sittir_core::view::KindOf for TokenTreePatternNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3362,41 +3344,41 @@ impl ::sittir_core::render::Render for TokenTreePatternNodeRecord<'_> {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TokenTreeNodeRecord)]
 pub enum TokenTreeNode {
-    #[kind(kind::TOKEN_TREE_PAREN)]
-    TokenTreeParen(TokenTreeParenNode),
-    #[kind(kind::TOKEN_TREE_BRACKET)]
-    TokenTreeBracket(TokenTreeBracketNode),
-    #[kind(kind::TOKEN_TREE_BRACE)]
-    TokenTreeBrace(TokenTreeBraceNode),
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
 }
 
 impl ::sittir_core::prepare::Prepare for TokenTreeNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TokenTreeNode::TokenTreeParen(t) => t.prepare(ctx),
-            TokenTreeNode::TokenTreeBracket(t) => t.prepare(ctx),
-            TokenTreeNode::TokenTreeBrace(t) => t.prepare(ctx),
+            TokenTreeNode::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            TokenTreeNode::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            TokenTreeNode::BraceTokenTreeMacro(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            TokenTreeNode::TokenTreeParen(t) => t.gap_edges(),
-            TokenTreeNode::TokenTreeBracket(t) => t.gap_edges(),
-            TokenTreeNode::TokenTreeBrace(t) => t.gap_edges(),
+            TokenTreeNode::ParenTokenTreeMacro(t) => t.gap_edges(),
+            TokenTreeNode::BracketTokenTreeMacro(t) => t.gap_edges(),
+            TokenTreeNode::BraceTokenTreeMacro(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            TokenTreeNode::TokenTreeParen(t) => t.snapshot_edge(),
-            TokenTreeNode::TokenTreeBracket(t) => t.snapshot_edge(),
-            TokenTreeNode::TokenTreeBrace(t) => t.snapshot_edge(),
+            TokenTreeNode::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenTreeNode::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenTreeNode::BraceTokenTreeMacro(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            TokenTreeNode::TokenTreeParen(t) => t.source_coordinate(),
-            TokenTreeNode::TokenTreeBracket(t) => t.source_coordinate(),
-            TokenTreeNode::TokenTreeBrace(t) => t.source_coordinate(),
+            TokenTreeNode::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            TokenTreeNode::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            TokenTreeNode::BraceTokenTreeMacro(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3410,9 +3392,9 @@ impl ::sittir_core::prepare::Prepare for TokenTreeNode {
 impl ::sittir_core::view::KindOf for TokenTreeNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3427,9 +3409,9 @@ impl ::sittir_core::render::Render for TokenTreeNode {
 impl ::sittir_core::view::KindOf for TokenTreeNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -6921,14 +6903,14 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlotRecord<
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = TokenRepetitionPatternTokenPatternsNodeSlotRecord)]
-pub enum TokenRepetitionPatternTokenPatternsNodeSlot {
-    #[kind(kind::TOKEN_TREE_PATTERN_PAREN)]
-    TokenTreePatternParen(TokenTreePatternParenNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACKET)]
-    TokenTreePatternBracket(TokenTreePatternBracketNode),
-    #[kind(kind::TOKEN_TREE_PATTERN_BRACE)]
-    TokenTreePatternBrace(TokenTreePatternBraceNode),
+#[node(choice, stamp = kind::decided_kind, view = TokenRepetitionPatternTokensNodeSlotRecord)]
+pub enum TokenRepetitionPatternTokensNodeSlot {
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
     #[kind(kind::TOKEN_REPETITION_PATTERN)]
     TokenRepetitionPattern(TokenRepetitionPatternNode),
     #[kind(kind::TOKEN_BINDING_PATTERN)]
@@ -6939,49 +6921,49 @@ pub enum TokenRepetitionPatternTokenPatternsNodeSlot {
     NonSpecialToken(NonSpecialTokenNode),
 }
 
-impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternTokenPatternsNodeSlot {
+impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternTokensNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternParen(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBracket(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBrace(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenRepetitionPattern(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenBindingPattern(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::Metavariable(t) => t.prepare(ctx),
-            TokenRepetitionPatternTokenPatternsNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.prepare(ctx),
+            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternParen(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBracket(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBrace(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenRepetitionPattern(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenBindingPattern(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::Metavariable(t) => t.gap_edges(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::NonSpecialToken(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.gap_edges(),
+            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternParen(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBracket(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBrace(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenRepetitionPattern(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenBindingPattern(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::Metavariable(t) => t.snapshot_edge(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
+            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternParen(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBracket(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBrace(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenRepetitionPattern(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenBindingPattern(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::Metavariable(t) => t.source_coordinate(),
-            TokenRepetitionPatternTokenPatternsNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::Metavariable(t) => t.source_coordinate(),
+            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -6992,12 +6974,12 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternTokenPatternsNode
     }
 }
 
-impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokenPatternsNodeSlot {
+impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokensNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::TokenRepetitionPattern(inner) => inner.kind_in(kinds),
             Self::TokenBindingPattern(inner) => inner.kind_in(kinds),
             Self::Metavariable(inner) => inner.kind_in(kinds),
@@ -7006,27 +6988,27 @@ impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokenPatternsNodeSlot
     }
 }
 
-impl ::sittir_core::render::Render for TokenRepetitionPatternTokenPatternsNodeSlot {
+impl ::sittir_core::render::Render for TokenRepetitionPatternTokensNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternParen(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBracket(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenTreePatternBrace(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenRepetitionPattern(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::TokenBindingPattern(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::Metavariable(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlot::NonSpecialToken(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::ParenTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::BracketTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::BraceTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::TokenRepetitionPattern(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::TokenBindingPattern(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::Metavariable(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlot::NonSpecialToken(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokenPatternsNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokensNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::TokenRepetitionPattern(inner) => inner.kind_in(kinds),
             Self::TokenBindingPattern(inner) => inner.kind_in(kinds),
             Self::Metavariable(inner) => inner.kind_in(kinds),
@@ -7035,16 +7017,16 @@ impl ::sittir_core::view::KindOf for TokenRepetitionPatternTokenPatternsNodeSlot
     }
 }
 
-impl ::sittir_core::render::Render for TokenRepetitionPatternTokenPatternsNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for TokenRepetitionPatternTokensNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::TokenTreePatternParen(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::TokenTreePatternBracket(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::TokenTreePatternBrace(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::TokenRepetitionPattern(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::TokenBindingPattern(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::Metavariable(inner) => inner.render(w),
-            TokenRepetitionPatternTokenPatternsNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::ParenTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::BracketTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::BraceTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::TokenRepetitionPattern(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::TokenBindingPattern(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::Metavariable(inner) => inner.render(w),
+            TokenRepetitionPatternTokensNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
         }
     }
 }
@@ -7052,7 +7034,7 @@ impl ::sittir_core::render::Render for TokenRepetitionPatternTokenPatternsNodeSl
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
-pub enum TokenRepetitionPatternOperatorNodeSlot {
+pub enum TokenRepetitionPatternKleeneNodeSlot {
     #[kind(kind::PLUS)]
     Plus,
     #[kind(kind::STAR)]
@@ -7061,12 +7043,12 @@ pub enum TokenRepetitionPatternOperatorNodeSlot {
     Qmark,
 }
 
-impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternOperatorNodeSlot {
+impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternKleeneNodeSlot {
     fn prepare(&mut self, _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TokenRepetitionPatternOperatorNodeSlot::Plus => Ok(()),
-            TokenRepetitionPatternOperatorNodeSlot::Star => Ok(()),
-            TokenRepetitionPatternOperatorNodeSlot::Qmark => Ok(()),
+            TokenRepetitionPatternKleeneNodeSlot::Plus => Ok(()),
+            TokenRepetitionPatternKleeneNodeSlot::Star => Ok(()),
+            TokenRepetitionPatternKleeneNodeSlot::Qmark => Ok(()),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -7077,7 +7059,7 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternOperatorNodeSlot 
     }
 }
 
-impl ::sittir_core::view::KindOf for TokenRepetitionPatternOperatorNodeSlot {
+impl ::sittir_core::view::KindOf for TokenRepetitionPatternKleeneNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Plus => [::sittir_core::types::KindId(8)].iter().any(|k| kinds.contains(k)),
@@ -7087,12 +7069,12 @@ impl ::sittir_core::view::KindOf for TokenRepetitionPatternOperatorNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for TokenRepetitionPatternOperatorNodeSlot {
+impl ::sittir_core::render::Render for TokenRepetitionPatternKleeneNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TokenRepetitionPatternOperatorNodeSlot::Plus => render_plus(w),
-            TokenRepetitionPatternOperatorNodeSlot::Star => render_star(w),
-            TokenRepetitionPatternOperatorNodeSlot::Qmark => render_qmark(w),
+            TokenRepetitionPatternKleeneNodeSlot::Plus => render_plus(w),
+            TokenRepetitionPatternKleeneNodeSlot::Star => render_star(w),
+            TokenRepetitionPatternKleeneNodeSlot::Qmark => render_qmark(w),
         }
     }
 }
@@ -7100,12 +7082,12 @@ impl ::sittir_core::render::Render for TokenRepetitionPatternOperatorNodeSlot {
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TokenRepetitionTokensNodeSlotRecord)]
 pub enum TokenRepetitionTokensNodeSlot {
-    #[kind(kind::TOKEN_TREE_PAREN)]
-    TokenTreeParen(TokenTreeParenNode),
-    #[kind(kind::TOKEN_TREE_BRACKET)]
-    TokenTreeBracket(TokenTreeBracketNode),
-    #[kind(kind::TOKEN_TREE_BRACE)]
-    TokenTreeBrace(TokenTreeBraceNode),
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
     #[kind(kind::TOKEN_REPETITION)]
     TokenRepetition(TokenRepetitionNode),
     #[kind(kind::METAVARIABLE)]
@@ -7117,9 +7099,9 @@ pub enum TokenRepetitionTokensNodeSlot {
 impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TokenRepetitionTokensNodeSlot::TokenTreeParen(t) => t.prepare(ctx),
-            TokenRepetitionTokensNodeSlot::TokenTreeBracket(t) => t.prepare(ctx),
-            TokenRepetitionTokensNodeSlot::TokenTreeBrace(t) => t.prepare(ctx),
+            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(t) => t.prepare(ctx),
             TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.prepare(ctx),
             TokenRepetitionTokensNodeSlot::Metavariable(t) => t.prepare(ctx),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
@@ -7127,9 +7109,9 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            TokenRepetitionTokensNodeSlot::TokenTreeParen(t) => t.gap_edges(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBracket(t) => t.gap_edges(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBrace(t) => t.gap_edges(),
+            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(t) => t.gap_edges(),
+            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(t) => t.gap_edges(),
+            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(t) => t.gap_edges(),
             TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.gap_edges(),
             TokenRepetitionTokensNodeSlot::Metavariable(t) => t.gap_edges(),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
@@ -7137,9 +7119,9 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            TokenRepetitionTokensNodeSlot::TokenTreeParen(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBracket(t) => t.snapshot_edge(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBrace(t) => t.snapshot_edge(),
+            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
             TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.snapshot_edge(),
             TokenRepetitionTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
@@ -7147,9 +7129,9 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            TokenRepetitionTokensNodeSlot::TokenTreeParen(t) => t.source_coordinate(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBracket(t) => t.source_coordinate(),
-            TokenRepetitionTokensNodeSlot::TokenTreeBrace(t) => t.source_coordinate(),
+            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(t) => t.source_coordinate(),
             TokenRepetitionTokensNodeSlot::TokenRepetition(t) => t.source_coordinate(),
             TokenRepetitionTokensNodeSlot::Metavariable(t) => t.source_coordinate(),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
@@ -7166,9 +7148,9 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionTokensNodeSlot {
 impl ::sittir_core::view::KindOf for TokenRepetitionTokensNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::TokenRepetition(inner) => inner.kind_in(kinds),
             Self::Metavariable(inner) => inner.kind_in(kinds),
             Self::NonSpecialToken(inner) => inner.kind_in(kinds),
@@ -7179,9 +7161,9 @@ impl ::sittir_core::view::KindOf for TokenRepetitionTokensNodeSlot {
 impl ::sittir_core::render::Render for TokenRepetitionTokensNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TokenRepetitionTokensNodeSlot::TokenTreeParen(inner) => inner.render(w),
-            TokenRepetitionTokensNodeSlot::TokenTreeBracket(inner) => inner.render(w),
-            TokenRepetitionTokensNodeSlot::TokenTreeBrace(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlot::ParenTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlot::BracketTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlot::BraceTokenTreeMacro(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlot::TokenRepetition(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlot::Metavariable(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlot::NonSpecialToken(inner) => inner.render(w),
@@ -7193,9 +7175,9 @@ impl ::sittir_core::render::Render for TokenRepetitionTokensNodeSlot {
 impl ::sittir_core::view::KindOf for TokenRepetitionTokensNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::TokenRepetition(inner) => inner.kind_in(kinds),
             Self::Metavariable(inner) => inner.kind_in(kinds),
             Self::NonSpecialToken(inner) => inner.kind_in(kinds),
@@ -7206,9 +7188,9 @@ impl ::sittir_core::view::KindOf for TokenRepetitionTokensNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for TokenRepetitionTokensNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TokenRepetitionTokensNodeSlotRecord::TokenTreeParen(inner) => inner.render(w),
-            TokenRepetitionTokensNodeSlotRecord::TokenTreeBracket(inner) => inner.render(w),
-            TokenRepetitionTokensNodeSlotRecord::TokenTreeBrace(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlotRecord::ParenTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlotRecord::BracketTokenTreeMacro(inner) => inner.render(w),
+            TokenRepetitionTokensNodeSlotRecord::BraceTokenTreeMacro(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlotRecord::TokenRepetition(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlotRecord::Metavariable(inner) => inner.render(w),
             TokenRepetitionTokensNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
@@ -15597,8 +15579,8 @@ impl ::sittir_core::render::Render for MatchArmBlockEndingBodyNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = DelimTokenTreeParenDelimTokensNodeSlotRecord)]
-pub enum DelimTokenTreeParenDelimTokensNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = DelimTokenTreeParenTokensNodeSlotRecord)]
+pub enum DelimTokenTreeParenTokensNodeSlot {
     #[kind(kind::_NON_SPECIAL_TOKEN)]
     NonSpecialToken(NonSpecialTokenNode),
     #[kind(kind::DELIM_TOKEN_TREE_PAREN)]
@@ -15611,41 +15593,41 @@ pub enum DelimTokenTreeParenDelimTokensNodeSlot {
     Dollar,
 }
 
-impl ::sittir_core::prepare::Prepare for DelimTokenTreeParenDelimTokensNodeSlot {
+impl ::sittir_core::prepare::Prepare for DelimTokenTreeParenTokensNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeParen(t) => t.prepare(ctx),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBracket(t) => t.prepare(ctx),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBrace(t) => t.prepare(ctx),
-            DelimTokenTreeParenDelimTokensNodeSlot::Dollar => Ok(()),
+            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.prepare(ctx),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.prepare(ctx),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.prepare(ctx),
+            DelimTokenTreeParenTokensNodeSlot::Dollar => Ok(()),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeParen(t) => t.gap_edges(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBracket(t) => t.gap_edges(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBrace(t) => t.gap_edges(),
-            DelimTokenTreeParenDelimTokensNodeSlot::Dollar => None,
+            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.gap_edges(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.gap_edges(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.gap_edges(),
+            DelimTokenTreeParenTokensNodeSlot::Dollar => None,
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeParen(t) => t.snapshot_edge(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBracket(t) => t.snapshot_edge(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBrace(t) => t.snapshot_edge(),
-            DelimTokenTreeParenDelimTokensNodeSlot::Dollar => None,
+            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.snapshot_edge(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.snapshot_edge(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.snapshot_edge(),
+            DelimTokenTreeParenTokensNodeSlot::Dollar => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeParen(t) => t.source_coordinate(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBracket(t) => t.source_coordinate(),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBrace(t) => t.source_coordinate(),
-            DelimTokenTreeParenDelimTokensNodeSlot::Dollar => None,
+            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(t) => t.source_coordinate(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(t) => t.source_coordinate(),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(t) => t.source_coordinate(),
+            DelimTokenTreeParenTokensNodeSlot::Dollar => None,
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -15656,7 +15638,7 @@ impl ::sittir_core::prepare::Prepare for DelimTokenTreeParenDelimTokensNodeSlot 
     }
 }
 
-impl ::sittir_core::view::KindOf for DelimTokenTreeParenDelimTokensNodeSlot {
+impl ::sittir_core::view::KindOf for DelimTokenTreeParenTokensNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::NonSpecialToken(inner) => inner.kind_in(kinds),
@@ -15668,20 +15650,20 @@ impl ::sittir_core::view::KindOf for DelimTokenTreeParenDelimTokensNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for DelimTokenTreeParenDelimTokensNodeSlot {
+impl ::sittir_core::render::Render for DelimTokenTreeParenTokensNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlot::NonSpecialToken(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeParen(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBracket(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlot::DelimTokenTreeBrace(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlot::Dollar => render_dollar(w),
+            DelimTokenTreeParenTokensNodeSlot::NonSpecialToken(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeParen(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBracket(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlot::DelimTokenTreeBrace(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlot::Dollar => render_dollar(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for DelimTokenTreeParenDelimTokensNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for DelimTokenTreeParenTokensNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::NonSpecialToken(inner) => inner.kind_in(kinds),
@@ -15693,14 +15675,14 @@ impl ::sittir_core::view::KindOf for DelimTokenTreeParenDelimTokensNodeSlotRecor
     }
 }
 
-impl ::sittir_core::render::Render for DelimTokenTreeParenDelimTokensNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for DelimTokenTreeParenTokensNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            DelimTokenTreeParenDelimTokensNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlotRecord::DelimTokenTreeParen(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlotRecord::DelimTokenTreeBracket(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlotRecord::DelimTokenTreeBrace(inner) => inner.render(w),
-            DelimTokenTreeParenDelimTokensNodeSlotRecord::Dollar => render_dollar(w),
+            DelimTokenTreeParenTokensNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlotRecord::DelimTokenTreeParen(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlotRecord::DelimTokenTreeBracket(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlotRecord::DelimTokenTreeBrace(inner) => inner.render(w),
+            DelimTokenTreeParenTokensNodeSlotRecord::Dollar => render_dollar(w),
         }
     }
 }
@@ -17215,6 +17197,146 @@ impl ::sittir_core::render::Render for AttributedParameterReceiverContentNodeSlo
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = ParenTokenTreeMacroTokensNodeSlotRecord)]
+pub enum ParenTokenTreeMacroTokensNodeSlot {
+    #[kind(display(kind::PAREN_TOKEN_TREE_MACRO))]
+    ParenTokenTreeMacro(ParenTokenTreeMacroNode),
+    #[kind(display(kind::BRACKET_TOKEN_TREE_MACRO))]
+    BracketTokenTreeMacro(BracketTokenTreeMacroNode),
+    #[kind(display(kind::BRACE_TOKEN_TREE_MACRO))]
+    BraceTokenTreeMacro(BraceTokenTreeMacroNode),
+    #[kind(kind::TOKEN_REPETITION)]
+    TokenRepetition(TokenRepetitionNode),
+    #[kind(kind::METAVARIABLE)]
+    Metavariable(MetavariableNode),
+    #[kind(kind::_NON_SPECIAL_TOKEN)]
+    NonSpecialToken(NonSpecialTokenNode),
+    #[kind(kind::TOKEN_REPETITION_PATTERN)]
+    TokenRepetitionPattern(TokenRepetitionPatternNode),
+    #[kind(kind::TOKEN_BINDING_PATTERN)]
+    TokenBindingPattern(TokenBindingPatternNode),
+}
+
+impl ::sittir_core::prepare::Prepare for ParenTokenTreeMacroTokensNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::Metavariable(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.prepare(ctx),
+            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::Metavariable(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.gap_edges(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::Metavariable(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.snapshot_edge(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::Metavariable(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(t) => t.source_coordinate(),
+            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for ParenTokenTreeMacroTokensNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::TokenRepetition(inner) => inner.kind_in(kinds),
+            Self::Metavariable(inner) => inner.kind_in(kinds),
+            Self::NonSpecialToken(inner) => inner.kind_in(kinds),
+            Self::TokenRepetitionPattern(inner) => inner.kind_in(kinds),
+            Self::TokenBindingPattern(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for ParenTokenTreeMacroTokensNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlot::ParenTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::BracketTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::BraceTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetition(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::Metavariable(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::NonSpecialToken(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::TokenRepetitionPattern(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlot::TokenBindingPattern(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for ParenTokenTreeMacroTokensNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::TokenRepetition(inner) => inner.kind_in(kinds),
+            Self::Metavariable(inner) => inner.kind_in(kinds),
+            Self::NonSpecialToken(inner) => inner.kind_in(kinds),
+            Self::TokenRepetitionPattern(inner) => inner.kind_in(kinds),
+            Self::TokenBindingPattern(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for ParenTokenTreeMacroTokensNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            ParenTokenTreeMacroTokensNodeSlotRecord::ParenTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::BracketTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::BraceTokenTreeMacro(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::TokenRepetition(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::Metavariable(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::NonSpecialToken(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::TokenRepetitionPattern(inner) => inner.render(w),
+            ParenTokenTreeMacroTokensNodeSlotRecord::TokenBindingPattern(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = QualifiedIdentifierQualifierNodeSlotRecord)]
 pub enum QualifiedIdentifierQualifierNodeSlot {
     #[kind(kind::IDENTIFIER)]
@@ -17676,19 +17798,19 @@ fn prepare_expression_statement<N: ExpressionStatementPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MACRO_RULE, layout = [kind::EQ_GT], words = 4, order = [left, right], edges = ([slot(left)], [slot(right)]), fields = MacroRuleFields, prepare = MacroRulePrepare, view = MacroRuleNodeRecord, prepare_fn = prepare_macro_rule)]
+#[node(kind = kind::MACRO_RULE, layout = [kind::EQ_GT], words = 4, order = [matcher, transcriber], edges = ([slot(matcher)], [slot(transcriber)]), fields = MacroRuleFields, prepare = MacroRulePrepare, view = MacroRuleNodeRecord, prepare_fn = prepare_macro_rule)]
 pub struct MacroRuleNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
-    pub left: ::sittir_core::SlotValue<TokenTreePatternNode>,
-    #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 3)]
-    pub right: ::sittir_core::SlotValue<TokenTreeNode>,
+    #[wire(key = "_matcher")]
+    #[slot(field = field::MATCHER, word = 2)]
+    pub matcher: ::sittir_core::SlotValue<TokenTreePatternNode>,
+    #[wire(key = "_transcriber")]
+    #[slot(field = field::TRANSCRIBER, word = 3)]
+    pub transcriber: ::sittir_core::SlotValue<TokenTreeNode>,
 }
 
 impl ::sittir_core::view::KindOf for MacroRuleNode {
@@ -17749,8 +17871,8 @@ fn prepare_macro_rule<N: MacroRulePrepare + ?Sized>(node: &mut N, overlay: &mut 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(181), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.left, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.right, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.matcher, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.transcriber, overlay, ctx)?;
     Ok(())
 }
 
@@ -17834,25 +17956,25 @@ fn prepare_token_binding_pattern<N: TokenBindingPatternPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_REPETITION_PATTERN, layout = [kind::DOLLAR, kind::LPAREN, kind::RPAREN], words = 5, order = [token_patterns, separator, operator], edges = ([token(kind::DOLLAR)], [slot(operator)]), fields = TokenRepetitionPatternFields, prepare = TokenRepetitionPatternPrepare, view = TokenRepetitionPatternNodeRecord, prepare_fn = prepare_token_repetition_pattern)]
+#[node(kind = kind::TOKEN_REPETITION_PATTERN, layout = [kind::DOLLAR, kind::LPAREN, kind::RPAREN], words = 5, order = [tokens, separator, kleene], edges = ([token(kind::DOLLAR)], [slot(kleene)]), fields = TokenRepetitionPatternFields, prepare = TokenRepetitionPatternPrepare, view = TokenRepetitionPatternNodeRecord, prepare_fn = prepare_token_repetition_pattern)]
 pub struct TokenRepetitionPatternNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_token_patterns")]
-    #[slot(field = field::TOKEN_PATTERNS, word = 2, run, seated)]
-    pub token_patterns: Vec<::sittir_core::SlotValue<TokenRepetitionPatternTokenPatternsNodeSlot>>,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<TokenRepetitionPatternTokensNodeSlot>>,
     #[wire(key = "_separator")]
     #[slot(field = field::SEPARATOR, word = 3)]
     pub separator: Option<::sittir_core::SlotValue<TokenRepetitionPatternTextNode>>,
-    #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 4)]
-    pub operator: ::sittir_core::SlotValue<TokenRepetitionPatternOperatorNodeSlot>,
-    #[wire(key = "_token_patterns_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_REPETITION_PATTERN_TOKEN_PATTERNS_SEPARATOR_SPACE)]
-    pub token_patterns_separator_space: Option<KindId>,
+    #[wire(key = "_kleene")]
+    #[slot(field = field::KLEENE, word = 4)]
+    pub kleene: ::sittir_core::SlotValue<TokenRepetitionPatternKleeneNodeSlot>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_TOKEN_REPETITION_PATTERN_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for TokenRepetitionPatternNode {
@@ -17912,12 +18034,12 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionPatternNode {
 fn prepare_token_repetition_pattern<N: TokenRepetitionPatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    { let arms = (None, ::sittir_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(185), ::sittir_core::options::Side::After))); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(185), arms, ctx); }
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_token_patterns"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.token_patterns, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.token_patterns, overlay, options::SEATS_TOKEN_REPETITION_PATTERN_TOKEN_PATTERNS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.token_patterns, overlay, ctx)?;
+    { let arms = (None, ::sittir_core::prepare::ArmOf::arm_among(&parts.kleene, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(185), ::sittir_core::options::Side::After))); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(185), arms, ctx); }
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_TOKEN_REPETITION_PATTERN_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.separator, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.kleene, overlay, ctx)?;
     Ok(())
 }
 
@@ -18084,7 +18206,7 @@ impl ::sittir_core::render::Render for FragmentSpecifierEnum {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_REPETITION, layout = [kind::DOLLAR, kind::LPAREN, kind::RPAREN], words = 5, order = [tokens, separator, operator], edges = ([token(kind::DOLLAR)], [slot(operator)]), fields = TokenRepetitionFields, prepare = TokenRepetitionPrepare, view = TokenRepetitionNodeRecord, prepare_fn = prepare_token_repetition)]
+#[node(kind = kind::TOKEN_REPETITION, layout = [kind::DOLLAR, kind::LPAREN, kind::RPAREN], words = 5, order = [tokens, separator, kleene], edges = ([token(kind::DOLLAR)], [slot(kleene)]), fields = TokenRepetitionFields, prepare = TokenRepetitionPrepare, view = TokenRepetitionNodeRecord, prepare_fn = prepare_token_repetition)]
 pub struct TokenRepetitionNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18097,9 +18219,9 @@ pub struct TokenRepetitionNode {
     #[wire(key = "_separator")]
     #[slot(field = field::SEPARATOR, word = 3)]
     pub separator: Option<::sittir_core::SlotValue<TokenRepetitionPatternTextNode>>,
-    #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 4)]
-    pub operator: ::sittir_core::SlotValue<TokenRepetitionPatternOperatorNodeSlot>,
+    #[wire(key = "_kleene")]
+    #[slot(field = field::KLEENE, word = 4)]
+    pub kleene: ::sittir_core::SlotValue<TokenRepetitionPatternKleeneNodeSlot>,
     #[wire(key = "_tokens_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_TOKEN_REPETITION_TOKENS_SEPARATOR_SPACE)]
     pub tokens_separator_space: Option<KindId>,
@@ -18162,12 +18284,12 @@ impl ::sittir_core::prepare::Prepare for TokenRepetitionNode {
 fn prepare_token_repetition<N: TokenRepetitionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    { let arms = (None, ::sittir_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(188), ::sittir_core::options::Side::After))); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(188), arms, ctx); }
+    { let arms = (None, ::sittir_core::prepare::ArmOf::arm_among(&parts.kleene, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(188), ::sittir_core::options::Side::After))); ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(188), arms, ctx); }
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_TOKEN_REPETITION_TOKENS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.separator, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.kleene, overlay, ctx)?;
     Ok(())
 }
 
@@ -34216,499 +34338,19 @@ fn prepare_block_comment_regular<N: BlockCommentRegularPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_PATTERN_PAREN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [token_patterns], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TokenTreePatternParenFields, prepare = TokenTreePatternParenPrepare, view = TokenTreePatternParenNodeRecord, prepare_fn = prepare_token_tree_pattern_paren)]
-pub struct TokenTreePatternParenNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_token_patterns")]
-    #[slot(field = field::TOKEN_PATTERNS, word = 2, run, seated)]
-    pub token_patterns: Vec<::sittir_core::SlotValue<TokenRepetitionPatternTokenPatternsNodeSlot>>,
-    #[wire(key = "_token_patterns_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_PATTERN_PAREN_TOKEN_PATTERNS_SEPARATOR_SPACE)]
-    pub token_patterns_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreePatternParenNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreePatternParenNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(408) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternParenNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(408)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_paren(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreePatternParenNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternParenNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreePatternParenFields::layout(self), Some(::sittir_core::types::KindId(408)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_paren(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreePatternParenNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_pattern_paren(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_pattern_paren<N: TokenTreePatternParenPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(408), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_token_patterns"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.token_patterns, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.token_patterns, overlay, options::SEATS_TOKEN_TREE_PATTERN_PAREN_TOKEN_PATTERNS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.token_patterns, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_PATTERN_BRACKET, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [token_patterns], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TokenTreePatternBracketFields, prepare = TokenTreePatternBracketPrepare, view = TokenTreePatternBracketNodeRecord, prepare_fn = prepare_token_tree_pattern_bracket)]
-pub struct TokenTreePatternBracketNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_token_patterns")]
-    #[slot(field = field::TOKEN_PATTERNS, word = 2, run, seated)]
-    pub token_patterns: Vec<::sittir_core::SlotValue<TokenRepetitionPatternTokenPatternsNodeSlot>>,
-    #[wire(key = "_token_patterns_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_PATTERN_BRACKET_TOKEN_PATTERNS_SEPARATOR_SPACE)]
-    pub token_patterns_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreePatternBracketNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreePatternBracketNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(409) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternBracketNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(409)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_bracket(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreePatternBracketNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternBracketNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreePatternBracketFields::layout(self), Some(::sittir_core::types::KindId(409)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_bracket(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreePatternBracketNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_pattern_bracket(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_pattern_bracket<N: TokenTreePatternBracketPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(409), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_token_patterns"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.token_patterns, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.token_patterns, overlay, options::SEATS_TOKEN_TREE_PATTERN_BRACKET_TOKEN_PATTERNS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.token_patterns, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_PATTERN_BRACE, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [token_patterns], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = TokenTreePatternBraceFields, prepare = TokenTreePatternBracePrepare, view = TokenTreePatternBraceNodeRecord, prepare_fn = prepare_token_tree_pattern_brace)]
-pub struct TokenTreePatternBraceNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_token_patterns")]
-    #[slot(field = field::TOKEN_PATTERNS, word = 2, run, seated)]
-    pub token_patterns: Vec<::sittir_core::SlotValue<TokenRepetitionPatternTokenPatternsNodeSlot>>,
-    #[wire(key = "_token_patterns_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_PATTERN_BRACE_TOKEN_PATTERNS_SEPARATOR_SPACE)]
-    pub token_patterns_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreePatternBraceNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreePatternBraceNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(410) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternBraceNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(410)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_brace(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreePatternBraceNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreePatternBraceNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreePatternBraceFields::layout(self), Some(::sittir_core::types::KindId(410)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_pattern_brace(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreePatternBraceNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_pattern_brace(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_pattern_brace<N: TokenTreePatternBracePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(410), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_token_patterns"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.token_patterns, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.token_patterns, overlay, options::SEATS_TOKEN_TREE_PATTERN_BRACE_TOKEN_PATTERNS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.token_patterns, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_PAREN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [tokens], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = TokenTreeParenFields, prepare = TokenTreeParenPrepare, view = TokenTreeParenNodeRecord, prepare_fn = prepare_token_tree_paren)]
-pub struct TokenTreeParenNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_tokens")]
-    #[slot(field = field::TOKENS, word = 2, run, seated)]
-    pub tokens: Vec<::sittir_core::SlotValue<TokenRepetitionTokensNodeSlot>>,
-    #[wire(key = "_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_PAREN_TOKENS_SEPARATOR_SPACE)]
-    pub tokens_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreeParenNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreeParenNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(411) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreeParenNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(411)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_paren(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreeParenNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(411)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreeParenNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreeParenFields::layout(self), Some(::sittir_core::types::KindId(411)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_paren(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreeParenNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_paren(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_paren<N: TokenTreeParenPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(411), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_TOKEN_TREE_PAREN_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_BRACKET, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [tokens], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = TokenTreeBracketFields, prepare = TokenTreeBracketPrepare, view = TokenTreeBracketNodeRecord, prepare_fn = prepare_token_tree_bracket)]
-pub struct TokenTreeBracketNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_tokens")]
-    #[slot(field = field::TOKENS, word = 2, run, seated)]
-    pub tokens: Vec<::sittir_core::SlotValue<TokenRepetitionTokensNodeSlot>>,
-    #[wire(key = "_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_BRACKET_TOKENS_SEPARATOR_SPACE)]
-    pub tokens_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreeBracketNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(412)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreeBracketNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(412) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreeBracketNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(412)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_bracket(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreeBracketNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(412)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreeBracketNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreeBracketFields::layout(self), Some(::sittir_core::types::KindId(412)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_bracket(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreeBracketNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_bracket(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_bracket<N: TokenTreeBracketPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(412), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_TOKEN_TREE_BRACKET_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TOKEN_TREE_BRACE, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [tokens], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = TokenTreeBraceFields, prepare = TokenTreeBracePrepare, view = TokenTreeBraceNodeRecord, prepare_fn = prepare_token_tree_brace)]
-pub struct TokenTreeBraceNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_tokens")]
-    #[slot(field = field::TOKENS, word = 2, run, seated)]
-    pub tokens: Vec<::sittir_core::SlotValue<TokenRepetitionTokensNodeSlot>>,
-    #[wire(key = "_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_TOKEN_TREE_BRACE_TOKENS_SEPARATOR_SPACE)]
-    pub tokens_separator_space: Option<KindId>,
-}
-
-impl ::sittir_core::view::KindOf for TokenTreeBraceNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(413)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for TokenTreeBraceNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(413) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for TokenTreeBraceNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(413)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_brace(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TokenTreeBraceNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(413)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for TokenTreeBraceNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(TokenTreeBraceFields::layout(self), Some(::sittir_core::types::KindId(413)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_token_tree_brace(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for TokenTreeBraceNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_token_tree_brace(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_token_tree_brace<N: TokenTreeBracePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(413), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_TOKEN_TREE_BRACE_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DELIM_TOKEN_TREE_PAREN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [delim_tokens], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = DelimTokenTreeParenFields, prepare = DelimTokenTreeParenPrepare, view = DelimTokenTreeParenNodeRecord, prepare_fn = prepare_delim_token_tree_paren)]
+#[node(kind = kind::DELIM_TOKEN_TREE_PAREN, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [tokens], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = DelimTokenTreeParenFields, prepare = DelimTokenTreeParenPrepare, view = DelimTokenTreeParenNodeRecord, prepare_fn = prepare_delim_token_tree_paren)]
 pub struct DelimTokenTreeParenNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_delim_tokens")]
-    #[slot(field = field::DELIM_TOKENS, word = 2, run, seated)]
-    pub delim_tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenDelimTokensNodeSlot>>,
-    #[wire(key = "_delim_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_PAREN_DELIM_TOKENS_SEPARATOR_SPACE)]
-    pub delim_tokens_separator_space: Option<KindId>,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_PAREN_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for DelimTokenTreeParenNode {
@@ -34769,26 +34411,26 @@ fn prepare_delim_token_tree_paren<N: DelimTokenTreeParenPrepare + ?Sized>(node: 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(414), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_delim_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.delim_tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.delim_tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_PAREN_DELIM_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.delim_tokens, overlay, ctx)?;
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_PAREN_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DELIM_TOKEN_TREE_BRACKET, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [delim_tokens], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = DelimTokenTreeBracketFields, prepare = DelimTokenTreeBracketPrepare, view = DelimTokenTreeBracketNodeRecord, prepare_fn = prepare_delim_token_tree_bracket)]
+#[node(kind = kind::DELIM_TOKEN_TREE_BRACKET, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [tokens], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = DelimTokenTreeBracketFields, prepare = DelimTokenTreeBracketPrepare, view = DelimTokenTreeBracketNodeRecord, prepare_fn = prepare_delim_token_tree_bracket)]
 pub struct DelimTokenTreeBracketNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_delim_tokens")]
-    #[slot(field = field::DELIM_TOKENS, word = 2, run, seated)]
-    pub delim_tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenDelimTokensNodeSlot>>,
-    #[wire(key = "_delim_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_BRACKET_DELIM_TOKENS_SEPARATOR_SPACE)]
-    pub delim_tokens_separator_space: Option<KindId>,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_BRACKET_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for DelimTokenTreeBracketNode {
@@ -34849,26 +34491,26 @@ fn prepare_delim_token_tree_bracket<N: DelimTokenTreeBracketPrepare + ?Sized>(no
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(415), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_delim_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.delim_tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.delim_tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_BRACKET_DELIM_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.delim_tokens, overlay, ctx)?;
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_BRACKET_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::DELIM_TOKEN_TREE_BRACE, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [delim_tokens], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DelimTokenTreeBraceFields, prepare = DelimTokenTreeBracePrepare, view = DelimTokenTreeBraceNodeRecord, prepare_fn = prepare_delim_token_tree_brace)]
+#[node(kind = kind::DELIM_TOKEN_TREE_BRACE, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [tokens], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = DelimTokenTreeBraceFields, prepare = DelimTokenTreeBracePrepare, view = DelimTokenTreeBraceNodeRecord, prepare_fn = prepare_delim_token_tree_brace)]
 pub struct DelimTokenTreeBraceNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_delim_tokens")]
-    #[slot(field = field::DELIM_TOKENS, word = 2, run, seated)]
-    pub delim_tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenDelimTokensNodeSlot>>,
-    #[wire(key = "_delim_tokens_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_BRACE_DELIM_TOKENS_SEPARATOR_SPACE)]
-    pub delim_tokens_separator_space: Option<KindId>,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<DelimTokenTreeParenTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_DELIM_TOKEN_TREE_BRACE_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for DelimTokenTreeBraceNode {
@@ -34929,9 +34571,9 @@ fn prepare_delim_token_tree_brace<N: DelimTokenTreeBracePrepare + ?Sized>(node: 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(416), (None, None), ctx);
-    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_delim_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.delim_tokens, overlay, slot.as_deref()); }
-    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.delim_tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_BRACE_DELIM_TOKENS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.delim_tokens, overlay, ctx)?;
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_DELIM_TOKEN_TREE_BRACE_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     Ok(())
 }
 
@@ -38647,6 +38289,246 @@ impl ::sittir_core::prepare::Prepare for ErrorSentinelNode {
 fn prepare_error_sentinel<N: ErrorSentinelPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(kind = kind::PAREN_TOKEN_TREE_MACRO, stamp = kind::decided_kind, layout = [kind::LPAREN, kind::RPAREN], words = 3, order = [tokens], edges = ([token(kind::LPAREN)], [token(kind::RPAREN)]), fields = ParenTokenTreeMacroFields, prepare = ParenTokenTreeMacroPrepare, view = ParenTokenTreeMacroNodeRecord, prepare_fn = prepare_paren_token_tree_macro)]
+pub struct ParenTokenTreeMacroNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<ParenTokenTreeMacroTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_PAREN_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
+}
+
+impl ::sittir_core::view::KindOf for ParenTokenTreeMacroNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for ParenTokenTreeMacroNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(408) }
+    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+}
+
+impl ::sittir_core::render::Render for ParenTokenTreeMacroNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(408)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_paren_token_tree_macro(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for ParenTokenTreeMacroNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(408)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for ParenTokenTreeMacroNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(ParenTokenTreeMacroFields::layout(self), Some(::sittir_core::types::KindId(408)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_paren_token_tree_macro(self, w))
+    }
+}
+
+}
+
+impl ::sittir_core::prepare::Prepare for ParenTokenTreeMacroNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_paren_token_tree_macro(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_paren_token_tree_macro<N: ParenTokenTreeMacroPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(408), (None, None), ctx);
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_PAREN_TOKEN_TREE_MACRO_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(kind = kind::BRACKET_TOKEN_TREE_MACRO, stamp = kind::decided_kind, layout = [kind::LBRACK, kind::RBRACK], words = 3, order = [tokens], edges = ([token(kind::LBRACK)], [token(kind::RBRACK)]), fields = BracketTokenTreeMacroFields, prepare = BracketTokenTreeMacroPrepare, view = BracketTokenTreeMacroNodeRecord, prepare_fn = prepare_bracket_token_tree_macro)]
+pub struct BracketTokenTreeMacroNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<ParenTokenTreeMacroTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_BRACKET_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
+}
+
+impl ::sittir_core::view::KindOf for BracketTokenTreeMacroNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for BracketTokenTreeMacroNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(409) }
+    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+}
+
+impl ::sittir_core::render::Render for BracketTokenTreeMacroNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(409)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_bracket_token_tree_macro(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for BracketTokenTreeMacroNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(409)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for BracketTokenTreeMacroNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(BracketTokenTreeMacroFields::layout(self), Some(::sittir_core::types::KindId(409)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_bracket_token_tree_macro(self, w))
+    }
+}
+
+}
+
+impl ::sittir_core::prepare::Prepare for BracketTokenTreeMacroNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_bracket_token_tree_macro(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_bracket_token_tree_macro<N: BracketTokenTreeMacroPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(409), (None, None), ctx);
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_BRACKET_TOKEN_TREE_MACRO_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(kind = kind::BRACE_TOKEN_TREE_MACRO, stamp = kind::decided_kind, layout = [kind::LBRACE, kind::RBRACE], words = 3, order = [tokens], edges = ([token(kind::LBRACE)], [token(kind::RBRACE)]), fields = BraceTokenTreeMacroFields, prepare = BraceTokenTreeMacroPrepare, view = BraceTokenTreeMacroNodeRecord, prepare_fn = prepare_brace_token_tree_macro)]
+pub struct BraceTokenTreeMacroNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[height]
+    height: u16,
+    #[wire(key = "_tokens")]
+    #[slot(field = field::TOKENS, word = 2, run, seated)]
+    pub tokens: Vec<::sittir_core::SlotValue<ParenTokenTreeMacroTokensNodeSlot>>,
+    #[wire(key = "_tokens_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_BRACE_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE)]
+    pub tokens_separator_space: Option<KindId>,
+}
+
+impl ::sittir_core::view::KindOf for BraceTokenTreeMacroNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for BraceTokenTreeMacroNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(410) }
+    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
+}
+
+impl ::sittir_core::render::Render for BraceTokenTreeMacroNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(410)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_brace_token_tree_macro(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for BraceTokenTreeMacroNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(410)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for BraceTokenTreeMacroNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(BraceTokenTreeMacroFields::layout(self), Some(::sittir_core::types::KindId(410)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_brace_token_tree_macro(self, w))
+    }
+}
+
+}
+
+impl ::sittir_core::prepare::Prepare for BraceTokenTreeMacroNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_brace_token_tree_macro(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_brace_token_tree_macro<N: BraceTokenTreeMacroPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(410), (None, None), ctx);
+    { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_tokens"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.tokens, overlay, slot.as_deref()); }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.tokens, overlay, options::SEATS_BRACE_TOKEN_TREE_MACRO_TOKENS, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.tokens, overlay, ctx)?;
     Ok(())
 }
 
@@ -43846,60 +43728,6 @@ impl ::sittir_core::prepare::SeatTarget for MatchArmBlockEndingNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for TokenTreePatternParenNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(408)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for TokenTreePatternBracketNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(409)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for TokenTreePatternBraceNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(410)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for TokenTreeParenNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(411)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for TokenTreeBracketNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(412)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for TokenTreeBraceNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(413)) {
-            return Some((self.layout.edges_mut(), site));
-        }
-        None
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for DelimTokenTreeParenNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(414)) {
@@ -44169,6 +43997,33 @@ impl ::sittir_core::prepare::SeatTarget for AttributedTypeParameterNode {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for ParenTokenTreeMacroNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(408)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for BracketTokenTreeMacroNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(409)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for BraceTokenTreeMacroNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(410)) {
+            return Some((self.layout.edges_mut(), site));
+        }
+        None
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for QualifiedIdentifierNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(260)) {
@@ -44249,9 +44104,9 @@ impl ::sittir_core::prepare::SeatTarget for MacroDefinitionNode {
 impl ::sittir_core::prepare::SeatTarget for TokenTreePatternNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::TokenTreePatternParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBrace(t) => t.seat_target(table, ctx),
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -44259,9 +44114,9 @@ impl ::sittir_core::prepare::SeatTarget for TokenTreePatternNode {
 impl ::sittir_core::prepare::SeatTarget for TokenTreeNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::TokenTreeParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBrace(t) => t.seat_target(table, ctx),
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -44613,12 +44468,12 @@ impl ::sittir_core::prepare::SeatTarget for ExpressionStatementContentNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for TokenRepetitionPatternTokenPatternsNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for TokenRepetitionPatternTokensNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::TokenTreePatternParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBrace(t) => t.seat_target(table, ctx),
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
             Self::TokenRepetitionPattern(t) => t.seat_target(table, ctx),
             Self::TokenBindingPattern(t) => t.seat_target(table, ctx),
             Self::NonSpecialToken(t) => t.seat_target(table, ctx),
@@ -44630,9 +44485,9 @@ impl ::sittir_core::prepare::SeatTarget for TokenRepetitionPatternTokenPatternsN
 impl ::sittir_core::prepare::SeatTarget for TokenRepetitionTokensNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::TokenTreeParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBrace(t) => t.seat_target(table, ctx),
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
             Self::TokenRepetition(t) => t.seat_target(table, ctx),
             Self::NonSpecialToken(t) => t.seat_target(table, ctx),
             Self::Metavariable { .. } => None,
@@ -45245,7 +45100,7 @@ impl ::sittir_core::prepare::SeatTarget for MatchArmBlockEndingBodyNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for DelimTokenTreeParenDelimTokensNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for DelimTokenTreeParenTokensNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::NonSpecialToken(t) => t.seat_target(table, ctx),
@@ -45339,6 +45194,21 @@ impl ::sittir_core::prepare::SeatTarget for ParenthesizedTraitBoundTypeNodeSlot 
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::FunctionTypeTraitForm(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::BoundedType { .. } | Self::Verbatim { .. } => None,
+        }
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for ParenTokenTreeMacroTokensNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::TokenRepetition(t) => t.seat_target(table, ctx),
+            Self::NonSpecialToken(t) => t.seat_target(table, ctx),
+            Self::TokenRepetitionPattern(t) => t.seat_target(table, ctx),
+            Self::TokenBindingPattern(t) => t.seat_target(table, ctx),
+            Self::Metavariable { .. } => None,
         }
     }
 }
@@ -45484,12 +45354,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ForeignModItemBody(t) => t.seat_target(table, ctx),
             Self::MatchArmWithComma(t) => t.seat_target(table, ctx),
             Self::MatchArmBlockEnding(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreePatternBrace(t) => t.seat_target(table, ctx),
-            Self::TokenTreeParen(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBracket(t) => t.seat_target(table, ctx),
-            Self::TokenTreeBrace(t) => t.seat_target(table, ctx),
             Self::DelimTokenTreeParen(t) => t.seat_target(table, ctx),
             Self::DelimTokenTreeBracket(t) => t.seat_target(table, ctx),
             Self::DelimTokenTreeBrace(t) => t.seat_target(table, ctx),
@@ -45520,6 +45384,9 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ArrayExpressionSemi(t) => t.seat_target(table, ctx),
             Self::ArrayExpressionList(t) => t.seat_target(table, ctx),
             Self::AttributedTypeParameter(t) => t.seat_target(table, ctx),
+            Self::ParenTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BracketTokenTreeMacro(t) => t.seat_target(table, ctx),
+            Self::BraceTokenTreeMacro(t) => t.seat_target(table, ctx),
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
             Self::SourceFile { .. } | Self::TokenRepetitionPatternText { .. } | Self::FragmentSpecifier { .. } | Self::Attribute { .. } | Self::DeclarationList { .. } | Self::EnumVariantList { .. } | Self::EnumVariant { .. } | Self::FieldDeclarationList { .. } | Self::FieldDeclaration { .. } | Self::OrderedFieldDeclarationList { .. } | Self::WhereClause { .. } | Self::TraitBounds { .. } | Self::TypeParameters { .. } | Self::ConstParameter { .. } | Self::TypeParameter { .. } | Self::LifetimeParameter { .. } | Self::Parameters { .. } | Self::SelfParameter { .. } | Self::VariadicParameter { .. } | Self::ExternModifier { .. } | Self::VisibilityModifier { .. } | Self::BracketedType { .. } | Self::GenericTypeWithTurbofish { .. } | Self::BoundedType { .. } | Self::TypeArguments { .. } | Self::TypeBinding { .. } | Self::Arguments { .. } | Self::FieldInitializerList { .. } | Self::LetChain { .. } | Self::ElseClause { .. } | Self::MatchBlock { .. } | Self::MatchPattern { .. } | Self::ClosureParameters { .. } | Self::Label { .. } | Self::StringOpen { .. } | Self::BooleanLiteral { .. } | Self::LineComment { .. } | Self::BlockComment { .. } | Self::Identifier { .. } | Self::Shebang { .. } | Self::Metavariable { .. } | Self::PrimitiveType { .. } | Self::MacroRules { .. } | Self::EnumVariantListElements { .. } | Self::FieldDeclarationListElements { .. } | Self::OrderedFieldDeclarationListElements { .. } | Self::WherePredicates { .. } | Self::TypeParametersElements { .. } | Self::UseClauses { .. } | Self::ParametersElements { .. } | Self::UseBoundsElements { .. } | Self::TypeArgumentsElements { .. } | Self::ArgumentsElements { .. } | Self::FieldInitializerListElements { .. } | Self::Patterns { .. } | Self::StructPatternElements { .. } | Self::UseWildcardGroup { .. } | Self::OrPatternElements { .. } | Self::DynamicTypeElements { .. } | Self::AbstractTypeElements { .. } | Self::BoundedTypeElements { .. } | Self::TupleTypeElements { .. } | Self::TokenTreePunctuation { .. } | Self::TokenKeywords { .. } | Self::ArrayExpressionListElements { .. } | Self::TupleExpressionElements { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::EscapeSequenceSimple { .. } | Self::EscapeSequenceUnicodeFixed { .. } | Self::EscapeSequenceUnicodeBraced { .. } | Self::EscapeSequenceHex { .. } | Self::ImplItemPositiveClause { .. } | Self::ImplItemNegativeClause { .. } | Self::VisibilityModifierPub { .. } | Self::RangeExpressionUnbounded { .. } | Self::LineCommentExtraSlashes { .. } | Self::LineCommentDocOuter { .. } | Self::LineCommentDocInner { .. } | Self::LineCommentRegular { .. } | Self::BlockCommentDocOuter { .. } | Self::BlockCommentDocInner { .. } | Self::BlockCommentRegular { .. } | Self::MatchBlockArms { .. } | Self::TuplePatternElements { .. } | Self::FloatLiteral { .. } | Self::StringContent { .. } | Self::RawStringLiteralContent { .. } | Self::RawStringLiteralStart { .. } | Self::RawStringLiteralEnd { .. } | Self::DocComment { .. } | Self::BlockCommentContent { .. } | Self::TraitInterfaceDeclarationBody { .. } | Self::ExtensionDeclarationBody { .. } | Self::ReceiverParameterDeclaration { .. } | Self::AttributedParameterReceiver { .. } | Self::ParametersElementsReceiver { .. } | Self::ParametersElementsReceiverGroup { .. } | Self::ErrorSentinel { .. } | Self::MacroType { .. } | Self::ClosureParameter { .. } | Self::ConstPattern { .. } | Self::MacroPattern { .. } | Self::MethodDeclaration { .. } | Self::SignatureMethodDeclaration { .. } | Self::MutableSpecifier { .. } | Self::InnerLineDocCommentMarker { .. } | Self::OuterLineDocCommentMarker { .. } | Self::_RangeExpressionUnbounded { .. } | Self::ImplItemUnsafeMarker { .. } | Self::OuterDocCommentMarker { .. } | Self::InnerDocCommentMarker { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::Semi { .. } | Self::EqGt { .. } | Self::Colon { .. } | Self::Dollar { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::Plus { .. } | Self::Star { .. } | Self::Qmark { .. } | Self::BlockKeyword { .. } | Self::ExprKeyword { .. } | Self::Expr2021Keyword { .. } | Self::IdentKeyword { .. } | Self::ItemKeyword { .. } | Self::LifetimeKeyword { .. } | Self::LiteralKeyword { .. } | Self::MetaKeyword { .. } | Self::PatKeyword { .. } | Self::PatParamKeyword { .. } | Self::PathKeyword { .. } | Self::StmtKeyword { .. } | Self::TtKeyword { .. } | Self::TyKeyword { .. } | Self::VisKeyword { .. } | Self::Pound { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::Bang { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::UnionKeyword { .. } | Self::EnumKeyword { .. } | Self::Eq { .. } | Self::ExternKeyword { .. } | Self::AsKeyword { .. } | Self::ConstKeyword { .. } | Self::StaticKeyword { .. } | Self::RefKeyword { .. } | Self::TypeKeyword { .. } | Self::DefaultKeyword { .. } | Self::AsyncKeyword { .. } | Self::UnsafeKeyword { .. } | Self::FnKeyword { .. } | Self::DashGt { .. } | Self::WhereKeyword { .. } | Self::ImplKeyword { .. } | Self::TraitKeyword { .. } | Self::ForKeyword { .. } | Self::Lt { .. } | Self::Gt { .. } | Self::LetKeyword { .. } | Self::ElseKeyword { .. } | Self::UseKeyword { .. } | Self::ColonColon { .. } | Self::Amp { .. } | Self::DotDotDot { .. } | Self::Squote { .. } | Self::DynKeyword { .. } | Self::Dash { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Pipe { .. } | Self::Caret { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::LtEq { .. } | Self::GtEq { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::AmpEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::ReturnKeyword { .. } | Self::YieldKeyword { .. } | Self::DotDot { .. } | Self::IfKeyword { .. } | Self::MatchKeyword { .. } | Self::Comma { .. } | Self::WhileKeyword { .. } | Self::LoopKeyword { .. } | Self::InKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::Dot { .. } | Self::AwaitKeyword { .. } | Self::MoveKeyword { .. } | Self::GenKeyword { .. } | Self::TryKeyword { .. } | Self::At { .. } | Self::StringClose { .. } | Self::TrueKeyword { .. } | Self::FalseKeyword { .. } | Self::SlashSlash { .. } | Self::SlashStar { .. } | Self::StarSlash { .. } | Self::U8Keyword { .. } | Self::I8Keyword { .. } | Self::U16Keyword { .. } | Self::I16Keyword { .. } | Self::U32Keyword { .. } | Self::I32Keyword { .. } | Self::U64Keyword { .. } | Self::I64Keyword { .. } | Self::U128Keyword { .. } | Self::I128Keyword { .. } | Self::IsizeKeyword { .. } | Self::UsizeKeyword { .. } | Self::F32Keyword { .. } | Self::F64Keyword { .. } | Self::BoolKeyword { .. } | Self::StrKeyword { .. } | Self::CharKeyword { .. } | Self::Underscore { .. } | Self::DotDotEq { .. } | Self::ModKeyword { .. } | Self::PubKeyword { .. } | Self::StructKeyword { .. } | Self::RawKeyword { .. } | Self::MacroRulesBang { .. } | Self::SelfModule { .. } | Self::CrateVisibilityModifier { .. } | Self::Verbatim { .. } => None,
         }
@@ -45559,14 +45426,14 @@ fn render_expression_statement<N: ExpressionStatementFields + ?Sized>(node: &N, 
 }
 
 fn render_macro_rule<N: MacroRuleFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let left = node.left();
-    let right = node.right();
+    let matcher = node.matcher();
+    let transcriber = node.transcriber();
     w.edge(::sittir_core::types::KindId(181), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_matcher", ::sittir_core::types::ItemIndex(0), w, |w| matcher.render(w))?;
     w.site_at(options::SITE_MACRO_RULE_EQ_GT_BEFORE);
     w.text("=>")?;
     w.site_at(options::SITE_MACRO_RULE_EQ_GT_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_transcriber", ::sittir_core::types::ItemIndex(0), w, |w| transcriber.render(w))?;
     w.edge(::sittir_core::types::KindId(181), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -45587,19 +45454,19 @@ fn render_token_binding_pattern<N: TokenBindingPatternFields + ?Sized>(node: &N,
 }
 
 fn render_token_repetition_pattern<N: TokenRepetitionPatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let operator = node.operator();
+    let kleene = node.kleene();
     let separator = View::new(node.separator(), "{}");
-    let token_patterns = ListView {
-        items: node.token_patterns(),
+    let tokens = ListView {
+        items: node.tokens(),
         template: "{}",
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.token_patterns_separator_space(), site: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKEN_PATTERNS_SEPARATOR_SPACE) },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKENS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKEN_PATTERNS_START),
-        tail: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKEN_PATTERNS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_token_patterns"),
+        head: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKENS_START),
+        tail: Some(options::SITE_TOKEN_REPETITION_PATTERN_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
         join: ::sittir_core::render::JoinArm::BOTH,
     };
     w.edge(::sittir_core::types::KindId(185), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
@@ -45608,8 +45475,8 @@ fn render_token_repetition_pattern<N: TokenRepetitionPatternFields + ?Sized>(nod
     w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_LPAREN_AFTER);
-    if token_patterns.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    token_patterns.render(w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
     w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
     if separator.is_present() {
@@ -45618,13 +45485,13 @@ fn render_token_repetition_pattern<N: TokenRepetitionPatternFields + ?Sized>(nod
             w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         }
     }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_PLUS_AFTER); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_STAR_AFTER); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_QMARK_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_kleene", ::sittir_core::types::ItemIndex(0), w, |w| kleene.render(w))?;
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_PLUS_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_STAR_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.site_at(options::SITE_TOKEN_REPETITION_PATTERN_QMARK_AFTER); }
     w.edge(::sittir_core::types::KindId(185), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -45639,7 +45506,7 @@ fn render_fragment_specifier(t: &FragmentSpecifierEnum, w: &mut dyn ::sittir_cor
 }
 
 fn render_token_repetition<N: TokenRepetitionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let operator = node.operator();
+    let kleene = node.kleene();
     let separator = View::new(node.separator(), "{}");
     let tokens = ListView {
         items: node.tokens(),
@@ -45670,13 +45537,13 @@ fn render_token_repetition<N: TokenRepetitionFields + ?Sized>(node: &N, w: &mut 
             w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         }
     }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.site_at(options::SITE_TOKEN_REPETITION_PLUS_AFTER); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.site_at(options::SITE_TOKEN_REPETITION_STAR_AFTER); }
-    if operator.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.site_at(options::SITE_TOKEN_REPETITION_QMARK_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT); }
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_kleene", ::sittir_core::types::ItemIndex(0), w, |w| kleene.render(w))?;
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(8)]) { w.site_at(options::SITE_TOKEN_REPETITION_PLUS_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(9)]) { w.site_at(options::SITE_TOKEN_REPETITION_STAR_AFTER); }
+    if kleene.kind_in(&*w, &[::sittir_core::types::KindId(10)]) { w.site_at(options::SITE_TOKEN_REPETITION_QMARK_AFTER); }
     w.edge(::sittir_core::types::KindId(188), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -48689,182 +48556,26 @@ fn render_block_comment_regular<N: BlockCommentRegularFields + ?Sized>(t: &N, w:
     w.text(t.text())
 }
 
-fn render_token_tree_pattern_paren<N: TokenTreePatternParenFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let token_patterns = ListView {
-        items: node.token_patterns(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.token_patterns_separator_space(), site: Some(options::SITE_TOKEN_TREE_PATTERN_PAREN_TOKEN_PATTERNS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_PATTERN_PAREN_TOKEN_PATTERNS_START),
-        tail: Some(options::SITE_TOKEN_TREE_PATTERN_PAREN_TOKEN_PATTERNS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_token_patterns"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("(")?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_PAREN_LPAREN_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if token_patterns.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    token_patterns.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_PAREN_RPAREN_BEFORE);
-    w.text(")")?;
-    w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_token_tree_pattern_bracket<N: TokenTreePatternBracketFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let token_patterns = ListView {
-        items: node.token_patterns(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.token_patterns_separator_space(), site: Some(options::SITE_TOKEN_TREE_PATTERN_BRACKET_TOKEN_PATTERNS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_PATTERN_BRACKET_TOKEN_PATTERNS_START),
-        tail: Some(options::SITE_TOKEN_TREE_PATTERN_BRACKET_TOKEN_PATTERNS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_token_patterns"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("[")?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_BRACKET_LBRACK_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if token_patterns.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    token_patterns.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_BRACKET_RBRACK_BEFORE);
-    w.text("]")?;
-    w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_token_tree_pattern_brace<N: TokenTreePatternBraceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let token_patterns = ListView {
-        items: node.token_patterns(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.token_patterns_separator_space(), site: Some(options::SITE_TOKEN_TREE_PATTERN_BRACE_TOKEN_PATTERNS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_PATTERN_BRACE_TOKEN_PATTERNS_START),
-        tail: Some(options::SITE_TOKEN_TREE_PATTERN_BRACE_TOKEN_PATTERNS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_token_patterns"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(410), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("{")?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_BRACE_LBRACE_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if token_patterns.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    token_patterns.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_PATTERN_BRACE_RBRACE_BEFORE);
-    w.text("}")?;
-    w.edge(::sittir_core::types::KindId(410), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_token_tree_paren<N: TokenTreeParenFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let tokens = ListView {
-        items: node.tokens(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_TOKEN_TREE_PAREN_TOKENS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_PAREN_TOKENS_START),
-        tail: Some(options::SITE_TOKEN_TREE_PAREN_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(411), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("(")?;
-    w.site_at(options::SITE_TOKEN_TREE_PAREN_LPAREN_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    tokens.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_PAREN_RPAREN_BEFORE);
-    w.text(")")?;
-    w.edge(::sittir_core::types::KindId(411), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_token_tree_bracket<N: TokenTreeBracketFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let tokens = ListView {
-        items: node.tokens(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_TOKEN_TREE_BRACKET_TOKENS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_BRACKET_TOKENS_START),
-        tail: Some(options::SITE_TOKEN_TREE_BRACKET_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(412), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("[")?;
-    w.site_at(options::SITE_TOKEN_TREE_BRACKET_LBRACK_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    tokens.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_BRACKET_RBRACK_BEFORE);
-    w.text("]")?;
-    w.edge(::sittir_core::types::KindId(412), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
-fn render_token_tree_brace<N: TokenTreeBraceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let tokens = ListView {
-        items: node.tokens(),
-        template: "{}",
-        token: "",
-        before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_TOKEN_TREE_BRACE_TOKENS_SEPARATOR_SPACE) },
-        leading: false,
-        trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_TOKEN_TREE_BRACE_TOKENS_START),
-        tail: Some(options::SITE_TOKEN_TREE_BRACE_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
-        join: ::sittir_core::render::JoinArm::BOTH,
-    };
-    w.edge(::sittir_core::types::KindId(413), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.text("{")?;
-    w.site_at(options::SITE_TOKEN_TREE_BRACE_LBRACE_AFTER);
-    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    tokens.render(w)?;
-    w.site_at(options::SITE_TOKEN_TREE_BRACE_RBRACE_BEFORE);
-    w.text("}")?;
-    w.edge(::sittir_core::types::KindId(413), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
 fn render_delim_token_tree_paren<N: DelimTokenTreeParenFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let delim_tokens = ListView {
-        items: node.delim_tokens(),
+    let tokens = ListView {
+        items: node.tokens(),
         template: "{}",
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.delim_tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_DELIM_TOKENS_SEPARATOR_SPACE) },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_TOKENS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_DELIM_TOKENS_START),
-        tail: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_DELIM_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_delim_tokens"),
+        head: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_TOKENS_START),
+        tail: Some(options::SITE_DELIM_TOKEN_TREE_PAREN_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
         join: ::sittir_core::render::JoinArm::BOTH,
     };
     w.edge(::sittir_core::types::KindId(414), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_PAREN_LPAREN_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if delim_tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    delim_tokens.render(w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_PAREN_RPAREN_BEFORE);
     w.text(")")?;
     w.edge(::sittir_core::types::KindId(414), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -48872,25 +48583,25 @@ fn render_delim_token_tree_paren<N: DelimTokenTreeParenFields + ?Sized>(node: &N
 }
 
 fn render_delim_token_tree_bracket<N: DelimTokenTreeBracketFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let delim_tokens = ListView {
-        items: node.delim_tokens(),
+    let tokens = ListView {
+        items: node.tokens(),
         template: "{}",
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.delim_tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_DELIM_TOKENS_SEPARATOR_SPACE) },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_TOKENS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_DELIM_TOKENS_START),
-        tail: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_DELIM_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_delim_tokens"),
+        head: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_TOKENS_START),
+        tail: Some(options::SITE_DELIM_TOKEN_TREE_BRACKET_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
         join: ::sittir_core::render::JoinArm::BOTH,
     };
     w.edge(::sittir_core::types::KindId(415), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("[")?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_BRACKET_LBRACK_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if delim_tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    delim_tokens.render(w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_BRACKET_RBRACK_BEFORE);
     w.text("]")?;
     w.edge(::sittir_core::types::KindId(415), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -48898,25 +48609,25 @@ fn render_delim_token_tree_bracket<N: DelimTokenTreeBracketFields + ?Sized>(node
 }
 
 fn render_delim_token_tree_brace<N: DelimTokenTreeBraceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let delim_tokens = ListView {
-        items: node.delim_tokens(),
+    let tokens = ListView {
+        items: node.tokens(),
         template: "{}",
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
-        after: SeparatorSpacing { stamped: node.delim_tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_DELIM_TOKENS_SEPARATOR_SPACE) },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_TOKENS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_DELIM_TOKENS_START),
-        tail: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_DELIM_TOKENS_END),
-        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_delim_tokens"),
+        head: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_TOKENS_START),
+        tail: Some(options::SITE_DELIM_TOKEN_TREE_BRACE_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
         join: ::sittir_core::render::JoinArm::BOTH,
     };
     w.edge(::sittir_core::types::KindId(416), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_BRACE_LBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
-    if delim_tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
-    delim_tokens.render(w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
     w.site_at(options::SITE_DELIM_TOKEN_TREE_BRACE_RBRACE_BEFORE);
     w.text("}")?;
     w.edge(::sittir_core::types::KindId(416), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -49555,6 +49266,84 @@ fn render_parameters_elements_receiver_group<N: ParametersElementsReceiverGroupF
 
 fn render_error_sentinel<N: ErrorSentinelFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     w.text(t.text())
+}
+
+fn render_paren_token_tree_macro<N: ParenTokenTreeMacroFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let tokens = ListView {
+        items: node.tokens(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_PAREN_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE) },
+        leading: false,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_PAREN_TOKEN_TREE_MACRO_TOKENS_START),
+        tail: Some(options::SITE_PAREN_TOKEN_TREE_MACRO_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
+        join: ::sittir_core::render::JoinArm::BOTH,
+    };
+    w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.text("(")?;
+    w.site_at(options::SITE_PAREN_TOKEN_TREE_MACRO_LPAREN_AFTER);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
+    w.site_at(options::SITE_PAREN_TOKEN_TREE_MACRO_RPAREN_BEFORE);
+    w.text(")")?;
+    w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
+}
+
+fn render_bracket_token_tree_macro<N: BracketTokenTreeMacroFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let tokens = ListView {
+        items: node.tokens(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_BRACKET_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE) },
+        leading: false,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_BRACKET_TOKEN_TREE_MACRO_TOKENS_START),
+        tail: Some(options::SITE_BRACKET_TOKEN_TREE_MACRO_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
+        join: ::sittir_core::render::JoinArm::BOTH,
+    };
+    w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.text("[")?;
+    w.site_at(options::SITE_BRACKET_TOKEN_TREE_MACRO_LBRACK_AFTER);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
+    w.site_at(options::SITE_BRACKET_TOKEN_TREE_MACRO_RBRACK_BEFORE);
+    w.text("]")?;
+    w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
+}
+
+fn render_brace_token_tree_macro<N: BraceTokenTreeMacroFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let tokens = ListView {
+        items: node.tokens(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.tokens_separator_space(), site: Some(options::SITE_BRACE_TOKEN_TREE_MACRO_TOKENS_SEPARATOR_SPACE) },
+        leading: false,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_BRACE_TOKEN_TREE_MACRO_TOKENS_START),
+        tail: Some(options::SITE_BRACE_TOKEN_TREE_MACRO_TOKENS_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_tokens"),
+        join: ::sittir_core::render::JoinArm::BOTH,
+    };
+    w.edge(::sittir_core::types::KindId(410), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.text("{")?;
+    w.site_at(options::SITE_BRACE_TOKEN_TREE_MACRO_LBRACE_AFTER);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
+    if tokens.is_present() { w.join_arm(::sittir_core::render::JoinArm::BOTH); }
+    tokens.render(w)?;
+    w.site_at(options::SITE_BRACE_TOKEN_TREE_MACRO_RBRACE_BEFORE);
+    w.text("}")?;
+    w.edge(::sittir_core::types::KindId(410), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
 }
 
 fn render_qualified_identifier<N: QualifiedIdentifierFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -50325,18 +50114,18 @@ fn render_macro_definition_record(t: &MacroDefinitionNodeRecord<'_>, w: &mut dyn
 
 fn render_token_tree_pattern(t: &TokenTreePatternNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        TokenTreePatternNode::TokenTreePatternParen(inner) => inner.render(w),
-        TokenTreePatternNode::TokenTreePatternBracket(inner) => inner.render(w),
-        TokenTreePatternNode::TokenTreePatternBrace(inner) => inner.render(w),
+        TokenTreePatternNode::ParenTokenTreeMacro(inner) => inner.render(w),
+        TokenTreePatternNode::BracketTokenTreeMacro(inner) => inner.render(w),
+        TokenTreePatternNode::BraceTokenTreeMacro(inner) => inner.render(w),
     }
 }
 
 ::sittir_core::records_codec! {
 fn render_token_tree_pattern_record(t: &TokenTreePatternNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        TokenTreePatternNodeRecord::TokenTreePatternParen(inner) => inner.render(w),
-        TokenTreePatternNodeRecord::TokenTreePatternBracket(inner) => inner.render(w),
-        TokenTreePatternNodeRecord::TokenTreePatternBrace(inner) => inner.render(w),
+        TokenTreePatternNodeRecord::ParenTokenTreeMacro(inner) => inner.render(w),
+        TokenTreePatternNodeRecord::BracketTokenTreeMacro(inner) => inner.render(w),
+        TokenTreePatternNodeRecord::BraceTokenTreeMacro(inner) => inner.render(w),
     }
 }
 
@@ -50344,18 +50133,18 @@ fn render_token_tree_pattern_record(t: &TokenTreePatternNodeRecord<'_>, w: &mut 
 
 fn render_token_tree(t: &TokenTreeNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        TokenTreeNode::TokenTreeParen(inner) => inner.render(w),
-        TokenTreeNode::TokenTreeBracket(inner) => inner.render(w),
-        TokenTreeNode::TokenTreeBrace(inner) => inner.render(w),
+        TokenTreeNode::ParenTokenTreeMacro(inner) => inner.render(w),
+        TokenTreeNode::BracketTokenTreeMacro(inner) => inner.render(w),
+        TokenTreeNode::BraceTokenTreeMacro(inner) => inner.render(w),
     }
 }
 
 ::sittir_core::records_codec! {
 fn render_token_tree_record(t: &TokenTreeNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
-        TokenTreeNodeRecord::TokenTreeParen(inner) => inner.render(w),
-        TokenTreeNodeRecord::TokenTreeBracket(inner) => inner.render(w),
-        TokenTreeNodeRecord::TokenTreeBrace(inner) => inner.render(w),
+        TokenTreeNodeRecord::ParenTokenTreeMacro(inner) => inner.render(w),
+        TokenTreeNodeRecord::BracketTokenTreeMacro(inner) => inner.render(w),
+        TokenTreeNodeRecord::BraceTokenTreeMacro(inner) => inner.render(w),
     }
 }
 
@@ -51405,12 +51194,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::BlockCommentDocOuter(inner) => inner.kind_in(kinds),
             Self::BlockCommentDocInner(inner) => inner.kind_in(kinds),
             Self::BlockCommentRegular(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeParen(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeBracket(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeBrace(inner) => inner.kind_in(kinds),
@@ -51456,6 +51239,9 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ParametersElementsReceiver(inner) => inner.kind_in(kinds),
             Self::ParametersElementsReceiverGroup(inner) => inner.kind_in(kinds),
             Self::ErrorSentinel(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroType(inner) => inner.kind_in(kinds),
             Self::ClosureParameter(inner) => inner.kind_in(kinds),
@@ -51825,12 +51611,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::BlockCommentDocOuter(t) => t.render(w),
             AnyNode::BlockCommentDocInner(t) => t.render(w),
             AnyNode::BlockCommentRegular(t) => t.render(w),
-            AnyNode::TokenTreePatternParen(t) => t.render(w),
-            AnyNode::TokenTreePatternBracket(t) => t.render(w),
-            AnyNode::TokenTreePatternBrace(t) => t.render(w),
-            AnyNode::TokenTreeParen(t) => t.render(w),
-            AnyNode::TokenTreeBracket(t) => t.render(w),
-            AnyNode::TokenTreeBrace(t) => t.render(w),
             AnyNode::DelimTokenTreeParen(t) => t.render(w),
             AnyNode::DelimTokenTreeBracket(t) => t.render(w),
             AnyNode::DelimTokenTreeBrace(t) => t.render(w),
@@ -51876,6 +51656,9 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ParametersElementsReceiver(t) => t.render(w),
             AnyNode::ParametersElementsReceiverGroup(t) => t.render(w),
             AnyNode::ErrorSentinel(t) => t.render(w),
+            AnyNode::ParenTokenTreeMacro(t) => t.render(w),
+            AnyNode::BracketTokenTreeMacro(t) => t.render(w),
+            AnyNode::BraceTokenTreeMacro(t) => t.render(w),
             AnyNode::QualifiedIdentifier(t) => t.render(w),
             AnyNode::MacroType(t) => t.render(w),
             AnyNode::ClosureParameter(t) => t.render(w),
@@ -52246,12 +52029,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::BlockCommentDocOuter(inner) => inner.kind_in(kinds),
             Self::BlockCommentDocInner(inner) => inner.kind_in(kinds),
             Self::BlockCommentRegular(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreePatternBrace(inner) => inner.kind_in(kinds),
-            Self::TokenTreeParen(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBracket(inner) => inner.kind_in(kinds),
-            Self::TokenTreeBrace(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeParen(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeBracket(inner) => inner.kind_in(kinds),
             Self::DelimTokenTreeBrace(inner) => inner.kind_in(kinds),
@@ -52297,6 +52074,9 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ParametersElementsReceiver(inner) => inner.kind_in(kinds),
             Self::ParametersElementsReceiverGroup(inner) => inner.kind_in(kinds),
             Self::ErrorSentinel(inner) => inner.kind_in(kinds),
+            Self::ParenTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BracketTokenTreeMacro(inner) => inner.kind_in(kinds),
+            Self::BraceTokenTreeMacro(inner) => inner.kind_in(kinds),
             Self::QualifiedIdentifier(inner) => inner.kind_in(kinds),
             Self::MacroType(inner) => inner.kind_in(kinds),
             Self::ClosureParameter(inner) => inner.kind_in(kinds),
@@ -52666,12 +52446,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::BlockCommentDocOuter(t) => t.render(w),
             AnyNodeRecord::BlockCommentDocInner(t) => t.render(w),
             AnyNodeRecord::BlockCommentRegular(t) => t.render(w),
-            AnyNodeRecord::TokenTreePatternParen(t) => t.render(w),
-            AnyNodeRecord::TokenTreePatternBracket(t) => t.render(w),
-            AnyNodeRecord::TokenTreePatternBrace(t) => t.render(w),
-            AnyNodeRecord::TokenTreeParen(t) => t.render(w),
-            AnyNodeRecord::TokenTreeBracket(t) => t.render(w),
-            AnyNodeRecord::TokenTreeBrace(t) => t.render(w),
             AnyNodeRecord::DelimTokenTreeParen(t) => t.render(w),
             AnyNodeRecord::DelimTokenTreeBracket(t) => t.render(w),
             AnyNodeRecord::DelimTokenTreeBrace(t) => t.render(w),
@@ -52717,6 +52491,9 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ParametersElementsReceiver(t) => t.render(w),
             AnyNodeRecord::ParametersElementsReceiverGroup(t) => t.render(w),
             AnyNodeRecord::ErrorSentinel(t) => t.render(w),
+            AnyNodeRecord::ParenTokenTreeMacro(t) => t.render(w),
+            AnyNodeRecord::BracketTokenTreeMacro(t) => t.render(w),
+            AnyNodeRecord::BraceTokenTreeMacro(t) => t.render(w),
             AnyNodeRecord::QualifiedIdentifier(t) => t.render(w),
             AnyNodeRecord::MacroType(t) => t.render(w),
             AnyNodeRecord::ClosureParameter(t) => t.render(w),
@@ -52942,6 +52719,8 @@ const _: () = assert!(::core::mem::size_of::<BlockNode>() <= 256, "BlockNode is 
 const _: () = assert!(::core::mem::size_of::<BooleanLiteralEnum>() <= 256, "BooleanLiteralEnum is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BoundedTypeElementsNode>() <= 256, "BoundedTypeElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BoundedTypeNode>() <= 256, "BoundedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<BraceTokenTreeMacroNode>() <= 256, "BraceTokenTreeMacroNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<BracketTokenTreeMacroNode>() <= 256, "BracketTokenTreeMacroNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BracketedTypeNode>() <= 256, "BracketedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<BreakExpressionNode>() <= 256, "BreakExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CallExpressionNode>() <= 256, "CallExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -53070,6 +52849,7 @@ const _: () = assert!(::core::mem::size_of::<ParametersElementsNode>() <= 256, "
 const _: () = assert!(::core::mem::size_of::<ParametersElementsReceiverGroupNode>() <= 256, "ParametersElementsReceiverGroupNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParametersElementsReceiverNode>() <= 256, "ParametersElementsReceiverNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParametersNode>() <= 256, "ParametersNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<ParenTokenTreeMacroNode>() <= 256, "ParenTokenTreeMacroNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedExpressionNode>() <= 256, "ParenthesizedExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedPatternNode>() <= 256, "ParenthesizedPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedTraitBoundNode>() <= 256, "ParenthesizedTraitBoundNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -53128,12 +52908,6 @@ const _: () = assert!(::core::mem::size_of::<TokenKeywordsEnum>() <= 256, "Token
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionNode>() <= 256, "TokenRepetitionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternNode>() <= 256, "TokenRepetitionPatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternTextNode>() <= 256, "TokenRepetitionPatternTextNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreeBraceNode>() <= 256, "TokenTreeBraceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreeBracketNode>() <= 256, "TokenTreeBracketNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreeParenNode>() <= 256, "TokenTreeParenNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternBraceNode>() <= 256, "TokenTreePatternBraceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternBracketNode>() <= 256, "TokenTreePatternBracketNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternParenNode>() <= 256, "TokenTreePatternParenNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TokenTreePunctuationEnum>() <= 256, "TokenTreePunctuationEnum is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TraitBoundsNode>() <= 256, "TraitBoundsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TraitInterfaceDeclarationBodyNode>() <= 256, "TraitInterfaceDeclarationBodyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -53179,7 +52953,7 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, WherePredicateNode, TypeNode, ArrayTypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternOperatorNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, WherePredicateTypeBoundBoundedNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, ArrayTypeSemiNode, ArrayTypeListNode, TuplePatternElementsNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, UnsafeKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, WherePredicateNode, TypeNode, ArrayTypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokensNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, WherePredicateTypeBoundBoundedNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, ParenTokenTreeMacroTokensNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, ArrayTypeSemiNode, ArrayTypeListNode, TuplePatternElementsNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, ParenTokenTreeMacroNode, BracketTokenTreeMacroNode, BraceTokenTreeMacroNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, UnsafeKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeElementsNode>() == 48, "AbstractTypeElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -53297,6 +53071,10 @@ const _: () = assert!(::core::mem::size_of::<BoundedTypeElementsNode>() == 48, "
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BoundedTypeNode>() == 64, "BoundedTypeNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<BraceTokenTreeMacroNode>() == 40, "BraceTokenTreeMacroNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<BracketTokenTreeMacroNode>() == 40, "BracketTokenTreeMacroNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BracketedTypeNode>() == 96, "BracketedTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<BreakExpressionNode>() == 112, "BreakExpressionNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -53395,9 +53173,9 @@ const _: () = assert!(::core::mem::size_of::<DelimTokenTreeBracketNode>() == 40,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DelimTokenTreeNode>() == 48, "DelimTokenTreeNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<DelimTokenTreeParenDelimTokensNodeSlot>() == 208, "DelimTokenTreeParenDelimTokensNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DelimTokenTreeParenNode>() == 40, "DelimTokenTreeParenNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<DelimTokenTreeParenTokensNodeSlot>() == 208, "DelimTokenTreeParenTokensNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<DocCommentNode>() == 32, "DocCommentNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -53779,6 +53557,10 @@ const _: () = assert!(::core::mem::size_of::<ParametersElementsReceiverNode>() =
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParametersNode>() == 56, "ParametersNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ParenTokenTreeMacroNode>() == 40, "ParenTokenTreeMacroNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ParenTokenTreeMacroTokensNodeSlot>() == 208, "ParenTokenTreeMacroTokensNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParenthesizedExpressionNode>() == 56, "ParenthesizedExpressionNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ParenthesizedPatternNode>() == 56, "ParenthesizedPatternNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -53993,31 +53775,19 @@ const _: () = assert!(::core::mem::size_of::<TokenKeywordsEnum>() == 1, "TokenKe
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionNode>() == 120, "TokenRepetitionNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternNode>() == 120, "TokenRepetitionPatternNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternKleeneNodeSlot>() == 1, "TokenRepetitionPatternKleeneNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternOperatorNodeSlot>() == 1, "TokenRepetitionPatternOperatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternNode>() == 120, "TokenRepetitionPatternNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternTextNode>() == 32, "TokenRepetitionPatternTextNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternTokenPatternsNodeSlot>() == 208, "TokenRepetitionPatternTokenPatternsNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TokenRepetitionPatternTokensNodeSlot>() == 208, "TokenRepetitionPatternTokensNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenRepetitionTokensNodeSlot>() == 208, "TokenRepetitionTokensNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreeBraceNode>() == 40, "TokenTreeBraceNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreeBracketNode>() == 40, "TokenTreeBracketNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenTreeNode>() == 48, "TokenTreeNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreeParenNode>() == 40, "TokenTreeParenNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternBraceNode>() == 40, "TokenTreePatternBraceNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternBracketNode>() == 40, "TokenTreePatternBracketNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenTreePatternNode>() == 48, "TokenTreePatternNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TokenTreePatternParenNode>() == 40, "TokenTreePatternParenNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TokenTreePunctuationEnum>() == 1, "TokenTreePunctuationEnum is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

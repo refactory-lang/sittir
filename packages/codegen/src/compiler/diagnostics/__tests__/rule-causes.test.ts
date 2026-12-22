@@ -379,11 +379,18 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
 	});
 
-	it('is a mismatch when the witness names no read, its own kind, or a rule upstream does not declare', () => {
+	it('is silent when the witness names a kind upstream shows only by an alias', () => {
+		const aliased = { ...upstreamRules, subscript: seq({ type: 'ALIAS', content: str('i32'), named: true, value: 'primitive_type' }, str(']')) };
+		const read = (name: string) => diagnose({ ruleCauses: declared({ form, read: name }), enriched: enriched({ ruleNames }), upstreamRules: aliased });
+		expect(read('primitive_type')).toEqual([]);
+		expect(codesOf(read('primitive'))).toEqual(['rule-cause-mismatch:splat_type']);
+	});
+
+	it('is a mismatch when the witness names no read, its own kind, or a kind upstream does not show', () => {
 		for (const [read, message] of [
 			[undefined, 'names no kind upstream reads it as'],
 			['splat_type', "names 'splat_type', the witness kind"],
-			['absent', "upstream declares no rule 'absent'"]
+			['absent', "upstream shows no kind 'absent'"]
 		] as const) {
 			const ds = check(read === undefined ? { form } : { form, read });
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);

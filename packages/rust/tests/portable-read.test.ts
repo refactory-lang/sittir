@@ -39,9 +39,9 @@ describe('the portable read', () => {
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {
 		const source = 'macro_rules! m {($t:ty) => {$t}}\n';
-		expect(readFirst(source)).toMatchObject({ rules: [{ right: { tokens: [{ $path: 'identifier.metavariable', $value: 't' }] } }] });
-		expect(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never)).toBeDefined();
-		expect(String(runtime.engine.render(runtime.build({ $path: 'identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');
+		expect(readFirst(source)).toMatchObject({ rules: [{ transcriber: { tokens: [{ $path: 'macro.identifier.metavariable', $value: 't' }] } }] });
+		expect(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never)).toBeDefined();
+		expect(String(runtime.engine.render(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');
 		expect(roundTrip(source)).toBe(source);
 	});
 
@@ -264,7 +264,7 @@ describe('the portable read', () => {
 
 	it('reads a macro repetition\'s separator as its text, which the separator seat builds back', () => {
 		const source = 'macro_rules! m { ($($x:expr),*) => {}; }';
-		expect(readFirst(source)).toMatchObject({ rules: [{ left: { tokens: [{ $path: 'element.macro.token_repetition.pattern', separator: ',', operator: '*' }] } }] });
+		expect(readFirst(source)).toMatchObject({ rules: [{ matcher: { tokens: [{ $path: 'macro.repetition.zero_or_more', separator: ',' }] } }] });
 		expect(roundTrip(source)).toContain('($($x:expr),*)');
 	});
 

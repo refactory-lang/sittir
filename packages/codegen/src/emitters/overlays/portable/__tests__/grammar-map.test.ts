@@ -75,8 +75,8 @@ describe('emitGrammarMap, rust', () => {
 
 	it('overrides a slot holding a supertype with the paths its subtypes read as, never the supertype path no node reads as', () => {
 		const tokens = armsAt(map, 'attribute', 'tokens');
-		expect(tokens).toContain('V.Read<RustMap, "element.macro.token_tree.delimited.paren">');
-		expect(tokens).not.toContain('V.Read<RustMap, "element.macro.token_tree.delimited">');
+		expect(tokens).toContain('V.Read<RustMap, "macro.group.paren">');
+		expect(tokens).not.toContain('V.Read<RustMap, "macro.group">');
 	});
 
 	it('overrides only a path the grammar reads, and holds a family by the slots it holds', () => {

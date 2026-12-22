@@ -6,7 +6,7 @@ const set = (kinds: readonly string[]): ExactSet => ({ arms: [], kinds, unmapped
 
 describe("a slot's tails", () => {
 	it('gives each admitted path its shortest suffix no other admitted path ends with', () => {
-		expect(tailsOf(['identifier', 'identifier.metavariable'])).toEqual([['identifier.metavariable', 'metavariable']]);
+		expect(tailsOf(['identifier', 'identifier.qualified'])).toEqual([['identifier.qualified', 'qualified']]);
 		expect(tailsOf(['expression.binary.arithmetic.add', 'expression.assignment.compound.add'])).toEqual([
 			['expression.binary.arithmetic.add', 'arithmetic.add'],
 			['expression.assignment.compound.add', 'compound.add']
@@ -21,7 +21,7 @@ describe("a slot's tails", () => {
 	});
 
 	it('gives no tail to a path in a one-path slot, to a one-segment path, or to a path whose shorter suffix is another admitted path', () => {
-		expect(tailsOf(['identifier.metavariable'])).toEqual([]);
+		expect(tailsOf(['identifier.qualified'])).toEqual([]);
 		expect(tailsOf(['x', 'a.x'])).toEqual([]);
 	});
 

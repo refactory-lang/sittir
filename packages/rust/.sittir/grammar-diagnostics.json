@@ -1051,6 +1051,195 @@
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.one_or_more.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.one_or_more.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.one_or_more.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_more.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_more.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_more.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_one.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_one.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.repetition.zero_or_one.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.brace.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.brace.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.brace.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.bracket.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.bracket.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.bracket.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.paren.tokens: each of its kinds holds macro.token_tree.brace under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.paren.tokens: each of its kinds holds macro.token_tree.bracket under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "tokens",
+    "message": "macro.token_tree.paren.tokens: each of its kinds holds macro.token_tree.paren under a different narrowing, so no node of it fits every one, and it goes in as a structure only"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
     "slotName": "type",
     "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifierInExpressionPosition"
   },

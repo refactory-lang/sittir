@@ -22,7 +22,7 @@ export namespace Declaration {
 			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
 				readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
 				readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
-				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Identifier.Metavariable<G> | V.Declaration.TypeParameter.Any<G>>[];
+				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 			}
 			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> {
 				readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
@@ -35,7 +35,7 @@ export namespace Declaration {
 					| V.Literal.Any<G>
 					| V.Type.AnyWithExpression<G>
 				>;
-				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Identifier.Metavariable<G> | V.Declaration.TypeParameter.Any<G>>[];
+				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 			}
 		}
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {

@@ -321,21 +321,23 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 }
 
 export function buildMacroRule<
-	LeftSlot extends T.MacroRule.Config['left'],
-	RightSlot extends T.MacroRule.Config['right']
->(config: RefusingConfig<T.MacroRule.Config, { left: LeftSlot; right: RightSlot }>): T.MacroRule.Bound;
+	MatcherSlot extends T.MacroRule.Config['matcher'],
+	TranscriberSlot extends T.MacroRule.Config['transcriber']
+>(
+	config: RefusingConfig<T.MacroRule.Config, { matcher: MatcherSlot; transcriber: TranscriberSlot }>
+): T.MacroRule.Bound;
 export function buildMacroRule(config: T.MacroRule.Config): T.MacroRule.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroRule, [config]);
-	const _left = config.left;
-	const _right = config.right;
+	const _matcher = config.matcher;
+	const _transcriber = config.transcriber;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_rule', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'macro_rule', { matcher: _matcher, transcriber: _transcriber });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroRule as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.MacroRule as const, { _matcher, _transcriber });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRule as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeCell(arena, record, 2, _matcher);
+		storeCell(arena, record, 3, _transcriber);
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
@@ -343,55 +345,55 @@ export function buildMacroRule(config: T.MacroRule.Config): T.MacroRule.Bound {
 
 function buildMacroRule$patch(source: object, config: T.MacroRule.Config): T.MacroRule.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroRule, [config]);
-	const _left = config.left;
-	const _right = config.right;
+	const _matcher = config.matcher;
+	const _transcriber = config.transcriber;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_rule', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'macro_rule', { matcher: _matcher, transcriber: _transcriber });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroRule as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.MacroRule as const, { _matcher, _transcriber });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroRule as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'matcher', _matcher));
+		patchCell(arena, record, 3, carriedSlot(source, 'transcriber', _transcriber));
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
 }
 function buildMacroRule$set(
 	source: object,
-	...[slot, input]: ['left', Partial<T.MacroRule.Config>] | ['right', Partial<T.MacroRule.Config>]
+	...[slot, input]: ['matcher', Partial<T.MacroRule.Config>] | ['transcriber', Partial<T.MacroRule.Config>]
 ): T.MacroRule.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
-			case 'right':
+			case 'matcher':
+			case 'transcriber':
 				return buildMacroRule$patch(source, { ...(inputs.config as T.MacroRule.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'matcher': {
 			const config = input;
-			const _left = config.left;
+			const _matcher = config.matcher;
 			return setSlot(
 				source,
 				TSKindId.MacroRule as const,
 				'macro_rule',
 				0,
-				'left',
-				_left
+				'matcher',
+				_matcher
 			) as unknown as T.MacroRule.Bound;
 		}
-		case 'right': {
+		case 'transcriber': {
 			const config = input;
-			const _right = config.right;
+			const _transcriber = config.transcriber;
 			return setSlot(
 				source,
 				TSKindId.MacroRule as const,
 				'macro_rule',
 				1,
-				'right',
-				_right
+				'transcriber',
+				_transcriber
 			) as unknown as T.MacroRule.Bound;
 		}
 	}
@@ -399,13 +401,13 @@ function buildMacroRule$set(
 function withMacroRule(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'matcher':
 			return applySetter(args, (value: Admit<T.TokenTreePattern>) =>
-				rebuilt(node, handle, () => buildMacroRule$set(node, 'left', { left: value }))
+				rebuilt(node, handle, () => buildMacroRule$set(node, 'matcher', { matcher: value }))
 			);
-		case 'right':
+		case 'transcriber':
 			return applySetter(args, (value: Admit<T.TokenTree>) =>
-				rebuilt(node, handle, () => buildMacroRule$set(node, 'right', { right: value }))
+				rebuilt(node, handle, () => buildMacroRule$set(node, 'transcriber', { transcriber: value }))
 			);
 	}
 	throw new Error(`macro_rule has no $with.${setter}`);
@@ -507,35 +509,26 @@ function withTokenBindingPattern(node: object, setter: string, args: readonly un
 }
 
 export function buildTokenRepetitionPattern<
-	TokenPatternsSlot extends T.TokenRepetitionPattern.Config['tokenPatterns'],
+	TokensSlot extends T.TokenRepetitionPattern.Config['tokens'],
 	SeparatorSlot extends T.TokenRepetitionPattern.Config['separator']
 >(
-	config: RefusingConfig<
-		T.TokenRepetitionPattern.Config,
-		{ tokenPatterns: TokenPatternsSlot; separator: SeparatorSlot }
-	>
+	config: RefusingConfig<T.TokenRepetitionPattern.Config, { tokens: TokensSlot; separator: SeparatorSlot }>
 ): T.TokenRepetitionPattern.Bound;
 export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Config): T.TokenRepetitionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenRepetitionPattern, [config]);
-	const _token_patterns = listStorage<NonNullable<T.TokenRepetitionPattern['_token_patterns']>>(
-		config.tokenPatterns ?? []
-	);
+	const _tokens = listStorage<NonNullable<T.TokenRepetitionPattern['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition_pattern', {
-			tokenPatterns: _token_patterns,
-			separator: _separator,
-			operator: _operator
-		});
+		admitChildren(handle, 'token_repetition_pattern', { tokens: _tokens, separator: _separator, kleene: _kleene });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
+	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _tokens, _separator, _kleene });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetitionPattern as const);
-		storeList(arena, record, 2, _token_patterns);
+		storeList(arena, record, 2, _tokens);
 		storeCell(arena, record, 3, _separator);
-		storeCell(arena, record, 4, _operator);
+		storeCell(arena, record, 4, _kleene);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -546,25 +539,19 @@ function buildTokenRepetitionPattern$patch(
 	config: T.TokenRepetitionPattern.Config
 ): T.TokenRepetitionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TokenRepetitionPattern, [config]);
-	const _token_patterns = listStorage<NonNullable<T.TokenRepetitionPattern['_token_patterns']>>(
-		config.tokenPatterns ?? []
-	);
+	const _tokens = listStorage<NonNullable<T.TokenRepetitionPattern['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition_pattern', {
-			tokenPatterns: _token_patterns,
-			separator: _separator,
-			operator: _operator
-		});
+		admitChildren(handle, 'token_repetition_pattern', { tokens: _tokens, separator: _separator, kleene: _kleene });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
+	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _tokens, _separator, _kleene });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenRepetitionPattern as const);
-		patchList(arena, record, 2, _token_patterns);
+		patchList(arena, record, 2, _tokens);
 		patchCell(arena, record, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'kleene', _kleene));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -572,16 +559,16 @@ function buildTokenRepetitionPattern$patch(
 function buildTokenRepetitionPattern$set(
 	source: object,
 	...[slot, input]:
-		| ['tokenPatterns', Partial<T.TokenRepetitionPattern.Config>]
+		| ['tokens', Partial<T.TokenRepetitionPattern.Config>]
 		| ['separator', Partial<T.TokenRepetitionPattern.Config>]
-		| ['operator', Partial<T.TokenRepetitionPattern.Config>]
+		| ['kleene', Partial<T.TokenRepetitionPattern.Config>]
 ): T.TokenRepetitionPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'tokenPatterns':
+			case 'tokens':
 			case 'separator':
-			case 'operator':
+			case 'kleene':
 				return buildTokenRepetitionPattern$patch(source, {
 					...(inputs.config as T.TokenRepetitionPattern.Config),
 					...input
@@ -589,18 +576,16 @@ function buildTokenRepetitionPattern$set(
 		}
 	}
 	switch (slot) {
-		case 'tokenPatterns': {
+		case 'tokens': {
 			const config = input;
-			const _token_patterns = listStorage<NonNullable<T.TokenRepetitionPattern['_token_patterns']>>(
-				config.tokenPatterns ?? []
-			);
+			const _tokens = listStorage<NonNullable<T.TokenRepetitionPattern['_tokens']>>(config.tokens ?? []);
 			return setSlot(
 				source,
 				TSKindId.TokenRepetitionPattern as const,
 				'token_repetition_pattern',
 				0,
-				'tokenPatterns',
-				_token_patterns
+				'tokens',
+				_tokens
 			) as unknown as T.TokenRepetitionPattern.Bound;
 		}
 		case 'separator': {
@@ -615,16 +600,16 @@ function buildTokenRepetitionPattern$set(
 				_separator
 			) as unknown as T.TokenRepetitionPattern.Bound;
 		}
-		case 'operator': {
+		case 'kleene': {
 			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_operator']>>(config.operator);
+			const _kleene = kindIdStorage<NonNullable<T.TokenRepetitionPattern['_kleene']>>(config.kleene);
 			return setSlot(
 				source,
 				TSKindId.TokenRepetitionPattern as const,
 				'token_repetition_pattern',
 				2,
-				'operator',
-				_operator
+				'kleene',
+				_kleene
 			) as unknown as T.TokenRepetitionPattern.Bound;
 		}
 	}
@@ -632,7 +617,7 @@ function buildTokenRepetitionPattern$set(
 function withTokenRepetitionPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'tokenPatterns':
+		case 'tokens':
 			return applySetter(
 				args,
 				(
@@ -645,18 +630,15 @@ function withTokenRepetitionPattern(node: object, setter: string, args: readonly
 							| T.NonSpecialToken
 						)[]
 					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildTokenRepetitionPattern$set(node, 'tokenPatterns', { tokenPatterns: restItems(values) })
-					)
+				) => rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'tokens', { tokens: restItems(values) }))
 			);
 		case 'separator':
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'separator', { separator: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'operator', { operator: value }))
+		case 'kleene':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetitionPattern.Config>['kleene']>) =>
+				rebuilt(node, handle, () => buildTokenRepetitionPattern$set(node, 'kleene', { kleene: value }))
 			);
 	}
 	throw new Error(`token_repetition_pattern has no $with.${setter}`);
@@ -715,17 +697,17 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	currentHandle()?.admit?.(TSKindId.TokenRepetition, [config]);
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, operator: _operator });
+		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, kleene: _kleene });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
+	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _kleene });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetition as const);
 		storeList(arena, record, 2, _tokens);
 		storeCell(arena, record, 3, _separator);
-		storeCell(arena, record, 4, _operator);
+		storeCell(arena, record, 4, _kleene);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -735,17 +717,17 @@ function buildTokenRepetition$patch(source: object, config: T.TokenRepetition.Co
 	currentHandle()?.admit?.(TSKindId.TokenRepetition, [config]);
 	const _tokens = listStorage<NonNullable<T.TokenRepetition['_tokens']>>(config.tokens ?? []);
 	const _separator = config.separator;
-	const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
+	const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, operator: _operator });
+		admitChildren(handle, 'token_repetition', { tokens: _tokens, separator: _separator, kleene: _kleene });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
+	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _kleene });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenRepetition as const);
 		patchList(arena, record, 2, _tokens);
 		patchCell(arena, record, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'kleene', _kleene));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -755,14 +737,14 @@ function buildTokenRepetition$set(
 	...[slot, input]:
 		| ['tokens', Partial<T.TokenRepetition.Config>]
 		| ['separator', Partial<T.TokenRepetition.Config>]
-		| ['operator', Partial<T.TokenRepetition.Config>]
+		| ['kleene', Partial<T.TokenRepetition.Config>]
 ): T.TokenRepetition.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'tokens':
 			case 'separator':
-			case 'operator':
+			case 'kleene':
 				return buildTokenRepetition$patch(source, { ...(inputs.config as T.TokenRepetition.Config), ...input });
 		}
 	}
@@ -791,16 +773,16 @@ function buildTokenRepetition$set(
 				_separator
 			) as unknown as T.TokenRepetition.Bound;
 		}
-		case 'operator': {
+		case 'kleene': {
 			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.TokenRepetition['_operator']>>(config.operator);
+			const _kleene = kindIdStorage<NonNullable<T.TokenRepetition['_kleene']>>(config.kleene);
 			return setSlot(
 				source,
 				TSKindId.TokenRepetition as const,
 				'token_repetition',
 				2,
-				'operator',
-				_operator
+				'kleene',
+				_kleene
 			) as unknown as T.TokenRepetition.Bound;
 		}
 	}
@@ -818,9 +800,9 @@ function withTokenRepetition(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (value?: Admit<T.TokenRepetitionPatternText>) =>
 				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'separator', { separator: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'operator', { operator: value }))
+		case 'kleene':
+			return applySetter(args, (value: Admit<NonNullable<T.TokenRepetition.Config>['kleene']>) =>
+				rebuilt(node, handle, () => buildTokenRepetition$set(node, 'kleene', { kleene: value }))
 			);
 	}
 	throw new Error(`token_repetition has no $with.${setter}`);
@@ -24290,405 +24272,6 @@ function leafBlockCommentRegular(
 	return node;
 }
 
-export function buildTokenTreePatternParen(): T.EmptyTokenTreePatternParen;
-export function buildTokenTreePatternParen<
-	A extends Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
->(...children: A & RefuseUndeclared<A>): T.TokenTreePatternParen.Bound;
-export function buildTokenTreePatternParen<
-	V extends ListItems<
-		Admit<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-		>
-	>
->(children: V & RefuseUndeclared<V>): T.TokenTreePatternParen.Bound;
-export function buildTokenTreePatternParen(...args: unknown[]): T.TokenTreePatternParen.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternParen, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternParen.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_paren', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternParen as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreePatternParen as const);
-		storeList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternParen.Bound;
-	});
-}
-
-function buildTokenTreePatternParen$patch(source: object, ...args: unknown[]): T.TokenTreePatternParen.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternParen, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternParen.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_paren', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternParen as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreePatternParen as const);
-		patchList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternParen.Bound;
-	});
-}
-function withTokenTreePatternParen(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(
-				args,
-				(
-					...vs: Admit<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-					>[]
-				) => rebuilt(node, handle, () => buildTokenTreePatternParen$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_pattern_paren has no $with.${setter}`);
-}
-
-export function buildTokenTreePatternBracket(): T.EmptyTokenTreePatternBracket;
-export function buildTokenTreePatternBracket<
-	A extends Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
->(...children: A & RefuseUndeclared<A>): T.TokenTreePatternBracket.Bound;
-export function buildTokenTreePatternBracket<
-	V extends ListItems<
-		Admit<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-		>
-	>
->(children: V & RefuseUndeclared<V>): T.TokenTreePatternBracket.Bound;
-export function buildTokenTreePatternBracket(...args: unknown[]): T.TokenTreePatternBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBracket, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBracket.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_bracket', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternBracket as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreePatternBracket as const);
-		storeList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternBracket.Bound;
-	});
-}
-
-function buildTokenTreePatternBracket$patch(source: object, ...args: unknown[]): T.TokenTreePatternBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBracket, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBracket.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_bracket', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternBracket as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreePatternBracket as const);
-		patchList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternBracket.Bound;
-	});
-}
-function withTokenTreePatternBracket(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(
-				args,
-				(
-					...vs: Admit<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-					>[]
-				) => rebuilt(node, handle, () => buildTokenTreePatternBracket$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_pattern_bracket has no $with.${setter}`);
-}
-
-export function buildTokenTreePatternBrace(): T.EmptyTokenTreePatternBrace;
-export function buildTokenTreePatternBrace<
-	A extends Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>
->(...children: A & RefuseUndeclared<A>): T.TokenTreePatternBrace.Bound;
-export function buildTokenTreePatternBrace<
-	V extends ListItems<
-		Admit<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-		>
-	>
->(children: V & RefuseUndeclared<V>): T.TokenTreePatternBrace.Bound;
-export function buildTokenTreePatternBrace(...args: unknown[]): T.TokenTreePatternBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBrace, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBrace.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_brace', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternBrace as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreePatternBrace as const);
-		storeList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternBrace.Bound;
-	});
-}
-
-function buildTokenTreePatternBrace$patch(source: object, ...args: unknown[]): T.TokenTreePatternBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBrace, children);
-	const _token_patterns = rejectBareText(
-		children,
-		'TokenTreePatternBrace.tokenPatterns',
-		'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_pattern_brace', { tokenPatterns: _token_patterns });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreePatternBrace as const, { _token_patterns });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreePatternBrace as const);
-		patchList(arena, record, 2, _token_patterns);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreePatternBrace.Bound;
-	});
-}
-function withTokenTreePatternBrace(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(
-				args,
-				(
-					...vs: Admit<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-					>[]
-				) => rebuilt(node, handle, () => buildTokenTreePatternBrace$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_pattern_brace has no $with.${setter}`);
-}
-
-export function buildTokenTreeParen(): T.EmptyTokenTreeParen;
-export function buildTokenTreeParen<
-	A extends Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
->(...children: A & RefuseUndeclared<A>): T.TokenTreeParen.Bound;
-export function buildTokenTreeParen<
-	V extends ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>
->(children: V & RefuseUndeclared<V>): T.TokenTreeParen.Bound;
-export function buildTokenTreeParen(...args: unknown[]): T.TokenTreeParen.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeParen, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeParen.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_paren', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeParen as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreeParen as const);
-		storeList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeParen.Bound;
-	});
-}
-
-function buildTokenTreeParen$patch(source: object, ...args: unknown[]): T.TokenTreeParen.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeParen, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeParen.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_paren', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeParen as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreeParen as const);
-		patchList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeParen.Bound;
-	});
-}
-function withTokenTreeParen(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...vs: Admit<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>[]) =>
-				rebuilt(node, handle, () => buildTokenTreeParen$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_paren has no $with.${setter}`);
-}
-
-export function buildTokenTreeBracket(): T.EmptyTokenTreeBracket;
-export function buildTokenTreeBracket<
-	A extends Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
->(...children: A & RefuseUndeclared<A>): T.TokenTreeBracket.Bound;
-export function buildTokenTreeBracket<
-	V extends ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>
->(children: V & RefuseUndeclared<V>): T.TokenTreeBracket.Bound;
-export function buildTokenTreeBracket(...args: unknown[]): T.TokenTreeBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeBracket, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBracket.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_bracket', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeBracket as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreeBracket as const);
-		storeList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeBracket.Bound;
-	});
-}
-
-function buildTokenTreeBracket$patch(source: object, ...args: unknown[]): T.TokenTreeBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeBracket, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBracket.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_bracket', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeBracket as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreeBracket as const);
-		patchList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeBracket.Bound;
-	});
-}
-function withTokenTreeBracket(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...vs: Admit<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>[]) =>
-				rebuilt(node, handle, () => buildTokenTreeBracket$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_bracket has no $with.${setter}`);
-}
-
-export function buildTokenTreeBrace(): T.EmptyTokenTreeBrace;
-export function buildTokenTreeBrace<
-	A extends Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>
->(...children: A & RefuseUndeclared<A>): T.TokenTreeBrace.Bound;
-export function buildTokenTreeBrace<
-	V extends ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>
->(children: V & RefuseUndeclared<V>): T.TokenTreeBrace.Bound;
-export function buildTokenTreeBrace(...args: unknown[]): T.TokenTreeBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeBrace, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBrace.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_brace', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeBrace as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TokenTreeBrace as const);
-		storeList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeBrace.Bound;
-	});
-}
-
-function buildTokenTreeBrace$patch(source: object, ...args: unknown[]): T.TokenTreeBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
-		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.TokenTreeBrace, children);
-	const _tokens = rejectBareText(
-		children,
-		'TokenTreeBrace.tokens',
-		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken'
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'token_tree_brace', { tokens: _tokens });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TokenTreeBrace as const, { _tokens });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TokenTreeBrace as const);
-		patchList(arena, record, 2, _tokens);
-		const node = arena.view(record);
-		return node as unknown as T.TokenTreeBrace.Bound;
-	});
-}
-function withTokenTreeBrace(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...vs: Admit<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>[]) =>
-				rebuilt(node, handle, () => buildTokenTreeBrace$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`token_tree_brace has no $with.${setter}`);
-}
-
 export function buildDelimTokenTreeParen(): T.EmptyDelimTokenTreeParen;
 export function buildDelimTokenTreeParen<A extends Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>>(
 	...children: A & RefuseUndeclared<A>
@@ -24699,18 +24282,14 @@ export function buildDelimTokenTreeParen<
 export function buildDelimTokenTreeParen(...args: unknown[]): T.DelimTokenTreeParen.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeParen.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeParen.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_paren', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_paren', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeParen as const);
-		storeList(arena, record, 2, _delim_tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeParen.Bound;
 	});
@@ -24719,18 +24298,14 @@ export function buildDelimTokenTreeParen(...args: unknown[]): T.DelimTokenTreePa
 function buildDelimTokenTreeParen$patch(source: object, ...args: unknown[]): T.DelimTokenTreeParen.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeParen.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeParen.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_paren', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_paren', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DelimTokenTreeParen as const);
-		patchList(arena, record, 2, _delim_tokens);
+		patchList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeParen.Bound;
 	});
@@ -24738,7 +24313,7 @@ function buildDelimTokenTreeParen$patch(source: object, ...args: unknown[]): T.D
 function withDelimTokenTreeParen(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'delimTokens':
+		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
 				rebuilt(node, handle, () => buildDelimTokenTreeParen$patch(node, ...restItems(vs)))
 			);
@@ -24756,18 +24331,14 @@ export function buildDelimTokenTreeBracket<
 export function buildDelimTokenTreeBracket(...args: unknown[]): T.DelimTokenTreeBracket.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBracket.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBracket.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_bracket', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_bracket', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBracket as const);
-		storeList(arena, record, 2, _delim_tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBracket.Bound;
 	});
@@ -24776,18 +24347,14 @@ export function buildDelimTokenTreeBracket(...args: unknown[]): T.DelimTokenTree
 function buildDelimTokenTreeBracket$patch(source: object, ...args: unknown[]): T.DelimTokenTreeBracket.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBracket.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBracket.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_bracket', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_bracket', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DelimTokenTreeBracket as const);
-		patchList(arena, record, 2, _delim_tokens);
+		patchList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBracket.Bound;
 	});
@@ -24795,7 +24362,7 @@ function buildDelimTokenTreeBracket$patch(source: object, ...args: unknown[]): T
 function withDelimTokenTreeBracket(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'delimTokens':
+		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
 				rebuilt(node, handle, () => buildDelimTokenTreeBracket$patch(node, ...restItems(vs)))
 			);
@@ -24813,18 +24380,14 @@ export function buildDelimTokenTreeBrace<
 export function buildDelimTokenTreeBrace(...args: unknown[]): T.DelimTokenTreeBrace.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBrace.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBrace.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_brace', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_brace', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBrace as const);
-		storeList(arena, record, 2, _delim_tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBrace.Bound;
 	});
@@ -24833,18 +24396,14 @@ export function buildDelimTokenTreeBrace(...args: unknown[]): T.DelimTokenTreeBr
 function buildDelimTokenTreeBrace$patch(source: object, ...args: unknown[]): T.DelimTokenTreeBrace.Bound {
 	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, children);
-	const _delim_tokens = rejectBareText(
-		children,
-		'DelimTokenTreeBrace.delimTokens',
-		'a built NonSpecialToken / DelimTokenTree'
-	);
+	const _tokens = rejectBareText(children, 'DelimTokenTreeBrace.tokens', 'a built NonSpecialToken / DelimTokenTree');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_brace', { delimTokens: _delim_tokens });
+	if (handle !== undefined) admitChildren(handle, 'delim_token_tree_brace', { tokens: _tokens });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _delim_tokens });
+	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DelimTokenTreeBrace as const);
-		patchList(arena, record, 2, _delim_tokens);
+		patchList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBrace.Bound;
 	});
@@ -24852,7 +24411,7 @@ function buildDelimTokenTreeBrace$patch(source: object, ...args: unknown[]): T.D
 function withDelimTokenTreeBrace(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'delimTokens':
+		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
 				rebuilt(node, handle, () => buildDelimTokenTreeBrace$patch(node, ...restItems(vs)))
 			);
@@ -29862,6 +29421,366 @@ function leafErrorSentinel(
 	return node;
 }
 
+export function buildParenTokenTreeMacro(): T.EmptyParenTokenTreeMacro;
+export function buildParenTokenTreeMacro<
+	A extends Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+>(
+	...children: A & RefuseUndeclared<A>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.ParenTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildParenTokenTreeMacro<
+	V extends ListItems<
+		Admit<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[]
+		>
+	>
+>(
+	children: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.ParenTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
+export function buildParenTokenTreeMacro(...args: unknown[]): T.ParenTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.ParenTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'ParenTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'paren_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ParenTokenTreeMacro as const);
+		storeList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.ParenTokenTreeMacro.Bound;
+	});
+}
+
+function buildParenTokenTreeMacro$patch(source: object, ...args: unknown[]): T.ParenTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.ParenTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'ParenTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'paren_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ParenTokenTreeMacro as const);
+		patchList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.ParenTokenTreeMacro.Bound;
+	});
+}
+function withParenTokenTreeMacro(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'tokens':
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					>[]
+				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`paren_token_tree_macro has no $with.${setter}`);
+}
+
+export function buildBracketTokenTreeMacro(): T.EmptyBracketTokenTreeMacro;
+export function buildBracketTokenTreeMacro<
+	A extends Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+>(
+	...children: A & RefuseUndeclared<A>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BracketTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBracketTokenTreeMacro<
+	V extends ListItems<
+		Admit<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[]
+		>
+	>
+>(
+	children: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BracketTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBracketTokenTreeMacro(...args: unknown[]): T.BracketTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.BracketTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'BracketTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'bracket_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.BracketTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.BracketTokenTreeMacro as const);
+		storeList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.BracketTokenTreeMacro.Bound;
+	});
+}
+
+function buildBracketTokenTreeMacro$patch(source: object, ...args: unknown[]): T.BracketTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.BracketTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'BracketTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'bracket_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.BracketTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.BracketTokenTreeMacro as const);
+		patchList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.BracketTokenTreeMacro.Bound;
+	});
+}
+function withBracketTokenTreeMacro(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'tokens':
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					>[]
+				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`bracket_token_tree_macro has no $with.${setter}`);
+}
+
+export function buildBraceTokenTreeMacro(): T.EmptyBraceTokenTreeMacro;
+export function buildBraceTokenTreeMacro<
+	A extends Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>
+>(
+	...children: A & RefuseUndeclared<A>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BraceTokenTreeMacro; readonly tokens: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBraceTokenTreeMacro<
+	V extends ListItems<
+		Admit<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[]
+		>
+	>
+>(
+	children: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BraceTokenTreeMacro; readonly tokens: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBraceTokenTreeMacro(...args: unknown[]): T.BraceTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.BraceTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'BraceTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'brace_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.BraceTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.BraceTokenTreeMacro as const);
+		storeList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.BraceTokenTreeMacro.Bound;
+	});
+}
+
+function buildBraceTokenTreeMacro$patch(source: object, ...args: unknown[]): T.BraceTokenTreeMacro.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		)[]
+	>;
+	currentHandle()?.admit?.(TSKindId.BraceTokenTreeMacro, children);
+	const _tokens = rejectBareText(
+		children,
+		'BraceTokenTreeMacro.tokens',
+		'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern'
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'brace_token_tree_macro', { tokens: _tokens });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.BraceTokenTreeMacro as const, { _tokens });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.BraceTokenTreeMacro as const);
+		patchList(arena, record, 2, _tokens);
+		const node = arena.view(record);
+		return node as unknown as T.BraceTokenTreeMacro.Bound;
+	});
+}
+function withBraceTokenTreeMacro(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'tokens':
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					>[]
+				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`brace_token_tree_macro has no $with.${setter}`);
+}
+
 export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
 
 export function buildQualifiedIdentifier<
@@ -31543,12 +31462,6 @@ export type FluentKindMap = {
 	block_comment_doc_outer: T.BlockCommentDocOuter.Bound;
 	block_comment_doc_inner: T.BlockCommentDocInner.Bound;
 	block_comment_regular: T.BlockCommentRegular;
-	token_tree_pattern_paren: T.TokenTreePatternParen.Bound;
-	token_tree_pattern_bracket: T.TokenTreePatternBracket.Bound;
-	token_tree_pattern_brace: T.TokenTreePatternBrace.Bound;
-	token_tree_paren: T.TokenTreeParen.Bound;
-	token_tree_bracket: T.TokenTreeBracket.Bound;
-	token_tree_brace: T.TokenTreeBrace.Bound;
 	delim_token_tree_paren: T.DelimTokenTreeParen.Bound;
 	delim_token_tree_bracket: T.DelimTokenTreeBracket.Bound;
 	delim_token_tree_brace: T.DelimTokenTreeBrace.Bound;
@@ -31605,6 +31518,9 @@ export type FluentKindMap = {
 	parameters_elements_receiver: T.ParametersElementsReceiver.Bound;
 	parameters_elements_receiver_group: T.ParametersElementsReceiverGroup.Bound;
 	_error_sentinel: T.ErrorSentinel;
+	paren_token_tree_macro: T.ParenTokenTreeMacro.Bound;
+	bracket_token_tree_macro: T.BracketTokenTreeMacro.Bound;
+	brace_token_tree_macro: T.BraceTokenTreeMacro.Bound;
 	self_module: T.SelfModule;
 	qualified_identifier: T.QualifiedIdentifier.Bound;
 	crate_visibility_modifier: T.CrateVisibilityModifier;
@@ -31823,12 +31739,6 @@ export const _factoryMap = {
 	block_comment_doc_outer: buildBlockCommentDocOuter,
 	block_comment_doc_inner: buildBlockCommentDocInner,
 	block_comment_regular: buildBlockCommentRegular,
-	token_tree_pattern_paren: buildTokenTreePatternParen,
-	token_tree_pattern_bracket: buildTokenTreePatternBracket,
-	token_tree_pattern_brace: buildTokenTreePatternBrace,
-	token_tree_paren: buildTokenTreeParen,
-	token_tree_bracket: buildTokenTreeBracket,
-	token_tree_brace: buildTokenTreeBrace,
 	delim_token_tree_paren: buildDelimTokenTreeParen,
 	delim_token_tree_bracket: buildDelimTokenTreeBracket,
 	delim_token_tree_brace: buildDelimTokenTreeBrace,
@@ -31885,6 +31795,9 @@ export const _factoryMap = {
 	parameters_elements_receiver: buildParametersElementsReceiver,
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
+	paren_token_tree_macro: buildParenTokenTreeMacro,
+	bracket_token_tree_macro: buildBracketTokenTreeMacro,
+	brace_token_tree_macro: buildBraceTokenTreeMacro,
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
@@ -32090,12 +32003,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		404: withLineCommentDocInner,
 		405: withBlockCommentDocOuter,
 		406: withBlockCommentDocInner,
-		408: withTokenTreePatternParen,
-		409: withTokenTreePatternBracket,
-		410: withTokenTreePatternBrace,
-		411: withTokenTreeParen,
-		412: withTokenTreeBracket,
-		413: withTokenTreeBrace,
+		408: withParenTokenTreeMacro,
+		409: withBracketTokenTreeMacro,
+		410: withBraceTokenTreeMacro,
 		414: withDelimTokenTreeParen,
 		415: withDelimTokenTreeBracket,
 		416: withDelimTokenTreeBrace,
@@ -32335,9 +32245,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		408: 3,
 		409: 3,
 		410: 3,
-		411: 3,
-		412: 3,
-		413: 3,
 		414: 3,
 		415: 3,
 		416: 3,
@@ -32577,9 +32484,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		408: 2,
 		409: 2,
 		410: 2,
-		411: 2,
-		412: 2,
-		413: 2,
 		414: 2,
 		415: 2,
 		416: 2,
@@ -32678,22 +32582,22 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		179: [[2, false, '_content']],
 		181: [
-			[2, false, '_left'],
-			[3, false, '_right']
+			[2, false, '_matcher'],
+			[3, false, '_transcriber']
 		],
 		184: [
 			[2, false, '_name'],
 			[3, false, '_fragment']
 		],
 		185: [
-			[2, true, '_token_patterns'],
+			[2, true, '_tokens'],
 			[3, false, '_separator'],
-			[4, false, '_operator']
+			[4, false, '_kleene']
 		],
 		188: [
 			[2, true, '_tokens'],
 			[3, false, '_separator'],
-			[4, false, '_operator']
+			[4, false, '_kleene']
 		],
 		189: [[2, false, '_content']],
 		190: [[2, false, '_attribute']],
@@ -33245,15 +33149,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		404: [[2, false, '_doc']],
 		405: [[2, false, '_doc']],
 		406: [[2, false, '_doc']],
-		408: [[2, true, '_token_patterns']],
-		409: [[2, true, '_token_patterns']],
-		410: [[2, true, '_token_patterns']],
-		411: [[2, true, '_tokens']],
-		412: [[2, true, '_tokens']],
-		413: [[2, true, '_tokens']],
-		414: [[2, true, '_delim_tokens']],
-		415: [[2, true, '_delim_tokens']],
-		416: [[2, true, '_delim_tokens']],
+		408: [[2, true, '_tokens']],
+		409: [[2, true, '_tokens']],
+		410: [[2, true, '_tokens']],
+		414: [[2, true, '_tokens']],
+		415: [[2, true, '_tokens']],
+		416: [[2, true, '_tokens']],
 		417: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],

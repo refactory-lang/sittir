@@ -54,7 +54,13 @@ export { TSKindId } from './kinds.js';
 import type {
 	ScopedIdentifier,
 	ScopedTypeIdentifierInExpressionPosition,
-	ScopedTypeIdentifier
+	ScopedTypeIdentifier,
+	TokenTreePatternParen,
+	TokenTreePatternBracket,
+	TokenTreePatternBrace,
+	TokenTreeParen,
+	TokenTreeBracket,
+	TokenTreeBrace
 } from './types-internal.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
@@ -734,9 +740,9 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[405, 'block_comment_doc_outer'],
 	[406, 'block_comment_doc_inner'],
 	[407, 'block_comment_regular'],
-	[408, 'token_tree_pattern_paren'],
-	[409, 'token_tree_pattern_bracket'],
-	[410, 'token_tree_pattern_brace'],
+	[408, 'paren_token_tree_macro'],
+	[409, 'bracket_token_tree_macro'],
+	[410, 'brace_token_tree_macro'],
 	[411, 'token_tree_paren'],
 	[412, 'token_tree_bracket'],
 	[413, 'token_tree_brace'],
@@ -1232,12 +1238,12 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[405, 'block_comment_doc_outer'],
 	[406, 'block_comment_doc_inner'],
 	[407, 'block_comment_regular'],
-	[408, 'token_tree_pattern_paren'],
-	[409, 'token_tree_pattern_bracket'],
-	[410, 'token_tree_pattern_brace'],
-	[411, 'token_tree_paren'],
-	[412, 'token_tree_bracket'],
-	[413, 'token_tree_brace'],
+	[408, 'paren_token_tree_macro'],
+	[409, 'bracket_token_tree_macro'],
+	[410, 'brace_token_tree_macro'],
+	[411, 'paren_token_tree_macro'],
+	[412, 'bracket_token_tree_macro'],
+	[413, 'brace_token_tree_macro'],
 	[414, 'delim_token_tree_paren'],
 	[415, 'delim_token_tree_bracket'],
 	[416, 'delim_token_tree_brace'],
@@ -2139,12 +2145,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.BlockCommentDocInner;
 		case 'block_comment_regular':
 			return TSKindId.BlockCommentRegular;
-		case 'token_tree_pattern_paren':
-			return TSKindId.TokenTreePatternParen;
-		case 'token_tree_pattern_bracket':
-			return TSKindId.TokenTreePatternBracket;
-		case 'token_tree_pattern_brace':
-			return TSKindId.TokenTreePatternBrace;
+		case 'paren_token_tree_macro':
+			return TSKindId.ParenTokenTreeMacro;
+		case 'bracket_token_tree_macro':
+			return TSKindId.BracketTokenTreeMacro;
+		case 'brace_token_tree_macro':
+			return TSKindId.BraceTokenTreeMacro;
 		case 'token_tree_paren':
 			return TSKindId.TokenTreeParen;
 		case 'token_tree_bracket':
@@ -2650,15 +2656,15 @@ export enum TokenPatternKind {
 }
 
 export enum TokenTreePatternKind {
-	TokenTreePatternParen = 'token_tree_pattern_paren',
-	TokenTreePatternBracket = 'token_tree_pattern_bracket',
-	TokenTreePatternBrace = 'token_tree_pattern_brace'
+	ParenTokenTreeMacro = 'paren_token_tree_macro',
+	BracketTokenTreeMacro = 'bracket_token_tree_macro',
+	BraceTokenTreeMacro = 'brace_token_tree_macro'
 }
 
 export enum TokenTreeKind {
-	TokenTreeParen = 'token_tree_paren',
-	TokenTreeBracket = 'token_tree_bracket',
-	TokenTreeBrace = 'token_tree_brace'
+	ParenTokenTreeMacro = 'paren_token_tree_macro',
+	BracketTokenTreeMacro = 'bracket_token_tree_macro',
+	BraceTokenTreeMacro = 'brace_token_tree_macro'
 }
 
 export enum ModItemKind {
@@ -3054,18 +3060,18 @@ export interface ExpressionStatement {
 
 export interface MacroRule {
 	readonly $type: TSKindId.MacroRule;
-	readonly _left: TokenTreePattern;
-	readonly _right: TokenTree;
+	readonly _matcher: TokenTreePattern;
+	readonly _transcriber: TokenTree;
 	readonly __slotNames__?: {
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _matcher: 'matcher';
+		readonly _transcriber: 'transcriber';
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<T.TokenTreePattern>;
-		readonly right: SlotHint<T.TokenTree>;
+		readonly matcher: SlotHint<T.TokenTreePattern>;
+		readonly transcriber: SlotHint<T.TokenTree>;
 	};
-	readonly left: () => TokenTreePattern;
-	readonly right: () => TokenTree;
+	readonly matcher: () => TokenTreePattern;
+	readonly transcriber: () => TokenTree;
 }
 
 export interface TokenBindingPattern {
@@ -3150,7 +3156,7 @@ export interface TokenBindingPattern {
 
 export interface TokenRepetitionPattern {
 	readonly $type: TSKindId.TokenRepetitionPattern;
-	readonly _token_patterns: readonly (
+	readonly _tokens: readonly (
 		| TokenTreePattern
 		| TokenRepetitionPattern
 		| TokenBindingPattern
@@ -3158,25 +3164,25 @@ export interface TokenRepetitionPattern {
 		| NonSpecialToken
 	)[];
 	readonly _separator?: TokenRepetitionPatternText;
-	readonly _operator: TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
+	readonly _kleene: TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
 	readonly __slotNames__?: {
-		readonly _token_patterns: 'tokenPatterns';
+		readonly _tokens: 'tokens';
 		readonly _separator: 'separator';
-		readonly _operator: 'operator';
+		readonly _kleene: 'kleene';
 	};
 	readonly __inputHints__?: {
-		readonly operator: KindEnum<'+' | '*' | '?', TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>;
+		readonly kleene: KindEnum<'+' | '*' | '?', TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>;
 	};
 	readonly __slotHints__?: {
-		readonly tokenPatterns: SlotHint<
+		readonly tokens: SlotHint<
 			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[],
 			true,
 			true
 		>;
 		readonly separator: SlotHint<T.TokenRepetitionPatternText, true>;
-		readonly operator: SlotHint<NonNullable<T.TokenRepetitionPattern.Config>['operator']>;
+		readonly kleene: SlotHint<NonNullable<T.TokenRepetitionPattern.Config>['kleene']>;
 	};
-	readonly tokenPatterns: () => readonly (
+	readonly tokens: () => readonly (
 		| TokenTreePattern
 		| TokenRepetitionPattern
 		| TokenBindingPattern
@@ -3184,30 +3190,30 @@ export interface TokenRepetitionPattern {
 		| NonSpecialToken
 	)[];
 	readonly separator: () => TokenRepetitionPatternText | undefined;
-	readonly operator: () => TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
+	readonly kleene: () => TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
 }
 
 export interface TokenRepetition {
 	readonly $type: TSKindId.TokenRepetition;
 	readonly _tokens: readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 	readonly _separator?: TokenRepetitionPatternText;
-	readonly _operator: TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
+	readonly _kleene: TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
 	readonly __slotNames__?: {
 		readonly _tokens: 'tokens';
 		readonly _separator: 'separator';
-		readonly _operator: 'operator';
+		readonly _kleene: 'kleene';
 	};
 	readonly __inputHints__?: {
-		readonly operator: KindEnum<'+' | '*' | '?', TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>;
+		readonly kleene: KindEnum<'+' | '*' | '?', TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>;
 	};
 	readonly __slotHints__?: {
 		readonly tokens: SlotHint<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[], true, true>;
 		readonly separator: SlotHint<T.TokenRepetitionPatternText, true>;
-		readonly operator: SlotHint<NonNullable<T.TokenRepetition.Config>['operator']>;
+		readonly kleene: SlotHint<NonNullable<T.TokenRepetition.Config>['kleene']>;
 	};
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 	readonly separator: () => TokenRepetitionPatternText | undefined;
-	readonly operator: () => TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
+	readonly kleene: () => TSKindId.Plus | TSKindId.Star | TSKindId.Qmark;
 }
 
 export interface NonSpecialToken {
@@ -10708,169 +10714,49 @@ export interface BlockCommentDocInner {
 	readonly doc: () => BlockCommentContent | undefined;
 }
 
-export interface TokenTreePatternParen {
-	readonly $type: TSKindId.TokenTreePatternParen;
-	readonly _token_patterns: readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-	readonly __slotNames__?: {
-		readonly _token_patterns: 'tokenPatterns';
-	};
-	readonly __slotHints__?: {
-		readonly tokenPatterns: SlotHint<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[],
-			false,
-			true
-		>;
-	};
-	readonly tokenPatterns: () => readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-}
-
-export interface TokenTreePatternBracket {
-	readonly $type: TSKindId.TokenTreePatternBracket;
-	readonly _token_patterns: readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-	readonly __slotNames__?: {
-		readonly _token_patterns: 'tokenPatterns';
-	};
-	readonly __slotHints__?: {
-		readonly tokenPatterns: SlotHint<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[],
-			false,
-			true
-		>;
-	};
-	readonly tokenPatterns: () => readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-}
-
-export interface TokenTreePatternBrace {
-	readonly $type: TSKindId.TokenTreePatternBrace;
-	readonly _token_patterns: readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-	readonly __slotNames__?: {
-		readonly _token_patterns: 'tokenPatterns';
-	};
-	readonly __slotHints__?: {
-		readonly tokenPatterns: SlotHint<
-			(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[],
-			false,
-			true
-		>;
-	};
-	readonly tokenPatterns: () => readonly (
-		| TokenTreePattern
-		| TokenRepetitionPattern
-		| TokenBindingPattern
-		| Metavariable
-		| NonSpecialToken
-	)[];
-}
-
-export interface TokenTreeParen {
-	readonly $type: TSKindId.TokenTreeParen;
-	readonly _tokens: readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-	readonly __slotNames__?: {
-		readonly _tokens: 'tokens';
-	};
-	readonly __slotHints__?: {
-		readonly tokens: SlotHint<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[], false, true>;
-	};
-	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-}
-
-export interface TokenTreeBracket {
-	readonly $type: TSKindId.TokenTreeBracket;
-	readonly _tokens: readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-	readonly __slotNames__?: {
-		readonly _tokens: 'tokens';
-	};
-	readonly __slotHints__?: {
-		readonly tokens: SlotHint<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[], false, true>;
-	};
-	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-}
-
-export interface TokenTreeBrace {
-	readonly $type: TSKindId.TokenTreeBrace;
-	readonly _tokens: readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-	readonly __slotNames__?: {
-		readonly _tokens: 'tokens';
-	};
-	readonly __slotHints__?: {
-		readonly tokens: SlotHint<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[], false, true>;
-	};
-	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
-}
-
 export interface DelimTokenTreeParen {
 	readonly $type: TSKindId.DelimTokenTreeParen;
-	readonly _delim_tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly _tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 	readonly __slotNames__?: {
-		readonly _delim_tokens: 'delimTokens';
+		readonly _tokens: 'tokens';
 	};
 	readonly __inputHints__?: {
-		readonly delim_tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
+		readonly tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
 	};
 	readonly __slotHints__?: {
-		readonly delimTokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
+		readonly tokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
 	};
-	readonly delimTokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly tokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 }
 
 export interface DelimTokenTreeBracket {
 	readonly $type: TSKindId.DelimTokenTreeBracket;
-	readonly _delim_tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly _tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 	readonly __slotNames__?: {
-		readonly _delim_tokens: 'delimTokens';
+		readonly _tokens: 'tokens';
 	};
 	readonly __inputHints__?: {
-		readonly delim_tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
+		readonly tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
 	};
 	readonly __slotHints__?: {
-		readonly delimTokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
+		readonly tokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
 	};
-	readonly delimTokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly tokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 }
 
 export interface DelimTokenTreeBrace {
 	readonly $type: TSKindId.DelimTokenTreeBrace;
-	readonly _delim_tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly _tokens: readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 	readonly __slotNames__?: {
-		readonly _delim_tokens: 'delimTokens';
+		readonly _tokens: 'tokens';
 	};
 	readonly __inputHints__?: {
-		readonly delim_tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
+		readonly tokens?: readonly (KindEnum<'$', TSKindId.Dollar> | NonSpecialToken | DelimTokenTree)[];
 	};
 	readonly __slotHints__?: {
-		readonly delimTokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
+		readonly tokens: SlotHint<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[], false, true>;
 	};
-	readonly delimTokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
+	readonly tokens: () => readonly (NonSpecialToken | TSKindId.Dollar | DelimTokenTree)[];
 }
 
 export interface FieldPatternShorthand {
@@ -12344,6 +12230,126 @@ export interface ParametersElementsReceiverGroup {
 	readonly elements: () => NonEmptyArray<AttributedParameter> | undefined;
 }
 
+export interface ParenTokenTreeMacro {
+	readonly $type: TSKindId.ParenTokenTreeMacro;
+	readonly _tokens: readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+	readonly __slotNames__?: {
+		readonly _tokens: 'tokens';
+	};
+	readonly __slotHints__?: {
+		readonly tokens: SlotHint<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[],
+			false,
+			true
+		>;
+	};
+	readonly tokens: () => readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+}
+
+export interface BracketTokenTreeMacro {
+	readonly $type: TSKindId.BracketTokenTreeMacro;
+	readonly _tokens: readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+	readonly __slotNames__?: {
+		readonly _tokens: 'tokens';
+	};
+	readonly __slotHints__?: {
+		readonly tokens: SlotHint<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[],
+			false,
+			true
+		>;
+	};
+	readonly tokens: () => readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+}
+
+export interface BraceTokenTreeMacro {
+	readonly $type: TSKindId.BraceTokenTreeMacro;
+	readonly _tokens: readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+	readonly __slotNames__?: {
+		readonly _tokens: 'tokens';
+	};
+	readonly __slotHints__?: {
+		readonly tokens: SlotHint<
+			(
+				| T.TokenTree
+				| T.TokenRepetition
+				| T.Metavariable
+				| T.NonSpecialToken
+				| T.TokenTreePattern
+				| T.TokenRepetitionPattern
+				| T.TokenBindingPattern
+			)[],
+			false,
+			true
+		>;
+	};
+	readonly tokens: () => readonly (
+		| TokenTree
+		| TokenRepetition
+		| Metavariable
+		| NonSpecialToken
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+	)[];
+}
+
 export interface QualifiedIdentifier {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly _qualifier?:
@@ -13741,12 +13747,6 @@ export interface OptionsHintMap {
 	foreignModItemBody: ForeignModItemBody.Hints;
 	matchArmWithComma: MatchArmWithComma.Hints;
 	matchArmBlockEnding: MatchArmBlockEnding.Hints;
-	tokenTreePatternParen: TokenTreePatternParen.Hints;
-	tokenTreePatternBracket: TokenTreePatternBracket.Hints;
-	tokenTreePatternBrace: TokenTreePatternBrace.Hints;
-	tokenTreeParen: TokenTreeParen.Hints;
-	tokenTreeBracket: TokenTreeBracket.Hints;
-	tokenTreeBrace: TokenTreeBrace.Hints;
 	delimTokenTreeParen: DelimTokenTreeParen.Hints;
 	delimTokenTreeBracket: DelimTokenTreeBracket.Hints;
 	delimTokenTreeBrace: DelimTokenTreeBrace.Hints;
@@ -13784,6 +13784,9 @@ export interface OptionsHintMap {
 	attributedParameterReceiver: AttributedParameterReceiver.Hints;
 	parametersElementsReceiver: ParametersElementsReceiver.Hints;
 	parametersElementsReceiverGroup: ParametersElementsReceiverGroup.Hints;
+	parenTokenTreeMacro: ParenTokenTreeMacro.Hints;
+	bracketTokenTreeMacro: BracketTokenTreeMacro.Hints;
+	braceTokenTreeMacro: BraceTokenTreeMacro.Hints;
 	qualifiedIdentifier: QualifiedIdentifier.Hints;
 	unitType: UnitType.Hints;
 	unitExpression: UnitExpression.Hints;
@@ -13905,9 +13908,12 @@ export namespace TokenRepetitionPattern {
 			readonly qmark?: { readonly after?: LayoutKindId };
 			readonly rparen?: { readonly before?: LayoutKindId };
 			readonly star?: { readonly after?: LayoutKindId };
-			readonly tokenPatterns?: {
+			readonly tokens?: {
+				readonly braceTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly bracketTokenTreeMacro?: { readonly after?: LayoutKindId };
 				readonly crate?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
+				readonly parenTokenTreeMacro?: { readonly after?: LayoutKindId };
 				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
 				readonly self?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -13916,9 +13922,6 @@ export namespace TokenRepetitionPattern {
 				readonly super?: { readonly after?: LayoutKindId };
 				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
 				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternParen?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -13936,8 +13939,11 @@ export namespace TokenRepetition {
 			readonly rparen?: { readonly before?: LayoutKindId };
 			readonly star?: { readonly after?: LayoutKindId };
 			readonly tokens?: {
+				readonly braceTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly bracketTokenTreeMacro?: { readonly after?: LayoutKindId };
 				readonly crate?: { readonly after?: LayoutKindId };
 				readonly end?: LayoutKindId;
+				readonly parenTokenTreeMacro?: { readonly after?: LayoutKindId };
 				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
 				readonly self?: { readonly after?: LayoutKindId };
 				readonly separator?: WhitespaceKindId;
@@ -13945,9 +13951,6 @@ export namespace TokenRepetition {
 				readonly stringLiteral?: { readonly after?: LayoutKindId };
 				readonly super?: { readonly after?: LayoutKindId };
 				readonly tokenRepetition?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreeParen?: { readonly after?: LayoutKindId };
 			};
 		};
 	}
@@ -16145,165 +16148,14 @@ export namespace MatchArmBlockEnding {
 	}
 }
 
-export namespace TokenTreePatternParen {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
-			readonly tokenPatterns?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
-				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace TokenTreePatternBracket {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lbrack?: { readonly after?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
-			readonly tokenPatterns?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
-				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace TokenTreePatternBrace {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
-			readonly tokenPatterns?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
-				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreePatternParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace TokenTreeParen {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
-			readonly tokens?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenRepetition?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreeParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace TokenTreeBracket {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lbrack?: { readonly after?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
-			readonly tokens?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenRepetition?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreeParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
-export namespace TokenTreeBrace {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
-			readonly tokens?: {
-				readonly crate?: { readonly after?: LayoutKindId };
-				readonly end?: LayoutKindId;
-				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
-				readonly self?: { readonly after?: LayoutKindId };
-				readonly separator?: WhitespaceKindId;
-				readonly start?: LayoutKindId;
-				readonly stringLiteral?: { readonly after?: LayoutKindId };
-				readonly super?: { readonly after?: LayoutKindId };
-				readonly tokenRepetition?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBrace?: { readonly after?: LayoutKindId };
-				readonly tokenTreeBracket?: { readonly after?: LayoutKindId };
-				readonly tokenTreeParen?: { readonly after?: LayoutKindId };
-			};
-		};
-	}
-}
-
 export namespace DelimTokenTreeParen {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly delimTokens?: {
+			readonly lparen?: { readonly after?: LayoutKindId };
+			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
 				readonly crate?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBrace?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBracket?: { readonly after?: LayoutKindId };
@@ -16316,8 +16168,6 @@ export namespace DelimTokenTreeParen {
 				readonly stringLiteral?: { readonly after?: LayoutKindId };
 				readonly super?: { readonly after?: LayoutKindId };
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -16327,7 +16177,9 @@ export namespace DelimTokenTreeBracket {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly delimTokens?: {
+			readonly lbrack?: { readonly after?: LayoutKindId };
+			readonly rbrack?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
 				readonly crate?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBrace?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBracket?: { readonly after?: LayoutKindId };
@@ -16340,8 +16192,6 @@ export namespace DelimTokenTreeBracket {
 				readonly stringLiteral?: { readonly after?: LayoutKindId };
 				readonly super?: { readonly after?: LayoutKindId };
 			};
-			readonly lbrack?: { readonly after?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -16351,7 +16201,9 @@ export namespace DelimTokenTreeBrace {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly delimTokens?: {
+			readonly lbrace?: { readonly after?: LayoutKindId };
+			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
 				readonly crate?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBrace?: { readonly after?: LayoutKindId };
 				readonly delimTokenTreeBracket?: { readonly after?: LayoutKindId };
@@ -16364,8 +16216,6 @@ export namespace DelimTokenTreeBrace {
 				readonly stringLiteral?: { readonly after?: LayoutKindId };
 				readonly super?: { readonly after?: LayoutKindId };
 			};
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -16844,6 +16694,87 @@ export namespace ParametersElementsReceiverGroup {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly comma?: { readonly after?: LayoutKindId };
+		};
+	}
+}
+
+export namespace ParenTokenTreeMacro {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly lparen?: { readonly after?: LayoutKindId };
+			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
+				readonly braceTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly bracketTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly crate?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly parenTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
+				readonly self?: { readonly after?: LayoutKindId };
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+				readonly stringLiteral?: { readonly after?: LayoutKindId };
+				readonly super?: { readonly after?: LayoutKindId };
+				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
+				readonly tokenRepetition?: { readonly after?: LayoutKindId };
+				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
+			};
+		};
+	}
+}
+
+export namespace BracketTokenTreeMacro {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly lbrack?: { readonly after?: LayoutKindId };
+			readonly rbrack?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
+				readonly braceTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly bracketTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly crate?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly parenTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
+				readonly self?: { readonly after?: LayoutKindId };
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+				readonly stringLiteral?: { readonly after?: LayoutKindId };
+				readonly super?: { readonly after?: LayoutKindId };
+				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
+				readonly tokenRepetition?: { readonly after?: LayoutKindId };
+				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
+			};
+		};
+	}
+}
+
+export namespace BraceTokenTreeMacro {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly lbrace?: { readonly after?: LayoutKindId };
+			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly tokens?: {
+				readonly braceTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly bracketTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly crate?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly parenTokenTreeMacro?: { readonly after?: LayoutKindId };
+				readonly rawStringLiteral?: { readonly after?: LayoutKindId };
+				readonly self?: { readonly after?: LayoutKindId };
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+				readonly stringLiteral?: { readonly after?: LayoutKindId };
+				readonly super?: { readonly after?: LayoutKindId };
+				readonly tokenBindingPattern?: { readonly after?: LayoutKindId };
+				readonly tokenRepetition?: { readonly after?: LayoutKindId };
+				readonly tokenRepetitionPattern?: { readonly after?: LayoutKindId };
+			};
 		};
 	}
 }
@@ -19810,96 +19741,6 @@ export interface BlockCommentDocInnerNs extends NodeNs<
 	readonly LooseArgs: BlockCommentDocInner.LooseArgs;
 }
 
-export interface TokenTreePatternParenNs extends NodeNs<
-	TokenTreePatternParen,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreePatternParen.Bound,
-	never,
-	TSKindId.TokenTreePatternParen,
-	TokenTreePatternParen.Parsed,
-	EmptyTokenTreePatternParen
-> {
-	readonly BuildArgs: TokenTreePatternParen.BuildArgs;
-	readonly LooseArgs: TokenTreePatternParen.LooseArgs;
-}
-
-export interface TokenTreePatternBracketNs extends NodeNs<
-	TokenTreePatternBracket,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreePatternBracket.Bound,
-	never,
-	TSKindId.TokenTreePatternBracket,
-	TokenTreePatternBracket.Parsed,
-	EmptyTokenTreePatternBracket
-> {
-	readonly BuildArgs: TokenTreePatternBracket.BuildArgs;
-	readonly LooseArgs: TokenTreePatternBracket.LooseArgs;
-}
-
-export interface TokenTreePatternBraceNs extends NodeNs<
-	TokenTreePatternBrace,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreePatternBrace.Bound,
-	never,
-	TSKindId.TokenTreePatternBrace,
-	TokenTreePatternBrace.Parsed,
-	EmptyTokenTreePatternBrace
-> {
-	readonly BuildArgs: TokenTreePatternBrace.BuildArgs;
-	readonly LooseArgs: TokenTreePatternBrace.LooseArgs;
-}
-
-export interface TokenTreeParenNs extends NodeNs<
-	TokenTreeParen,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreeParen.Bound,
-	never,
-	TSKindId.TokenTreeParen,
-	TokenTreeParen.Parsed,
-	EmptyTokenTreeParen
-> {
-	readonly BuildArgs: TokenTreeParen.BuildArgs;
-	readonly LooseArgs: TokenTreeParen.LooseArgs;
-}
-
-export interface TokenTreeBracketNs extends NodeNs<
-	TokenTreeBracket,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreeBracket.Bound,
-	never,
-	TSKindId.TokenTreeBracket,
-	TokenTreeBracket.Parsed,
-	EmptyTokenTreeBracket
-> {
-	readonly BuildArgs: TokenTreeBracket.BuildArgs;
-	readonly LooseArgs: TokenTreeBracket.LooseArgs;
-}
-
-export interface TokenTreeBraceNs extends NodeNs<
-	TokenTreeBrace,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TokenTreeBrace.Bound,
-	never,
-	TSKindId.TokenTreeBrace,
-	TokenTreeBrace.Parsed,
-	EmptyTokenTreeBrace
-> {
-	readonly BuildArgs: TokenTreeBrace.BuildArgs;
-	readonly LooseArgs: TokenTreeBrace.LooseArgs;
-}
-
 export interface DelimTokenTreeParenNs extends NodeNs<
 	DelimTokenTreeParen,
 	LeafScalarMap,
@@ -20485,6 +20326,51 @@ export interface ParametersElementsReceiverGroupNs extends NodeNs<
 	readonly LooseArgs: ParametersElementsReceiverGroup.LooseArgs;
 }
 
+export interface ParenTokenTreeMacroNs extends NodeNs<
+	ParenTokenTreeMacro,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ParenTokenTreeMacro.Bound,
+	never,
+	TSKindId.ParenTokenTreeMacro,
+	ParenTokenTreeMacro.Parsed,
+	EmptyParenTokenTreeMacro
+> {
+	readonly BuildArgs: ParenTokenTreeMacro.BuildArgs;
+	readonly LooseArgs: ParenTokenTreeMacro.LooseArgs;
+}
+
+export interface BracketTokenTreeMacroNs extends NodeNs<
+	BracketTokenTreeMacro,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	BracketTokenTreeMacro.Bound,
+	never,
+	TSKindId.BracketTokenTreeMacro,
+	BracketTokenTreeMacro.Parsed,
+	EmptyBracketTokenTreeMacro
+> {
+	readonly BuildArgs: BracketTokenTreeMacro.BuildArgs;
+	readonly LooseArgs: BracketTokenTreeMacro.LooseArgs;
+}
+
+export interface BraceTokenTreeMacroNs extends NodeNs<
+	BraceTokenTreeMacro,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	BraceTokenTreeMacro.Bound,
+	never,
+	TSKindId.BraceTokenTreeMacro,
+	BraceTokenTreeMacro.Parsed,
+	EmptyBraceTokenTreeMacro
+> {
+	readonly BuildArgs: BraceTokenTreeMacro.BuildArgs;
+	readonly LooseArgs: BraceTokenTreeMacro.LooseArgs;
+}
+
 export interface QualifiedIdentifierNs extends NodeNs<
 	QualifiedIdentifier,
 	LeafScalarMap,
@@ -20923,12 +20809,6 @@ export interface NamespaceMap {
 	[TSKindId.LineCommentDocInner]: LineCommentDocInnerNs;
 	[TSKindId.BlockCommentDocOuter]: BlockCommentDocOuterNs;
 	[TSKindId.BlockCommentDocInner]: BlockCommentDocInnerNs;
-	[TSKindId.TokenTreePatternParen]: TokenTreePatternParenNs;
-	[TSKindId.TokenTreePatternBracket]: TokenTreePatternBracketNs;
-	[TSKindId.TokenTreePatternBrace]: TokenTreePatternBraceNs;
-	[TSKindId.TokenTreeParen]: TokenTreeParenNs;
-	[TSKindId.TokenTreeBracket]: TokenTreeBracketNs;
-	[TSKindId.TokenTreeBrace]: TokenTreeBraceNs;
 	[TSKindId.DelimTokenTreeParen]: DelimTokenTreeParenNs;
 	[TSKindId.DelimTokenTreeBracket]: DelimTokenTreeBracketNs;
 	[TSKindId.DelimTokenTreeBrace]: DelimTokenTreeBraceNs;
@@ -20968,6 +20848,9 @@ export interface NamespaceMap {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiverNs;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiverNs;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroupNs;
+	[TSKindId.ParenTokenTreeMacro]: ParenTokenTreeMacroNs;
+	[TSKindId.BracketTokenTreeMacro]: BracketTokenTreeMacroNs;
+	[TSKindId.BraceTokenTreeMacro]: BraceTokenTreeMacroNs;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifierNs;
 	[TSKindId.MacroType]: MacroTypeNs;
 	[TSKindId.ClosureParameter]: ClosureParameterNs;
@@ -21204,12 +21087,6 @@ export interface BoundByKindId {
 	[TSKindId.LineCommentDocInner]: LineCommentDocInner.Bound;
 	[TSKindId.BlockCommentDocOuter]: BlockCommentDocOuter.Bound;
 	[TSKindId.BlockCommentDocInner]: BlockCommentDocInner.Bound;
-	[TSKindId.TokenTreePatternParen]: TokenTreePatternParen.Bound;
-	[TSKindId.TokenTreePatternBracket]: TokenTreePatternBracket.Bound;
-	[TSKindId.TokenTreePatternBrace]: TokenTreePatternBrace.Bound;
-	[TSKindId.TokenTreeParen]: TokenTreeParen.Bound;
-	[TSKindId.TokenTreeBracket]: TokenTreeBracket.Bound;
-	[TSKindId.TokenTreeBrace]: TokenTreeBrace.Bound;
 	[TSKindId.DelimTokenTreeParen]: DelimTokenTreeParen.Bound;
 	[TSKindId.DelimTokenTreeBracket]: DelimTokenTreeBracket.Bound;
 	[TSKindId.DelimTokenTreeBrace]: DelimTokenTreeBrace.Bound;
@@ -21249,6 +21126,9 @@ export interface BoundByKindId {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiver.Bound;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiver.Bound;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroup.Bound;
+	[TSKindId.ParenTokenTreeMacro]: ParenTokenTreeMacro.Bound;
+	[TSKindId.BracketTokenTreeMacro]: BracketTokenTreeMacro.Bound;
+	[TSKindId.BraceTokenTreeMacro]: BraceTokenTreeMacro.Bound;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Bound;
 	[TSKindId.MacroType]: MacroType.Bound;
 	[TSKindId.ClosureParameter]: ClosureParameter.Bound;
@@ -21460,12 +21340,6 @@ export interface ParsedByKindId {
 	[TSKindId.LineCommentDocInner]: LineCommentDocInner.Parsed;
 	[TSKindId.BlockCommentDocOuter]: BlockCommentDocOuter.Parsed;
 	[TSKindId.BlockCommentDocInner]: BlockCommentDocInner.Parsed;
-	[TSKindId.TokenTreePatternParen]: TokenTreePatternParen.Parsed;
-	[TSKindId.TokenTreePatternBracket]: TokenTreePatternBracket.Parsed;
-	[TSKindId.TokenTreePatternBrace]: TokenTreePatternBrace.Parsed;
-	[TSKindId.TokenTreeParen]: TokenTreeParen.Parsed;
-	[TSKindId.TokenTreeBracket]: TokenTreeBracket.Parsed;
-	[TSKindId.TokenTreeBrace]: TokenTreeBrace.Parsed;
 	[TSKindId.DelimTokenTreeParen]: DelimTokenTreeParen.Parsed;
 	[TSKindId.DelimTokenTreeBracket]: DelimTokenTreeBracket.Parsed;
 	[TSKindId.DelimTokenTreeBrace]: DelimTokenTreeBrace.Parsed;
@@ -21505,6 +21379,9 @@ export interface ParsedByKindId {
 	[TSKindId.AttributedParameterReceiver]: AttributedParameterReceiver.Parsed;
 	[TSKindId.ParametersElementsReceiver]: ParametersElementsReceiver.Parsed;
 	[TSKindId.ParametersElementsReceiverGroup]: ParametersElementsReceiverGroup.Parsed;
+	[TSKindId.ParenTokenTreeMacro]: ParenTokenTreeMacro.Parsed;
+	[TSKindId.BracketTokenTreeMacro]: BracketTokenTreeMacro.Parsed;
+	[TSKindId.BraceTokenTreeMacro]: BraceTokenTreeMacro.Parsed;
 	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Parsed;
 	[TSKindId.MacroType]: MacroType.Parsed;
 	[TSKindId.ClosureParameter]: ClosureParameter.Parsed;
@@ -21871,12 +21748,6 @@ export interface TypeKeyOf {
 	[TSKindId.LineCommentDocInner]: 'lineCommentDocInner';
 	[TSKindId.BlockCommentDocOuter]: 'blockCommentDocOuter';
 	[TSKindId.BlockCommentDocInner]: 'blockCommentDocInner';
-	[TSKindId.TokenTreePatternParen]: 'tokenTreePatternParen';
-	[TSKindId.TokenTreePatternBracket]: 'tokenTreePatternBracket';
-	[TSKindId.TokenTreePatternBrace]: 'tokenTreePatternBrace';
-	[TSKindId.TokenTreeParen]: 'tokenTreeParen';
-	[TSKindId.TokenTreeBracket]: 'tokenTreeBracket';
-	[TSKindId.TokenTreeBrace]: 'tokenTreeBrace';
 	[TSKindId.DelimTokenTreeParen]: 'delimTokenTreeParen';
 	[TSKindId.DelimTokenTreeBracket]: 'delimTokenTreeBracket';
 	[TSKindId.DelimTokenTreeBrace]: 'delimTokenTreeBrace';
@@ -21916,6 +21787,9 @@ export interface TypeKeyOf {
 	[TSKindId.AttributedParameterReceiver]: 'attributedParameterReceiver';
 	[TSKindId.ParametersElementsReceiver]: 'parametersElementsReceiver';
 	[TSKindId.ParametersElementsReceiverGroup]: 'parametersElementsReceiverGroup';
+	[TSKindId.ParenTokenTreeMacro]: 'parenTokenTreeMacro';
+	[TSKindId.BracketTokenTreeMacro]: 'bracketTokenTreeMacro';
+	[TSKindId.BraceTokenTreeMacro]: 'braceTokenTreeMacro';
 	[TSKindId.QualifiedIdentifier]: 'qualifiedIdentifier';
 	[TSKindId.MacroType]: 'macroType';
 	[TSKindId.ClosureParameter]: 'closureParameter';
@@ -28287,357 +28161,6 @@ export namespace BlockCommentDocInner {
 	export type Kind = TSKindId.BlockCommentDocInner;
 }
 
-export namespace TokenTreePatternParen {
-	export type Config = ConfigFor<TSKindId.TokenTreePatternParen>;
-	export interface Bound extends BoundOf<T.TokenTreePatternParen, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreePatternParen['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TokenTreePatternParen, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreePatternParen['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreePatternParen['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreePatternParen>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreePatternParen>;
-	export type BuildArgs =
-		| [
-				...children: Admit<
-					(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-				>
-		  ]
-		| [
-				children: ListItems<
-					Admit<
-						(
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken
-						)[]
-					>
-				>
-		  ];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreePatternParen.Loose
-					| LooseValue<
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreePatternParen;
-}
-
-export namespace TokenTreePatternBracket {
-	export type Config = ConfigFor<TSKindId.TokenTreePatternBracket>;
-	export interface Bound extends BoundOf<T.TokenTreePatternBracket, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreePatternBracket['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TokenTreePatternBracket, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreePatternBracket['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreePatternBracket['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreePatternBracket>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreePatternBracket>;
-	export type BuildArgs =
-		| [
-				...children: Admit<
-					(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-				>
-		  ]
-		| [
-				children: ListItems<
-					Admit<
-						(
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken
-						)[]
-					>
-				>
-		  ];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreePatternBracket.Loose
-					| LooseValue<
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreePatternBracket;
-}
-
-export namespace TokenTreePatternBrace {
-	export type Config = ConfigFor<TSKindId.TokenTreePatternBrace>;
-	export interface Bound extends BoundOf<T.TokenTreePatternBrace, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreePatternBrace['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TokenTreePatternBrace, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreePatternBrace['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreePatternBrace['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreePatternBrace>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreePatternBrace>;
-	export type BuildArgs =
-		| [
-				...children: Admit<
-					(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
-				>
-		  ]
-		| [
-				children: ListItems<
-					Admit<
-						(
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken
-						)[]
-					>
-				>
-		  ];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreePatternBrace.Loose
-					| LooseValue<
-							| T.TokenTreePattern
-							| T.TokenRepetitionPattern
-							| T.TokenBindingPattern
-							| T.Metavariable
-							| T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreePatternBrace;
-}
-
-export namespace TokenTreeParen {
-	export type Config = ConfigFor<TSKindId.TokenTreeParen>;
-	export interface Bound extends BoundOf<T.TokenTreeParen, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreeParen['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.TokenTreeParen, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreeParen['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreeParen['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreeParen>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreeParen>;
-	export type BuildArgs =
-		| [...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>]
-		| [children: ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreeParen.Loose
-					| LooseValue<
-							T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreeParen;
-}
-
-export namespace TokenTreeBracket {
-	export type Config = ConfigFor<TSKindId.TokenTreeBracket>;
-	export interface Bound extends BoundOf<T.TokenTreeBracket, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreeBracket['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.TokenTreeBracket, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreeBracket['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreeBracket['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreeBracket>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreeBracket>;
-	export type BuildArgs =
-		| [...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>]
-		| [children: ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreeBracket.Loose
-					| LooseValue<
-							T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreeBracket;
-}
-
-export namespace TokenTreeBrace {
-	export type Config = ConfigFor<TSKindId.TokenTreeBrace>;
-	export interface Bound extends BoundOf<T.TokenTreeBrace, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TokenTreeBrace['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.TokenTreeBrace, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TokenTreeBrace['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TokenTreeBrace['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TokenTreeBrace>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TokenTreeBrace>;
-	export type BuildArgs =
-		| [...children: Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>]
-		| [children: ListItems<Admit<(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]>>];
-	export type LooseArgs =
-		| [
-				...children: (
-					| T.TokenTreeBrace.Loose
-					| LooseValue<
-							T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
-				)[]
-		  ]
-		| [
-				children: ListItems<
-					LooseValue<
-						T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken,
-						T.LeafScalarMap,
-						T.LeafStringMap,
-						T.NamespaceMap
-					>[]
-				>
-		  ];
-	export type Kind = TSKindId.TokenTreeBrace;
-}
-
 export namespace DelimTokenTreeParen {
 	export type Config = ConfigFor<TSKindId.DelimTokenTreeParen>;
 	export interface Bound extends BoundOf<T.DelimTokenTreeParen, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29914,6 +29437,267 @@ export namespace ParametersElementsReceiverGroup {
 	export type Kind = TSKindId.ParametersElementsReceiverGroup;
 }
 
+export namespace ParenTokenTreeMacro {
+	export type Config = ConfigFor<TSKindId.ParenTokenTreeMacro>;
+	export interface Bound extends BoundOf<T.ParenTokenTreeMacro, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ParenTokenTreeMacro['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.ParenTokenTreeMacro, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ParenTokenTreeMacro['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ParenTokenTreeMacro['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ParenTokenTreeMacro>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ParenTokenTreeMacro>;
+	export type BuildArgs =
+		| [
+				...children: Admit<
+					(
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					)[]
+				>
+		  ]
+		| [
+				children: ListItems<
+					Admit<
+						(
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern
+						)[]
+					>
+				>
+		  ];
+	export type LooseArgs =
+		| [
+				...children: (
+					| T.ParenTokenTreeMacro.Loose
+					| LooseValue<
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
+				)[]
+		  ]
+		| [
+				children: ListItems<
+					LooseValue<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
+				>
+		  ];
+	export type Kind = TSKindId.ParenTokenTreeMacro;
+}
+
+export namespace BracketTokenTreeMacro {
+	export type Config = ConfigFor<TSKindId.BracketTokenTreeMacro>;
+	export interface Bound extends BoundOf<T.BracketTokenTreeMacro, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.BracketTokenTreeMacro['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.BracketTokenTreeMacro, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.BracketTokenTreeMacro['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.BracketTokenTreeMacro['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.BracketTokenTreeMacro>;
+	export type LooseConfig = LooseConfigFor<TSKindId.BracketTokenTreeMacro>;
+	export type BuildArgs =
+		| [
+				...children: Admit<
+					(
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					)[]
+				>
+		  ]
+		| [
+				children: ListItems<
+					Admit<
+						(
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern
+						)[]
+					>
+				>
+		  ];
+	export type LooseArgs =
+		| [
+				...children: (
+					| T.BracketTokenTreeMacro.Loose
+					| LooseValue<
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
+				)[]
+		  ]
+		| [
+				children: ListItems<
+					LooseValue<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
+				>
+		  ];
+	export type Kind = TSKindId.BracketTokenTreeMacro;
+}
+
+export namespace BraceTokenTreeMacro {
+	export type Config = ConfigFor<TSKindId.BraceTokenTreeMacro>;
+	export interface Bound extends BoundOf<T.BraceTokenTreeMacro, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.BraceTokenTreeMacro['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.BraceTokenTreeMacro, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.BraceTokenTreeMacro['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.BraceTokenTreeMacro['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.BraceTokenTreeMacro>;
+	export type LooseConfig = LooseConfigFor<TSKindId.BraceTokenTreeMacro>;
+	export type BuildArgs =
+		| [
+				...children: Admit<
+					(
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern
+					)[]
+				>
+		  ]
+		| [
+				children: ListItems<
+					Admit<
+						(
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern
+						)[]
+					>
+				>
+		  ];
+	export type LooseArgs =
+		| [
+				...children: (
+					| T.BraceTokenTreeMacro.Loose
+					| LooseValue<
+							| T.TokenTree
+							| T.TokenRepetition
+							| T.Metavariable
+							| T.NonSpecialToken
+							| T.TokenTreePattern
+							| T.TokenRepetitionPattern
+							| T.TokenBindingPattern,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
+				)[]
+		  ]
+		| [
+				children: ListItems<
+					LooseValue<
+						| T.TokenTree
+						| T.TokenRepetition
+						| T.Metavariable
+						| T.NonSpecialToken
+						| T.TokenTreePattern
+						| T.TokenRepetitionPattern
+						| T.TokenBindingPattern,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
+				>
+		  ];
+	export type Kind = TSKindId.BraceTokenTreeMacro;
+}
+
 export namespace QualifiedIdentifier {
 	export type Config = ConfigFor<TSKindId.QualifiedIdentifier>;
 	export interface Bound extends BoundOf<T.QualifiedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30636,24 +30420,6 @@ export interface RustTypeMap extends GrammarTypeMap {
 		| { readonly node: SlicePattern; readonly empty: EmptySlicePattern }
 		| { readonly node: SlicePattern.Bound; readonly empty: EmptySlicePattern }
 		| { readonly node: SlicePattern.Parsed; readonly empty: EmptySlicePattern.Parsed }
-		| { readonly node: TokenTreePatternParen; readonly empty: EmptyTokenTreePatternParen }
-		| { readonly node: TokenTreePatternParen.Bound; readonly empty: EmptyTokenTreePatternParen }
-		| { readonly node: TokenTreePatternParen.Parsed; readonly empty: EmptyTokenTreePatternParen.Parsed }
-		| { readonly node: TokenTreePatternBracket; readonly empty: EmptyTokenTreePatternBracket }
-		| { readonly node: TokenTreePatternBracket.Bound; readonly empty: EmptyTokenTreePatternBracket }
-		| { readonly node: TokenTreePatternBracket.Parsed; readonly empty: EmptyTokenTreePatternBracket.Parsed }
-		| { readonly node: TokenTreePatternBrace; readonly empty: EmptyTokenTreePatternBrace }
-		| { readonly node: TokenTreePatternBrace.Bound; readonly empty: EmptyTokenTreePatternBrace }
-		| { readonly node: TokenTreePatternBrace.Parsed; readonly empty: EmptyTokenTreePatternBrace.Parsed }
-		| { readonly node: TokenTreeParen; readonly empty: EmptyTokenTreeParen }
-		| { readonly node: TokenTreeParen.Bound; readonly empty: EmptyTokenTreeParen }
-		| { readonly node: TokenTreeParen.Parsed; readonly empty: EmptyTokenTreeParen.Parsed }
-		| { readonly node: TokenTreeBracket; readonly empty: EmptyTokenTreeBracket }
-		| { readonly node: TokenTreeBracket.Bound; readonly empty: EmptyTokenTreeBracket }
-		| { readonly node: TokenTreeBracket.Parsed; readonly empty: EmptyTokenTreeBracket.Parsed }
-		| { readonly node: TokenTreeBrace; readonly empty: EmptyTokenTreeBrace }
-		| { readonly node: TokenTreeBrace.Bound; readonly empty: EmptyTokenTreeBrace }
-		| { readonly node: TokenTreeBrace.Parsed; readonly empty: EmptyTokenTreeBrace.Parsed }
 		| { readonly node: DelimTokenTreeParen; readonly empty: EmptyDelimTokenTreeParen }
 		| { readonly node: DelimTokenTreeParen.Bound; readonly empty: EmptyDelimTokenTreeParen }
 		| { readonly node: DelimTokenTreeParen.Parsed; readonly empty: EmptyDelimTokenTreeParen.Parsed }
@@ -30671,7 +30437,16 @@ export interface RustTypeMap extends GrammarTypeMap {
 		| { readonly node: TraitInterfaceDeclarationBody.Parsed; readonly empty: EmptyTraitInterfaceDeclarationBody.Parsed }
 		| { readonly node: ExtensionDeclarationBody; readonly empty: EmptyExtensionDeclarationBody }
 		| { readonly node: ExtensionDeclarationBody.Bound; readonly empty: EmptyExtensionDeclarationBody }
-		| { readonly node: ExtensionDeclarationBody.Parsed; readonly empty: EmptyExtensionDeclarationBody.Parsed };
+		| { readonly node: ExtensionDeclarationBody.Parsed; readonly empty: EmptyExtensionDeclarationBody.Parsed }
+		| { readonly node: ParenTokenTreeMacro; readonly empty: EmptyParenTokenTreeMacro }
+		| { readonly node: ParenTokenTreeMacro.Bound; readonly empty: EmptyParenTokenTreeMacro }
+		| { readonly node: ParenTokenTreeMacro.Parsed; readonly empty: EmptyParenTokenTreeMacro.Parsed }
+		| { readonly node: BracketTokenTreeMacro; readonly empty: EmptyBracketTokenTreeMacro }
+		| { readonly node: BracketTokenTreeMacro.Bound; readonly empty: EmptyBracketTokenTreeMacro }
+		| { readonly node: BracketTokenTreeMacro.Parsed; readonly empty: EmptyBracketTokenTreeMacro.Parsed }
+		| { readonly node: BraceTokenTreeMacro; readonly empty: EmptyBraceTokenTreeMacro }
+		| { readonly node: BraceTokenTreeMacro.Bound; readonly empty: EmptyBraceTokenTreeMacro }
+		| { readonly node: BraceTokenTreeMacro.Parsed; readonly empty: EmptyBraceTokenTreeMacro.Parsed };
 	readonly trivia: Comment | Layout;
 }
 
@@ -30832,69 +30607,6 @@ export namespace EmptySlicePattern {
 	};
 }
 
-export interface EmptyTokenTreePatternParen extends TokenTreePatternParen.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreePatternParen {
-	export type Parsed = TokenTreePatternParen.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreePatternParen.Parsed> &
-			InnerTrivia<EmptyTokenTreePatternParen.Parsed>;
-	};
-}
-
-export interface EmptyTokenTreePatternBracket extends TokenTreePatternBracket.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreePatternBracket {
-	export type Parsed = TokenTreePatternBracket.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreePatternBracket.Parsed> &
-			InnerTrivia<EmptyTokenTreePatternBracket.Parsed>;
-	};
-}
-
-export interface EmptyTokenTreePatternBrace extends TokenTreePatternBrace.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreePatternBrace {
-	export type Parsed = TokenTreePatternBrace.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreePatternBrace.Parsed> &
-			InnerTrivia<EmptyTokenTreePatternBrace.Parsed>;
-	};
-}
-
-export interface EmptyTokenTreeParen extends TokenTreeParen.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreeParen {
-	export type Parsed = TokenTreeParen.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreeParen.Parsed> & InnerTrivia<EmptyTokenTreeParen.Parsed>;
-	};
-}
-
-export interface EmptyTokenTreeBracket extends TokenTreeBracket.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreeBracket {
-	export type Parsed = TokenTreeBracket.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreeBracket.Parsed> & InnerTrivia<EmptyTokenTreeBracket.Parsed>;
-	};
-}
-
-export interface EmptyTokenTreeBrace extends TokenTreeBrace.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyTokenTreeBrace {
-	export type Parsed = TokenTreeBrace.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyTokenTreeBrace.Parsed> & InnerTrivia<EmptyTokenTreeBrace.Parsed>;
-	};
-}
-
 export interface EmptyDelimTokenTreeParen extends DelimTokenTreeParen.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
@@ -30955,5 +30667,36 @@ export namespace EmptyExtensionDeclarationBody {
 	export type Parsed = ExtensionDeclarationBody.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyExtensionDeclarationBody.Parsed> &
 			InnerTrivia<EmptyExtensionDeclarationBody.Parsed>;
+	};
+}
+
+export interface EmptyParenTokenTreeMacro extends ParenTokenTreeMacro.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+
+export namespace EmptyParenTokenTreeMacro {
+	export type Parsed = ParenTokenTreeMacro.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyParenTokenTreeMacro.Parsed> & InnerTrivia<EmptyParenTokenTreeMacro.Parsed>;
+	};
+}
+
+export interface EmptyBracketTokenTreeMacro extends BracketTokenTreeMacro.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+
+export namespace EmptyBracketTokenTreeMacro {
+	export type Parsed = BracketTokenTreeMacro.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyBracketTokenTreeMacro.Parsed> &
+			InnerTrivia<EmptyBracketTokenTreeMacro.Parsed>;
+	};
+}
+
+export interface EmptyBraceTokenTreeMacro extends BraceTokenTreeMacro.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+
+export namespace EmptyBraceTokenTreeMacro {
+	export type Parsed = BraceTokenTreeMacro.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyBraceTokenTreeMacro.Parsed> & InnerTrivia<EmptyBraceTokenTreeMacro.Parsed>;
 	};
 }

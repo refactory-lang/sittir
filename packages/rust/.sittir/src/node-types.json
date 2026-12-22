@@ -902,15 +902,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "token_tree_brace",
+        "type": "brace_token_tree_macro",
         "named": true
       },
       {
-        "type": "token_tree_bracket",
+        "type": "bracket_token_tree_macro",
         "named": true
       },
       {
-        "type": "token_tree_paren",
+        "type": "paren_token_tree_macro",
         "named": true
       }
     ]
@@ -920,15 +920,15 @@
     "named": true,
     "subtypes": [
       {
-        "type": "token_tree_pattern_brace",
+        "type": "brace_token_tree_macro",
         "named": true
       },
       {
-        "type": "token_tree_pattern_bracket",
+        "type": "bracket_token_tree_macro",
         "named": true
       },
       {
-        "type": "token_tree_pattern_paren",
+        "type": "paren_token_tree_macro",
         "named": true
       }
     ]
@@ -1842,6 +1842,86 @@
     }
   },
   {
+    "type": "brace_token_tree_macro",
+    "named": true,
+    "fields": {
+      "tokens": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "metavariable",
+            "named": true
+          },
+          {
+            "type": "non_special_token",
+            "named": true
+          },
+          {
+            "type": "token_binding_pattern",
+            "named": true
+          },
+          {
+            "type": "token_repetition",
+            "named": true
+          },
+          {
+            "type": "token_repetition_pattern",
+            "named": true
+          },
+          {
+            "type": "token_tree",
+            "named": true
+          },
+          {
+            "type": "token_tree_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "bracket_token_tree_macro",
+    "named": true,
+    "fields": {
+      "tokens": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "metavariable",
+            "named": true
+          },
+          {
+            "type": "non_special_token",
+            "named": true
+          },
+          {
+            "type": "token_binding_pattern",
+            "named": true
+          },
+          {
+            "type": "token_repetition",
+            "named": true
+          },
+          {
+            "type": "token_repetition_pattern",
+            "named": true
+          },
+          {
+            "type": "token_tree",
+            "named": true
+          },
+          {
+            "type": "token_tree_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "bracketed_type",
     "named": true,
     "fields": {
@@ -2572,7 +2652,7 @@
     "type": "delim_token_tree_brace",
     "named": true,
     "fields": {
-      "delim_tokens": {
+      "tokens": {
         "multiple": true,
         "required": false,
         "types": [
@@ -2596,7 +2676,7 @@
     "type": "delim_token_tree_bracket",
     "named": true,
     "fields": {
-      "delim_tokens": {
+      "tokens": {
         "multiple": true,
         "required": false,
         "types": [
@@ -2620,7 +2700,7 @@
     "type": "delim_token_tree_paren",
     "named": true,
     "fields": {
-      "delim_tokens": {
+      "tokens": {
         "multiple": true,
         "required": false,
         "types": [
@@ -4707,7 +4787,7 @@
     "type": "macro_rule",
     "named": true,
     "fields": {
-      "left": {
+      "matcher": {
         "multiple": false,
         "required": true,
         "types": [
@@ -4717,7 +4797,7 @@
           }
         ]
       },
-      "right": {
+      "transcriber": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5480,6 +5560,46 @@
         "types": [
           {
             "type": "parameters_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "paren_token_tree_macro",
+    "named": true,
+    "fields": {
+      "tokens": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "metavariable",
+            "named": true
+          },
+          {
+            "type": "non_special_token",
+            "named": true
+          },
+          {
+            "type": "token_binding_pattern",
+            "named": true
+          },
+          {
+            "type": "token_repetition",
+            "named": true
+          },
+          {
+            "type": "token_repetition_pattern",
+            "named": true
+          },
+          {
+            "type": "token_tree",
+            "named": true
+          },
+          {
+            "type": "token_tree_pattern",
             "named": true
           }
         ]
@@ -6892,7 +7012,7 @@
     "type": "token_repetition",
     "named": true,
     "fields": {
-      "operator": {
+      "kleene": {
         "multiple": false,
         "required": true,
         "types": [
@@ -6948,7 +7068,7 @@
     "type": "token_repetition_pattern",
     "named": true,
     "fields": {
-      "operator": {
+      "kleene": {
         "multiple": false,
         "required": true,
         "types": [
@@ -6976,187 +7096,7 @@
           }
         ]
       },
-      "token_patterns": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_binding_pattern",
-            "named": true
-          },
-          {
-            "type": "token_repetition_pattern",
-            "named": true
-          },
-          {
-            "type": "token_tree_pattern",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_brace",
-    "named": true,
-    "fields": {
       "tokens": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_repetition",
-            "named": true
-          },
-          {
-            "type": "token_tree",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_bracket",
-    "named": true,
-    "fields": {
-      "tokens": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_repetition",
-            "named": true
-          },
-          {
-            "type": "token_tree",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_paren",
-    "named": true,
-    "fields": {
-      "tokens": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_repetition",
-            "named": true
-          },
-          {
-            "type": "token_tree",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_pattern_brace",
-    "named": true,
-    "fields": {
-      "token_patterns": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_binding_pattern",
-            "named": true
-          },
-          {
-            "type": "token_repetition_pattern",
-            "named": true
-          },
-          {
-            "type": "token_tree_pattern",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_pattern_bracket",
-    "named": true,
-    "fields": {
-      "token_patterns": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "metavariable",
-            "named": true
-          },
-          {
-            "type": "non_special_token",
-            "named": true
-          },
-          {
-            "type": "token_binding_pattern",
-            "named": true
-          },
-          {
-            "type": "token_repetition_pattern",
-            "named": true
-          },
-          {
-            "type": "token_tree_pattern",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "token_tree_pattern_paren",
-    "named": true,
-    "fields": {
-      "token_patterns": {
         "multiple": true,
         "required": false,
         "types": [

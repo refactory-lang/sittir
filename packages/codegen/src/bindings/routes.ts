@@ -1357,9 +1357,11 @@ const flaggedDelimiter = (kind: string, route: SlotRoute): SlotRoute => {
 
 function refinedParent(kind: string, entries: readonly { readonly vocab: string }[]): string | undefined {
 	if (entries.length === 0) return undefined;
-	const parents = new Set(entries.map((e) => e.vocab.slice(0, Math.max(0, e.vocab.lastIndexOf('.')))));
+	const paths = [...new Set(entries.map((e) => e.vocab))];
+	const least = paths.filter((path) => !paths.some((other) => path.startsWith(`${other}.`)));
+	const parents = new Set(least.map((path) => path.slice(0, Math.max(0, path.lastIndexOf('.')))));
 	const [shared] = parents;
-	const parent = parents.size === 1 ? shared : entries.find(({ vocab }) => entries.every((e) => e.vocab === vocab || e.vocab.startsWith(`${vocab}.`)))?.vocab;
+	const parent = least.length === 1 && paths.length > 1 ? least[0] : parents.size === 1 ? shared : undefined;
 	if (!parent)
 		throw new Error(`bindings: ${kind} has only refining claims, and their paths share no parent (${entries.map((e) => e.vocab).join(', ')}); claim the kind itself`);
 	return parent;

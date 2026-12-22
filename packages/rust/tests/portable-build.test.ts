@@ -123,11 +123,11 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'a' }))).toBe('pub(in a)');
 	});
 
-	it("seats an attribute's delimited token tree as its tokens, and refuses a token tree the slot does not hold", () => {
-		expect(render(runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'element.macro.token_tree.delimited', tokens: [] } }))).toBe('derive()');
-		expect(render(runtime.build({ $path: 'attribute', path: 'cfg', tokens: { $path: 'element.macro.token_tree.delimited.bracket', tokens: [] } }))).toBe('cfg[]');
-		expect(() => runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'element.macro.token_tree', tokens: [] } })).toThrow(
-			/element\.macro\.token_tree sits in attribute_input\.arguments$/
+	it("seats an attribute's group as its tokens, and refuses a token tree the slot does not hold", () => {
+		expect(render(runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'macro.group', tokens: [] } }))).toBe('derive()');
+		expect(render(runtime.build({ $path: 'attribute', path: 'cfg', tokens: { $path: 'macro.group.bracket', tokens: [] } }))).toBe('cfg[]');
+		expect(() => runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'macro.token_tree', tokens: [] } })).toThrow(
+			/macro\.token_tree sits in attribute_input\.arguments$/
 		);
 	});
 

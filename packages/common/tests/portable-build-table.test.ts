@@ -141,8 +141,8 @@ describe('the portable build table', () => {
 	});
 
 	it("builds a token tree's paren form by default, and each delimiter by its refinement", () => {
-		expect(armsOf('rust', 'element.macro.token_tree')[0]!.kind).toBe(rust.kinds.TokenTreeParen);
-		expect(armsOf('rust', 'element.macro.token_tree.bracket').map((arm) => arm.kind)).toEqual([rust.kinds.TokenTreeBracket]);
+		expect(armsOf('rust', 'macro.token_tree')[0]!.kind).toBe(rust.kinds.TokenTreeParen);
+		expect(armsOf('rust', 'macro.token_tree.bracket').map((arm) => arm.kind)).toEqual([rust.kinds.TokenTreeBracket, rust.kinds.BracketTokenTreeMacro]);
 	});
 
 	it('tells a static item from a let by the static modifier', () => {

@@ -299,7 +299,7 @@ if (typeof value === 'string') return b.identifier(value);
 **The case.** `identifier` is built from its text, but its interface held only `$path`, so `{ $path: 'identifier' }` type-checked and the build threw (`identifier: text must be a string: undefined`), while `{ $path: 'identifier', $value: 'x' }`, which builds, was refused. The reader returns an identifier as its bare text (`X: int = 1` reads `name: 'X'`), but the map typed every identifier read as `{ $path }`. The same held for every path a grammar builds from text alone. `x = "ab"` reads `{ $path: 'literal.string.text', $value: 'ab' }`, which the read type refused.
 
 **Answer (approved 2026-11-15).**
-- A path that a grammar builds from text alone declares `readonly $value: string`. Those paths are `identifier`, `literal.string.text`, `comment.text`, `comment.html`, `literal.regex.flags`, `literal.regex.pattern`, `clause.import.relative.prefix` and `expression.interpolation.conversion`. Rust's `identifier.metavariable` (`$x`) builds from its name's text too, through a content arm, so it keeps the `$value` it inherits from `identifier`.
+- A path that a grammar builds from text alone declares `readonly $value: string`. Those paths are `identifier`, `literal.string.text`, `comment.text`, `comment.html`, `literal.regex.flags`, `literal.regex.pattern`, `clause.import.relative.prefix` and `expression.interpolation.conversion`. Rust's `macro.identifier.metavariable` (`$x`) builds from its name's text too, through a content arm, so it declares `$value` as well (the user, 2026-12-22).
 - A node whose one slot holds a text-built kind is built from text too. Its content arm names that slot, and the build makes the child from the text, then the node around it. A lexed token whose only slot is its interior text is the simplest case. These paths therefore declare `$value: string` too, and lose `content` (the user, 2026-11-15):
   - the comment paths: `comment.line`, `.block`, `.block.doc`, `.line.doc`, `.line.doc.inner` and `.block.doc.inner`;
   - `literal.string.escape` in every grammar: an escape reads `$value` (bindings spec §9);
@@ -323,12 +323,12 @@ if (typeof value === 'string') return b.identifier(value);
 | python constant `name` read as `'X'` | TS2322 | accepted |
 | `{ $path: 'literal.string.text', $value: 'ab' }` as a read | TS2353 | accepted |
 | `{ $path: 'statement.break' }` | accepted | accepted |
-| rust `{ $path: 'identifier.metavariable', $value: 'y' }` as a macro binding's `name` | TS2353 | accepted; builds `$y:expr` |
-| rust `{ $path: 'identifier.metavariable' }` | accepted; the build throws | TS2322 |
+| rust `{ $path: 'macro.identifier.metavariable', $value: 'y' }` as a fragment's `name` | TS2353 | accepted; builds `$y:expr` |
+| rust `{ $path: 'macro.identifier.metavariable' }` | accepted; the build throws | TS2322 |
 
 ### 9. A slot's `$path` may be its tail
 
-**The case.** A slot that admits several paths needs `$path` to choose among them, but the full path repeats what the slot already says. Rust's function `name` admits `identifier` and `identifier.metavariable`, and `metavariable` alone tells them apart. Even so, the input had to spell out `identifier.metavariable`.
+**The case.** A slot that admits several paths needs `$path` to choose among them, but the full path repeats what the slot already says. The `type` of a rust struct expression admits `identifier` (`P { … }`) and `identifier.qualified` (`a::P { … }`), and `qualified` alone tells them apart. Even so, the input had to spell out `identifier.qualified`.
 
 **Answer (approved 2026-11-15).**
 - In a slot that admits two or more paths, each admitted path has a tail: its shortest dot-suffix that is not a suffix of another path the slot admits. The slot accepts the tail and the full path, and no suffix in between. The full path works in every slot and every grammar; the tail is a local convenience.
@@ -346,14 +346,14 @@ if (typeof value === 'string') return b.identifier(value);
 
   The full path never breaks.
 
-Table 1. One tail: rust `declaration.function.name` admits `identifier` and `identifier.metavariable`.
+Table 1. One tail: rust `expression.collection.struct.type` admits `identifier` and `identifier.qualified`, beside a turbofish instantiation.
 
 | input | type | builds |
 |---|---|---|
-| `{ $path: 'metavariable', $value: 'y' }` | accepted | `$y` |
-| `{ $path: 'identifier.metavariable', $value: 'y' }` | accepted | `$y` |
-| `'y'` | accepted | `y` |
-| `{ $path: 'identifier', $value: 'y' }` | accepted: a one-segment path is its own tail | `y` |
+| `{ $path: 'qualified', qualifier: 'a', name: 'P' }` | accepted | `a::P` |
+| `{ $path: 'identifier.qualified', qualifier: 'a', name: 'P' }` | accepted | `a::P` |
+| `'P'` | accepted | `P` |
+| `{ $path: 'identifier', $value: 'P' }` | accepted: a one-segment path is its own tail | `P` |
 
 Table 2. Two paths share a last segment: rust `statement.return.expression` admits `expression.binary.arithmetic.add` and `expression.assignment.compound.add`.
 
@@ -370,7 +370,6 @@ Table 3. One path is a prefix of another. A tail is a suffix, so a prefix never 
 |---|---|---|
 | rust `declaration.function.parameters` | `identifier` | `identifier` |
 | | `identifier.qualified` | `qualified` |
-| | `identifier.metavariable` | `metavariable` |
 | rust `statement.return.expression` | `expression.call` | `call` |
 | | `expression.call.member` | `call.member` (`member` also ends `expression.member`) |
 | | `expression.member` | `expression.member` (`member` also ends `expression.call.member`, so no shorter suffix is its own) |

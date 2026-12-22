@@ -7,7 +7,7 @@ export namespace Pattern {
 			export interface Macro<G extends GrammarMap, K extends Under<'pattern.expression.call.macro'> = 'pattern.expression.call.macro'> extends SubKindOf<V.Pattern<G, K>> {
 				// claimed by r
 				readonly $path: K;
-				readonly arguments: Slot<G, K, 'arguments', V.Element.Macro.TokenTree.Delimited.Brace<G> | V.Element.Macro.TokenTree.Delimited.Bracket<G> | V.Element.Macro.TokenTree.Delimited.Paren<G>>;
+				readonly arguments: Slot<G, K, 'arguments', V.Macro.Group.Brace<G> | V.Macro.Group.Bracket<G> | V.Macro.Group.Paren<G>>;
 				readonly callee: Slot<G, K, 'callee', V.Identifier.Any<G>>;
 			}
 		}

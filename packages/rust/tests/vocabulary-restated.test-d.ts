@@ -4,15 +4,6 @@ import type { RustMap } from '../src/portable/map.ts';
 
 type Fit<C extends P, P> = C;
 
-export declare namespace Clause.Macro.Rule {
-	type Child = V.Clause.Macro.Rule<RustMap>;
-	type Parent = V.Clause.Macro<RustMap, 'clause.macro.rule'>;
-	interface Restated {
-		readonly left: Fit<Child['left'], Parent['left']>;
-		readonly right: Fit<Child['right'], Parent['right']>;
-	}
-}
-
 export declare namespace Comment.Text {
 	type Child = V.Comment.Text<RustMap>;
 	type Parent = V.Comment<RustMap, 'comment.text'>;
@@ -133,15 +124,6 @@ export declare namespace Declaration.TypeParameter.Value {
 		readonly const: Fit<Child['const'], Parent['const']>;
 		readonly default: Fit<Child['default'], Parent['default']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
-	}
-}
-
-export declare namespace Element.Macro.TokenRepetition.Pattern {
-	type Child = V.Element.Macro.TokenRepetition.Pattern<RustMap>;
-	type Parent = V.Element.Macro.TokenRepetition<RustMap, 'element.macro.token_repetition.pattern'>;
-	interface Restated {
-		readonly operator: Fit<Child['operator'], Parent['operator']>;
-		readonly separator: Fit<Child['separator'], Parent['separator']>;
 	}
 }
 
@@ -451,6 +433,123 @@ export declare namespace Literal.String.Raw {
 	type Parent = V.Literal.String<RustMap, 'literal.string.raw'>;
 	interface Restated {
 		readonly elements: Fit<Child['elements'], Parent['elements']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Block {
+	type Child = V.Macro.Identifier.Metavariable.Block<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.block'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.block: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Expression {
+	type Child = V.Macro.Identifier.Metavariable.Expression<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.expression'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.expression: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Identifier {
+	type Child = V.Macro.Identifier.Metavariable.Identifier<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.identifier'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.identifier: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Item {
+	type Child = V.Macro.Identifier.Metavariable.Item<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.item'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.item: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Lifetime {
+	type Child = V.Macro.Identifier.Metavariable.Lifetime<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.lifetime'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.lifetime: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Literal {
+	type Child = V.Macro.Identifier.Metavariable.Literal<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.literal'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.literal: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Meta {
+	type Child = V.Macro.Identifier.Metavariable.Meta<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.meta'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.meta: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Path {
+	type Child = V.Macro.Identifier.Metavariable.Path<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.path'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.path: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Pattern {
+	type Child = V.Macro.Identifier.Metavariable.Pattern<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.pattern'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.pattern: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Statement {
+	type Child = V.Macro.Identifier.Metavariable.Statement<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.statement'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.statement: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.TokenTree {
+	type Child = V.Macro.Identifier.Metavariable.TokenTree<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.token_tree'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.token_tree: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Type {
+	type Child = V.Macro.Identifier.Metavariable.Type<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.type'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.type: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
+	}
+}
+
+export declare namespace Macro.Identifier.Metavariable.Visibility {
+	type Child = V.Macro.Identifier.Metavariable.Visibility<RustMap>;
+	type Parent = V.Macro.Identifier.Metavariable<RustMap, 'macro.identifier.metavariable.visibility'>;
+	interface Restated {
+		// @ts-expect-error macro.identifier.metavariable.visibility: it has no $value, its name holds its text, outside macro.identifier.metavariable's string.
+		readonly $value: Fit<Child['$value'], Parent['$value']>;
 	}
 }
 

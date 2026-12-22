@@ -130,6 +130,10 @@ describe('emitPortableTyped, python', () => {
 		expect(type).not.toContain('readonly');
 	});
 
+	it('types a leaf no claim names as its text, as the reader gives it: a format specifier holds text beside its interpolations', () => {
+		expect(python.source).toContain('type VK_FormatSpecifierText = string;');
+	});
+
 	it("reads a base path's slot without what its refinement's selector on that slot takes: an attribute callee reads as expression.call.member", () => {
 		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly callee: \[TSKindId\.Attribute, \{\}\]; \}>;/);
 		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$callee\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.callee\(\), TSKindId\.Attribute\)\);\n\}/);

@@ -550,7 +550,7 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { tokenBinding: 'config' },
 				paths: {
-					'element.macro.token_binding': {
+					'macro.group': {
 						root: true,
 						arms: [
 							{
@@ -565,9 +565,9 @@ describe('the pinned child emits a portable build module', () => {
 					}
 				}
 			},
-			slots: { 'element.macro.token_binding': { fragment: { paths: ['element.macro.fragment'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
+			slots: { 'macro.group': { fragment: { paths: ['identifier'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: [],
-			textPaths: ['element.macro.fragment'],
+			textPaths: ['identifier'],
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
@@ -578,8 +578,8 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("type element_macro_token_binding$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'element.macro.fragment'>;");
-		expect(text).toContain('const element_macro_token_binding$3_fragment = (value: element_macro_token_binding$3_fragment$Item) =>');
+		expect(text).toContain("type macro_group$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'identifier'>;");
+		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
 		expect(text).toContain("import type { PathInput, Text } from '@sittir/types/vocabulary';");
 	}, 60_000);
 

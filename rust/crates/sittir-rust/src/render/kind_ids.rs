@@ -415,9 +415,9 @@ pub const LINE_COMMENT_DOC_INNER: KindId = KindId(404);
 pub const BLOCK_COMMENT_DOC_OUTER: KindId = KindId(405);
 pub const BLOCK_COMMENT_DOC_INNER: KindId = KindId(406);
 pub const BLOCK_COMMENT_REGULAR: KindId = KindId(407);
-pub const TOKEN_TREE_PATTERN_PAREN: KindId = KindId(408);
-pub const TOKEN_TREE_PATTERN_BRACKET: KindId = KindId(409);
-pub const TOKEN_TREE_PATTERN_BRACE: KindId = KindId(410);
+pub const PAREN_TOKEN_TREE_MACRO: KindId = KindId(408);
+pub const BRACKET_TOKEN_TREE_MACRO: KindId = KindId(409);
+pub const BRACE_TOKEN_TREE_MACRO: KindId = KindId(410);
 pub const TOKEN_TREE_PAREN: KindId = KindId(411);
 pub const TOKEN_TREE_BRACKET: KindId = KindId(412);
 pub const TOKEN_TREE_BRACE: KindId = KindId(413);
@@ -526,7 +526,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 260 | 487..=489 | 491..=495) => display,
+        (_, 260 | 408..=410 | 487..=489 | 491..=495) => display,
         (33 | 52..=55 | 60..=76, 1) => display,
         (123, 30) => display,
         (56, 44) => display,
@@ -948,12 +948,12 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         405 => "block_comment_doc_outer", // "block_comment_doc_outer"
         406 => "block_comment_doc_inner", // "block_comment_doc_inner"
         407 => "block_comment_regular", // "block_comment_regular"
-        408 => "token_tree_pattern_paren", // "token_tree_pattern_paren"
-        409 => "token_tree_pattern_bracket", // "token_tree_pattern_bracket"
-        410 => "token_tree_pattern_brace", // "token_tree_pattern_brace"
-        411 => "token_tree_paren", // "token_tree_paren"
-        412 => "token_tree_bracket", // "token_tree_bracket"
-        413 => "token_tree_brace", // "token_tree_brace"
+        408 => "paren_token_tree_macro", // "paren_token_tree_macro"
+        409 => "bracket_token_tree_macro", // "bracket_token_tree_macro"
+        410 => "brace_token_tree_macro", // "brace_token_tree_macro"
+        411 => "paren_token_tree_macro", // "token_tree_paren"
+        412 => "bracket_token_tree_macro", // "token_tree_bracket"
+        413 => "brace_token_tree_macro", // "token_tree_brace"
         414 => "delim_token_tree_paren", // "delim_token_tree_paren"
         415 => "delim_token_tree_bracket", // "delim_token_tree_bracket"
         416 => "delim_token_tree_brace", // "delim_token_tree_brace"

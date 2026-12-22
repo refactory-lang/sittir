@@ -11,7 +11,7 @@ export namespace Pattern {
 			}
 		}
 		export interface Parenthesized<G extends GrammarMap, K extends Under<'pattern.expression.parenthesized'> = 'pattern.expression.parenthesized'> extends SubKindOf<V.Pattern<G, K>> {
-			// claimed by r
+			// claimed by pr
 			readonly $path: K;
 			readonly pattern: Slot<G, K, 'pattern', V.Pattern.AnyWithExpression<G>>;
 		}

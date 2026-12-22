@@ -457,15 +457,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bracket: Overlay.Routes<Builders>['macroDefinitionBracket'];
 		readonly brace: Overlay.Routes<Builders>['macroDefinitionBrace'];
 	};
-	readonly tokenTreePattern: Builders['buildTokenTreePatternParen'] & {
-		readonly paren: Builders['buildTokenTreePatternParen'];
-		readonly bracket: Builders['buildTokenTreePatternBracket'];
-		readonly brace: Builders['buildTokenTreePatternBrace'];
+	readonly tokenTreePattern: Builders['buildParenTokenTreeMacro'] & {
+		readonly paren: Builders['buildParenTokenTreeMacro'];
+		readonly bracket: Builders['buildBracketTokenTreeMacro'];
+		readonly brace: Builders['buildBraceTokenTreeMacro'];
 	};
-	readonly tokenTree: Builders['buildTokenTreeParen'] & {
-		readonly paren: Builders['buildTokenTreeParen'];
-		readonly bracket: Builders['buildTokenTreeBracket'];
-		readonly brace: Builders['buildTokenTreeBrace'];
+	readonly tokenTree: Builders['buildParenTokenTreeMacro'] & {
+		readonly paren: Builders['buildParenTokenTreeMacro'];
+		readonly bracket: Builders['buildBracketTokenTreeMacro'];
+		readonly brace: Builders['buildBraceTokenTreeMacro'];
 	};
 	readonly modItem: {
 		readonly external: Builders['buildModItemExternal'];

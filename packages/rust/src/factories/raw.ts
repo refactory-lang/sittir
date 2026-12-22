@@ -215,12 +215,6 @@ export const buildLineCommentRegular = dispatched(() => backend().buildLineComme
 export const buildBlockCommentDocOuter = dispatched(() => backend().buildBlockCommentDocOuter);
 export const buildBlockCommentDocInner = dispatched(() => backend().buildBlockCommentDocInner);
 export const buildBlockCommentRegular = dispatched(() => backend().buildBlockCommentRegular);
-export const buildTokenTreePatternParen = dispatched(() => backend().buildTokenTreePatternParen);
-export const buildTokenTreePatternBracket = dispatched(() => backend().buildTokenTreePatternBracket);
-export const buildTokenTreePatternBrace = dispatched(() => backend().buildTokenTreePatternBrace);
-export const buildTokenTreeParen = dispatched(() => backend().buildTokenTreeParen);
-export const buildTokenTreeBracket = dispatched(() => backend().buildTokenTreeBracket);
-export const buildTokenTreeBrace = dispatched(() => backend().buildTokenTreeBrace);
 export const buildDelimTokenTreeParen = dispatched(() => backend().buildDelimTokenTreeParen);
 export const buildDelimTokenTreeBracket = dispatched(() => backend().buildDelimTokenTreeBracket);
 export const buildDelimTokenTreeBrace = dispatched(() => backend().buildDelimTokenTreeBrace);
@@ -277,6 +271,9 @@ export const buildAttributedParameterReceiver = dispatched(() => backend().build
 export const buildParametersElementsReceiver = dispatched(() => backend().buildParametersElementsReceiver);
 export const buildParametersElementsReceiverGroup = dispatched(() => backend().buildParametersElementsReceiverGroup);
 export const buildErrorSentinel = dispatched(() => backend().buildErrorSentinel);
+export const buildParenTokenTreeMacro = dispatched(() => backend().buildParenTokenTreeMacro);
+export const buildBracketTokenTreeMacro = dispatched(() => backend().buildBracketTokenTreeMacro);
+export const buildBraceTokenTreeMacro = dispatched(() => backend().buildBraceTokenTreeMacro);
 export const buildSelfModule = O.buildSelfModule;
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildCrateVisibilityModifier = O.buildCrateVisibilityModifier;
@@ -494,12 +491,6 @@ export const _factoryMap = {
 	block_comment_doc_outer: buildBlockCommentDocOuter,
 	block_comment_doc_inner: buildBlockCommentDocInner,
 	block_comment_regular: buildBlockCommentRegular,
-	token_tree_pattern_paren: buildTokenTreePatternParen,
-	token_tree_pattern_bracket: buildTokenTreePatternBracket,
-	token_tree_pattern_brace: buildTokenTreePatternBrace,
-	token_tree_paren: buildTokenTreeParen,
-	token_tree_bracket: buildTokenTreeBracket,
-	token_tree_brace: buildTokenTreeBrace,
 	delim_token_tree_paren: buildDelimTokenTreeParen,
 	delim_token_tree_bracket: buildDelimTokenTreeBracket,
 	delim_token_tree_brace: buildDelimTokenTreeBrace,
@@ -556,6 +547,9 @@ export const _factoryMap = {
 	parameters_elements_receiver: buildParametersElementsReceiver,
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
+	paren_token_tree_macro: buildParenTokenTreeMacro,
+	bracket_token_tree_macro: buildBracketTokenTreeMacro,
+	brace_token_tree_macro: buildBraceTokenTreeMacro,
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,

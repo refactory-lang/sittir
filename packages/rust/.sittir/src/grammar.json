@@ -324,10 +324,13 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "left",
+          "name": "matcher",
           "content": {
             "type": "SYMBOL",
             "name": "token_tree_pattern"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -336,10 +339,13 @@
         },
         {
           "type": "FIELD",
-          "name": "right",
+          "name": "transcriber",
           "content": {
             "type": "SYMBOL",
             "name": "token_tree"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -406,29 +412,44 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "token_tree_pattern_paren",
-          "annotations": {
-            "variant": "paren",
-            "variantOf": "token_tree_pattern",
-            "default": true
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_pattern_paren",
+            "annotations": {
+              "variant": "paren",
+              "variantOf": "token_tree_pattern",
+              "default": true
+            }
+          },
+          "named": true,
+          "value": "paren_token_tree_macro"
         },
         {
-          "type": "SYMBOL",
-          "name": "token_tree_pattern_bracket",
-          "annotations": {
-            "variant": "bracket",
-            "variantOf": "token_tree_pattern"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_pattern_bracket",
+            "annotations": {
+              "variant": "bracket",
+              "variantOf": "token_tree_pattern"
+            }
+          },
+          "named": true,
+          "value": "bracket_token_tree_macro"
         },
         {
-          "type": "SYMBOL",
-          "name": "token_tree_pattern_brace",
-          "annotations": {
-            "variant": "brace",
-            "variantOf": "token_tree_pattern"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_pattern_brace",
+            "annotations": {
+              "variant": "brace",
+              "variantOf": "token_tree_pattern"
+            }
+          },
+          "named": true,
+          "value": "brace_token_tree_macro"
         }
       ]
     },
@@ -477,7 +498,7 @@
         },
         {
           "type": "FIELD",
-          "name": "token_patterns",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -486,7 +507,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -514,7 +535,7 @@
         },
         {
           "type": "FIELD",
-          "name": "operator",
+          "name": "kleene",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -720,29 +741,44 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "token_tree_paren",
-          "annotations": {
-            "variant": "paren",
-            "variantOf": "token_tree",
-            "default": true
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_paren",
+            "annotations": {
+              "variant": "paren",
+              "variantOf": "token_tree",
+              "default": true
+            }
+          },
+          "named": true,
+          "value": "paren_token_tree_macro"
         },
         {
-          "type": "SYMBOL",
-          "name": "token_tree_bracket",
-          "annotations": {
-            "variant": "bracket",
-            "variantOf": "token_tree"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_bracket",
+            "annotations": {
+              "variant": "bracket",
+              "variantOf": "token_tree"
+            }
+          },
+          "named": true,
+          "value": "bracket_token_tree_macro"
         },
         {
-          "type": "SYMBOL",
-          "name": "token_tree_brace",
-          "annotations": {
-            "variant": "brace",
-            "variantOf": "token_tree"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "token_tree_brace",
+            "annotations": {
+              "variant": "brace",
+              "variantOf": "token_tree"
+            }
+          },
+          "named": true,
+          "value": "brace_token_tree_macro"
         }
       ]
     },
@@ -796,7 +832,7 @@
         },
         {
           "type": "FIELD",
-          "name": "operator",
+          "name": "kleene",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -12258,10 +12294,6 @@
         "hoisted": true
       }
     },
-    "_kw_operator": {
-      "type": "STRING",
-      "value": ".."
-    },
     "_kw_trailing_comma": {
       "type": "STRING",
       "value": ","
@@ -13333,6 +13365,10 @@
         "hoisted": true
       }
     },
+    "_kw_operator": {
+      "type": "STRING",
+      "value": ".."
+    },
     "range_expression_bounded": {
       "type": "PREC_LEFT",
       "value": 1,
@@ -13933,7 +13969,7 @@
         },
         {
           "type": "FIELD",
-          "name": "token_patterns",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -13942,7 +13978,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -13963,7 +13999,7 @@
         },
         {
           "type": "FIELD",
-          "name": "token_patterns",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -13972,7 +14008,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -13993,7 +14029,7 @@
         },
         {
           "type": "FIELD",
-          "name": "token_patterns",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -14002,7 +14038,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -14113,7 +14149,7 @@
         },
         {
           "type": "FIELD",
-          "name": "delim_tokens",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -14122,7 +14158,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -14143,7 +14179,7 @@
         },
         {
           "type": "FIELD",
-          "name": "delim_tokens",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -14152,7 +14188,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {
@@ -14173,7 +14209,7 @@
         },
         {
           "type": "FIELD",
-          "name": "delim_tokens",
+          "name": "tokens",
           "content": {
             "type": "REPEAT",
             "content": {
@@ -14182,7 +14218,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         },
         {

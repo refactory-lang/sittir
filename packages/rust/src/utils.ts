@@ -50,15 +50,15 @@ export const triviaFacts = Object.freeze({
 		[310, ['_statements', '_trailing_expression']],
 		[313, ['_elements']],
 		[314, ['_elements']],
-		[408, ['_token_patterns']],
-		[409, ['_token_patterns']],
-		[410, ['_token_patterns']],
+		[408, ['_tokens']],
+		[409, ['_tokens']],
+		[410, ['_tokens']],
 		[411, ['_tokens']],
 		[412, ['_tokens']],
 		[413, ['_tokens']],
-		[414, ['_delim_tokens']],
-		[415, ['_delim_tokens']],
-		[416, ['_delim_tokens']],
+		[414, ['_tokens']],
+		[415, ['_tokens']],
+		[416, ['_tokens']],
 		[446, ['_elements']],
 		[448, ['_declarations']],
 		[449, ['_declarations']]
@@ -124,22 +124,22 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	179: [['content', 0, undefined, '_content']],
 	181: [
-		['left', 0, undefined, '_left'],
-		['right', 1, undefined, '_right']
+		['matcher', 0, undefined, '_matcher'],
+		['transcriber', 1, undefined, '_transcriber']
 	],
 	184: [
 		['name', 0, undefined, '_name'],
 		['fragment', 1, undefined, '_fragment']
 	],
 	185: [
-		['tokenPatterns', 0, undefined, '_token_patterns'],
+		['tokens', 0, undefined, '_tokens'],
 		['separator', 1, undefined, '_separator'],
-		['operator', 2, undefined, '_operator']
+		['kleene', 2, undefined, '_kleene']
 	],
 	188: [
 		['tokens', 0, undefined, '_tokens'],
 		['separator', 1, undefined, '_separator'],
-		['operator', 2, undefined, '_operator']
+		['kleene', 2, undefined, '_kleene']
 	],
 	189: [['content', 0, undefined, '_content']],
 	190: [['attribute', 0, undefined, '_attribute']],
@@ -647,15 +647,15 @@ export const querySlots: QuerySlots = Object.freeze({
 	404: [['doc', 0, undefined, '_doc']],
 	405: [['doc', 0, undefined, '_doc']],
 	406: [['doc', 0, undefined, '_doc']],
-	408: [['tokenPatterns', 0, undefined, '_token_patterns']],
-	409: [['tokenPatterns', 0, undefined, '_token_patterns']],
-	410: [['tokenPatterns', 0, undefined, '_token_patterns']],
+	408: [['tokens', 0, undefined, '_tokens']],
+	409: [['tokens', 0, undefined, '_tokens']],
+	410: [['tokens', 0, undefined, '_tokens']],
 	411: [['tokens', 0, undefined, '_tokens']],
 	412: [['tokens', 0, undefined, '_tokens']],
 	413: [['tokens', 0, undefined, '_tokens']],
-	414: [['delimTokens', 0, undefined, '_delim_tokens']],
-	415: [['delimTokens', 0, undefined, '_delim_tokens']],
-	416: [['delimTokens', 0, undefined, '_delim_tokens']],
+	414: [['tokens', 0, undefined, '_tokens']],
+	415: [['tokens', 0, undefined, '_tokens']],
+	416: [['tokens', 0, undefined, '_tokens']],
 	417: [
 		['byReference', 0, 'ref', '_by_reference', 132],
 		['mutable', 1, 'mut', '_mutable', 59],
@@ -969,18 +969,26 @@ export const structure: StructureTable = Object.freeze({
 	181: {
 		kind: 'macro_rule',
 		required: [
-			['_left', 'left'],
-			['_right', 'right']
+			['_matcher', 'matcher'],
+			['_transcriber', 'transcriber']
 		],
 		single: [
-			['_left', 'MacroRule.left'],
-			['_right', 'MacroRule.right']
+			['_matcher', 'MacroRule.matcher'],
+			['_transcriber', 'MacroRule.transcriber']
 		],
 		nodeOnly: [
-			['_left', 'MacroRule.left', 'a built TokenTreePattern', [183]],
-			['_right', 'MacroRule.right', 'a built TokenTree', [187]]
+			['_matcher', 'MacroRule.matcher', 'a built TokenTreePattern', [183]],
+			['_transcriber', 'MacroRule.transcriber', 'a built TokenTree', [187]]
 		],
-		config: ['left', 'right']
+		folds: [
+			['_matcher', 'macro_rule.matcher', 408, ['token_tree_pattern_paren']],
+			['_matcher', 'macro_rule.matcher', 409, ['token_tree_pattern_bracket']],
+			['_matcher', 'macro_rule.matcher', 410, ['token_tree_pattern_brace']],
+			['_transcriber', 'macro_rule.transcriber', 408, ['token_tree_paren']],
+			['_transcriber', 'macro_rule.transcriber', 409, ['token_tree_bracket']],
+			['_transcriber', 'macro_rule.transcriber', 410, ['token_tree_brace']]
+		],
+		config: ['matcher', 'transcriber']
 	},
 	184: {
 		kind: 'token_binding_pattern',
@@ -997,24 +1005,29 @@ export const structure: StructureTable = Object.freeze({
 	},
 	185: {
 		kind: 'token_repetition_pattern',
-		required: [['_operator', 'operator']],
+		required: [['_kleene', 'kleene']],
 		single: [['_separator', 'TokenRepetitionPattern.separator']],
 		nodeOnly: [
 			[
-				'_token_patterns',
-				'TokenRepetitionPattern.tokenPatterns',
+				'_tokens',
+				'TokenRepetitionPattern.tokens',
 				'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken',
 				[131, 183, 184, 185, 189]
 			],
 			['_separator', 'TokenRepetitionPattern.separator', 'buildTokenRepetitionPatternText(\u2026)', [11]]
 		],
-		kindIds: [['_operator', 'TokenRepetitionPattern.operator', [8, 9, 10]]],
-		config: ['tokenPatterns', 'separator', 'operator'],
-		lists: [['tokenPatterns', false, 'key']]
+		kindIds: [['_kleene', 'TokenRepetitionPattern.kleene', [8, 9, 10]]],
+		folds: [
+			['_tokens', 'token_repetition_pattern.tokens', 408, ['token_tree_pattern_paren']],
+			['_tokens', 'token_repetition_pattern.tokens', 409, ['token_tree_pattern_bracket']],
+			['_tokens', 'token_repetition_pattern.tokens', 410, ['token_tree_pattern_brace']]
+		],
+		config: ['tokens', 'separator', 'kleene'],
+		lists: [['tokens', false, 'key']]
 	},
 	188: {
 		kind: 'token_repetition',
-		required: [['_operator', 'operator']],
+		required: [['_kleene', 'kleene']],
 		single: [['_separator', 'TokenRepetition.separator']],
 		nodeOnly: [
 			[
@@ -1025,8 +1038,13 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['_separator', 'TokenRepetition.separator', 'buildTokenRepetitionPatternText(\u2026)', [11]]
 		],
-		kindIds: [['_operator', 'TokenRepetition.operator', [8, 9, 10]]],
-		config: ['tokens', 'separator', 'operator'],
+		kindIds: [['_kleene', 'TokenRepetition.kleene', [8, 9, 10]]],
+		folds: [
+			['_tokens', 'token_repetition.tokens', 408, ['token_tree_paren']],
+			['_tokens', 'token_repetition.tokens', 409, ['token_tree_bracket']],
+			['_tokens', 'token_repetition.tokens', 410, ['token_tree_brace']]
+		],
+		config: ['tokens', 'separator', 'kleene'],
 		lists: [['tokens', false, 'key']]
 	},
 	189: {
@@ -3397,97 +3415,151 @@ export const structure: StructureTable = Object.freeze({
 		config: ['doc']
 	},
 	408: {
-		kind: 'token_tree_pattern_paren',
+		kind: 'paren_token_tree_macro',
 		nodeOnly: [
 			[
-				'_token_patterns',
-				'TokenTreePatternParen.tokenPatterns',
-				'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken',
-				[131, 183, 184, 185, 189]
+				'_tokens',
+				'ParenTokenTreeMacro.tokens',
+				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern',
+				[131, 183, 184, 185, 187, 188, 189]
 			]
 		],
-		lists: [['tokenPatterns', false, 0]]
+		narrowings: [
+			[
+				'token_tree_pattern_paren',
+				[
+					[
+						'tokens',
+						[131, 183, 184, 185, 189],
+						false,
+						[
+							[408, ['token_tree_pattern_paren']],
+							[409, ['token_tree_pattern_bracket']],
+							[410, ['token_tree_pattern_brace']]
+						]
+					]
+				]
+			],
+			[
+				'token_tree_paren',
+				[
+					[
+						'tokens',
+						[131, 187, 188, 189],
+						false,
+						[
+							[408, ['token_tree_paren']],
+							[409, ['token_tree_bracket']],
+							[410, ['token_tree_brace']]
+						]
+					]
+				]
+			]
+		],
+		lists: [['tokens', false, 0]]
 	},
 	409: {
-		kind: 'token_tree_pattern_bracket',
+		kind: 'bracket_token_tree_macro',
 		nodeOnly: [
 			[
-				'_token_patterns',
-				'TokenTreePatternBracket.tokenPatterns',
-				'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken',
-				[131, 183, 184, 185, 189]
+				'_tokens',
+				'BracketTokenTreeMacro.tokens',
+				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern',
+				[131, 183, 184, 185, 187, 188, 189]
 			]
 		],
-		lists: [['tokenPatterns', false, 0]]
+		narrowings: [
+			[
+				'token_tree_pattern_bracket',
+				[
+					[
+						'tokens',
+						[131, 183, 184, 185, 189],
+						false,
+						[
+							[408, ['token_tree_pattern_paren']],
+							[409, ['token_tree_pattern_bracket']],
+							[410, ['token_tree_pattern_brace']]
+						]
+					]
+				]
+			],
+			[
+				'token_tree_bracket',
+				[
+					[
+						'tokens',
+						[131, 187, 188, 189],
+						false,
+						[
+							[408, ['token_tree_paren']],
+							[409, ['token_tree_bracket']],
+							[410, ['token_tree_brace']]
+						]
+					]
+				]
+			]
+		],
+		lists: [['tokens', false, 0]]
 	},
 	410: {
-		kind: 'token_tree_pattern_brace',
-		nodeOnly: [
-			[
-				'_token_patterns',
-				'TokenTreePatternBrace.tokenPatterns',
-				'a built TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern / Metavariable / NonSpecialToken',
-				[131, 183, 184, 185, 189]
-			]
-		],
-		lists: [['tokenPatterns', false, 0]]
-	},
-	411: {
-		kind: 'token_tree_paren',
+		kind: 'brace_token_tree_macro',
 		nodeOnly: [
 			[
 				'_tokens',
-				'TokenTreeParen.tokens',
-				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken',
-				[131, 187, 188, 189]
+				'BraceTokenTreeMacro.tokens',
+				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken / TokenTreePattern / TokenRepetitionPattern / TokenBindingPattern',
+				[131, 183, 184, 185, 187, 188, 189]
 			]
 		],
-		lists: [['tokens', false, 0]]
-	},
-	412: {
-		kind: 'token_tree_bracket',
-		nodeOnly: [
+		narrowings: [
 			[
-				'_tokens',
-				'TokenTreeBracket.tokens',
-				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken',
-				[131, 187, 188, 189]
-			]
-		],
-		lists: [['tokens', false, 0]]
-	},
-	413: {
-		kind: 'token_tree_brace',
-		nodeOnly: [
+				'token_tree_pattern_brace',
+				[
+					[
+						'tokens',
+						[131, 183, 184, 185, 189],
+						false,
+						[
+							[408, ['token_tree_pattern_paren']],
+							[409, ['token_tree_pattern_bracket']],
+							[410, ['token_tree_pattern_brace']]
+						]
+					]
+				]
+			],
 			[
-				'_tokens',
-				'TokenTreeBrace.tokens',
-				'a built TokenTree / TokenRepetition / Metavariable / NonSpecialToken',
-				[131, 187, 188, 189]
+				'token_tree_brace',
+				[
+					[
+						'tokens',
+						[131, 187, 188, 189],
+						false,
+						[
+							[408, ['token_tree_paren']],
+							[409, ['token_tree_bracket']],
+							[410, ['token_tree_brace']]
+						]
+					]
+				]
 			]
 		],
 		lists: [['tokens', false, 0]]
 	},
 	414: {
 		kind: 'delim_token_tree_paren',
-		nodeOnly: [
-			['_delim_tokens', 'DelimTokenTreeParen.delimTokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]
-		],
-		lists: [['delimTokens', false, 0]]
+		nodeOnly: [['_tokens', 'DelimTokenTreeParen.tokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]],
+		lists: [['tokens', false, 0]]
 	},
 	415: {
 		kind: 'delim_token_tree_bracket',
-		nodeOnly: [
-			['_delim_tokens', 'DelimTokenTreeBracket.delimTokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]
-		],
-		lists: [['delimTokens', false, 0]]
+		nodeOnly: [['_tokens', 'DelimTokenTreeBracket.tokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]],
+		lists: [['tokens', false, 0]]
 	},
 	416: {
 		kind: 'delim_token_tree_brace',
-		nodeOnly: [
-			['_delim_tokens', 'DelimTokenTreeBrace.delimTokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]
-		],
-		lists: [['delimTokens', false, 0]]
+		nodeOnly: [['_tokens', 'DelimTokenTreeBrace.tokens', 'a built NonSpecialToken / DelimTokenTree', [189, 257]]],
+		lists: [['tokens', false, 0]]
 	},
 	417: {
 		kind: 'field_pattern_shorthand',

@@ -548,6 +548,21 @@ describe('resolveRoutes', () => {
 		}
 	});
 
+	it('names a kind by the parent its least refined claims share, when others refine those further, whatever their order', async () => {
+		const claims = [
+			'(binary operator: "+") @expression.binary.add',
+			'(binary operator: "-") @expression.binary.subtract',
+			'(binary operator: "*") @expression.binary.subtract.exact'
+		];
+		for (const order of [claims, [...claims].reverse()])
+			expect(resolveRoutes(await grammar(order.join('\n'))).vocabOf.get('binary')).toBe('expression.binary');
+	});
+
+	it('refuses a kind whose least refined claims have different parents, even where one parent is beneath the other', async () => {
+		const bindings = await grammar(['(binary operator: "+") @expression.binary', '(binary operator: "-") @expression.unary.negation'].join('\n'));
+		expect(() => resolveRoutes(bindings)).toThrow(/share no parent/);
+	});
+
 	it('refuses a kind whose only claims refine different parents', async () => {
 		const bindings = await grammar(['(binary operator: "+") @expression.binary.add', '(binary operator: "-") @expression.unary.negation'].join('\n'));
 		expect(() => resolveRoutes(bindings)).toThrow(/binary.*expression\.binary.*expression\.unary/);

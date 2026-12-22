@@ -1011,6 +1011,74 @@
 			"name": "item"
 		}
 	],
+	"brace_token_tree_macro": [
+		{
+			"kind": "seam",
+			"field": "brace_token_tree_macro_before"
+		},
+		{
+			"kind": "text",
+			"text": "{"
+		},
+		{
+			"kind": "seam",
+			"field": "lbrace_after"
+		},
+		{
+			"kind": "slot",
+			"name": "tokens",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "brace_token_tree_macro_after"
+		}
+	],
+	"bracket_token_tree_macro": [
+		{
+			"kind": "seam",
+			"field": "bracket_token_tree_macro_before"
+		},
+		{
+			"kind": "text",
+			"text": "["
+		},
+		{
+			"kind": "seam",
+			"field": "lbrack_after"
+		},
+		{
+			"kind": "slot",
+			"name": "tokens",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "rbrack_before"
+		},
+		{
+			"kind": "text",
+			"text": "]"
+		},
+		{
+			"kind": "seam",
+			"field": "bracket_token_tree_macro_after"
+		}
+	],
 	"bracketed_type": [
 		{
 			"kind": "seam",
@@ -1923,7 +1991,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "delim_tokens",
+			"name": "tokens",
 			"join": {
 				"previous": true,
 				"next": true
@@ -1957,7 +2025,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "delim_tokens",
+			"name": "tokens",
 			"join": {
 				"previous": true,
 				"next": true
@@ -1991,7 +2059,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "delim_tokens",
+			"name": "tokens",
 			"join": {
 				"previous": true,
 				"next": true
@@ -4894,7 +4962,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "matcher"
 		},
 		{
 			"kind": "seam",
@@ -4910,7 +4978,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right"
+			"name": "transcriber"
 		},
 		{
 			"kind": "seam",
@@ -5900,6 +5968,40 @@
 		{
 			"kind": "seam",
 			"field": "parameters_elements_receiver_group_after"
+		}
+	],
+	"paren_token_tree_macro": [
+		{
+			"kind": "seam",
+			"field": "paren_token_tree_macro_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "tokens",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "paren_token_tree_macro_after"
 		}
 	],
 	"parenthesized_expression": [
@@ -7851,7 +7953,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "kleene"
 		},
 		{
 			"kind": "seam",
@@ -7885,7 +7987,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "token_patterns",
+			"name": "tokens",
 			"join": {
 				"previous": true,
 				"next": true
@@ -7918,215 +8020,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "kleene"
 		},
 		{
 			"kind": "seam",
 			"field": "token_repetition_pattern_after"
-		}
-	],
-	"token_tree_brace": [
-		{
-			"kind": "seam",
-			"field": "token_tree_brace_before"
-		},
-		{
-			"kind": "text",
-			"text": "{"
-		},
-		{
-			"kind": "seam",
-			"field": "lbrace_after"
-		},
-		{
-			"kind": "slot",
-			"name": "tokens",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rbrace_before"
-		},
-		{
-			"kind": "text",
-			"text": "}"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_brace_after"
-		}
-	],
-	"token_tree_bracket": [
-		{
-			"kind": "seam",
-			"field": "token_tree_bracket_before"
-		},
-		{
-			"kind": "text",
-			"text": "["
-		},
-		{
-			"kind": "seam",
-			"field": "lbrack_after"
-		},
-		{
-			"kind": "slot",
-			"name": "tokens",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rbrack_before"
-		},
-		{
-			"kind": "text",
-			"text": "]"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_bracket_after"
-		}
-	],
-	"token_tree_paren": [
-		{
-			"kind": "seam",
-			"field": "token_tree_paren_before"
-		},
-		{
-			"kind": "text",
-			"text": "("
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_after"
-		},
-		{
-			"kind": "slot",
-			"name": "tokens",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rparen_before"
-		},
-		{
-			"kind": "text",
-			"text": ")"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_paren_after"
-		}
-	],
-	"token_tree_pattern_brace": [
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_brace_before"
-		},
-		{
-			"kind": "text",
-			"text": "{"
-		},
-		{
-			"kind": "seam",
-			"field": "lbrace_after"
-		},
-		{
-			"kind": "slot",
-			"name": "token_patterns",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rbrace_before"
-		},
-		{
-			"kind": "text",
-			"text": "}"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_brace_after"
-		}
-	],
-	"token_tree_pattern_bracket": [
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_bracket_before"
-		},
-		{
-			"kind": "text",
-			"text": "["
-		},
-		{
-			"kind": "seam",
-			"field": "lbrack_after"
-		},
-		{
-			"kind": "slot",
-			"name": "token_patterns",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rbrack_before"
-		},
-		{
-			"kind": "text",
-			"text": "]"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_bracket_after"
-		}
-	],
-	"token_tree_pattern_paren": [
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_paren_before"
-		},
-		{
-			"kind": "text",
-			"text": "("
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_after"
-		},
-		{
-			"kind": "slot",
-			"name": "token_patterns",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "rparen_before"
-		},
-		{
-			"kind": "text",
-			"text": ")"
-		},
-		{
-			"kind": "seam",
-			"field": "token_tree_pattern_paren_after"
 		}
 	],
 	"trait_bounds": [

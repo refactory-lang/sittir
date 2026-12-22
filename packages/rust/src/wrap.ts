@@ -218,8 +218,8 @@ export function wrapMacroRule(data: T.MacroRule, tree: TreeHandle): T.MacroRule.
 		...data,
 		$type: TSKindId.MacroRule as const,
 		$with: undefined as unknown as object,
-		left: O.objectMacroRule$left,
-		right: O.objectMacroRule$right,
+		matcher: O.objectMacroRule$matcher,
+		transcriber: O.objectMacroRule$transcriber,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -236,7 +236,11 @@ export function wrapMacroRule(data: T.MacroRule, tree: TreeHandle): T.MacroRule.
 		[WITH]: wrapMacroRule$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: O.objectMacroRule$with$left, right: O.objectMacroRule$with$right, [RECEIVER]: node };
+	node.$with = {
+		matcher: O.objectMacroRule$with$matcher,
+		transcriber: O.objectMacroRule$with$transcriber,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MacroRule.Parsed;
 }
@@ -245,16 +249,19 @@ function wrapMacroRule$with(node: Held, setter: string, args: readonly unknown[]
 	const data = node[INPUT] as T.MacroRule;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.MacroRule['_left']>) =>
+		case 'matcher':
+			return applySetter(args, (v: NonNullable<T.MacroRule['_matcher']>) =>
 				rebuilt(node, handle, () =>
-					wrapMacroRule({ ...$edited(data), _left: admitSlot(handle, TSKindId.MacroRule, 'left', v) }, tree)
+					wrapMacroRule({ ...$edited(data), _matcher: admitSlot(handle, TSKindId.MacroRule, 'matcher', v) }, tree)
 				)
 			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.MacroRule['_right']>) =>
+		case 'transcriber':
+			return applySetter(args, (v: NonNullable<T.MacroRule['_transcriber']>) =>
 				rebuilt(node, handle, () =>
-					wrapMacroRule({ ...$edited(data), _right: admitSlot(handle, TSKindId.MacroRule, 'right', v) }, tree)
+					wrapMacroRule(
+						{ ...$edited(data), _transcriber: admitSlot(handle, TSKindId.MacroRule, 'transcriber', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -329,9 +336,9 @@ export function wrapTokenRepetitionPattern(
 		...data,
 		$type: TSKindId.TokenRepetitionPattern as const,
 		$with: undefined as unknown as object,
-		tokenPatterns: O.objectTokenRepetitionPattern$tokenPatterns,
+		tokens: O.objectTokenRepetitionPattern$tokens,
 		separator: O.objectTokenRepetitionPattern$separator,
-		operator: O.objectTokenRepetitionPattern$operator,
+		kleene: O.objectTokenRepetitionPattern$kleene,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -349,9 +356,9 @@ export function wrapTokenRepetitionPattern(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		tokenPatterns: O.objectTokenRepetitionPattern$with$tokenPatterns,
+		tokens: O.objectTokenRepetitionPattern$with$tokens,
 		separator: O.objectTokenRepetitionPattern$with$separator,
-		operator: O.objectTokenRepetitionPattern$with$operator,
+		kleene: O.objectTokenRepetitionPattern$with$kleene,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -362,14 +369,11 @@ function wrapTokenRepetitionPattern$with(node: Held, setter: string, args: reado
 	const data = node[INPUT] as T.TokenRepetitionPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(args, (...v: NonNullable<T.TokenRepetitionPattern['_token_patterns']>[number][]) =>
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.TokenRepetitionPattern['_tokens']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapTokenRepetitionPattern(
-						{
-							...$edited(data),
-							_token_patterns: admitSlot(handle, TSKindId.TokenRepetitionPattern, 'tokenPatterns', restItems(v))
-						},
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.TokenRepetitionPattern, 'tokens', restItems(v)) },
 						tree
 					)
 				)
@@ -383,11 +387,11 @@ function wrapTokenRepetitionPattern$with(node: Held, setter: string, args: reado
 					)
 				)
 			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.TokenRepetitionPattern['_operator']>) =>
+		case 'kleene':
+			return applySetter(args, (v: NonNullable<T.TokenRepetitionPattern['_kleene']>) =>
 				rebuilt(node, handle, () =>
 					wrapTokenRepetitionPattern(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.TokenRepetitionPattern, 'operator', v) },
+						{ ...$edited(data), _kleene: admitSlot(handle, TSKindId.TokenRepetitionPattern, 'kleene', v) },
 						tree
 					)
 				)
@@ -404,7 +408,7 @@ export function wrapTokenRepetition(data: T.TokenRepetition, tree: TreeHandle): 
 		$with: undefined as unknown as object,
 		tokens: O.objectTokenRepetition$tokens,
 		separator: O.objectTokenRepetition$separator,
-		operator: O.objectTokenRepetition$operator,
+		kleene: O.objectTokenRepetition$kleene,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -424,7 +428,7 @@ export function wrapTokenRepetition(data: T.TokenRepetition, tree: TreeHandle): 
 	node.$with = {
 		tokens: O.objectTokenRepetition$with$tokens,
 		separator: O.objectTokenRepetition$with$separator,
-		operator: O.objectTokenRepetition$with$operator,
+		kleene: O.objectTokenRepetition$with$kleene,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -453,11 +457,11 @@ function wrapTokenRepetition$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.TokenRepetition['_operator']>) =>
+		case 'kleene':
+			return applySetter(args, (v: NonNullable<T.TokenRepetition['_kleene']>) =>
 				rebuilt(node, handle, () =>
 					wrapTokenRepetition(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.TokenRepetition, 'operator', v) },
+						{ ...$edited(data), _kleene: admitSlot(handle, TSKindId.TokenRepetition, 'kleene', v) },
 						tree
 					)
 				)
@@ -15458,301 +15462,13 @@ function wrapBlockCommentDocInner$with(node: Held, setter: string, args: readonl
 	throw new Error(`block_comment_doc_inner has no $with.${setter}`);
 }
 
-export function wrapTokenTreePatternParen(
-	data: T.TokenTreePatternParen,
-	tree: TreeHandle
-): T.TokenTreePatternParen.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreePatternParen as const,
-		$with: undefined as unknown as object,
-		tokenPatterns: O.objectTokenTreePatternParen$tokenPatterns,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreePatternParen$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokenPatterns: O.objectTokenTreePatternParen$with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternParen.Parsed;
-}
-function wrapTokenTreePatternParen$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreePatternParen;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(args, (...v: NonNullable<T.TokenTreePatternParen['_token_patterns']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreePatternParen(
-						{
-							...$edited(data),
-							_token_patterns: admitSlot(handle, TSKindId.TokenTreePatternParen, 'tokenPatterns', restItems(v))
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_pattern_paren has no $with.${setter}`);
-}
-
-export function wrapTokenTreePatternBracket(
-	data: T.TokenTreePatternBracket,
-	tree: TreeHandle
-): T.TokenTreePatternBracket.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreePatternBracket as const,
-		$with: undefined as unknown as object,
-		tokenPatterns: O.objectTokenTreePatternBracket$tokenPatterns,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreePatternBracket$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokenPatterns: O.objectTokenTreePatternBracket$with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternBracket.Parsed;
-}
-function wrapTokenTreePatternBracket$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreePatternBracket;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(args, (...v: NonNullable<T.TokenTreePatternBracket['_token_patterns']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreePatternBracket(
-						{
-							...$edited(data),
-							_token_patterns: admitSlot(handle, TSKindId.TokenTreePatternBracket, 'tokenPatterns', restItems(v))
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_pattern_bracket has no $with.${setter}`);
-}
-
-export function wrapTokenTreePatternBrace(
-	data: T.TokenTreePatternBrace,
-	tree: TreeHandle
-): T.TokenTreePatternBrace.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreePatternBrace as const,
-		$with: undefined as unknown as object,
-		tokenPatterns: O.objectTokenTreePatternBrace$tokenPatterns,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreePatternBrace$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokenPatterns: O.objectTokenTreePatternBrace$with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternBrace.Parsed;
-}
-function wrapTokenTreePatternBrace$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreePatternBrace;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokenPatterns':
-			return applySetter(args, (...v: NonNullable<T.TokenTreePatternBrace['_token_patterns']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreePatternBrace(
-						{
-							...$edited(data),
-							_token_patterns: admitSlot(handle, TSKindId.TokenTreePatternBrace, 'tokenPatterns', restItems(v))
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_pattern_brace has no $with.${setter}`);
-}
-
-export function wrapTokenTreeParen(data: T.TokenTreeParen, tree: TreeHandle): T.TokenTreeParen.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreeParen as const,
-		$with: undefined as unknown as object,
-		tokens: O.objectTokenTreeParen$tokens,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreeParen$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokens: O.objectTokenTreeParen$with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeParen.Parsed;
-}
-function wrapTokenTreeParen$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreeParen;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...v: NonNullable<T.TokenTreeParen['_tokens']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreeParen(
-						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.TokenTreeParen, 'tokens', restItems(v)) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_paren has no $with.${setter}`);
-}
-
-export function wrapTokenTreeBracket(data: T.TokenTreeBracket, tree: TreeHandle): T.TokenTreeBracket.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreeBracket as const,
-		$with: undefined as unknown as object,
-		tokens: O.objectTokenTreeBracket$tokens,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreeBracket$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokens: O.objectTokenTreeBracket$with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeBracket.Parsed;
-}
-function wrapTokenTreeBracket$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreeBracket;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...v: NonNullable<T.TokenTreeBracket['_tokens']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreeBracket(
-						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.TokenTreeBracket, 'tokens', restItems(v)) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_bracket has no $with.${setter}`);
-}
-
-export function wrapTokenTreeBrace(data: T.TokenTreeBrace, tree: TreeHandle): T.TokenTreeBrace.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.TokenTreeBrace as const,
-		$with: undefined as unknown as object,
-		tokens: O.objectTokenTreeBrace$tokens,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapTokenTreeBrace$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { tokens: O.objectTokenTreeBrace$with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeBrace.Parsed;
-}
-function wrapTokenTreeBrace$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.TokenTreeBrace;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'tokens':
-			return applySetter(args, (...v: NonNullable<T.TokenTreeBrace['_tokens']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapTokenTreeBrace(
-						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.TokenTreeBrace, 'tokens', restItems(v)) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`token_tree_brace has no $with.${setter}`);
-}
-
 export function wrapDelimTokenTreeParen(data: T.DelimTokenTreeParen, tree: TreeHandle): T.DelimTokenTreeParen.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.DelimTokenTreeParen as const,
 		$with: undefined as unknown as object,
-		delimTokens: O.objectDelimTokenTreeParen$delimTokens,
+		tokens: O.objectDelimTokenTreeParen$tokens,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -15769,7 +15485,7 @@ export function wrapDelimTokenTreeParen(data: T.DelimTokenTreeParen, tree: TreeH
 		[WITH]: wrapDelimTokenTreeParen$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { delimTokens: O.objectDelimTokenTreeParen$with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: O.objectDelimTokenTreeParen$with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeParen.Parsed;
 }
@@ -15778,14 +15494,11 @@ function wrapDelimTokenTreeParen$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.DelimTokenTreeParen;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'delimTokens':
-			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeParen['_delim_tokens']>[number][]) =>
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeParen['_tokens']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapDelimTokenTreeParen(
-						{
-							...$edited(data),
-							_delim_tokens: admitSlot(handle, TSKindId.DelimTokenTreeParen, 'delimTokens', restItems(v))
-						},
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.DelimTokenTreeParen, 'tokens', restItems(v)) },
 						tree
 					)
 				)
@@ -15803,7 +15516,7 @@ export function wrapDelimTokenTreeBracket(
 		...data,
 		$type: TSKindId.DelimTokenTreeBracket as const,
 		$with: undefined as unknown as object,
-		delimTokens: O.objectDelimTokenTreeBracket$delimTokens,
+		tokens: O.objectDelimTokenTreeBracket$tokens,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -15820,7 +15533,7 @@ export function wrapDelimTokenTreeBracket(
 		[WITH]: wrapDelimTokenTreeBracket$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { delimTokens: O.objectDelimTokenTreeBracket$with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: O.objectDelimTokenTreeBracket$with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeBracket.Parsed;
 }
@@ -15829,14 +15542,11 @@ function wrapDelimTokenTreeBracket$with(node: Held, setter: string, args: readon
 	const data = node[INPUT] as T.DelimTokenTreeBracket;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'delimTokens':
-			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeBracket['_delim_tokens']>[number][]) =>
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeBracket['_tokens']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapDelimTokenTreeBracket(
-						{
-							...$edited(data),
-							_delim_tokens: admitSlot(handle, TSKindId.DelimTokenTreeBracket, 'delimTokens', restItems(v))
-						},
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.DelimTokenTreeBracket, 'tokens', restItems(v)) },
 						tree
 					)
 				)
@@ -15851,7 +15561,7 @@ export function wrapDelimTokenTreeBrace(data: T.DelimTokenTreeBrace, tree: TreeH
 		...data,
 		$type: TSKindId.DelimTokenTreeBrace as const,
 		$with: undefined as unknown as object,
-		delimTokens: O.objectDelimTokenTreeBrace$delimTokens,
+		tokens: O.objectDelimTokenTreeBrace$tokens,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -15868,7 +15578,7 @@ export function wrapDelimTokenTreeBrace(data: T.DelimTokenTreeBrace, tree: TreeH
 		[WITH]: wrapDelimTokenTreeBrace$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { delimTokens: O.objectDelimTokenTreeBrace$with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: O.objectDelimTokenTreeBrace$with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeBrace.Parsed;
 }
@@ -15877,14 +15587,11 @@ function wrapDelimTokenTreeBrace$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.DelimTokenTreeBrace;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'delimTokens':
-			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeBrace['_delim_tokens']>[number][]) =>
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.DelimTokenTreeBrace['_tokens']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapDelimTokenTreeBrace(
-						{
-							...$edited(data),
-							_delim_tokens: admitSlot(handle, TSKindId.DelimTokenTreeBrace, 'delimTokens', restItems(v))
-						},
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.DelimTokenTreeBrace, 'tokens', restItems(v)) },
 						tree
 					)
 				)
@@ -18983,6 +18690,144 @@ function wrapParametersElementsReceiverGroup$elements$native(this: object) {
 	return hydrateSlot<T.ParametersElements | undefined>(this, '_elements', tree);
 }
 
+export function wrapParenTokenTreeMacro(data: T.ParenTokenTreeMacro, tree: TreeHandle): T.ParenTokenTreeMacro.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ParenTokenTreeMacro as const,
+		$with: undefined as unknown as object,
+		tokens: O.objectParenTokenTreeMacro$tokens,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapParenTokenTreeMacro$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { tokens: O.objectParenTokenTreeMacro$with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	return node as unknown as T.ParenTokenTreeMacro.Parsed;
+}
+function wrapParenTokenTreeMacro$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ParenTokenTreeMacro;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.ParenTokenTreeMacro['_tokens']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapParenTokenTreeMacro(
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.ParenTokenTreeMacro, 'tokens', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`paren_token_tree_macro has no $with.${setter}`);
+}
+
+export function wrapBracketTokenTreeMacro(
+	data: T.BracketTokenTreeMacro,
+	tree: TreeHandle
+): T.BracketTokenTreeMacro.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.BracketTokenTreeMacro as const,
+		$with: undefined as unknown as object,
+		tokens: O.objectBracketTokenTreeMacro$tokens,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapBracketTokenTreeMacro$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { tokens: O.objectBracketTokenTreeMacro$with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	return node as unknown as T.BracketTokenTreeMacro.Parsed;
+}
+function wrapBracketTokenTreeMacro$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.BracketTokenTreeMacro;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.BracketTokenTreeMacro['_tokens']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapBracketTokenTreeMacro(
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.BracketTokenTreeMacro, 'tokens', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`bracket_token_tree_macro has no $with.${setter}`);
+}
+
+export function wrapBraceTokenTreeMacro(data: T.BraceTokenTreeMacro, tree: TreeHandle): T.BraceTokenTreeMacro.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.BraceTokenTreeMacro as const,
+		$with: undefined as unknown as object,
+		tokens: O.objectBraceTokenTreeMacro$tokens,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapBraceTokenTreeMacro$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { tokens: O.objectBraceTokenTreeMacro$with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	return node as unknown as T.BraceTokenTreeMacro.Parsed;
+}
+function wrapBraceTokenTreeMacro$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.BraceTokenTreeMacro;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'tokens':
+			return applySetter(args, (...v: NonNullable<T.BraceTokenTreeMacro['_tokens']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapBraceTokenTreeMacro(
+						{ ...$edited(data), _tokens: admitSlot(handle, TSKindId.BraceTokenTreeMacro, 'tokens', restItems(v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`brace_token_tree_macro has no $with.${setter}`);
+}
+
 export function wrapQualifiedIdentifier(data: T.QualifiedIdentifier, tree: TreeHandle): T.QualifiedIdentifier.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -19890,10 +19735,10 @@ function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.Expr
 	return node as unknown as T.ExpressionStatement.Parsed;
 }
 
-function viewMacroRule$left(this: RecordHandle) {
+function viewMacroRule$matcher(this: RecordHandle) {
 	return viewSlot<T.TokenTreePattern>(this, 2);
 }
-function viewMacroRule$right(this: RecordHandle) {
+function viewMacroRule$transcriber(this: RecordHandle) {
 	return viewSlot<T.TokenTree>(this, 3);
 }
 function viewMacroRule(data: RecordPosition, tree: TreeHandle): T.MacroRule.Parsed {
@@ -19904,8 +19749,8 @@ function viewMacroRule(data: RecordPosition, tree: TreeHandle): T.MacroRule.Pars
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewMacroRule$left,
-		right: viewMacroRule$right,
+		matcher: viewMacroRule$matcher,
+		transcriber: viewMacroRule$transcriber,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -19917,7 +19762,7 @@ function viewMacroRule(data: RecordPosition, tree: TreeHandle): T.MacroRule.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { matcher: $with$matcher, transcriber: $with$transcriber, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MacroRule.Parsed;
 }
@@ -19954,7 +19799,7 @@ function viewTokenBindingPattern(data: RecordPosition, tree: TreeHandle): T.Toke
 	return node as unknown as T.TokenBindingPattern.Parsed;
 }
 
-function viewTokenRepetitionPattern$tokenPatterns(this: RecordHandle) {
+function viewTokenRepetitionPattern$tokens(this: RecordHandle) {
 	return viewSlots<
 		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
 	>(this, 2, true);
@@ -19962,7 +19807,7 @@ function viewTokenRepetitionPattern$tokenPatterns(this: RecordHandle) {
 function viewTokenRepetitionPattern$separator(this: RecordHandle) {
 	return viewSlot<T.TokenRepetitionPatternText | undefined>(this, 3);
 }
-function viewTokenRepetitionPattern$operator(this: RecordHandle) {
+function viewTokenRepetitionPattern$kleene(this: RecordHandle) {
 	return childSlot(this, 4);
 }
 function viewTokenRepetitionPattern(data: RecordPosition, tree: TreeHandle): T.TokenRepetitionPattern.Parsed {
@@ -19973,9 +19818,9 @@ function viewTokenRepetitionPattern(data: RecordPosition, tree: TreeHandle): T.T
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		tokenPatterns: viewTokenRepetitionPattern$tokenPatterns,
+		tokens: viewTokenRepetitionPattern$tokens,
 		separator: viewTokenRepetitionPattern$separator,
-		operator: viewTokenRepetitionPattern$operator,
+		kleene: viewTokenRepetitionPattern$kleene,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -19987,12 +19832,7 @@ function viewTokenRepetitionPattern(data: RecordPosition, tree: TreeHandle): T.T
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = {
-		tokenPatterns: $with$tokenPatterns,
-		separator: $with$separator,
-		operator: $with$operator,
-		[RECEIVER]: node
-	};
+	node.$with = { tokens: $with$tokens, separator: $with$separator, kleene: $with$kleene, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TokenRepetitionPattern.Parsed;
 }
@@ -20003,7 +19843,7 @@ function viewTokenRepetition$tokens(this: RecordHandle) {
 function viewTokenRepetition$separator(this: RecordHandle) {
 	return viewSlot<T.TokenRepetitionPatternText | undefined>(this, 3);
 }
-function viewTokenRepetition$operator(this: RecordHandle) {
+function viewTokenRepetition$kleene(this: RecordHandle) {
 	return childSlot(this, 4);
 }
 function viewTokenRepetition(data: RecordPosition, tree: TreeHandle): T.TokenRepetition.Parsed {
@@ -20016,7 +19856,7 @@ function viewTokenRepetition(data: RecordPosition, tree: TreeHandle): T.TokenRep
 		$_layout: data.$_layout,
 		tokens: viewTokenRepetition$tokens,
 		separator: viewTokenRepetition$separator,
-		operator: viewTokenRepetition$operator,
+		kleene: viewTokenRepetition$kleene,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20028,7 +19868,7 @@ function viewTokenRepetition(data: RecordPosition, tree: TreeHandle): T.TokenRep
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: $with$tokens, separator: $with$separator, operator: $with$operator, [RECEIVER]: node };
+	node.$with = { tokens: $with$tokens, separator: $with$separator, kleene: $with$kleene, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TokenRepetition.Parsed;
 }
@@ -28280,181 +28120,7 @@ function viewBlockCommentDocInner(data: RecordPosition, tree: TreeHandle): T.Blo
 	return node as unknown as T.BlockCommentDocInner.Parsed;
 }
 
-function viewTokenTreePatternParen$tokenPatterns(this: RecordHandle) {
-	return viewSlots<
-		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(this, 2, true);
-}
-function viewTokenTreePatternParen(data: RecordPosition, tree: TreeHandle): T.TokenTreePatternParen.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreePatternParen as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokenPatterns: viewTokenTreePatternParen$tokenPatterns,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokenPatterns: $with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternParen.Parsed;
-}
-
-function viewTokenTreePatternBracket$tokenPatterns(this: RecordHandle) {
-	return viewSlots<
-		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(this, 2, true);
-}
-function viewTokenTreePatternBracket(data: RecordPosition, tree: TreeHandle): T.TokenTreePatternBracket.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreePatternBracket as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokenPatterns: viewTokenTreePatternBracket$tokenPatterns,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokenPatterns: $with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternBracket.Parsed;
-}
-
-function viewTokenTreePatternBrace$tokenPatterns(this: RecordHandle) {
-	return viewSlots<
-		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(this, 2, true);
-}
-function viewTokenTreePatternBrace(data: RecordPosition, tree: TreeHandle): T.TokenTreePatternBrace.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreePatternBrace as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokenPatterns: viewTokenTreePatternBrace$tokenPatterns,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokenPatterns: $with$tokenPatterns, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreePatternBrace.Parsed;
-}
-
-function viewTokenTreeParen$tokens(this: RecordHandle) {
-	return viewSlots<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(this, 2, true);
-}
-function viewTokenTreeParen(data: RecordPosition, tree: TreeHandle): T.TokenTreeParen.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreeParen as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokens: viewTokenTreeParen$tokens,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeParen.Parsed;
-}
-
-function viewTokenTreeBracket$tokens(this: RecordHandle) {
-	return viewSlots<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(this, 2, true);
-}
-function viewTokenTreeBracket(data: RecordPosition, tree: TreeHandle): T.TokenTreeBracket.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreeBracket as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokens: viewTokenTreeBracket$tokens,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeBracket.Parsed;
-}
-
-function viewTokenTreeBrace$tokens(this: RecordHandle) {
-	return viewSlots<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(this, 2, true);
-}
-function viewTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.TokenTreeBrace.Parsed {
-	const node = {
-		$type: TSKindId.TokenTreeBrace as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		tokens: viewTokenTreeBrace$tokens,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	return node as unknown as T.TokenTreeBrace.Parsed;
-}
-
-function viewDelimTokenTreeParen$delimTokens(this: RecordHandle) {
+function viewDelimTokenTreeParen$tokens(this: RecordHandle) {
 	return viewSlots<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(this, 2, true);
 }
 function viewDelimTokenTreeParen(data: RecordPosition, tree: TreeHandle): T.DelimTokenTreeParen.Parsed {
@@ -28465,7 +28131,7 @@ function viewDelimTokenTreeParen(data: RecordPosition, tree: TreeHandle): T.Deli
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		delimTokens: viewDelimTokenTreeParen$delimTokens,
+		tokens: viewDelimTokenTreeParen$tokens,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28477,12 +28143,12 @@ function viewDelimTokenTreeParen(data: RecordPosition, tree: TreeHandle): T.Deli
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { delimTokens: $with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeParen.Parsed;
 }
 
-function viewDelimTokenTreeBracket$delimTokens(this: RecordHandle) {
+function viewDelimTokenTreeBracket$tokens(this: RecordHandle) {
 	return viewSlots<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(this, 2, true);
 }
 function viewDelimTokenTreeBracket(data: RecordPosition, tree: TreeHandle): T.DelimTokenTreeBracket.Parsed {
@@ -28493,7 +28159,7 @@ function viewDelimTokenTreeBracket(data: RecordPosition, tree: TreeHandle): T.De
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		delimTokens: viewDelimTokenTreeBracket$delimTokens,
+		tokens: viewDelimTokenTreeBracket$tokens,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28505,12 +28171,12 @@ function viewDelimTokenTreeBracket(data: RecordPosition, tree: TreeHandle): T.De
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { delimTokens: $with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeBracket.Parsed;
 }
 
-function viewDelimTokenTreeBrace$delimTokens(this: RecordHandle) {
+function viewDelimTokenTreeBrace$tokens(this: RecordHandle) {
 	return viewSlots<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(this, 2, true);
 }
 function viewDelimTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.DelimTokenTreeBrace.Parsed {
@@ -28521,7 +28187,7 @@ function viewDelimTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.Deli
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		delimTokens: viewDelimTokenTreeBrace$delimTokens,
+		tokens: viewDelimTokenTreeBrace$tokens,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28533,7 +28199,7 @@ function viewDelimTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.Deli
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { delimTokens: $with$delimTokens, [RECEIVER]: node };
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.DelimTokenTreeBrace.Parsed;
 }
@@ -30068,6 +29734,114 @@ function viewParametersElementsReceiverGroup(
 	return node as unknown as T.ParametersElementsReceiverGroup.Parsed;
 }
 
+function viewParenTokenTreeMacro$tokens(this: RecordHandle) {
+	return viewSlots<
+		| T.TokenTree
+		| T.TokenRepetition
+		| T.Metavariable
+		| T.NonSpecialToken
+		| T.TokenTreePattern
+		| T.TokenRepetitionPattern
+		| T.TokenBindingPattern
+	>(this, 2, true);
+}
+function viewParenTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.ParenTokenTreeMacro.Parsed {
+	const node = {
+		$type: TSKindId.ParenTokenTreeMacro as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		tokens: viewParenTokenTreeMacro$tokens,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	return node as unknown as T.ParenTokenTreeMacro.Parsed;
+}
+
+function viewBracketTokenTreeMacro$tokens(this: RecordHandle) {
+	return viewSlots<
+		| T.TokenTree
+		| T.TokenRepetition
+		| T.Metavariable
+		| T.NonSpecialToken
+		| T.TokenTreePattern
+		| T.TokenRepetitionPattern
+		| T.TokenBindingPattern
+	>(this, 2, true);
+}
+function viewBracketTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.BracketTokenTreeMacro.Parsed {
+	const node = {
+		$type: TSKindId.BracketTokenTreeMacro as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		tokens: viewBracketTokenTreeMacro$tokens,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	return node as unknown as T.BracketTokenTreeMacro.Parsed;
+}
+
+function viewBraceTokenTreeMacro$tokens(this: RecordHandle) {
+	return viewSlots<
+		| T.TokenTree
+		| T.TokenRepetition
+		| T.Metavariable
+		| T.NonSpecialToken
+		| T.TokenTreePattern
+		| T.TokenRepetitionPattern
+		| T.TokenBindingPattern
+	>(this, 2, true);
+}
+function viewBraceTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.BraceTokenTreeMacro.Parsed {
+	const node = {
+		$type: TSKindId.BraceTokenTreeMacro as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		tokens: viewBraceTokenTreeMacro$tokens,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { tokens: $with$tokens, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	return node as unknown as T.BraceTokenTreeMacro.Parsed;
+}
+
 function viewQualifiedIdentifier$qualifier(this: RecordHandle) {
 	return viewSlot<
 		| TSKindId.SelfModule
@@ -30528,9 +30302,6 @@ function $with$default(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$defaultness(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.defaultness'), _wrap, 'defaultness', args);
 }
-function $with$delimTokens(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.delimTokens'), _wrap, 'delimTokens', args);
-}
 function $with$delimiter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.delimiter'), _wrap, 'delimiter', args);
 }
@@ -30591,6 +30362,9 @@ function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknow
 function $with$iterable(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.iterable'), _wrap, 'iterable', args);
 }
+function $with$kleene(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.kleene'), _wrap, 'kleene', args);
+}
 function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.label'), _wrap, 'label', args);
 }
@@ -30617,6 +30391,9 @@ function $with$match(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$matchBlockArms(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.matchBlockArms'), _wrap, 'matchBlockArms', args);
+}
+function $with$matcher(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.matcher'), _wrap, 'matcher', args);
 }
 function $with$member(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.member'), _wrap, 'member', args);
@@ -30719,9 +30496,6 @@ function $with$suffix(this: Received<RecordPosition>, ...args: unknown[]): unkno
 function $with$target(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.target'), _wrap, 'target', args);
 }
-function $with$tokenPatterns(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.tokenPatterns'), _wrap, 'tokenPatterns', args);
-}
 function $with$tokens(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.tokens'), _wrap, 'tokens', args);
 }
@@ -30739,6 +30513,9 @@ function $with$trait(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$traitBounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.traitBounds'), _wrap, 'traitBounds', args);
+}
+function $with$transcriber(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.transcriber'), _wrap, 'transcriber', args);
 }
 function $with$type(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.type'), _wrap, 'type', args);
@@ -31051,13 +30828,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.LineCommentDocInner]: (d, t) => wrapLineCommentDocInner(d as unknown as T.LineCommentDocInner, t),
 	[TSKindId.BlockCommentDocOuter]: (d, t) => wrapBlockCommentDocOuter(d as unknown as T.BlockCommentDocOuter, t),
 	[TSKindId.BlockCommentDocInner]: (d, t) => wrapBlockCommentDocInner(d as unknown as T.BlockCommentDocInner, t),
-	[TSKindId.TokenTreePatternParen]: (d, t) => wrapTokenTreePatternParen(d as unknown as T.TokenTreePatternParen, t),
-	[TSKindId.TokenTreePatternBracket]: (d, t) =>
-		wrapTokenTreePatternBracket(d as unknown as T.TokenTreePatternBracket, t),
-	[TSKindId.TokenTreePatternBrace]: (d, t) => wrapTokenTreePatternBrace(d as unknown as T.TokenTreePatternBrace, t),
-	[TSKindId.TokenTreeParen]: (d, t) => wrapTokenTreeParen(d as unknown as T.TokenTreeParen, t),
-	[TSKindId.TokenTreeBracket]: (d, t) => wrapTokenTreeBracket(d as unknown as T.TokenTreeBracket, t),
-	[TSKindId.TokenTreeBrace]: (d, t) => wrapTokenTreeBrace(d as unknown as T.TokenTreeBrace, t),
 	[TSKindId.DelimTokenTreeParen]: (d, t) => wrapDelimTokenTreeParen(d as unknown as T.DelimTokenTreeParen, t),
 	[TSKindId.DelimTokenTreeBracket]: (d, t) => wrapDelimTokenTreeBracket(d as unknown as T.DelimTokenTreeBracket, t),
 	[TSKindId.DelimTokenTreeBrace]: (d, t) => wrapDelimTokenTreeBrace(d as unknown as T.DelimTokenTreeBrace, t),
@@ -31108,6 +30878,12 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapParametersElementsReceiver(d as unknown as T.ParametersElementsReceiver, t),
 	[TSKindId.ParametersElementsReceiverGroup]: (d, t) =>
 		wrapParametersElementsReceiverGroup(d as unknown as T.ParametersElementsReceiverGroup, t),
+	[TSKindId.ParenTokenTreeMacro]: (d, t) => wrapParenTokenTreeMacro(d as unknown as T.ParenTokenTreeMacro, t),
+	[TSKindId.TokenTreeParen]: (d, t) => wrapParenTokenTreeMacro(d as unknown as T.ParenTokenTreeMacro, t),
+	[TSKindId.BracketTokenTreeMacro]: (d, t) => wrapBracketTokenTreeMacro(d as unknown as T.BracketTokenTreeMacro, t),
+	[TSKindId.TokenTreeBracket]: (d, t) => wrapBracketTokenTreeMacro(d as unknown as T.BracketTokenTreeMacro, t),
+	[TSKindId.BraceTokenTreeMacro]: (d, t) => wrapBraceTokenTreeMacro(d as unknown as T.BraceTokenTreeMacro, t),
+	[TSKindId.TokenTreeBrace]: (d, t) => wrapBraceTokenTreeMacro(d as unknown as T.BraceTokenTreeMacro, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.ScopedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: (d, t) =>
@@ -31323,12 +31099,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.LineCommentDocInner]: viewLineCommentDocInner,
 	[TSKindId.BlockCommentDocOuter]: viewBlockCommentDocOuter,
 	[TSKindId.BlockCommentDocInner]: viewBlockCommentDocInner,
-	[TSKindId.TokenTreePatternParen]: viewTokenTreePatternParen,
-	[TSKindId.TokenTreePatternBracket]: viewTokenTreePatternBracket,
-	[TSKindId.TokenTreePatternBrace]: viewTokenTreePatternBrace,
-	[TSKindId.TokenTreeParen]: viewTokenTreeParen,
-	[TSKindId.TokenTreeBracket]: viewTokenTreeBracket,
-	[TSKindId.TokenTreeBrace]: viewTokenTreeBrace,
 	[TSKindId.DelimTokenTreeParen]: viewDelimTokenTreeParen,
 	[TSKindId.DelimTokenTreeBracket]: viewDelimTokenTreeBracket,
 	[TSKindId.DelimTokenTreeBrace]: viewDelimTokenTreeBrace,
@@ -31368,6 +31138,12 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AttributedParameterReceiver]: viewAttributedParameterReceiver,
 	[TSKindId.ParametersElementsReceiver]: viewParametersElementsReceiver,
 	[TSKindId.ParametersElementsReceiverGroup]: viewParametersElementsReceiverGroup,
+	[TSKindId.ParenTokenTreeMacro]: viewParenTokenTreeMacro,
+	[TSKindId.TokenTreeParen]: viewParenTokenTreeMacro,
+	[TSKindId.BracketTokenTreeMacro]: viewBracketTokenTreeMacro,
+	[TSKindId.TokenTreeBracket]: viewBracketTokenTreeMacro,
+	[TSKindId.BraceTokenTreeMacro]: viewBraceTokenTreeMacro,
+	[TSKindId.TokenTreeBrace]: viewBraceTokenTreeMacro,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.ScopedTypeIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.ScopedTypeIdentifierInExpressionPosition]: viewQualifiedIdentifier,

@@ -309,7 +309,8 @@
 (scoped_use_list) @clause.import.list.scoped
 (use_wildcard) @clause.import.wildcard
 (use_wildcard (use_wildcard_group path: (_) @path))
-(macro_rule) @clause.macro.rule
+(macro_rule) @macro.clause.case.match
+(macro_rule left: (_) @matcher right: (_) @transcriber)
 (higher_ranked_trait_bound) @clause.bounds.higher_ranked
 (removed_trait_bound) @clause.bounds.removed
 (use_bounds) @clause.bounds.use
@@ -330,22 +331,45 @@
 (base_field_initializer) @element.struct.base
 (type_binding) @element.type_binding
 (type_binding name: (_) @associatedType)
-(token_tree) @element.macro.token_tree
-(token_tree_paren) @element.macro.token_tree.paren
-(token_tree_bracket) @element.macro.token_tree.bracket
-(token_tree_brace) @element.macro.token_tree.brace
-(delim_token_tree (_)* @tokens) @element.macro.token_tree.delimited
-(delim_token_tree_paren) @element.macro.token_tree.delimited.paren
-(delim_token_tree_bracket) @element.macro.token_tree.delimited.bracket
-(delim_token_tree_brace) @element.macro.token_tree.delimited.brace
-(token_tree_pattern (_)* @tokens) @element.macro.token_tree.pattern
-(token_tree_pattern_paren) @element.macro.token_tree.pattern.paren
-(token_tree_pattern_bracket) @element.macro.token_tree.pattern.bracket
-(token_tree_pattern_brace) @element.macro.token_tree.pattern.brace
-(token_binding_pattern) @element.macro.token_binding
-(token_repetition) @element.macro.token_repetition
-(token_repetition_pattern) @element.macro.token_repetition.pattern
-(fragment_specifier) @element.macro.fragment
+(token_tree) @macro.token_tree
+(token_tree_paren) @macro.token_tree.paren
+(token_tree_bracket) @macro.token_tree.bracket
+(token_tree_brace) @macro.token_tree.brace
+(token_tree_pattern) @macro.token_tree
+(token_tree_pattern token_patterns: (_) @tokens)
+(token_tree_pattern_paren) @macro.token_tree.paren
+(token_tree_pattern_bracket) @macro.token_tree.bracket
+(token_tree_pattern_brace) @macro.token_tree.brace
+(delim_token_tree) @macro.group
+(delim_token_tree delim_tokens: (_) @tokens)
+(delim_token_tree_paren) @macro.group.paren
+(delim_token_tree_bracket) @macro.group.bracket
+(delim_token_tree_brace) @macro.group.brace
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.expression (#eq? @_f "expr"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.expression.edition_2021 (#eq? @_f "expr_2021"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.type (#eq? @_f "ty"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.pattern (#eq? @_f "pat"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.pattern.parameter (#eq? @_f "pat_param"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.identifier (#eq? @_f "ident"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.path (#eq? @_f "path"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.block (#eq? @_f "block"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.statement (#eq? @_f "stmt"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.item (#eq? @_f "item"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.lifetime (#eq? @_f "lifetime"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.literal (#eq? @_f "literal"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.meta (#eq? @_f "meta"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.token_tree (#eq? @_f "tt"))
+((token_binding_pattern fragment: (_) @_f) @macro.identifier.metavariable.visibility (#eq? @_f "vis"))
+((token_binding_pattern fragment: (_) @dropped) (#set! reason "the path tells a metavariable's fragment"))
+(token_repetition kleene: "*") @macro.repetition.zero_or_more
+(token_repetition kleene: "+") @macro.repetition.one_or_more
+(token_repetition kleene: "?") @macro.repetition.zero_or_one
+((token_repetition kleene: _ @dropped) (#set! reason "the path tells a repetition's kleene operator"))
+(token_repetition_pattern kleene: "*") @macro.repetition.zero_or_more
+(token_repetition_pattern kleene: "+") @macro.repetition.one_or_more
+(token_repetition_pattern kleene: "?") @macro.repetition.zero_or_one
+((token_repetition_pattern kleene: _ @dropped) (#set! reason "the path tells a repetition's kleene operator"))
+(token_repetition_pattern token_patterns: (_) @tokens)
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression) @expression.call
@@ -558,7 +582,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier
-(metavariable) @identifier.metavariable
+(metavariable) @macro.identifier.metavariable
 (lifetime) @identifier.lifetime
 (label) @identifier.label
 (self) @identifier.self

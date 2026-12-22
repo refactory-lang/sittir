@@ -13,7 +13,6 @@ export interface PortableIds {
 		| TSKindId.HigherRankedTraitBound
 		| TSKindId.LastMatchArm
 		| TSKindId.LetCondition
-		| TSKindId.MacroRule
 		| TSKindId.MatchArmBlockEnding
 		| TSKindId.MatchArmWithComma
 		| TSKindId.RemovedTraitBound
@@ -33,8 +32,6 @@ export interface PortableIds {
 	'clause.import.wildcard': TSKindId.UseWildcard;
 	'clause.let': TSKindId.LetChain | TSKindId.LetCondition;
 	'clause.let.chain': TSKindId.LetChain;
-	'clause.macro': TSKindId.MacroRule;
-	'clause.macro.rule': TSKindId.MacroRule;
 	comment:
 		| TSKindId.BlockCommentContent
 		| TSKindId.BlockComment
@@ -283,123 +280,13 @@ export interface PortableIds {
 	element:
 		| TSKindId.AttributedElement
 		| TSKindId.BaseFieldInitializer
-		| TSKindId.BlockKeyword
-		| TSKindId.DelimTokenTreeBrace
-		| TSKindId.DelimTokenTreeBracket
-		| TSKindId.DelimTokenTreeParen
-		| TSKindId.Expr2021Keyword
-		| TSKindId.ExprKeyword
 		| TSKindId.FieldInitializer
-		| TSKindId.IdentKeyword
-		| TSKindId.ItemKeyword
-		| TSKindId.LifetimeKeyword
-		| TSKindId.LiteralKeyword
-		| TSKindId.MetaKeyword
-		| TSKindId.PatKeyword
-		| TSKindId.PatParamKeyword
-		| TSKindId.PathKeyword
 		| TSKindId.ShorthandFieldInitializer
-		| TSKindId.StmtKeyword
-		| TSKindId.TokenBindingPattern
-		| TSKindId.TokenRepetition
-		| TSKindId.TokenRepetitionPattern
-		| TSKindId.TokenTreeBrace
-		| TSKindId.TokenTreeBracket
-		| TSKindId.TokenTreeParen
-		| TSKindId.TokenTreePatternBrace
-		| TSKindId.TokenTreePatternBracket
-		| TSKindId.TokenTreePatternParen
-		| TSKindId.TtKeyword
-		| TSKindId.TyKeyword
 		| TSKindId.TypeArgument
 		| TSKindId.TypeBinding
-		| TSKindId.VisKeyword
 		| TSKindId.WherePredicateLifetime
 		| TSKindId.WherePredicateTypeBound;
 	'element.attributed': TSKindId.AttributedElement;
-	'element.macro':
-		| TSKindId.BlockKeyword
-		| TSKindId.DelimTokenTreeBrace
-		| TSKindId.DelimTokenTreeBracket
-		| TSKindId.DelimTokenTreeParen
-		| TSKindId.Expr2021Keyword
-		| TSKindId.ExprKeyword
-		| TSKindId.IdentKeyword
-		| TSKindId.ItemKeyword
-		| TSKindId.LifetimeKeyword
-		| TSKindId.LiteralKeyword
-		| TSKindId.MetaKeyword
-		| TSKindId.PatKeyword
-		| TSKindId.PatParamKeyword
-		| TSKindId.PathKeyword
-		| TSKindId.StmtKeyword
-		| TSKindId.TokenBindingPattern
-		| TSKindId.TokenRepetition
-		| TSKindId.TokenRepetitionPattern
-		| TSKindId.TokenTreeBrace
-		| TSKindId.TokenTreeBracket
-		| TSKindId.TokenTreeParen
-		| TSKindId.TokenTreePatternBrace
-		| TSKindId.TokenTreePatternBracket
-		| TSKindId.TokenTreePatternParen
-		| TSKindId.TtKeyword
-		| TSKindId.TyKeyword
-		| TSKindId.VisKeyword;
-	'element.macro.fragment':
-		| TSKindId.BlockKeyword
-		| TSKindId.Expr2021Keyword
-		| TSKindId.ExprKeyword
-		| TSKindId.IdentKeyword
-		| TSKindId.ItemKeyword
-		| TSKindId.LifetimeKeyword
-		| TSKindId.LiteralKeyword
-		| TSKindId.MetaKeyword
-		| TSKindId.PatKeyword
-		| TSKindId.PatParamKeyword
-		| TSKindId.PathKeyword
-		| TSKindId.StmtKeyword
-		| TSKindId.TtKeyword
-		| TSKindId.TyKeyword
-		| TSKindId.VisKeyword;
-	'element.macro.token_binding': TSKindId.TokenBindingPattern;
-	'element.macro.token_repetition': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
-	'element.macro.token_repetition.pattern': TSKindId.TokenRepetitionPattern;
-	'element.macro.token_tree':
-		| TSKindId.DelimTokenTreeBrace
-		| TSKindId.DelimTokenTreeBracket
-		| TSKindId.DelimTokenTreeParen
-		| TSKindId.TokenTreeBrace
-		| TSKindId.TokenTreeBracket
-		| TSKindId.TokenTreeParen
-		| TSKindId.TokenTreePatternBrace
-		| TSKindId.TokenTreePatternBracket
-		| TSKindId.TokenTreePatternParen;
-	'element.macro.token_tree.brace':
-		| TSKindId.DelimTokenTreeBrace
-		| TSKindId.TokenTreeBrace
-		| TSKindId.TokenTreePatternBrace;
-	'element.macro.token_tree.bracket':
-		| TSKindId.DelimTokenTreeBracket
-		| TSKindId.TokenTreeBracket
-		| TSKindId.TokenTreePatternBracket;
-	'element.macro.token_tree.delimited':
-		| TSKindId.DelimTokenTreeBrace
-		| TSKindId.DelimTokenTreeBracket
-		| TSKindId.DelimTokenTreeParen;
-	'element.macro.token_tree.delimited.brace': TSKindId.DelimTokenTreeBrace;
-	'element.macro.token_tree.delimited.bracket': TSKindId.DelimTokenTreeBracket;
-	'element.macro.token_tree.delimited.paren': TSKindId.DelimTokenTreeParen;
-	'element.macro.token_tree.paren':
-		| TSKindId.DelimTokenTreeParen
-		| TSKindId.TokenTreeParen
-		| TSKindId.TokenTreePatternParen;
-	'element.macro.token_tree.pattern':
-		| TSKindId.TokenTreePatternBrace
-		| TSKindId.TokenTreePatternBracket
-		| TSKindId.TokenTreePatternParen;
-	'element.macro.token_tree.pattern.brace': TSKindId.TokenTreePatternBrace;
-	'element.macro.token_tree.pattern.bracket': TSKindId.TokenTreePatternBracket;
-	'element.macro.token_tree.pattern.paren': TSKindId.TokenTreePatternParen;
 	'element.predicate': TSKindId.WherePredicateLifetime | TSKindId.WherePredicateTypeBound;
 	'element.predicate.lifetime': TSKindId.WherePredicateLifetime;
 	'element.struct': TSKindId.BaseFieldInitializer | TSKindId.FieldInitializer | TSKindId.ShorthandFieldInitializer;
@@ -451,7 +338,6 @@ export interface PortableIds {
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation
 		| TSKindId.MatchExpression
-		| TSKindId.Metavariable
 		| TSKindId.NegativeLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.RangeExpressionBounded
@@ -550,7 +436,6 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.Metavariable
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
@@ -619,7 +504,6 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.Metavariable
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
@@ -628,7 +512,6 @@ export interface PortableIds {
 		| TSKindId.Super;
 	'identifier.label': TSKindId.Label;
 	'identifier.lifetime': TSKindId.Lifetime;
-	'identifier.metavariable': TSKindId.Metavariable;
 	'identifier.qualified':
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -704,6 +587,59 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeFixed;
 	'literal.string.raw': TSKindId.RawStringLiteral;
 	'literal.string.text': TSKindId.RawStringLiteralContent | TSKindId.StringContent;
+	macro:
+		| TSKindId.DelimTokenTreeBrace
+		| TSKindId.DelimTokenTreeBracket
+		| TSKindId.DelimTokenTreeParen
+		| TSKindId.MacroRule
+		| TSKindId.Metavariable
+		| TSKindId.TokenBindingPattern
+		| TSKindId.TokenRepetition
+		| TSKindId.TokenRepetitionPattern
+		| TSKindId.TokenTreeBrace
+		| TSKindId.TokenTreeBracket
+		| TSKindId.TokenTreeParen
+		| TSKindId.BraceTokenTreeMacro
+		| TSKindId.BracketTokenTreeMacro
+		| TSKindId.ParenTokenTreeMacro;
+	'macro.clause': TSKindId.MacroRule;
+	'macro.clause.case': TSKindId.MacroRule;
+	'macro.clause.case.match': TSKindId.MacroRule;
+	'macro.group': TSKindId.DelimTokenTreeBrace | TSKindId.DelimTokenTreeBracket | TSKindId.DelimTokenTreeParen;
+	'macro.group.brace': TSKindId.DelimTokenTreeBrace;
+	'macro.group.bracket': TSKindId.DelimTokenTreeBracket;
+	'macro.group.paren': TSKindId.DelimTokenTreeParen;
+	'macro.identifier': TSKindId.Metavariable | TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable': TSKindId.Metavariable | TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.block': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.expression': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.expression.edition_2021': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.identifier': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.item': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.lifetime': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.literal': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.meta': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.path': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.pattern': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.pattern.parameter': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.statement': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.token_tree': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.type': TSKindId.TokenBindingPattern;
+	'macro.identifier.metavariable.visibility': TSKindId.TokenBindingPattern;
+	'macro.repetition': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+	'macro.repetition.one_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+	'macro.repetition.zero_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+	'macro.repetition.zero_or_one': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+	'macro.token_tree':
+		| TSKindId.TokenTreeBrace
+		| TSKindId.TokenTreeBracket
+		| TSKindId.TokenTreeParen
+		| TSKindId.BraceTokenTreeMacro
+		| TSKindId.BracketTokenTreeMacro
+		| TSKindId.ParenTokenTreeMacro;
+	'macro.token_tree.brace': TSKindId.TokenTreeBrace | TSKindId.BraceTokenTreeMacro;
+	'macro.token_tree.bracket': TSKindId.TokenTreeBracket | TSKindId.BracketTokenTreeMacro;
+	'macro.token_tree.paren': TSKindId.TokenTreeParen | TSKindId.ParenTokenTreeMacro;
 	modifier: TSKindId.CrateVisibilityModifier | TSKindId.ExternModifier | TSKindId.VisibilityModifierPub;
 	'modifier.extern': TSKindId.ExternModifier;
 	'modifier.visibility': TSKindId.CrateVisibilityModifier | TSKindId.VisibilityModifierPub;
@@ -739,7 +675,6 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.MacroPattern
-		| TSKindId.Metavariable
 		| TSKindId.MutPattern
 		| TSKindId.NegativeLiteral
 		| TSKindId.OrPatternList
@@ -815,7 +750,6 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.Metavariable
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
@@ -915,7 +849,6 @@ export interface PortableIds {
 		| TSKindId.MacroDefinitionParen
 		| TSKindId.MacroInvocation
 		| TSKindId.MatchExpression
-		| TSKindId.Metavariable
 		| TSKindId.MethodDeclaration
 		| TSKindId.ModItemExternal
 		| TSKindId.ModItemInline
@@ -1065,7 +998,6 @@ export interface PortableIds {
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation
 		| TSKindId.MatchExpression
-		| TSKindId.Metavariable
 		| TSKindId.NegativeLiteral
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.RangeExpressionBounded
@@ -1152,7 +1084,6 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.MacroType
-		| TSKindId.Metavariable
 		| TSKindId.NegativeLiteral
 		| TSKindId.NeverType
 		| TSKindId.ParenthesizedTraitBound
@@ -1216,7 +1147,6 @@ export interface PortableIds {
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
-		| TSKindId.Metavariable
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
@@ -1310,8 +1240,6 @@ export interface PortableTexts {
 	'clause.import.wildcard': never;
 	'clause.let': never;
 	'clause.let.chain': never;
-	'clause.macro': never;
-	'clause.macro.rule': never;
 	comment: never;
 	'comment.block': never;
 	'comment.block.doc': never;
@@ -1469,70 +1397,8 @@ export interface PortableTexts {
 	'declaration.variable.public.internal': never;
 	'declaration.variable.public.parent': never;
 	'declaration.variable.public.restricted': never;
-	element:
-		| 'block'
-		| 'expr'
-		| 'expr_2021'
-		| 'ident'
-		| 'item'
-		| 'lifetime'
-		| 'literal'
-		| 'meta'
-		| 'pat'
-		| 'pat_param'
-		| 'path'
-		| 'stmt'
-		| 'tt'
-		| 'ty'
-		| 'vis';
+	element: never;
 	'element.attributed': never;
-	'element.macro':
-		| 'block'
-		| 'expr'
-		| 'expr_2021'
-		| 'ident'
-		| 'item'
-		| 'lifetime'
-		| 'literal'
-		| 'meta'
-		| 'pat'
-		| 'pat_param'
-		| 'path'
-		| 'stmt'
-		| 'tt'
-		| 'ty'
-		| 'vis';
-	'element.macro.fragment':
-		| 'block'
-		| 'expr'
-		| 'expr_2021'
-		| 'ident'
-		| 'item'
-		| 'lifetime'
-		| 'literal'
-		| 'meta'
-		| 'pat'
-		| 'pat_param'
-		| 'path'
-		| 'stmt'
-		| 'tt'
-		| 'ty'
-		| 'vis';
-	'element.macro.token_binding': never;
-	'element.macro.token_repetition': never;
-	'element.macro.token_repetition.pattern': never;
-	'element.macro.token_tree': never;
-	'element.macro.token_tree.brace': never;
-	'element.macro.token_tree.bracket': never;
-	'element.macro.token_tree.delimited': never;
-	'element.macro.token_tree.delimited.brace': never;
-	'element.macro.token_tree.delimited.bracket': never;
-	'element.macro.token_tree.delimited.paren': never;
-	'element.macro.token_tree.paren': never;
-	'element.macro.token_tree.pattern': never;
-	'element.macro.token_tree.pattern.brace': never;
-	'element.macro.token_tree.pattern.bracket': never;
-	'element.macro.token_tree.pattern.paren': never;
 	'element.predicate': never;
 	'element.predicate.lifetime': never;
 	'element.struct': never;
@@ -1619,7 +1485,6 @@ export interface PortableTexts {
 	identifier: 'crate' | 'self' | 'super';
 	'identifier.label': never;
 	'identifier.lifetime': never;
-	'identifier.metavariable': never;
 	'identifier.qualified': never;
 	'identifier.receiver': 'self';
 	literal: never;
@@ -1642,6 +1507,39 @@ export interface PortableTexts {
 	'literal.string.escape': never;
 	'literal.string.raw': never;
 	'literal.string.text': never;
+	macro: never;
+	'macro.clause': never;
+	'macro.clause.case': never;
+	'macro.clause.case.match': never;
+	'macro.group': never;
+	'macro.group.brace': never;
+	'macro.group.bracket': never;
+	'macro.group.paren': never;
+	'macro.identifier': never;
+	'macro.identifier.metavariable': never;
+	'macro.identifier.metavariable.block': never;
+	'macro.identifier.metavariable.expression': never;
+	'macro.identifier.metavariable.expression.edition_2021': never;
+	'macro.identifier.metavariable.identifier': never;
+	'macro.identifier.metavariable.item': never;
+	'macro.identifier.metavariable.lifetime': never;
+	'macro.identifier.metavariable.literal': never;
+	'macro.identifier.metavariable.meta': never;
+	'macro.identifier.metavariable.path': never;
+	'macro.identifier.metavariable.pattern': never;
+	'macro.identifier.metavariable.pattern.parameter': never;
+	'macro.identifier.metavariable.statement': never;
+	'macro.identifier.metavariable.token_tree': never;
+	'macro.identifier.metavariable.type': never;
+	'macro.identifier.metavariable.visibility': never;
+	'macro.repetition': never;
+	'macro.repetition.one_or_more': never;
+	'macro.repetition.zero_or_more': never;
+	'macro.repetition.zero_or_one': never;
+	'macro.token_tree': never;
+	'macro.token_tree.brace': never;
+	'macro.token_tree.bracket': never;
+	'macro.token_tree.paren': never;
 	modifier: 'crate';
 	'modifier.extern': never;
 	'modifier.visibility': 'crate';
@@ -1805,7 +1703,6 @@ export interface PortableKindsAt {
 		readonly case: PortableKindsAt['clause.case'];
 		readonly import: PortableKindsAt['clause.import'];
 		readonly let: PortableKindsAt['clause.let'];
-		readonly macro: PortableKindsAt['clause.macro'];
 	};
 	'clause.bounds': {
 		readonly $path: 'clause.bounds';
@@ -1831,8 +1728,6 @@ export interface PortableKindsAt {
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.let': { readonly $path: 'clause.let'; readonly chain: PortableKindsAt['clause.let.chain'] };
 	'clause.let.chain': { readonly $path: 'clause.let.chain' };
-	'clause.macro': { readonly $path: 'clause.macro'; readonly rule: PortableKindsAt['clause.macro.rule'] };
-	'clause.macro.rule': { readonly $path: 'clause.macro.rule' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -2299,56 +2194,12 @@ export interface PortableKindsAt {
 	element: {
 		readonly $path: 'element';
 		readonly attributed: PortableKindsAt['element.attributed'];
-		readonly macro: PortableKindsAt['element.macro'];
 		readonly predicate: PortableKindsAt['element.predicate'];
 		readonly struct: PortableKindsAt['element.struct'];
 		readonly type_argument: PortableKindsAt['element.type_argument'];
 		readonly type_binding: PortableKindsAt['element.type_binding'];
 	};
 	'element.attributed': { readonly $path: 'element.attributed' };
-	'element.macro': {
-		readonly $path: 'element.macro';
-		readonly fragment: PortableKindsAt['element.macro.fragment'];
-		readonly token_binding: PortableKindsAt['element.macro.token_binding'];
-		readonly token_repetition: PortableKindsAt['element.macro.token_repetition'];
-		readonly token_tree: PortableKindsAt['element.macro.token_tree'];
-	};
-	'element.macro.fragment': { readonly $path: 'element.macro.fragment' };
-	'element.macro.token_binding': { readonly $path: 'element.macro.token_binding' };
-	'element.macro.token_repetition': {
-		readonly $path: 'element.macro.token_repetition';
-		readonly pattern: PortableKindsAt['element.macro.token_repetition.pattern'];
-	};
-	'element.macro.token_repetition.pattern': { readonly $path: 'element.macro.token_repetition.pattern' };
-	'element.macro.token_tree': {
-		readonly $path: 'element.macro.token_tree';
-		readonly brace: PortableKindsAt['element.macro.token_tree.brace'];
-		readonly bracket: PortableKindsAt['element.macro.token_tree.bracket'];
-		readonly delimited: PortableKindsAt['element.macro.token_tree.delimited'];
-		readonly paren: PortableKindsAt['element.macro.token_tree.paren'];
-		readonly pattern: PortableKindsAt['element.macro.token_tree.pattern'];
-	};
-	'element.macro.token_tree.brace': { readonly $path: 'element.macro.token_tree.brace' };
-	'element.macro.token_tree.bracket': { readonly $path: 'element.macro.token_tree.bracket' };
-	'element.macro.token_tree.delimited': {
-		readonly $path: 'element.macro.token_tree.delimited';
-		readonly brace: PortableKindsAt['element.macro.token_tree.delimited.brace'];
-		readonly bracket: PortableKindsAt['element.macro.token_tree.delimited.bracket'];
-		readonly paren: PortableKindsAt['element.macro.token_tree.delimited.paren'];
-	};
-	'element.macro.token_tree.delimited.brace': { readonly $path: 'element.macro.token_tree.delimited.brace' };
-	'element.macro.token_tree.delimited.bracket': { readonly $path: 'element.macro.token_tree.delimited.bracket' };
-	'element.macro.token_tree.delimited.paren': { readonly $path: 'element.macro.token_tree.delimited.paren' };
-	'element.macro.token_tree.paren': { readonly $path: 'element.macro.token_tree.paren' };
-	'element.macro.token_tree.pattern': {
-		readonly $path: 'element.macro.token_tree.pattern';
-		readonly brace: PortableKindsAt['element.macro.token_tree.pattern.brace'];
-		readonly bracket: PortableKindsAt['element.macro.token_tree.pattern.bracket'];
-		readonly paren: PortableKindsAt['element.macro.token_tree.pattern.paren'];
-	};
-	'element.macro.token_tree.pattern.brace': { readonly $path: 'element.macro.token_tree.pattern.brace' };
-	'element.macro.token_tree.pattern.bracket': { readonly $path: 'element.macro.token_tree.pattern.bracket' };
-	'element.macro.token_tree.pattern.paren': { readonly $path: 'element.macro.token_tree.pattern.paren' };
 	'element.predicate': {
 		readonly $path: 'element.predicate';
 		readonly lifetime: PortableKindsAt['element.predicate.lifetime'];
@@ -2549,13 +2400,11 @@ export interface PortableKindsAt {
 		readonly $path: 'identifier';
 		readonly label: PortableKindsAt['identifier.label'];
 		readonly lifetime: PortableKindsAt['identifier.lifetime'];
-		readonly metavariable: PortableKindsAt['identifier.metavariable'];
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
 	};
 	'identifier.label': { readonly $path: 'identifier.label' };
 	'identifier.lifetime': { readonly $path: 'identifier.lifetime' };
-	'identifier.metavariable': { readonly $path: 'identifier.metavariable' };
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
 	literal: {
@@ -2608,6 +2457,92 @@ export interface PortableKindsAt {
 	'literal.string.escape': { readonly $path: 'literal.string.escape' };
 	'literal.string.raw': { readonly $path: 'literal.string.raw' };
 	'literal.string.text': { readonly $path: 'literal.string.text' };
+	macro: {
+		readonly $path: 'macro';
+		readonly clause: PortableKindsAt['macro.clause'];
+		readonly group: PortableKindsAt['macro.group'];
+		readonly identifier: PortableKindsAt['macro.identifier'];
+		readonly repetition: PortableKindsAt['macro.repetition'];
+		readonly token_tree: PortableKindsAt['macro.token_tree'];
+	};
+	'macro.clause': { readonly $namespace: 'macro.clause'; readonly case: PortableKindsAt['macro.clause.case'] };
+	'macro.clause.case': {
+		readonly $namespace: 'macro.clause.case';
+		readonly match: PortableKindsAt['macro.clause.case.match'];
+	};
+	'macro.clause.case.match': { readonly $path: 'macro.clause.case.match' };
+	'macro.group': {
+		readonly $path: 'macro.group';
+		readonly brace: PortableKindsAt['macro.group.brace'];
+		readonly bracket: PortableKindsAt['macro.group.bracket'];
+		readonly paren: PortableKindsAt['macro.group.paren'];
+	};
+	'macro.group.brace': { readonly $path: 'macro.group.brace' };
+	'macro.group.bracket': { readonly $path: 'macro.group.bracket' };
+	'macro.group.paren': { readonly $path: 'macro.group.paren' };
+	'macro.identifier': {
+		readonly $namespace: 'macro.identifier';
+		readonly metavariable: PortableKindsAt['macro.identifier.metavariable'];
+	};
+	'macro.identifier.metavariable': {
+		readonly $path: 'macro.identifier.metavariable';
+		readonly block: PortableKindsAt['macro.identifier.metavariable.block'];
+		readonly expression: PortableKindsAt['macro.identifier.metavariable.expression'];
+		readonly identifier: PortableKindsAt['macro.identifier.metavariable.identifier'];
+		readonly item: PortableKindsAt['macro.identifier.metavariable.item'];
+		readonly lifetime: PortableKindsAt['macro.identifier.metavariable.lifetime'];
+		readonly literal: PortableKindsAt['macro.identifier.metavariable.literal'];
+		readonly meta: PortableKindsAt['macro.identifier.metavariable.meta'];
+		readonly path: PortableKindsAt['macro.identifier.metavariable.path'];
+		readonly pattern: PortableKindsAt['macro.identifier.metavariable.pattern'];
+		readonly statement: PortableKindsAt['macro.identifier.metavariable.statement'];
+		readonly token_tree: PortableKindsAt['macro.identifier.metavariable.token_tree'];
+		readonly type: PortableKindsAt['macro.identifier.metavariable.type'];
+		readonly visibility: PortableKindsAt['macro.identifier.metavariable.visibility'];
+	};
+	'macro.identifier.metavariable.block': { readonly $path: 'macro.identifier.metavariable.block' };
+	'macro.identifier.metavariable.expression': {
+		readonly $path: 'macro.identifier.metavariable.expression';
+		readonly edition_2021: PortableKindsAt['macro.identifier.metavariable.expression.edition_2021'];
+	};
+	'macro.identifier.metavariable.expression.edition_2021': {
+		readonly $path: 'macro.identifier.metavariable.expression.edition_2021';
+	};
+	'macro.identifier.metavariable.identifier': { readonly $path: 'macro.identifier.metavariable.identifier' };
+	'macro.identifier.metavariable.item': { readonly $path: 'macro.identifier.metavariable.item' };
+	'macro.identifier.metavariable.lifetime': { readonly $path: 'macro.identifier.metavariable.lifetime' };
+	'macro.identifier.metavariable.literal': { readonly $path: 'macro.identifier.metavariable.literal' };
+	'macro.identifier.metavariable.meta': { readonly $path: 'macro.identifier.metavariable.meta' };
+	'macro.identifier.metavariable.path': { readonly $path: 'macro.identifier.metavariable.path' };
+	'macro.identifier.metavariable.pattern': {
+		readonly $path: 'macro.identifier.metavariable.pattern';
+		readonly parameter: PortableKindsAt['macro.identifier.metavariable.pattern.parameter'];
+	};
+	'macro.identifier.metavariable.pattern.parameter': {
+		readonly $path: 'macro.identifier.metavariable.pattern.parameter';
+	};
+	'macro.identifier.metavariable.statement': { readonly $path: 'macro.identifier.metavariable.statement' };
+	'macro.identifier.metavariable.token_tree': { readonly $path: 'macro.identifier.metavariable.token_tree' };
+	'macro.identifier.metavariable.type': { readonly $path: 'macro.identifier.metavariable.type' };
+	'macro.identifier.metavariable.visibility': { readonly $path: 'macro.identifier.metavariable.visibility' };
+	'macro.repetition': {
+		readonly $path: 'macro.repetition';
+		readonly one_or_more: PortableKindsAt['macro.repetition.one_or_more'];
+		readonly zero_or_more: PortableKindsAt['macro.repetition.zero_or_more'];
+		readonly zero_or_one: PortableKindsAt['macro.repetition.zero_or_one'];
+	};
+	'macro.repetition.one_or_more': { readonly $path: 'macro.repetition.one_or_more' };
+	'macro.repetition.zero_or_more': { readonly $path: 'macro.repetition.zero_or_more' };
+	'macro.repetition.zero_or_one': { readonly $path: 'macro.repetition.zero_or_one' };
+	'macro.token_tree': {
+		readonly $path: 'macro.token_tree';
+		readonly brace: PortableKindsAt['macro.token_tree.brace'];
+		readonly bracket: PortableKindsAt['macro.token_tree.bracket'];
+		readonly paren: PortableKindsAt['macro.token_tree.paren'];
+	};
+	'macro.token_tree.brace': { readonly $path: 'macro.token_tree.brace' };
+	'macro.token_tree.bracket': { readonly $path: 'macro.token_tree.bracket' };
+	'macro.token_tree.paren': { readonly $path: 'macro.token_tree.paren' };
 	modifier: {
 		readonly $path: 'modifier';
 		readonly extern: PortableKindsAt['modifier.extern'];
@@ -2875,7 +2810,6 @@ export interface PortableIsAt {
 		readonly case: PortableIsAt['clause.case'];
 		readonly import: PortableIsAt['clause.import'];
 		readonly let: PortableIsAt['clause.let'];
-		readonly macro: PortableIsAt['clause.macro'];
 	};
 	'clause.bounds': PortableGuard<PortableIds['clause.bounds'], RustNode, TSKindId, PortableTexts['clause.bounds']> & {
 		readonly higher_ranked: PortableIsAt['clause.bounds.higher_ranked'];
@@ -2939,15 +2873,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['clause.let.chain']
-	> & {};
-	'clause.macro': PortableGuard<PortableIds['clause.macro'], RustNode, TSKindId, PortableTexts['clause.macro']> & {
-		readonly rule: PortableIsAt['clause.macro.rule'];
-	};
-	'clause.macro.rule': PortableGuard<
-		PortableIds['clause.macro.rule'],
-		RustNode,
-		TSKindId,
-		PortableTexts['clause.macro.rule']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], RustNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -4072,7 +3997,6 @@ export interface PortableIsAt {
 	> & {};
 	element: PortableGuard<PortableIds['element'], RustNode, TSKindId, PortableTexts['element']> & {
 		readonly attributed: PortableIsAt['element.attributed'];
-		readonly macro: PortableIsAt['element.macro'];
 		readonly predicate: PortableIsAt['element.predicate'];
 		readonly struct: PortableIsAt['element.struct'];
 		readonly type_argument: PortableIsAt['element.type_argument'];
@@ -4083,122 +4007,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['element.attributed']
-	> & {};
-	'element.macro': PortableGuard<PortableIds['element.macro'], RustNode, TSKindId, PortableTexts['element.macro']> & {
-		readonly fragment: PortableIsAt['element.macro.fragment'];
-		readonly token_binding: PortableIsAt['element.macro.token_binding'];
-		readonly token_repetition: PortableIsAt['element.macro.token_repetition'];
-		readonly token_tree: PortableIsAt['element.macro.token_tree'];
-	};
-	'element.macro.fragment': PortableGuard<
-		PortableIds['element.macro.fragment'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.fragment']
-	> & {};
-	'element.macro.token_binding': PortableGuard<
-		PortableIds['element.macro.token_binding'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_binding']
-	> & {};
-	'element.macro.token_repetition': PortableGuard<
-		PortableIds['element.macro.token_repetition'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_repetition']
-	> & { readonly pattern: PortableIsAt['element.macro.token_repetition.pattern'] };
-	'element.macro.token_repetition.pattern': PortableGuard<
-		PortableIds['element.macro.token_repetition.pattern'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_repetition.pattern']
-	> & {};
-	'element.macro.token_tree': PortableGuard<
-		PortableIds['element.macro.token_tree'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree']
-	> & {
-		readonly brace: PortableIsAt['element.macro.token_tree.brace'];
-		readonly bracket: PortableIsAt['element.macro.token_tree.bracket'];
-		readonly delimited: PortableIsAt['element.macro.token_tree.delimited'];
-		readonly paren: PortableIsAt['element.macro.token_tree.paren'];
-		readonly pattern: PortableIsAt['element.macro.token_tree.pattern'];
-	};
-	'element.macro.token_tree.brace': PortableGuard<
-		PortableIds['element.macro.token_tree.brace'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.brace']
-	> & {};
-	'element.macro.token_tree.bracket': PortableGuard<
-		PortableIds['element.macro.token_tree.bracket'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.bracket']
-	> & {};
-	'element.macro.token_tree.delimited': PortableGuard<
-		PortableIds['element.macro.token_tree.delimited'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.delimited']
-	> & {
-		readonly brace: PortableIsAt['element.macro.token_tree.delimited.brace'];
-		readonly bracket: PortableIsAt['element.macro.token_tree.delimited.bracket'];
-		readonly paren: PortableIsAt['element.macro.token_tree.delimited.paren'];
-	};
-	'element.macro.token_tree.delimited.brace': PortableGuard<
-		PortableIds['element.macro.token_tree.delimited.brace'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.delimited.brace']
-	> & {};
-	'element.macro.token_tree.delimited.bracket': PortableGuard<
-		PortableIds['element.macro.token_tree.delimited.bracket'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.delimited.bracket']
-	> & {};
-	'element.macro.token_tree.delimited.paren': PortableGuard<
-		PortableIds['element.macro.token_tree.delimited.paren'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.delimited.paren']
-	> & {};
-	'element.macro.token_tree.paren': PortableGuard<
-		PortableIds['element.macro.token_tree.paren'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.paren']
-	> & {};
-	'element.macro.token_tree.pattern': PortableGuard<
-		PortableIds['element.macro.token_tree.pattern'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.pattern']
-	> & {
-		readonly brace: PortableIsAt['element.macro.token_tree.pattern.brace'];
-		readonly bracket: PortableIsAt['element.macro.token_tree.pattern.bracket'];
-		readonly paren: PortableIsAt['element.macro.token_tree.pattern.paren'];
-	};
-	'element.macro.token_tree.pattern.brace': PortableGuard<
-		PortableIds['element.macro.token_tree.pattern.brace'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.pattern.brace']
-	> & {};
-	'element.macro.token_tree.pattern.bracket': PortableGuard<
-		PortableIds['element.macro.token_tree.pattern.bracket'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.pattern.bracket']
-	> & {};
-	'element.macro.token_tree.pattern.paren': PortableGuard<
-		PortableIds['element.macro.token_tree.pattern.paren'],
-		RustNode,
-		TSKindId,
-		PortableTexts['element.macro.token_tree.pattern.paren']
 	> & {};
 	'element.predicate': PortableGuard<
 		PortableIds['element.predicate'],
@@ -4768,7 +4576,6 @@ export interface PortableIsAt {
 	identifier: PortableGuard<PortableIds['identifier'], RustNode, TSKindId, PortableTexts['identifier']> & {
 		readonly label: PortableIsAt['identifier.label'];
 		readonly lifetime: PortableIsAt['identifier.lifetime'];
-		readonly metavariable: PortableIsAt['identifier.metavariable'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
 	};
@@ -4783,12 +4590,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['identifier.lifetime']
-	> & {};
-	'identifier.metavariable': PortableGuard<
-		PortableIds['identifier.metavariable'],
-		RustNode,
-		TSKindId,
-		PortableTexts['identifier.metavariable']
 	> & {};
 	'identifier.qualified': PortableGuard<
 		PortableIds['identifier.qualified'],
@@ -4935,6 +4736,223 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['literal.string.text']
+	> & {};
+	macro: PortableGuard<PortableIds['macro'], RustNode, TSKindId, PortableTexts['macro']> & {
+		readonly clause: PortableIsAt['macro.clause'];
+		readonly group: PortableIsAt['macro.group'];
+		readonly identifier: PortableIsAt['macro.identifier'];
+		readonly repetition: PortableIsAt['macro.repetition'];
+		readonly token_tree: PortableIsAt['macro.token_tree'];
+	};
+	'macro.clause': PortableGuard<PortableIds['macro.clause'], RustNode, TSKindId, PortableTexts['macro.clause']> & {
+		readonly case: PortableIsAt['macro.clause.case'];
+	};
+	'macro.clause.case': PortableGuard<
+		PortableIds['macro.clause.case'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.clause.case']
+	> & { readonly match: PortableIsAt['macro.clause.case.match'] };
+	'macro.clause.case.match': PortableGuard<
+		PortableIds['macro.clause.case.match'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.clause.case.match']
+	> & {};
+	'macro.group': PortableGuard<PortableIds['macro.group'], RustNode, TSKindId, PortableTexts['macro.group']> & {
+		readonly brace: PortableIsAt['macro.group.brace'];
+		readonly bracket: PortableIsAt['macro.group.bracket'];
+		readonly paren: PortableIsAt['macro.group.paren'];
+	};
+	'macro.group.brace': PortableGuard<
+		PortableIds['macro.group.brace'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.group.brace']
+	> & {};
+	'macro.group.bracket': PortableGuard<
+		PortableIds['macro.group.bracket'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.group.bracket']
+	> & {};
+	'macro.group.paren': PortableGuard<
+		PortableIds['macro.group.paren'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.group.paren']
+	> & {};
+	'macro.identifier': PortableGuard<
+		PortableIds['macro.identifier'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier']
+	> & { readonly metavariable: PortableIsAt['macro.identifier.metavariable'] };
+	'macro.identifier.metavariable': PortableGuard<
+		PortableIds['macro.identifier.metavariable'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable']
+	> & {
+		readonly block: PortableIsAt['macro.identifier.metavariable.block'];
+		readonly expression: PortableIsAt['macro.identifier.metavariable.expression'];
+		readonly identifier: PortableIsAt['macro.identifier.metavariable.identifier'];
+		readonly item: PortableIsAt['macro.identifier.metavariable.item'];
+		readonly lifetime: PortableIsAt['macro.identifier.metavariable.lifetime'];
+		readonly literal: PortableIsAt['macro.identifier.metavariable.literal'];
+		readonly meta: PortableIsAt['macro.identifier.metavariable.meta'];
+		readonly path: PortableIsAt['macro.identifier.metavariable.path'];
+		readonly pattern: PortableIsAt['macro.identifier.metavariable.pattern'];
+		readonly statement: PortableIsAt['macro.identifier.metavariable.statement'];
+		readonly token_tree: PortableIsAt['macro.identifier.metavariable.token_tree'];
+		readonly type: PortableIsAt['macro.identifier.metavariable.type'];
+		readonly visibility: PortableIsAt['macro.identifier.metavariable.visibility'];
+	};
+	'macro.identifier.metavariable.block': PortableGuard<
+		PortableIds['macro.identifier.metavariable.block'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.block']
+	> & {};
+	'macro.identifier.metavariable.expression': PortableGuard<
+		PortableIds['macro.identifier.metavariable.expression'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.expression']
+	> & { readonly edition_2021: PortableIsAt['macro.identifier.metavariable.expression.edition_2021'] };
+	'macro.identifier.metavariable.expression.edition_2021': PortableGuard<
+		PortableIds['macro.identifier.metavariable.expression.edition_2021'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.expression.edition_2021']
+	> & {};
+	'macro.identifier.metavariable.identifier': PortableGuard<
+		PortableIds['macro.identifier.metavariable.identifier'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.identifier']
+	> & {};
+	'macro.identifier.metavariable.item': PortableGuard<
+		PortableIds['macro.identifier.metavariable.item'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.item']
+	> & {};
+	'macro.identifier.metavariable.lifetime': PortableGuard<
+		PortableIds['macro.identifier.metavariable.lifetime'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.lifetime']
+	> & {};
+	'macro.identifier.metavariable.literal': PortableGuard<
+		PortableIds['macro.identifier.metavariable.literal'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.literal']
+	> & {};
+	'macro.identifier.metavariable.meta': PortableGuard<
+		PortableIds['macro.identifier.metavariable.meta'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.meta']
+	> & {};
+	'macro.identifier.metavariable.path': PortableGuard<
+		PortableIds['macro.identifier.metavariable.path'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.path']
+	> & {};
+	'macro.identifier.metavariable.pattern': PortableGuard<
+		PortableIds['macro.identifier.metavariable.pattern'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.pattern']
+	> & { readonly parameter: PortableIsAt['macro.identifier.metavariable.pattern.parameter'] };
+	'macro.identifier.metavariable.pattern.parameter': PortableGuard<
+		PortableIds['macro.identifier.metavariable.pattern.parameter'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.pattern.parameter']
+	> & {};
+	'macro.identifier.metavariable.statement': PortableGuard<
+		PortableIds['macro.identifier.metavariable.statement'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.statement']
+	> & {};
+	'macro.identifier.metavariable.token_tree': PortableGuard<
+		PortableIds['macro.identifier.metavariable.token_tree'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.token_tree']
+	> & {};
+	'macro.identifier.metavariable.type': PortableGuard<
+		PortableIds['macro.identifier.metavariable.type'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.type']
+	> & {};
+	'macro.identifier.metavariable.visibility': PortableGuard<
+		PortableIds['macro.identifier.metavariable.visibility'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.identifier.metavariable.visibility']
+	> & {};
+	'macro.repetition': PortableGuard<
+		PortableIds['macro.repetition'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.repetition']
+	> & {
+		readonly one_or_more: PortableIsAt['macro.repetition.one_or_more'];
+		readonly zero_or_more: PortableIsAt['macro.repetition.zero_or_more'];
+		readonly zero_or_one: PortableIsAt['macro.repetition.zero_or_one'];
+	};
+	'macro.repetition.one_or_more': PortableGuard<
+		PortableIds['macro.repetition.one_or_more'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.repetition.one_or_more']
+	> & {};
+	'macro.repetition.zero_or_more': PortableGuard<
+		PortableIds['macro.repetition.zero_or_more'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.repetition.zero_or_more']
+	> & {};
+	'macro.repetition.zero_or_one': PortableGuard<
+		PortableIds['macro.repetition.zero_or_one'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.repetition.zero_or_one']
+	> & {};
+	'macro.token_tree': PortableGuard<
+		PortableIds['macro.token_tree'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.token_tree']
+	> & {
+		readonly brace: PortableIsAt['macro.token_tree.brace'];
+		readonly bracket: PortableIsAt['macro.token_tree.bracket'];
+		readonly paren: PortableIsAt['macro.token_tree.paren'];
+	};
+	'macro.token_tree.brace': PortableGuard<
+		PortableIds['macro.token_tree.brace'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.token_tree.brace']
+	> & {};
+	'macro.token_tree.bracket': PortableGuard<
+		PortableIds['macro.token_tree.bracket'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.token_tree.bracket']
+	> & {};
+	'macro.token_tree.paren': PortableGuard<
+		PortableIds['macro.token_tree.paren'],
+		RustNode,
+		TSKindId,
+		PortableTexts['macro.token_tree.paren']
 	> & {};
 	modifier: PortableGuard<PortableIds['modifier'], RustNode, TSKindId, PortableTexts['modifier']> & {
 		readonly extern: PortableIsAt['modifier.extern'];
@@ -5610,6 +5628,7 @@ export interface PortableKinds {
 	readonly file: PortableKindsAt['file'];
 	readonly identifier: PortableKindsAt['identifier'];
 	readonly literal: PortableKindsAt['literal'];
+	readonly macro: PortableKindsAt['macro'];
 	readonly modifier: PortableKindsAt['modifier'];
 	readonly pattern: PortableKindsAt['pattern'];
 	readonly statement: PortableKindsAt['statement'];
@@ -5627,6 +5646,7 @@ export interface PortableIs {
 	readonly file: PortableIsAt['file'];
 	readonly identifier: PortableIsAt['identifier'];
 	readonly literal: PortableIsAt['literal'];
+	readonly macro: PortableIsAt['macro'];
 	readonly modifier: PortableIsAt['modifier'];
 	readonly pattern: PortableIsAt['pattern'];
 	readonly statement: PortableIsAt['statement'];
@@ -5643,7 +5663,6 @@ const table: PortableTable = {
 				TSKindId.HigherRankedTraitBound,
 				TSKindId.LastMatchArm,
 				TSKindId.LetCondition,
-				TSKindId.MacroRule,
 				TSKindId.MatchArmBlockEnding,
 				TSKindId.MatchArmWithComma,
 				TSKindId.RemovedTraitBound,
@@ -5675,8 +5694,6 @@ const table: PortableTable = {
 		'clause.import.wildcard': { ids: [TSKindId.UseWildcard], exact: true },
 		'clause.let': { ids: [TSKindId.LetChain, TSKindId.LetCondition], exact: true },
 		'clause.let.chain': { ids: [TSKindId.LetChain], exact: true },
-		'clause.macro': { ids: [TSKindId.MacroRule], exact: true },
-		'clause.macro.rule': { ids: [TSKindId.MacroRule], exact: true },
 		comment: {
 			ids: [
 				TSKindId.BlockCommentContent,
@@ -6043,138 +6060,16 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.AttributedElement,
 				TSKindId.BaseFieldInitializer,
-				TSKindId.BlockKeyword,
-				TSKindId.DelimTokenTreeBrace,
-				TSKindId.DelimTokenTreeBracket,
-				TSKindId.DelimTokenTreeParen,
-				TSKindId.Expr2021Keyword,
-				TSKindId.ExprKeyword,
 				TSKindId.FieldInitializer,
-				TSKindId.IdentKeyword,
-				TSKindId.ItemKeyword,
-				TSKindId.LifetimeKeyword,
-				TSKindId.LiteralKeyword,
-				TSKindId.MetaKeyword,
-				TSKindId.PatKeyword,
-				TSKindId.PatParamKeyword,
-				TSKindId.PathKeyword,
 				TSKindId.ShorthandFieldInitializer,
-				TSKindId.StmtKeyword,
-				TSKindId.TokenBindingPattern,
-				TSKindId.TokenRepetition,
-				TSKindId.TokenRepetitionPattern,
-				TSKindId.TokenTreeBrace,
-				TSKindId.TokenTreeBracket,
-				TSKindId.TokenTreeParen,
-				TSKindId.TokenTreePatternBrace,
-				TSKindId.TokenTreePatternBracket,
-				TSKindId.TokenTreePatternParen,
-				TSKindId.TtKeyword,
-				TSKindId.TyKeyword,
 				TSKindId.TypeArgument,
 				TSKindId.TypeBinding,
-				TSKindId.VisKeyword,
 				TSKindId.WherePredicateLifetime,
 				TSKindId.WherePredicateTypeBound
 			],
 			exact: true
 		},
 		'element.attributed': { ids: [TSKindId.AttributedElement], exact: true },
-		'element.macro': {
-			ids: [
-				TSKindId.BlockKeyword,
-				TSKindId.DelimTokenTreeBrace,
-				TSKindId.DelimTokenTreeBracket,
-				TSKindId.DelimTokenTreeParen,
-				TSKindId.Expr2021Keyword,
-				TSKindId.ExprKeyword,
-				TSKindId.IdentKeyword,
-				TSKindId.ItemKeyword,
-				TSKindId.LifetimeKeyword,
-				TSKindId.LiteralKeyword,
-				TSKindId.MetaKeyword,
-				TSKindId.PatKeyword,
-				TSKindId.PatParamKeyword,
-				TSKindId.PathKeyword,
-				TSKindId.StmtKeyword,
-				TSKindId.TokenBindingPattern,
-				TSKindId.TokenRepetition,
-				TSKindId.TokenRepetitionPattern,
-				TSKindId.TokenTreeBrace,
-				TSKindId.TokenTreeBracket,
-				TSKindId.TokenTreeParen,
-				TSKindId.TokenTreePatternBrace,
-				TSKindId.TokenTreePatternBracket,
-				TSKindId.TokenTreePatternParen,
-				TSKindId.TtKeyword,
-				TSKindId.TyKeyword,
-				TSKindId.VisKeyword
-			],
-			exact: true
-		},
-		'element.macro.fragment': {
-			ids: [
-				TSKindId.BlockKeyword,
-				TSKindId.Expr2021Keyword,
-				TSKindId.ExprKeyword,
-				TSKindId.IdentKeyword,
-				TSKindId.ItemKeyword,
-				TSKindId.LifetimeKeyword,
-				TSKindId.LiteralKeyword,
-				TSKindId.MetaKeyword,
-				TSKindId.PatKeyword,
-				TSKindId.PatParamKeyword,
-				TSKindId.PathKeyword,
-				TSKindId.StmtKeyword,
-				TSKindId.TtKeyword,
-				TSKindId.TyKeyword,
-				TSKindId.VisKeyword
-			],
-			exact: true
-		},
-		'element.macro.token_binding': { ids: [TSKindId.TokenBindingPattern], exact: true },
-		'element.macro.token_repetition': { ids: [TSKindId.TokenRepetition, TSKindId.TokenRepetitionPattern], exact: true },
-		'element.macro.token_repetition.pattern': { ids: [TSKindId.TokenRepetitionPattern], exact: true },
-		'element.macro.token_tree': {
-			ids: [
-				TSKindId.DelimTokenTreeBrace,
-				TSKindId.DelimTokenTreeBracket,
-				TSKindId.DelimTokenTreeParen,
-				TSKindId.TokenTreeBrace,
-				TSKindId.TokenTreeBracket,
-				TSKindId.TokenTreeParen,
-				TSKindId.TokenTreePatternBrace,
-				TSKindId.TokenTreePatternBracket,
-				TSKindId.TokenTreePatternParen
-			],
-			exact: true
-		},
-		'element.macro.token_tree.brace': {
-			ids: [TSKindId.DelimTokenTreeBrace, TSKindId.TokenTreeBrace, TSKindId.TokenTreePatternBrace],
-			exact: true
-		},
-		'element.macro.token_tree.bracket': {
-			ids: [TSKindId.DelimTokenTreeBracket, TSKindId.TokenTreeBracket, TSKindId.TokenTreePatternBracket],
-			exact: true
-		},
-		'element.macro.token_tree.delimited': {
-			ids: [TSKindId.DelimTokenTreeBrace, TSKindId.DelimTokenTreeBracket, TSKindId.DelimTokenTreeParen],
-			exact: true
-		},
-		'element.macro.token_tree.delimited.brace': { ids: [TSKindId.DelimTokenTreeBrace], exact: true },
-		'element.macro.token_tree.delimited.bracket': { ids: [TSKindId.DelimTokenTreeBracket], exact: true },
-		'element.macro.token_tree.delimited.paren': { ids: [TSKindId.DelimTokenTreeParen], exact: true },
-		'element.macro.token_tree.paren': {
-			ids: [TSKindId.DelimTokenTreeParen, TSKindId.TokenTreeParen, TSKindId.TokenTreePatternParen],
-			exact: true
-		},
-		'element.macro.token_tree.pattern': {
-			ids: [TSKindId.TokenTreePatternBrace, TSKindId.TokenTreePatternBracket, TSKindId.TokenTreePatternParen],
-			exact: true
-		},
-		'element.macro.token_tree.pattern.brace': { ids: [TSKindId.TokenTreePatternBrace], exact: true },
-		'element.macro.token_tree.pattern.bracket': { ids: [TSKindId.TokenTreePatternBracket], exact: true },
-		'element.macro.token_tree.pattern.paren': { ids: [TSKindId.TokenTreePatternParen], exact: true },
 		'element.predicate': { ids: [TSKindId.WherePredicateLifetime, TSKindId.WherePredicateTypeBound], exact: true },
 		'element.predicate.lifetime': { ids: [TSKindId.WherePredicateLifetime], exact: true },
 		'element.struct': {
@@ -6230,7 +6125,6 @@ const table: PortableTable = {
 				TSKindId.LoopExpression,
 				TSKindId.MacroInvocation,
 				TSKindId.MatchExpression,
-				TSKindId.Metavariable,
 				TSKindId.NegativeLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.RangeExpressionBounded,
@@ -6353,7 +6247,6 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.Metavariable,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
@@ -6448,7 +6341,6 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.Metavariable,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
@@ -6460,7 +6352,6 @@ const table: PortableTable = {
 		},
 		'identifier.label': { ids: [TSKindId.Label], exact: true },
 		'identifier.lifetime': { ids: [TSKindId.Lifetime], exact: true },
-		'identifier.metavariable': { ids: [TSKindId.Metavariable], exact: true },
 		'identifier.qualified': {
 			ids: [
 				TSKindId.QualifiedIdentifier,
@@ -6564,6 +6455,70 @@ const table: PortableTable = {
 		},
 		'literal.string.raw': { ids: [TSKindId.RawStringLiteral], exact: true },
 		'literal.string.text': { ids: [TSKindId.RawStringLiteralContent, TSKindId.StringContent], exact: true },
+		macro: {
+			ids: [
+				TSKindId.DelimTokenTreeBrace,
+				TSKindId.DelimTokenTreeBracket,
+				TSKindId.DelimTokenTreeParen,
+				TSKindId.MacroRule,
+				TSKindId.Metavariable,
+				TSKindId.TokenBindingPattern,
+				TSKindId.TokenRepetition,
+				TSKindId.TokenRepetitionPattern,
+				TSKindId.TokenTreeBrace,
+				TSKindId.TokenTreeBracket,
+				TSKindId.TokenTreeParen,
+				TSKindId.BraceTokenTreeMacro,
+				TSKindId.BracketTokenTreeMacro,
+				TSKindId.ParenTokenTreeMacro
+			],
+			exact: false
+		},
+		'macro.clause': { ids: [TSKindId.MacroRule], exact: true },
+		'macro.clause.case': { ids: [TSKindId.MacroRule], exact: true },
+		'macro.clause.case.match': { ids: [TSKindId.MacroRule], exact: true },
+		'macro.group': {
+			ids: [TSKindId.DelimTokenTreeBrace, TSKindId.DelimTokenTreeBracket, TSKindId.DelimTokenTreeParen],
+			exact: true
+		},
+		'macro.group.brace': { ids: [TSKindId.DelimTokenTreeBrace], exact: true },
+		'macro.group.bracket': { ids: [TSKindId.DelimTokenTreeBracket], exact: true },
+		'macro.group.paren': { ids: [TSKindId.DelimTokenTreeParen], exact: true },
+		'macro.identifier': { ids: [TSKindId.Metavariable, TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable': { ids: [TSKindId.Metavariable, TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.block': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.expression': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.expression.edition_2021': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.identifier': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.item': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.lifetime': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.literal': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.meta': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.path': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.pattern': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.pattern.parameter': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.statement': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.token_tree': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.type': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.identifier.metavariable.visibility': { ids: [TSKindId.TokenBindingPattern], exact: false },
+		'macro.repetition': { ids: [TSKindId.TokenRepetition, TSKindId.TokenRepetitionPattern], exact: false },
+		'macro.repetition.one_or_more': { ids: [TSKindId.TokenRepetition, TSKindId.TokenRepetitionPattern], exact: false },
+		'macro.repetition.zero_or_more': { ids: [TSKindId.TokenRepetition, TSKindId.TokenRepetitionPattern], exact: false },
+		'macro.repetition.zero_or_one': { ids: [TSKindId.TokenRepetition, TSKindId.TokenRepetitionPattern], exact: false },
+		'macro.token_tree': {
+			ids: [
+				TSKindId.TokenTreeBrace,
+				TSKindId.TokenTreeBracket,
+				TSKindId.TokenTreeParen,
+				TSKindId.BraceTokenTreeMacro,
+				TSKindId.BracketTokenTreeMacro,
+				TSKindId.ParenTokenTreeMacro
+			],
+			exact: true
+		},
+		'macro.token_tree.brace': { ids: [TSKindId.TokenTreeBrace, TSKindId.BraceTokenTreeMacro], exact: true },
+		'macro.token_tree.bracket': { ids: [TSKindId.TokenTreeBracket, TSKindId.BracketTokenTreeMacro], exact: true },
+		'macro.token_tree.paren': { ids: [TSKindId.TokenTreeParen, TSKindId.ParenTokenTreeMacro], exact: true },
 		modifier: {
 			ids: [TSKindId.CrateVisibilityModifier, TSKindId.ExternModifier, TSKindId.VisibilityModifierPub],
 			exact: true
@@ -6609,7 +6564,6 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.MacroPattern,
-				TSKindId.Metavariable,
 				TSKindId.MutPattern,
 				TSKindId.NegativeLiteral,
 				TSKindId.OrPatternList,
@@ -6706,7 +6660,6 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.Metavariable,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
@@ -6816,7 +6769,6 @@ const table: PortableTable = {
 				TSKindId.MacroDefinitionParen,
 				TSKindId.MacroInvocation,
 				TSKindId.MatchExpression,
-				TSKindId.Metavariable,
 				TSKindId.MethodDeclaration,
 				TSKindId.ModItemExternal,
 				TSKindId.ModItemInline,
@@ -7002,7 +6954,6 @@ const table: PortableTable = {
 				TSKindId.LoopExpression,
 				TSKindId.MacroInvocation,
 				TSKindId.MatchExpression,
-				TSKindId.Metavariable,
 				TSKindId.NegativeLiteral,
 				TSKindId.ParenthesizedExpression,
 				TSKindId.RangeExpressionBounded,
@@ -7105,7 +7056,6 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.MacroType,
-				TSKindId.Metavariable,
 				TSKindId.NegativeLiteral,
 				TSKindId.NeverType,
 				TSKindId.ParenthesizedTraitBound,
@@ -7187,7 +7137,6 @@ const table: PortableTable = {
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
-				TSKindId.Metavariable,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
@@ -7539,7 +7488,6 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.BlockCommentRegular]: [{ path: 'comment.text', within: [], test: [] }],
-		[TSKindId.BlockKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.BoolKeyword]: [
 			{ path: 'type.primitive.boolean', within: [], test: [], refines: ['type.primitive'] },
 			{ path: 'type.primitive', within: [], test: [] }
@@ -7761,31 +7709,16 @@ const table: PortableTable = {
 		[TSKindId.Crate]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.CrateVisibilityModifier]: [{ path: 'modifier.visibility.public.internal', within: [], test: [] }],
 		[TSKindId.DelimTokenTreeBrace]: [
-			{
-				path: 'element.macro.token_tree.delimited.brace',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.delimited']
-			},
-			{ path: 'element.macro.token_tree.delimited', within: [], test: [] }
+			{ path: 'macro.group.brace', within: [], test: [], refines: ['macro.group'] },
+			{ path: 'macro.group', within: [], test: [] }
 		],
 		[TSKindId.DelimTokenTreeBracket]: [
-			{
-				path: 'element.macro.token_tree.delimited.bracket',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.delimited']
-			},
-			{ path: 'element.macro.token_tree.delimited', within: [], test: [] }
+			{ path: 'macro.group.bracket', within: [], test: [], refines: ['macro.group'] },
+			{ path: 'macro.group', within: [], test: [] }
 		],
 		[TSKindId.DelimTokenTreeParen]: [
-			{
-				path: 'element.macro.token_tree.delimited.paren',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.delimited']
-			},
-			{ path: 'element.macro.token_tree.delimited', within: [], test: [] }
+			{ path: 'macro.group.paren', within: [], test: [], refines: ['macro.group'] },
+			{ path: 'macro.group', within: [], test: [] }
 		],
 		[TSKindId.DocComment]: [{ path: 'comment.text', within: [], test: [] }],
 		[TSKindId.DynamicType]: [{ path: 'type.dynamic', within: [], test: [] }],
@@ -8264,8 +8197,6 @@ const table: PortableTable = {
 		[TSKindId.EscapeSequenceSimple]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.EscapeSequenceUnicodeBraced]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.EscapeSequenceUnicodeFixed]: [{ path: 'literal.string.escape', within: [], test: [] }],
-		[TSKindId.Expr2021Keyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.ExprKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.ExternCrateDeclaration]: [
 			{
 				path: 'declaration.import.package.private',
@@ -8703,7 +8634,6 @@ const table: PortableTable = {
 			{ path: 'type.primitive.integral.int8', within: [], test: [], refines: ['type.primitive'] },
 			{ path: 'type.primitive', within: [], test: [] }
 		],
-		[TSKindId.IdentKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfExpression]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImplItem]: [{ path: 'declaration.extension', within: [], test: [] }],
@@ -8716,13 +8646,11 @@ const table: PortableTable = {
 			{ path: 'type.primitive.integral.size', within: [], test: [], refines: ['type.primitive'] },
 			{ path: 'type.primitive', within: [], test: [] }
 		],
-		[TSKindId.ItemKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.Label]: [{ path: 'identifier.label', within: [], test: [] }],
 		[TSKindId.LastMatchArm]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.LetCondition]: [{ path: 'clause.let', within: [], test: [] }],
 		[TSKindId.LetDeclaration]: [{ path: 'declaration.variable', within: [], test: [] }],
 		[TSKindId.Lifetime]: [{ path: 'identifier.lifetime', within: [], test: [] }],
-		[TSKindId.LifetimeKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.LifetimeParameter]: [{ path: 'declaration.type_parameter.lifetime', within: [], test: [] }],
 		[TSKindId.LineComment]: [
 			{ path: 'comment.line', within: [], test: [] },
@@ -8741,7 +8669,6 @@ const table: PortableTable = {
 		],
 		[TSKindId.LineCommentExtraSlashes]: [{ path: 'comment.text', within: [], test: [] }],
 		[TSKindId.LineCommentRegular]: [{ path: 'comment.text', within: [], test: [] }],
-		[TSKindId.LiteralKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.LoopExpression]: [{ path: 'statement.loop', within: [], test: [] }],
 		[TSKindId.MacroDefinitionBrace]: [
 			{ path: 'declaration.macro.brace', within: [], test: [], refines: ['declaration.macro'] },
@@ -8757,13 +8684,12 @@ const table: PortableTable = {
 		],
 		[TSKindId.MacroInvocation]: [{ path: 'expression.call.macro', within: [], test: [] }],
 		[TSKindId.MacroPattern]: [{ path: 'pattern.expression.call.macro', within: [], test: [] }],
-		[TSKindId.MacroRule]: [{ path: 'clause.macro.rule', within: [], test: [] }],
+		[TSKindId.MacroRule]: [{ path: 'macro.clause.case.match', within: [], test: [] }],
 		[TSKindId.MacroType]: [{ path: 'type.expression.call.macro', within: [], test: [] }],
 		[TSKindId.MatchArmBlockEnding]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.MatchArmWithComma]: [{ path: 'clause.case.match', within: [], test: [] }],
 		[TSKindId.MatchExpression]: [{ path: 'statement.match', within: [], test: [] }],
-		[TSKindId.MetaKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.Metavariable]: [{ path: 'identifier.metavariable', within: [], test: [] }],
+		[TSKindId.Metavariable]: [{ path: 'macro.identifier.metavariable', within: [], test: [] }],
 		[TSKindId.MethodDeclaration]: [
 			{
 				path: 'declaration.member.method.static.private',
@@ -9244,9 +9170,6 @@ const table: PortableTable = {
 		[TSKindId.ParenthesizedPattern]: [{ path: 'pattern.expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedTraitBound]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
 		[TSKindId.ParenthesizedType]: [{ path: 'type.expression.parenthesized', within: [], test: [] }],
-		[TSKindId.PatKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.PatParamKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.PathKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.PointerTypeConst]: [{ path: 'type.expression.reference.raw', within: [], test: [] }],
 		[TSKindId.PointerTypeMut]: [{ path: 'type.expression.reference.raw', within: [], test: [] }],
 		[TSKindId.RangeExpressionBounded]: [
@@ -9724,7 +9647,6 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.StmtKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.StrKeyword]: [
 			{ path: 'type.primitive.string', within: [], test: [], refines: ['type.primitive'] },
 			{ path: 'type.primitive', within: [], test: [] }
@@ -10046,47 +9968,142 @@ const table: PortableTable = {
 		],
 		[TSKindId.StructPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.Super]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.TokenBindingPattern]: [{ path: 'element.macro.token_binding', within: [], test: [] }],
-		[TSKindId.TokenRepetition]: [{ path: 'element.macro.token_repetition', within: [], test: [] }],
-		[TSKindId.TokenRepetitionPattern]: [{ path: 'element.macro.token_repetition.pattern', within: [], test: [] }],
+		[TSKindId.TokenBindingPattern]: [
+			{
+				path: 'macro.identifier.metavariable.expression',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'expr', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.expression.edition_2021',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'expr_2021', slots: { '184': 1 } } }],
+				refines: ['macro.identifier.metavariable.expression']
+			},
+			{
+				path: 'macro.identifier.metavariable.type',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'ty', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.pattern',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'pat', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.pattern.parameter',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'pat_param', slots: { '184': 1 } } }],
+				refines: ['macro.identifier.metavariable.pattern']
+			},
+			{
+				path: 'macro.identifier.metavariable.identifier',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'ident', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.path',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'path', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.block',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'block', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.statement',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'stmt', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.item',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'item', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.lifetime',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'lifetime', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.literal',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'literal', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.meta',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'meta', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.token_tree',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'tt', slots: { '184': 1 } } }]
+			},
+			{
+				path: 'macro.identifier.metavariable.visibility',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'vis', slots: { '184': 1 } } }]
+			}
+		],
+		[TSKindId.TokenRepetition]: [
+			{
+				path: 'macro.repetition.zero_or_more',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '188': 2 } } }]
+			},
+			{
+				path: 'macro.repetition.one_or_more',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '188': 2 } } }]
+			},
+			{
+				path: 'macro.repetition.zero_or_one',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '188': 2 } } }]
+			}
+		],
+		[TSKindId.TokenRepetitionPattern]: [
+			{
+				path: 'macro.repetition.zero_or_more',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '*', slots: { '185': 2 } } }]
+			},
+			{
+				path: 'macro.repetition.one_or_more',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { '185': 2 } } }]
+			},
+			{
+				path: 'macro.repetition.zero_or_one',
+				within: [],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '185': 2 } } }]
+			}
+		],
 		[TSKindId.TokenTreeBrace]: [
-			{ path: 'element.macro.token_tree.brace', within: [], test: [], refines: ['element.macro.token_tree'] },
-			{ path: 'element.macro.token_tree', within: [], test: [] }
+			{ path: 'macro.token_tree.brace', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
 		[TSKindId.TokenTreeBracket]: [
-			{ path: 'element.macro.token_tree.bracket', within: [], test: [], refines: ['element.macro.token_tree'] },
-			{ path: 'element.macro.token_tree', within: [], test: [] }
+			{ path: 'macro.token_tree.bracket', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
 		[TSKindId.TokenTreeParen]: [
-			{ path: 'element.macro.token_tree.paren', within: [], test: [], refines: ['element.macro.token_tree'] },
-			{ path: 'element.macro.token_tree', within: [], test: [] }
+			{ path: 'macro.token_tree.paren', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
-		[TSKindId.TokenTreePatternBrace]: [
-			{
-				path: 'element.macro.token_tree.pattern.brace',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.pattern']
-			},
-			{ path: 'element.macro.token_tree.pattern', within: [], test: [] }
+		[TSKindId.BraceTokenTreeMacro]: [
+			{ path: 'macro.token_tree.brace', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
-		[TSKindId.TokenTreePatternBracket]: [
-			{
-				path: 'element.macro.token_tree.pattern.bracket',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.pattern']
-			},
-			{ path: 'element.macro.token_tree.pattern', within: [], test: [] }
+		[TSKindId.BracketTokenTreeMacro]: [
+			{ path: 'macro.token_tree.bracket', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
-		[TSKindId.TokenTreePatternParen]: [
-			{
-				path: 'element.macro.token_tree.pattern.paren',
-				within: [],
-				test: [],
-				refines: ['element.macro.token_tree.pattern']
-			},
-			{ path: 'element.macro.token_tree.pattern', within: [], test: [] }
+		[TSKindId.ParenTokenTreeMacro]: [
+			{ path: 'macro.token_tree.paren', within: [], test: [], refines: ['macro.token_tree'] },
+			{ path: 'macro.token_tree', within: [], test: [] }
 		],
 		[TSKindId.TraitItem]: [
 			{
@@ -10191,12 +10208,10 @@ const table: PortableTable = {
 		],
 		[TSKindId.TryBlock]: [{ path: 'statement.block.try', within: [], test: [] }],
 		[TSKindId.TryExpression]: [{ path: 'expression.propagate', within: [], test: [] }],
-		[TSKindId.TtKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.TupleExpression]: [{ path: 'expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.TuplePattern]: [{ path: 'pattern.expression.collection.tuple', within: [], test: [] }],
 		[TSKindId.TupleStructPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.TupleType]: [{ path: 'type.expression.collection.tuple', within: [], test: [] }],
-		[TSKindId.TyKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.TypeArgument]: [{ path: 'element.type_argument', within: [], test: [] }],
 		[TSKindId.TypeBinding]: [{ path: 'element.type_binding', within: [], test: [] }],
 		[TSKindId.TypeCastExpression]: [{ path: 'expression.cast.conversion', within: [], test: [] }],
@@ -10545,7 +10560,6 @@ const table: PortableTable = {
 			{ path: 'type.primitive', within: [], test: [] }
 		],
 		[TSKindId.VariadicParameter]: [{ path: 'declaration.parameter.variadic', within: [], test: [] }],
-		[TSKindId.VisKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.VisibilityModifierPub]: [
 			{
 				path: 'modifier.visibility.private',

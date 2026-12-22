@@ -11,7 +11,6 @@ export namespace Clause {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter<G>
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>

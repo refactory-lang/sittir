@@ -1065,12 +1065,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	line_comment_doc_inner: TSKindId.LineCommentDocInner,
 	block_comment_doc_outer: TSKindId.BlockCommentDocOuter,
 	block_comment_doc_inner: TSKindId.BlockCommentDocInner,
-	token_tree_pattern_paren: TSKindId.TokenTreePatternParen,
-	token_tree_pattern_bracket: TSKindId.TokenTreePatternBracket,
-	token_tree_pattern_brace: TSKindId.TokenTreePatternBrace,
-	token_tree_paren: TSKindId.TokenTreeParen,
-	token_tree_bracket: TSKindId.TokenTreeBracket,
-	token_tree_brace: TSKindId.TokenTreeBrace,
 	delim_token_tree_paren: TSKindId.DelimTokenTreeParen,
 	delim_token_tree_bracket: TSKindId.DelimTokenTreeBracket,
 	delim_token_tree_brace: TSKindId.DelimTokenTreeBrace,
@@ -1086,6 +1080,9 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	trait_interface_declaration_body: TSKindId.TraitInterfaceDeclarationBody,
 	extension_declaration_body: TSKindId.ExtensionDeclarationBody,
 	parameters_elements_receiver_group: TSKindId.ParametersElementsReceiverGroup,
+	paren_token_tree_macro: TSKindId.ParenTokenTreeMacro,
+	bracket_token_tree_macro: TSKindId.BracketTokenTreeMacro,
+	brace_token_tree_macro: TSKindId.BraceTokenTreeMacro,
 	closure_parameter: TSKindId.ClosureParameter,
 	const_pattern: TSKindId.ConstPattern
 };
@@ -1458,18 +1455,6 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildBlockCommentDocOuter(children[0] as Parameters<typeof F.buildBlockCommentDocOuter>[0]);
 		case 'block_comment_doc_inner':
 			return F.buildBlockCommentDocInner(children[0] as Parameters<typeof F.buildBlockCommentDocInner>[0]);
-		case 'token_tree_pattern_paren':
-			return (coerceToTokenTreePatternParen as (...args: unknown[]) => unknown)(...children);
-		case 'token_tree_pattern_bracket':
-			return (coerceToTokenTreePatternBracket as (...args: unknown[]) => unknown)(...children);
-		case 'token_tree_pattern_brace':
-			return (coerceToTokenTreePatternBrace as (...args: unknown[]) => unknown)(...children);
-		case 'token_tree_paren':
-			return (coerceToTokenTreeParen as (...args: unknown[]) => unknown)(...children);
-		case 'token_tree_bracket':
-			return (coerceToTokenTreeBracket as (...args: unknown[]) => unknown)(...children);
-		case 'token_tree_brace':
-			return (coerceToTokenTreeBrace as (...args: unknown[]) => unknown)(...children);
 		case 'delim_token_tree_paren':
 			return (coerceToDelimTokenTreeParen as (...args: unknown[]) => unknown)(...children);
 		case 'delim_token_tree_bracket':
@@ -1502,6 +1487,12 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildParametersElementsReceiverGroup(
 				children[0] as Parameters<typeof F.buildParametersElementsReceiverGroup>[0]
 			);
+		case 'paren_token_tree_macro':
+			return (coerceToParenTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
+		case 'bracket_token_tree_macro':
+			return (coerceToBracketTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
+		case 'brace_token_tree_macro':
+			return (coerceToBraceTokenTreeMacro as (...args: unknown[]) => unknown)(...children);
 		case 'closure_parameter':
 			return F.buildClosureParameter(children[0] as Parameters<typeof F.buildClosureParameter>[0]);
 		case 'const_pattern':
@@ -1610,11 +1601,10 @@ function _isLooseConfig<C>(v: C | AnyUntypedNode): v is C {
 
 // Interned resolver kind lists (dedup)
 const _super_token_tree_pattern: readonly string[] = [
-	'token_tree_pattern_paren',
-	'token_tree_pattern_bracket',
-	'token_tree_pattern_brace'
+	'paren_token_tree_macro',
+	'bracket_token_tree_macro',
+	'brace_token_tree_macro'
 ];
-const _super_token_tree: readonly string[] = ['token_tree_paren', 'token_tree_bracket', 'token_tree_brace'];
 const _super_delim_token_tree: readonly string[] = [
 	'delim_token_tree_paren',
 	'delim_token_tree_bracket',
@@ -1680,18 +1670,18 @@ const _K3: readonly string[] = [
 	'const_block'
 ];
 const _K4: readonly string[] = [
-	'token_tree_pattern_paren',
-	'token_tree_pattern_bracket',
-	'token_tree_pattern_brace',
+	'paren_token_tree_macro',
+	'bracket_token_tree_macro',
+	'brace_token_tree_macro',
 	'token_repetition_pattern',
 	'token_binding_pattern',
 	'metavariable',
 	'non_special_token'
 ];
 const _K5: readonly string[] = [
-	'token_tree_paren',
-	'token_tree_bracket',
-	'token_tree_brace',
+	'paren_token_tree_macro',
+	'bracket_token_tree_macro',
+	'brace_token_tree_macro',
 	'token_repetition',
 	'metavariable',
 	'non_special_token'
@@ -2481,12 +2471,22 @@ const _K70: readonly string[] = [
 ];
 const _K71: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
 const _K72: readonly string[] = [
+	'paren_token_tree_macro',
+	'bracket_token_tree_macro',
+	'brace_token_tree_macro',
+	'token_repetition',
+	'metavariable',
+	'non_special_token',
+	'token_repetition_pattern',
+	'token_binding_pattern'
+];
+const _K73: readonly string[] = [
 	'qualified_identifier',
 	'bracketed_type',
 	'generic_type_with_turbofish',
 	'generic_type'
 ];
-const _K73: readonly string[] = ['identifier', 'super'];
+const _K74: readonly string[] = ['identifier', 'super'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['mut', "is this slot's keyword"],
 	['self', "is this slot's keyword"],
@@ -2844,12 +2844,14 @@ export function coerceToExpressionStatement(
 	);
 }
 
-export function resolveMacroRule_left(value: T.MacroRule.LooseConfig['left']): Admit<T.MacroRule['_left']> {
+export function resolveMacroRule_matcher(value: T.MacroRule.LooseConfig['matcher']): Admit<T.MacroRule['_matcher']> {
 	return _resolveOne<T.TokenTreePattern>(value, _K2, _super_token_tree_pattern);
 }
 
-export function resolveMacroRule_right(value: T.MacroRule.LooseConfig['right']): Admit<T.MacroRule['_right']> {
-	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree);
+export function resolveMacroRule_transcriber(
+	value: T.MacroRule.LooseConfig['transcriber']
+): Admit<T.MacroRule['_transcriber']> {
+	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree_pattern);
 }
 
 export function coerceToMacroRule<const I extends T.MacroRule.Loose>(
@@ -2859,8 +2861,8 @@ export function coerceToMacroRule(input: T.MacroRule.Loose): ReturnType<typeof F
 	if (!_isLooseConfig<T.MacroRule.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildMacroRule>;
 	currentHandle()?.admit?.(TSKindId.MacroRule, [input]);
 	return F.buildMacroRule({
-		left: resolveMacroRule_left(input.left),
-		right: resolveMacroRule_right(input.right)
+		matcher: resolveMacroRule_matcher(input.matcher),
+		transcriber: resolveMacroRule_transcriber(input.transcriber)
 	});
 }
 
@@ -2944,9 +2946,9 @@ export function coerceToTokenBindingPattern(
 	});
 }
 
-export function resolveTokenRepetitionPattern_tokenPatterns(
-	value: T.TokenRepetitionPattern.LooseConfig['tokenPatterns']
-): Admit<T.TokenRepetitionPattern['_token_patterns']> {
+export function resolveTokenRepetitionPattern_tokens(
+	value: T.TokenRepetitionPattern.LooseConfig['tokens']
+): Admit<T.TokenRepetitionPattern['_tokens']> {
 	return _resolveMany<
 		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
 	>(value, _K2, _K4);
@@ -2958,9 +2960,9 @@ export function resolveTokenRepetitionPattern_separator(
 	return _resolveOneLeaf<T.TokenRepetitionPatternText>(value, 'token_repetition_pattern_text');
 }
 
-export function resolveTokenRepetitionPattern_operator(
-	value: T.TokenRepetitionPattern.LooseConfig['operator']
-): Admit<T.TokenRepetitionPattern['_operator']> {
+export function resolveTokenRepetitionPattern_kleene(
+	value: T.TokenRepetitionPattern.LooseConfig['kleene']
+): Admit<T.TokenRepetitionPattern['_kleene']> {
 	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '*' | '?'>(value, _K2, _K2)),
 		[['+', TSKindId.Plus] as const, ['*', TSKindId.Star] as const, ['?', TSKindId.Qmark] as const]
@@ -2977,9 +2979,9 @@ export function coerceToTokenRepetitionPattern(
 		return input as unknown as ReturnType<typeof F.buildTokenRepetitionPattern>;
 	currentHandle()?.admit?.(TSKindId.TokenRepetitionPattern, [input]);
 	return F.buildTokenRepetitionPattern({
-		tokenPatterns: resolveTokenRepetitionPattern_tokenPatterns(input.tokenPatterns),
+		tokens: resolveTokenRepetitionPattern_tokens(input.tokens),
 		separator: resolveTokenRepetitionPattern_separator(input.separator),
-		operator: resolveTokenRepetitionPattern_operator(input.operator)
+		kleene: resolveTokenRepetitionPattern_kleene(input.kleene)
 	});
 }
 
@@ -3005,9 +3007,9 @@ export function resolveTokenRepetition_separator(
 	return _resolveOneLeaf<T.TokenRepetitionPatternText>(value, 'token_repetition_pattern_text');
 }
 
-export function resolveTokenRepetition_operator(
-	value: T.TokenRepetition.LooseConfig['operator']
-): Admit<T.TokenRepetition['_operator']> {
+export function resolveTokenRepetition_kleene(
+	value: T.TokenRepetition.LooseConfig['kleene']
+): Admit<T.TokenRepetition['_kleene']> {
 	return coerceKindEnumStorage<TSKindId.Plus | TSKindId.Star | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () => _resolveOne<'+' | '*' | '?'>(value, _K2, _K2)),
 		[['+', TSKindId.Plus] as const, ['*', TSKindId.Star] as const, ['?', TSKindId.Qmark] as const]
@@ -3024,7 +3026,7 @@ export function coerceToTokenRepetition(input: T.TokenRepetition.Loose): ReturnT
 	return F.buildTokenRepetition({
 		tokens: resolveTokenRepetition_tokens(input.tokens),
 		separator: resolveTokenRepetition_separator(input.separator),
-		operator: resolveTokenRepetition_operator(input.operator)
+		kleene: resolveTokenRepetition_kleene(input.kleene)
 	});
 }
 
@@ -11394,104 +11396,6 @@ export function coerceToBlockCommentRegular(
 	return F.buildBlockCommentRegular(input as Parameters<typeof F.buildBlockCommentRegular>[0]);
 }
 
-export function coerceToTokenTreePatternParen(): T.EmptyTokenTreePatternParen;
-export function coerceToTokenTreePatternParen<const A extends T.TokenTreePatternParen.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternParen.LooseArgs>
-): ReturnType<typeof F.buildTokenTreePatternParen>;
-export function coerceToTokenTreePatternParen(
-	...input: T.TokenTreePatternParen.LooseArgs
-): ReturnType<typeof F.buildTokenTreePatternParen> {
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternParen, input);
-	const _elems = restItems(input, 'tokenPatterns');
-	return F.buildTokenTreePatternParen(
-		...(_resolveMany<
-			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternParen>)
-	);
-}
-
-export function coerceToTokenTreePatternBracket(): T.EmptyTokenTreePatternBracket;
-export function coerceToTokenTreePatternBracket<const A extends T.TokenTreePatternBracket.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternBracket.LooseArgs>
-): ReturnType<typeof F.buildTokenTreePatternBracket>;
-export function coerceToTokenTreePatternBracket(
-	...input: T.TokenTreePatternBracket.LooseArgs
-): ReturnType<typeof F.buildTokenTreePatternBracket> {
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBracket, input);
-	const _elems = restItems(input, 'tokenPatterns');
-	return F.buildTokenTreePatternBracket(
-		...(_resolveMany<
-			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternBracket>)
-	);
-}
-
-export function coerceToTokenTreePatternBrace(): T.EmptyTokenTreePatternBrace;
-export function coerceToTokenTreePatternBrace<const A extends T.TokenTreePatternBrace.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreePatternBrace.LooseArgs>
-): ReturnType<typeof F.buildTokenTreePatternBrace>;
-export function coerceToTokenTreePatternBrace(
-	...input: T.TokenTreePatternBrace.LooseArgs
-): ReturnType<typeof F.buildTokenTreePatternBrace> {
-	currentHandle()?.admit?.(TSKindId.TokenTreePatternBrace, input);
-	const _elems = restItems(input, 'tokenPatterns');
-	return F.buildTokenTreePatternBrace(
-		...(_resolveMany<
-			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternBrace>)
-	);
-}
-
-export function coerceToTokenTreeParen(): T.EmptyTokenTreeParen;
-export function coerceToTokenTreeParen<const A extends T.TokenTreeParen.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeParen.LooseArgs>
-): ReturnType<typeof F.buildTokenTreeParen>;
-export function coerceToTokenTreeParen(...input: T.TokenTreeParen.LooseArgs): ReturnType<typeof F.buildTokenTreeParen> {
-	currentHandle()?.admit?.(TSKindId.TokenTreeParen, input);
-	const _elems = restItems(input, 'tokens');
-	return F.buildTokenTreeParen(
-		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
-			_elems,
-			_K2,
-			_K5
-		) as unknown as Parameters<typeof F.buildTokenTreeParen>)
-	);
-}
-
-export function coerceToTokenTreeBracket(): T.EmptyTokenTreeBracket;
-export function coerceToTokenTreeBracket<const A extends T.TokenTreeBracket.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeBracket.LooseArgs>
-): ReturnType<typeof F.buildTokenTreeBracket>;
-export function coerceToTokenTreeBracket(
-	...input: T.TokenTreeBracket.LooseArgs
-): ReturnType<typeof F.buildTokenTreeBracket> {
-	currentHandle()?.admit?.(TSKindId.TokenTreeBracket, input);
-	const _elems = restItems(input, 'tokens');
-	return F.buildTokenTreeBracket(
-		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
-			_elems,
-			_K2,
-			_K5
-		) as unknown as Parameters<typeof F.buildTokenTreeBracket>)
-	);
-}
-
-export function coerceToTokenTreeBrace(): T.EmptyTokenTreeBrace;
-export function coerceToTokenTreeBrace<const A extends T.TokenTreeBrace.LooseArgs>(
-	...args: RefusingInput<A, T.TokenTreeBrace.LooseArgs>
-): ReturnType<typeof F.buildTokenTreeBrace>;
-export function coerceToTokenTreeBrace(...input: T.TokenTreeBrace.LooseArgs): ReturnType<typeof F.buildTokenTreeBrace> {
-	currentHandle()?.admit?.(TSKindId.TokenTreeBrace, input);
-	const _elems = restItems(input, 'tokens');
-	return F.buildTokenTreeBrace(
-		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
-			_elems,
-			_K2,
-			_K5
-		) as unknown as Parameters<typeof F.buildTokenTreeBrace>)
-	);
-}
-
 export function coerceToDelimTokenTreeParen(): T.EmptyDelimTokenTreeParen;
 export function coerceToDelimTokenTreeParen<const A extends T.DelimTokenTreeParen.LooseArgs>(
 	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs>
@@ -11500,7 +11404,7 @@ export function coerceToDelimTokenTreeParen(
 	...input: T.DelimTokenTreeParen.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeParen> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, input);
-	const _elems = restItems(input, 'delimTokens');
+	const _elems = restItems(input, 'tokens');
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
@@ -11519,7 +11423,7 @@ export function coerceToDelimTokenTreeBracket(
 	...input: T.DelimTokenTreeBracket.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeBracket> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, input);
-	const _elems = restItems(input, 'delimTokens');
+	const _elems = restItems(input, 'tokens');
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
@@ -11538,7 +11442,7 @@ export function coerceToDelimTokenTreeBrace(
 	...input: T.DelimTokenTreeBrace.LooseArgs
 ): ReturnType<typeof F.buildDelimTokenTreeBrace> {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, input);
-	const _elems = restItems(input, 'delimTokens');
+	const _elems = restItems(input, 'tokens');
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
@@ -13047,6 +12951,72 @@ export function coerceToParametersElementsReceiverGroup(
 	);
 }
 
+export function coerceToParenTokenTreeMacro(): T.EmptyParenTokenTreeMacro;
+export function coerceToParenTokenTreeMacro<const A extends T.ParenTokenTreeMacro.LooseArgs>(
+	...args: RefusingInput<A, T.ParenTokenTreeMacro.LooseArgs>
+): ReturnType<typeof F.buildParenTokenTreeMacro>;
+export function coerceToParenTokenTreeMacro(
+	...input: T.ParenTokenTreeMacro.LooseArgs
+): ReturnType<typeof F.buildParenTokenTreeMacro> {
+	currentHandle()?.admit?.(TSKindId.ParenTokenTreeMacro, input);
+	const _elems = restItems(input, 'tokens');
+	return F.buildParenTokenTreeMacro(
+		...(_resolveMany<
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildParenTokenTreeMacro>)
+	);
+}
+
+export function coerceToBracketTokenTreeMacro(): T.EmptyBracketTokenTreeMacro;
+export function coerceToBracketTokenTreeMacro<const A extends T.BracketTokenTreeMacro.LooseArgs>(
+	...args: RefusingInput<A, T.BracketTokenTreeMacro.LooseArgs>
+): ReturnType<typeof F.buildBracketTokenTreeMacro>;
+export function coerceToBracketTokenTreeMacro(
+	...input: T.BracketTokenTreeMacro.LooseArgs
+): ReturnType<typeof F.buildBracketTokenTreeMacro> {
+	currentHandle()?.admit?.(TSKindId.BracketTokenTreeMacro, input);
+	const _elems = restItems(input, 'tokens');
+	return F.buildBracketTokenTreeMacro(
+		...(_resolveMany<
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBracketTokenTreeMacro>)
+	);
+}
+
+export function coerceToBraceTokenTreeMacro(): T.EmptyBraceTokenTreeMacro;
+export function coerceToBraceTokenTreeMacro<const A extends T.BraceTokenTreeMacro.LooseArgs>(
+	...args: RefusingInput<A, T.BraceTokenTreeMacro.LooseArgs>
+): ReturnType<typeof F.buildBraceTokenTreeMacro>;
+export function coerceToBraceTokenTreeMacro(
+	...input: T.BraceTokenTreeMacro.LooseArgs
+): ReturnType<typeof F.buildBraceTokenTreeMacro> {
+	currentHandle()?.admit?.(TSKindId.BraceTokenTreeMacro, input);
+	const _elems = restItems(input, 'tokens');
+	return F.buildBraceTokenTreeMacro(
+		...(_resolveMany<
+			| T.TokenTree
+			| T.TokenRepetition
+			| T.Metavariable
+			| T.NonSpecialToken
+			| T.TokenTreePattern
+			| T.TokenRepetitionPattern
+			| T.TokenBindingPattern
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBraceTokenTreeMacro>)
+	);
+}
+
 export function coerceToSelfModule(_input?: T.SelfModule.Loose): typeof F.buildSelfModule {
 	return F.buildSelfModule;
 }
@@ -13069,7 +13039,7 @@ export function resolveQualifiedIdentifier_qualifier(
 						| T.BracketedType
 						| T.GenericTypeWithTurbofish
 						| T.GenericType
-					>(value, _K8, _K72, undefined, _S1, 'QualifiedIdentifier.qualifier')
+					>(value, _K8, _K73, undefined, _S1, 'QualifiedIdentifier.qualifier')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -13082,7 +13052,7 @@ export function resolveQualifiedIdentifier_name(
 	return _keywordOr(value, [['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Super], () =>
-				_resolveOne<T.Identifier | TSKindId.Super>(value, _K73, _K2, undefined, _S6, 'QualifiedIdentifier.name')
+				_resolveOne<T.Identifier | TSKindId.Super>(value, _K74, _K2, undefined, _S6, 'QualifiedIdentifier.name')
 			),
 			[['super', TSKindId.Super] as const]
 		)
@@ -13687,12 +13657,6 @@ export interface _FromMap {
 	readonly block_comment_doc_outer: typeof coerceToBlockCommentDocOuter;
 	readonly block_comment_doc_inner: typeof coerceToBlockCommentDocInner;
 	readonly block_comment_regular: typeof coerceToBlockCommentRegular;
-	readonly token_tree_pattern_paren: typeof coerceToTokenTreePatternParen;
-	readonly token_tree_pattern_bracket: typeof coerceToTokenTreePatternBracket;
-	readonly token_tree_pattern_brace: typeof coerceToTokenTreePatternBrace;
-	readonly token_tree_paren: typeof coerceToTokenTreeParen;
-	readonly token_tree_bracket: typeof coerceToTokenTreeBracket;
-	readonly token_tree_brace: typeof coerceToTokenTreeBrace;
 	readonly delim_token_tree_paren: typeof coerceToDelimTokenTreeParen;
 	readonly delim_token_tree_bracket: typeof coerceToDelimTokenTreeBracket;
 	readonly delim_token_tree_brace: typeof coerceToDelimTokenTreeBrace;
@@ -13746,6 +13710,9 @@ export interface _FromMap {
 	readonly attributed_parameter_receiver: typeof coerceToAttributedParameterReceiver;
 	readonly parameters_elements_receiver: typeof coerceToParametersElementsReceiver;
 	readonly parameters_elements_receiver_group: typeof coerceToParametersElementsReceiverGroup;
+	readonly paren_token_tree_macro: typeof coerceToParenTokenTreeMacro;
+	readonly bracket_token_tree_macro: typeof coerceToBracketTokenTreeMacro;
+	readonly brace_token_tree_macro: typeof coerceToBraceTokenTreeMacro;
 	readonly self_module: typeof coerceToSelfModule;
 	readonly qualified_identifier: typeof coerceToQualifiedIdentifier;
 	readonly crate_visibility_modifier: typeof coerceToCrateVisibilityModifier;
@@ -13963,12 +13930,6 @@ export const _fromMap: _FromMap = {
 	block_comment_doc_outer: coerceToBlockCommentDocOuter,
 	block_comment_doc_inner: coerceToBlockCommentDocInner,
 	block_comment_regular: coerceToBlockCommentRegular,
-	token_tree_pattern_paren: coerceToTokenTreePatternParen,
-	token_tree_pattern_bracket: coerceToTokenTreePatternBracket,
-	token_tree_pattern_brace: coerceToTokenTreePatternBrace,
-	token_tree_paren: coerceToTokenTreeParen,
-	token_tree_bracket: coerceToTokenTreeBracket,
-	token_tree_brace: coerceToTokenTreeBrace,
 	delim_token_tree_paren: coerceToDelimTokenTreeParen,
 	delim_token_tree_bracket: coerceToDelimTokenTreeBracket,
 	delim_token_tree_brace: coerceToDelimTokenTreeBrace,
@@ -14022,6 +13983,9 @@ export const _fromMap: _FromMap = {
 	attributed_parameter_receiver: coerceToAttributedParameterReceiver,
 	parameters_elements_receiver: coerceToParametersElementsReceiver,
 	parameters_elements_receiver_group: coerceToParametersElementsReceiverGroup,
+	paren_token_tree_macro: coerceToParenTokenTreeMacro,
+	bracket_token_tree_macro: coerceToBracketTokenTreeMacro,
+	brace_token_tree_macro: coerceToBraceTokenTreeMacro,
 	self_module: coerceToSelfModule,
 	qualified_identifier: coerceToQualifiedIdentifier,
 	crate_visibility_modifier: coerceToCrateVisibilityModifier,
@@ -14080,10 +14044,10 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 	{
 		source_file: ['shebang', 'statements'],
 		expression_statement: ['content'],
-		macro_rule: ['left', 'right'],
+		macro_rule: ['matcher', 'transcriber'],
 		token_binding_pattern: ['name', 'fragment'],
-		token_repetition_pattern: ['tokenPatterns', 'separator', 'operator'],
-		token_repetition: ['tokens', 'separator', 'operator'],
+		token_repetition_pattern: ['tokens', 'separator', 'kleene'],
+		token_repetition: ['tokens', 'separator', 'kleene'],
 		non_special_token: ['content'],
 		attribute_item: ['attribute'],
 		inner_attribute_item: ['attribute'],
@@ -14290,15 +14254,9 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		line_comment_doc_inner: ['doc'],
 		block_comment_doc_outer: ['doc'],
 		block_comment_doc_inner: ['doc'],
-		token_tree_pattern_paren: ['tokenPatterns'],
-		token_tree_pattern_bracket: ['tokenPatterns'],
-		token_tree_pattern_brace: ['tokenPatterns'],
-		token_tree_paren: ['tokens'],
-		token_tree_bracket: ['tokens'],
-		token_tree_brace: ['tokens'],
-		delim_token_tree_paren: ['delimTokens'],
-		delim_token_tree_bracket: ['delimTokens'],
-		delim_token_tree_brace: ['delimTokens'],
+		delim_token_tree_paren: ['tokens'],
+		delim_token_tree_bracket: ['tokens'],
+		delim_token_tree_brace: ['tokens'],
 		field_pattern_shorthand: ['byReference', 'mutable', 'member'],
 		field_pattern_named: ['byReference', 'mutable', 'member', 'pattern'],
 		macro_definition_paren: ['name', 'macroRules'],
@@ -14333,6 +14291,9 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		attributed_parameter_receiver: ['attributeItem', 'content'],
 		parameters_elements_receiver: ['receiver', 'parametersElementsReceiverGroup'],
 		parameters_elements_receiver_group: ['elements'],
+		paren_token_tree_macro: ['tokens'],
+		bracket_token_tree_macro: ['tokens'],
+		brace_token_tree_macro: ['tokens'],
 		qualified_identifier: ['qualifier', 'name'],
 		macro_type: ['callee', 'arguments'],
 		closure_parameter: ['content'],

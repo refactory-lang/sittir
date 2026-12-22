@@ -231,7 +231,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			case 'never':
 				return { type: 'never' };
 			case 'varies':
-				return { type: `{ readonly $type: ${idOf(node.kind)}; readonly $value: () => string }` };
+				return { type: 'string' };
 			case 'container':
 				return containerView(node, unwrap!);
 			case 'unmapped':

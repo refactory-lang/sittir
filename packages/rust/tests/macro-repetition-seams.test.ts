@@ -14,23 +14,23 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('a macro_rules t
 	const rendered = (node: object): string => engine.render(node as never).toString();
 
 	it('holds a semicolon to the token before it, and its operator to the closing paren', () => {
-		expect(rendered(build.tokenRepetition({ tokens: [build.metavariable('x'), engine.kinds.Semi], operator: '*' }))).toBe('$($x;)*');
+		expect(rendered(build.tokenRepetition({ tokens: [build.metavariable('x'), engine.kinds.Semi], kleene: '*' }))).toBe('$($x;)*');
 	});
 
 	it('spaces two tokens that are words', () => {
-		expect(rendered(build.tokenRepetition({ tokens: [build.metavariable('a'), build.metavariable('b')], operator: '+' }))).toBe('$($a $b)+');
+		expect(rendered(build.tokenRepetition({ tokens: [build.metavariable('a'), build.metavariable('b')], kleene: '+' }))).toBe('$($a $b)+');
 	});
 
 	it('holds a pattern repetition operator to the closing paren', () => {
-		expect(rendered(build.tokenRepetitionPattern({ tokenPatterns: [build.tokenBindingPattern({ name: build.metavariable('y'), fragment: 'expr' })], operator: '*' }))).toBe('$($y:expr)*');
+		expect(rendered(build.tokenRepetitionPattern({ tokens: [build.tokenBindingPattern({ name: build.metavariable('y'), fragment: 'expr' })], kleene: '*' }))).toBe('$($y:expr)*');
 	});
 
 	it('spaces two bindings of a pattern repetition', () => {
 		expect(
 			rendered(
 				build.tokenRepetitionPattern({
-					tokenPatterns: [build.tokenBindingPattern({ name: build.metavariable('a'), fragment: 'expr' }), build.tokenBindingPattern({ name: build.metavariable('b'), fragment: 'ident' })],
-					operator: '?'
+					tokens: [build.tokenBindingPattern({ name: build.metavariable('a'), fragment: 'expr' }), build.tokenBindingPattern({ name: build.metavariable('b'), fragment: 'ident' })],
+					kleene: '?'
 				})
 			)
 		).toBe('$($a:expr $b:ident)?');

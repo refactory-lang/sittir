@@ -7,7 +7,13 @@ import type { BoundByKindId } from '../types.js';
 import type {
 	ScopedIdentifier,
 	ScopedTypeIdentifier,
-	ScopedTypeIdentifierInExpressionPosition
+	ScopedTypeIdentifierInExpressionPosition,
+	TokenTreeBrace,
+	TokenTreeBracket,
+	TokenTreeParen,
+	TokenTreePatternBrace,
+	TokenTreePatternBracket,
+	TokenTreePatternParen
 } from '../types-internal.js';
 import { atLeast, literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
@@ -120,6 +126,21 @@ type declaration_constant$Slots = {
 };
 type declaration_import_specifier$Slots = {
 	readonly path: declaration_import_specifier$227_path$Item;
+};
+type declaration_macro$Slots = {
+	readonly rules:
+		| declaration_macro$419_rules$item$Item
+		| declaration_macro$420_rules$item$Item
+		| declaration_macro$421_rules$item$Item;
+};
+type declaration_macro_brace$Slots = {
+	readonly rules: declaration_macro_brace$421_rules$item$Item;
+};
+type declaration_macro_bracket$Slots = {
+	readonly rules: declaration_macro_bracket$420_rules$item$Item;
+};
+type declaration_macro_paren$Slots = {
+	readonly rules: declaration_macro_paren$419_rules$item$Item;
 };
 type declaration_member_enum_member$Slots = {
 	readonly value: declaration_member_enum_member$200_value$Item;
@@ -383,6 +404,27 @@ type identifier_qualified$261$Slots = {
 };
 type identifier_qualified$262$Slots = {
 	readonly qualifier: identifier_qualified$262_qualifier$Item;
+};
+type macro_clause_case_match$Slots = {
+	readonly transcriber: macro_clause_case_match$181_transcriber$Item;
+};
+type macro_repetition_one_or_more$188$Slots = {
+	readonly tokens: macro_repetition_one_or_more$188_tokens$Item;
+};
+type macro_repetition_zero_or_more$188$Slots = {
+	readonly tokens: macro_repetition_zero_or_more$188_tokens$Item;
+};
+type macro_repetition_zero_or_one$188$Slots = {
+	readonly tokens: macro_repetition_zero_or_one$188_tokens$Item;
+};
+type macro_token_tree_brace$413$Slots = {
+	readonly tokens: macro_token_tree_brace$413_tokens$Item;
+};
+type macro_token_tree_bracket$412$Slots = {
+	readonly tokens: macro_token_tree_bracket$412_tokens$Item;
+};
+type macro_token_tree_paren$411$Slots = {
+	readonly tokens: macro_token_tree_paren$411_tokens$Item;
 };
 type pattern_declaration_variable$Slots = {
 	readonly pattern:
@@ -3338,76 +3380,6 @@ const clause_let_chain$286_rights = (value: clause_let_chain$Slots['rights']) =>
 			return unbuilt('clause.let.chain.rights', value);
 	}
 };
-type clause_macro_rule$181_left$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren'];
-const clause_macro_rule$181_left = (value: clause_macro_rule$181_left$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.macro.rule.left', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.macro.rule.left', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [183, 408, 409, 410])) return value;
-		return unseated('clause.macro.rule.left', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		default:
-			return unbuilt('clause.macro.rule.left', value);
-	}
-};
-type clause_macro_rule$181_right$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren'];
-const clause_macro_rule$181_right = (value: clause_macro_rule$181_right$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.macro.rule.right', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.macro.rule.right', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [187, 411, 412, 413])) return value;
-		return unseated('clause.macro.rule.right', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		default:
-			return unbuilt('clause.macro.rule.right', value);
-	}
-};
 type declaration_constant$205_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
@@ -4480,9 +4452,9 @@ const declaration_macro$419_name = (value: declaration_macro$419_name$Item) => {
 	}
 };
 type declaration_macro$419_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro$419_rules$item = (value: declaration_macro$419_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro$419_rules$item = (value: declaration_macro$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.rules', value);
 	}
@@ -4493,7 +4465,7 @@ const declaration_macro$419_rules$item = (value: declaration_macro$419_rules$ite
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_macro$420_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -4519,9 +4491,9 @@ const declaration_macro$420_name = (value: declaration_macro$420_name$Item) => {
 	}
 };
 type declaration_macro$420_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro$420_rules$item = (value: declaration_macro$420_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro$420_rules$item = (value: declaration_macro$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.rules', value);
 	}
@@ -4532,7 +4504,7 @@ const declaration_macro$420_rules$item = (value: declaration_macro$420_rules$ite
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_macro$421_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -4558,9 +4530,9 @@ const declaration_macro$421_name = (value: declaration_macro$421_name$Item) => {
 	}
 };
 type declaration_macro$421_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro$421_rules$item = (value: declaration_macro$421_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro$421_rules$item = (value: declaration_macro$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.rules', value);
 	}
@@ -4571,7 +4543,7 @@ const declaration_macro$421_rules$item = (value: declaration_macro$421_rules$ite
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_macro_brace$421_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -4597,9 +4569,9 @@ const declaration_macro_brace$421_name = (value: declaration_macro_brace$421_nam
 	}
 };
 type declaration_macro_brace$421_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$421_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.brace.rules', value);
 	}
@@ -4610,7 +4582,7 @@ const declaration_macro_brace$421_rules$item = (value: declaration_macro_brace$4
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.brace.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_macro_bracket$420_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -4636,9 +4608,9 @@ const declaration_macro_bracket$420_name = (value: declaration_macro_bracket$420
 	}
 };
 type declaration_macro_bracket$420_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_bracket$420_rules$item = (value: declaration_macro_bracket$420_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro_bracket$420_rules$item = (value: declaration_macro_bracket$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.bracket.rules', value);
 	}
@@ -4649,7 +4621,7 @@ const declaration_macro_bracket$420_rules$item = (value: declaration_macro_brack
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.bracket.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_macro_paren$419_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -4675,9 +4647,9 @@ const declaration_macro_paren$419_name = (value: declaration_macro_paren$419_nam
 	}
 };
 type declaration_macro_paren$419_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$419_rules$item$Item) => {
+	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+	| RustMap['nodes']['macro.clause.case.match'];
+const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$Slots['rules']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.paren.rules', value);
 	}
@@ -4688,7 +4660,7 @@ const declaration_macro_paren$419_rules$item = (value: declaration_macro_paren$4
 		if (seated(value, [181])) return value;
 		return unseated('declaration.macro.paren.rules', value);
 	}
-	return clause_macro_rule$181(value);
+	return macro_clause_case_match$181(value);
 };
 type declaration_member_enum_member$200_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -5549,14 +5521,14 @@ type declaration_module$390_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -6174,14 +6146,14 @@ type declaration_module_foreign$399_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -11151,8858 +11123,6 @@ const element_attributed$368_value = (value: element_attributed$Slots['value']) 
 			return statement_return$271(value);
 		default:
 			return unbuilt('element.attributed.value', value);
-	}
-};
-type element_macro_token_binding$184_fragment$Item =
-	| 'block'
-	| 'expr'
-	| 'expr_2021'
-	| 'ident'
-	| 'item'
-	| 'lifetime'
-	| 'literal'
-	| 'meta'
-	| 'pat'
-	| 'pat_param'
-	| 'path'
-	| 'stmt'
-	| 'tt'
-	| 'ty'
-	| 'vis'
-	| Text<RustMap, 'element.macro.fragment'>;
-const element_macro_token_binding$184_fragment = (value: element_macro_token_binding$184_fragment$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'block':
-				return 12;
-			case 'expr':
-				return 13;
-			case 'expr_2021':
-				return 14;
-			case 'ident':
-				return 15;
-			case 'item':
-				return 16;
-			case 'lifetime':
-				return 17;
-			case 'literal':
-				return 18;
-			case 'meta':
-				return 19;
-			case 'pat':
-				return 20;
-			case 'pat_param':
-				return 21;
-			case 'path':
-				return 22;
-			case 'stmt':
-				return 23;
-			case 'tt':
-				return 24;
-			case 'ty':
-				return 25;
-			case 'vis':
-				return 26;
-			default:
-				return untexted('element.macro.token_binding.fragment', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('element.macro.token_binding.fragment', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 186])) return value;
-		return unseated('element.macro.token_binding.fragment', value);
-	}
-	throw new Error('element.macro.token_binding.fragment takes no structure');
-};
-type element_macro_token_binding$184_name$Item =
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| RustMap['nodes']['identifier.metavariable'];
-const element_macro_token_binding$184_name = (value: element_macro_token_binding$184_name$Item) => {
-	if (typeof value === 'string') {
-		return untexted('element.macro.token_binding.name', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('element.macro.token_binding.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [131])) return value;
-		return unseated('element.macro.token_binding.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		default:
-			return unbuilt('element.macro.token_binding.name', value);
-	}
-};
-type element_macro_token_repetition$188_operator$Item = '*' | '+' | '?';
-const element_macro_token_repetition$188_operator = (value: element_macro_token_repetition$188_operator$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '*':
-				return 9;
-			case '+':
-				return 8;
-			case '?':
-				return 10;
-			default:
-				return untexted('element.macro.token_repetition.operator', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('element.macro.token_repetition.operator', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [8, 9, 10])) return value;
-		return unseated('element.macro.token_repetition.operator', value);
-	}
-	throw new Error('element.macro.token_repetition.operator takes no structure');
-};
-type element_macro_token_repetition$188_separator$Item = string;
-const element_macro_token_repetition$188_separator = (value: element_macro_token_repetition$188_separator$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
-		return b.tokenRepetitionPatternText(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('element.macro.token_repetition.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [11])) return value;
-		return unseated('element.macro.token_repetition.separator', value);
-	}
-	throw new Error('element.macro.token_repetition.separator takes no structure');
-};
-type element_macro_token_repetition$188_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_repetition$188_tokens = (value: element_macro_token_repetition$188_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_repetition.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_repetition.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_repetition.tokens', value);
-	}
-};
-type element_macro_token_repetition_pattern$185_operator$Item = '*' | '+' | '?';
-const element_macro_token_repetition_pattern$185_operator = (
-	value: element_macro_token_repetition_pattern$185_operator$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '*':
-				return 9;
-			case '+':
-				return 8;
-			case '?':
-				return 10;
-			default:
-				return untexted('element.macro.token_repetition.pattern.operator', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'element.macro.token_repetition.pattern.operator',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [8, 9, 10])) return value;
-		return unseated('element.macro.token_repetition.pattern.operator', value);
-	}
-	throw new Error('element.macro.token_repetition.pattern.operator takes no structure');
-};
-type element_macro_token_repetition_pattern$185_separator$Item = string;
-const element_macro_token_repetition_pattern$185_separator = (
-	value: element_macro_token_repetition_pattern$185_separator$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
-		return b.tokenRepetitionPatternText(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'element.macro.token_repetition.pattern.separator',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [11])) return value;
-		return unseated('element.macro.token_repetition.pattern.separator', value);
-	}
-	throw new Error('element.macro.token_repetition.pattern.separator takes no structure');
-};
-type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_repetition_pattern$185_tokenPatterns = (
-	value: element_macro_token_repetition_pattern$185_tokenPatterns$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_repetition.pattern.tokenPatterns', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
-	}
-};
-type element_macro_token_tree$411_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.tokens', value);
-	}
-};
-type element_macro_token_tree$412_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.tokens', value);
-	}
-};
-type element_macro_token_tree$413_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.tokens', value);
-	}
-};
-type element_macro_token_tree_brace$413_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tree_brace$413_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.brace.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.brace.tokens', value);
-	}
-};
-type element_macro_token_tree_bracket$412_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_tree_bracket$412_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.bracket.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.bracket.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited$414_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited$414_tokens = (value: element_macro_token_tree_delimited$414_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited$415_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited$415_tokens = (value: element_macro_token_tree_delimited$415_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited$416_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited$416_tokens = (value: element_macro_token_tree_delimited$416_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited_brace$416_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_brace$416_tokens = (
-	value: element_macro_token_tree_delimited_brace$416_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.brace.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited_bracket$415_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_bracket$415_tokens = (
-	value: element_macro_token_tree_delimited_bracket$415_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.bracket.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited_paren$414_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_paren$414_tokens = (
-	value: element_macro_token_tree_delimited_paren$414_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 414, 415, 416])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.paren.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
-	}
-};
-type element_macro_token_tree_paren$411_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tree_paren$411_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.paren.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.paren.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern$408_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_tree_pattern$408_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern$409_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_tree_pattern$409_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern$410_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_tree_pattern$410_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern_brace$410_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_brace$410_tokens = (
-	value: element_macro_token_tree_pattern_brace$410_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.brace.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern_bracket$409_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_bracket$409_tokens = (
-	value: element_macro_token_tree_pattern_bracket$409_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.bracket.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern_paren$408_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_paren$408_tokens = (
-	value: element_macro_token_tree_pattern_paren$408_tokens$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(116);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(130);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(128);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(129);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
-					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.paren.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$131(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$119(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
 	}
 };
 type element_predicate_lifetime$387_bounded$Item =
@@ -63946,15 +55066,15 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 	}
 };
 type expression_call_macro$256_arguments$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
 const expression_call_macro$256_arguments = (value: expression_call_macro$256_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.macro.arguments', value);
@@ -63968,14 +55088,14 @@ const expression_call_macro$256_arguments = (value: expression_call_macro$256_ar
 	}
 	switch (value.$path) {
 		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
 		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
 		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
 		default:
 			return unbuilt('expression.call.macro.arguments', value);
 	}
@@ -68235,14 +59355,14 @@ type expression_lambda$374_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -71005,14 +62125,14 @@ type expression_lambda$375_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -89992,6 +81112,8978 @@ const literal_string_c$329_elements = (value: literal_string_c$329_elements$Item
 			return unbuilt('literal.string.c.elements', value);
 	}
 };
+type macro_clause_case_match$181_matcher$Item =
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.paren'];
+const macro_clause_case_match$181_matcher = (value: macro_clause_case_match$181_matcher$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.clause.case.match.matcher', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.clause.case.match.matcher', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [183, 408, 409, 410])) return value;
+		return unseated('macro.clause.case.match.matcher', value);
+	}
+	switch (value.$path) {
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.clause.case.match.matcher', value);
+	}
+};
+type macro_clause_case_match$181_transcriber$Item =
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.clause.case.match']['transcriber']['macro.token_tree.paren'];
+const macro_clause_case_match$181_transcriber = (value: macro_clause_case_match$Slots['transcriber']) => {
+	if (typeof value === 'string') {
+		return untexted('macro.clause.case.match.transcriber', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.clause.case.match.transcriber', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [187, 411, 412, 413])) return value;
+		return unseated('macro.clause.case.match.transcriber', value);
+	}
+	switch (value.$path) {
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.clause.case.match.transcriber', value);
+	}
+};
+type macro_group$414_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group$414_tokens = (value: macro_group$414_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.tokens', value);
+	}
+};
+type macro_group$415_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group$415_tokens = (value: macro_group$415_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.tokens', value);
+	}
+};
+type macro_group$416_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group$416_tokens = (value: macro_group$416_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.tokens', value);
+	}
+};
+type macro_group_brace$416_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group_brace$416_tokens = (value: macro_group_brace$416_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.brace.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.brace.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.brace.tokens', value);
+	}
+};
+type macro_group_bracket$415_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group_bracket$415_tokens = (value: macro_group_bracket$415_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.bracket.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.bracket.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.bracket.tokens', value);
+	}
+};
+type macro_group_paren$414_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
+const macro_group_paren$414_tokens = (value: macro_group_paren$414_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 414, 415, 416])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.paren.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.group.paren.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
+		default:
+			return unbuilt('macro.group.paren.tokens', value);
+	}
+};
+type macro_identifier_metavariable_block$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_block$184_name = (value: macro_identifier_metavariable_block$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.block.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.block.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.block.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.block.name', value);
+	}
+};
+type macro_identifier_metavariable_expression$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_expression$184_name = (
+	value: macro_identifier_metavariable_expression$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.expression.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.expression.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.expression.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.expression.name', value);
+	}
+};
+type macro_identifier_metavariable_expression_edition_2021$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_expression_edition_2021$184_name = (
+	value: macro_identifier_metavariable_expression_edition_2021$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.expression.edition_2021.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.expression.edition_2021.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.expression.edition_2021.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.expression.edition_2021.name', value);
+	}
+};
+type macro_identifier_metavariable_identifier$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_identifier$184_name = (
+	value: macro_identifier_metavariable_identifier$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.identifier.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.identifier.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.identifier.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.identifier.name', value);
+	}
+};
+type macro_identifier_metavariable_item$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_item$184_name = (value: macro_identifier_metavariable_item$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.item.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.item.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.item.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.item.name', value);
+	}
+};
+type macro_identifier_metavariable_lifetime$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_lifetime$184_name = (
+	value: macro_identifier_metavariable_lifetime$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.lifetime.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.lifetime.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.lifetime.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.lifetime.name', value);
+	}
+};
+type macro_identifier_metavariable_literal$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_literal$184_name = (value: macro_identifier_metavariable_literal$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.literal.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.literal.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.literal.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.literal.name', value);
+	}
+};
+type macro_identifier_metavariable_meta$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_meta$184_name = (value: macro_identifier_metavariable_meta$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.meta.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.meta.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.meta.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.meta.name', value);
+	}
+};
+type macro_identifier_metavariable_path$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_path$184_name = (value: macro_identifier_metavariable_path$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.path.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.path.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.path.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.path.name', value);
+	}
+};
+type macro_identifier_metavariable_pattern$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_pattern$184_name = (value: macro_identifier_metavariable_pattern$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.pattern.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.pattern.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.pattern.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.pattern.name', value);
+	}
+};
+type macro_identifier_metavariable_pattern_parameter$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_pattern_parameter$184_name = (
+	value: macro_identifier_metavariable_pattern_parameter$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.pattern.parameter.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.pattern.parameter.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.pattern.parameter.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.pattern.parameter.name', value);
+	}
+};
+type macro_identifier_metavariable_statement$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_statement$184_name = (
+	value: macro_identifier_metavariable_statement$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.statement.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.statement.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.statement.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.statement.name', value);
+	}
+};
+type macro_identifier_metavariable_token_tree$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_token_tree$184_name = (
+	value: macro_identifier_metavariable_token_tree$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.token_tree.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.token_tree.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.token_tree.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.token_tree.name', value);
+	}
+};
+type macro_identifier_metavariable_type$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_type$184_name = (value: macro_identifier_metavariable_type$184_name$Item) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.type.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.identifier.metavariable.type.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.type.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.type.name', value);
+	}
+};
+type macro_identifier_metavariable_visibility$184_name$Item =
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable'];
+const macro_identifier_metavariable_visibility$184_name = (
+	value: macro_identifier_metavariable_visibility$184_name$Item
+) => {
+	if (typeof value === 'string') {
+		return untexted('macro.identifier.metavariable.visibility.name', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'macro.identifier.metavariable.visibility.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [131])) return value;
+		return unseated('macro.identifier.metavariable.visibility.name', value);
+	}
+	switch (value.$path) {
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		default:
+			return unbuilt('macro.identifier.metavariable.visibility.name', value);
+	}
+};
+type macro_repetition_one_or_more$185_separator$Item = string;
+const macro_repetition_one_or_more$185_separator = (value: macro_repetition_one_or_more$185_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.one_or_more.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.one_or_more.separator', value);
+	}
+	throw new Error('macro.repetition.one_or_more.separator takes no structure');
+};
+type macro_repetition_one_or_more$185_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
+const macro_repetition_one_or_more$185_tokens = (value: macro_repetition_one_or_more$185_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.one_or_more.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.one_or_more.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.repetition.one_or_more.tokens', value);
+	}
+};
+type macro_repetition_one_or_more$188_separator$Item = string;
+const macro_repetition_one_or_more$188_separator = (value: macro_repetition_one_or_more$188_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.one_or_more.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.one_or_more.separator', value);
+	}
+	throw new Error('macro.repetition.one_or_more.separator takes no structure');
+};
+type macro_repetition_one_or_more$188_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
+const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_more$188$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.one_or_more.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.one_or_more.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.repetition.one_or_more.tokens', value);
+	}
+};
+type macro_repetition_zero_or_more$185_separator$Item = string;
+const macro_repetition_zero_or_more$185_separator = (value: macro_repetition_zero_or_more$185_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.zero_or_more.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.zero_or_more.separator', value);
+	}
+	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
+};
+type macro_repetition_zero_or_more$185_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
+const macro_repetition_zero_or_more$185_tokens = (value: macro_repetition_zero_or_more$185_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.zero_or_more.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.zero_or_more.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.repetition.zero_or_more.tokens', value);
+	}
+};
+type macro_repetition_zero_or_more$188_separator$Item = string;
+const macro_repetition_zero_or_more$188_separator = (value: macro_repetition_zero_or_more$188_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.zero_or_more.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.zero_or_more.separator', value);
+	}
+	throw new Error('macro.repetition.zero_or_more.separator takes no structure');
+};
+type macro_repetition_zero_or_more$188_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
+const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_or_more$188$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.zero_or_more.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.zero_or_more.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.repetition.zero_or_more.tokens', value);
+	}
+};
+type macro_repetition_zero_or_one$185_separator$Item = string;
+const macro_repetition_zero_or_one$185_separator = (value: macro_repetition_zero_or_one$185_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.zero_or_one.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.zero_or_one.separator', value);
+	}
+	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
+};
+type macro_repetition_zero_or_one$185_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
+const macro_repetition_zero_or_one$185_tokens = (value: macro_repetition_zero_or_one$185_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.zero_or_one.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.zero_or_one.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.repetition.zero_or_one.tokens', value);
+	}
+};
+type macro_repetition_zero_or_one$188_separator$Item = string;
+const macro_repetition_zero_or_one$188_separator = (value: macro_repetition_zero_or_one$188_separator$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^+*?]+))$/u.test(value)) return b.tokenRepetitionPatternText(value);
+		return b.tokenRepetitionPatternText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('macro.repetition.zero_or_one.separator', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [11])) return value;
+		return unseated('macro.repetition.zero_or_one.separator', value);
+	}
+	throw new Error('macro.repetition.zero_or_one.separator takes no structure');
+};
+type macro_repetition_zero_or_one$188_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
+const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or_one$188$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.repetition.zero_or_one.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.repetition.zero_or_one.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.repetition.zero_or_one.tokens', value);
+	}
+};
+type macro_token_tree_brace$410_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_brace$410_tokens = (value: macro_token_tree_brace$410_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.brace.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.brace.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.token_tree.brace.tokens', value);
+	}
+};
+type macro_token_tree_brace$413_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_brace$413_tokens = (value: macro_token_tree_brace$413$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.brace.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.brace.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.token_tree.brace.tokens', value);
+	}
+};
+type macro_token_tree_bracket$409_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_bracket$409_tokens = (value: macro_token_tree_bracket$409_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.bracket.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.bracket.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.token_tree.bracket.tokens', value);
+	}
+};
+type macro_token_tree_bracket$412_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_bracket$412_tokens = (value: macro_token_tree_bracket$412$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.bracket.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.bracket.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.token_tree.bracket.tokens', value);
+	}
+};
+type macro_token_tree_paren$408_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+	| RustMap['nodes']['macro.identifier.metavariable.visibility']
+	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
+	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
+	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| BuildInput<RustMap, 'macro.token_tree.brace'>
+	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
+	| BuildInput<RustMap, 'macro.token_tree.bracket'>
+	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
+	| BuildInput<RustMap, 'macro.token_tree.paren'>
+	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_paren$408_tokens = (value: macro_token_tree_paren$408_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 183, 184, 185, 408, 409, 410])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.paren.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.paren.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'block':
+		case 'macro.identifier.metavariable.block':
+			return macro_identifier_metavariable_block$184(value);
+		case 'expression':
+		case 'macro.identifier.metavariable.expression':
+			return macro_identifier_metavariable_expression$184(value);
+		case 'edition_2021':
+		case 'macro.identifier.metavariable.expression.edition_2021':
+			return macro_identifier_metavariable_expression_edition_2021$184(value);
+		case 'metavariable.identifier':
+		case 'macro.identifier.metavariable.identifier':
+			return macro_identifier_metavariable_identifier$184(value);
+		case 'item':
+		case 'macro.identifier.metavariable.item':
+			return macro_identifier_metavariable_item$184(value);
+		case 'lifetime':
+		case 'macro.identifier.metavariable.lifetime':
+			return macro_identifier_metavariable_lifetime$184(value);
+		case 'literal':
+		case 'macro.identifier.metavariable.literal':
+			return macro_identifier_metavariable_literal$184(value);
+		case 'meta':
+		case 'macro.identifier.metavariable.meta':
+			return macro_identifier_metavariable_meta$184(value);
+		case 'path':
+		case 'macro.identifier.metavariable.path':
+			return macro_identifier_metavariable_path$184(value);
+		case 'pattern':
+		case 'macro.identifier.metavariable.pattern':
+			return macro_identifier_metavariable_pattern$184(value);
+		case 'parameter':
+		case 'macro.identifier.metavariable.pattern.parameter':
+			return macro_identifier_metavariable_pattern_parameter$184(value);
+		case 'statement':
+		case 'macro.identifier.metavariable.statement':
+			return macro_identifier_metavariable_statement$184(value);
+		case 'token_tree':
+		case 'macro.identifier.metavariable.token_tree':
+			return macro_identifier_metavariable_token_tree$184(value);
+		case 'type':
+		case 'macro.identifier.metavariable.type':
+			return macro_identifier_metavariable_type$184(value);
+		case 'visibility':
+		case 'macro.identifier.metavariable.visibility':
+			return macro_identifier_metavariable_visibility$184(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$185(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$185(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$185(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$410(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$409(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$408(value);
+		default:
+			return unbuilt('macro.token_tree.paren.tokens', value);
+	}
+};
+type macro_token_tree_paren$411_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'if'
+	| 'impl'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'macro.identifier.metavariable'>
+	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['macro.identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| RustMap['nodes']['macro.repetition.one_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$413$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$412$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$411$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
+const macro_token_tree_paren$411_tokens = (value: macro_token_tree_paren$411$Slots['tokens']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [131, 187, 188, 411, 412, 413])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.token_tree.paren.tokens', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('macro.token_tree.paren.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		case 'metavariable':
+		case 'macro.identifier.metavariable':
+			return macro_identifier_metavariable$131(value);
+		case 'one_or_more':
+		case 'macro.repetition.one_or_more':
+			return macro_repetition_one_or_more$188(value);
+		case 'zero_or_more':
+		case 'macro.repetition.zero_or_more':
+			return macro_repetition_zero_or_more$188(value);
+		case 'zero_or_one':
+		case 'macro.repetition.zero_or_one':
+			return macro_repetition_zero_or_one$188(value);
+		case 'brace':
+		case 'macro.token_tree.brace':
+			return macro_token_tree_brace$413(value);
+		case 'bracket':
+		case 'macro.token_tree.bracket':
+			return macro_token_tree_bracket$412(value);
+		case 'paren':
+		case 'macro.token_tree.paren':
+			return macro_token_tree_paren$411(value);
+		default:
+			return unbuilt('macro.token_tree.paren.tokens', value);
+	}
+};
 type modifier_extern$233_abi$Item =
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
@@ -92060,15 +92152,15 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 	}
 };
 type pattern_expression_call_macro$491_arguments$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
 const pattern_expression_call_macro$491_arguments = (value: pattern_expression_call_macro$491_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.expression.call.macro.arguments', value);
@@ -92082,14 +92174,14 @@ const pattern_expression_call_macro$491_arguments = (value: pattern_expression_c
 	}
 	switch (value.$path) {
 		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
 		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
 		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
 		default:
 			return unbuilt('pattern.expression.call.macro.arguments', value);
 	}
@@ -95338,14 +95430,14 @@ type pattern_statement_block_const$488_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -97359,14 +97451,14 @@ type statement_block$310_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -99364,14 +99456,14 @@ type statement_block_async$307_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -101369,14 +101461,14 @@ type statement_block_const$297_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -103374,14 +103466,14 @@ type statement_block_generator$308_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -105381,14 +105473,14 @@ type statement_block_try$309_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -107386,14 +107478,14 @@ type statement_block_unsafe$306_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -110888,14 +110980,14 @@ type statement_if$284_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -112975,14 +113067,14 @@ type statement_loop$295_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -115706,14 +115798,14 @@ type statement_loop_for_each$296_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -118756,14 +118848,14 @@ type statement_loop_while$294_statements$Item =
 	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
 	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
 	| RustMap['nodes']['declaration.import.package.public.restricted']
-	| BuildInput<RustMap, 'declaration.macro.brace'>
-	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 	| RustMap['nodes']['declaration.macro.brace']
-	| BuildInput<RustMap, 'declaration.macro.bracket'>
-	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 	| RustMap['nodes']['declaration.macro.bracket']
-	| BuildInput<RustMap, 'declaration.macro.paren'>
-	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 	| RustMap['nodes']['declaration.macro.paren']
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -121602,15 +121694,15 @@ const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$Slots['bound
 	}
 };
 type type_expression_call_macro$492_arguments$Item =
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
+	| BuildInput<RustMap, 'macro.group.brace'>
+	| TailInput<RustMap, 'macro.group.brace', 'brace'>
+	| RustMap['nodes']['macro.group.brace']
+	| BuildInput<RustMap, 'macro.group.bracket'>
+	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
+	| RustMap['nodes']['macro.group.bracket']
+	| BuildInput<RustMap, 'macro.group.paren'>
+	| TailInput<RustMap, 'macro.group.paren', 'paren'>
+	| RustMap['nodes']['macro.group.paren'];
 const type_expression_call_macro$492_arguments = (value: type_expression_call_macro$492_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.macro.arguments', value);
@@ -121624,14 +121716,14 @@ const type_expression_call_macro$492_arguments = (value: type_expression_call_ma
 	}
 	switch (value.$path) {
 		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$416(value);
+		case 'macro.group.brace':
+			return macro_group_brace$416(value);
 		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$415(value);
+		case 'macro.group.bracket':
+			return macro_group_bracket$415(value);
 		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$414(value);
+		case 'macro.group.paren':
+			return macro_group_paren$414(value);
 		default:
 			return unbuilt('type.expression.call.macro.arguments', value);
 	}
@@ -124393,11 +124485,6 @@ const clause_let_chain$286 = (
 		rights: (input.rights ?? []).map(clause_let_chain$286_rights)
 	});
 };
-const clause_macro_rule$181 = (input: PathInput<RustMap, 'clause.macro.rule'>): ReturnType<typeof b.macroRule> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
-	if (unroutedSlot !== undefined) return unrouted('clause.macro.rule', unroutedSlot);
-	return b.macroRule({ left: clause_macro_rule$181_left(input.left), right: clause_macro_rule$181_right(input.right) });
-};
 const comment_block$337 = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
@@ -124439,7 +124526,7 @@ const declaration_import_specifier$227 = (
 	});
 };
 const declaration_macro$419 = (
-	input: PathInput<RustMap, 'declaration.macro'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
@@ -124457,7 +124544,7 @@ const declaration_macro$419 = (
 	});
 };
 const declaration_macro$420 = (
-	input: PathInput<RustMap, 'declaration.macro'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionBracket> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
@@ -124475,7 +124562,7 @@ const declaration_macro$420 = (
 	});
 };
 const declaration_macro$421 = (
-	input: PathInput<RustMap, 'declaration.macro'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ): ReturnType<typeof b.macroDefinitionBrace> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
@@ -124493,7 +124580,7 @@ const declaration_macro$421 = (
 	});
 };
 const declaration_macro_brace$421 = (
-	input: PathInput<RustMap, 'declaration.macro.brace', 'brace'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
 ): ReturnType<typeof b.macroDefinitionBrace> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro.brace', unroutedSlot);
@@ -124511,7 +124598,7 @@ const declaration_macro_brace$421 = (
 	});
 };
 const declaration_macro_bracket$420 = (
-	input: PathInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
 ): ReturnType<typeof b.macroDefinitionBracket> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro.bracket', unroutedSlot);
@@ -124529,7 +124616,7 @@ const declaration_macro_bracket$420 = (
 	});
 };
 const declaration_macro_paren$419 = (
-	input: PathInput<RustMap, 'declaration.macro.paren', 'paren'>
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.macro.paren', unroutedSlot);
@@ -124757,241 +124844,6 @@ const element_attributed$368 = (
 		),
 		expression: element_attributed$368_value(input.value)
 	});
-};
-const element_macro_fragment$12 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 12;
-};
-const element_macro_fragment$13 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 13;
-};
-const element_macro_fragment$14 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 14;
-};
-const element_macro_fragment$15 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 15;
-};
-const element_macro_fragment$16 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 16;
-};
-const element_macro_fragment$17 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 17;
-};
-const element_macro_fragment$18 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 18;
-};
-const element_macro_fragment$19 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 19;
-};
-const element_macro_fragment$20 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 20;
-};
-const element_macro_fragment$21 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 21;
-};
-const element_macro_fragment$22 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 22;
-};
-const element_macro_fragment$23 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 23;
-};
-const element_macro_fragment$24 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 24;
-};
-const element_macro_fragment$25 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 25;
-};
-const element_macro_fragment$26 = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.fragment', unroutedSlot);
-	return 26;
-};
-const element_macro_token_binding$184 = (
-	input: PathInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-): ReturnType<typeof b.tokenBindingPattern> => {
-	const unroutedSlot = unroutedIn(input, ['fragment', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_binding', unroutedSlot);
-	return b.tokenBindingPattern({
-		name: element_macro_token_binding$184_name(input.name),
-		fragment: element_macro_token_binding$184_fragment(input.fragment)
-	});
-};
-const element_macro_token_repetition$188 = (
-	input: PathInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-): ReturnType<typeof b.tokenRepetition> => {
-	const unroutedSlot = unroutedIn(input, ['operator', 'separator', 'tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_repetition', unroutedSlot);
-	return b.tokenRepetition({
-		tokens: (input.tokens ?? []).map(element_macro_token_repetition$188_tokens),
-		separator:
-			input.separator === undefined ? undefined : element_macro_token_repetition$188_separator(input.separator),
-		operator: element_macro_token_repetition$188_operator(input.operator)
-	});
-};
-const element_macro_token_repetition_pattern$185 = (
-	input: PathInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-): ReturnType<typeof b.tokenRepetitionPattern> => {
-	const unroutedSlot = unroutedIn(input, ['operator', 'separator', 'tokenPatterns']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_repetition.pattern', unroutedSlot);
-	return b.tokenRepetitionPattern({
-		tokenPatterns: (input.tokenPatterns ?? []).map(element_macro_token_repetition_pattern$185_tokenPatterns),
-		separator:
-			input.separator === undefined ? undefined : element_macro_token_repetition_pattern$185_separator(input.separator),
-		operator: element_macro_token_repetition_pattern$185_operator(input.operator)
-	});
-};
-const element_macro_token_tree$411 = (
-	input: PathInput<RustMap, 'element.macro.token_tree'>
-): ReturnType<typeof b.tokenTreeParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree$411_tokens));
-};
-const element_macro_token_tree$412 = (
-	input: PathInput<RustMap, 'element.macro.token_tree'>
-): ReturnType<typeof b.tokenTreeBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree$412_tokens));
-};
-const element_macro_token_tree$413 = (
-	input: PathInput<RustMap, 'element.macro.token_tree'>
-): ReturnType<typeof b.tokenTreeBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree$413_tokens));
-};
-const element_macro_token_tree_brace$413 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-): ReturnType<typeof b.tokenTreeBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.brace', unroutedSlot);
-	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_brace$413_tokens));
-};
-const element_macro_token_tree_bracket$412 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-): ReturnType<typeof b.tokenTreeBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.bracket', unroutedSlot);
-	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_bracket$412_tokens));
-};
-const element_macro_token_tree_delimited$414 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
-): ReturnType<typeof b.delimTokenTreeParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited$414_tokens));
-};
-const element_macro_token_tree_delimited$415 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
-): ReturnType<typeof b.delimTokenTreeBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited$415_tokens));
-};
-const element_macro_token_tree_delimited$416 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
-): ReturnType<typeof b.delimTokenTreeBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited$416_tokens));
-};
-const element_macro_token_tree_delimited_brace$416 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-): ReturnType<typeof b.delimTokenTreeBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.brace', unroutedSlot);
-	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited_brace$416_tokens));
-};
-const element_macro_token_tree_delimited_bracket$415 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-): ReturnType<typeof b.delimTokenTreeBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.bracket', unroutedSlot);
-	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited_bracket$415_tokens));
-};
-const element_macro_token_tree_delimited_paren$414 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-): ReturnType<typeof b.delimTokenTreeParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.paren', unroutedSlot);
-	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited_paren$414_tokens));
-};
-const element_macro_token_tree_paren$411 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-): ReturnType<typeof b.tokenTreeParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.paren', unroutedSlot);
-	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_paren$411_tokens));
-};
-const element_macro_token_tree_pattern$408 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
-): ReturnType<typeof b.tokenTreePatternParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern$408_tokens));
-};
-const element_macro_token_tree_pattern$409 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
-): ReturnType<typeof b.tokenTreePatternBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern$409_tokens));
-};
-const element_macro_token_tree_pattern$410 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
-): ReturnType<typeof b.tokenTreePatternBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern$410_tokens));
-};
-const element_macro_token_tree_pattern_brace$410 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-): ReturnType<typeof b.tokenTreePatternBrace> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.brace', unroutedSlot);
-	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern_brace$410_tokens));
-};
-const element_macro_token_tree_pattern_bracket$409 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-): ReturnType<typeof b.tokenTreePatternBracket> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.bracket', unroutedSlot);
-	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern_bracket$409_tokens));
-};
-const element_macro_token_tree_pattern_paren$408 = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-): ReturnType<typeof b.tokenTreePatternParen> => {
-	const unroutedSlot = unroutedIn(input, ['tokens']);
-	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.paren', unroutedSlot);
-	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern_paren$408_tokens));
 };
 const element_predicate_lifetime$387 = (
 	input: ArmInput<
@@ -125997,14 +125849,6 @@ const identifier_lifetime$237 = (
 	if (unroutedSlot !== undefined) return unrouted('identifier.lifetime', unroutedSlot);
 	return b.lifetime(identifier_lifetime$237_name(input.name));
 };
-const identifier_metavariable$131 = (
-	input: PathInput<RustMap, 'identifier.metavariable', 'metavariable'>
-): ReturnType<typeof b.metavariable> => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier.metavariable', unroutedSlot);
-	const text = input.$value;
-	return b.metavariable(text);
-};
 const identifier_qualified$260 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260_261$Slots>
 ): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
@@ -126257,6 +126101,289 @@ const literal_string_text$157 = (
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
+};
+const macro_clause_case_match$181 = (
+	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+): ReturnType<typeof b.macroRule> => {
+	const unroutedSlot = unroutedIn(input, ['matcher', 'transcriber']);
+	if (unroutedSlot !== undefined) return unrouted('macro.clause.case.match', unroutedSlot);
+	return b.macroRule({
+		matcher: macro_clause_case_match$181_matcher(input.matcher),
+		transcriber: macro_clause_case_match$181_transcriber(input.transcriber)
+	});
+};
+const macro_group$414 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeParen> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group', unroutedSlot);
+	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group$414_tokens));
+};
+const macro_group$415 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBracket> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group', unroutedSlot);
+	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group$415_tokens));
+};
+const macro_group$416 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBrace> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group', unroutedSlot);
+	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group$416_tokens));
+};
+const macro_group_brace$416 = (
+	input: PathInput<RustMap, 'macro.group.brace', 'brace'>
+): ReturnType<typeof b.delimTokenTreeBrace> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group.brace', unroutedSlot);
+	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group_brace$416_tokens));
+};
+const macro_group_bracket$415 = (
+	input: PathInput<RustMap, 'macro.group.bracket', 'bracket'>
+): ReturnType<typeof b.delimTokenTreeBracket> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group.bracket', unroutedSlot);
+	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group_bracket$415_tokens));
+};
+const macro_group_paren$414 = (
+	input: PathInput<RustMap, 'macro.group.paren', 'paren'>
+): ReturnType<typeof b.delimTokenTreeParen> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.group.paren', unroutedSlot);
+	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group_paren$414_tokens));
+};
+const macro_identifier_metavariable$131 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
+): ReturnType<typeof b.metavariable> => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable', unroutedSlot);
+	const text = input.$value;
+	return b.metavariable(text);
+};
+const macro_identifier_metavariable_block$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.block', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_block$184_name(input.name), fragment: 12 });
+};
+const macro_identifier_metavariable_expression$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.expression', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_expression$184_name(input.name), fragment: 13 });
+};
+const macro_identifier_metavariable_expression_edition_2021$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined)
+		return unrouted('macro.identifier.metavariable.expression.edition_2021', unroutedSlot);
+	return b.tokenBindingPattern({
+		name: macro_identifier_metavariable_expression_edition_2021$184_name(input.name),
+		fragment: 14
+	});
+};
+const macro_identifier_metavariable_identifier$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.identifier', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_identifier$184_name(input.name), fragment: 15 });
+};
+const macro_identifier_metavariable_item$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.item', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_item$184_name(input.name), fragment: 16 });
+};
+const macro_identifier_metavariable_lifetime$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.lifetime', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_lifetime$184_name(input.name), fragment: 17 });
+};
+const macro_identifier_metavariable_literal$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.literal', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_literal$184_name(input.name), fragment: 18 });
+};
+const macro_identifier_metavariable_meta$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.meta', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_meta$184_name(input.name), fragment: 19 });
+};
+const macro_identifier_metavariable_path$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.path', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_path$184_name(input.name), fragment: 22 });
+};
+const macro_identifier_metavariable_pattern$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.pattern', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_pattern$184_name(input.name), fragment: 20 });
+};
+const macro_identifier_metavariable_pattern_parameter$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.pattern.parameter', unroutedSlot);
+	return b.tokenBindingPattern({
+		name: macro_identifier_metavariable_pattern_parameter$184_name(input.name),
+		fragment: 21
+	});
+};
+const macro_identifier_metavariable_statement$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.statement', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_statement$184_name(input.name), fragment: 23 });
+};
+const macro_identifier_metavariable_token_tree$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.token_tree', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_token_tree$184_name(input.name), fragment: 24 });
+};
+const macro_identifier_metavariable_type$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.type', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_type$184_name(input.name), fragment: 25 });
+};
+const macro_identifier_metavariable_visibility$184 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
+): ReturnType<typeof b.tokenBindingPattern> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable.visibility', unroutedSlot);
+	return b.tokenBindingPattern({ name: macro_identifier_metavariable_visibility$184_name(input.name), fragment: 26 });
+};
+const macro_repetition_one_or_more$185 = (
+	input: PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.one_or_more', unroutedSlot);
+	return b.tokenRepetitionPattern({
+		tokens: (input.tokens ?? []).map(macro_repetition_one_or_more$185_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_one_or_more$185_separator(input.separator),
+		kleene: 8
+	});
+};
+const macro_repetition_one_or_more$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
+		macro_repetition_one_or_more$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.one_or_more', unroutedSlot);
+	return b.tokenRepetition({
+		tokens: (input.tokens ?? []).map(macro_repetition_one_or_more$188_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_one_or_more$188_separator(input.separator),
+		kleene: 8
+	});
+};
+const macro_repetition_zero_or_more$185 = (
+	input: PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.zero_or_more', unroutedSlot);
+	return b.tokenRepetitionPattern({
+		tokens: (input.tokens ?? []).map(macro_repetition_zero_or_more$185_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_zero_or_more$185_separator(input.separator),
+		kleene: 9
+	});
+};
+const macro_repetition_zero_or_more$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+		macro_repetition_zero_or_more$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.zero_or_more', unroutedSlot);
+	return b.tokenRepetition({
+		tokens: (input.tokens ?? []).map(macro_repetition_zero_or_more$188_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_zero_or_more$188_separator(input.separator),
+		kleene: 9
+	});
+};
+const macro_repetition_zero_or_one$185 = (
+	input: PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+): ReturnType<typeof b.tokenRepetitionPattern> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.zero_or_one', unroutedSlot);
+	return b.tokenRepetitionPattern({
+		tokens: (input.tokens ?? []).map(macro_repetition_zero_or_one$185_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_zero_or_one$185_separator(input.separator),
+		kleene: 10
+	});
+};
+const macro_repetition_zero_or_one$188 = (
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
+		macro_repetition_zero_or_one$188$Slots
+	>
+): ReturnType<typeof b.tokenRepetition> => {
+	const unroutedSlot = unroutedIn(input, ['separator', 'tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.repetition.zero_or_one', unroutedSlot);
+	return b.tokenRepetition({
+		tokens: (input.tokens ?? []).map(macro_repetition_zero_or_one$188_tokens),
+		separator: input.separator === undefined ? undefined : macro_repetition_zero_or_one$188_separator(input.separator),
+		kleene: 10
+	});
+};
+const macro_token_tree_brace$410 = (
+	input: PathInput<RustMap, 'macro.token_tree.brace', 'brace'>
+): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.brace', unroutedSlot);
+	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$410_tokens));
+};
+const macro_token_tree_brace$413 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
+): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.brace', unroutedSlot);
+	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$413_tokens));
+};
+const macro_token_tree_bracket$409 = (
+	input: PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.bracket', unroutedSlot);
+	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$409_tokens));
+};
+const macro_token_tree_bracket$412 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
+): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.bracket', unroutedSlot);
+	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$412_tokens));
+};
+const macro_token_tree_paren$408 = (
+	input: PathInput<RustMap, 'macro.token_tree.paren', 'paren'>
+): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.paren', unroutedSlot);
+	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$408_tokens));
+};
+const macro_token_tree_paren$411 = (
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
+): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
+	const unroutedSlot = unroutedIn(input, ['tokens']);
+	if (unroutedSlot !== undefined) return unrouted('macro.token_tree.paren', unroutedSlot);
+	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$411_tokens));
 };
 const modifier_extern$233 = (input: PathInput<RustMap, 'modifier.extern'>): ReturnType<typeof b.externModifier> => {
 	const unroutedSlot = unroutedIn(input, ['abi']);
@@ -127247,9 +127374,6 @@ const clause_let = (input: ArmInput<PathInput<RustMap, 'clause.let'>, clause_let
 const clause_let_chain = (input: ArmInput<PathInput<RustMap, 'clause.let.chain'>, clause_let_chain$Slots>) => {
 	return clause_let_chain$286(input);
 };
-const clause_macro_rule = (input: PathInput<RustMap, 'clause.macro.rule'>) => {
-	return clause_macro_rule$181(input);
-};
 const comment_block = (input: PathInput<RustMap, 'comment.block'>) => {
 	return comment_block$337(input);
 };
@@ -127266,7 +127390,7 @@ const declaration_import_specifier = (
 ) => {
 	return declaration_import_specifier$227(input);
 };
-const declaration_macro = (input: PathInput<RustMap, 'declaration.macro'>) => {
+const declaration_macro = (input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>) => {
 	if (
 		(typeof input.name !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(input.name)) &&
 		(input.rules ?? []).every((item) => typeof item !== 'string') &&
@@ -127281,13 +127405,19 @@ const declaration_macro = (input: PathInput<RustMap, 'declaration.macro'>) => {
 		return declaration_macro$421(input);
 	return declaration_macro$420(input);
 };
-const declaration_macro_brace = (input: PathInput<RustMap, 'declaration.macro.brace'>) => {
+const declaration_macro_brace = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
+) => {
 	return declaration_macro_brace$421(input);
 };
-const declaration_macro_bracket = (input: PathInput<RustMap, 'declaration.macro.bracket'>) => {
+const declaration_macro_bracket = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
+) => {
 	return declaration_macro_bracket$420(input);
 };
-const declaration_macro_paren = (input: PathInput<RustMap, 'declaration.macro.paren'>) => {
+const declaration_macro_paren = (
+	input: ArmInput<PathInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
+) => {
 	return declaration_macro_paren$419(input);
 };
 const declaration_member_enum_member = (
@@ -127354,607 +127484,6 @@ const declaration_variable = (
 };
 const element_attributed = (input: ArmInput<PathInput<RustMap, 'element.attributed'>, element_attributed$Slots>) => {
 	return element_attributed$368(input);
-};
-const element_macro_fragment = (input: PathInput<RustMap, 'element.macro.fragment'>) => {
-	if (input === 'block') return element_macro_fragment$12(input);
-	if (input === 'expr') return element_macro_fragment$13(input);
-	if (input === 'expr_2021') return element_macro_fragment$14(input);
-	if (input === 'ident') return element_macro_fragment$15(input);
-	if (input === 'item') return element_macro_fragment$16(input);
-	if (input === 'lifetime') return element_macro_fragment$17(input);
-	if (input === 'literal') return element_macro_fragment$18(input);
-	if (input === 'meta') return element_macro_fragment$19(input);
-	if (input === 'pat') return element_macro_fragment$20(input);
-	if (input === 'pat_param') return element_macro_fragment$21(input);
-	if (input === 'path') return element_macro_fragment$22(input);
-	if (input === 'stmt') return element_macro_fragment$23(input);
-	if (input === 'tt') return element_macro_fragment$24(input);
-	if (input === 'ty') return element_macro_fragment$25(input);
-	if (input === 'vis') return element_macro_fragment$26(input);
-	throw noFormBuildsError('rust', 'element.macro.fragment', input, []);
-};
-const element_macro_token_binding = (input: PathInput<RustMap, 'element.macro.token_binding'>) => {
-	return element_macro_token_binding$184(input);
-};
-const element_macro_token_repetition = (input: PathInput<RustMap, 'element.macro.token_repetition'>) => {
-	return element_macro_token_repetition$188(input);
-};
-const element_macro_token_repetition_pattern = (
-	input: PathInput<RustMap, 'element.macro.token_repetition.pattern'>
-) => {
-	return element_macro_token_repetition_pattern$185(input);
-};
-const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token_tree'>) => {
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree$411(input);
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree$413(input);
-	return element_macro_token_tree$412(input);
-};
-const element_macro_token_tree_brace = (input: PathInput<RustMap, 'element.macro.token_tree.brace'>) => {
-	return element_macro_token_tree_brace$413(input);
-};
-const element_macro_token_tree_bracket = (input: PathInput<RustMap, 'element.macro.token_tree.bracket'>) => {
-	return element_macro_token_tree_bracket$412(input);
-};
-const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.macro.token_tree.delimited'>) => {
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'$',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree_delimited$414(input);
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'$',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree_delimited$416(input);
-	return element_macro_token_tree_delimited$415(input);
-};
-const element_macro_token_tree_delimited_brace = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-) => {
-	return element_macro_token_tree_delimited_brace$416(input);
-};
-const element_macro_token_tree_delimited_bracket = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-) => {
-	return element_macro_token_tree_delimited_bracket$415(input);
-};
-const element_macro_token_tree_delimited_paren = (
-	input: PathInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-) => {
-	return element_macro_token_tree_delimited_paren$414(input);
-};
-const element_macro_token_tree_paren = (input: PathInput<RustMap, 'element.macro.token_tree.paren'>) => {
-	return element_macro_token_tree_paren$411(input);
-};
-const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.macro.token_tree.pattern'>) => {
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree_pattern$408(input);
-	if (
-		(input.tokens ?? []).every(
-			(item) =>
-				typeof item !== 'string' ||
-				[
-					'!',
-					'!=',
-					'#',
-					'%',
-					'%=',
-					'&',
-					'&&',
-					'&=',
-					"'",
-					'*',
-					'*=',
-					'+',
-					'+=',
-					',',
-					'-',
-					'-=',
-					'->',
-					'.',
-					'..',
-					'...',
-					'..=',
-					'/',
-					'/=',
-					':',
-					'::',
-					';',
-					'<',
-					'<<',
-					'<<=',
-					'<=',
-					'=',
-					'==',
-					'=>',
-					'>',
-					'>=',
-					'>>',
-					'>>=',
-					'?',
-					'@',
-					'^',
-					'^=',
-					'_',
-					'as',
-					'async',
-					'await',
-					'break',
-					'const',
-					'continue',
-					'crate',
-					'default',
-					'enum',
-					'fn',
-					'for',
-					'gen',
-					'if',
-					'impl',
-					'let',
-					'loop',
-					'match',
-					'mod',
-					'mut',
-					'pub',
-					'return',
-					'self',
-					'static',
-					'struct',
-					'super',
-					'trait',
-					'type',
-					'union',
-					'unsafe',
-					'use',
-					'where',
-					'while',
-					'|',
-					'|=',
-					'||'
-				].includes(item) ||
-				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-		)
-	)
-		return element_macro_token_tree_pattern$410(input);
-	return element_macro_token_tree_pattern$409(input);
-};
-const element_macro_token_tree_pattern_brace = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-) => {
-	return element_macro_token_tree_pattern_brace$410(input);
-};
-const element_macro_token_tree_pattern_bracket = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-) => {
-	return element_macro_token_tree_pattern_bracket$409(input);
-};
-const element_macro_token_tree_pattern_paren = (
-	input: PathInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-) => {
-	return element_macro_token_tree_pattern_paren$408(input);
 };
 const element_predicate_lifetime = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
@@ -128324,9 +127853,6 @@ const identifier_label = (input: PathInput<RustMap, 'identifier.label'>) => {
 const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>) => {
 	return identifier_lifetime$237(input);
 };
-const identifier_metavariable = (input: PathInput<RustMap, 'identifier.metavariable'>) => {
-	return identifier_metavariable$131(input);
-};
 const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	return identifier_receiver$128(input);
 };
@@ -128391,6 +127917,263 @@ const literal_string_escape = (input: PathInput<RustMap, 'literal.string.escape'
 };
 const literal_string_raw = (input: PathInput<RustMap, 'literal.string.raw'>) => {
 	return literal_string_raw$330(input);
+};
+const macro_clause_case_match = (
+	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
+) => {
+	return macro_clause_case_match$181(input);
+};
+const macro_group = (input: PathInput<RustMap, 'macro.group'>) => {
+	if (
+		(input.tokens ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'!',
+					'!=',
+					'#',
+					'$',
+					'%',
+					'%=',
+					'&',
+					'&&',
+					'&=',
+					"'",
+					'*',
+					'*=',
+					'+',
+					'+=',
+					',',
+					'-',
+					'-=',
+					'->',
+					'.',
+					'..',
+					'...',
+					'..=',
+					'/',
+					'/=',
+					':',
+					'::',
+					';',
+					'<',
+					'<<',
+					'<<=',
+					'<=',
+					'=',
+					'==',
+					'=>',
+					'>',
+					'>=',
+					'>>',
+					'>>=',
+					'?',
+					'@',
+					'^',
+					'^=',
+					'_',
+					'as',
+					'async',
+					'await',
+					'break',
+					'const',
+					'continue',
+					'crate',
+					'default',
+					'enum',
+					'fn',
+					'for',
+					'gen',
+					'if',
+					'impl',
+					'let',
+					'loop',
+					'match',
+					'mod',
+					'mut',
+					'pub',
+					'return',
+					'self',
+					'static',
+					'struct',
+					'super',
+					'trait',
+					'type',
+					'union',
+					'unsafe',
+					'use',
+					'where',
+					'while',
+					'|',
+					'|=',
+					'||'
+				].includes(item) ||
+				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+		)
+	)
+		return macro_group$414(input);
+	if (
+		(input.tokens ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'!',
+					'!=',
+					'#',
+					'$',
+					'%',
+					'%=',
+					'&',
+					'&&',
+					'&=',
+					"'",
+					'*',
+					'*=',
+					'+',
+					'+=',
+					',',
+					'-',
+					'-=',
+					'->',
+					'.',
+					'..',
+					'...',
+					'..=',
+					'/',
+					'/=',
+					':',
+					'::',
+					';',
+					'<',
+					'<<',
+					'<<=',
+					'<=',
+					'=',
+					'==',
+					'=>',
+					'>',
+					'>=',
+					'>>',
+					'>>=',
+					'?',
+					'@',
+					'^',
+					'^=',
+					'_',
+					'as',
+					'async',
+					'await',
+					'break',
+					'const',
+					'continue',
+					'crate',
+					'default',
+					'enum',
+					'fn',
+					'for',
+					'gen',
+					'if',
+					'impl',
+					'let',
+					'loop',
+					'match',
+					'mod',
+					'mut',
+					'pub',
+					'return',
+					'self',
+					'static',
+					'struct',
+					'super',
+					'trait',
+					'type',
+					'union',
+					'unsafe',
+					'use',
+					'where',
+					'while',
+					'|',
+					'|=',
+					'||'
+				].includes(item) ||
+				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+		)
+	)
+		return macro_group$416(input);
+	return macro_group$415(input);
+};
+const macro_group_brace = (input: PathInput<RustMap, 'macro.group.brace'>) => {
+	return macro_group_brace$416(input);
+};
+const macro_group_bracket = (input: PathInput<RustMap, 'macro.group.bracket'>) => {
+	return macro_group_bracket$415(input);
+};
+const macro_group_paren = (input: PathInput<RustMap, 'macro.group.paren'>) => {
+	return macro_group_paren$414(input);
+};
+const macro_identifier_metavariable = (input: PathInput<RustMap, 'macro.identifier.metavariable'>) => {
+	return macro_identifier_metavariable$131(input);
+};
+const macro_identifier_metavariable_block = (input: PathInput<RustMap, 'macro.identifier.metavariable.block'>) => {
+	return macro_identifier_metavariable_block$184(input);
+};
+const macro_identifier_metavariable_expression = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression'>
+) => {
+	return macro_identifier_metavariable_expression$184(input);
+};
+const macro_identifier_metavariable_expression_edition_2021 = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+) => {
+	return macro_identifier_metavariable_expression_edition_2021$184(input);
+};
+const macro_identifier_metavariable_identifier = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier'>
+) => {
+	return macro_identifier_metavariable_identifier$184(input);
+};
+const macro_identifier_metavariable_item = (input: PathInput<RustMap, 'macro.identifier.metavariable.item'>) => {
+	return macro_identifier_metavariable_item$184(input);
+};
+const macro_identifier_metavariable_lifetime = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.lifetime'>
+) => {
+	return macro_identifier_metavariable_lifetime$184(input);
+};
+const macro_identifier_metavariable_literal = (input: PathInput<RustMap, 'macro.identifier.metavariable.literal'>) => {
+	return macro_identifier_metavariable_literal$184(input);
+};
+const macro_identifier_metavariable_meta = (input: PathInput<RustMap, 'macro.identifier.metavariable.meta'>) => {
+	return macro_identifier_metavariable_meta$184(input);
+};
+const macro_identifier_metavariable_path = (input: PathInput<RustMap, 'macro.identifier.metavariable.path'>) => {
+	return macro_identifier_metavariable_path$184(input);
+};
+const macro_identifier_metavariable_pattern = (input: PathInput<RustMap, 'macro.identifier.metavariable.pattern'>) => {
+	return macro_identifier_metavariable_pattern$184(input);
+};
+const macro_identifier_metavariable_pattern_parameter = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+) => {
+	return macro_identifier_metavariable_pattern_parameter$184(input);
+};
+const macro_identifier_metavariable_statement = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.statement'>
+) => {
+	return macro_identifier_metavariable_statement$184(input);
+};
+const macro_identifier_metavariable_token_tree = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.token_tree'>
+) => {
+	return macro_identifier_metavariable_token_tree$184(input);
+};
+const macro_identifier_metavariable_type = (input: PathInput<RustMap, 'macro.identifier.metavariable.type'>) => {
+	return macro_identifier_metavariable_type$184(input);
+};
+const macro_identifier_metavariable_visibility = (
+	input: PathInput<RustMap, 'macro.identifier.metavariable.visibility'>
+) => {
+	return macro_identifier_metavariable_visibility$184(input);
 };
 const modifier_extern = (input: PathInput<RustMap, 'modifier.extern'>) => {
 	return modifier_extern$233(input);
@@ -128696,8 +128479,7 @@ export const portableBuild = {
 	clause: {
 		bounds: { removed: clause_bounds_removed, use: clause_bounds_use },
 		import: { list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped }) },
-		let: Object.assign(clause_let, { chain: clause_let_chain }),
-		macro: { rule: clause_macro_rule }
+		let: Object.assign(clause_let, { chain: clause_let_chain })
 	},
 	comment: { block: comment_block },
 	declaration: {
@@ -128719,28 +128501,6 @@ export const portableBuild = {
 	},
 	element: {
 		attributed: element_attributed,
-		macro: {
-			fragment: element_macro_fragment,
-			token_binding: element_macro_token_binding,
-			token_repetition: Object.assign(element_macro_token_repetition, {
-				pattern: element_macro_token_repetition_pattern
-			}),
-			token_tree: Object.assign(element_macro_token_tree, {
-				brace: element_macro_token_tree_brace,
-				bracket: element_macro_token_tree_bracket,
-				delimited: Object.assign(element_macro_token_tree_delimited, {
-					brace: element_macro_token_tree_delimited_brace,
-					bracket: element_macro_token_tree_delimited_bracket,
-					paren: element_macro_token_tree_delimited_paren
-				}),
-				paren: element_macro_token_tree_paren,
-				pattern: Object.assign(element_macro_token_tree_pattern, {
-					brace: element_macro_token_tree_pattern_brace,
-					bracket: element_macro_token_tree_pattern_bracket,
-					paren: element_macro_token_tree_pattern_paren
-				})
-			})
-		},
 		predicate: { lifetime: element_predicate_lifetime },
 		struct: { base: element_struct_base, field: element_struct_field },
 		type_binding: element_type_binding
@@ -128810,7 +128570,6 @@ export const portableBuild = {
 	identifier: Object.assign(identifier, {
 		label: identifier_label,
 		lifetime: identifier_lifetime,
-		metavariable: identifier_metavariable,
 		receiver: identifier_receiver
 	}),
 	literal: {
@@ -128830,6 +128589,35 @@ export const portableBuild = {
 			escape: literal_string_escape,
 			raw: literal_string_raw
 		})
+	},
+	macro: {
+		clause: { case: { match: macro_clause_case_match } },
+		group: Object.assign(macro_group, {
+			brace: macro_group_brace,
+			bracket: macro_group_bracket,
+			paren: macro_group_paren
+		}),
+		identifier: {
+			metavariable: Object.assign(macro_identifier_metavariable, {
+				block: macro_identifier_metavariable_block,
+				expression: Object.assign(macro_identifier_metavariable_expression, {
+					edition_2021: macro_identifier_metavariable_expression_edition_2021
+				}),
+				identifier: macro_identifier_metavariable_identifier,
+				item: macro_identifier_metavariable_item,
+				lifetime: macro_identifier_metavariable_lifetime,
+				literal: macro_identifier_metavariable_literal,
+				meta: macro_identifier_metavariable_meta,
+				path: macro_identifier_metavariable_path,
+				pattern: Object.assign(macro_identifier_metavariable_pattern, {
+					parameter: macro_identifier_metavariable_pattern_parameter
+				}),
+				statement: macro_identifier_metavariable_statement,
+				token_tree: macro_identifier_metavariable_token_tree,
+				type: macro_identifier_metavariable_type,
+				visibility: macro_identifier_metavariable_visibility
+			})
+		}
 	},
 	modifier: { extern: modifier_extern, visibility: { public: modifier_visibility_public } },
 	pattern: {

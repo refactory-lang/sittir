@@ -1234,7 +1234,7 @@ Resolves one grammar's routes. A claim on a kind reaches the kind and each of it
 
 ### `packages/codegen/src/bindings/routes.ts::refinedParent`
 
-The vocabulary kind of a kind whose top-level claims all refine: the parent path they share, so each refining claim sits under its own path's parent and none is promoted to name the kind. Where one claim's path is the parent of every other's, that path names the kind: each claim holds its own form, and none reads the others' form. Claims under different parents, or a single-segment path with no parent, are refused with a diagnostic naming the paths, since nothing then says which vocabulary kind the kind reads as.
+The vocabulary kind of a kind whose top-level claims all refine: the parent path they share, so each refining claim sits under its own path's parent and none is promoted to name the kind. A claim that refines another of them doesn't count towards the parent: a metavariable's `.expression` and `.expression.edition_2021` sit at two depths under the one path `.type` shares with the first. Where every other claim refines one of them, that claim's path names the kind: each claim holds its own form, and none reads the others' form. Claims under different parents, or a single-segment path with no parent, are refused with a diagnostic naming the paths, since nothing then says which vocabulary kind the kind reads as.
 
 ### `packages/codegen/src/bindings/input.ts::module`
 

@@ -3,7 +3,13 @@ import type { SupertypeSurface } from '@sittir/types';
 import type {
 	ScopedIdentifier,
 	ScopedTypeIdentifier,
-	ScopedTypeIdentifierInExpressionPosition
+	ScopedTypeIdentifierInExpressionPosition,
+	TokenTreeBrace,
+	TokenTreeBracket,
+	TokenTreeParen,
+	TokenTreePatternBrace,
+	TokenTreePatternBracket,
+	TokenTreePatternParen
 } from '../types-internal.js';
 
 import type * as V from '@sittir/types/vocabulary';
@@ -129,9 +135,9 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -1089,17 +1095,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.StringLiteral.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'left'>;
-		};
-		readonly 'clause.macro.rule': {
-			readonly left:
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>;
-			readonly right:
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>;
-			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'comment.block.doc': {
 			readonly $forms: V.Form<'$value'>;
@@ -5426,22 +5421,22 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.macro': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly rules: V.Read<RustMap, 'clause.macro.rule'>;
+			readonly rules: V.Read<RustMap, 'macro.clause.case.match'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.macro.brace': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly rules: V.Read<RustMap, 'clause.macro.rule'>;
+			readonly rules: V.Read<RustMap, 'macro.clause.case.match'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.macro.bracket': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly rules: V.Read<RustMap, 'clause.macro.rule'>;
+			readonly rules: V.Read<RustMap, 'macro.clause.case.match'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.macro.paren': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly rules: V.Read<RustMap, 'clause.macro.rule'>;
+			readonly rules: V.Read<RustMap, 'macro.clause.case.match'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.enum_member': {
@@ -18348,1648 +18343,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'value', never, {}, 'attributes'>;
 		};
-		readonly 'element.macro.fragment': {
-			readonly $text: PortableTexts['element.macro.fragment'];
-		};
-		readonly 'element.macro.token_binding': {
-			readonly fragment:
-				| V.Text<RustMap, 'element.macro.fragment'>
-				| 'block'
-				| 'expr'
-				| 'expr_2021'
-				| 'ident'
-				| 'item'
-				| 'lifetime'
-				| 'literal'
-				| 'meta'
-				| 'pat'
-				| 'pat_param'
-				| 'path'
-				| 'stmt'
-				| 'tt'
-				| 'ty'
-				| 'vis';
-			readonly name: V.Read<RustMap, 'identifier.metavariable'>;
-			readonly $forms: V.Form<'fragment' | 'name'>;
-		};
-		readonly 'element.macro.token_repetition': {
-			readonly operator: '*' | '+' | '?';
-			readonly separator: string;
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_repetition'>
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'operator'>;
-		};
-		readonly 'element.macro.token_repetition.pattern': {
-			readonly operator: '*' | '+' | '?';
-			readonly separator: string;
-			readonly tokenPatterns:
-				| V.Read<RustMap, 'element.macro.token_binding'>
-				| V.Read<RustMap, 'element.macro.token_repetition.pattern'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-			readonly tokens: never;
-			readonly $forms: V.Form<'operator'>;
-		};
-		readonly 'element.macro.token_tree': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_repetition'>
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.brace': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_repetition'>
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.bracket': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_repetition'>
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.delimited': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '$'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.delimited.brace': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '$'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.delimited.bracket': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '$'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.delimited.paren': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '$'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.paren': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_repetition'>
-				| V.Read<RustMap, 'element.macro.token_tree.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.pattern': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_binding'>
-				| V.Read<RustMap, 'element.macro.token_repetition.pattern'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.pattern.brace': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_binding'>
-				| V.Read<RustMap, 'element.macro.token_repetition.pattern'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.pattern.bracket': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_binding'>
-				| V.Read<RustMap, 'element.macro.token_repetition.pattern'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
-		readonly 'element.macro.token_tree.pattern.paren': {
-			readonly tokens:
-				| V.Read<RustMap, 'element.macro.token_binding'>
-				| V.Read<RustMap, 'element.macro.token_repetition.pattern'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.pattern.paren'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| '!'
-				| '!='
-				| '#'
-				| '%'
-				| '%='
-				| '&'
-				| '&&'
-				| '&='
-				| "'"
-				| '*'
-				| '*='
-				| '+'
-				| '+='
-				| ','
-				| '-'
-				| '-='
-				| '->'
-				| '.'
-				| '..'
-				| '...'
-				| '..='
-				| '/'
-				| '/='
-				| ':'
-				| '::'
-				| ';'
-				| '<'
-				| '<<'
-				| '<<='
-				| '<='
-				| '='
-				| '=='
-				| '=>'
-				| '>'
-				| '>='
-				| '>>'
-				| '>>='
-				| '?'
-				| '@'
-				| '^'
-				| '^='
-				| '_'
-				| 'as'
-				| 'async'
-				| 'await'
-				| 'break'
-				| 'const'
-				| 'continue'
-				| 'crate'
-				| 'default'
-				| 'enum'
-				| 'false'
-				| 'fn'
-				| 'for'
-				| 'gen'
-				| 'if'
-				| 'impl'
-				| 'let'
-				| 'loop'
-				| 'match'
-				| 'mod'
-				| 'mut'
-				| 'pub'
-				| 'return'
-				| 'self'
-				| 'static'
-				| 'struct'
-				| 'super'
-				| 'trait'
-				| 'true'
-				| 'type'
-				| 'union'
-				| 'unsafe'
-				| 'use'
-				| 'where'
-				| 'while'
-				| '|'
-				| '|='
-				| '||'
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.StringLiteral.Parsed;
-		};
 		readonly 'element.predicate': {
 			readonly bounded:
 				| V.Read<RustMap, 'identifier'>
@@ -27273,9 +25626,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'expression.call.macro': {
 			readonly arguments:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>;
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -30921,6 +29274,1463 @@ export interface RustMap extends V.GrammarMap {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
 		};
+		readonly 'macro.clause.case.match': {
+			readonly matcher:
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>;
+			readonly transcriber:
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>;
+			readonly $forms: V.Form<'matcher' | 'transcriber'>;
+		};
+		readonly 'macro.group': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '$'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.group.brace': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '$'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.group.bracket': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '$'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.group.paren': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '$'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.identifier.metavariable': {
+			readonly $forms: V.Form<'$value'>;
+		};
+		readonly 'macro.identifier.metavariable.block': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.expression': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.expression.edition_2021': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.identifier': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.item': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.lifetime': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.literal': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.meta': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.path': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.pattern': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.pattern.parameter': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.statement': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.token_tree': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.type': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.identifier.metavariable.visibility': {
+			readonly name: V.Read<RustMap, 'macro.identifier.metavariable'>;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'macro.repetition.one_or_more': {
+			readonly separator: string;
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.repetition.zero_or_more': {
+			readonly separator: string;
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.repetition.zero_or_one': {
+			readonly separator: string;
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.token_tree': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.token_tree.brace': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.token_tree.bracket': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
+		readonly 'macro.token_tree.paren': {
+			readonly tokens:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'macro.identifier.metavariable'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.block'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.identifier'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.item'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.lifetime'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.literal'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.meta'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.path'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.statement'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.token_tree'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.type'>
+				| V.Read<RustMap, 'macro.identifier.metavariable.visibility'>
+				| V.Read<RustMap, 'macro.repetition.one_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_more'>
+				| V.Read<RustMap, 'macro.repetition.zero_or_one'>
+				| V.Read<RustMap, 'macro.token_tree.brace'>
+				| V.Read<RustMap, 'macro.token_tree.bracket'>
+				| V.Read<RustMap, 'macro.token_tree.paren'>
+				| '!'
+				| '!='
+				| '#'
+				| '%'
+				| '%='
+				| '&'
+				| '&&'
+				| '&='
+				| "'"
+				| '*'
+				| '*='
+				| '+'
+				| '+='
+				| ','
+				| '-'
+				| '-='
+				| '->'
+				| '.'
+				| '..'
+				| '...'
+				| '..='
+				| '/'
+				| '/='
+				| ':'
+				| '::'
+				| ';'
+				| '<'
+				| '<<'
+				| '<<='
+				| '<='
+				| '='
+				| '=='
+				| '=>'
+				| '>'
+				| '>='
+				| '>>'
+				| '>>='
+				| '?'
+				| '@'
+				| '^'
+				| '^='
+				| '_'
+				| 'as'
+				| 'async'
+				| 'await'
+				| 'break'
+				| 'const'
+				| 'continue'
+				| 'crate'
+				| 'default'
+				| 'enum'
+				| 'false'
+				| 'fn'
+				| 'for'
+				| 'gen'
+				| 'if'
+				| 'impl'
+				| 'let'
+				| 'loop'
+				| 'match'
+				| 'mod'
+				| 'mut'
+				| 'pub'
+				| 'return'
+				| 'self'
+				| 'static'
+				| 'struct'
+				| 'super'
+				| 'trait'
+				| 'true'
+				| 'type'
+				| 'union'
+				| 'unsafe'
+				| 'use'
+				| 'where'
+				| 'while'
+				| '|'
+				| '|='
+				| '||'
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.StringLiteral.Parsed;
+		};
 		readonly 'modifier.extern': {
 			readonly abi:
 				| V.Read<RustMap, 'literal.string'>
@@ -31163,9 +30973,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'pattern.expression.call.macro': {
 			readonly arguments:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>;
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -35794,9 +35604,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.call.macro': {
 			readonly arguments:
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
+				| V.Read<RustMap, 'macro.group.brace'>
+				| V.Read<RustMap, 'macro.group.bracket'>
+				| V.Read<RustMap, 'macro.group.paren'>;
 			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -36575,7 +36385,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'clause.import.wildcard': TSKindId.UseWildcard;
 			readonly 'clause.let': TSKindId.LetCondition;
 			readonly 'clause.let.chain': TSKindId.LetChain;
-			readonly 'clause.macro.rule': TSKindId.MacroRule;
 			readonly 'comment.block': TSKindId.BlockComment;
 			readonly 'comment.block.doc': TSKindId.BlockComment;
 			readonly 'comment.block.doc.inner': TSKindId.BlockComment;
@@ -36733,34 +36542,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.variable.public.parent': TSKindId.StaticItem;
 			readonly 'declaration.variable.public.restricted': TSKindId.StaticItem;
 			readonly 'element.attributed': TSKindId.AttributedElement;
-			readonly 'element.macro.fragment':
-				| TSKindId.BlockKeyword
-				| TSKindId.Expr2021Keyword
-				| TSKindId.ExprKeyword
-				| TSKindId.IdentKeyword
-				| TSKindId.ItemKeyword
-				| TSKindId.LifetimeKeyword
-				| TSKindId.LiteralKeyword
-				| TSKindId.MetaKeyword
-				| TSKindId.PatKeyword
-				| TSKindId.PatParamKeyword
-				| TSKindId.PathKeyword
-				| TSKindId.StmtKeyword
-				| TSKindId.TtKeyword
-				| TSKindId.TyKeyword
-				| TSKindId.VisKeyword;
-			readonly 'element.macro.token_binding': TSKindId.TokenBindingPattern;
-			readonly 'element.macro.token_repetition': TSKindId.TokenRepetition;
-			readonly 'element.macro.token_repetition.pattern': TSKindId.TokenRepetitionPattern;
-			readonly 'element.macro.token_tree.brace': TSKindId.TokenTreeBrace;
-			readonly 'element.macro.token_tree.bracket': TSKindId.TokenTreeBracket;
-			readonly 'element.macro.token_tree.delimited.brace': TSKindId.DelimTokenTreeBrace;
-			readonly 'element.macro.token_tree.delimited.bracket': TSKindId.DelimTokenTreeBracket;
-			readonly 'element.macro.token_tree.delimited.paren': TSKindId.DelimTokenTreeParen;
-			readonly 'element.macro.token_tree.paren': TSKindId.TokenTreeParen;
-			readonly 'element.macro.token_tree.pattern.brace': TSKindId.TokenTreePatternBrace;
-			readonly 'element.macro.token_tree.pattern.bracket': TSKindId.TokenTreePatternBracket;
-			readonly 'element.macro.token_tree.pattern.paren': TSKindId.TokenTreePatternParen;
 			readonly 'element.predicate': TSKindId.WherePredicateTypeBound;
 			readonly 'element.predicate.lifetime': TSKindId.WherePredicateLifetime;
 			readonly 'element.struct.base': TSKindId.BaseFieldInitializer;
@@ -36833,7 +36614,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly identifier: TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
-			readonly 'identifier.metavariable': TSKindId.Metavariable;
 			readonly 'identifier.qualified':
 				| TSKindId.QualifiedIdentifier
 				| TSKindId.ScopedTypeIdentifier
@@ -36866,6 +36646,32 @@ export interface RustMap extends V.GrammarMap {
 				| TSKindId.EscapeSequenceUnicodeFixed;
 			readonly 'literal.string.raw': TSKindId.RawStringLiteral;
 			readonly 'literal.string.text': TSKindId.RawStringLiteralContent | TSKindId.StringContent;
+			readonly 'macro.clause.case.match': TSKindId.MacroRule;
+			readonly 'macro.group.brace': TSKindId.DelimTokenTreeBrace;
+			readonly 'macro.group.bracket': TSKindId.DelimTokenTreeBracket;
+			readonly 'macro.group.paren': TSKindId.DelimTokenTreeParen;
+			readonly 'macro.identifier.metavariable': TSKindId.Metavariable;
+			readonly 'macro.identifier.metavariable.block': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.expression': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.expression.edition_2021': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.identifier': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.item': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.lifetime': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.literal': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.meta': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.path': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.pattern': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.pattern.parameter': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.statement': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.token_tree': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.type': TSKindId.TokenBindingPattern;
+			readonly 'macro.identifier.metavariable.visibility': TSKindId.TokenBindingPattern;
+			readonly 'macro.repetition.one_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+			readonly 'macro.repetition.zero_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+			readonly 'macro.repetition.zero_or_one': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
+			readonly 'macro.token_tree.brace': TSKindId.TokenTreeBrace | TSKindId.BraceTokenTreeMacro;
+			readonly 'macro.token_tree.bracket': TSKindId.TokenTreeBracket | TSKindId.BracketTokenTreeMacro;
+			readonly 'macro.token_tree.paren': TSKindId.TokenTreeParen | TSKindId.ParenTokenTreeMacro;
 			readonly 'modifier.extern': TSKindId.ExternModifier;
 			readonly 'modifier.visibility.private': TSKindId.VisibilityModifierPub;
 			readonly 'modifier.visibility.public': TSKindId.VisibilityModifierPub;
@@ -36955,7 +36761,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.import.wildcard': never;
 		readonly 'clause.let': never;
 		readonly 'clause.let.chain': never;
-		readonly 'clause.macro.rule': never;
 		readonly 'comment.block': never;
 		readonly 'comment.block.doc': never;
 		readonly 'comment.block.doc.inner': never;
@@ -37104,22 +36909,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.variable.public.parent': 'byReference' | 'mutable';
 		readonly 'declaration.variable.public.restricted': 'byReference' | 'mutable';
 		readonly 'element.attributed': never;
-		readonly 'element.macro.fragment': never;
-		readonly 'element.macro.token_binding': never;
-		readonly 'element.macro.token_repetition': never;
-		readonly 'element.macro.token_repetition.pattern': never;
-		readonly 'element.macro.token_tree': never;
-		readonly 'element.macro.token_tree.brace': never;
-		readonly 'element.macro.token_tree.bracket': never;
-		readonly 'element.macro.token_tree.delimited': never;
-		readonly 'element.macro.token_tree.delimited.brace': never;
-		readonly 'element.macro.token_tree.delimited.bracket': never;
-		readonly 'element.macro.token_tree.delimited.paren': never;
-		readonly 'element.macro.token_tree.paren': never;
-		readonly 'element.macro.token_tree.pattern': never;
-		readonly 'element.macro.token_tree.pattern.brace': never;
-		readonly 'element.macro.token_tree.pattern.bracket': never;
-		readonly 'element.macro.token_tree.pattern.paren': never;
 		readonly 'element.predicate': never;
 		readonly 'element.predicate.lifetime': never;
 		readonly 'element.struct.base': never;
@@ -37188,7 +36977,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly identifier: never;
 		readonly 'identifier.label': never;
 		readonly 'identifier.lifetime': never;
-		readonly 'identifier.metavariable': never;
 		readonly 'identifier.qualified': never;
 		readonly 'identifier.receiver': never;
 		readonly 'literal.boolean': never;
@@ -37209,6 +36997,34 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.string.escape': never;
 		readonly 'literal.string.raw': never;
 		readonly 'literal.string.text': never;
+		readonly 'macro.clause.case.match': never;
+		readonly 'macro.group': never;
+		readonly 'macro.group.brace': never;
+		readonly 'macro.group.bracket': never;
+		readonly 'macro.group.paren': never;
+		readonly 'macro.identifier.metavariable': never;
+		readonly 'macro.identifier.metavariable.block': never;
+		readonly 'macro.identifier.metavariable.expression': never;
+		readonly 'macro.identifier.metavariable.expression.edition_2021': never;
+		readonly 'macro.identifier.metavariable.identifier': never;
+		readonly 'macro.identifier.metavariable.item': never;
+		readonly 'macro.identifier.metavariable.lifetime': never;
+		readonly 'macro.identifier.metavariable.literal': never;
+		readonly 'macro.identifier.metavariable.meta': never;
+		readonly 'macro.identifier.metavariable.path': never;
+		readonly 'macro.identifier.metavariable.pattern': never;
+		readonly 'macro.identifier.metavariable.pattern.parameter': never;
+		readonly 'macro.identifier.metavariable.statement': never;
+		readonly 'macro.identifier.metavariable.token_tree': never;
+		readonly 'macro.identifier.metavariable.type': never;
+		readonly 'macro.identifier.metavariable.visibility': never;
+		readonly 'macro.repetition.one_or_more': never;
+		readonly 'macro.repetition.zero_or_more': never;
+		readonly 'macro.repetition.zero_or_one': never;
+		readonly 'macro.token_tree': never;
+		readonly 'macro.token_tree.brace': never;
+		readonly 'macro.token_tree.bracket': never;
+		readonly 'macro.token_tree.paren': never;
 		readonly 'modifier.extern': never;
 		readonly 'modifier.visibility.private': never;
 		readonly 'modifier.visibility.public': never;
@@ -37346,10 +37162,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.package.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.import.specifier': { readonly path: 'identifier.qualified' };
-		readonly 'declaration.macro': { readonly rules: 'clause.macro.rule' };
-		readonly 'declaration.macro.brace': { readonly rules: 'clause.macro.rule' };
-		readonly 'declaration.macro.bracket': { readonly rules: 'clause.macro.rule' };
-		readonly 'declaration.macro.paren': { readonly rules: 'clause.macro.rule' };
+		readonly 'declaration.macro': { readonly rules: 'macro.clause.case.match' };
+		readonly 'declaration.macro.brace': { readonly rules: 'macro.clause.case.match' };
+		readonly 'declaration.macro.bracket': { readonly rules: 'macro.clause.case.match' };
+		readonly 'declaration.macro.paren': { readonly rules: 'macro.clause.case.match' };
 		readonly 'declaration.member.enum_member': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.private': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.public': { readonly attributes: 'attribute' };
@@ -39874,6 +39690,85 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
+		readonly 'macro.clause.case.match': {
+			readonly matcher: {
+				readonly 'macro.token_tree.brace':
+					| Exclude<RustMap['nodes']['macro.token_tree.brace'], { readonly $type: TokenTreePatternBrace['$type'] }>
+					| SupertypeSurface<TokenTreePatternBrace, T.BoundByKindId>
+					| SupertypeSurface<TokenTreePatternBrace, T.ParsedByKindId>;
+				readonly 'macro.token_tree.bracket':
+					| Exclude<RustMap['nodes']['macro.token_tree.bracket'], { readonly $type: TokenTreePatternBracket['$type'] }>
+					| SupertypeSurface<TokenTreePatternBracket, T.BoundByKindId>
+					| SupertypeSurface<TokenTreePatternBracket, T.ParsedByKindId>;
+				readonly 'macro.token_tree.paren':
+					| Exclude<RustMap['nodes']['macro.token_tree.paren'], { readonly $type: TokenTreePatternParen['$type'] }>
+					| SupertypeSurface<TokenTreePatternParen, T.BoundByKindId>
+					| SupertypeSurface<TokenTreePatternParen, T.ParsedByKindId>;
+			};
+			readonly transcriber: {
+				readonly 'macro.token_tree.brace':
+					| Exclude<RustMap['nodes']['macro.token_tree.brace'], { readonly $type: TokenTreeBrace['$type'] }>
+					| SupertypeSurface<TokenTreeBrace, T.BoundByKindId>
+					| SupertypeSurface<TokenTreeBrace, T.ParsedByKindId>;
+				readonly 'macro.token_tree.bracket':
+					| Exclude<RustMap['nodes']['macro.token_tree.bracket'], { readonly $type: TokenTreeBracket['$type'] }>
+					| SupertypeSurface<TokenTreeBracket, T.BoundByKindId>
+					| SupertypeSurface<TokenTreeBracket, T.ParsedByKindId>;
+				readonly 'macro.token_tree.paren':
+					| Exclude<RustMap['nodes']['macro.token_tree.paren'], { readonly $type: TokenTreeParen['$type'] }>
+					| SupertypeSurface<TokenTreeParen, T.BoundByKindId>
+					| SupertypeSurface<TokenTreeParen, T.ParsedByKindId>;
+			};
+		};
+		readonly 'macro.repetition.one_or_more': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.repetition.zero_or_more': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.repetition.zero_or_one': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.token_tree': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.token_tree.brace': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.token_tree.bracket': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
+		readonly 'macro.token_tree.paren': {
+			readonly tokens: {
+				readonly 'macro.token_tree.brace': never;
+				readonly 'macro.token_tree.bracket': never;
+				readonly 'macro.token_tree.paren': never;
+			};
+		};
 		readonly 'modifier.visibility.public.restricted': {
 			readonly path: {
 				readonly 'identifier.qualified':
@@ -40533,9 +40428,9 @@ export interface RustMap extends V.GrammarMap {
 		readonly attribute: {
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly tokens: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -41170,18 +41065,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.loop.while': 'while';
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
-			};
-		};
-		readonly 'clause.macro.rule': {
-			readonly left: {
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-			};
-			readonly right: {
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
 			};
 		};
 		readonly 'declaration.constant': {
@@ -54329,339 +54212,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.return': 'return';
 			};
 		};
-		readonly 'element.macro.token_repetition': {
-			readonly tokens: {
-				readonly 'element.macro.token_repetition': 'token_repetition';
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_repetition.pattern': {
-			readonly tokenPatterns: {
-				readonly 'element.macro.token_binding': 'token_binding';
-				readonly 'element.macro.token_repetition.pattern': 'pattern';
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree': {
-			readonly tokens: {
-				readonly 'element.macro.token_repetition': 'token_repetition';
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.brace': {
-			readonly tokens: {
-				readonly 'element.macro.token_repetition': 'token_repetition';
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.bracket': {
-			readonly tokens: {
-				readonly 'element.macro.token_repetition': 'token_repetition';
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.delimited': {
-			readonly tokens: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.delimited.brace': {
-			readonly tokens: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.delimited.bracket': {
-			readonly tokens: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.delimited.paren': {
-			readonly tokens: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.paren': {
-			readonly tokens: {
-				readonly 'element.macro.token_repetition': 'token_repetition';
-				readonly 'element.macro.token_tree.brace': 'brace';
-				readonly 'element.macro.token_tree.bracket': 'bracket';
-				readonly 'element.macro.token_tree.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.pattern': {
-			readonly tokens: {
-				readonly 'element.macro.token_binding': 'token_binding';
-				readonly 'element.macro.token_repetition.pattern': 'pattern';
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.pattern.brace': {
-			readonly tokens: {
-				readonly 'element.macro.token_binding': 'token_binding';
-				readonly 'element.macro.token_repetition.pattern': 'pattern';
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.pattern.bracket': {
-			readonly tokens: {
-				readonly 'element.macro.token_binding': 'token_binding';
-				readonly 'element.macro.token_repetition.pattern': 'pattern';
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
-		readonly 'element.macro.token_tree.pattern.paren': {
-			readonly tokens: {
-				readonly 'element.macro.token_binding': 'token_binding';
-				readonly 'element.macro.token_repetition.pattern': 'pattern';
-				readonly 'element.macro.token_tree.pattern.brace': 'brace';
-				readonly 'element.macro.token_tree.pattern.bracket': 'bracket';
-				readonly 'element.macro.token_tree.pattern.paren': 'paren';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-			};
-		};
 		readonly 'element.predicate': {
 			readonly bounded: {
 				readonly 'identifier.qualified': 'qualified';
@@ -60559,9 +60109,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'expression.call.macro': {
 			readonly arguments: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
 			};
 			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};
@@ -63412,6 +62962,393 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'literal.string.c': {
 			readonly elements: { readonly 'literal.string.escape': 'escape'; readonly 'literal.string.text': 'text' };
 		};
+		readonly 'macro.clause.case.match': {
+			readonly matcher: {
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+			readonly transcriber: {
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.group': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
+			};
+		};
+		readonly 'macro.group.brace': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
+			};
+		};
+		readonly 'macro.group.bracket': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
+			};
+		};
+		readonly 'macro.group.paren': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
+			};
+		};
+		readonly 'macro.repetition.one_or_more': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.repetition.zero_or_more': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.repetition.zero_or_one': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.token_tree': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.token_tree.brace': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.token_tree.bracket': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
+		readonly 'macro.token_tree.paren': {
+			readonly tokens: {
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'macro.identifier.metavariable': 'metavariable';
+				readonly 'macro.identifier.metavariable.block': 'block';
+				readonly 'macro.identifier.metavariable.expression': 'expression';
+				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
+				readonly 'macro.identifier.metavariable.item': 'item';
+				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
+				readonly 'macro.identifier.metavariable.literal': 'literal';
+				readonly 'macro.identifier.metavariable.meta': 'meta';
+				readonly 'macro.identifier.metavariable.path': 'path';
+				readonly 'macro.identifier.metavariable.pattern': 'pattern';
+				readonly 'macro.identifier.metavariable.pattern.parameter': 'parameter';
+				readonly 'macro.identifier.metavariable.statement': 'statement';
+				readonly 'macro.identifier.metavariable.token_tree': 'token_tree';
+				readonly 'macro.identifier.metavariable.type': 'type';
+				readonly 'macro.identifier.metavariable.visibility': 'visibility';
+				readonly 'macro.repetition.one_or_more': 'one_or_more';
+				readonly 'macro.repetition.zero_or_more': 'zero_or_more';
+				readonly 'macro.repetition.zero_or_one': 'zero_or_one';
+				readonly 'macro.token_tree.brace': 'brace';
+				readonly 'macro.token_tree.bracket': 'bracket';
+				readonly 'macro.token_tree.paren': 'paren';
+			};
+		};
 		readonly 'modifier.extern': {
 			readonly abi: {
 				readonly 'literal.string': 'string';
@@ -63570,9 +63507,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'pattern.expression.call.macro': {
 			readonly arguments: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
 			};
 			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};
@@ -67366,9 +67303,9 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.call.macro': {
 			readonly arguments: {
-				readonly 'element.macro.token_tree.delimited.brace': 'brace';
-				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
-				readonly 'element.macro.token_tree.delimited.paren': 'paren';
+				readonly 'macro.group.brace': 'brace';
+				readonly 'macro.group.bracket': 'bracket';
+				readonly 'macro.group.paren': 'paren';
 			};
 			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};

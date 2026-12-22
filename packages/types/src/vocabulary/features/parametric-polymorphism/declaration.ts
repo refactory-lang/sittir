@@ -22,13 +22,11 @@ export namespace Declaration {
 			G,
 			K,
 			'typeParameters',
-			| V.Identifier.Metavariable<G>
 			| V.Declaration.TypeParameter.Any<G>
 		> | Slot<
 			G,
 			K,
 			'typeParameters',
-			| V.Identifier.Metavariable<G>
 			| V.Declaration.TypeParameter.Any<G>
 		>[];
 	}
@@ -51,13 +49,11 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			> | Slot<
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			>[];
 		}
@@ -82,7 +78,6 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter.Any<G>
 			>[];
 		}

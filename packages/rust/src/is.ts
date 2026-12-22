@@ -42,10 +42,10 @@ export interface KindMembers {
 		| TSKindId.MacroDefinitionBracket
 		| TSKindId.MacroDefinitionBrace;
 	[TSKindId.TokenTreePattern]:
-		| TSKindId.TokenTreePatternParen
-		| TSKindId.TokenTreePatternBracket
-		| TSKindId.TokenTreePatternBrace;
-	[TSKindId.TokenTree]: TSKindId.TokenTreeParen | TSKindId.TokenTreeBracket | TSKindId.TokenTreeBrace;
+		| TSKindId.ParenTokenTreeMacro
+		| TSKindId.BracketTokenTreeMacro
+		| TSKindId.BraceTokenTreeMacro;
+	[TSKindId.TokenTree]: TSKindId.ParenTokenTreeMacro | TSKindId.BracketTokenTreeMacro | TSKindId.BraceTokenTreeMacro;
 	[TSKindId.ModItem]: TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	[TSKindId.ForeignModItem]: TSKindId.ForeignModItemSemi | TSKindId.ForeignModItemBody;
 	[TSKindId.StructItem]: TSKindId.StructItemBrace | TSKindId.StructItemTuple | TSKindId.StructItemUnit;
@@ -3749,54 +3749,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.BlockCommentDocInner;
 	};
-	tokenTreePatternParen<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TokenTreePatternParen;
-	};
-	tokenTreePatternBracket<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TokenTreePatternBracket;
-	};
-	tokenTreePatternBrace<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TokenTreePatternBrace;
-	};
 	tokenTreeParen<
 		T extends
 			| {
@@ -4469,6 +4421,54 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ParametersElementsReceiverGroup;
 	};
+	parenTokenTreeMacro<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ParenTokenTreeMacro;
+	};
+	bracketTokenTreeMacro<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.BracketTokenTreeMacro;
+	};
+	braceTokenTreeMacro<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.BraceTokenTreeMacro;
+	};
 	qualifiedIdentifier<
 		T extends
 			| {
@@ -5010,7 +5010,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreePatternParen;
+			readonly $type: TSKindId.ParenTokenTreeMacro;
 		};
 		bracket<
 			T extends
@@ -5026,7 +5026,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreePatternBracket;
+			readonly $type: TSKindId.BracketTokenTreeMacro;
 		};
 		brace<
 			T extends
@@ -5042,7 +5042,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreePatternBrace;
+			readonly $type: TSKindId.BraceTokenTreeMacro;
 		};
 	};
 	readonly tokenTree: {
@@ -5069,7 +5069,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreeParen;
+			readonly $type: TSKindId.ParenTokenTreeMacro;
 		};
 		bracket<
 			T extends
@@ -5085,7 +5085,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreeBracket;
+			readonly $type: TSKindId.BracketTokenTreeMacro;
 		};
 		brace<
 			T extends
@@ -5101,7 +5101,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.TokenTreeBrace;
+			readonly $type: TSKindId.BraceTokenTreeMacro;
 		};
 	};
 	readonly modItem: {
@@ -6758,7 +6758,7 @@ const _supertype_declarationStatement_ids = new Set<number>([
 ]);
 const _supertype_macroDefinition_ids = new Set<number>([419, 420, 421]);
 const _supertype_tokenTreePattern_ids = new Set<number>([408, 409, 410]);
-const _supertype_tokenTree_ids = new Set<number>([411, 412, 413]);
+const _supertype_tokenTree_ids = new Set<number>([408, 409, 410]);
 const _supertype_modItem_ids = new Set<number>([389, 390]);
 const _supertype_foreignModItem_ids = new Set<number>([398, 399]);
 const _supertype_structItem_ids = new Set<number>([425, 426, 427]);
@@ -6941,12 +6941,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_MacroDefinitionParen_guard = _g(TSKindId.MacroDefinitionParen);
 	const _kind_MacroDefinitionBracket_guard = _g(TSKindId.MacroDefinitionBracket);
 	const _kind_MacroDefinitionBrace_guard = _g(TSKindId.MacroDefinitionBrace);
-	const _kind_TokenTreePatternParen_guard = _g(TSKindId.TokenTreePatternParen);
-	const _kind_TokenTreePatternBracket_guard = _g(TSKindId.TokenTreePatternBracket);
-	const _kind_TokenTreePatternBrace_guard = _g(TSKindId.TokenTreePatternBrace);
-	const _kind_TokenTreeParen_guard = _g(TSKindId.TokenTreeParen);
-	const _kind_TokenTreeBracket_guard = _g(TSKindId.TokenTreeBracket);
-	const _kind_TokenTreeBrace_guard = _g(TSKindId.TokenTreeBrace);
+	const _kind_ParenTokenTreeMacro_guard = _g(TSKindId.ParenTokenTreeMacro);
+	const _kind_BracketTokenTreeMacro_guard = _g(TSKindId.BracketTokenTreeMacro);
+	const _kind_BraceTokenTreeMacro_guard = _g(TSKindId.BraceTokenTreeMacro);
 	const _kind_ModItemExternal_guard = _g(TSKindId.ModItemExternal);
 	const _kind_ModItemInline_guard = _g(TSKindId.ModItemInline);
 	const _kind_ForeignModItemSemi_guard = _g(TSKindId.ForeignModItemSemi);
@@ -7147,6 +7144,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
+	const _kind_TokenTreeParen_guard = _g(TSKindId.TokenTreeParen);
+	const _kind_TokenTreeBracket_guard = _g(TSKindId.TokenTreeBracket);
+	const _kind_TokenTreeBrace_guard = _g(TSKindId.TokenTreeBrace);
 	const _kind_AttributedFieldDeclaration_guard = _g(TSKindId.AttributedFieldDeclaration);
 	const _kind_AttributedEnumVariant_guard = _g(TSKindId.AttributedEnumVariant);
 	const _kind_AttributedParameter_guard = _g(TSKindId.AttributedParameter);
@@ -7257,14 +7257,14 @@ export function guardsWith(test: KindTest): IsGuards {
 		brace: _kind_MacroDefinitionBrace_guard
 	});
 	const _supertype_tokenTreePattern_guard = _vg(_mg(183), {
-		paren: _kind_TokenTreePatternParen_guard,
-		bracket: _kind_TokenTreePatternBracket_guard,
-		brace: _kind_TokenTreePatternBrace_guard
+		paren: _kind_ParenTokenTreeMacro_guard,
+		bracket: _kind_BracketTokenTreeMacro_guard,
+		brace: _kind_BraceTokenTreeMacro_guard
 	});
 	const _supertype_tokenTree_guard = _vg(_mg(187), {
-		paren: _kind_TokenTreeParen_guard,
-		bracket: _kind_TokenTreeBracket_guard,
-		brace: _kind_TokenTreeBrace_guard
+		paren: _kind_ParenTokenTreeMacro_guard,
+		bracket: _kind_BracketTokenTreeMacro_guard,
+		brace: _kind_BraceTokenTreeMacro_guard
 	});
 	const _supertype_modItem_guard = _vg(_mg(193), {
 		external: _kind_ModItemExternal_guard,
@@ -7578,9 +7578,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineCommentDocInner: _kind_LineCommentDocInner_guard,
 		blockCommentDocOuter: _kind_BlockCommentDocOuter_guard,
 		blockCommentDocInner: _kind_BlockCommentDocInner_guard,
-		tokenTreePatternParen: _kind_TokenTreePatternParen_guard,
-		tokenTreePatternBracket: _kind_TokenTreePatternBracket_guard,
-		tokenTreePatternBrace: _kind_TokenTreePatternBrace_guard,
 		tokenTreeParen: _kind_TokenTreeParen_guard,
 		tokenTreeBracket: _kind_TokenTreeBracket_guard,
 		tokenTreeBrace: _kind_TokenTreeBrace_guard,
@@ -7623,6 +7620,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		attributedParameterReceiver: _kind_AttributedParameterReceiver_guard,
 		parametersElementsReceiver: _kind_ParametersElementsReceiver_guard,
 		parametersElementsReceiverGroup: _kind_ParametersElementsReceiverGroup_guard,
+		parenTokenTreeMacro: _kind_ParenTokenTreeMacro_guard,
+		bracketTokenTreeMacro: _kind_BracketTokenTreeMacro_guard,
+		braceTokenTreeMacro: _kind_BraceTokenTreeMacro_guard,
 		qualifiedIdentifier: _kind_QualifiedIdentifier_guard,
 		macroType: _kind_MacroType_guard,
 		closureParameter: _kind_ClosureParameter_guard,

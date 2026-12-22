@@ -13,7 +13,7 @@ import {
 } from '../../dsl/primitives/rule-cause.ts';
 import type { Rule } from '@sittir/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
-import { nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
+import { nodelessNamesOf, ruleChildren, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -509,6 +509,10 @@ function judgeOtherKindWitnesses(
 	);
 }
 
+function showsByAlias(rule: Rule<'evaluate'>, name: string): boolean {
+	return (rule.type === ALIAS && rule.named && rule.value === name) || ruleChildren(rule).some((child) => showsByAlias(child, name));
+}
+
 function judgeValidSyntaxWitnesses(
 	grammar: string,
 	name: string,
@@ -525,14 +529,14 @@ function judgeValidSyntaxWitnesses(
 		witnesses,
 		cause === 'rejects-valid-syntax'
 			? "The witness text must be one upstream's parser reads with an error"
-			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
+			: 'The witness must name the kind it is read as by upstream, another kind upstream shows',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
 			if (cause === 'rejects-valid-syntax') return upstreamRejects(grammar, upstreamParser, witness.text) ? undefined : "upstream's parser reads its text without an error";
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
-			if (upstream.rules[read] === undefined) return `upstream declares no rule '${read}'`;
+			if (upstream.rules[read] === undefined && !Object.values(upstream.rules).some((rule) => showsByAlias(rule, read))) return `upstream shows no kind '${read}'`;
 			return undefined;
 		}
 	);

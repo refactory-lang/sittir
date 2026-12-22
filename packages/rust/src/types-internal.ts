@@ -3,6 +3,7 @@
 import type {
 	TokenBindingPattern,
 	TokenRepetitionPattern,
+	TokenRepetition,
 	NonSpecialToken,
 	HigherRankedTraitBound,
 	RemovedTraitBound,
@@ -57,6 +58,7 @@ import type {
 	Crate,
 	SelfModule,
 	TokenTreePattern,
+	TokenTree,
 	Expression,
 	DelimTokenTree,
 	ReferenceExpression,
@@ -212,6 +214,54 @@ export type ScopedTypeIdentifier = {
 	readonly name: () => Identifier;
 };
 
+export type TokenTreePatternParen = {
+	readonly $type: TSKindId.ParenTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreePatternBracket = {
+	readonly $type: TSKindId.BracketTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreePatternBrace = {
+	readonly $type: TSKindId.BraceTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreeParen = {
+	readonly $type: TSKindId.ParenTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
+export type TokenTreeBracket = {
+	readonly $type: TSKindId.BracketTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
+export type TokenTreeBrace = {
+	readonly $type: TSKindId.BraceTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
 export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;
 	'arrayExpression.list': TSKindId.ArrayExpressionList;
@@ -312,14 +362,14 @@ export interface SubBuilderRowKind {
 	'structItem.brace': TSKindId.StructItemBrace;
 	'structItem.tuple': TSKindId.StructItemTuple;
 	'structItem.unit': TSKindId.StructItemUnit;
-	tokenTree: TSKindId.TokenTreeParen;
-	'tokenTree.brace': TSKindId.TokenTreeBrace;
-	'tokenTree.bracket': TSKindId.TokenTreeBracket;
-	'tokenTree.paren': TSKindId.TokenTreeParen;
-	tokenTreePattern: TSKindId.TokenTreePatternParen;
-	'tokenTreePattern.brace': TSKindId.TokenTreePatternBrace;
-	'tokenTreePattern.bracket': TSKindId.TokenTreePatternBracket;
-	'tokenTreePattern.paren': TSKindId.TokenTreePatternParen;
+	tokenTree: TSKindId.ParenTokenTreeMacro;
+	'tokenTree.brace': TSKindId.BraceTokenTreeMacro;
+	'tokenTree.bracket': TSKindId.BracketTokenTreeMacro;
+	'tokenTree.paren': TSKindId.ParenTokenTreeMacro;
+	tokenTreePattern: TSKindId.ParenTokenTreeMacro;
+	'tokenTreePattern.brace': TSKindId.BraceTokenTreeMacro;
+	'tokenTreePattern.bracket': TSKindId.BracketTokenTreeMacro;
+	'tokenTreePattern.paren': TSKindId.ParenTokenTreeMacro;
 	wherePredicate: TSKindId.WherePredicateTypeBound;
 	'wherePredicate.lifetime': TSKindId.WherePredicateLifetime;
 	'wherePredicate.typeBound': TSKindId.WherePredicateTypeBound;

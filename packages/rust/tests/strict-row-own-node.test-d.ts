@@ -3,12 +3,16 @@
  * strict builder does not take its own node as a copy or a pass-through; the
  * only kinds whose `BuildArgs` admit it are the ones whose one slot can hold
  * the kind itself, where the node is that slot's value and the call wraps
- * it.
+ * it. A macro's token tree is one kind for a matcher and a transcriber, and
+ * its own type may hold either's tokens, so no row takes it: a tree goes in
+ * as the one its tokens make it.
  *
  * Compile-time only: `pnpm --filter @sittir/rust type-check`.
  */
 
 import type { Expect, SameKinds, TakesOwnNode } from '../../types/tests/support/row-is-the-call.ts';
+import { ir } from '../src/ir-strict.ts';
+import { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
 
 export type StrictRowsThatTakeTheirOwnNode = Expect<
@@ -33,12 +37,6 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'referenceExpressionRawMut'
 		| 'returnExpression'
 		| 'slicePattern'
-		| 'tokenTreeBrace'
-		| 'tokenTreeBracket'
-		| 'tokenTreeParen'
-		| 'tokenTreePatternBrace'
-		| 'tokenTreePatternBracket'
-		| 'tokenTreePatternParen'
 		| 'tryExpression'
 		| 'tupleExpression'
 		| 'tuplePattern'
@@ -47,3 +45,15 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'yieldExpression'
 	>
 >;
+
+export function tokenTrees(): void {
+	const x = ir.metavariable('x');
+	const tree = ir.tokenTree.paren(x);
+	const pattern = ir.tokenTreePattern.paren(ir.tokenBindingPattern({ name: x, fragment: TSKindId.ExprKeyword }));
+
+	ir.tokenTree.paren(tree);
+	ir.tokenTreePattern.paren(pattern);
+	ir.macroRule({ matcher: ir.tokenTreePattern.paren(pattern), transcriber: ir.tokenTree.paren(tree) });
+	// @ts-expect-error a transcriber holds no fragment specifier
+	ir.macroRule({ matcher: pattern, transcriber: pattern });
+}

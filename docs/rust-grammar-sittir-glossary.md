@@ -957,7 +957,7 @@ upstream rule (or an enrich mint on it) whose shape no current diagnostic
 provokes. Each stays because deleting it makes the output worse or breaks
 generation; the floor only shrinks.
 
-- `_non_special_token` (declared `'alias-shape'`, unverified: no detector): kept: `options:` is coupled to the
+- `_non_special_token` (declared `'alias-shape'`, unverified: no detector, beside a verified `'misreads-valid-syntax'` for the dropped primitive type arm): kept: `options:` is coupled to the
   re-authored shape (`token_tree_punctuation/","/after` names no site without
   it). missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 - `impl_item` (declared `'alias-shape'`, unverified: no detector): kept: a patch is coupled to the re-authored

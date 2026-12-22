@@ -177,12 +177,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly foreignModItemBody: Builders['buildForeignModItemBody'];
 	readonly matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'];
 	readonly matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'];
-	readonly tokenTreePatternParen: Builders['buildTokenTreePatternParen'];
-	readonly tokenTreePatternBracket: Builders['buildTokenTreePatternBracket'];
-	readonly tokenTreePatternBrace: Builders['buildTokenTreePatternBrace'];
-	readonly tokenTreeParen: Builders['buildTokenTreeParen'];
-	readonly tokenTreeBracket: Builders['buildTokenTreeBracket'];
-	readonly tokenTreeBrace: Builders['buildTokenTreeBrace'];
 	readonly delimTokenTreeParen: Builders['buildDelimTokenTreeParen'];
 	readonly delimTokenTreeBracket: Builders['buildDelimTokenTreeBracket'];
 	readonly delimTokenTreeBrace: Builders['buildDelimTokenTreeBrace'];
@@ -210,6 +204,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly parametersElementsReceiver: Overlay.Routes<Builders>['parametersElementsReceiver'];
+	readonly parenTokenTreeMacro: Builders['buildParenTokenTreeMacro'];
+	readonly bracketTokenTreeMacro: Builders['buildBracketTokenTreeMacro'];
+	readonly braceTokenTreeMacro: Builders['buildBraceTokenTreeMacro'];
 	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 	readonly macroType: Builders['buildMacroType'];
 	readonly constPattern: Builders['buildConstPattern'];
@@ -635,17 +632,17 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const tokenTreePattern: Overlay.Routes<Builders>['tokenTreePattern'] = Object.freeze(
-		Object.assign(delegate($at('buildTokenTreePatternParen')), {
-			paren: $at('buildTokenTreePatternParen'),
-			bracket: $at('buildTokenTreePatternBracket'),
-			brace: $at('buildTokenTreePatternBrace')
+		Object.assign(delegate($at('buildParenTokenTreeMacro')), {
+			paren: $at('buildParenTokenTreeMacro'),
+			bracket: $at('buildBracketTokenTreeMacro'),
+			brace: $at('buildBraceTokenTreeMacro')
 		} as const)
 	);
 	const tokenTree: Overlay.Routes<Builders>['tokenTree'] = Object.freeze(
-		Object.assign(delegate($at('buildTokenTreeParen')), {
-			paren: $at('buildTokenTreeParen'),
-			bracket: $at('buildTokenTreeBracket'),
-			brace: $at('buildTokenTreeBrace')
+		Object.assign(delegate($at('buildParenTokenTreeMacro')), {
+			paren: $at('buildParenTokenTreeMacro'),
+			bracket: $at('buildBracketTokenTreeMacro'),
+			brace: $at('buildBraceTokenTreeMacro')
 		} as const)
 	);
 	const modItem: Overlay.Routes<Builders>['modItem'] = Object.freeze({
@@ -1050,12 +1047,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		foreignModItemBody: $at('buildForeignModItemBody'),
 		matchArmWithComma: matchArmWithComma,
 		matchArmBlockEnding: matchArmBlockEnding,
-		tokenTreePatternParen: $at('buildTokenTreePatternParen'),
-		tokenTreePatternBracket: $at('buildTokenTreePatternBracket'),
-		tokenTreePatternBrace: $at('buildTokenTreePatternBrace'),
-		tokenTreeParen: $at('buildTokenTreeParen'),
-		tokenTreeBracket: $at('buildTokenTreeBracket'),
-		tokenTreeBrace: $at('buildTokenTreeBrace'),
 		delimTokenTreeParen: $at('buildDelimTokenTreeParen'),
 		delimTokenTreeBracket: $at('buildDelimTokenTreeBracket'),
 		delimTokenTreeBrace: $at('buildDelimTokenTreeBrace'),
@@ -1083,6 +1074,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		parametersElementsReceiver: parametersElementsReceiver,
+		parenTokenTreeMacro: $at('buildParenTokenTreeMacro'),
+		bracketTokenTreeMacro: $at('buildBracketTokenTreeMacro'),
+		braceTokenTreeMacro: $at('buildBraceTokenTreeMacro'),
 		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 		macroType: $at('buildMacroType'),
 		constPattern: $at('buildConstPattern'),

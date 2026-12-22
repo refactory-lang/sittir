@@ -158,16 +158,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('macro_rule', () => {
 		it('factory produces correct type', () => {
 			const node = ir.macroRule({
-				left: { $type: TSKindId.TokenTreePatternParen, tokenPatterns: [] } as never,
-				right: { $type: TSKindId.TokenTreeParen, tokens: [] } as never
+				matcher: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never,
+				transcriber: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroRule);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.macroRule({
-				left: { $type: TSKindId.TokenTreePatternParen, tokenPatterns: [] } as never,
-				right: { $type: TSKindId.TokenTreeParen, tokens: [] } as never
+				matcher: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never,
+				transcriber: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -195,12 +195,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('token_repetition_pattern', () => {
 		it('factory produces correct type', () => {
-			const node = ir.tokenRepetitionPattern({ operator: '+' });
+			const node = ir.tokenRepetitionPattern({ kleene: '+' });
 			expect(node.$type).toBe(TSKindId.TokenRepetitionPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.tokenRepetitionPattern({ operator: '+' });
+			const node = ir.tokenRepetitionPattern({ kleene: '+' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -217,12 +217,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('token_repetition', () => {
 		it('factory produces correct type', () => {
-			const node = ir.tokenRepetition({ operator: '+' });
+			const node = ir.tokenRepetition({ kleene: '+' });
 			expect(node.$type).toBe(TSKindId.TokenRepetition);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.tokenRepetition({ operator: '+' });
+			const node = ir.tokenRepetition({ kleene: '+' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -1367,7 +1367,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.macroInvocation({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroInvocation);
 			expectBuiltNode(node);
@@ -1375,7 +1375,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.macroInvocation({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2438,8 +2438,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.MacroRule,
-						left: { $type: TSKindId.TokenTreePatternParen, tokenPatterns: [] } as never,
-						right: { $type: TSKindId.TokenTreeParen, tokens: [] } as never
+						matcher: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never,
+						transcriber: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never
 					} as never
 				]
 			);
@@ -2451,8 +2451,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.MacroRule,
-						left: { $type: TSKindId.TokenTreePatternParen, tokenPatterns: [] } as never,
-						right: { $type: TSKindId.TokenTreeParen, tokens: [] } as never
+						matcher: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never,
+						transcriber: { $type: TSKindId.ParenTokenTreeMacro, tokens: [] } as never
 					} as never
 				]
 			);
@@ -3476,78 +3476,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('token_tree_pattern_paren', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreePatternParen();
-			expect(node.$type).toBe(TSKindId.TokenTreePatternParen);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreePatternParen();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('token_tree_pattern_bracket', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreePatternBracket();
-			expect(node.$type).toBe(TSKindId.TokenTreePatternBracket);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreePatternBracket();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('token_tree_pattern_brace', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreePatternBrace();
-			expect(node.$type).toBe(TSKindId.TokenTreePatternBrace);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreePatternBrace();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('token_tree_paren', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreeParen();
-			expect(node.$type).toBe(TSKindId.TokenTreeParen);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreeParen();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('token_tree_bracket', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreeBracket();
-			expect(node.$type).toBe(TSKindId.TokenTreeBracket);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreeBracket();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('token_tree_brace', () => {
-		it('factory produces correct type', () => {
-			const node = ir.tokenTreeBrace();
-			expect(node.$type).toBe(TSKindId.TokenTreeBrace);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.tokenTreeBrace();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
 	describe('delim_token_tree_paren', () => {
 		it('factory produces correct type', () => {
 			const node = ir.delimTokenTreeParen();
@@ -4086,6 +4014,42 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('paren_token_tree_macro', () => {
+		it('factory produces correct type', () => {
+			const node = ir.parenTokenTreeMacro();
+			expect(node.$type).toBe(TSKindId.ParenTokenTreeMacro);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.parenTokenTreeMacro();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('bracket_token_tree_macro', () => {
+		it('factory produces correct type', () => {
+			const node = ir.bracketTokenTreeMacro();
+			expect(node.$type).toBe(TSKindId.BracketTokenTreeMacro);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.bracketTokenTreeMacro();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('brace_token_tree_macro', () => {
+		it('factory produces correct type', () => {
+			const node = ir.braceTokenTreeMacro();
+			expect(node.$type).toBe(TSKindId.BraceTokenTreeMacro);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.braceTokenTreeMacro();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
 	describe('self_module', () => {
 		it('is the kind id', () => {
 			expect(ir.selfModule).toBe(TSKindId.SelfModule);
@@ -4115,7 +4079,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.macroType({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroType);
 			expectBuiltNode(node);
@@ -4123,7 +4087,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.macroType({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -4158,7 +4122,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.macroPattern({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroPattern);
 			expectBuiltNode(node);
@@ -4166,7 +4130,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.macroPattern({
 				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
+				arguments: { $type: TSKindId.DelimTokenTreeParen, tokens: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

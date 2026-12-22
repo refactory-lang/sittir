@@ -11,9 +11,9 @@ export namespace Expression {
 				G,
 				K,
 				'arguments',
-				| V.Element.Macro.TokenTree.Delimited.Brace<G>
-				| V.Element.Macro.TokenTree.Delimited.Bracket<G>
-				| V.Element.Macro.TokenTree.Delimited.Paren<G>
+				| V.Macro.Group.Brace<G>
+				| V.Macro.Group.Bracket<G>
+				| V.Macro.Group.Paren<G>
 			>;
 			readonly callee: Slot<G, K, 'callee', V.Identifier.Any<G>>;
 			readonly terminated?: Flag;

@@ -2144,19 +2144,6 @@
       ],
       "slots": []
     },
-    "block_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "bool_keyword": {
       "vocab": "type.primitive",
       "read": [
@@ -2222,6 +2209,38 @@
         ],
         "terminals": [],
         "list": false
+      }
+    },
+    "brace_token_tree_macro": {
+      "container": {
+        "slot": "tokens",
+        "kinds": [
+          "token_tree",
+          "token_repetition",
+          "metavariable",
+          "non_special_token",
+          "token_tree_pattern",
+          "token_repetition_pattern",
+          "token_binding_pattern"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
+    "bracket_token_tree_macro": {
+      "container": {
+        "slot": "tokens",
+        "kinds": [
+          "token_tree",
+          "token_repetition",
+          "metavariable",
+          "non_special_token",
+          "token_tree_pattern",
+          "token_repetition_pattern",
+          "token_binding_pattern"
+        ],
+        "terminals": [],
+        "list": true
       }
     },
     "bracketed_type": {
@@ -4184,17 +4203,17 @@
       }
     },
     "delim_token_tree_brace": {
-      "vocab": "element.macro.token_tree.delimited.brace",
+      "vocab": "macro.group.brace",
       "read": [
         {
-          "vocab": "element.macro.token_tree.delimited.brace",
+          "vocab": "macro.group.brace",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.delimited",
+          "vocab": "macro.group",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4205,17 +4224,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "delim_tokens",
+          "slot": "tokens",
           "path": [
             {
               "owner": "delim_token_tree_brace",
-              "slot": "delim_tokens"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "delim_tokens",
+        "slot": "tokens",
         "kinds": [
           "non_special_token",
           "delim_token_tree"
@@ -4227,17 +4246,17 @@
       }
     },
     "delim_token_tree_bracket": {
-      "vocab": "element.macro.token_tree.delimited.bracket",
+      "vocab": "macro.group.bracket",
       "read": [
         {
-          "vocab": "element.macro.token_tree.delimited.bracket",
+          "vocab": "macro.group.bracket",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.delimited",
+          "vocab": "macro.group",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4248,17 +4267,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "delim_tokens",
+          "slot": "tokens",
           "path": [
             {
               "owner": "delim_token_tree_bracket",
-              "slot": "delim_tokens"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "delim_tokens",
+        "slot": "tokens",
         "kinds": [
           "non_special_token",
           "delim_token_tree"
@@ -4270,17 +4289,17 @@
       }
     },
     "delim_token_tree_paren": {
-      "vocab": "element.macro.token_tree.delimited.paren",
+      "vocab": "macro.group.paren",
       "read": [
         {
-          "vocab": "element.macro.token_tree.delimited.paren",
+          "vocab": "macro.group.paren",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.delimited",
+          "vocab": "macro.group",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4291,17 +4310,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "delim_tokens",
+          "slot": "tokens",
           "path": [
             {
               "owner": "delim_token_tree_paren",
-              "slot": "delim_tokens"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "delim_tokens",
+        "slot": "tokens",
         "kinds": [
           "non_special_token",
           "delim_token_tree"
@@ -6751,32 +6770,6 @@
       "read": [
         {
           "vocab": "literal.string.escape",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "expr_2021_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "expr_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10680,19 +10673,6 @@
       ],
       "slots": []
     },
-    "ident_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "identifier": {
       "vocab": "identifier",
       "read": [
@@ -11131,19 +11111,6 @@
       ],
       "slots": []
     },
-    "item_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "label": {
       "vocab": "identifier.label",
       "read": [
@@ -11402,19 +11369,6 @@
         "list": false
       }
     },
-    "lifetime_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "lifetime_parameter": {
       "vocab": "declaration.type_parameter.lifetime",
       "read": [
@@ -11555,19 +11509,6 @@
       "read": [
         {
           "vocab": "comment.text",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "literal_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11853,10 +11794,10 @@
       ]
     },
     "macro_rule": {
-      "vocab": "clause.macro.rule",
+      "vocab": "macro.clause.case.match",
       "read": [
         {
-          "vocab": "clause.macro.rule",
+          "vocab": "macro.clause.case.match",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11865,24 +11806,24 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "matcher",
           "route": "slot",
-          "slot": "left",
+          "slot": "matcher",
           "path": [
             {
               "owner": "macro_rule",
-              "slot": "left"
+              "slot": "matcher"
             }
           ]
         },
         {
-          "name": "right",
+          "name": "transcriber",
           "route": "slot",
-          "slot": "right",
+          "slot": "transcriber",
           "path": [
             {
               "owner": "macro_rule",
-              "slot": "right"
+              "slot": "transcriber"
             }
           ]
         }
@@ -12176,24 +12117,11 @@
         }
       ]
     },
-    "meta_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "metavariable": {
-      "vocab": "identifier.metavariable",
+      "vocab": "macro.identifier.metavariable",
       "read": [
         {
-          "vocab": "identifier.metavariable",
+          "vocab": "macro.identifier.metavariable",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -15041,6 +14969,22 @@
         "list": false
       }
     },
+    "paren_token_tree_macro": {
+      "container": {
+        "slot": "tokens",
+        "kinds": [
+          "token_tree",
+          "token_repetition",
+          "metavariable",
+          "non_special_token",
+          "token_tree_pattern",
+          "token_repetition_pattern",
+          "token_binding_pattern"
+        ],
+        "terminals": [],
+        "list": true
+      }
+    },
     "parenthesized_expression": {
       "vocab": "expression.parenthesized",
       "read": [
@@ -15164,45 +15108,6 @@
         "terminals": [],
         "list": false
       }
-    },
-    "pat_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "pat_param_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
-    "path_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
     },
     "patterns": {
       "container": {
@@ -18559,19 +18464,6 @@
         }
       ]
     },
-    "stmt_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "str_keyword": {
       "vocab": "type.primitive",
       "read": [
@@ -20519,14 +20411,292 @@
       "slots": []
     },
     "token_binding_pattern": {
-      "vocab": "element.macro.token_binding",
+      "vocab": "macro.identifier.metavariable",
       "read": [
         {
-          "vocab": "element.macro.token_binding",
+          "vocab": "macro.identifier.metavariable.expression",
           "toplevel": true,
           "within": [],
           "pins": [],
-          "test": []
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "expr",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.expression.edition_2021",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "expr_2021",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.type",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "ty",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.pattern",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "pat",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.pattern.parameter",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "pat_param",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.identifier",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "ident",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.path",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "path",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.block",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "block",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.statement",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "stmt",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.item",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "item",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.lifetime",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "lifetime",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.literal",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "literal",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.meta",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "meta",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.token_tree",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "tt",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.identifier.metavariable.visibility",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "vis",
+                "slots": {
+                  "184": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "slots": [
@@ -20540,29 +20710,86 @@
               "slot": "name"
             }
           ]
-        },
-        {
-          "name": "fragment",
-          "route": "slot",
-          "slot": "fragment",
-          "path": [
-            {
-              "owner": "token_binding_pattern",
-              "slot": "fragment"
-            }
-          ]
         }
       ]
     },
     "token_repetition": {
-      "vocab": "element.macro.token_repetition",
+      "vocab": "macro.repetition",
       "read": [
         {
-          "vocab": "element.macro.token_repetition",
+          "vocab": "macro.repetition.zero_or_more",
           "toplevel": true,
           "within": [],
-          "pins": [],
-          "test": []
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "*"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "*",
+                "slots": {
+                  "188": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.repetition.one_or_more",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "+"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "+",
+                "slots": {
+                  "188": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.repetition.zero_or_one",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "188": 2
+                }
+              }
+            }
+          ]
         }
       ],
       "slots": [
@@ -20587,40 +20814,97 @@
               "slot": "separator"
             }
           ]
-        },
-        {
-          "name": "operator",
-          "route": "slot",
-          "slot": "operator",
-          "path": [
-            {
-              "owner": "token_repetition",
-              "slot": "operator"
-            }
-          ]
         }
       ]
     },
     "token_repetition_pattern": {
-      "vocab": "element.macro.token_repetition.pattern",
+      "vocab": "macro.repetition",
       "read": [
         {
-          "vocab": "element.macro.token_repetition.pattern",
+          "vocab": "macro.repetition.zero_or_more",
           "toplevel": true,
           "within": [],
-          "pins": [],
-          "test": []
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "*"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "*",
+                "slots": {
+                  "185": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.repetition.one_or_more",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "+"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "+",
+                "slots": {
+                  "185": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "macro.repetition.zero_or_one",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kleene",
+              "slot": "kleene",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "185": 2
+                }
+              }
+            }
+          ]
         }
       ],
       "slots": [
         {
-          "name": "tokenPatterns",
+          "name": "tokens",
           "route": "slot",
-          "slot": "token_patterns",
+          "slot": "tokens",
           "path": [
             {
               "owner": "token_repetition_pattern",
-              "slot": "token_patterns"
+              "slot": "tokens"
             }
           ]
         },
@@ -20634,32 +20918,21 @@
               "slot": "separator"
             }
           ]
-        },
-        {
-          "name": "operator",
-          "route": "slot",
-          "slot": "operator",
-          "path": [
-            {
-              "owner": "token_repetition_pattern",
-              "slot": "operator"
-            }
-          ]
         }
       ]
     },
     "token_tree_brace": {
-      "vocab": "element.macro.token_tree.brace",
+      "vocab": "macro.token_tree.brace",
       "read": [
         {
-          "vocab": "element.macro.token_tree.brace",
+          "vocab": "macro.token_tree.brace",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20692,17 +20965,17 @@
       }
     },
     "token_tree_bracket": {
-      "vocab": "element.macro.token_tree.bracket",
+      "vocab": "macro.token_tree.bracket",
       "read": [
         {
-          "vocab": "element.macro.token_tree.bracket",
+          "vocab": "macro.token_tree.bracket",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20735,17 +21008,17 @@
       }
     },
     "token_tree_paren": {
-      "vocab": "element.macro.token_tree.paren",
+      "vocab": "macro.token_tree.paren",
       "read": [
         {
-          "vocab": "element.macro.token_tree.paren",
+          "vocab": "macro.token_tree.paren",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20778,17 +21051,17 @@
       }
     },
     "token_tree_pattern_brace": {
-      "vocab": "element.macro.token_tree.pattern.brace",
+      "vocab": "macro.token_tree.brace",
       "read": [
         {
-          "vocab": "element.macro.token_tree.pattern.brace",
+          "vocab": "macro.token_tree.brace",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.pattern",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20799,17 +21072,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "token_patterns",
+          "slot": "tokens",
           "path": [
             {
               "owner": "token_tree_pattern_brace",
-              "slot": "token_patterns"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "token_patterns",
+        "slot": "tokens",
         "kinds": [
           "token_tree_pattern",
           "token_repetition_pattern",
@@ -20822,17 +21095,17 @@
       }
     },
     "token_tree_pattern_bracket": {
-      "vocab": "element.macro.token_tree.pattern.bracket",
+      "vocab": "macro.token_tree.bracket",
       "read": [
         {
-          "vocab": "element.macro.token_tree.pattern.bracket",
+          "vocab": "macro.token_tree.bracket",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.pattern",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20843,17 +21116,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "token_patterns",
+          "slot": "tokens",
           "path": [
             {
               "owner": "token_tree_pattern_bracket",
-              "slot": "token_patterns"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "token_patterns",
+        "slot": "tokens",
         "kinds": [
           "token_tree_pattern",
           "token_repetition_pattern",
@@ -20866,17 +21139,17 @@
       }
     },
     "token_tree_pattern_paren": {
-      "vocab": "element.macro.token_tree.pattern.paren",
+      "vocab": "macro.token_tree.paren",
       "read": [
         {
-          "vocab": "element.macro.token_tree.pattern.paren",
+          "vocab": "macro.token_tree.paren",
           "toplevel": true,
           "within": [],
           "pins": [],
           "test": []
         },
         {
-          "vocab": "element.macro.token_tree.pattern",
+          "vocab": "macro.token_tree",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -20887,17 +21160,17 @@
         {
           "name": "tokens",
           "route": "slot",
-          "slot": "token_patterns",
+          "slot": "tokens",
           "path": [
             {
               "owner": "token_tree_pattern_paren",
-              "slot": "token_patterns"
+              "slot": "tokens"
             }
           ]
         }
       ],
       "container": {
-        "slot": "token_patterns",
+        "slot": "tokens",
         "kinds": [
           "token_tree_pattern",
           "token_repetition_pattern",
@@ -21669,19 +21942,6 @@
         "list": false
       }
     },
-    "tt_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "tuple_expression": {
       "vocab": "expression.collection.tuple",
       "read": [
@@ -21861,19 +22121,6 @@
         "terminals": [],
         "list": true
       }
-    },
-    "ty_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
     },
     "type_argument": {
       "vocab": "element.type_argument",
@@ -24398,19 +24645,6 @@
         }
       ]
     },
-    "vis_keyword": {
-      "vocab": "element.macro.fragment",
-      "read": [
-        {
-          "vocab": "element.macro.fragment",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "visibility_modifier": {
       "container": {
         "slot": "content",
@@ -24906,33 +25140,33 @@
     "levels": [
       {
         "depth": 1,
-        "paths": 14,
+        "paths": 15,
         "kinds": 7,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 72,
-        "kinds": 95,
-        "refinements": 5
+        "paths": 74,
+        "kinds": 103,
+        "refinements": 4
       },
       {
         "depth": 3,
-        "paths": 107,
-        "kinds": 121,
-        "refinements": 58
+        "paths": 113,
+        "kinds": 112,
+        "refinements": 64
       },
       {
         "depth": 4,
-        "paths": 111,
-        "kinds": 77,
-        "refinements": 73
+        "paths": 119,
+        "kinds": 69,
+        "refinements": 80
       },
       {
         "depth": 5,
-        "paths": 51,
-        "kinds": 23,
-        "refinements": 50
+        "paths": 47,
+        "kinds": 18,
+        "refinements": 46
       },
       {
         "depth": 6,

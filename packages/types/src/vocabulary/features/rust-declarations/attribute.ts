@@ -3,6 +3,6 @@ import type { Flag, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export interface Attribute<G extends GrammarMap, K extends Under<'attribute'> = 'attribute'> {
 	readonly inner?: Flag;
-	readonly tokens?: Slot<G, K, 'tokens', V.Element.Macro.TokenTree.Delimited.Brace<G> | V.Element.Macro.TokenTree.Delimited.Bracket<G> | V.Element.Macro.TokenTree.Delimited.Paren<G>>;
+	readonly tokens?: Slot<G, K, 'tokens', V.Macro.Group.Brace<G> | V.Macro.Group.Bracket<G> | V.Macro.Group.Paren<G>>;
 	readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
 }

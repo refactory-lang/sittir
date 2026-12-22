@@ -452,17 +452,6 @@ declare module './clause.ts' {
 			> extends letPatterns.Clause.Let.Chain<G, K> {}
 			type Any<G extends GrammarMap> = V.Clause.Let<G> | V.Clause.Let.Chain<G>;
 		}
-		interface Macro<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.macro'> = 'clause.macro'
-		> extends syntacticMetaprogramming.Clause.Macro<G, K> {}
-		namespace Macro {
-			interface Rule<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.macro.rule'> = 'clause.macro.rule'
-			> extends syntacticMetaprogramming.Clause.Macro.Rule<G, K> {}
-			type Any<G extends GrammarMap> = V.Clause.Macro<G> | V.Clause.Macro.Rule<G>;
-		}
 		namespace Module {
 			interface Exports<
 				G extends GrammarMap,
@@ -522,8 +511,6 @@ declare module './clause.ts' {
 			| V.Clause.Import.Wildcard<G>
 			| V.Clause.Let<G>
 			| V.Clause.Let.Chain<G>
-			| V.Clause.Macro<G>
-			| V.Clause.Macro.Rule<G>
 			| V.Clause.Module.Exports<G>
 			| V.Clause.Module.Opens<G>
 			| V.Clause.Module.Provides<G>
@@ -3506,129 +3493,6 @@ declare module './element.ts' {
 				| V.Element.Comparator.Membership.In<G>
 				| V.Element.Comparator.Membership.NotIn<G>;
 		}
-		interface Macro<
-			G extends GrammarMap,
-			K extends gate.Under<'element.macro'> = 'element.macro'
-		> extends syntacticMetaprogramming.Element.Macro<G, K> {}
-		namespace Macro {
-			type Fragment<G extends GrammarMap> = syntacticMetaprogramming.Element.Macro.Fragment<G>;
-			interface TokenBinding<
-				G extends GrammarMap,
-				K extends gate.Under<'element.macro.token_binding'> = 'element.macro.token_binding'
-			> extends syntacticMetaprogramming.Element.Macro.TokenBinding<G, K> {}
-			interface TokenRepetition<
-				G extends GrammarMap,
-				K extends gate.Under<'element.macro.token_repetition'> = 'element.macro.token_repetition'
-			> extends syntacticMetaprogramming.Element.Macro.TokenRepetition<G, K> {}
-			namespace TokenRepetition {
-				interface Pattern<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_repetition.pattern'> = 'element.macro.token_repetition.pattern'
-				> extends syntacticMetaprogramming.Element.Macro.TokenRepetition.Pattern<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Element.Macro.TokenRepetition<G>
-					| V.Element.Macro.TokenRepetition.Pattern<G>;
-			}
-			interface TokenTree<
-				G extends GrammarMap,
-				K extends gate.Under<'element.macro.token_tree'> = 'element.macro.token_tree'
-			> extends syntacticMetaprogramming.Element.Macro.TokenTree<G, K> {}
-			namespace TokenTree {
-				interface Brace<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_tree.brace'> = 'element.macro.token_tree.brace'
-				> extends syntacticMetaprogramming.Element.Macro.TokenTree.Brace<G, K> {}
-				interface Bracket<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_tree.bracket'> = 'element.macro.token_tree.bracket'
-				> extends syntacticMetaprogramming.Element.Macro.TokenTree.Bracket<G, K> {}
-				interface Delimited<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_tree.delimited'> = 'element.macro.token_tree.delimited'
-				> extends syntacticMetaprogramming.Element.Macro.TokenTree.Delimited<G, K> {}
-				namespace Delimited {
-					interface Brace<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.delimited.brace'> =
-							'element.macro.token_tree.delimited.brace'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Delimited.Brace<G, K> {}
-					interface Bracket<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.delimited.bracket'> =
-							'element.macro.token_tree.delimited.bracket'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Delimited.Bracket<G, K> {}
-					interface Paren<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.delimited.paren'> =
-							'element.macro.token_tree.delimited.paren'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Delimited.Paren<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Element.Macro.TokenTree.Delimited<G>
-						| V.Element.Macro.TokenTree.Delimited.Brace<G>
-						| V.Element.Macro.TokenTree.Delimited.Bracket<G>
-						| V.Element.Macro.TokenTree.Delimited.Paren<G>;
-				}
-				interface Paren<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_tree.paren'> = 'element.macro.token_tree.paren'
-				> extends syntacticMetaprogramming.Element.Macro.TokenTree.Paren<G, K> {}
-				interface Pattern<
-					G extends GrammarMap,
-					K extends gate.Under<'element.macro.token_tree.pattern'> = 'element.macro.token_tree.pattern'
-				> extends syntacticMetaprogramming.Element.Macro.TokenTree.Pattern<G, K> {}
-				namespace Pattern {
-					interface Brace<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.pattern.brace'> = 'element.macro.token_tree.pattern.brace'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Pattern.Brace<G, K> {}
-					interface Bracket<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.pattern.bracket'> =
-							'element.macro.token_tree.pattern.bracket'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Pattern.Bracket<G, K> {}
-					interface Paren<
-						G extends GrammarMap,
-						K extends gate.Under<'element.macro.token_tree.pattern.paren'> = 'element.macro.token_tree.pattern.paren'
-					> extends syntacticMetaprogramming.Element.Macro.TokenTree.Pattern.Paren<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Element.Macro.TokenTree.Pattern<G>
-						| V.Element.Macro.TokenTree.Pattern.Brace<G>
-						| V.Element.Macro.TokenTree.Pattern.Bracket<G>
-						| V.Element.Macro.TokenTree.Pattern.Paren<G>;
-				}
-				type Any<G extends GrammarMap> =
-					| V.Element.Macro.TokenTree<G>
-					| V.Element.Macro.TokenTree.Brace<G>
-					| V.Element.Macro.TokenTree.Bracket<G>
-					| V.Element.Macro.TokenTree.Delimited<G>
-					| V.Element.Macro.TokenTree.Delimited.Brace<G>
-					| V.Element.Macro.TokenTree.Delimited.Bracket<G>
-					| V.Element.Macro.TokenTree.Delimited.Paren<G>
-					| V.Element.Macro.TokenTree.Paren<G>
-					| V.Element.Macro.TokenTree.Pattern<G>
-					| V.Element.Macro.TokenTree.Pattern.Brace<G>
-					| V.Element.Macro.TokenTree.Pattern.Bracket<G>
-					| V.Element.Macro.TokenTree.Pattern.Paren<G>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Element.Macro<G>
-				| V.Element.Macro.Fragment<G>
-				| V.Element.Macro.TokenBinding<G>
-				| V.Element.Macro.TokenRepetition<G>
-				| V.Element.Macro.TokenRepetition.Pattern<G>
-				| V.Element.Macro.TokenTree<G>
-				| V.Element.Macro.TokenTree.Brace<G>
-				| V.Element.Macro.TokenTree.Bracket<G>
-				| V.Element.Macro.TokenTree.Delimited<G>
-				| V.Element.Macro.TokenTree.Delimited.Brace<G>
-				| V.Element.Macro.TokenTree.Delimited.Bracket<G>
-				| V.Element.Macro.TokenTree.Delimited.Paren<G>
-				| V.Element.Macro.TokenTree.Paren<G>
-				| V.Element.Macro.TokenTree.Pattern<G>
-				| V.Element.Macro.TokenTree.Pattern.Brace<G>
-				| V.Element.Macro.TokenTree.Pattern.Bracket<G>
-				| V.Element.Macro.TokenTree.Pattern.Paren<G>;
-		}
 		interface Pair<G extends GrammarMap, K extends gate.Under<'element.pair'> = 'element.pair'> extends keyValuePairs
 			.Element.Pair<G, K> {
 			readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Element.Pair<G, K>['computed']>;
@@ -3740,23 +3604,6 @@ declare module './element.ts' {
 			| V.Element.Comparator.Identity.IsNot<G>
 			| V.Element.Comparator.Membership.In<G>
 			| V.Element.Comparator.Membership.NotIn<G>
-			| V.Element.Macro<G>
-			| V.Element.Macro.Fragment<G>
-			| V.Element.Macro.TokenBinding<G>
-			| V.Element.Macro.TokenRepetition<G>
-			| V.Element.Macro.TokenRepetition.Pattern<G>
-			| V.Element.Macro.TokenTree<G>
-			| V.Element.Macro.TokenTree.Brace<G>
-			| V.Element.Macro.TokenTree.Bracket<G>
-			| V.Element.Macro.TokenTree.Delimited<G>
-			| V.Element.Macro.TokenTree.Delimited.Brace<G>
-			| V.Element.Macro.TokenTree.Delimited.Bracket<G>
-			| V.Element.Macro.TokenTree.Delimited.Paren<G>
-			| V.Element.Macro.TokenTree.Paren<G>
-			| V.Element.Macro.TokenTree.Pattern<G>
-			| V.Element.Macro.TokenTree.Pattern.Brace<G>
-			| V.Element.Macro.TokenTree.Pattern.Bracket<G>
-			| V.Element.Macro.TokenTree.Pattern.Paren<G>
 			| V.Element.Pair<G>
 			| V.Element.Predicate<G>
 			| V.Element.Predicate.Lifetime<G>
@@ -4660,17 +4507,12 @@ declare module './identifier.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'identifier.lifetime'> = 'identifier.lifetime'
 		> extends lifetimes.Identifier.Lifetime<G, K> {}
-		interface Metavariable<
-			G extends GrammarMap,
-			K extends gate.Under<'identifier.metavariable'> = 'identifier.metavariable'
-		> extends syntacticMetaprogramming.Identifier.Metavariable<G, K> {}
 		type Receiver<G extends GrammarMap> = methodSignatures.Identifier.Receiver<G>;
 		type Super<G extends GrammarMap> = javascriptExpressions.Identifier.Super<G>;
 		type Any<G extends GrammarMap> =
 			| V.Identifier<G>
 			| V.Identifier.Label<G>
 			| V.Identifier.Lifetime<G>
-			| V.Identifier.Metavariable<G>
 			| V.Identifier.Qualified<G>
 			| V.Identifier.Receiver<G>
 			| V.Identifier.Super<G>
@@ -5038,6 +4880,235 @@ declare module './literal.ts' {
 			| V.Literal.String.Raw.Multiline<G>
 			| V.Literal.String.Text<G>
 			| V.Literal.String.Unicode<G>;
+	}
+}
+
+declare module './macro.ts' {
+	namespace Macro {
+		namespace Clause {
+			namespace Case {
+				interface Match<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.clause.case.match'> = 'macro.clause.case.match'
+				> extends syntacticMetaprogramming.Macro.Clause.Case.Match<G, K> {}
+				type Any<G extends GrammarMap> = V.Macro.Clause.Case.Match<G>;
+			}
+			type Any<G extends GrammarMap> = V.Macro.Clause.Case.Match<G>;
+		}
+		interface Group<
+			G extends GrammarMap,
+			K extends gate.Under<'macro.group'> = 'macro.group'
+		> extends syntacticMetaprogramming.Macro.Group<G, K> {}
+		namespace Group {
+			interface Brace<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.group.brace'> = 'macro.group.brace'
+			> extends syntacticMetaprogramming.Macro.Group.Brace<G, K> {}
+			interface Bracket<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.group.bracket'> = 'macro.group.bracket'
+			> extends syntacticMetaprogramming.Macro.Group.Bracket<G, K> {}
+			interface Paren<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.group.paren'> = 'macro.group.paren'
+			> extends syntacticMetaprogramming.Macro.Group.Paren<G, K> {}
+			type Any<G extends GrammarMap> =
+				| V.Macro.Group<G>
+				| V.Macro.Group.Brace<G>
+				| V.Macro.Group.Bracket<G>
+				| V.Macro.Group.Paren<G>;
+		}
+		namespace Identifier {
+			interface Metavariable<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.identifier.metavariable'> = 'macro.identifier.metavariable'
+			> extends syntacticMetaprogramming.Macro.Identifier.Metavariable<G, K> {}
+			namespace Metavariable {
+				interface Block<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.block'> = 'macro.identifier.metavariable.block'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Block<G, K> {}
+				interface Expression<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.expression'> = 'macro.identifier.metavariable.expression'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Expression<G, K> {}
+				namespace Expression {
+					interface Edition2021<
+						G extends GrammarMap,
+						K extends gate.Under<'macro.identifier.metavariable.expression.edition_2021'> =
+							'macro.identifier.metavariable.expression.edition_2021'
+					> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Expression.Edition2021<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Macro.Identifier.Metavariable.Expression<G>
+						| V.Macro.Identifier.Metavariable.Expression.Edition2021<G>;
+				}
+				interface Identifier<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.identifier'> = 'macro.identifier.metavariable.identifier'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Identifier<G, K> {}
+				interface Item<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.item'> = 'macro.identifier.metavariable.item'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Item<G, K> {}
+				interface Lifetime<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.lifetime'> = 'macro.identifier.metavariable.lifetime'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Lifetime<G, K> {}
+				interface Literal<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.literal'> = 'macro.identifier.metavariable.literal'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Literal<G, K> {}
+				interface Meta<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.meta'> = 'macro.identifier.metavariable.meta'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Meta<G, K> {}
+				interface Path<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.path'> = 'macro.identifier.metavariable.path'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Path<G, K> {}
+				interface Pattern<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.pattern'> = 'macro.identifier.metavariable.pattern'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Pattern<G, K> {}
+				namespace Pattern {
+					interface Parameter<
+						G extends GrammarMap,
+						K extends gate.Under<'macro.identifier.metavariable.pattern.parameter'> =
+							'macro.identifier.metavariable.pattern.parameter'
+					> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Pattern.Parameter<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Macro.Identifier.Metavariable.Pattern<G>
+						| V.Macro.Identifier.Metavariable.Pattern.Parameter<G>;
+				}
+				interface Statement<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.statement'> = 'macro.identifier.metavariable.statement'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Statement<G, K> {}
+				interface TokenTree<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.token_tree'> = 'macro.identifier.metavariable.token_tree'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.TokenTree<G, K> {}
+				interface Type<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.type'> = 'macro.identifier.metavariable.type'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Type<G, K> {}
+				interface Visibility<
+					G extends GrammarMap,
+					K extends gate.Under<'macro.identifier.metavariable.visibility'> = 'macro.identifier.metavariable.visibility'
+				> extends syntacticMetaprogramming.Macro.Identifier.Metavariable.Visibility<G, K> {}
+				type Any<G extends GrammarMap> =
+					| V.Macro.Identifier.Metavariable<G>
+					| V.Macro.Identifier.Metavariable.Block<G>
+					| V.Macro.Identifier.Metavariable.Expression<G>
+					| V.Macro.Identifier.Metavariable.Expression.Edition2021<G>
+					| V.Macro.Identifier.Metavariable.Identifier<G>
+					| V.Macro.Identifier.Metavariable.Item<G>
+					| V.Macro.Identifier.Metavariable.Lifetime<G>
+					| V.Macro.Identifier.Metavariable.Literal<G>
+					| V.Macro.Identifier.Metavariable.Meta<G>
+					| V.Macro.Identifier.Metavariable.Path<G>
+					| V.Macro.Identifier.Metavariable.Pattern<G>
+					| V.Macro.Identifier.Metavariable.Pattern.Parameter<G>
+					| V.Macro.Identifier.Metavariable.Statement<G>
+					| V.Macro.Identifier.Metavariable.TokenTree<G>
+					| V.Macro.Identifier.Metavariable.Type<G>
+					| V.Macro.Identifier.Metavariable.Visibility<G>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Macro.Identifier.Metavariable<G>
+				| V.Macro.Identifier.Metavariable.Block<G>
+				| V.Macro.Identifier.Metavariable.Expression<G>
+				| V.Macro.Identifier.Metavariable.Expression.Edition2021<G>
+				| V.Macro.Identifier.Metavariable.Identifier<G>
+				| V.Macro.Identifier.Metavariable.Item<G>
+				| V.Macro.Identifier.Metavariable.Lifetime<G>
+				| V.Macro.Identifier.Metavariable.Literal<G>
+				| V.Macro.Identifier.Metavariable.Meta<G>
+				| V.Macro.Identifier.Metavariable.Path<G>
+				| V.Macro.Identifier.Metavariable.Pattern<G>
+				| V.Macro.Identifier.Metavariable.Pattern.Parameter<G>
+				| V.Macro.Identifier.Metavariable.Statement<G>
+				| V.Macro.Identifier.Metavariable.TokenTree<G>
+				| V.Macro.Identifier.Metavariable.Type<G>
+				| V.Macro.Identifier.Metavariable.Visibility<G>;
+		}
+		interface Repetition<
+			G extends GrammarMap,
+			K extends gate.Under<'macro.repetition'> = 'macro.repetition'
+		> extends syntacticMetaprogramming.Macro.Repetition<G, K> {}
+		namespace Repetition {
+			interface OneOrMore<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.repetition.one_or_more'> = 'macro.repetition.one_or_more'
+			> extends syntacticMetaprogramming.Macro.Repetition.OneOrMore<G, K> {}
+			interface ZeroOrMore<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.repetition.zero_or_more'> = 'macro.repetition.zero_or_more'
+			> extends syntacticMetaprogramming.Macro.Repetition.ZeroOrMore<G, K> {}
+			interface ZeroOrOne<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.repetition.zero_or_one'> = 'macro.repetition.zero_or_one'
+			> extends syntacticMetaprogramming.Macro.Repetition.ZeroOrOne<G, K> {}
+			type Any<G extends GrammarMap> =
+				| V.Macro.Repetition<G>
+				| V.Macro.Repetition.OneOrMore<G>
+				| V.Macro.Repetition.ZeroOrMore<G>
+				| V.Macro.Repetition.ZeroOrOne<G>;
+		}
+		interface TokenTree<
+			G extends GrammarMap,
+			K extends gate.Under<'macro.token_tree'> = 'macro.token_tree'
+		> extends syntacticMetaprogramming.Macro.TokenTree<G, K> {}
+		namespace TokenTree {
+			interface Brace<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.token_tree.brace'> = 'macro.token_tree.brace'
+			> extends syntacticMetaprogramming.Macro.TokenTree.Brace<G, K> {}
+			interface Bracket<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.token_tree.bracket'> = 'macro.token_tree.bracket'
+			> extends syntacticMetaprogramming.Macro.TokenTree.Bracket<G, K> {}
+			interface Paren<
+				G extends GrammarMap,
+				K extends gate.Under<'macro.token_tree.paren'> = 'macro.token_tree.paren'
+			> extends syntacticMetaprogramming.Macro.TokenTree.Paren<G, K> {}
+			type Any<G extends GrammarMap> =
+				| V.Macro.TokenTree<G>
+				| V.Macro.TokenTree.Brace<G>
+				| V.Macro.TokenTree.Bracket<G>
+				| V.Macro.TokenTree.Paren<G>;
+		}
+		type Any<G extends GrammarMap> =
+			| V.Macro<G>
+			| V.Macro.Clause.Case.Match<G>
+			| V.Macro.Group<G>
+			| V.Macro.Group.Brace<G>
+			| V.Macro.Group.Bracket<G>
+			| V.Macro.Group.Paren<G>
+			| V.Macro.Identifier.Metavariable<G>
+			| V.Macro.Identifier.Metavariable.Block<G>
+			| V.Macro.Identifier.Metavariable.Expression<G>
+			| V.Macro.Identifier.Metavariable.Expression.Edition2021<G>
+			| V.Macro.Identifier.Metavariable.Identifier<G>
+			| V.Macro.Identifier.Metavariable.Item<G>
+			| V.Macro.Identifier.Metavariable.Lifetime<G>
+			| V.Macro.Identifier.Metavariable.Literal<G>
+			| V.Macro.Identifier.Metavariable.Meta<G>
+			| V.Macro.Identifier.Metavariable.Path<G>
+			| V.Macro.Identifier.Metavariable.Pattern<G>
+			| V.Macro.Identifier.Metavariable.Pattern.Parameter<G>
+			| V.Macro.Identifier.Metavariable.Statement<G>
+			| V.Macro.Identifier.Metavariable.TokenTree<G>
+			| V.Macro.Identifier.Metavariable.Type<G>
+			| V.Macro.Identifier.Metavariable.Visibility<G>
+			| V.Macro.Repetition<G>
+			| V.Macro.Repetition.OneOrMore<G>
+			| V.Macro.Repetition.ZeroOrMore<G>
+			| V.Macro.Repetition.ZeroOrOne<G>
+			| V.Macro.TokenTree<G>
+			| V.Macro.TokenTree.Brace<G>
+			| V.Macro.TokenTree.Bracket<G>
+			| V.Macro.TokenTree.Paren<G>;
 	}
 }
 
@@ -6318,8 +6389,6 @@ declare module './map.ts' {
 		readonly 'clause.import.wildcard': gate.In<G, features.WildcardImports, V.Clause.Import.Wildcard<G>>;
 		readonly 'clause.let': gate.In<G, features.LetPatterns, V.Clause.Let<G>>;
 		readonly 'clause.let.chain': gate.In<G, features.LetPatterns, V.Clause.Let.Chain<G>>;
-		readonly 'clause.macro': gate.In<G, features.SyntacticMetaprogramming, V.Clause.Macro<G>>;
-		readonly 'clause.macro.rule': gate.In<G, features.SyntacticMetaprogramming, V.Clause.Macro.Rule<G>>;
 		readonly 'clause.module.exports': gate.In<G, features.JavaModules, V.Clause.Module.Exports<G>>;
 		readonly 'clause.module.opens': gate.In<G, features.JavaModules, V.Clause.Module.Opens<G>>;
 		readonly 'clause.module.provides': gate.In<G, features.JavaModules, V.Clause.Module.Provides<G>>;
@@ -7267,79 +7336,6 @@ declare module './map.ts' {
 			features.PythonOperators,
 			V.Element.Comparator.Membership.NotIn<G>
 		>;
-		readonly 'element.macro': gate.In<G, features.SyntacticMetaprogramming, V.Element.Macro<G>>;
-		readonly 'element.macro.fragment': gate.In<G, features.SyntacticMetaprogramming, V.Element.Macro.Fragment<G>>;
-		readonly 'element.macro.token_binding': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenBinding<G>
-		>;
-		readonly 'element.macro.token_repetition': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenRepetition<G>
-		>;
-		readonly 'element.macro.token_repetition.pattern': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenRepetition.Pattern<G>
-		>;
-		readonly 'element.macro.token_tree': gate.In<G, features.SyntacticMetaprogramming, V.Element.Macro.TokenTree<G>>;
-		readonly 'element.macro.token_tree.brace': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Brace<G>
-		>;
-		readonly 'element.macro.token_tree.bracket': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Bracket<G>
-		>;
-		readonly 'element.macro.token_tree.delimited': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Delimited<G>
-		>;
-		readonly 'element.macro.token_tree.delimited.brace': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Delimited.Brace<G>
-		>;
-		readonly 'element.macro.token_tree.delimited.bracket': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Delimited.Bracket<G>
-		>;
-		readonly 'element.macro.token_tree.delimited.paren': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Delimited.Paren<G>
-		>;
-		readonly 'element.macro.token_tree.paren': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Paren<G>
-		>;
-		readonly 'element.macro.token_tree.pattern': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Pattern<G>
-		>;
-		readonly 'element.macro.token_tree.pattern.brace': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Pattern.Brace<G>
-		>;
-		readonly 'element.macro.token_tree.pattern.bracket': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Pattern.Bracket<G>
-		>;
-		readonly 'element.macro.token_tree.pattern.paren': gate.In<
-			G,
-			features.SyntacticMetaprogramming,
-			V.Element.Macro.TokenTree.Pattern.Paren<G>
-		>;
 		readonly 'element.pair': gate.In<G, features.KeyValuePairs, V.Element.Pair<G>>;
 		readonly 'element.predicate': gate.In<G, features.WhereClauses, V.Element.Predicate<G>>;
 		readonly 'element.predicate.lifetime': gate.In<G, features.WhereClauses, V.Element.Predicate.Lifetime<G>>;
@@ -7613,7 +7609,6 @@ declare module './map.ts' {
 		readonly identifier: V.Identifier<G>;
 		readonly 'identifier.label': gate.In<G, features.Lifetimes, V.Identifier.Label<G>>;
 		readonly 'identifier.lifetime': gate.In<G, features.Lifetimes, V.Identifier.Lifetime<G>>;
-		readonly 'identifier.metavariable': gate.In<G, features.SyntacticMetaprogramming, V.Identifier.Metavariable<G>>;
 		readonly 'identifier.qualified': V.Identifier.Qualified<G>;
 		readonly 'identifier.receiver': gate.In<G, features.MethodSignatures, V.Identifier.Receiver<G>>;
 		readonly 'identifier.super': gate.In<G, features.JavaScriptExpressions, V.Identifier.Super<G>>;
@@ -7733,6 +7728,112 @@ declare module './map.ts' {
 		readonly 'literal.string.raw.multiline': gate.In<G, features.RawStringForms, V.Literal.String.Raw.Multiline<G>>;
 		readonly 'literal.string.text': V.Literal.String.Text<G>;
 		readonly 'literal.string.unicode': gate.In<G, features.UnicodeStrings, V.Literal.String.Unicode<G>>;
+		readonly macro: V.Macro<G>;
+		readonly 'macro.clause.case.match': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Clause.Case.Match<G>>;
+		readonly 'macro.group': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Group<G>>;
+		readonly 'macro.group.brace': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Group.Brace<G>>;
+		readonly 'macro.group.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Group.Bracket<G>>;
+		readonly 'macro.group.paren': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Group.Paren<G>>;
+		readonly 'macro.identifier.metavariable': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable<G>
+		>;
+		readonly 'macro.identifier.metavariable.block': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Block<G>
+		>;
+		readonly 'macro.identifier.metavariable.expression': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Expression<G>
+		>;
+		readonly 'macro.identifier.metavariable.expression.edition_2021': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Expression.Edition2021<G>
+		>;
+		readonly 'macro.identifier.metavariable.identifier': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Identifier<G>
+		>;
+		readonly 'macro.identifier.metavariable.item': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Item<G>
+		>;
+		readonly 'macro.identifier.metavariable.lifetime': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Lifetime<G>
+		>;
+		readonly 'macro.identifier.metavariable.literal': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Literal<G>
+		>;
+		readonly 'macro.identifier.metavariable.meta': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Meta<G>
+		>;
+		readonly 'macro.identifier.metavariable.path': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Path<G>
+		>;
+		readonly 'macro.identifier.metavariable.pattern': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Pattern<G>
+		>;
+		readonly 'macro.identifier.metavariable.pattern.parameter': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Pattern.Parameter<G>
+		>;
+		readonly 'macro.identifier.metavariable.statement': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Statement<G>
+		>;
+		readonly 'macro.identifier.metavariable.token_tree': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.TokenTree<G>
+		>;
+		readonly 'macro.identifier.metavariable.type': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Type<G>
+		>;
+		readonly 'macro.identifier.metavariable.visibility': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Identifier.Metavariable.Visibility<G>
+		>;
+		readonly 'macro.repetition': gate.In<G, features.SyntacticMetaprogramming, V.Macro.Repetition<G>>;
+		readonly 'macro.repetition.one_or_more': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Repetition.OneOrMore<G>
+		>;
+		readonly 'macro.repetition.zero_or_more': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Repetition.ZeroOrMore<G>
+		>;
+		readonly 'macro.repetition.zero_or_one': gate.In<
+			G,
+			features.SyntacticMetaprogramming,
+			V.Macro.Repetition.ZeroOrOne<G>
+		>;
+		readonly 'macro.token_tree': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree<G>>;
+		readonly 'macro.token_tree.brace': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Brace<G>>;
+		readonly 'macro.token_tree.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Bracket<G>>;
+		readonly 'macro.token_tree.paren': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Paren<G>>;
 		readonly modifier: V.Modifier<G>;
 		readonly 'modifier.extern': gate.In<G, features.ForeignFunctionInterface, V.Modifier.Extern<G>>;
 		readonly 'modifier.visibility': gate.In<G, features.Visibility, V.Modifier.Visibility<G>>;

@@ -8,16 +8,11 @@ export const RECORD_HEADER_WORDS = 2;
 export const records = {
 	SourceFileNode: { words: 4, shebang: { word: 2 }, statements: { word: 3, run: true } },
 	ExpressionStatementNode: { words: 3, content: { word: 2 } },
-	MacroRuleNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
+	MacroRuleNode: { words: 4, matcher: { word: 2 }, transcriber: { word: 3 } },
 	TokenBindingPatternNode: { words: 4, name: { word: 2 }, fragment: { word: 3 } },
-	TokenRepetitionPatternNode: {
-		words: 5,
-		token_patterns: { word: 2, run: true },
-		separator: { word: 3 },
-		operator: { word: 4 }
-	},
+	TokenRepetitionPatternNode: { words: 5, tokens: { word: 2, run: true }, separator: { word: 3 }, kleene: { word: 4 } },
 	TokenRepetitionPatternTextNode: { words: 2 },
-	TokenRepetitionNode: { words: 5, tokens: { word: 2, run: true }, separator: { word: 3 }, operator: { word: 4 } },
+	TokenRepetitionNode: { words: 5, tokens: { word: 2, run: true }, separator: { word: 3 }, kleene: { word: 4 } },
 	NonSpecialTokenNode: { words: 3, content: { word: 2 } },
 	AttributeItemNode: { words: 3, attribute: { word: 2 } },
 	InnerAttributeItemNode: { words: 3, attribute: { word: 2 } },
@@ -348,15 +343,9 @@ export const records = {
 	BlockCommentDocOuterNode: { words: 3, doc: { word: 2 } },
 	BlockCommentDocInnerNode: { words: 3, doc: { word: 2 } },
 	BlockCommentRegularNode: { words: 2 },
-	TokenTreePatternParenNode: { words: 3, token_patterns: { word: 2, run: true } },
-	TokenTreePatternBracketNode: { words: 3, token_patterns: { word: 2, run: true } },
-	TokenTreePatternBraceNode: { words: 3, token_patterns: { word: 2, run: true } },
-	TokenTreeParenNode: { words: 3, tokens: { word: 2, run: true } },
-	TokenTreeBracketNode: { words: 3, tokens: { word: 2, run: true } },
-	TokenTreeBraceNode: { words: 3, tokens: { word: 2, run: true } },
-	DelimTokenTreeParenNode: { words: 3, delim_tokens: { word: 2, run: true } },
-	DelimTokenTreeBracketNode: { words: 3, delim_tokens: { word: 2, run: true } },
-	DelimTokenTreeBraceNode: { words: 3, delim_tokens: { word: 2, run: true } },
+	DelimTokenTreeParenNode: { words: 3, tokens: { word: 2, run: true } },
+	DelimTokenTreeBracketNode: { words: 3, tokens: { word: 2, run: true } },
+	DelimTokenTreeBraceNode: { words: 3, tokens: { word: 2, run: true } },
 	FieldPatternShorthandNode: {
 		words: 4,
 		by_reference: { word: 2, bit: 0 },
@@ -429,6 +418,9 @@ export const records = {
 	ParametersElementsReceiverNode: { words: 4, receiver: { word: 2 }, parameters_elements_receiver_group: { word: 3 } },
 	ParametersElementsReceiverGroupNode: { words: 3, elements: { word: 2 } },
 	ErrorSentinelNode: { words: 2 },
+	ParenTokenTreeMacroNode: { words: 3, tokens: { word: 2, run: true } },
+	BracketTokenTreeMacroNode: { words: 3, tokens: { word: 2, run: true } },
+	BraceTokenTreeMacroNode: { words: 3, tokens: { word: 2, run: true } },
 	QualifiedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	ClosureParameterNode: { words: 3, content: { word: 2 } }
 } as const;

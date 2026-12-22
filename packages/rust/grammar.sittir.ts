@@ -291,6 +291,10 @@ const WHERE_BINDER_GAP = [
 
 const WHERE_FUNCTION_TYPE_WITNESSES = [{ text: 'fn f() where fn(u8): Copy {}\n', form: [{ symbol: 'function_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' }] as const;
 
+const PRIMITIVE_TYPE_NAME_MISREAD = [
+	{ text: '#[self(i32)]\nfn f() {}\n', form: ['i32'], kind: 'identifier', read: 'primitive_type' }
+] as const;
+
 const EXTERN_CRATE_SELF_MISREAD = [
 	{ text: 'extern crate self as x;\n', form: ['extern', { symbol: 'crate' }, { symbol: 'self' }, 'as', { symbol: 'identifier' }, ';'], kind: 'self', read: 'identifier' }
 ] as const;
@@ -550,7 +554,7 @@ export default grammar(enrich(base), wire({
 		pointer_type_mut: { '"*"/after': preference('tight') },
 		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
-		token_tree_paren: { before: preference('tight') },
+		paren_token_tree_macro: { before: preference('tight') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },
@@ -653,12 +657,12 @@ export default grammar(enrich(base), wire({
 
 		token_repetition: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		token_repetition_pattern: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		field_initializer_list: {
@@ -1208,7 +1212,7 @@ export default grammar(enrich(base), wire({
 		// reference to the `_token_tree_punctuation` rule shown as
 		// `token_tree_punctuation`, and the keyword literals become one
 		// `_token_keywords` reference.
-		_non_special_token: reauthored('alias-shape', ($, original) =>
+		_non_special_token: reauthored([['alias-shape'], ['misreads-valid-syntax', PRIMITIVE_TYPE_NAME_MISREAD]], ($, original) =>
 			choice(
 				original.members[0],
 				reserved('tokens', original.members[1]),

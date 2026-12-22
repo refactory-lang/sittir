@@ -31,6 +31,8 @@ export const build: PortableBuildTable = {
 		blockCommentRegular: 'text',
 		boundedType: 'forwarded',
 		boundedTypeElements: 'spread',
+		braceTokenTreeMacro: 'spread',
+		bracketTokenTreeMacro: 'spread',
 		bracketedType: 'config',
 		breakExpression: 'config',
 		callExpression: 'config',
@@ -147,6 +149,7 @@ export const build: PortableBuildTable = {
 		parameters: 'direct',
 		parametersElements: 'elements',
 		parametersElementsReceiver: 'config',
+		parenTokenTreeMacro: 'spread',
 		parenthesizedExpression: 'direct',
 		parenthesizedPattern: 'direct',
 		parenthesizedTraitBound: 'direct',
@@ -195,12 +198,6 @@ export const build: PortableBuildTable = {
 		tokenRepetition: 'config',
 		tokenRepetitionPattern: 'config',
 		tokenRepetitionPatternText: 'text',
-		tokenTreeBrace: 'spread',
-		tokenTreeBracket: 'spread',
-		tokenTreeParen: 'spread',
-		tokenTreePatternBrace: 'spread',
-		tokenTreePatternBracket: 'spread',
-		tokenTreePatternParen: 'spread',
 		traitBounds: 'spread',
 		traitInterfaceDeclarationBody: 'spread',
 		traitItem: 'config',
@@ -1670,57 +1667,6 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['left']
-						}
-					]
-				}
-			]
-		},
-		'clause.macro.rule': {
-			root: true,
-			arms: [
-				{
-					kind: 181,
-					builder: 'macroRule',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [181, 'left'],
-									kinds: [183, 408, 409, 410]
-								}
-							]
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [181, 'right'],
-									kinds: [187, 411, 412, 413]
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
 						}
 					]
 				}
@@ -47447,3158 +47393,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'element.macro.fragment': {
-			root: true,
-			arms: [
-				{
-					kind: 12,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'block'
-						}
-					]
-				},
-				{
-					kind: 13,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'expr'
-						}
-					]
-				},
-				{
-					kind: 14,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'expr_2021'
-						}
-					]
-				},
-				{
-					kind: 15,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'ident'
-						}
-					]
-				},
-				{
-					kind: 16,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'item'
-						}
-					]
-				},
-				{
-					kind: 17,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'lifetime'
-						}
-					]
-				},
-				{
-					kind: 18,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'literal'
-						}
-					]
-				},
-				{
-					kind: 19,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'meta'
-						}
-					]
-				},
-				{
-					kind: 20,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'pat'
-						}
-					]
-				},
-				{
-					kind: 21,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'pat_param'
-						}
-					]
-				},
-				{
-					kind: 22,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'path'
-						}
-					]
-				},
-				{
-					kind: 23,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'stmt'
-						}
-					]
-				},
-				{
-					kind: 24,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'tt'
-						}
-					]
-				},
-				{
-					kind: 25,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'ty'
-						}
-					]
-				},
-				{
-					kind: 26,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'vis'
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_binding': {
-			root: true,
-			arms: [
-				{
-					kind: 184,
-					builder: 'tokenBindingPattern',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [184, 'name'],
-									kinds: [131]
-								}
-							]
-						},
-						{
-							name: 'fragment',
-							steps: [
-								{
-									key: 'fragment'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [184, 'fragment'],
-									kinds: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 186],
-									tokens: {
-										block: 12,
-										expr: 13,
-										expr_2021: 14,
-										ident: 15,
-										item: 16,
-										lifetime: 17,
-										literal: 18,
-										meta: 19,
-										pat: 20,
-										pat_param: 21,
-										path: 22,
-										stmt: 23,
-										tt: 24,
-										ty: 25,
-										vis: 26
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['fragment', 'name']
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_repetition': {
-			root: true,
-			arms: [
-				{
-					kind: 188,
-					builder: 'tokenRepetition',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [188, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'separator',
-							steps: [
-								{
-									key: 'separator',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [188, 'separator'],
-									kinds: [11],
-									leaf: 'tokenRepetitionPatternText',
-									texts: [11],
-									pattern: {
-										source: '^(?:(?:[^+*?]+))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'operator',
-							steps: [
-								{
-									key: 'operator'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [188, 'operator'],
-									kinds: [8, 9, 10],
-									tokens: {
-										'*': 9,
-										'+': 8,
-										'?': 10
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['operator']
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_repetition.pattern': {
-			root: true,
-			arms: [
-				{
-					kind: 185,
-					builder: 'tokenRepetitionPattern',
-					slots: [
-						{
-							name: 'tokenPatterns',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [185, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'separator',
-							steps: [
-								{
-									key: 'separator',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [185, 'separator'],
-									kinds: [11],
-									leaf: 'tokenRepetitionPatternText',
-									texts: [11],
-									pattern: {
-										source: '^(?:(?:[^+*?]+))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'operator',
-							steps: [
-								{
-									key: 'operator'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [185, 'operator'],
-									kinds: [8, 9, 10],
-									tokens: {
-										'*': 9,
-										'+': 8,
-										'?': 10
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['operator']
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_tree': {
-			root: true,
-			arms: [
-				{
-					kind: 411,
-					builder: 'tokenTreeParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [411, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree',
-							value: 411,
-							default: true
-						}
-					]
-				},
-				{
-					kind: 413,
-					builder: 'tokenTreeBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [413, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree',
-							value: 413
-						}
-					]
-				},
-				{
-					kind: 412,
-					builder: 'tokenTreeBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [412, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree',
-							value: 412
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_tree.brace': {
-			root: true,
-			arms: [
-				{
-					kind: 413,
-					builder: 'tokenTreeBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [413, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.bracket': {
-			root: true,
-			arms: [
-				{
-					kind: 412,
-					builder: 'tokenTreeBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [412, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.delimited': {
-			root: true,
-			arms: [
-				{
-					kind: 414,
-					builder: 'delimTokenTreeParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [414, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'delim_token_tree',
-							value: 414,
-							default: true
-						}
-					]
-				},
-				{
-					kind: 416,
-					builder: 'delimTokenTreeBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [416, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'delim_token_tree',
-							value: 416
-						}
-					]
-				},
-				{
-					kind: 415,
-					builder: 'delimTokenTreeBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [415, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'delim_token_tree',
-							value: 415
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_tree.delimited.brace': {
-			root: true,
-			arms: [
-				{
-					kind: 416,
-					builder: 'delimTokenTreeBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [416, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.delimited.bracket': {
-			root: true,
-			arms: [
-				{
-					kind: 415,
-					builder: 'delimTokenTreeBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [415, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.delimited.paren': {
-			root: true,
-			arms: [
-				{
-					kind: 414,
-					builder: 'delimTokenTreeParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'delimTokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [414, 'delimTokens'],
-									kinds: [5, 257, 414, 415, 416],
-									tokens: {
-										$: 5
-									},
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.paren': {
-			root: true,
-			arms: [
-				{
-					kind: 411,
-					builder: 'tokenTreeParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokens',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [411, 'tokens'],
-									kinds: [131, 187, 188, 411, 412, 413],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.pattern': {
-			root: true,
-			arms: [
-				{
-					kind: 408,
-					builder: 'tokenTreePatternParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [408, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree_pattern',
-							value: 408,
-							default: true
-						}
-					]
-				},
-				{
-					kind: 410,
-					builder: 'tokenTreePatternBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [410, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree_pattern',
-							value: 410
-						}
-					]
-				},
-				{
-					kind: 409,
-					builder: 'tokenTreePatternBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [409, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							variant: 'token_tree_pattern',
-							value: 409
-						}
-					]
-				}
-			]
-		},
-		'element.macro.token_tree.pattern.brace': {
-			root: true,
-			arms: [
-				{
-					kind: 410,
-					builder: 'tokenTreePatternBrace',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [410, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.pattern.bracket': {
-			root: true,
-			arms: [
-				{
-					kind: 409,
-					builder: 'tokenTreePatternBracket',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [409, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'element.macro.token_tree.pattern.paren': {
-			root: true,
-			arms: [
-				{
-					kind: 408,
-					builder: 'tokenTreePatternParen',
-					slots: [
-						{
-							name: 'tokens',
-							steps: [
-								{
-									key: 'tokenPatterns',
-									optional: true
-								}
-							],
-							multiple: true,
-							list: true,
-							seats: [
-								{
-									at: [408, 'tokenPatterns'],
-									kinds: [131, 183, 184, 185, 408, 409, 410],
-									many: true
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
-										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
-										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
-										328, 329, 330, 331, 333, 365, 366, 372
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										'!': 30,
-										'!=': 83,
-										'#': 27,
-										'%': 89,
-										'%=': 94,
-										'&': 57,
-										'&&': 78,
-										'&=': 95,
-										"'": 51,
-										'*': 9,
-										'*=': 92,
-										'+': 8,
-										'+=': 90,
-										',': 134,
-										'-': 77,
-										'-=': 91,
-										'->': 135,
-										'.': 111,
-										'..': 102,
-										'...': 50,
-										'..=': 137,
-										'/': 88,
-										'/=': 93,
-										':': 4,
-										'::': 48,
-										';': 2,
-										'<': 44,
-										'<<': 86,
-										'<<=': 98,
-										'<=': 84,
-										'=': 38,
-										'==': 82,
-										'=>': 3,
-										'>': 45,
-										'>=': 85,
-										'>>': 87,
-										'>>=': 99,
-										'?': 10,
-										'@': 116,
-										'^': 81,
-										'^=': 97,
-										_: 136,
-										as: 49,
-										async: 114,
-										await: 112,
-										break: 109,
-										const: 36,
-										continue: 110,
-										crate: 130,
-										default: 53,
-										enum: 34,
-										fn: 39,
-										for: 43,
-										gen: 54,
-										if: 103,
-										impl: 41,
-										let: 46,
-										loop: 107,
-										match: 105,
-										mod: 138,
-										mut: 59,
-										pub: 139,
-										return: 100,
-										self: 128,
-										static: 52,
-										struct: 140,
-										super: 129,
-										trait: 42,
-										type: 37,
-										union: 33,
-										unsafe: 113,
-										use: 47,
-										where: 40,
-										while: 106,
-										'|': 80,
-										'|=': 96,
-										'||': 79
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'nonSpecialToken',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
 		'element.predicate': {
 			root: true,
 			arms: [
@@ -57717,36 +54511,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'identifier.metavariable': {
-			root: true,
-			arms: [
-				{
-					kind: 131,
-					builder: 'metavariable',
-					slots: [],
-					presets: [],
-					modifiers: {},
-					content: {
-						name: '$value',
-						steps: [
-							{
-								key: 'name'
-							}
-						],
-						multiple: false,
-						list: false,
-						seats: [
-							{
-								at: [131, 'name'],
-								kinds: [],
-								text: true
-							}
-						]
-					},
-					when: []
-				}
-			]
-		},
 		'identifier.qualified': {
 			root: false,
 			arms: [
@@ -59149,6 +55913,4508 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [[330, 'stringContent']]
+				}
+			]
+		},
+		'macro.clause.case.match': {
+			root: true,
+			arms: [
+				{
+					kind: 181,
+					builder: 'macroRule',
+					slots: [
+						{
+							name: 'matcher',
+							steps: [
+								{
+									key: 'matcher'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [181, 'matcher'],
+									kinds: [183, 408, 409, 410]
+								}
+							]
+						},
+						{
+							name: 'transcriber',
+							steps: [
+								{
+									key: 'transcriber'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [181, 'transcriber'],
+									kinds: [187, 411, 412, 413]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['matcher', 'transcriber']
+						}
+					]
+				}
+			]
+		},
+		'macro.group': {
+			root: true,
+			arms: [
+				{
+					kind: 414,
+					builder: 'delimTokenTreeParen',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [414, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'delim_token_tree',
+							value: 414,
+							default: true
+						}
+					]
+				},
+				{
+					kind: 416,
+					builder: 'delimTokenTreeBrace',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [416, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'delim_token_tree',
+							value: 416
+						}
+					]
+				},
+				{
+					kind: 415,
+					builder: 'delimTokenTreeBracket',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [415, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'delim_token_tree',
+							value: 415
+						}
+					]
+				}
+			]
+		},
+		'macro.group.brace': {
+			root: true,
+			arms: [
+				{
+					kind: 416,
+					builder: 'delimTokenTreeBrace',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [416, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'macro.group.bracket': {
+			root: true,
+			arms: [
+				{
+					kind: 415,
+					builder: 'delimTokenTreeBracket',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [415, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'macro.group.paren': {
+			root: true,
+			arms: [
+				{
+					kind: 414,
+					builder: 'delimTokenTreeParen',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [414, 'tokens'],
+									kinds: [5, 257, 414, 415, 416],
+									tokens: {
+										$: 5
+									},
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'macro.identifier.metavariable': {
+			root: true,
+			arms: [
+				{
+					kind: 131,
+					builder: 'metavariable',
+					slots: [],
+					presets: [],
+					modifiers: {},
+					content: {
+						name: '$value',
+						steps: [
+							{
+								key: 'name'
+							}
+						],
+						multiple: false,
+						seats: [
+							{
+								at: [131, 'name'],
+								kinds: [],
+								text: true,
+								pattern: {
+									source: '^(?:[a-zA-Z_][0-9A-Z_a-z]*)$',
+									flags: 'u'
+								}
+							}
+						]
+					},
+					when: [
+						{
+							absent: [],
+							required: ['$value']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.block': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 12
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.expression': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 13
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.expression.edition_2021': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 14
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.identifier': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 15
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.item': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 16
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.lifetime': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 17
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.literal': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 18
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.meta': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 19
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.path': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 22
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.pattern': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 20
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.pattern.parameter': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 21
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.statement': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 23
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.token_tree': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 24
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.type': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 25
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.identifier.metavariable.visibility': {
+			root: true,
+			arms: [
+				{
+					kind: 184,
+					builder: 'tokenBindingPattern',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [184, 'name'],
+									kinds: [131]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'fragment'
+								}
+							],
+							kind: 26
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'macro.repetition.one_or_more': {
+			root: false,
+			arms: [
+				{
+					kind: 188,
+					builder: 'tokenRepetition',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [188, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [188, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 8
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 185,
+					builder: 'tokenRepetitionPattern',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [185, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [185, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 8
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.repetition.zero_or_more': {
+			root: false,
+			arms: [
+				{
+					kind: 188,
+					builder: 'tokenRepetition',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [188, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [188, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 9
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 185,
+					builder: 'tokenRepetitionPattern',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [185, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [185, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 9
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.repetition.zero_or_one': {
+			root: false,
+			arms: [
+				{
+					kind: 188,
+					builder: 'tokenRepetition',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [188, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [188, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 10
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 185,
+					builder: 'tokenRepetitionPattern',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [185, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'separator',
+							steps: [
+								{
+									key: 'separator',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [185, 'separator'],
+									kinds: [11],
+									leaf: 'tokenRepetitionPatternText',
+									texts: [11],
+									pattern: {
+										source: '^(?:(?:[^+*?]+))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'kleene'
+								}
+							],
+							kind: 10
+						}
+					],
+					modifiers: {},
+					when: [],
+					holders: [
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.token_tree': {
+			root: false,
+			arms: [
+				{
+					kind: 413,
+					builder: 'braceTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [413, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree',
+							value: 413
+						},
+						{
+							variant: 'token_tree',
+							value: 413
+						},
+						{
+							variant: 'token_tree',
+							value: 413
+						},
+						{
+							variant: 'token_tree',
+							value: 413
+						},
+						{
+							variant: 'token_tree',
+							value: 413
+						}
+					],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 412,
+					builder: 'bracketTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [412, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree',
+							value: 412
+						},
+						{
+							variant: 'token_tree',
+							value: 412
+						},
+						{
+							variant: 'token_tree',
+							value: 412
+						},
+						{
+							variant: 'token_tree',
+							value: 412
+						},
+						{
+							variant: 'token_tree',
+							value: 412
+						}
+					],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 411,
+					builder: 'parenTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [411, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree',
+							value: 411,
+							default: true
+						},
+						{
+							variant: 'token_tree',
+							value: 411,
+							default: true
+						},
+						{
+							variant: 'token_tree',
+							value: 411,
+							default: true
+						},
+						{
+							variant: 'token_tree',
+							value: 411,
+							default: true
+						},
+						{
+							variant: 'token_tree',
+							value: 411,
+							default: true
+						}
+					],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 410,
+					builder: 'braceTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [410, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree_pattern',
+							value: 410
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 410
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 410
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 410
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 410
+						}
+					],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				},
+				{
+					kind: 409,
+					builder: 'bracketTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [409, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree_pattern',
+							value: 409
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 409
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 409
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 409
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 409
+						}
+					],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				},
+				{
+					kind: 408,
+					builder: 'parenTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [408, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							variant: 'token_tree_pattern',
+							value: 408,
+							default: true
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 408,
+							default: true
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 408,
+							default: true
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 408,
+							default: true
+						},
+						{
+							variant: 'token_tree_pattern',
+							value: 408,
+							default: true
+						}
+					],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.token_tree.brace': {
+			root: false,
+			arms: [
+				{
+					kind: 413,
+					builder: 'braceTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [413, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 410,
+					builder: 'braceTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [410, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.token_tree.bracket': {
+			root: false,
+			arms: [
+				{
+					kind: 412,
+					builder: 'bracketTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [412, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 409,
+					builder: 'bracketTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [409, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
+				}
+			]
+		},
+		'macro.token_tree.paren': {
+			root: false,
+			arms: [
+				{
+					kind: 411,
+					builder: 'parenTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [411, 'tokens'],
+									kinds: [131, 187, 188, 411, 412, 413],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'transcriber'],
+						[188, 'tokens'],
+						[411, 'tokens'],
+						[412, 'tokens'],
+						[413, 'tokens']
+					]
+				},
+				{
+					kind: 408,
+					builder: 'parenTokenTreeMacro',
+					slots: [
+						{
+							name: 'tokens',
+							steps: [
+								{
+									key: 'tokens',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [408, 'tokens'],
+									kinds: [131, 183, 184, 185, 408, 409, 410],
+									many: true
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+										51, 52, 53, 54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+										96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129,
+										130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325,
+										328, 329, 330, 331, 333, 365, 366, 372
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'!': 30,
+										'!=': 83,
+										'#': 27,
+										'%': 89,
+										'%=': 94,
+										'&': 57,
+										'&&': 78,
+										'&=': 95,
+										"'": 51,
+										'*': 9,
+										'*=': 92,
+										'+': 8,
+										'+=': 90,
+										',': 134,
+										'-': 77,
+										'-=': 91,
+										'->': 135,
+										'.': 111,
+										'..': 102,
+										'...': 50,
+										'..=': 137,
+										'/': 88,
+										'/=': 93,
+										':': 4,
+										'::': 48,
+										';': 2,
+										'<': 44,
+										'<<': 86,
+										'<<=': 98,
+										'<=': 84,
+										'=': 38,
+										'==': 82,
+										'=>': 3,
+										'>': 45,
+										'>=': 85,
+										'>>': 87,
+										'>>=': 99,
+										'?': 10,
+										'@': 116,
+										'^': 81,
+										'^=': 97,
+										_: 136,
+										as: 49,
+										async: 114,
+										await: 112,
+										break: 109,
+										const: 36,
+										continue: 110,
+										crate: 130,
+										default: 53,
+										enum: 34,
+										fn: 39,
+										for: 43,
+										gen: 54,
+										if: 103,
+										impl: 41,
+										let: 46,
+										loop: 107,
+										match: 105,
+										mod: 138,
+										mut: 59,
+										pub: 139,
+										return: 100,
+										self: 128,
+										static: 52,
+										struct: 140,
+										super: 129,
+										trait: 42,
+										type: 37,
+										union: 33,
+										unsafe: 113,
+										use: 47,
+										where: 40,
+										while: 106,
+										'|': 80,
+										'|=': 96,
+										'||': 79
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'nonSpecialToken',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					holders: [
+						[181, 'matcher'],
+						[185, 'tokens'],
+						[408, 'tokens'],
+						[409, 'tokens'],
+						[410, 'tokens']
+					]
 				}
 			]
 		},
@@ -66025,6 +67291,9 @@ export const build: PortableBuildTable = {
 		'WildcardPatterns'
 	],
 	folds: {
-		'260': [261, 262]
+		'260': [261, 262],
+		'408': [411],
+		'409': [412],
+		'410': [413]
 	}
 };
