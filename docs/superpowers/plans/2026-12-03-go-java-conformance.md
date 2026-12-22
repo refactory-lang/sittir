@@ -33,7 +33,7 @@
 go/ast, javac and the JLS are from memory and were not checked. "After" and "Edit" are expected, not probed. Task 2 rereads every Today at the base. Bindings line numbers are at `72a0395c7`; the branch has since moved some (Java's line 157 is 167 at `89ec051e2`).
 
 **Already done on the rule-library branch, so no row repeats it:**
-- Go's predeclared type names read as `identifier` (114d0e569, the user's ruling), so no Go read throws on a type;
+- Go's predeclared type names read as `identifier` (114d0e569), so no Go read throws on a type; G47 now claims them as primitive types;
 - Java's interfaces read in the class's `implements` (a8b30a2);
 - `~pkg.List[int]` nests the tilde over the instantiated type (d1fd8856c).
 - Found done at the census (engine-api, `cfac10d49`): G18 (0da928f); J23 (6140c163e, 19b91c511, 3d5eb9253; the member call's `function` reads `expression.member{object, property}`); J28 (20a90c84f); E5, as `(class_literal (_) @type)`, since the void edit removed `unannotated_type:`; and J16's `declaration.parameter` (`dimensions`, `modifiers`, `name`, `type`). Their rows stand as the record; Tasks 4 and 5 skip them.
@@ -443,6 +443,7 @@ The user ruled "B: a name wherever there is one" (the note `docs/superpowers/not
 | G44 | `type.generic` (the renames plan's U2) | `List[int]` | `type` → `name` | `(generic_type type: (_) @name)` |
 | G45 | `iota` | `const ( a = iota )` | unclaimed → `identifier`, as the predeclared type names (114d0e569: go/ast reads predeclared names as identifiers) | `(iota) @identifier` |
 | G46 | `declaration.type.list` (O11; a new kind, an API row gated on Go) | `type A int`; `type ( A int; B = C )` | `type_declaration` reads raw (§ K) → `declaration.type.list{declarators: [declaration.type.definition{name: A, value: int}, declaration.type.type_alias{name: B, value: C}]}`. `declarators` admits the definition, alias, struct and interface kinds and their visibilities, never the list itself. Visibility stays on each declarator (G10–G13), as go/ast keeps it on each name | `(type_declaration) @declaration.type.list`; `(type_declaration (type_spec) @declarators)`; `(type_declaration (type_alias) @declarators)`; `(type_declaration (type_declaration_arm (type_declaration_group elements: (type_declaration_elements item: (_) @declarators))))`. Task 2 reads the group's exact children, as G12. Which form render picks for one declarator, `type A int` or `type ( A int )`, is not checked, as for O11's var and const |
+| G47 | go's predeclared type names (the user, 2026-12-22: "Yes, Go too") | `var a int32`; `func f(s string) bool` | `identifier` → `type.primitive.*`, in a type position only. It replaces the 2026-12-03 ruling (114d0e569). `iota` stays `identifier` (G45) | grammar: the layer shows a predeclared name in a type position as a `primitive_type`, as rust's grammar does, since the bindings can't claim a leaf by its own text (`portable-preset-stepless`). Then the claims, one per path, and go composes the primitive features it fills. The row lists where `int`, `uint`, `uintptr`, `byte`, `rune`, `complex64`, `complex128`, `any` and `error` go before any code. Its own PR, after the vocabulary PR |
 
 ## § J: Java
 
