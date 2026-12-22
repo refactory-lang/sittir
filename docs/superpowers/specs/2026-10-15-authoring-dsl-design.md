@@ -420,9 +420,12 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
   - A merge the layer declares is a display family, not an overload. Enrich splits a display that a grammar overloads by accident; its detector (`unaliasOverloadedDisplays`) never matches a display family a layer declared. This narrows what the detector matches; it is not a skip set or a decline.
   - The declared families, read from the layer's alias effects, are an input to enrich and to the completion check (§1.3), so a declared merge passes the fixpoint check.
   - Layer 1 is exempt, because it writes tree-sitter's own aliases. The exemption covers showing a member under a name the base has. It never covers replacing that name's rule.
-  - **A minted name.** An `alias` over structure and a `variant` each mint a rule, and a mint never replaces another rule:
-    - two entries of one layer that mint one name share the rule when their bodies are equal, and are `edit-site-conflict` when they differ;
-    - a name that a copy in the layer holds, or that the base has with another body, is `rule-name-taken`, in layer 1 too;
+  - **A minted name.** An `alias` over structure, a `variant`, a `field` over a text and a `groups:` entry each mint a rule, and a mint never replaces another rule, nor does another rule silently replace a mint:
+    - two `alias` or `variant` entries of one layer that mint one name share the rule when their bodies are equal, and are `edit-site-conflict` when they differ;
+    - a name that the layer authors in `rules:`, or that the base has, is shared when the bodies are equal and is `rule-name-taken` when they differ, in layer 1 too. The body compared is the one that rule has in this layer, with the layer's own edits;
+    - an `alias` or a `variant` that meets a copy of that name is `rule-name-taken`, whatever the body;
+    - a `field` text or a `groups:` entry that meets another mint or a copy of its name shares it when the bodies are equal, and is `rule-name-taken` when they differ;
+    - in each refusal the rule already there stays, also where a `groups:` entry meets it;
     - above layer 1, an `alias` that would mint a rule the base already has is `alias-target-invalid`, whatever the body, as the check above says.
   - Today this is `checkBindingPatches`, run on the bindings layer only.
 - **`variant`.**

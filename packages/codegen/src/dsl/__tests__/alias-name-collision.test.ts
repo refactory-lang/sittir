@@ -106,22 +106,74 @@ describe('an alias() mint that meets a rule it did not mint', () => {
 });
 
 describe('alias() mints of a name the layer authors in rules:', () => {
+	const ARMS = "src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq(';', $.a), $.c), ']')";
+	const AUTHORED = "_shared: ($) => seq('~', $.a), use: ($) => seq('u', $._shared)";
+	const SRC = "src: ($, previous) => edit(previous, { '1/0': alias('shared') })";
+	const taken = (ownerKind: string, path = '1/0') => expect.objectContaining({ ownerKind, details: expect.objectContaining({ rule: '_shared', to: 'shared', path }) });
+
 	it.each([
 		['over a lifted arm', "src: ($) => choice(seq($.a, ';', $.b), $.b), src2: ($) => choice(seq($.a, ':', $.b), $.c)", '0'],
 		['over a member that is no lift', "src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq(':', $.a), $.c), ']')", '1/0']
-	])('refuse the second of two different bodies %s, and the authored body stays', async (_case, rules, path) => {
-		const { rules: out, codes } = await evaluatedWith(rules, `rules: { _shared: ($) => seq('~', $.a) }, edits: { src: { '${path}': alias('shared') }, src2: { '${path}': alias('shared') } }`);
-		expect(codes('edit-site-conflict')).toEqual([expect.objectContaining({ ownerKind: 'src2', details: expect.objectContaining({ rule: '_shared' }) })]);
+	])('are each refused %s where the authored body is another one, which stays', async (_case, rules, path) => {
+		const { rules: out, codes } = await evaluatedWith(rules, `rules: { ${AUTHORED} }, edits: { src: { '${path}': alias('shared') }, src2: { '${path}': alias('shared') } }`);
+		expect(codes('rule-name-taken')).toEqual([taken('src', path), taken('src2', path)]);
+		expect(codes('edit-site-conflict')).toEqual([]);
 		expect(leavesOf(out._shared)).toEqual(['~', 'a']);
+		expect(JSON.stringify([out.src, out.src2])).not.toContain('"_shared"');
 	});
 
-	it('share it for equal bodies, and the authored body stays', async () => {
-		const { rules, codes } = await evaluatedWith(
-			"src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq(';', $.a), $.c), ']')",
-			"rules: { _shared: ($) => seq('~', $.a) }, edits: { src: { '1/0': alias('shared') }, src2: { '1/0': alias('shared') } }"
-		);
-		expect(codes('edit-site-conflict')).toEqual([]);
+	it.each([
+		['the authored rule first', `rules: { ${AUTHORED}, ${SRC} }`],
+		['the alias first', `rules: { ${SRC}, ${AUTHORED} }`]
+	])('are refused whichever the layer writes first, with %s', async (_order, config) => {
+		const { rules, codes } = await evaluatedWith(ARMS, config);
+		expect(codes('rule-name-taken')).toEqual([taken('src')]);
 		expect(leavesOf(rules._shared)).toEqual(['~', 'a']);
+	});
+
+	it.each([
+		['equal', "seq(';', $.a)"],
+		['equal but for a bare nested sequence', "seq(seq(';'), $.a)"]
+	])('share the authored rule where its body is %s', async (_case, body) => {
+		const { rules, codes } = await evaluatedWith(ARMS, `rules: { _shared: ($) => ${body} }, edits: { src: { '1/0': alias('shared') }, src2: { '1/0': alias('shared') } }`);
+		expect(codes('rule-name-taken')).toEqual([]);
+		expect(codes('edit-site-conflict')).toEqual([]);
+		expect(leavesOf(rules._shared)).toEqual([';', 'a']);
+		for (const rule of [rules.src, rules.src2]) expect(JSON.stringify(rule)).toContain('"_shared"');
+	});
+
+	it('are compared with the body an authored rule copies under its own name', async () => {
+		const { rules, codes } = await evaluatedWith(
+			`${ARMS}, _seed: ($) => seq($.a, '+', $.b)`,
+			"rules: { _shared: ($) => copy('_seed', { name: '_shared' }), src: ($, previous) => edit(previous, { '1/0': alias('shared') }) }"
+		);
+		expect(codes('rule-name-taken')).toEqual([taken('src')]);
+		expect(leavesOf(rules._shared)).toEqual(['a', '+', 'b']);
+	});
+
+	const INHERITED = `${ARMS}, use: ($) => seq('u', $._shared), _shared: ($) => seq(';', $.a)`;
+
+	it.each([
+		['the edit first', "_shared: { 0: '~' }, src: { '1/0': alias('shared') }"],
+		['the alias first', "src: { '1/0': alias('shared') }, _shared: { 0: '~' }"]
+	])('are compared with an inherited rule as the layer edits it, with %s', async (_order, edits) => {
+		const { rules, codes } = await evaluatedWith(INHERITED, `edits: { ${edits} }`);
+		expect(codes('rule-name-taken')).toEqual([taken('src')]);
+		expect(leavesOf(rules._shared)).toEqual(['~', 'a']);
+		expect(leavesOf(rules.src)).toEqual(['[', ';', 'a', 'b', ']']);
+	});
+
+	it('share an inherited rule that the layer edits into an equal body', async () => {
+		const { rules, codes } = await evaluatedWith(INHERITED.replace("_shared: ($) => seq(';', $.a)", "_shared: ($) => seq('~', $.a)"), "edits: { _shared: { 0: ';' }, src: { '1/0': alias('shared') } }");
+		expect(codes('rule-name-taken')).toEqual([]);
+		expect(leavesOf(rules._shared)).toEqual([';', 'a']);
+		expect(JSON.stringify(rules.src)).toContain('"_shared"');
+	});
+
+	it('are refused inside the authored rule itself, whose body is not known yet', async () => {
+		const { rules, codes } = await evaluatedWith(ARMS, "rules: { _shared: ($) => edit(seq('<', choice(seq(';', $.a), $.b), '>'), { '1/0': alias('shared') }), src: ($) => seq('[', $._shared, ']') }");
+		expect(codes('rule-name-taken')).toEqual([taken('_shared')]);
+		expect(leavesOf(rules._shared)).toEqual(['<', ';', 'a', 'b', '>']);
 	});
 });
 
@@ -137,6 +189,16 @@ describe('a variant() mint that meets a rule it did not mint', () => {
 		const { rules, codes } = await evaluatedWith(SEEDED, config);
 		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: refusedOwner })]);
 		expect(leavesOf(rules.src_v)).toEqual(kept);
+	});
+
+	it.each([
+		['is rule-name-taken where the body differs', "seq('~', $.a)", 1, ['~', 'a'], false],
+		['shares the rule where the body is equal', "seq(';', field('a', $.a))", 0, [';', 'a'], true]
+	])('%s from the one the layer authors under that name', async (_case, body, refusals, kept, shared) => {
+		const { rules, codes } = await evaluatedWith("src: ($) => choice(seq(';', $.a), $.b), host: ($) => $.src", `rules: { src_v: ($) => ${body} }, edits: { src: { 0: variant('v') } }`);
+		expect(codes('rule-name-taken')).toEqual(refusals === 0 ? [] : [expect.objectContaining({ ownerKind: 'src', details: expect.objectContaining({ rule: 'src_v', path: '0' }) })]);
+		expect(leavesOf(rules.src_v)).toEqual(kept);
+		expect(leavesOf(rules.src).includes('src_v')).toBe(shared);
 	});
 
 	it('refuses a whole sibling hoist as a diagnostic, and rolls back the variants it had minted', async () => {

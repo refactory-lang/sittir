@@ -2023,7 +2023,7 @@ The options key under which addresses are labelled. Its keys are addresses whose
 
 The rule name a `groups:` declaration is registered under: `_<key>`. The key is a visible kind name
 (`declaredPatterns` refuses a hidden one) and becomes the alias display over that hidden rule.
-`applyWirePatternReplacement`, `assertNoDeclaredGroupPatches` and `unmatchedGroupPatterns` read this one naming rule.
+`applyWirePatternReplacement`, `refuseTakenGroups`, `assertNoDeclaredGroupPatches` and `unmatchedGroupPatterns` read this one naming rule.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::assertNoDeclaredGroupPatches`
 
@@ -2139,7 +2139,7 @@ Evaluates a rule's own layer function once: its `rules:` callback, or the base p
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireMintKeyword`
 
-Mints the hidden keyword rule for a field over a text in the active context and returns its name, or nothing outside a context. The rule is minted under its spelled name (`keyword-names.ts::spelledKeywordRuleName`), recorded in `WireContext.keywordMints` with its field, and added to the synthetic inline list unless the author declared a rule of that name. The same text again reuses the rule. A spelled name another body holds, other than a base blank, is an error. Once every rule of the layer has run, a field minted over one text takes the bare name instead (`keyword-names.ts::resolveKeywordNames`).
+Mints the hidden keyword rule for a field over a text in the active context and returns its name, or nothing outside a context. The rule is minted under its spelled name (`keyword-names.ts::spelledKeywordRuleName`), recorded in `WireContext.keywordMints` with its field, and added to the synthetic inline list unless the author declared a rule of that name. The same text again reuses the rule. A spelled name that holds another body (`heldRuleOf`: a rule the layer authors, one the base has, a blank one included, or another deposit) is refused as `rule-name-taken`, a `VerbRefusal` whose details name the rule, the field and the text; a rule with an equal body is shared. An entry's refusal is recorded at its site and an inline field's by `primitives/field.ts::keywordSymbolOrRefusal`. Once every rule of the layer has run, a field minted over one text takes the bare name instead (`keyword-names.ts::resolveKeywordNames`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::memoizeLayerRules`
 
@@ -2473,22 +2473,19 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRegisterMintedRule`
 
-Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It is the one place that decides whether a minted name may be registered. A mint is an alias's when its `shown` name differs from the rule's name.
-
-**A name not yet minted in this layer** goes through these steps in order:
+Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It is the one place that decides whether such a name may be registered. A mint is an alias's when its `shown` name differs from the rule's name. The steps run in this order:
 
 1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs first, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
-2. **A rule the mint did not make.** A name the layer already holds as a deposit, such as a named copy, is refused as `rule-name-taken`, for an alias and a variant alike. So is a name the base already has (`WireContext::baseRuleBodies`) when the base's body differs from the mint's: depositing the mint would replace the base's rule, and every other rule that refers to that name would parse the arm's text. A base rule with an equal body is shared, and nothing is deposited. A name this layer's `rules:` authors (`WireContext::authoredRuleNames`) is exempt: its authored body stays, nothing is deposited over it, and a body the entry proposes differently is dropped without a diagnostic. Four authored rules rely on that: typescript's `ambient_declaration_global` and `ambient_declaration_module`, python's `except_clause_exception_as` and rust's `_range_expression_unbounded`.
-3. **The stamp.** The name is stamped with the site minting it (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and, unless `rules:` authors it, the body is deposited. An authored name is stamped too, so the proposals of two sites are still compared.
+2. **A rule of that name in the grammar** (`namedRuleOf`): one this layer's `rules:` authors, or one the base has. Every mint of the name is compared with it (`holdsBody`), and nothing is ever deposited over it. An equal body is shared: the site references the rule, which takes on no records from the mint. A different body is refused as `rule-name-taken`. Were the mint deposited, every other rule that refers to the name would parse the arm's text; were the grammar's rule kept without a refusal, the arm would parse that rule's text.
+3. **A deposit no entry minted.** A name the layer holds as a deposit without a stamp in `WireContext::mintedRules`, such as a named copy, is refused as `rule-name-taken`, for an alias and a variant alike, whatever the body.
+4. **The first mint of the name** is stamped with its site (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and its body is deposited.
+5. **A name minted again in the layer** is compared with the first mint:
+   - **A different body is refused as `edit-site-conflict`**, naming both sites in the message and in `details.sites`.
+   - **An equal body is shared:** one name over one body is one kind, which is what an alias means. The rule keeps the deposit it already has, and gains the second body's empty-choice records that it lacks, each on the kept node at the same spliced position, or on the nearest enclosing node that matches where the kept rule has no such position (`dsl/rule-patterns.ts::splicedCounterparts`, `annotations.ts::withEmptyChoicesWithin`), so each site's empty choices are reported where the rule holds them and none is lost. An empty `choice()` of the second body adds nothing: the bodies are equal only if the kept rule holds an empty choice at the same position, and that one is reported.
 
-**A name minted again in the layer** compares bodies with `rulesEqual` after `dsl/rule-patterns.ts::withBareSequencesSpliced`:
+Each refusal is a `VerbRefusal` that the entry machinery records as a diagnostic, and the refused entry is dropped, so the rule already there keeps its body and its references.
 
-- **A different body throws `edit-site-conflict`** (`VerbRefusal`), naming both sites in the message and in `details.sites`, whether or not `rules:` authors the name.
-- **An equal body is shared:** one name over one body is one kind, which is what an alias means. An authored name stays as authored and a base rule stays the base's; neither takes on records from a mint. Otherwise the rule keeps the deposit it already has, and gains the second body's empty-choice records that it lacks, each on the kept node at the same spliced position, or on the nearest enclosing node that matches where the kept rule has no such position (`dsl/rule-patterns.ts::splicedCounterparts`, `annotations.ts::withEmptyChoicesWithin`), so each site's empty choices are reported where the rule holds them and none is lost. An empty `choice()` of the second body adds nothing: the bodies are equal only if the kept rule holds an empty choice at the same position, and that one is reported.
-
-Each refusal is recorded by the entry machinery as a diagnostic, and the refused entry is dropped, so the rule already there keeps its body and its references. Without these checks, a second `alias()` of one name replaced the first rule's body without any diagnostic, and the first site parsed the second site's text.
-
-Every rule an edit entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice, each under its own authored patch site, each hoist one refusable entry through `transform.ts::refusedAtSites`). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for a variant the steps that apply are the deposit check and the authored exemption.
+Every rule an alias or a variant entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice, each under its own authored patch site, each hoist one refusable entry through `transform.ts::refusedAtSites`). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so a variant reaches steps 2 to 4 only.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::MintedRule`
 
@@ -2513,6 +2510,26 @@ One relabel a patch site made: the field's first name (`from`) and the name it c
 ### `packages/codegen/src/dsl/wire/wire.ts::continuedRenames`
 
 A site's relabels after one more relabels field `from` as `to`. A relabel whose `to` is `from` produced the field being renamed, so it carries on with its first name and the new `to`. Where none did, `from` itself is the first name. `left` to `intermediate`, then to `bounded`, gives `left` to `bounded`. The one rule for both places a site's renames continue: `wireRecordRenamedField`, within a layer, and `layer-record.ts::continuedSite`, across layers. It matches names only, so a field replaced between two relabels and then renamed under the same name joins the first name. The relabels it reads have no record of field identity to tell them apart.
+
+### `packages/codegen/src/dsl/wire/wire.ts::namedRuleOf`
+
+The rule the grammar already has under a name: one this layer's `rules:` authors or one the base has, with the body it has in this layer (`sourceBodyOf`, after `evaluateLayerRule` has run its layer function), so an edit the layer makes to that rule counts. It gives nothing for a name neither has. A rule whose layer function is still running has no body yet and is given with none, which no mint equals (`holdsBody`): a rule that mints its own name would refer to itself.
+
+### `packages/codegen/src/dsl/wire/wire.ts::heldRuleOf`
+
+What a name holds before a keyword or a `groups:` mint takes it: the grammar's own rule (`namedRuleOf`), or else the layer's deposit under that name, which is another mint or a copy. Nothing when the name is free.
+
+### `packages/codegen/src/dsl/wire/wire.ts::holdsBody`
+
+Whether a held rule's body is the one a mint would register: `rulesEqual` over both, each after `dsl/rule-patterns.ts::withBareSequencesSpliced`, with a body written as a bare string or expression read as its rule (`ruleOf`). It is the one test of a mint's body for all four mints: `alias`, `variant`, a field's text and `groups:`. A rule with no body yet holds none.
+
+### `packages/codegen/src/dsl/wire/wire.ts::refuseTakenGroups`
+
+Refuses each `groups:` entry whose rule `_<key>` the grammar, another mint or a copy already holds with a different body (`heldRuleOf`, `holdsBody`), as `rule-name-taken` with the key as its `ownerKind`. The rule already there stays: its body is put back over the group's. It is one of the whole-grammar operations the externals callback runs once, after every rule has a body, so the answer does not depend on where the layer writes the group, and an entry is reported once although the patterns are injected twice. An equal body is shared.
+
+### `packages/codegen/src/dsl/wire/wire.ts::HeldRule`
+
+A rule that already has the name a mint wants, with its body. The body is undefined while the rule's own layer function is running, which is not the same as the name being free (`namedRuleOf` gives nothing then).
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

@@ -751,9 +751,9 @@ Each lowering still registers the rule it mints from the copy's body.
  * Re-home an enrich lift under a patch-chosen name.
  *
  * @remarks
- * The lift's body is deposited under `ruleName` unless `rules:` already
- * authors a rule of that name — an authored body wins, and the arm's own
- * body is not used (wireRegisterMintedRule). The name is recorded
+ * The lift's body is deposited under `ruleName`, unless the grammar already
+ * has a rule of that name with an equal body, which is shared; one with
+ * another body is refused (wireRegisterMintedRule). The name is recorded
  * on the lift (wireRenameLift), so every other reference follows.
  * A variant passes the same name for rule and node and gets a plain
  * symbol back; an alias() placeholder passes a hidden rule name and gets
@@ -767,7 +767,7 @@ A lift deposited under the patch-chosen name is stamped `annotations.hoisted`
 on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertype`):
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
-the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; a mint onto a rule the layer already holds as a deposit is refused (`rule-name-taken`); an authored body of that name is left as authored; and a second mint of the same `ruleName` from a different body is refused (`edit-site-conflict`), the authored case included.
+the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; a mint onto a rule that `rules:` authors or the base has is refused when the bodies differ, and one onto a copy the layer holds always (`rule-name-taken`); and a second mint of the same `ruleName` from a different body is refused (`edit-site-conflict`).
 
 Inside a copy (`GroupLift.copy`) the name is not recorded on the lift. The source shares the lift, so recording the name would make the source's reference follow it. The rule is still registered under `ruleName` from the copy's body, and the copy references it.
 
@@ -997,7 +997,7 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  */
 ```
 
-Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses a mint that collides with a rule already there (`edit-site-conflict`, `rule-name-taken`, and for an alias `alias-target-invalid`) and leaves a body `rules:` authors as authored.
+Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses a mint that collides with a rule already there, one `rules:` authors included (`edit-site-conflict`, `rule-name-taken`, and for an alias `alias-target-invalid`).
 
 The carved core carries the empty choices the carve erases (`factorOutEmptiness`) as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), relative to the member it was carved from, so the empty-choice diagnostic names them under the minted rule though the final rules no longer hold them.
 

@@ -38,7 +38,7 @@ import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName }
 import { divergeSharedLifts } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
-import { aliasOf, isBlank, isComplexBody, isEmptyChoice, onlyAliasedSymbols, rulesEqual, splicedCounterparts, withBareSequencesSpliced, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { aliasOf, isBlank, isComplexBody, isEmptyChoice, onlyAliasedSymbols, rulesEqual, splicedCounterparts, withBareSequencesSpliced, precedenceEntryOf, ruleOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
@@ -304,9 +304,9 @@ export function wireMintKeyword(fieldName: string, text: string, body: RuntimeRu
 	if (!context) return undefined;
 	const name = spelledKeywordRuleName(fieldName, text);
 	const content = withoutLabel(body) as RuntimeRule;
-	const held = context.deposits.get(name) ?? context.baseRuleBodies[name];
-	if (held !== undefined && !isBlank(held) && !rulesEqual(held, content)) {
-		throw new Error(`field('${fieldName}', ${JSON.stringify(text)}): '${name}' already holds another body`);
+	const held = heldRuleOf(context, name);
+	if (held !== undefined && !holdsBody(held, content)) {
+		throw new VerbRefusal('rule-name-taken', `field '${fieldName}' mints '${name}' for ${JSON.stringify(text)}, which already holds another body`, { rule: name, field: fieldName, text });
 	}
 	context.deposits.set(name, content);
 	context.keywordMints.set(name, fieldName);
@@ -318,28 +318,26 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 	const context = currentContext;
 	if (context === null) throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
 	const site = { kind: context.currentRuleKind ?? '', path: context.activeEntryPath ?? '' };
+	const alias = shown !== name;
+	const issue = alias ? wireAliasTargetIssue(name) : undefined;
+	if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
 	const earlier = context.mintedRules.get(name);
-	const authored = context.authoredRuleNames.has(name);
-	const inherited = !authored && Object.hasOwn(context.baseRuleBodies, name) ? context.baseRuleBodies[name] : undefined;
-	const differs = (held: RuntimeRule): boolean => !rulesEqual(withBareSequencesSpliced(held), withBareSequencesSpliced(body));
+	const named = namedRuleOf(context, name);
+	if (named === undefined ? earlier === undefined && context.deposits.has(name) : !holdsBody(named, body)) {
+		throw new VerbRefusal('rule-name-taken', `${alias ? `alias '${shown}' mints` : 'a variant mints'} '${name}', which the grammar already names`, { rule: name, to: shown });
+	}
+	if (named !== undefined) return;
 	if (earlier === undefined) {
-		const alias = shown !== name;
-		const issue = alias ? wireAliasTargetIssue(name) : undefined;
-		if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
-		if (!authored && (context.deposits.has(name) || (inherited !== undefined && differs(inherited)))) {
-			throw new VerbRefusal('rule-name-taken', `${alias ? `alias '${shown}' mints` : 'a variant mints'} '${name}', which the grammar already names`, { rule: name, to: shown });
-		}
 		context.mintedRules.set(name, { ...site, body });
-		if (!authored && inherited === undefined) wireRegisterSyntheticRule(name, body);
+		wireRegisterSyntheticRule(name, body);
 		return;
 	}
-	if (differs(earlier.body)) {
+	if (!holdsBody(earlier, body)) {
 		throw new VerbRefusal('edit-site-conflict', `'${earlier.kind}' at '${earlier.path}' and '${site.kind}' at '${site.path}' mint '${name}' two ways`, {
 			rule: name,
 			sites: [{ kind: earlier.kind, path: earlier.path }, site]
 		});
 	}
-	if (authored || inherited !== undefined) return;
 	const kept = context.deposits.get(name) ?? earlier.body;
 	const held = emptyChoicesWithin(kept);
 	const added = new Map<object, string[]>();
@@ -715,6 +713,26 @@ function memoizeLayerRules(rules: Record<string, RuleFn>, context: WireContext):
 			return evaluateLayerRule(context, name, $, previous);
 		} as RuleFn;
 	}
+}
+
+interface HeldRule {
+	readonly body: unknown;
+}
+
+function namedRuleOf(context: WireContext, name: string, $: unknown = context.currentDollar): HeldRule | undefined {
+	if (!context.authoredRuleNames.has(name) && !Object.hasOwn(context.baseRuleBodies, name)) return undefined;
+	const running = !context.layerBodies.has(name) && !context.pendingRules.has(name);
+	if (!running) evaluateLayerRule(context, name, $, context.baseRuleBodies[name]);
+	return { body: running ? undefined : sourceBodyOf(context, name) };
+}
+
+function heldRuleOf(context: WireContext, name: string, $?: unknown): HeldRule | undefined {
+	const deposit = context.deposits.get(name);
+	return namedRuleOf(context, name, $) ?? (deposit === undefined ? undefined : { body: deposit });
+}
+
+function holdsBody({ body }: HeldRule, minted: RuntimeRule): boolean {
+	return body !== undefined && rulesEqual(withBareSequencesSpliced(ruleOf(body)), withBareSequencesSpliced(minted));
 }
 
 function evaluateLayerRule(context: WireContext, name: string, $: unknown, previous: unknown): unknown {
@@ -1405,7 +1423,8 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 			}),
 		(bodies) => resolveLiftNames(bodies, context.liftNames, getEnrichMints(base), context.evaluatedExternals),
 		(bodies) => resolveKeywordNames(bodies, context),
-		(bodies) => refuseFoldedDisplays(bodies, context)
+		(bodies) => refuseFoldedDisplays(bodies, context),
+		(bodies, symbols) => refuseTakenGroups(bodies, declared.patterns, { grammar: cfg.name, context, symbols })
 	]);
 	returnEvaluatedBodies(outRules, context);
 
@@ -1534,7 +1553,7 @@ function evaluatingExternals(
 	rules: Readonly<Record<string, RuleFn>>,
 	ctx: WireEntryCtx,
 	settleVisibility: (externals: ReadonlySet<string>) => void,
-	operations: readonly ((bodies: Map<string, unknown>) => void)[]
+	operations: readonly ((bodies: Map<string, unknown>, symbols: unknown) => void)[]
 ): DollarFn<unknown> {
 	const { context } = ctx;
 	const user = cfg.externals as DollarFn<unknown> | undefined;
@@ -1558,7 +1577,7 @@ function evaluatingExternals(
 			}
 		}
 		for (const [name, body] of context.deposits) if (!bodies.has(name) && !Object.hasOwn(context.baseRuleBodies, name)) bodies.set(name, body);
-		for (const operation of operations) operation(bodies);
+		for (const operation of operations) operation(bodies, symbols);
 		context.evaluatedBodies = bodies;
 		return value;
 	};
@@ -1963,6 +1982,25 @@ function assertNoSpacingAddressPatches(edits: EditsConfig, rules: ReadonlySet<st
 
 function declaredGroupMintName(key: string): string {
 	return `_${key}`;
+}
+
+function refuseTakenGroups(
+	bodies: Map<string, unknown>,
+	patterns: readonly DeclaredPattern[],
+	{ grammar, context, symbols }: { readonly grammar: string; readonly context: WireContext; readonly symbols: unknown }
+): void {
+	for (const { key, body } of patterns) {
+		const name = declaredGroupMintName(key);
+		const held = heldRuleOf(context, name, symbols);
+		if (held === undefined || holdsBody(held, body)) continue;
+		recordRefusal(context, grammar, {
+			code: 'rule-name-taken',
+			ownerKind: key,
+			message: `groups: '${key}' mints '${name}', which already holds another body`,
+			details: { rule: name, to: key }
+		});
+		bodies.set(name, held.body);
+	}
 }
 
 function assertNoDeclaredGroupPatches(edits: EditsConfig, groups: GroupsConfig | undefined): void {

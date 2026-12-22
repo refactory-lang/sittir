@@ -285,7 +285,7 @@ describe("a minted rule is ranked by its own owner's precedences and no other's"
 			const grammar = await layered(
 				dir,
 				"module.exports = grammar({ name: 'demo', precedences: ($) => [[$.left, $.word]], rules: { source: ($) => repeat(choice($.left, $._holder)), left: ($) => seq('<', repeat(seq($.word, '=', $.word, optional(seq(':', $.word)))), '>'), _holder: ($) => seq('#', $.word), word: () => /[a-z]+/ } });\n",
-				"edits: { left: { '1/0/3/0': alias('pair') }, _left_optional1: { '.': alias('neg') } }, rules: { _holder: () => copy('_left_optional1'), _pair: ($) => $._neg }"
+				"edits: { left: { '1/0/3/0': alias('pair') }, _left_optional1: { '.': alias('neg') }, _pair: { '.': alias('neg') } }, rules: { _holder: () => copy('_left_optional1') }"
 			);
 			expect(grammar.owners('precedence-mint-shared-by-owners')).toEqual([
 				'left',
