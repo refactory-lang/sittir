@@ -42,6 +42,7 @@ export interface ReadEntry {
 	readonly absent: readonly string[];
 	readonly present: readonly string[];
 	readonly children: readonly ChildTest[];
+	readonly guards?: ReadGuards;
 	readonly template: TemplateFact | undefined;
 	readonly slots: readonly SlotRoute[];
 	readonly value?: SlotRoute;
@@ -51,6 +52,17 @@ export interface ReadEntry {
 	readonly inherited?: true;
 	readonly splitCopy?: string;
 	readonly empty?: true;
+}
+
+export interface ReadGuards {
+	readonly predicates: readonly PredicateFact[];
+	readonly children: readonly ChildTest[];
+}
+
+export function guardedOf<E extends { readonly claim?: { readonly predicates: readonly PredicateFact[] }; readonly children: readonly ChildTest[]; readonly guards?: ReadGuards }>(entry: E): E {
+	const { guards, claim } = entry;
+	if (guards === undefined || claim === undefined) return entry;
+	return { ...entry, guards: undefined, claim: { ...claim, predicates: [...claim.predicates, ...guards.predicates] }, children: [...entry.children, ...guards.children] };
 }
 
 export type SlotRoute = (
@@ -338,7 +350,7 @@ export function layoutDefaultsOf(input: GrammarInput, readEntries: ReadonlyMap<s
 }
 
 const untested = (entry: ReadEntry): boolean =>
-	entry.pins.length === 0 && entry.present.length === 0 && entry.children.length === 0 && entry.claim.predicates.length === 0 && entry.separated !== true;
+	entry.pins.length === 0 && entry.present.length === 0 && entry.children.length === 0 && entry.claim.predicates.length === 0 && entry.separated !== true && entry.guards === undefined;
 
 function containerOf(input: GrammarInput, node: ModelNode): ContainerUnwrap | undefined {
 	const containers = declaredContainersOf(input, node);
@@ -640,6 +652,7 @@ const inheritedClaims = (entry: { readonly vocab: string }, entries: readonly { 
 	new Set(entries.filter((other) => atOrUnder(entry.vocab, other.vocab)).map((other) => other.index));
 
 const unconditional = (entry: ReadEntry): boolean =>
+	entry.guards === undefined &&
 	entry.claim.toplevel &&
 	entry.claim.within.length === 0 &&
 	entry.claim.predicates.length === 0 &&
@@ -676,7 +689,8 @@ function guardedByBase(input: GrammarInput, kind: string, entries: readonly Read
 		);
 		if (added.length === 0) return entry;
 		const claim = { ...entry.claim, predicates: [...entry.claim.predicates, ...added] };
-		return { ...entry, claim, children: [...claimChildTests(input.model, kind, claim), ...elementExclusionsOf(input, kind, claim)] };
+		const held = new Set(entry.children.map((child) => JSON.stringify(child)));
+		return { ...entry, guards: { predicates: added, children: claimChildTests(input.model, kind, claim).filter((child) => !held.has(JSON.stringify(child))) } };
 	});
 }
 
@@ -693,12 +707,14 @@ const declaredBy =
 	(path, slot) =>
 		vocabulary.kinds.has(path) && vocabulary.slots(path).has(slot);
 
-const testCount = ({ claim }: ReadEntry): number =>
+const testCount = (entry: ReadEntry): number => claimTests(guardedOf(entry).claim);
+
+const claimTests = (claim: ClaimFact): number =>
 	Object.keys(claim.fieldLiterals).length + claim.tokens.length + claim.children.length + claim.predicates.length + claim.within.length;
 
 const specificity = (entry: ReadEntry): number => {
 	const placed = entry.claim.within.length > 0;
-	const predicated = entry.claim.predicates.length > 0;
+	const predicated = guardedOf(entry).claim.predicates.length > 0;
 	const literal = entry.pins.length > 0 || entry.claim.tokens.length > 0 || entry.children.length > 0;
 	return placed && predicated ? 0 : predicated ? 1 : placed ? 2 : literal ? 3 : 4;
 };
@@ -854,15 +870,17 @@ const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${ste
 
 export function guaranteedBy(
 	model: SlotModel,
-	entry: {
+	given: {
 		readonly kind: string;
 		readonly children: readonly ChildTest[];
 		readonly pins?: readonly Pin[];
 		readonly absent?: readonly string[];
 		readonly present?: readonly string[];
 		readonly claim?: { readonly predicates: readonly PredicateFact[] };
+		readonly guards?: ReadGuards;
 	}
 ): Guaranteed {
+	const entry = guardedOf(given);
 	const one = new Map<string, Set<string>>();
 	const many = new Set<string>();
 	const reach = (down: readonly SlotSelector[], holder: string, path: readonly SlotStep[], i: number, visit: (key: string, selector: SlotSelector, final: boolean) => void): void => {
@@ -1499,7 +1517,8 @@ export interface TestedFacts {
 
 const comparesCaptures = (entry: ReadEntry, predicate: PredicateFact): boolean => entry.claim.within.length > 0 && predicate.arguments.some((argument) => 'capture' in argument);
 
-export function testedFactsOf(entry: ReadEntry): TestedFacts {
+export function testedFactsOf(own: ReadEntry): TestedFacts {
+	const entry = guardedOf(own);
 	const decided = entry.decided === true;
 	return {
 		pins: entry.pins,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
-import { guaranteedBy, writesText } from '../routes.ts';
+import { type ReadEntry, guardedOf, guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
@@ -737,14 +737,14 @@ describe('guaranteedBy', () => {
 		};
 		return resolveRoutes(input).readEntries.get('method') ?? [];
 	};
-	const selfTests = (entry: { readonly claim: { readonly predicates: readonly { readonly operator: string; readonly capture: string | null }[] } }) =>
-		entry.claim.predicates.filter((predicate) => predicate.operator === 'eq' && predicate.capture === '_self').length;
+	const selfTests = (entry: ReadEntry) => guardedOf(entry).claim.predicates.filter((predicate) => predicate.operator === 'eq' && predicate.capture === '_self').length;
 
 	it('gives a refinement that inherits the rest route the test that guards it', async () => {
 		const entries = await receiverEntries('((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))');
 		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.private')!;
 		expect(refined.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
 		expect(selfTests(refined)).toBe(1);
+		expect(refined.claim.predicates.map((predicate) => predicate.operator)).toEqual(['match']);
 	});
 
 	it('gives a refinement that captures the slot itself its own route and no inherited test', async () => {

@@ -30,7 +30,7 @@ import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-se
 import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -1187,7 +1187,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return text === undefined ? [] : [{ spelled: route.name, value: text, ...(route.list === true ? { list: true as const } : {}) }];
 		});
 		const tested = new Set<string>();
-		const spelledPaths = entry.claim.predicates.flatMap((predicate) => {
+		const guarded = guardedOf(entry);
+		const spelledPaths = guarded.claim.predicates.flatMap((predicate) => {
 			const [value, ...more] = predicate.arguments;
 			if (predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
 			const path = held(kind, predicate.subject ?? { up: 0, down: [] });
@@ -1200,7 +1201,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				const placed = path === undefined ? undefined : placedText(path, pin.text);
 				return placed === undefined ? [] : [placed];
 			}),
-			...entry.children.flatMap((child) => {
+			...guarded.children.flatMap((child) => {
 				const path = held(kind, child.subject);
 				if (path === undefined) return [];
 				if ('text' in child) return placedText(path, child.text) ?? [];
@@ -1213,7 +1214,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				}
 				return [];
 			}),
-			...entry.claim.predicates.flatMap((predicate) => {
+			...guarded.claim.predicates.flatMap((predicate) => {
 				const [value, ...more] = predicate.arguments;
 				if (predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
 				const site = predicate.subject ?? { up: 0, down: [] };
