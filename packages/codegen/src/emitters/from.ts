@@ -1,8 +1,9 @@
+import { printItem, type DeclaredItem } from './type-items.ts';
 import type { ConstantItem, TypesEmitInput, TypesItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import type { ValueExpression } from './inputs/value-expression.ts';
-import { arrayValue, arrowValue, callValue, dottedValue, valueOfKindType, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, parenthesizedType, predefinedType, printTypeExpression, readonlyType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
+import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
+import { arrayType, functionType, genericType, parenthesizedType, predefinedType, indexedObjectType, propertyName, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -180,15 +181,21 @@ function emitFromFieldInputType(lines: string[]): void {
 function emitFromMapDeclaration(
 	lines: string[],
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	marks: TableMarks
 ): void {
 	const rows = [...nodeMap.nodes].flatMap(([kind, node]) =>
 		classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' && node.fromFunctionName && hasCatalogEntry(kindEntries, kind)
 			? [[asciiJson(kind), node.fromFunctionName] as const]
 			: []
 	);
-	lines.push('export interface _FromMap {', ...rows.map(([key, fn]) => `  readonly ${key}: typeof ${fn};`), '}');
-	lines.push('export const _fromMap: _FromMap = {', ...rows.map(([key, fn]) => `  ${key}: ${fn},`), '};');
+	const names = rows.map(([key, fn]) => ({ kind: JSON.parse(key) as string, fn }));
+	lines.push(
+		marks.mark([
+			{ kind: 'interface', name: '_FromMap', exported: true, members: names.map(({ kind, fn }) => ({ name: propertyName(kind), readonly: true, type: typeofType(fn) })) },
+			{ kind: 'constant', name: '_fromMap', exported: true, type: typeIdentifier('_FromMap'), value: objectValue(names.map(({ kind, fn }) => ({ key: kind, value: nameValue(fn) })), false) }
+		])
+	);
 	lines.push('');
 	const optioned = rows.flatMap(([key, fn]) => {
 		const form = coercerOptionsForm(JSON.parse(key) as string, nodeMap, kindEntries);
@@ -205,14 +212,16 @@ function emitFromMapDeclaration(
 		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(node, nodeMap) === 'config';
 		return [[asciiJson(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, spellingKeysOf(nodeStorage)] as const];
 	});
-	lines.push(
-		'const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {',
-		...optioned.map(([key, fn, form]) =>
-			form === 'leading'
-				? `  ${key}: (rest, options) => ${fn}(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[])),`
-				: `  ${key}: (rest, options) => ${fn}(rest as never, options as never),`
-		),
-		...builtOptioned.flatMap(([key, factory, valueKey, keys]) => {
+	const optionedRows: ObjectValueMember[] = [
+		...optioned.map(([key, fn, form]) => ({
+			key: JSON.parse(key) as string,
+			value: verbatimValue(
+				form === 'leading'
+					? `(rest, options) => ${fn}(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[]))`
+					: `(rest, options) => ${fn}(rest as never, options as never)`
+			)
+		})),
+		...builtOptioned.map(([key, factory, valueKey, keys]) => {
 			const kind = JSON.parse(key) as string;
 			const value =
 				valueKey === 'config'
@@ -220,27 +229,36 @@ function emitFromMapDeclaration(
 					: valueKey === undefined
 						? 'undefined as never'
 						: `(typeof rest === 'object' && rest !== null ? (rest as Record<string, unknown>)[${asciiJson(valueKey)}] : rest) as never`;
-			return [
-				`  ${key}: (rest, options) => {`,
-				'    let _options: object | undefined = options;',
-				...ownOptionReads(kind, keys, 'rest', '_options', '  '),
-				`    return ${factory}(${value}, _options as never);`,
-				'  },'
-			];
-		}),
-		'};'
-	);
+			const body = ['let _options: object | undefined = options;', ...ownOptionReads(kind, keys, 'rest', '_options', '  '), `return ${factory}(${value}, _options as never);`];
+			return { key: kind, value: verbatimValue(`(rest, options) => {\n${body.join('\n')}\n}`) };
+		})
+	];
+	const bare = (value: ValueExpression) => callValue(dottedValue('Object', 'assign'), callValue(dottedValue('Object', 'create'), nullValue), value);
+	const slotKeys = [...rows.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
+		const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
+		const keys = [...new Set([...configKeysOf(node), ...spellingKeysOf(storageNodeOf(node) as never)])];
+		return keys.length === 0 ? [] : [{ key: JSON.parse(key) as string, value: stringList(keys) }];
+	});
+	const restFunction = verbatimType('(rest: unknown, options: object) => unknown');
+	const optionedType = indexedObjectType({ name: 'kind', indexType: predefinedType('string'), type: restFunction, readonly: true });
 	lines.push(
-		'export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } = Object.assign(Object.create(null), _fromOptionedRows);'
-	);
-	lines.push(
-		'export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {',
-		...[...rows.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
-			const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
-			const keys = [...new Set([...configKeysOf(node), ...spellingKeysOf(storageNodeOf(node) as never)])];
-			return keys.length === 0 ? [] : [`  ${key}: ${asciiJson(keys)},`];
-		}),
-		'});'
+		marks.mark([
+			{ kind: 'constant', name: '_fromOptionedRows', exported: false, type: optionedType, value: objectValue(optionedRows, false) },
+			{
+				kind: 'constant',
+				name: '_fromOptioned',
+				exported: true,
+				type: indexedType(unionType([parenthesizedType(restFunction), predefinedType('undefined')])),
+				value: bare(nameValue('_fromOptionedRows'))
+			},
+			{
+				kind: 'constant',
+				name: '_slotKeys',
+				exported: true,
+				type: indexedType(unionType([KIND_LIST_TYPE, predefinedType('undefined')])),
+				value: bare(objectValue(slotKeys, false))
+			}
+		])
 	);
 	lines.push('');
 }
@@ -271,7 +289,7 @@ const KIND_SET_TYPE = genericType('ReadonlySet', predefinedType('string'));
 
 const stringSet = (texts: readonly string[]) => newValue(nameValue('Set'), stringList(texts));
 
-const indexedType = (value: TypeExpression) => verbatimType(`{ readonly [kind: string]: ${printTypeExpression(value)} }`);
+const indexedType = (value: TypeExpression) => indexedObjectType({ name: 'kind', indexType: predefinedType('string'), type: value, readonly: true });
 
 const recordType = (keyType: 'string' | 'number', valueType: TypeExpression) => genericType('Record', predefinedType(keyType), unionType([valueType, predefinedType('undefined')]));
 
@@ -285,9 +303,13 @@ const constantTable = (name: string, type: TypeExpression, value: ValueExpressio
 });
 
 class TableMarks {
-	readonly #groups: (readonly ConstantItem[])[] = [];
+	readonly #groups: (readonly DeclaredItem[])[] = [];
 
-	mark(group: readonly ConstantItem[]): string {
+	printed(): string[] {
+		return this.#groups.flatMap((group) => group.map(printItem));
+	}
+
+	mark(group: readonly DeclaredItem[]): string {
 		return `\u0000${this.#groups.push(group) - 1}`;
 	}
 
@@ -1262,7 +1284,7 @@ function keywordPresenceResolverCall(
 }
 
 interface LeafRegistry {
-	readonly entries: readonly string[];
+	readonly entries: readonly ObjectValueMember[];
 	readonly textChecks: readonly TextKindCheck[];
 }
 
@@ -1270,22 +1292,18 @@ export function leafTextChecks(nodeMap: NodeMap, kindEntries: readonly KindEnumE
 	return buildLeafRegistryEntries(nodeMap, kindEntries).textChecks;
 }
 
-function wordEntryOf(node: AssembledNode, nodeMap: NodeMap): string {
-	const maker = wordMakerOf(node, nodeMap);
-	return maker === undefined ? '' : `, word: F.${maker}`;
-}
-
 function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): LeafRegistry {
-	const registryEntries: string[] = [];
+	const registryEntries: ObjectValueMember[] = [];
+	const row = (kind: string, members: readonly (readonly [string, ValueExpression])[]) => registryEntries.push({ key: kind, value: objectValue(members.map(([key, value]) => ({ key, value })), false) });
 	for (const entry of builtFromText(nodeMap, kindEntries)) {
 		const { kind, node } = entry;
-		const factory = `F.${node.rawFactoryName}`;
+		const factory = dottedValue('F', node.rawFactoryName!);
 		switch (entry.form) {
 			case 'fixed':
-				registryEntries.push(`  ${asciiJson(kind)}: { values: [${asciiJson(storageNodeOf(entry.node).text)}], factory: () => ${factory} },`);
+				row(kind, [['values', stringList([storageNodeOf(entry.node).text!])], ['factory', arrowValue([], factory)]]);
 				break;
 			case 'affixed':
-				registryEntries.push(`  ${asciiJson(kind)}: { factory: (content: string) => _resolveByKind(${asciiJson(kind)}, content) },`);
+				row(kind, [['factory', arrowValue([{ name: 'content', type: 'string' }], callValue(nameValue('_resolveByKind'), stringValue(kind), nameValue('content')))]]);
 				break;
 			case 'interior': {
 				const shape = classifyFactoryShape(node, nodeMap);
@@ -1294,14 +1312,17 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 				const spelling = registered.length === 0 ? '' : `, { ${registered.map((slot) => `${slot.propertyName}: cfg[${asciiJson(slot.propertyName)}]`).join(', ')} } as never`;
 				const configSlot = entry.interior.slots.find((slot) => !slot.flag && !registered.some((r) => r.propertyName === slot.propertyName));
 				const arg = shape === 'direct' ? `cfg[${asciiJson(configSlot!.propertyName)}] as never` : 'cfg as never';
-				registryEntries.push(
-					`  ${asciiJson(kind)}: { pattern: interiorPattern(TOKEN_INTERIORS[${asciiJson(kind)}]), factory: (text: string) => { const cfg = ${config}; return ${factory}(${arg}${spelling}); } },`
-				);
+				row(kind, [
+					['pattern', callValue(nameValue('interiorPattern'), subscriptValue(nameValue('TOKEN_INTERIORS'), stringValue(kind)))],
+					['factory', verbatimValue(`(text: string) => { const cfg = ${config}; return F.${node.rawFactoryName}(${arg}${spelling}); }`)]
+				]);
 				break;
 			}
-			case 'stored':
-				registryEntries.push(`  ${asciiJson(kind)}: { pattern: F.${entry.guard.constName}, factory: ${factory}${wordEntryOf(node, nodeMap)} },`);
+			case 'stored': {
+				const maker = wordMakerOf(node, nodeMap);
+				row(kind, [['pattern', dottedValue('F', entry.guard.constName)], ['factory', factory], ...(maker === undefined ? [] : [['word', dottedValue('F', maker)] as const])]);
 				break;
+			}
 		}
 	}
 	const textChecks = rankedTextChecks(nodeMap, kindEntries);
@@ -1689,9 +1710,7 @@ function emitResolverHelpers(
 	lines.push('  readonly factory: (text: string) => AnyUntypedNode | number;');
 	lines.push('  readonly word?: (text: string) => AnyUntypedNode | number;');
 	lines.push('}');
-	lines.push('const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {');
-	for (const entry of registryEntries) lines.push(entry);
-	lines.push('};');
+	lines.push(marks.mark([constantTable('_leafRegistry', indexedType(typeIdentifier('_LeafEntry')), objectValue(registryEntries, false))]));
 	const textKinds = builtFromText(nodeMap, kindEntries);
 	const affixed = textKinds.filter((entry) => entry.form === 'affixed').map(({ kind }) => kind);
 	const slotless = textKinds.filter((entry) => entry.form === 'fixed' || entry.form === 'stored').map(({ kind }) => kind);
@@ -2038,8 +2057,8 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 			tail.push(block);
 			tail.push('');
 		}
-		emitFromMapDeclaration(tail, this.#ctx.nodeMap, this.#kindEntries);
-		const body = [...lines, ...tail].filter((l) => !l.startsWith('import ')).join('\n');
+		emitFromMapDeclaration(tail, this.#ctx.nodeMap, this.#kindEntries, tables);
+		const body = [...lines, ...tail, ...tables.printed()].filter((l) => !l.startsWith('import ')).join('\n');
 		const usesArgs = [...lines, ...tail].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
 		const pruned = lines.flatMap((l) => {
 			if (!usesArgs && l === ARGS_HELPER) return [];
@@ -2069,8 +2088,10 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 			}
 			return [l];
 		});
-		const kept = pruneUnusedImports([...pruned, tables.mark(internedKindTables(this.#kindTables)), ...tail], ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
-		const [, ...module] = kept;
+		const interned = tables.mark(internedKindTables(this.#kindTables));
+		const printed = tables.printed();
+		const kept = pruneUnusedImports([...pruned, interned, ...tail, ...printed], ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
+		const [, ...module] = kept.slice(0, kept.length - printed.length);
 		return { items: tables.items(module) };
 	}
 }

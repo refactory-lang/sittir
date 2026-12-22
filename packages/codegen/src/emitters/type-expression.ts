@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
-import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+import type { IndexSignature, PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
 const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
 
@@ -30,6 +30,8 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 }
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
+
+export const indexedObjectType = (index: IndexSignature, members: readonly PropertySignature[] = []): TypeExpression => ({ kind: 'objectType', members, index });
 
 export const parenthesizedType = (type: TypeExpression): TypeExpression => ({ kind: 'parenthesizedType', type });
 
@@ -104,7 +106,7 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'intersectionType':
 			return type.members;
 		case 'objectType':
-			return type.members.flatMap((member) => (typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key, member.type] : [member.type]));
+			return [...(type.index === undefined ? [] : [type.index.indexType, type.index.type]), ...type.members.flatMap((member) => (typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key, member.type] : [member.type]))];
 		case 'predefinedType':
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
@@ -126,7 +128,11 @@ export function replaceTypeIdentifiers(type: TypeExpression, replace: (name: str
 		case 'intersectionType':
 			return { ...type, members: type.members.map(again) as [TypeExpression, TypeExpression, ...TypeExpression[]] };
 		case 'objectType':
-			return { ...type, members: type.members.map((member) => ({ ...member, type: again(member.type) })) };
+			return {
+				...type,
+				members: type.members.map((member) => ({ ...member, type: again(member.type) })),
+				...(type.index === undefined ? {} : { index: { ...type.index, indexType: again(type.index.indexType), type: again(type.index.type) } })
+			};
 		case 'arrayType':
 			return { ...type, element: again(type.element) };
 		case 'tupleType':
@@ -212,7 +218,10 @@ export function printTypeExpression(type: TypeExpression): string {
 			return `typeof ${type.name}`;
 		case 'readonlyType':
 			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
-		case 'objectType':
-			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`).join('; ')} }`;
+		case 'objectType': {
+			const index = type.index === undefined ? [] : [`${type.index.readonly === true ? 'readonly ' : ''}[${type.index.name}: ${printTypeExpression(type.index.indexType)}]: ${printTypeExpression(type.index.type)}`];
+			const members = [...index, ...type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`)];
+			return members.length === 0 ? '{}' : `{ ${members.join('; ')} }`;
+		}
 	}
 }

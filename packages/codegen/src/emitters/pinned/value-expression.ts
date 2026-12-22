@@ -24,6 +24,10 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...others));
 			return t.arrowFunction.callSignature({ parameters, body: again(value.body) });
 		}
+		case 'subscriptValue':
+			return t.subscriptExpression({ object: again(value.object) as never, index: again(value.index) as never });
+		case 'nullValue':
+			return t.null;
 		case 'stringValue':
 			return str(value.value);
 		case 'numberValue':

@@ -30,7 +30,9 @@ interface _LeafEntry {
 	readonly word?: (text: string) => AnyUntypedNode | number;
 }
 
-const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
+const _leafRegistry: {
+	readonly [kind: string]: _LeafEntry;
+} = {
 	escape_sequence: { factory: (content: string) => _resolveByKind('escape_sequence', content) },
 	identifier: { pattern: F._leafRe_buildIdentifier, factory: F.buildIdentifier },
 	_immediate_identifier: { pattern: F._leafRe_buildImmediateIdentifier, factory: F.buildImmediateIdentifier },
@@ -383,7 +385,9 @@ function _resolveOneLeaf<T>(
 	return v as Admit<T>;
 }
 
-const _wrapKindIds: { readonly [kind: string]: number } = {
+const _wrapKindIds: {
+	readonly [kind: string]: number;
+} = {
 	program: TSKindId.Program,
 	capture: TSKindId.Capture,
 	string: TSKindId.String,
@@ -392,7 +396,9 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	parameters: TSKindId.Parameters,
 	negated_field: TSKindId.NegatedField
 };
-const _wrapElementKinds: { readonly [kind: string]: string } = {
+const _wrapElementKinds: {
+	readonly [kind: string]: string;
+} = {
 	program: 'definition',
 	capture: '_immediate_identifier',
 	string: 'string_content',
@@ -1384,35 +1390,37 @@ export const _fromMap: _FromMap = {
 	_dedent: coerceToDedent
 };
 
-const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
-export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
-	Object.assign(Object.create(null), _fromOptionedRows);
+const _fromOptionedRows: {
+	readonly [kind: string]: (rest: unknown, options: object) => unknown;
+} = {};
+export const _fromOptioned: {
+	readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined;
+} = Object.assign(Object.create(null), _fromOptionedRows);
 
-export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
-	Object.create(null),
-	{
-		program: ['definitions'],
-		escape_sequence: ['content'],
-		capture: ['name'],
-		string: ['stringContent'],
-		immediate_string: ['stringContent'],
-		string_content: ['contents'],
-		parameters: ['elements'],
-		comment: ['content'],
-		list: ['definitions', 'elements'],
-		grouping: ['groupingGroups', 'elements'],
-		missing_node: ['name', 'elements'],
-		anonymous_node: ['name', 'elements'],
-		field_definition: ['name', 'definition'],
-		negated_field: ['identifier'],
-		predicate: ['prefix', 'name', 'type', 'parameters'],
-		list_element_quantifier: ['quantifier'],
-		group_expression_arm: ['left', 'right'],
-		named_node_expression_arm: ['left', 'right'],
-		grouping_group: ['groupExpression', 'anchor'],
-		named_node_plain: ['name', 'namedNodeGroup', 'elements'],
-		named_node_supertyped: ['supertype', 'name', 'namedNodeGroup', 'elements'],
-		named_node_group_children: ['anchor', 'namedNodeExpressions'],
-		named_node_group_anchored_last: ['anchor', 'namedNodeExpressions', 'last']
-	}
-);
+export const _slotKeys: {
+	readonly [kind: string]: readonly string[] | undefined;
+} = Object.assign(Object.create(null), {
+	program: ['definitions'],
+	escape_sequence: ['content'],
+	capture: ['name'],
+	string: ['stringContent'],
+	immediate_string: ['stringContent'],
+	string_content: ['contents'],
+	parameters: ['elements'],
+	comment: ['content'],
+	list: ['definitions', 'elements'],
+	grouping: ['groupingGroups', 'elements'],
+	missing_node: ['name', 'elements'],
+	anonymous_node: ['name', 'elements'],
+	field_definition: ['name', 'definition'],
+	negated_field: ['identifier'],
+	predicate: ['prefix', 'name', 'type', 'parameters'],
+	list_element_quantifier: ['quantifier'],
+	group_expression_arm: ['left', 'right'],
+	named_node_expression_arm: ['left', 'right'],
+	grouping_group: ['groupExpression', 'anchor'],
+	named_node_plain: ['name', 'namedNodeGroup', 'elements'],
+	named_node_supertyped: ['supertype', 'name', 'namedNodeGroup', 'elements'],
+	named_node_group_children: ['anchor', 'namedNodeExpressions'],
+	named_node_group_anchored_last: ['anchor', 'namedNodeExpressions', 'last']
+});

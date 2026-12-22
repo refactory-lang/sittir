@@ -20,7 +20,7 @@ describe('a lexed kind with registered options and no coercer', () => {
 		});
 		model.nodeMap.nodes.set('string_start', widened);
 		const from = printTypesInput(new FromEmitter({ grammar: 'python', nodeMap: model.nodeMap, generatedIdTables: model.generatedIdTables }).finalize());
-		expect(from).toContain(`"string_start": (rest, options) => {`);
+		expect(from).toContain(`string_start: (rest, options) => {`);
 		expect(from).toContain(`return F.buildStringStart((typeof rest === 'object' && rest !== null ? rest : {}) as never, _options as never);`);
 	}, COMPILE_TIMEOUT);
 });
@@ -30,6 +30,6 @@ describe('the emitted option lookup tables', () => {
 		const model = await emitReadyModel('python');
 		const from = printTypesInput(new FromEmitter({ grammar: 'python', nodeMap: model.nodeMap, generatedIdTables: model.generatedIdTables }).finalize());
 		expect(from).toContain('Object.assign(Object.create(null), _fromOptionedRows)');
-		expect(from).toContain('const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(Object.create(null), {');
+		expect(from).toContain('const _slotKeys: { readonly [kind: string]: readonly (string)[] | undefined } = Object.assign(Object.create(null), {');
 	}, COMPILE_TIMEOUT);
 });

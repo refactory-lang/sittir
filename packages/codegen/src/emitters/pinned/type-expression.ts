@@ -89,6 +89,19 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'typeofType':
 			return t.typeQuery({ expression: codeKit(t).queried(type.name.split('.')) });
 		case 'objectType':
-			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
+			{
+			const index =
+				type.index === undefined
+					? []
+					: [
+							t.indexSignature.colon({
+								...(type.index.readonly === true ? { readonly: true as const } : {}),
+								name: type.index.name,
+								indexType: typeNodeOf(t, type.index.indexType, verbatim) as never,
+								type: t.typeAnnotation(typeNodeOf(t, type.index.type, verbatim))
+							})
+						];
+			return t.objectType({ opening: '{', members: [...index, ...type.members.map((member) => signatureOf(t, member, verbatim))] as never, closing: '}' });
+		}
 	}
 }

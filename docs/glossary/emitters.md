@@ -295,6 +295,14 @@ A construction of a value on argument values: `new Map(entries)`.
 
 One parameter of an arrow function value: its name and its predefined type.
 
+### `packages/codegen/src/emitters/inputs/type-expression.ts::IndexSignature`
+
+The index signature of an object type, its first member: the key's name and type, the value's type, and whether it is readonly: `readonly [kind: string]: number`.
+
+### `packages/codegen/src/emitters/type-expression.ts::indexedObjectType`
+
+An object type that opens with an index signature, followed by any property signatures.
+
 ### `packages/codegen/src/emitters/value-expression.ts::arrowValue`
 
 An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: string) => _resolveByKind('comment', content)`.
@@ -302,6 +310,14 @@ An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: s
 ### `packages/codegen/src/emitters/value-expression.ts::memberValuesOf`
 
 The values one member of an object value holds: its spread, or its value, after its computed key when it has one.
+
+### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
+
+A value read out of another by a computed index: `TOKEN_INTERIORS['number_hex']`.
+
+### `packages/codegen/src/emitters/value-expression.ts::nullValue`
+
+The `null` value.
 
 ### `packages/codegen/src/emitters/value-expression.ts::arrayValue`
 

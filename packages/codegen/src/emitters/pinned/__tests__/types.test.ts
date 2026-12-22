@@ -3,8 +3,8 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType } from '../../type-expression.ts';
-import { callValue, dottedValue, nameValue, objectValue, stringValue, verbatimValue } from '../../value-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType, indexedObjectType } from '../../type-expression.ts';
+import { callValue, dottedValue, nameValue, objectValue, stringValue, verbatimValue, numberValue } from '../../value-expression.ts';
 import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -170,6 +170,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(text).toBe(
 			"import { make, type Ir } from './overlays/ir.js';\nimport * as builders from './loose.js';\nexport { coerceToA as buildA, buildB } from './coerce.js';\n// the namespace\nexport const ir: Ir<typeof builders> = make(builders);\n"
 		);
+	});
+
+	it('writes a constant typed by an object type with an index signature', async () => {
+		const text = await written('src/types.ts', {
+			items: [{ kind: 'constant', name: 'ids', exported: false, type: indexedObjectType({ name: 'kind', indexType: predefinedType('string'), type: predefinedType('number'), readonly: true }), value: objectValue([{ key: 'a', value: numberValue(1) }], false) }]
+		});
+		expect(text).toBe('const ids: {\n\treadonly [kind: string]: number;\n} = { a: 1 };\n');
 	});
 
 	it('writes a generic type named by a dotted path', async () => {

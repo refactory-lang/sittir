@@ -31,7 +31,9 @@ interface _LeafEntry {
 	readonly word?: (text: string) => AnyUntypedNode | number;
 }
 
-const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
+const _leafRegistry: {
+	readonly [kind: string]: _LeafEntry;
+} = {
 	any_character: { values: ['.'], factory: () => F.buildAnyCharacter },
 	start_assertion: { values: ['^'], factory: () => F.buildStartAssertion },
 	end_assertion: { values: ['$'], factory: () => F.buildEndAssertion },
@@ -476,7 +478,9 @@ function _resolveOneLeaf<T>(
 	return v as Admit<T>;
 }
 
-const _wrapKindIds: { readonly [kind: string]: number } = {
+const _wrapKindIds: {
+	readonly [kind: string]: number;
+} = {
 	pattern: TSKindId.Pattern,
 	alternation: TSKindId.Alternation,
 	term: TSKindId.Term,
@@ -490,7 +494,9 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	count_quantifier_group: TSKindId.CountQuantifierGroup,
 	unicode_property_value_expression_group: TSKindId.UnicodePropertyValueExpressionGroup
 };
-const _wrapElementKinds: { readonly [kind: string]: string } = {
+const _wrapElementKinds: {
+	readonly [kind: string]: string;
+} = {
 	alternation: 'term',
 	term: 'term_group',
 	posix_character_class: 'posix_class_name',
@@ -1852,41 +1858,43 @@ export const _fromMap: _FromMap = {
 	unicode_property_name: coerceToUnicodePropertyName
 };
 
-const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: object) => unknown } = {};
-export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
-	Object.assign(Object.create(null), _fromOptionedRows);
+const _fromOptionedRows: {
+	readonly [kind: string]: (rest: unknown, options: object) => unknown;
+} = {};
+export const _fromOptioned: {
+	readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined;
+} = Object.assign(Object.create(null), _fromOptionedRows);
 
-export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined } = Object.assign(
-	Object.create(null),
-	{
-		pattern: ['content'],
-		alternation: ['terms'],
-		term: ['termGroups'],
-		lookaround_assertion: ['content'],
-		lookahead_assertion: ['operator', 'pattern'],
-		lookbehind_assertion: ['operator', 'pattern'],
-		character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
-		posix_character_class: ['posixClassName'],
-		class_range: ['start', 'end'],
-		anonymous_capturing_group: ['pattern'],
-		named_capturing_group: ['operator', 'groupName', 'pattern'],
-		non_capturing_group: ['pattern'],
-		zero_or_more: ['lazy'],
-		one_or_more: ['lazy'],
-		optional: ['lazy'],
-		count_quantifier: ['content', 'lazy'],
-		backreference_escape: ['groupName'],
-		named_group_backreference: ['groupName'],
-		character_class_escape: ['content'],
-		unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
-		identity_escape: ['content'],
-		term_group: ['content', 'quantifier'],
-		count_quantifier_group: ['decimalDigits'],
-		count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
-		character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
-		unicode_property_value_expression_group: ['unicodePropertyName'],
-		inline_flags_group_enable: ['enabled', 'pattern'],
-		inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
-		inline_flags_group_disable: ['disabled', 'pattern']
-	}
-);
+export const _slotKeys: {
+	readonly [kind: string]: readonly string[] | undefined;
+} = Object.assign(Object.create(null), {
+	pattern: ['content'],
+	alternation: ['terms'],
+	term: ['termGroups'],
+	lookaround_assertion: ['content'],
+	lookahead_assertion: ['operator', 'pattern'],
+	lookbehind_assertion: ['operator', 'pattern'],
+	character_class: ['negation', 'leading', 'classAtoms', 'trailing'],
+	posix_character_class: ['posixClassName'],
+	class_range: ['start', 'end'],
+	anonymous_capturing_group: ['pattern'],
+	named_capturing_group: ['operator', 'groupName', 'pattern'],
+	non_capturing_group: ['pattern'],
+	zero_or_more: ['lazy'],
+	one_or_more: ['lazy'],
+	optional: ['lazy'],
+	count_quantifier: ['content', 'lazy'],
+	backreference_escape: ['groupName'],
+	named_group_backreference: ['groupName'],
+	character_class_escape: ['content'],
+	unicode_property_value_expression: ['unicodePropertyValueExpressionGroup', 'unicodePropertyValue'],
+	identity_escape: ['content'],
+	term_group: ['content', 'quantifier'],
+	count_quantifier_group: ['decimalDigits'],
+	count_quantifier_arm: ['decimalDigits', 'countQuantifierGroup'],
+	character_class_escape_arm: ['characterClassEscapeText2', 'unicodePropertyValueExpression'],
+	unicode_property_value_expression_group: ['unicodePropertyName'],
+	inline_flags_group_enable: ['enabled', 'pattern'],
+	inline_flags_group_toggle: ['enabled', 'disabled', 'pattern'],
+	inline_flags_group_disable: ['disabled', 'pattern']
+});

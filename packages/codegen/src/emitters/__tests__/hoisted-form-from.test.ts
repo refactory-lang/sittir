@@ -75,7 +75,7 @@ describe('from() for a hoisted form', () => {
 
 		expect(fromFn).toBeDefined();
 		expect(src).toMatch(new RegExp(`export function ${fromFn}<const I extends [^>]+>\\(input: RefusingInput<I, `));
-		expect(src).toContain(`"_impl_positive": ${fromFn}`);
+		expect(src).toContain(`_impl_positive: ${fromFn}`);
 	});
 
 	it('keeps the form off the top level of the ir namespace', () => {

@@ -17,6 +17,10 @@ export const arrowValue = (parameters: readonly ArrowParameter[], body: ValueExp
 
 export const memberValuesOf = (member: ObjectValueMember): readonly ValueExpression[] => ('spread' in member ? [member.spread] : 'computed' in member ? [member.computed, member.value] : [member.value]);
 
+export const subscriptValue = (object: ValueExpression, index: ValueExpression): ValueExpression => ({ kind: 'subscriptValue', object, index });
+
+export const nullValue: ValueExpression = { kind: 'nullValue' };
+
 export const arrayValue = (elements: readonly ValueExpression[]): ValueExpression => ({ kind: 'arrayValue', elements });
 
 export const stringValue = (value: string): ValueExpression => ({ kind: 'stringValue', value });
@@ -54,11 +58,14 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 			return value.elements.flatMap(verbatimValueTexts);
 		case 'arrowValue':
 			return verbatimValueTexts(value.body);
+		case 'subscriptValue':
+			return [...verbatimValueTexts(value.object), ...verbatimValueTexts(value.index)];
 		case 'objectValue':
 			return value.members.flatMap(memberValuesOf).flatMap(verbatimValueTexts);
 		case 'nameValue':
 		case 'stringValue':
 		case 'numberValue':
+		case 'nullValue':
 			return [];
 	}
 }
@@ -74,6 +81,8 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
 		case 'arrayValue':
 			return value.elements.flatMap(referencedValueNames);
+		case 'subscriptValue':
+			return [...referencedValueNames(value.object), ...referencedValueNames(value.index)];
 		case 'arrowValue':
 			return referencedValueNames(value.body).filter((name) => !value.parameters.some((parameter) => parameter.name === name));
 		case 'objectValue':
@@ -82,6 +91,7 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return wordsOf(value.text);
 		case 'stringValue':
 		case 'numberValue':
+		case 'nullValue':
 			return [];
 	}
 }
@@ -102,6 +112,10 @@ export function printValueExpression(value: ValueExpression): string {
 			return `new ${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'arrayValue':
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
+		case 'subscriptValue':
+			return `${printValueExpression(value.object)}[${printValueExpression(value.index)}]`;
+		case 'nullValue':
+			return 'null';
 		case 'arrowValue':
 			return `(${value.parameters.map((parameter) => `${parameter.name}: ${parameter.type}`).join(', ')}) => ${printValueExpression(value.body)}`;
 		case 'stringValue':
