@@ -151,7 +151,7 @@ async function emitted(grammar: { rules: readonly string[]; options: string }): 
 	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
 	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
 	const pkg = emitAll({ grammar: 'demo', nodeMap, generatedIdTables, joins: NO_JOINS, options: raw.options, renderAs: raw.renderAs, triviaKinds: [] });
-	return { factories: pkg.factories, loose: pkg.from, pkg };
+	return { factories: pkg.factories, loose: printTypesInput(pkg.from), pkg };
 }
 
 const flatSpecifiers = (text: string): string => text.replace(/from '(?:\.\.?\/)+([^']+)\.js'/g, "from './$1.ts'");
@@ -166,7 +166,7 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
 				'factories.ts': flatSpecifiers(pkg.factories),
-				'from.ts': flatSpecifiers(pkg.from),
+				'from.ts': flatSpecifiers(printTypesInput(pkg.from)),
 				'raw.ts': flatSpecifiers(pkg.factories),
 				'probe.ts': probe
 			}
@@ -295,7 +295,7 @@ describe('a loose input that forwards options to an optional child', () => {
 	let from: string;
 
 	beforeAll(async () => {
-		from = (await emitted(optionalInner)).pkg.from;
+		from = printTypesInput((await emitted(optionalInner)).pkg.from);
 	});
 
 	function callCoerce(args: readonly unknown[]): { result: unknown; forwarded: readonly (readonly unknown[])[] } {
@@ -401,7 +401,7 @@ describe('an options-only call on a zero-argument target routes its bag to the o
 describe('an empty list given for an optional forwarded child is absent in the loose coercer', () => {
 	it('builds the outer with no child for an empty list, alone or held in a config, and refuses options then', async () => {
 		const { pkg } = await emitted(optionalInner);
-		const body = `${emittedFunction(pkg.from, 'coerceToOuter')}\nreturn coerceToOuter;`;
+		const body = `${emittedFunction(printTypesInput(pkg.from), 'coerceToOuter')}\nreturn coerceToOuter;`;
 		const built: unknown[] = [];
 		const coerceToOuter = new Function('F', 'coerceToInner', '_optionsOf', 'isNodeValue', 'configFieldOr', 'isWrapperConfig', 'currentHandle', 'isNodeOfKind', 'TSKindId', body)(
 			{ buildOuter: (child: unknown) => built.push(child) },

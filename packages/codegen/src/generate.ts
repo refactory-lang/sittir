@@ -319,7 +319,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			wrap: emitted.wrap,
 			utils,
 			reparseHosts,
-			from: emitted.from,
+			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', emitted.from),
 			consts,
 			options,
 			index,

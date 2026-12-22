@@ -10231,6 +10231,10 @@ A mixed-enum slot resolves a bare string by keyword extraction first, then lexic
 // ---------------------------------------------------------------------------
 ```
 
+### `packages/codegen/src/emitters/from.ts::FromEmitter::finalizeInput`
+
+The coercer module as a types-module input: the text `finalize` writes, minus the generated header the module emitter writes, as one text item named for the coercer module. The imports, the tables and the coercer bodies move out of it into structured items one group at a time.
+
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
 
 #### body

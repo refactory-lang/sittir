@@ -1,3 +1,4 @@
+import type { TypesEmitInput } from './inputs/types.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -2004,6 +2005,11 @@ export class FromEmitter implements CodegenEmitter<string> {
 		if (nodeStorage instanceof AssembledPattern || nodeStorage instanceof AssembledEnum || isBuilderTextLeaf(node)) {
 			this.emitLeaf(node as Parameters<FromEmitter['emitLeaf']>[0]);
 		}
+	}
+
+	finalizeInput(): TypesEmitInput {
+		const [, ...module] = this.finalize().split('\n');
+		return { items: [{ kind: 'text', site: 'coercer module', text: module.join('\n') }] };
 	}
 
 	finalize(): string {

@@ -66,7 +66,7 @@ export interface EmitAllResult {
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
-	from: string;
+	from: TypesEmitInput;
 	wrap: string;
 	types: TypesEmitInput;
 	typesInternal: TypesEmitInput;
@@ -196,7 +196,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factories = collector.guard(() => factoryEmitter.finalize());
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
-	const from = collector.guard(() => fromEmitter.finalize());
+	const from = collector.guard(() => fromEmitter.finalizeInput());
 	const wrap = collector.guard(() => wrapEmitter.finalize());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
