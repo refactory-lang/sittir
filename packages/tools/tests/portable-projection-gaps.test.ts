@@ -250,3 +250,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		expect(JSON.stringify(want)).toContain('"bounds"');
 	});
 });
+
+describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose decorator facts set one modifier', () => {
+	it('writes the flag list as the one conditional list, not a spread of it', async () => {
+		const input = await inputFor('python', (held) => held);
+		const single = { ...input, arms: input.arms.map((arm) => ({ ...arm, facts: arm.facts.filter((fact) => fact.flag !== 'static') })) };
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', single);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("['override']");
+		expect(text).not.toMatch(/flags: \[\s*\.\.\./);
+	});
+});
