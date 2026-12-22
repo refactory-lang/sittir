@@ -1013,13 +1013,11 @@ export class Arena {
 		return { data, base, at, words, copyOf, copyOfParsed, kept, patched: undefined, placedSides: undefined };
 	}
 
-	copy(source: object, kind: number, place?: number): BuiltDraft {
+	copy(source: object, kind: number): BuiltDraft {
 		const at = builtRecordOf(source, this);
 		if (at === undefined) {
 			const parsed = isParsedPosition(source) ? source : undefined;
-			const draft = this.draft(kind, this.#widthOf(kind), undefined, parsed === undefined ? undefined : cacheOf(parsed as RecordHandle), parsed);
-			if (place !== undefined) this.#carry(source, kind, draft, 0, place);
-			return draft;
+			return this.draft(kind, this.#widthOf(kind), undefined, parsed === undefined ? undefined : cacheOf(parsed as RecordHandle), parsed);
 		}
 		const found = (source as RecordHandle).$type;
 		if (found !== kind) throw new Error(`a $with of a kind ${kind} record was handed a record of kind ${found}`);
@@ -1028,18 +1026,17 @@ export class Arena {
 		return draft;
 	}
 
-	carry(source: object, record: BuiltDraft, place: number): void {
-		if (record.copyOf !== undefined) return;
-		const kind = headerKind(record.data[record.base]!, this.format);
-		this.#carry(source, kind, record, place + 1, this.#placesOf(kind).length);
+	carry(source: object, record: BuiltDraft, place: BuiltPlaceRow): void {
+		if (!isParsedPosition(source)) throw new Error(`a $with of slots of kind ${headerKind(record.data[record.base]!, this.format)} copies a record, not ${String(source)}`);
+		this.#carryPlace(source, record, place);
 	}
 
-	placeAt(kind: number, at: number): BuiltPlaceRow {
-		return this.#placesOf(kind)[at]!;
+	writtenPlaces(kind: number): readonly BuiltPlaceRow[] | undefined {
+		return this.#views.places[kind];
 	}
 
-	#placesOf(kind: number): readonly BuiltPlaceRow[] {
-		const places = this.#views.places[kind];
+	placesOf(kind: number): readonly BuiltPlaceRow[] {
+		const places = this.writtenPlaces(kind);
 		if (places === undefined) throw new Error(`no builder writes records of kind ${kind} slot by slot, so the arena has no places for one`);
 		return places;
 	}
@@ -1048,15 +1045,9 @@ export class Arena {
 		const source = record.copyOfParsed;
 		if (source === undefined) return;
 		const kind = headerKind(record.data[record.base]!, this.format);
-		const place = this.#placesOf(kind).find((row) => isCellPlace(row) && row[0] === word);
+		const place = this.placesOf(kind).find((row) => isCellPlace(row) && row[0] === word);
 		if (place === undefined) throw new Error(`a kind ${kind} record keeps no cell at word ${word}`);
 		this.#carryPlace(source, record, place);
-	}
-
-	#carry(source: object, kind: number, record: BuiltDraft, from: number, to: number): void {
-		if (!isParsedPosition(source)) throw new Error(`a $with of one slot of kind ${kind} copies a record, not ${String(source)}`);
-		const places = this.#placesOf(kind);
-		for (let n = from; n < to; n++) this.#carryPlace(source, record, places[n]!);
 	}
 
 	#carryPlace(source: RecordPosition, record: BuiltDraft, place: BuiltPlaceRow): void {
@@ -1696,14 +1687,14 @@ export class Arena {
 
 	/** The site a record of `kind` holds item `item` of `slot` at: a cell's word and the item; a flag's word and bit, for its one item. */
 	#slotSite(kind: number, slot: string, item: number): { readonly word: number; readonly item: number } {
-		const place = this.#placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) || isFlagPlace(row)) && row[2] === slot);
+		const place = this.placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) || isFlagPlace(row)) && row[2] === slot);
 		if (place === undefined) throw new Error(`a record writer does not write slot ${slot}, which a record of kind ${kind} has no cell or flag for`);
 		return isFlagPlace(place) ? { word: place[0], item: place[1] } : { word: place[0], item };
 	}
 
 	/** The place of the slot a record of `kind` holds the site `word`, `item` of, the slot's key and its item there: a cell's at its word, the item kept; a flag's at its word and bit, its item 0. */
 	#sitePlace(kind: number, word: number, item: number): { readonly place: CellPlace | FlagPlace; readonly slot: string; readonly item: number } {
-		const place = this.#placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) && row[0] === word) || (isFlagPlace(row) && row[0] === word && row[1] === item));
+		const place = this.placesOf(kind).find((row): row is CellPlace | FlagPlace => (isCellPlace(row) && row[0] === word) || (isFlagPlace(row) && row[0] === word && row[1] === item));
 		if (place === undefined) throw new Error(`a kind ${kind} record holds no cell or flag at word ${word}, item ${item}, so a site there names no unit`);
 		return { place, slot: place[2], item: isFlagPlace(place) ? 0 : item };
 	}
@@ -1966,7 +1957,7 @@ export class Arena {
 
 	/** The place row of the cell a record of `kind` holds at the stamped word `word`. */
 	#cellPlace(kind: number, word: number): CellPlace {
-		const place = this.#placesOf(kind).find((row): row is CellPlace => isCellPlace(row) && row[0] === word);
+		const place = this.placesOf(kind).find((row): row is CellPlace => isCellPlace(row) && row[0] === word);
 		if (place === undefined) throw new Error(`a kind ${kind} record holds no cell at word ${word}, so a site there names no unit`);
 		return place;
 	}

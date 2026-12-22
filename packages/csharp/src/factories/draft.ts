@@ -12,11 +12,12 @@ import type {
 	NonEmptyArray,
 	WidenSlots
 } from '@sittir/types';
-import { restItems } from '@sittir/common/utils';
-import { stageLeaf, stageNode } from '@sittir/common/utils';
+import { checkDelimited, restItems } from '@sittir/common/utils';
+import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
+import * as R from './raw.js';
 
-import { type _ReservedWord_buildIdentifier } from './data.js';
+import { type _ReservedWord_buildIdentifier, _delimited_buildCommentArm2 } from './data.js';
 
 export function buildCompilationUnit(config: Partial<T.CompilationUnit.Config> = {}): T.CompilationUnit.Bound {
 	const { _shebang_directive, _top_level_items } = D.buildCompilationUnit$data(config);
@@ -2414,15 +2415,7 @@ function _buildAttributes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Attributes.Bound {
 	const { _item, _delimiter } = D.buildAttributes$data(elements, options, buildAttribute);
-	return stageNode(
-		TSKindId.Attributes as const,
-		{ _item, _delimiter },
-		_buildAttributes$withOptions
-	) as unknown as T.Attributes.Bound;
-}
-
-function _buildAttributes$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildAttributes(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.Attributes as const, { _item, _delimiter }) as unknown as T.Attributes.Bound;
 }
 
 export function buildEnumMemberDeclarationListElements(...args: unknown[]) {
@@ -2446,21 +2439,10 @@ function _buildEnumMemberDeclarationListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumMemberDeclarationListElements.Bound {
 	const { _item, _delimiter } = D.buildEnumMemberDeclarationListElements$data(elements, options);
-	return stageNode(
-		TSKindId.EnumMemberDeclarationListElements as const,
-		{ _item, _delimiter },
-		_buildEnumMemberDeclarationListElements$withOptions
-	) as unknown as T.EnumMemberDeclarationListElements.Bound;
-}
-
-function _buildEnumMemberDeclarationListElements$withOptions(
-	slots: Readonly<Record<string, unknown>>,
-	options: object
-): unknown {
-	return _buildEnumMemberDeclarationListElements(
-		slots._item as never,
-		{ delimiter: slots._delimiter, ...options } as never
-	);
+	return stageNode(TSKindId.EnumMemberDeclarationListElements as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.EnumMemberDeclarationListElements.Bound;
 }
 
 export function buildArguments(...args: unknown[]) {
@@ -2484,15 +2466,7 @@ function _buildArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Arguments.Bound {
 	const { _item, _delimiter } = D.buildArguments$data(elements, options, buildArgument);
-	return stageNode(
-		TSKindId.Arguments as const,
-		{ _item, _delimiter },
-		_buildArguments$withOptions
-	) as unknown as T.Arguments.Bound;
-}
-
-function _buildArguments$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildArguments(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.Arguments as const, { _item, _delimiter }) as unknown as T.Arguments.Bound;
 }
 
 export function buildForStatementConditionsInitializer(...args: unknown[]): T.ForStatementConditionsInitializer.Bound {
@@ -2535,15 +2509,10 @@ function _buildListPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	const { _item, _delimiter } = D.buildListPatternElements$data(elements, options);
-	return stageNode(
-		TSKindId.ListPatternElements as const,
-		{ _item, _delimiter },
-		_buildListPatternElements$withOptions
-	) as unknown as T.ListPatternElements.Bound;
-}
-
-function _buildListPatternElements$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildListPatternElements(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.ListPatternElements as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.ListPatternElements.Bound;
 }
 
 export function buildSubpatterns(...args: unknown[]) {
@@ -2565,15 +2534,7 @@ function _buildSubpatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subpatterns.Bound {
 	const { _item, _delimiter } = D.buildSubpatterns$data(elements, options, buildSubpattern);
-	return stageNode(
-		TSKindId.Subpatterns as const,
-		{ _item, _delimiter },
-		_buildSubpatterns$withOptions
-	) as unknown as T.Subpatterns.Bound;
-}
-
-function _buildSubpatterns$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildSubpatterns(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.Subpatterns as const, { _item, _delimiter }) as unknown as T.Subpatterns.Bound;
 }
 
 export function buildSwitchExpressionArms(...args: unknown[]) {
@@ -2595,15 +2556,10 @@ function _buildSwitchExpressionArms(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SwitchExpressionArms.Bound {
 	const { _item, _delimiter } = D.buildSwitchExpressionArms$data(elements, options);
-	return stageNode(
-		TSKindId.SwitchExpressionArms as const,
-		{ _item, _delimiter },
-		_buildSwitchExpressionArms$withOptions
-	) as unknown as T.SwitchExpressionArms.Bound;
-}
-
-function _buildSwitchExpressionArms$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildSwitchExpressionArms(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.SwitchExpressionArms as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.SwitchExpressionArms.Bound;
 }
 
 export function buildAnonymousObjectMemberDeclarators(...args: unknown[]) {
@@ -2627,21 +2583,10 @@ function _buildAnonymousObjectMemberDeclarators(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.AnonymousObjectMemberDeclarators.Bound {
 	const { _item, _delimiter } = D.buildAnonymousObjectMemberDeclarators$data(elements, options);
-	return stageNode(
-		TSKindId.AnonymousObjectMemberDeclarators as const,
-		{ _item, _delimiter },
-		_buildAnonymousObjectMemberDeclarators$withOptions
-	) as unknown as T.AnonymousObjectMemberDeclarators.Bound;
-}
-
-function _buildAnonymousObjectMemberDeclarators$withOptions(
-	slots: Readonly<Record<string, unknown>>,
-	options: object
-): unknown {
-	return _buildAnonymousObjectMemberDeclarators(
-		slots._item as never,
-		{ delimiter: slots._delimiter, ...options } as never
-	);
+	return stageNode(TSKindId.AnonymousObjectMemberDeclarators as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.AnonymousObjectMemberDeclarators.Bound;
 }
 
 export function buildCollectionElements(...args: unknown[]) {
@@ -2663,15 +2608,10 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
-	return stageNode(
-		TSKindId.CollectionElements as const,
-		{ _item, _delimiter },
-		_buildCollectionElements$withOptions
-	) as unknown as T.CollectionElements.Bound;
-}
-
-function _buildCollectionElements$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildCollectionElements(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.CollectionElements as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.CollectionElements.Bound;
 }
 
 export function buildExpressions(...args: unknown[]) {
@@ -2693,15 +2633,7 @@ function _buildExpressions(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Expressions.Bound {
 	const { _item, _delimiter } = D.buildExpressions$data(elements, options);
-	return stageNode(
-		TSKindId.Expressions as const,
-		{ _item, _delimiter },
-		_buildExpressions$withOptions
-	) as unknown as T.Expressions.Bound;
-}
-
-function _buildExpressions$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildExpressions(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.Expressions as const, { _item, _delimiter }) as unknown as T.Expressions.Bound;
 }
 
 export function buildWithInitializers(...args: unknown[]) {
@@ -2723,15 +2655,7 @@ function _buildWithInitializers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithInitializers.Bound {
 	const { _item, _delimiter } = D.buildWithInitializers$data(elements, options);
-	return stageNode(
-		TSKindId.WithInitializers as const,
-		{ _item, _delimiter },
-		_buildWithInitializers$withOptions
-	) as unknown as T.WithInitializers.Bound;
-}
-
-function _buildWithInitializers$withOptions(slots: Readonly<Record<string, unknown>>, options: object): unknown {
-	return _buildWithInitializers(slots._item as never, { delimiter: slots._delimiter, ...options } as never);
+	return stageNode(TSKindId.WithInitializers as const, { _item, _delimiter }) as unknown as T.WithInitializers.Bound;
 }
 
 export function buildPreprocLineArm1(config: T.PreprocLineArm1.Config): T.PreprocLineArm1.Bound {
@@ -3141,3 +3065,1902 @@ function _buildElementBindingExpression(value: Admit<T.Arguments>): T.ElementBin
 		_arguments
 	}) as unknown as T.ElementBindingExpression.Bound;
 }
+
+const refusedWords0: ReadonlyMap<string, string> = new Map([
+	['abstract', 'is a reserved word'],
+	['as', 'is a reserved word'],
+	['base', 'is a reserved word'],
+	['bool', 'is a reserved word'],
+	['break', 'is a reserved word'],
+	['byte', 'is a reserved word'],
+	['case', 'is a reserved word'],
+	['catch', 'is a reserved word'],
+	['char', 'is a reserved word'],
+	['checked', 'is a reserved word'],
+	['class', 'is a reserved word'],
+	['const', 'is a reserved word'],
+	['continue', 'is a reserved word'],
+	['decimal', 'is a reserved word'],
+	['default', 'is a reserved word'],
+	['delegate', 'is a reserved word'],
+	['do', 'is a reserved word'],
+	['double', 'is a reserved word'],
+	['else', 'is a reserved word'],
+	['enum', 'is a reserved word'],
+	['event', 'is a reserved word'],
+	['explicit', 'is a reserved word'],
+	['extern', 'is a reserved word'],
+	['false', 'is a reserved word'],
+	['finally', 'is a reserved word'],
+	['fixed', 'is a reserved word'],
+	['float', 'is a reserved word'],
+	['for', 'is a reserved word'],
+	['foreach', 'is a reserved word'],
+	['goto', 'is a reserved word'],
+	['if', 'is a reserved word'],
+	['implicit', 'is a reserved word'],
+	['in', 'is a reserved word'],
+	['int', 'is a reserved word'],
+	['interface', 'is a reserved word'],
+	['internal', 'is a reserved word'],
+	['is', 'is a reserved word'],
+	['lock', 'is a reserved word'],
+	['long', 'is a reserved word'],
+	['namespace', 'is a reserved word'],
+	['new', 'is a reserved word'],
+	['null', 'is a reserved word'],
+	['object', 'is a reserved word'],
+	['operator', 'is a reserved word'],
+	['out', 'is a reserved word'],
+	['override', 'is a reserved word'],
+	['params', 'is a reserved word'],
+	['private', 'is a reserved word'],
+	['protected', 'is a reserved word'],
+	['public', 'is a reserved word'],
+	['readonly', 'is a reserved word'],
+	['ref', 'is a reserved word'],
+	['return', 'is a reserved word'],
+	['sbyte', 'is a reserved word'],
+	['sealed', 'is a reserved word'],
+	['short', 'is a reserved word'],
+	['sizeof', 'is a reserved word'],
+	['stackalloc', 'is a reserved word'],
+	['static', 'is a reserved word'],
+	['string', 'is a reserved word'],
+	['struct', 'is a reserved word'],
+	['switch', 'is a reserved word'],
+	['this', 'is a reserved word'],
+	['throw', 'is a reserved word'],
+	['true', 'is a reserved word'],
+	['try', 'is a reserved word'],
+	['typeof', 'is a reserved word'],
+	['uint', 'is a reserved word'],
+	['ulong', 'is a reserved word'],
+	['unchecked', 'is a reserved word'],
+	['unsafe', 'is a reserved word'],
+	['ushort', 'is a reserved word'],
+	['using', 'is a reserved word'],
+	['virtual', 'is a reserved word'],
+	['void', 'is a reserved word'],
+	['volatile', 'is a reserved word'],
+	['while', 'is a reserved word']
+]);
+const refusedWords1: ReadonlyMap<string, string> = new Map([
+	['abstract', 'is a reserved word'],
+	['as', 'is a reserved word'],
+	['base', 'is a reserved word'],
+	['bool', 'is a reserved word'],
+	['break', 'is a reserved word'],
+	['byte', 'is a reserved word'],
+	['case', 'is a reserved word'],
+	['catch', 'is a reserved word'],
+	['char', 'is a reserved word'],
+	['checked', 'is a reserved word'],
+	['class', 'is a reserved word'],
+	['const', 'is a reserved word'],
+	['continue', 'is a reserved word'],
+	['decimal', 'is a reserved word'],
+	['default', 'is a reserved word'],
+	['delegate', 'is a reserved word'],
+	['do', 'is a reserved word'],
+	['double', 'is a reserved word'],
+	['else', 'is a reserved word'],
+	['enum', 'is a reserved word'],
+	['event', 'is a reserved word'],
+	['explicit', 'is a reserved word'],
+	['extern', 'is a reserved word'],
+	['false', 'is a reserved word'],
+	['finally', 'is a reserved word'],
+	['fixed', 'is a reserved word'],
+	['float', 'is a reserved word'],
+	['for', 'is a reserved word'],
+	['foreach', 'is a reserved word'],
+	['goto', 'is a reserved word'],
+	['if', 'is a reserved word'],
+	['implicit', 'is a reserved word'],
+	['in', 'is a reserved word'],
+	['int', 'is a reserved word'],
+	['interface', 'is a reserved word'],
+	['internal', 'is a reserved word'],
+	['is', 'is a reserved word'],
+	['lock', 'is a reserved word'],
+	['long', 'is a reserved word'],
+	['namespace', 'is a reserved word'],
+	['new', 'is a reserved word'],
+	['null', 'is a reserved word'],
+	['object', 'is a reserved word'],
+	['operator', 'is a reserved word'],
+	['out', 'is a reserved word'],
+	['override', 'is a reserved word'],
+	['params', 'is a reserved word'],
+	['private', 'is a reserved word'],
+	['protected', 'is a reserved word'],
+	['public', 'is a reserved word'],
+	['readonly', 'is a reserved word'],
+	['ref', 'is a reserved word'],
+	['return', 'is a reserved word'],
+	['sbyte', 'is a reserved word'],
+	['sealed', 'is a reserved word'],
+	['short', 'is a reserved word'],
+	['sizeof', 'is a reserved word'],
+	['stackalloc', 'is a reserved word'],
+	['static', 'is a reserved word'],
+	['string', 'is a reserved word'],
+	['struct', 'is a reserved word'],
+	['switch', 'is a reserved word'],
+	['this', 'is a reserved word'],
+	['throw', 'is a reserved word'],
+	['true', 'is a reserved word'],
+	['try', 'is a reserved word'],
+	['typeof', 'is a reserved word'],
+	['uint', 'is a reserved word'],
+	['ulong', 'is a reserved word'],
+	['unchecked', 'is a reserved word'],
+	['unsafe', 'is a reserved word'],
+	['ushort', 'is a reserved word'],
+	['using', 'is a reserved word'],
+	['virtual', 'is a reserved word'],
+	['void', 'is a reserved word'],
+	['volatile', 'is a reserved word'],
+	['while', 'is a reserved word'],
+	['get', "is this slot's keyword"],
+	['set', "is this slot's keyword"],
+	['add', "is this slot's keyword"],
+	['remove', "is this slot's keyword"],
+	['init', "is this slot's keyword"]
+]);
+
+export const draftKinds: DraftKinds = {
+	[TSKindId.CompilationUnit]: {
+		build: (slots) =>
+			R.buildCompilationUnit({
+				shebangDirective: slots._shebang_directive,
+				topLevelItems: slots._top_level_items
+			} as never),
+		many: ['topLevelItems']
+	},
+	[TSKindId.GlobalStatement]: { build: (slots) => R.buildGlobalStatement(slots._statement as never) },
+	[TSKindId.ExternAliasDirective]: {
+		build: (slots) => R.buildExternAliasDirective(slots._name as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ExternAliasDirective.name')
+	},
+	[TSKindId.UsingDirective]: {
+		build: (slots) =>
+			R.buildUsingDirective({
+				global: slots._global,
+				static: slots._static,
+				unsafe: slots._unsafe,
+				content: slots._content
+			} as never)
+	},
+	[TSKindId.GlobalAttribute]: {
+		build: (slots) => R.buildGlobalAttribute({ operator: slots._operator, attributes: slots._attributes } as never),
+		properties: { attributes: { via: [[TSKindId.Attributes, 'items']] } }
+	},
+	[TSKindId.Attribute]: {
+		build: (slots) =>
+			R.buildAttribute({ name: slots._name, attributeArgumentList: slots._attribute_argument_list } as never),
+		properties: { attributeArgumentList: { list: TSKindId.AttributeArgumentList } },
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'Attribute.name')
+	},
+	[TSKindId.AttributeArgumentList]: {
+		build: (slots) =>
+			R.buildAttributeArgumentList(
+				...((slots._attribute_argument ?? []) as unknown as Parameters<typeof R.buildAttributeArgumentList>)
+			),
+		many: ['attributeArguments']
+	},
+	[TSKindId.AttributeArgument]: {
+		build: (slots) =>
+			R.buildAttributeArgument({
+				attributeArgumentArm: slots._attribute_argument_arm,
+				expression: slots._expression
+			} as never)
+	},
+	[TSKindId.AttributeList]: {
+		build: (slots) =>
+			R.buildAttributeList({
+				attributeTargetSpecifier: slots._attribute_target_specifier,
+				attributes: slots._attributes
+			} as never),
+		properties: { attributes: { via: [[TSKindId.Attributes, 'items']] } }
+	},
+	[TSKindId.NamespaceDeclaration]: {
+		build: (slots) => R.buildNamespaceDeclaration({ name: slots._name, body: slots._body } as never),
+		properties: { body: { via: [[TSKindId.DeclarationList, 'declarations']] } },
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'NamespaceDeclaration.name')
+	},
+	[TSKindId.FileScopedNamespaceDeclaration]: {
+		build: (slots) => R.buildFileScopedNamespaceDeclaration(slots._name as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'FileScopedNamespaceDeclaration.name'
+			)
+	},
+	[TSKindId.ClassDeclaration]: {
+		build: (slots) =>
+			R.buildClassDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				elements: slots._elements,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				declarationListBody: slots._declaration_list_body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'elements', 'typeParameterConstraintsClauses'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ClassDeclaration.name')
+	},
+	[TSKindId.StructDeclaration]: {
+		build: (slots) =>
+			R.buildStructDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				ref: slots._ref,
+				name: slots._name,
+				elements: slots._elements,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				declarationListBody: slots._declaration_list_body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'elements', 'typeParameterConstraintsClauses'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'StructDeclaration.name')
+	},
+	[TSKindId.EnumMemberDeclarationList]: {
+		build: (slots) => R.buildEnumMemberDeclarationList(slots._elements as never),
+		properties: { elements: { via: [[TSKindId.EnumMemberDeclarationListElements, 'items']] } },
+		list: { items: 'elements' }
+	},
+	[TSKindId.EnumMemberDeclaration]: {
+		build: (slots) =>
+			R.buildEnumMemberDeclaration({
+				attributeLists: slots._attribute_lists,
+				name: slots._name,
+				value: slots._value
+			} as never),
+		many: ['attributeLists'],
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'EnumMemberDeclaration.name'
+			)
+	},
+	[TSKindId.InterfaceDeclaration]: {
+		build: (slots) =>
+			R.buildInterfaceDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				baseList: slots._base_list,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				declarationListBody: slots._declaration_list_body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'typeParameterConstraintsClauses'],
+		properties: { typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] } },
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'InterfaceDeclaration.name')
+	},
+	[TSKindId.DelegateDeclaration]: {
+		build: (slots) =>
+			R.buildDelegateDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause
+			} as never),
+		many: ['attributeLists', 'modifiers', 'typeParameterConstraintsClauses'],
+		properties: {
+			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] }
+		},
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'DelegateDeclaration.name')
+	},
+	[TSKindId.RecordDeclaration]: {
+		build: (slots) =>
+			R.buildRecordDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				operator: slots._operator,
+				name: slots._name,
+				elements: slots._elements,
+				recordBase: slots._record_base,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				declarationListBody: slots._declaration_list_body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'elements', 'typeParameterConstraintsClauses'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'RecordDeclaration.name')
+	},
+	[TSKindId.PrimaryConstructorBaseType]: {
+		build: (slots) =>
+			R.buildPrimaryConstructorBaseType({ type: slots._type, argumentList: slots._argument_list } as never),
+		properties: { argumentList: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+	},
+	[TSKindId.TypeParameterList]: {
+		build: (slots) =>
+			R.buildTypeParameterList(
+				...((slots._type_parameter ?? []) as unknown as Parameters<typeof R.buildTypeParameterList>)
+			),
+		many: ['typeParameters']
+	},
+	[TSKindId.TypeParameter]: {
+		build: (slots) =>
+			R.buildTypeParameter({
+				attributeLists: slots._attribute_lists,
+				operator: slots._operator,
+				name: slots._name
+			} as never),
+		many: ['attributeLists'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'TypeParameter.name')
+	},
+	[TSKindId.BaseList]: {
+		build: (slots) => R.buildBaseList({ types: slots._type, argumentList: slots._argument_list } as never),
+		many: ['types', 'argumentList']
+	},
+	[TSKindId.TypeParameterConstraintsClause]: {
+		build: (slots) =>
+			R.buildTypeParameterConstraintsClause({
+				identifier: slots._identifier,
+				typeParameterConstraints: slots._type_parameter_constraint
+			} as never),
+		many: ['typeParameterConstraints']
+	},
+	[TSKindId.OperatorDeclaration]: {
+		build: (slots) =>
+			R.buildOperatorDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				checked: slots._checked,
+				operator: slots._operator,
+				parameters: slots._parameters,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: {
+			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
+			body: { list: TSKindId.Block }
+		}
+	},
+	[TSKindId.ConversionOperatorDeclaration]: {
+		build: (slots) =>
+			R.buildConversionOperatorDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				operator: slots._operator,
+				elements: slots._elements,
+				type: slots._type,
+				parameters: slots._parameters,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'elements'],
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } }
+	},
+	[TSKindId.DeclarationList]: {
+		build: (slots) =>
+			R.buildDeclarationList(...((slots._declarations ?? []) as unknown as Parameters<typeof R.buildDeclarationList>)),
+		many: ['declarations']
+	},
+	[TSKindId.FieldDeclaration]: {
+		build: (slots) =>
+			R.buildFieldDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				variableDeclaration: slots._variable_declaration
+			} as never),
+		many: ['attributeLists', 'modifiers']
+	},
+	[TSKindId.ConstructorDeclaration]: {
+		build: (slots) =>
+			R.buildConstructorDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				parameters: slots._parameters,
+				constructorInitializer: slots._constructor_initializer,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } },
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'ConstructorDeclaration.name'
+			)
+	},
+	[TSKindId.DestructorDeclaration]: {
+		build: (slots) =>
+			R.buildDestructorDeclaration({
+				attributeLists: slots._attribute_lists,
+				extern: slots._extern,
+				name: slots._name,
+				parameters: slots._parameters,
+				body: slots._body
+			} as never),
+		many: ['attributeLists'],
+		properties: { parameters: { via: [[TSKindId.ParameterList, 'elements']] }, body: { list: TSKindId.Block } },
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'DestructorDeclaration.name'
+			)
+	},
+	[TSKindId.MethodDeclaration]: {
+		build: (slots) =>
+			R.buildMethodDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				returns: slots._returns,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'typeParameterConstraintsClauses'],
+		properties: {
+			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
+			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
+			body: { list: TSKindId.Block }
+		},
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodDeclaration.name')
+	},
+	[TSKindId.EventDeclaration]: {
+		build: (slots) =>
+			R.buildEventDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				name: slots._name,
+				accessors: slots._accessors
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: {
+			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
+			accessors: { list: TSKindId.AccessorList }
+		},
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'EventDeclaration.name')
+	},
+	[TSKindId.EventFieldDeclaration]: {
+		build: (slots) =>
+			R.buildEventFieldDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				variableDeclaration: slots._variable_declaration
+			} as never),
+		many: ['attributeLists', 'modifiers']
+	},
+	[TSKindId.AccessorList]: {
+		build: (slots) =>
+			R.buildAccessorList(
+				...((slots._accessor_declaration ?? []) as unknown as Parameters<typeof R.buildAccessorList>)
+			),
+		many: ['accessorDeclarations']
+	},
+	[TSKindId.AccessorDeclaration]: {
+		build: (slots) =>
+			R.buildAccessorDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: { body: { list: TSKindId.Block } },
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'AccessorDeclaration.name')
+	},
+	[TSKindId.IndexerDeclaration]: {
+		build: (slots) =>
+			R.buildIndexerDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				parameters: slots._parameters,
+				accessors: slots._accessors,
+				value: slots._value
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		crosses: { accessors: ['value'], value: ['accessors'] },
+		properties: {
+			explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] },
+			parameters: { via: [[TSKindId.BracketedParameterList, 'elements']] },
+			accessors: { list: TSKindId.AccessorList },
+			value: { via: [[TSKindId.ArrowExpressionClause, 'expression']] }
+		}
+	},
+	[TSKindId.BracketedParameterList]: {
+		build: (slots) =>
+			R.buildBracketedParameterList(
+				...((slots._element ?? []) as unknown as Parameters<typeof R.buildBracketedParameterList>)
+			),
+		many: ['elements']
+	},
+	[TSKindId.PropertyDeclaration]: {
+		build: (slots) =>
+			R.buildPropertyDeclaration({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				name: slots._name,
+				content: slots._content
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: { explicitInterfaceSpecifier: { via: [[TSKindId.ExplicitInterfaceSpecifier, 'name']] } },
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'PropertyDeclaration.name')
+	},
+	[TSKindId.ExplicitInterfaceSpecifier]: {
+		build: (slots) => R.buildExplicitInterfaceSpecifier(slots._name as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'ExplicitInterfaceSpecifier.name'
+			)
+	},
+	[TSKindId.ParameterList]: {
+		build: (slots) =>
+			R.buildParameterList(...((slots._element ?? []) as unknown as Parameters<typeof R.buildParameterList>)),
+		many: ['elements']
+	},
+	[TSKindId.Parameter]: {
+		build: (slots) =>
+			R.buildParameter({
+				attributeLists: slots._attribute_lists,
+				this: slots._this,
+				scoped: slots._scoped,
+				mode: slots._mode,
+				type: slots._type,
+				name: slots._name,
+				expression: slots._expression
+			} as never),
+		many: ['attributeLists'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'Parameter.name')
+	},
+	[TSKindId.ParameterArray]: {
+		build: (slots) =>
+			R.buildParameterArray({ attributeLists: slots._attribute_lists, type: slots._type, name: slots._name } as never),
+		many: ['attributeLists'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'ParameterArray.name')
+	},
+	[TSKindId.ConstructorInitializer]: {
+		build: (slots) =>
+			R.buildConstructorInitializer({ operator: slots._operator, argumentList: slots._argument_list } as never),
+		properties: { argumentList: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+	},
+	[TSKindId.ArgumentList]: {
+		build: (slots) =>
+			R.buildArgumentList(...((slots._argument ?? []) as unknown as Parameters<typeof R.buildArgumentList>)),
+		many: ['arguments']
+	},
+	[TSKindId.TuplePattern]: {
+		build: (slots) =>
+			R.buildTuplePattern(...((slots._element ?? []) as unknown as Parameters<typeof R.buildTuplePattern>)),
+		many: ['elements']
+	},
+	[TSKindId.Argument]: {
+		build: (slots) =>
+			R.buildArgument({ name: slots._name, modifier: slots._modifier, content: slots._content } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'Argument.name')
+	},
+	[TSKindId.Block]: {
+		build: (slots) => R.buildBlock(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildBlock>)),
+		many: ['statements']
+	},
+	[TSKindId.ArrowExpressionClause]: { build: (slots) => R.buildArrowExpressionClause(slots._expression as never) },
+	[TSKindId.VariableDeclaration]: {
+		build: (slots) =>
+			R.buildVariableDeclaration({ type: slots._type, variableDeclarators: slots._variable_declarator } as never),
+		many: ['variableDeclarators']
+	},
+	[TSKindId.UsingVariableDeclaration]: {
+		build: (slots) =>
+			R.buildUsingVariableDeclaration({
+				type: slots._type,
+				usingVariableDeclarators: slots._using_variable_declarator
+			} as never),
+		many: ['usingVariableDeclarators']
+	},
+	[TSKindId.VariableDeclarator]: {
+		build: (slots) =>
+			R.buildVariableDeclarator({
+				content: slots._content,
+				bracketedArgumentList: slots._bracketed_argument_list,
+				expression: slots._expression
+			} as never),
+		properties: {
+			content: { list: TSKindId.TuplePattern },
+			bracketedArgumentList: {
+				via: [
+					[TSKindId.BracketedArgumentList, 'arguments'],
+					[TSKindId.Arguments, 'items']
+				]
+			}
+		}
+	},
+	[TSKindId.UsingVariableDeclarator]: {
+		build: (slots) => R.buildUsingVariableDeclarator({ name: slots._name, expression: slots._expression } as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'UsingVariableDeclarator.name'
+			)
+	},
+	[TSKindId.BracketedArgumentList]: {
+		build: (slots) => R.buildBracketedArgumentList(slots._arguments as never),
+		properties: { arguments: { via: [[TSKindId.Arguments, 'items']] } },
+		list: { items: 'arguments' }
+	},
+	[TSKindId.AliasQualifiedName]: {
+		build: (slots) => R.buildAliasQualifiedName({ alias: slots._alias, name: slots._name } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AliasQualifiedName.name')
+	},
+	[TSKindId.QualifiedName]: {
+		build: (slots) => R.buildQualifiedName({ qualifier: slots._qualifier, name: slots._name } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'QualifiedName.name')
+	},
+	[TSKindId.GenericName]: {
+		build: (slots) =>
+			R.buildGenericName({ identifier: slots._identifier, typeArgumentList: slots._type_argument_list } as never)
+	},
+	[TSKindId.ArrayType]: {
+		build: (slots) => R.buildArrayType({ type: slots._type, rank: slots._rank } as never),
+		properties: { type: { list: TSKindId.TupleType }, rank: { via: [[TSKindId.ArrayRankSpecifier, 'expressions']] } }
+	},
+	[TSKindId.ArrayRankSpecifier]: {
+		build: (slots) =>
+			R.buildArrayRankSpecifier(
+				...((slots._expressions ?? []) as unknown as Parameters<typeof R.buildArrayRankSpecifier>)
+			),
+		many: ['expressions']
+	},
+	[TSKindId.NullableType]: {
+		build: (slots) => R.buildNullableType(slots._type as never),
+		properties: { type: { list: TSKindId.TupleType } }
+	},
+	[TSKindId.PointerType]: {
+		build: (slots) => R.buildPointerType(slots._type as never),
+		properties: { type: { list: TSKindId.TupleType } }
+	},
+	[TSKindId.FunctionPointerType]: {
+		build: (slots) =>
+			R.buildFunctionPointerType({
+				callingConvention: slots._calling_convention,
+				functionPointerParameters: slots._function_pointer_parameter,
+				returns: slots._returns
+			} as never),
+		many: ['functionPointerParameters']
+	},
+	[TSKindId.CallingConvention]: {
+		build: (slots) => R.buildCallingConvention(slots._calling_convention_arm as never),
+		properties: { callingConventionArm: { list: TSKindId.CallingConventionArm } }
+	},
+	[TSKindId.FunctionPointerParameter]: {
+		build: (slots) => R.buildFunctionPointerParameter({ operator: slots._operator, type: slots._type } as never),
+		properties: { type: { list: TSKindId.TupleType } }
+	},
+	[TSKindId.RefType]: { build: (slots) => R.buildRefType({ readonly: slots._readonly, type: slots._type } as never) },
+	[TSKindId.ScopedType]: { build: (slots) => R.buildScopedType(slots._type as never) },
+	[TSKindId.TupleType]: {
+		build: (slots) =>
+			R.buildTupleType(...((slots._tuple_element ?? []) as unknown as Parameters<typeof R.buildTupleType>)),
+		many: ['tupleElements']
+	},
+	[TSKindId.TupleElement]: {
+		build: (slots) => R.buildTupleElement({ type: slots._type, name: slots._name } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'TupleElement.name')
+	},
+	[TSKindId.CheckedStatement]: {
+		build: (slots) => R.buildCheckedStatement({ operator: slots._operator, block: slots._block } as never),
+		properties: { block: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.DoStatement]: {
+		build: (slots) => R.buildDoStatement({ body: slots._body, condition: slots._condition } as never)
+	},
+	[TSKindId.ExpressionStatement]: {
+		build: (slots) => R.buildExpressionStatement(slots._expression_statement_expression as never)
+	},
+	[TSKindId.FixedStatement]: {
+		build: (slots) =>
+			R.buildFixedStatement({ variableDeclaration: slots._variable_declaration, statement: slots._statement } as never)
+	},
+	[TSKindId.ForStatement]: {
+		build: (slots) =>
+			R.buildForStatement({
+				initializer: slots._initializer,
+				condition: slots._condition,
+				updates: slots._update,
+				body: slots._body
+			} as never),
+		many: ['updates'],
+		properties: { initializer: { via: [[TSKindId.ForStatementConditionsInitializer, 'contents']] } }
+	},
+	[TSKindId.ReturnStatement]: { build: (slots) => R.buildReturnStatement(slots._expression as never) },
+	[TSKindId.LockStatement]: {
+		build: (slots) => R.buildLockStatement({ expression: slots._expression, statement: slots._statement } as never)
+	},
+	[TSKindId.YieldStatement]: { build: (slots) => R.buildYieldStatement(slots._expression as never) },
+	[TSKindId.SwitchBody]: {
+		build: (slots) =>
+			R.buildSwitchBody(...((slots._switch_section ?? []) as unknown as Parameters<typeof R.buildSwitchBody>)),
+		many: ['switchSections']
+	},
+	[TSKindId.SwitchSection]: {
+		build: (slots) =>
+			R.buildSwitchSection({ switchSectionArm2: slots._switch_section_arm2, statements: slots._statements } as never),
+		many: ['statements']
+	},
+	[TSKindId.ThrowStatement]: { build: (slots) => R.buildThrowStatement(slots._expression as never) },
+	[TSKindId.TryStatement]: {
+		build: (slots) =>
+			R.buildTryStatement({
+				body: slots._body,
+				catchClauses: slots._catch_clause,
+				finallyClause: slots._finally_clause
+			} as never),
+		many: ['catchClauses'],
+		properties: { body: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.CatchClause]: {
+		build: (slots) => R.buildCatchClause({ elements: slots._elements, body: slots._body } as never),
+		many: ['elements'],
+		properties: { body: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.CatchDeclaration]: {
+		build: (slots) => R.buildCatchDeclaration({ type: slots._type, name: slots._name } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'CatchDeclaration.name')
+	},
+	[TSKindId.CatchFilterClause]: { build: (slots) => R.buildCatchFilterClause(slots._expression as never) },
+	[TSKindId.FinallyClause]: {
+		build: (slots) => R.buildFinallyClause(slots._block as never),
+		properties: { block: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.UnsafeStatement]: {
+		build: (slots) => R.buildUnsafeStatement(slots._block as never),
+		properties: { block: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.UsingStatement]: {
+		build: (slots) =>
+			R.buildUsingStatement({ await: slots._await, content: slots._content, body: slots._body } as never)
+	},
+	[TSKindId.ForeachStatement]: {
+		build: (slots) =>
+			R.buildForeachStatement({
+				await: slots._await,
+				content: slots._content,
+				right: slots._right,
+				body: slots._body
+			} as never)
+	},
+	[TSKindId.GotoStatement]: {
+		build: (slots) => R.buildGotoStatement({ operator: slots._operator, expression: slots._expression } as never)
+	},
+	[TSKindId.LabeledStatement]: {
+		build: (slots) => R.buildLabeledStatement({ identifier: slots._identifier, statement: slots._statement } as never)
+	},
+	[TSKindId.IfStatement]: {
+		build: (slots) =>
+			R.buildIfStatement({
+				condition: slots._condition,
+				consequence: slots._consequence,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.WhileStatement]: {
+		build: (slots) => R.buildWhileStatement({ condition: slots._condition, body: slots._body } as never)
+	},
+	[TSKindId.LocalDeclarationStatement]: {
+		build: (slots) =>
+			R.buildLocalDeclarationStatement({
+				await: slots._await,
+				using: slots._using,
+				modifiers: slots._modifier,
+				variableDeclaration: slots._variable_declaration
+			} as never),
+		many: ['modifiers']
+	},
+	[TSKindId.LocalFunctionStatement]: {
+		build: (slots) =>
+			R.buildLocalFunctionStatement({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				type: slots._type,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers', 'typeParameterConstraintsClauses'],
+		properties: {
+			typeParameters: { via: [[TSKindId.TypeParameterList, 'typeParameters']] },
+			parameters: { via: [[TSKindId.ParameterList, 'elements']] },
+			body: { list: TSKindId.Block }
+		},
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'LocalFunctionStatement.name'
+			)
+	},
+	[TSKindId.ParenthesizedPatternWithDesignation]: {
+		build: (slots) =>
+			R.buildParenthesizedPatternWithDesignation({
+				pattern: slots._pattern,
+				variableDesignation: slots._variable_designation
+			} as never),
+		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
+	},
+	[TSKindId.ConstantPattern]: {
+		build: (slots) => R.buildConstantPattern(slots._content as never),
+		properties: { content: { list: TSKindId.TupleExpression } }
+	},
+	[TSKindId.NameInvocationPattern]: {
+		build: (slots) => R.buildNameInvocationPattern({ function: slots._function, arguments: slots._arguments } as never),
+		properties: { arguments: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+	},
+	[TSKindId.ComplexInvocationExpression]: {
+		build: (slots) =>
+			R.buildComplexInvocationExpression({ function: slots._function, arguments: slots._arguments } as never),
+		properties: { arguments: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+	},
+	[TSKindId.ParenthesizedPattern]: { build: (slots) => R.buildParenthesizedPattern(slots._pattern as never) },
+	[TSKindId.VarPattern]: {
+		build: (slots) => R.buildVarPattern(slots._variable_designation as never),
+		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
+	},
+	[TSKindId.TypePattern]: { build: (slots) => R.buildTypePattern(slots._type as never) },
+	[TSKindId.ListPattern]: {
+		build: (slots) =>
+			R.buildListPattern({ elements: slots._elements, variableDesignation: slots._variable_designation } as never),
+		properties: {
+			elements: { list: TSKindId.ListPatternElements },
+			variableDesignation: { via: [[TSKindId.VariableDesignation, 'content']] }
+		}
+	},
+	[TSKindId.RecursivePattern]: {
+		build: (slots) =>
+			R.buildRecursivePattern({
+				type: slots._type,
+				positionalPatternClause: slots._positional_pattern_clause,
+				propertyPatternClause: slots._property_pattern_clause,
+				variableDesignation: slots._variable_designation
+			} as never),
+		properties: {
+			positionalPatternClause: { list: TSKindId.PositionalPatternClause },
+			propertyPatternClause: { list: TSKindId.PropertyPatternClause },
+			variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation }
+		}
+	},
+	[TSKindId.PositionalPatternClause]: {
+		build: (slots) =>
+			R.buildPositionalPatternClause(
+				...((slots._subpattern ?? []) as unknown as Parameters<typeof R.buildPositionalPatternClause>)
+			),
+		many: ['subpatterns']
+	},
+	[TSKindId.PropertyPatternClause]: {
+		build: (slots) => R.buildPropertyPatternClause(slots._subpatterns as never),
+		properties: { subpatterns: { via: [[TSKindId.Subpatterns, 'items']] } },
+		list: { items: 'subpatterns' }
+	},
+	[TSKindId.Subpattern]: {
+		build: (slots) => R.buildSubpattern({ subpatternArm: slots._subpattern_arm, pattern: slots._pattern } as never)
+	},
+	[TSKindId.RelationalPattern]: {
+		build: (slots) => R.buildRelationalPattern({ operator: slots._operator, expression: slots._expression } as never)
+	},
+	[TSKindId.NegatedPattern]: { build: (slots) => R.buildNegatedPattern(slots._pattern as never) },
+	[TSKindId.AndPattern]: { build: (slots) => R.buildAndPattern({ left: slots._left, right: slots._right } as never) },
+	[TSKindId.OrPattern]: { build: (slots) => R.buildOrPattern({ left: slots._left, right: slots._right } as never) },
+	[TSKindId.DeclarationPattern]: {
+		build: (slots) =>
+			R.buildDeclarationPattern({ type: slots._type, variableDesignation: slots._variable_designation } as never),
+		properties: { variableDesignation: { list: TSKindId.ParenthesizedVariableDesignation } }
+	},
+	[TSKindId.VariableDesignation]: {
+		build: (slots) => R.buildVariableDesignation(slots._content as never),
+		properties: { content: { list: TSKindId.ParenthesizedVariableDesignation } }
+	},
+	[TSKindId.ParenthesizedVariableDesignation]: {
+		build: (slots) =>
+			R.buildParenthesizedVariableDesignation(
+				...((slots._variable_designation ?? []) as unknown as Parameters<
+					typeof R.buildParenthesizedVariableDesignation
+				>)
+			),
+		many: ['variableDesignations']
+	},
+	[TSKindId.AssignmentExpression]: {
+		build: (slots) =>
+			R.buildAssignmentExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never)
+	},
+	[TSKindId.BinaryExpression]: {
+		build: (slots) =>
+			R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never)
+	},
+	[TSKindId.PostfixUnaryExpression]: {
+		build: (slots) =>
+			R.buildPostfixUnaryExpression({ expression: slots._expression, operator: slots._operator } as never)
+	},
+	[TSKindId.PrefixUnaryExpression]: {
+		build: (slots) =>
+			R.buildPrefixUnaryExpression({ operator: slots._operator, expression: slots._expression } as never)
+	},
+	[TSKindId.PointerIndirectionExpression]: {
+		build: (slots) => R.buildPointerIndirectionExpression(slots._lvalue_expression as never)
+	},
+	[TSKindId.QueryExpression]: {
+		build: (slots) =>
+			R.buildQueryExpression({
+				fromClause: slots._from_clause,
+				queryClauses: slots._query_clauses,
+				selectOrGroupClause: slots._select_or_group_clause,
+				queryBodyGroups: slots._query_body_group
+			} as never),
+		many: ['queryClauses', 'queryBodyGroups']
+	},
+	[TSKindId.FromClause]: {
+		build: (slots) =>
+			R.buildFromClause({ type: slots._type, name: slots._name, expression: slots._expression } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'FromClause.name')
+	},
+	[TSKindId.JoinClause]: {
+		build: (slots) =>
+			R.buildJoinClause({
+				type: slots._type,
+				name: slots._name,
+				source: slots._source,
+				left: slots._left,
+				right: slots._right,
+				joinIntoClause: slots._join_into_clause
+			} as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'JoinClause.name')
+	},
+	[TSKindId.JoinIntoClause]: { build: (slots) => R.buildJoinIntoClause(slots._identifier as never) },
+	[TSKindId.LetClause]: {
+		build: (slots) => R.buildLetClause({ identifier: slots._identifier, expression: slots._expression } as never)
+	},
+	[TSKindId.OrderByClause]: {
+		build: (slots) =>
+			R.buildOrderByClause(...((slots._orderings ?? []) as unknown as Parameters<typeof R.buildOrderByClause>)),
+		many: ['orderings']
+	},
+	[TSKindId.WhereClause]: { build: (slots) => R.buildWhereClause(slots._expression as never) },
+	[TSKindId.GroupClause]: {
+		build: (slots) => R.buildGroupClause({ expression1: slots._expression1, expression2: slots._expression2 } as never)
+	},
+	[TSKindId.SelectClause]: { build: (slots) => R.buildSelectClause(slots._expression as never) },
+	[TSKindId.ConditionalExpression]: {
+		build: (slots) =>
+			R.buildConditionalExpression({
+				condition: slots._condition,
+				consequence: slots._consequence,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.ConditionalAccessExpression]: {
+		build: (slots) =>
+			R.buildConditionalAccessExpression({ condition: slots._condition, content: slots._content } as never)
+	},
+	[TSKindId.AsExpression]: {
+		build: (slots) => R.buildAsExpression({ left: slots._left, right: slots._right } as never)
+	},
+	[TSKindId.IsExpression]: {
+		build: (slots) => R.buildIsExpression({ left: slots._left, right: slots._right } as never)
+	},
+	[TSKindId.IsPatternExpression]: {
+		build: (slots) => R.buildIsPatternExpression({ expression: slots._expression, pattern: slots._pattern } as never)
+	},
+	[TSKindId.CastExpression]: {
+		build: (slots) => R.buildCastExpression({ type: slots._type, value: slots._value } as never)
+	},
+	[TSKindId.CheckedExpression]: {
+		build: (slots) => R.buildCheckedExpression({ operator: slots._operator, expression: slots._expression } as never)
+	},
+	[TSKindId.InvocationExpression]: {
+		build: (slots) => R.buildInvocationExpression({ function: slots._function, arguments: slots._arguments } as never),
+		properties: { arguments: { via: [[TSKindId.ArgumentList, 'arguments']] } }
+	},
+	[TSKindId.SwitchExpression]: {
+		build: (slots) =>
+			R.buildSwitchExpression({
+				expression: slots._expression,
+				switchExpressionArms: slots._switch_expression_arms
+			} as never),
+		properties: { switchExpressionArms: { via: [[TSKindId.SwitchExpressionArms, 'items']] } }
+	},
+	[TSKindId.SwitchExpressionArm]: {
+		build: (slots) =>
+			R.buildSwitchExpressionArm({
+				pattern: slots._pattern,
+				whenClause: slots._when_clause,
+				expression: slots._expression
+			} as never),
+		properties: { whenClause: { via: [[TSKindId.WhenClause, 'expression']] } }
+	},
+	[TSKindId.WhenClause]: { build: (slots) => R.buildWhenClause(slots._expression as never) },
+	[TSKindId.AwaitExpression]: { build: (slots) => R.buildAwaitExpression(slots._expression as never) },
+	[TSKindId.ThrowExpression]: { build: (slots) => R.buildThrowExpression(slots._expression as never) },
+	[TSKindId.ElementAccessExpression]: {
+		build: (slots) =>
+			R.buildElementAccessExpression({ expression: slots._expression, subscript: slots._subscript } as never),
+		properties: {
+			subscript: {
+				via: [
+					[TSKindId.BracketedArgumentList, 'arguments'],
+					[TSKindId.Arguments, 'items']
+				]
+			}
+		}
+	},
+	[TSKindId.InterpolatedStringExpression]: {
+		build: (slots) =>
+			R.buildInterpolatedStringExpression({
+				interpolatedStringContents: slots._interpolated_string_contents,
+				interpolatedVerbatimStringContents: slots._interpolated_verbatim_string_contents,
+				interpolatedRawStringContents: slots._interpolated_raw_string_contents,
+				interpolationRegularStart: slots._interpolation_regular_start,
+				interpolationVerbatimStart: slots._interpolation_verbatim_start,
+				interpolationRawStart: slots._interpolation_raw_start,
+				interpolationStartQuote: slots._interpolation_start_quote,
+				interpolationEndQuote: slots._interpolation_end_quote
+			} as never),
+		many: ['interpolatedStringContents', 'interpolatedVerbatimStringContents', 'interpolatedRawStringContents'],
+		crosses: {
+			interpolatedStringContents: [
+				'interpolatedVerbatimStringContents',
+				'interpolatedRawStringContents',
+				'interpolationVerbatimStart',
+				'interpolationRawStart',
+				'interpolationStartQuote',
+				'interpolationEndQuote'
+			],
+			interpolatedVerbatimStringContents: [
+				'interpolatedStringContents',
+				'interpolatedRawStringContents',
+				'interpolationRegularStart',
+				'interpolationRawStart',
+				'interpolationStartQuote',
+				'interpolationEndQuote'
+			],
+			interpolatedRawStringContents: [
+				'interpolatedStringContents',
+				'interpolatedVerbatimStringContents',
+				'interpolationRegularStart',
+				'interpolationVerbatimStart'
+			],
+			interpolationRegularStart: [
+				'interpolatedVerbatimStringContents',
+				'interpolatedRawStringContents',
+				'interpolationVerbatimStart',
+				'interpolationRawStart',
+				'interpolationStartQuote',
+				'interpolationEndQuote'
+			],
+			interpolationVerbatimStart: [
+				'interpolatedStringContents',
+				'interpolatedRawStringContents',
+				'interpolationRegularStart',
+				'interpolationRawStart',
+				'interpolationStartQuote',
+				'interpolationEndQuote'
+			],
+			interpolationRawStart: [
+				'interpolatedStringContents',
+				'interpolatedVerbatimStringContents',
+				'interpolationRegularStart',
+				'interpolationVerbatimStart'
+			],
+			interpolationStartQuote: [
+				'interpolatedStringContents',
+				'interpolatedVerbatimStringContents',
+				'interpolationRegularStart',
+				'interpolationVerbatimStart'
+			],
+			interpolationEndQuote: [
+				'interpolatedStringContents',
+				'interpolatedVerbatimStringContents',
+				'interpolationRegularStart',
+				'interpolationVerbatimStart'
+			]
+		}
+	},
+	[TSKindId.Interpolation]: {
+		build: (slots) =>
+			R.buildInterpolation({
+				interpolationOpenBrace: slots._interpolation_open_brace,
+				expression: slots._expression,
+				interpolationAlignmentClause: slots._interpolation_alignment_clause,
+				interpolationFormatClause: slots._interpolation_format_clause,
+				interpolationCloseBrace: slots._interpolation_close_brace
+			} as never),
+		properties: { interpolationAlignmentClause: { via: [[TSKindId.InterpolationAlignmentClause, 'expression']] } }
+	},
+	[TSKindId.InterpolationAlignmentClause]: {
+		build: (slots) => R.buildInterpolationAlignmentClause(slots._expression as never)
+	},
+	[TSKindId.MemberAccessExpression]: {
+		build: (slots) =>
+			R.buildMemberAccessExpression({
+				expression: slots._expression,
+				operator: slots._operator,
+				name: slots._name
+			} as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'MemberAccessExpression.name'
+			)
+	},
+	[TSKindId.MemberBindingExpression]: {
+		build: (slots) => R.buildMemberBindingExpression(slots._name as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'MemberBindingExpression.name'
+			)
+	},
+	[TSKindId.ObjectCreationExpression]: {
+		build: (slots) =>
+			R.buildObjectCreationExpression({
+				type: slots._type,
+				arguments: slots._arguments,
+				initializer: slots._initializer
+			} as never),
+		properties: { arguments: { list: TSKindId.ArgumentList }, initializer: { list: TSKindId.InitializerExpression } }
+	},
+	[TSKindId.ParenthesizedExpression]: {
+		build: (slots) => R.buildParenthesizedExpression(slots._non_lvalue_expression as never)
+	},
+	[TSKindId.ParenthesizedLvalueExpression]: {
+		build: (slots) => R.buildParenthesizedLvalueExpression(slots._lvalue_expression as never)
+	},
+	[TSKindId.LambdaExpression]: {
+		build: (slots) =>
+			R.buildLambdaExpression({
+				attributeLists: slots._attribute_lists,
+				static: slots._static,
+				async: slots._async,
+				type: slots._type,
+				parameters: slots._parameters,
+				body: slots._body
+			} as never),
+		many: ['attributeLists'],
+		properties: { parameters: { list: TSKindId.ParameterList }, body: { list: TSKindId.Block } }
+	},
+	[TSKindId.ArrayCreationExpression]: {
+		build: (slots) =>
+			R.buildArrayCreationExpression({
+				type: slots._type,
+				initializerExpression: slots._initializer_expression
+			} as never),
+		properties: { initializerExpression: { list: TSKindId.InitializerExpression } }
+	},
+	[TSKindId.AnonymousMethodExpression]: {
+		build: (slots) =>
+			R.buildAnonymousMethodExpression({
+				static: slots._static,
+				async: slots._async,
+				parameters: slots._parameters,
+				block: slots._block
+			} as never),
+		properties: { parameters: { list: TSKindId.ParameterList }, block: { via: [[TSKindId.Block, 'statements']] } }
+	},
+	[TSKindId.AnonymousObjectCreationExpression]: {
+		build: (slots) => R.buildAnonymousObjectCreationExpression(slots._anonymous_object_member_declarators as never),
+		properties: { anonymousObjectMemberDeclarators: { via: [[TSKindId.AnonymousObjectMemberDeclarators, 'items']] } },
+		list: { items: 'anonymousObjectMemberDeclarators' }
+	},
+	[TSKindId.ImplicitArrayCreationExpression]: {
+		build: (slots) =>
+			R.buildImplicitArrayCreationExpression({
+				commas: slots._comma,
+				initializerExpression: slots._initializer_expression
+			} as never),
+		properties: {
+			initializerExpression: {
+				via: [
+					[TSKindId.InitializerExpression, 'expressions'],
+					[TSKindId.Expressions, 'items']
+				]
+			}
+		}
+	},
+	[TSKindId.ImplicitObjectCreationExpression]: {
+		build: (slots) =>
+			R.buildImplicitObjectCreationExpression({
+				argumentList: slots._argument_list,
+				initializerExpression: slots._initializer_expression
+			} as never),
+		properties: {
+			argumentList: { via: [[TSKindId.ArgumentList, 'arguments']] },
+			initializerExpression: { list: TSKindId.InitializerExpression }
+		}
+	},
+	[TSKindId.ImplicitStackallocExpression]: {
+		build: (slots) => R.buildImplicitStackallocExpression(slots._initializer_expression as never),
+		properties: {
+			initializerExpression: {
+				via: [
+					[TSKindId.InitializerExpression, 'expressions'],
+					[TSKindId.Expressions, 'items']
+				]
+			}
+		}
+	},
+	[TSKindId.CollectionExpression]: {
+		build: (slots) => R.buildCollectionExpression(slots._collection_elements as never),
+		properties: { collectionElements: { via: [[TSKindId.CollectionElements, 'items']] } },
+		list: { items: 'collectionElements' }
+	},
+	[TSKindId.CollectionElement]: { build: (slots) => R.buildCollectionElement(slots._content as never) },
+	[TSKindId.ExpressionElement]: { build: (slots) => R.buildExpressionElement(slots._expression as never) },
+	[TSKindId.SpreadElement]: { build: (slots) => R.buildSpreadElement(slots._expression as never) },
+	[TSKindId.InitializerExpression]: {
+		build: (slots) => R.buildInitializerExpression(slots._expressions as never),
+		properties: { expressions: { via: [[TSKindId.Expressions, 'items']] } },
+		list: { items: 'expressions' }
+	},
+	[TSKindId.DeclarationExpression]: {
+		build: (slots) => R.buildDeclarationExpression({ type: slots._type, name: slots._name } as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'DeclarationExpression.name'
+			)
+	},
+	[TSKindId.DefaultExpression]: { build: (slots) => R.buildDefaultExpression(slots._type as never) },
+	[TSKindId.WithExpression]: {
+		build: (slots) =>
+			R.buildWithExpression({ expression: slots._expression, withInitializers: slots._with_initializers } as never),
+		properties: { withInitializers: { via: [[TSKindId.WithInitializers, 'items']] } }
+	},
+	[TSKindId.WithInitializer]: {
+		build: (slots) => R.buildWithInitializer({ identifier: slots._identifier, expression: slots._expression } as never)
+	},
+	[TSKindId.SizeofExpression]: { build: (slots) => R.buildSizeofExpression(slots._type as never) },
+	[TSKindId.TypeofExpression]: { build: (slots) => R.buildTypeofExpression(slots._type as never) },
+	[TSKindId.MakerefExpression]: { build: (slots) => R.buildMakerefExpression(slots._expression as never) },
+	[TSKindId.RefExpression]: { build: (slots) => R.buildRefExpression(slots._expression as never) },
+	[TSKindId.ReftypeExpression]: { build: (slots) => R.buildReftypeExpression(slots._expression as never) },
+	[TSKindId.RefvalueExpression]: {
+		build: (slots) => R.buildRefvalueExpression({ value: slots._value, type: slots._type } as never)
+	},
+	[TSKindId.StackallocExpression]: {
+		build: (slots) =>
+			R.buildStackallocExpression({ type: slots._type, initializerExpression: slots._initializer_expression } as never),
+		properties: { initializerExpression: { list: TSKindId.InitializerExpression } }
+	},
+	[TSKindId.RangeExpression]: {
+		build: (slots) =>
+			R.buildRangeExpression({ expression1: slots._expression1, expression2: slots._expression2 } as never)
+	},
+	[TSKindId.TupleExpression]: {
+		build: (slots) =>
+			R.buildTupleExpression(...((slots._argument ?? []) as unknown as Parameters<typeof R.buildTupleExpression>)),
+		many: ['arguments']
+	},
+	[TSKindId.CharacterLiteral]: { build: (slots) => R.buildCharacterLiteral(slots._content as never) },
+	[TSKindId.StringLiteral]: {
+		build: (slots) =>
+			R.buildStringLiteral({
+				elements: slots._elements,
+				stringLiteralEncoding: slots._string_literal_encoding
+			} as never),
+		many: ['elements']
+	},
+	[TSKindId.VerbatimStringLiteral]: {
+		build: (slots) => R.buildVerbatimStringLiteral({ content: slots._content, content3: slots._content3 } as never),
+		texts: ['content', 'content3']
+	},
+	[TSKindId.RawStringLiteral]: {
+		build: (slots) =>
+			R.buildRawStringLiteral({
+				rawStringStart: slots._raw_string_start,
+				rawStringContent: slots._raw_string_content,
+				rawStringEnd: slots._raw_string_end,
+				rawStringLiteralText: slots._raw_string_literal_text
+			} as never)
+	},
+	[TSKindId.PreprocIf]: {
+		build: (slots) =>
+			R.buildPreprocIf({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				declarations: slots._declarations,
+				alternative: slots._alternative
+			} as never),
+		many: ['declarations'],
+		properties: { alternative: { list: TSKindId.PreprocElse } }
+	},
+	[TSKindId.PreprocElse]: {
+		build: (slots) =>
+			R.buildPreprocElse(...((slots._declarations ?? []) as unknown as Parameters<typeof R.buildPreprocElse>)),
+		many: ['declarations']
+	},
+	[TSKindId.PreprocElif]: {
+		build: (slots) =>
+			R.buildPreprocElif({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				declarations: slots._declarations,
+				alternative: slots._alternative
+			} as never),
+		many: ['declarations'],
+		properties: { alternative: { list: TSKindId.PreprocElse } }
+	},
+	[TSKindId.PreprocIfInTopLevel]: {
+		build: (slots) =>
+			R.buildPreprocIfInTopLevel({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				elements: slots._elements,
+				alternative: slots._alternative
+			} as never),
+		many: ['elements'],
+		properties: { alternative: { list: TSKindId.PreprocElseInTopLevel } }
+	},
+	[TSKindId.PreprocElseInTopLevel]: {
+		build: (slots) =>
+			R.buildPreprocElseInTopLevel(
+				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildPreprocElseInTopLevel>)
+			),
+		many: ['elements']
+	},
+	[TSKindId.PreprocElifInTopLevel]: {
+		build: (slots) =>
+			R.buildPreprocElifInTopLevel({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				elements: slots._elements,
+				alternative: slots._alternative
+			} as never),
+		many: ['elements'],
+		properties: { alternative: { list: TSKindId.PreprocElseInTopLevel } }
+	},
+	[TSKindId.PreprocIfInExpression]: {
+		build: (slots) =>
+			R.buildPreprocIfInExpression({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				expression: slots._expression,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocElseInExpression]: { build: (slots) => R.buildPreprocElseInExpression(slots._expression as never) },
+	[TSKindId.PreprocElifInExpression]: {
+		build: (slots) =>
+			R.buildPreprocElifInExpression({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				expression: slots._expression,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocIfInEnumMemberDeclaration]: {
+		build: (slots) =>
+			R.buildPreprocIfInEnumMemberDeclaration({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				enumMemberDeclaration: slots._enum_member_declaration,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocElseInEnumMemberDeclaration]: {
+		build: (slots) => R.buildPreprocElseInEnumMemberDeclaration(slots._enum_member_declaration as never)
+	},
+	[TSKindId.PreprocElifInEnumMemberDeclaration]: {
+		build: (slots) =>
+			R.buildPreprocElifInEnumMemberDeclaration({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				enumMemberDeclaration: slots._enum_member_declaration,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocIfInAttributeList]: {
+		build: (slots) =>
+			R.buildPreprocIfInAttributeList({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				attributeList: slots._attribute_list,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocElseInAttributeList]: {
+		build: (slots) => R.buildPreprocElseInAttributeList(slots._attribute_list as never)
+	},
+	[TSKindId.PreprocElifInAttributeList]: {
+		build: (slots) =>
+			R.buildPreprocElifInAttributeList({
+				condition: slots._condition,
+				preprocIfText2: slots._preproc_if_text2,
+				attributeList: slots._attribute_list,
+				alternative: slots._alternative
+			} as never)
+	},
+	[TSKindId.PreprocParenthesizedExpression]: {
+		build: (slots) => R.buildPreprocParenthesizedExpression(slots._preproc_expression as never)
+	},
+	[TSKindId.UnaryExpression]: { build: (slots) => R.buildUnaryExpression(slots._argument as never) },
+	[TSKindId.PreprocBinaryExpression]: {
+		build: (slots) =>
+			R.buildPreprocBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never)
+	},
+	[TSKindId.PreprocRegion]: {
+		build: (slots) =>
+			R.buildPreprocRegion({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocEndregion]: {
+		build: (slots) =>
+			R.buildPreprocEndregion({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocLine]: {
+		build: (slots) => R.buildPreprocLine({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocPragma]: {
+		build: (slots) =>
+			R.buildPreprocPragma({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocNullable]: {
+		build: (slots) =>
+			R.buildPreprocNullable({
+				setting: slots._setting,
+				target: slots._target,
+				preprocIfText2: slots._preproc_if_text2
+			} as never)
+	},
+	[TSKindId.PreprocError]: {
+		build: (slots) =>
+			R.buildPreprocError({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocWarning]: {
+		build: (slots) =>
+			R.buildPreprocWarning({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocDefine]: {
+		build: (slots) =>
+			R.buildPreprocDefine({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.PreprocUndef]: {
+		build: (slots) =>
+			R.buildPreprocUndef({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never)
+	},
+	[TSKindId.ShebangDirective]: {
+		build: (slots) => R.buildShebangDirective(slots._content as never),
+		texts: ['content']
+	},
+	[TSKindId.RealLiteralArm1]: {
+		build: (slots) =>
+			R.buildRealLiteralArm1({
+				integer: slots._integer,
+				fraction: slots._fraction,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				content: slots._content
+			} as never),
+		texts: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'content'],
+		branch: { slots: ['marker', 'exponentSign', 'exponent'], required: ['marker', 'exponent'] }
+	},
+	[TSKindId.RealLiteralArm2]: {
+		build: (slots) =>
+			R.buildRealLiteralArm2({
+				fraction: slots._fraction,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				content: slots._content
+			} as never),
+		texts: ['fraction', 'marker', 'exponentSign', 'exponent', 'content'],
+		branch: { slots: ['marker', 'exponentSign', 'exponent'], required: ['marker', 'exponent'] }
+	},
+	[TSKindId.RealLiteralArm3]: {
+		build: (slots) =>
+			R.buildRealLiteralArm3({
+				integer: slots._integer,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				content: slots._content
+			} as never),
+		texts: ['integer', 'marker', 'exponentSign', 'exponent', 'content']
+	},
+	[TSKindId.RealLiteralArm4]: {
+		build: (slots) => R.buildRealLiteralArm4({ integer: slots._integer, content: slots._content } as never),
+		texts: ['integer', 'content']
+	},
+	[TSKindId.CommentArm1]: { build: (slots) => R.buildCommentArm1(slots._content as never), texts: ['content'] },
+	[TSKindId.CommentArm2]: {
+		build: (slots) => R.buildCommentArm2(slots._content as never),
+		texts: ['content'],
+		check: (node, handle) => checkDelimited(handle, node, _delimited_buildCommentArm2, [node.content!()])
+	},
+	[TSKindId.Attributes]: {
+		build: (slots, options) =>
+			R.buildAttributes({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: {
+			items: 'items',
+			wrapper: {
+				kind: TSKindId.Attribute,
+				content: 'name',
+				decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+			}
+		}
+	},
+	[TSKindId.EnumMemberDeclarationListElements]: {
+		build: (slots, options) =>
+			R.buildEnumMemberDeclarationListElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.Arguments]: {
+		build: (slots, options) =>
+			R.buildArguments({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: {
+			items: 'items',
+			wrapper: {
+				kind: TSKindId.Argument,
+				content: 'content',
+				decorations: [
+					{ accessor: 'name', storage: '_name', many: false },
+					{ accessor: 'modifier', storage: '_modifier', many: false }
+				]
+			}
+		}
+	},
+	[TSKindId.ForStatementConditionsInitializer]: {
+		build: (slots) =>
+			R.buildForStatementConditionsInitializer(
+				...((slots._content ?? []) as unknown as Parameters<typeof R.buildForStatementConditionsInitializer>)
+			),
+		many: ['contents']
+	},
+	[TSKindId.SwitchSectionArm1]: {
+		build: (slots) => R.buildSwitchSectionArm1({ pattern: slots._pattern, whenClause: slots._when_clause } as never),
+		properties: { whenClause: { via: [[TSKindId.WhenClause, 'expression']] } }
+	},
+	[TSKindId.SwitchSectionArm2]: { build: (slots) => R.buildSwitchSectionArm2(slots._content as never) },
+	[TSKindId.ListPatternElements]: {
+		build: (slots, options) =>
+			R.buildListPatternElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.Subpatterns]: {
+		build: (slots, options) =>
+			R.buildSubpatterns({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: {
+			items: 'items',
+			wrapper: {
+				kind: TSKindId.Subpattern,
+				content: 'pattern',
+				decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+			}
+		}
+	},
+	[TSKindId.SwitchExpressionArms]: {
+		build: (slots, options) =>
+			R.buildSwitchExpressionArms(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.AnonymousObjectMemberDeclarators]: {
+		build: (slots, options) =>
+			R.buildAnonymousObjectMemberDeclarators(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.CollectionElements]: {
+		build: (slots, options) =>
+			R.buildCollectionElements(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		properties: { items: { each: [[TSKindId.CollectionElement, 'content']] } },
+		list: { items: 'items' }
+	},
+	[TSKindId.Expressions]: {
+		build: (slots, options) =>
+			R.buildExpressions({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.WithInitializers]: {
+		build: (slots, options) =>
+			R.buildWithInitializers(
+				{ delimiter: slots._delimiter, ...options } as never,
+				...((slots._item ?? []) as never[])
+			),
+		many: ['items'],
+		settings: [['delimiter', '_delimiter']],
+		list: { items: 'items' }
+	},
+	[TSKindId.PreprocLineArm1]: {
+		build: (slots) =>
+			R.buildPreprocLineArm1({ integerLiteral: slots._integer_literal, stringLiteral: slots._string_literal } as never)
+	},
+	[TSKindId.PreprocLineArm2]: {
+		build: (slots) =>
+			R.buildPreprocLineArm2({
+				startLine: slots._start_line,
+				startCharacter: slots._start_character,
+				endLine: slots._end_line,
+				endCharacter: slots._end_character,
+				characterOffset: slots._character_offset,
+				stringLiteral: slots._string_literal
+			} as never)
+	},
+	[TSKindId.PreprocPragmaArm1]: {
+		build: (slots) => R.buildPreprocPragmaArm1({ operator: slots._operator, elements: slots._element } as never),
+		many: ['elements']
+	},
+	[TSKindId.PreprocPragmaArm2]: {
+		build: (slots) =>
+			R.buildPreprocPragmaArm2({ fileName: slots._file_name, guid: slots._guid, checksum: slots._checksum } as never)
+	},
+	[TSKindId.AttributeArgumentArm]: {
+		build: (slots) => R.buildAttributeArgumentArm({ name: slots._name, operator: slots._operator } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'AttributeArgumentArm.name')
+	},
+	[TSKindId.PropertyDeclarationArm]: {
+		build: (slots) => R.buildPropertyDeclarationArm({ accessors: slots._accessors, value: slots._value } as never),
+		properties: { accessors: { via: [[TSKindId.AccessorList, 'accessorDeclarations']] } }
+	},
+	[TSKindId.CallingConventionArm]: {
+		build: (slots) =>
+			R.buildCallingConventionArm(
+				...((slots._element ?? []) as unknown as Parameters<typeof R.buildCallingConventionArm>)
+			),
+		many: ['elements']
+	},
+	[TSKindId.ForeachStatementInitializerArm]: {
+		build: (slots) => R.buildForeachStatementInitializerArm({ type: slots._type, left: slots._left } as never),
+		properties: { left: { list: TSKindId.TuplePattern } }
+	},
+	[TSKindId.SubpatternArm]: {
+		build: (slots) => R.buildSubpatternArm({ expression: slots._expression, identifier: slots._identifier } as never),
+		crosses: { expression: ['identifier'], identifier: ['expression'] }
+	},
+	[TSKindId.QueryBodyGroup]: {
+		build: (slots) =>
+			R.buildQueryBodyGroup({
+				identifier: slots._identifier,
+				queryClauses: slots._query_clauses,
+				selectOrGroupClause: slots._select_or_group_clause
+			} as never),
+		many: ['queryClauses']
+	},
+	[TSKindId.AnonymousObjectMemberDeclaratorArm]: {
+		build: (slots) => R.buildAnonymousObjectMemberDeclaratorArm({ name: slots._name, value: slots._value } as never),
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'AnonymousObjectMemberDeclaratorArm.name'
+			)
+	},
+	[TSKindId.Ordering]: {
+		build: (slots) => R.buildOrdering({ expression: slots._expression, direction: slots._direction } as never)
+	},
+	[TSKindId.SwitchStatementParenthesized]: {
+		build: (slots) => R.buildSwitchStatementParenthesized({ value: slots._value, body: slots._body } as never),
+		properties: { body: { via: [[TSKindId.SwitchBody, 'switchSections']] } }
+	},
+	[TSKindId.SwitchStatementTuple]: {
+		build: (slots) => R.buildSwitchStatementTuple({ value: slots._value, body: slots._body } as never),
+		properties: {
+			value: { via: [[TSKindId.TupleExpression, 'arguments']] },
+			body: { via: [[TSKindId.SwitchBody, 'switchSections']] }
+		}
+	},
+	[TSKindId.TypeParameterConstraintDefault]: {
+		build: (slots) => R.buildTypeParameterConstraintDefault(slots._content as never)
+	},
+	[TSKindId.EnumDeclarationWithBody]: {
+		build: (slots) =>
+			R.buildEnumDeclarationWithBody({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				baseList: slots._base_list,
+				body: slots._body
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		properties: {
+			body: {
+				via: [
+					[TSKindId.EnumMemberDeclarationList, 'elements'],
+					[TSKindId.EnumMemberDeclarationListElements, 'items']
+				]
+			}
+		},
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'EnumDeclarationWithBody.name'
+			)
+	},
+	[TSKindId.EnumDeclarationWithoutBody]: {
+		build: (slots) =>
+			R.buildEnumDeclarationWithoutBody({
+				attributeLists: slots._attribute_lists,
+				modifiers: slots._modifier,
+				name: slots._name,
+				baseList: slots._base_list
+			} as never),
+		many: ['attributeLists', 'modifiers'],
+		name: (text) =>
+			wordAt(
+				text,
+				R.buildIdentifier_unguarded as (text: string) => unknown,
+				refusedWords0,
+				'EnumDeclarationWithoutBody.name'
+			)
+	},
+	[TSKindId.DeclarationListBodyWithBody]: {
+		build: (slots) => R.buildDeclarationListBodyWithBody(slots._body as never),
+		properties: { body: { via: [[TSKindId.DeclarationList, 'declarations']] } }
+	},
+	[TSKindId.TypeArgumentListUnbound]: {
+		build: (slots) => R.buildTypeArgumentListUnbound({ commas: slots._comma } as never)
+	},
+	[TSKindId.TypeArgumentListBound]: {
+		build: (slots) =>
+			R.buildTypeArgumentListBound(
+				...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeArgumentListBound>)
+			),
+		many: ['types']
+	},
+	[TSKindId.RecordBaseNames]: {
+		build: (slots) =>
+			R.buildRecordBaseNames(...((slots._name ?? []) as unknown as Parameters<typeof R.buildRecordBaseNames>)),
+		many: ['names']
+	},
+	[TSKindId.RecordBasePrimaryConstructor]: {
+		build: (slots) =>
+			R.buildRecordBasePrimaryConstructor({
+				primaryConstructorBaseType: slots._primary_constructor_base_type,
+				names: slots._name
+			} as never),
+		many: ['names']
+	},
+	[TSKindId.UsingDirectiveAlias]: {
+		build: (slots) => R.buildUsingDirectiveAlias({ name: slots._name, type: slots._type } as never),
+		name: (text) =>
+			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'UsingDirectiveAlias.name')
+	},
+	[TSKindId.ElementBindingExpression]: {
+		build: (slots) => R.buildElementBindingExpression(slots._arguments as never),
+		properties: { arguments: { via: [[TSKindId.Arguments, 'items']] } }
+	}
+};
+
+export const draftLeaves: DraftLeaves = {
+	[TSKindId.AttributeTargetSpecifier]: R.objectAttributeTargetSpecifier$view,
+	[TSKindId.InterpolationFormatClause]: R.objectInterpolationFormatClause$view,
+	[TSKindId.CharacterLiteralContent]: R.objectCharacterLiteralContent$view,
+	[TSKindId.StringLiteralContent]: R.objectStringLiteralContent$view,
+	[TSKindId.StringLiteralEncoding]: R.objectStringLiteralEncoding$view,
+	[TSKindId.RawStringLiteralText]: R.objectRawStringLiteralText$view,
+	[TSKindId.Identifier]: R.objectIdentifier$view,
+	[TSKindId.PreprocIfText2]: R.objectPreprocIfText2$view,
+	[TSKindId.PreprocArg]: R.objectPreprocArg$view,
+	[TSKindId.IntegerLiteralArm1]: R.objectIntegerLiteralArm1$view,
+	[TSKindId.IntegerLiteralArm2]: R.objectIntegerLiteralArm2$view,
+	[TSKindId.IntegerLiteralArm3]: R.objectIntegerLiteralArm3$view,
+	[TSKindId.EscapeSequenceArm1]: R.objectEscapeSequenceArm1$view,
+	[TSKindId.EscapeSequenceArm2]: R.objectEscapeSequenceArm2$view,
+	[TSKindId.EscapeSequenceArm3]: R.objectEscapeSequenceArm3$view,
+	[TSKindId.EscapeSequenceArm4]: R.objectEscapeSequenceArm4$view,
+	[TSKindId.TypeParameterConstraintClass]: R.objectTypeParameterConstraintClass$view,
+	[TSKindId.InterpolationRegularStart]: R.objectInterpolationRegularStart$view,
+	[TSKindId.InterpolationVerbatimStart]: R.objectInterpolationVerbatimStart$view,
+	[TSKindId.InterpolationRawStart]: R.objectInterpolationRawStart$view,
+	[TSKindId.InterpolationStartQuote]: R.objectInterpolationStartQuote$view,
+	[TSKindId.InterpolationEndQuote]: R.objectInterpolationEndQuote$view,
+	[TSKindId.InterpolationOpenBrace]: R.objectInterpolationOpenBrace$view,
+	[TSKindId.InterpolationCloseBrace]: R.objectInterpolationCloseBrace$view,
+	[TSKindId.StringContent]: R.objectStringContent$view,
+	[TSKindId.RawStringStart]: R.objectRawStringStart$view,
+	[TSKindId.RawStringEnd]: R.objectRawStringEnd$view,
+	[TSKindId.RawStringContent]: R.objectRawStringContent$view
+};

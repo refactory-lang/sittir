@@ -257,6 +257,25 @@ export function recordSlots(holder: RecordPosition, word: number, run: boolean, 
 	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeCell(list.records, items.words[items.start + n]!), word, n, route)));
 }
 
+/** Item `item` of the list whose cell is at `word` of the record `holder` is at, as read data. */
+export function recordItem(holder: RecordPosition, word: number, item: number): unknown {
+	return itemData(holder, itemCell(holder, word, item), word, item, undefined);
+}
+
+function itemCell(holder: RecordPosition, word: number, item: number): RecordCell {
+	const { records, run } = listOf(holder, word);
+	const { words, start } = wordsAt(records, run, item + 1);
+	return decodeCell(records, words[start + item]!);
+}
+
+/** The record the cell at `word` of the record `holder` is at names, or item `item` of the list it names, as a position; nothing when the cell names no record. */
+export function childPosition(holder: RecordPosition, word: number, item?: number): RecordPosition | undefined {
+	const cell = item === undefined ? slotCell(holder, word) : itemCell(holder, word, item);
+	const arena = holder.$tree.arena;
+	if (cell.form !== 'child' || arena === undefined) return undefined;
+	return { $type: arena.kindAt(cell.at), $tree: holder.$tree, $at: cell.at, $_layout: undefined, $link: holderLink(holder, arena), $cellWord: word, $item: item ?? 0 };
+}
+
 /** The number of items the slot whose cell is at `word` of the record `holder` is at holds, a list's when `run` says its cell names a run of item cells. */
 export function recordLength(holder: RecordPosition, word: number, run: boolean): number {
 	if (!run) return recordPresent(holder, word) ? 1 : 0;

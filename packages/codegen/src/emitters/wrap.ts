@@ -667,7 +667,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			resolveFieldStorageInfo(f, nodeMap).kind === 'count'
 				? storageCallExpr('v', slotStorageCoercion(f, nodeMap, kindEntries, false), false)
 				: branch?.options.includes(method) === true && f.optionDefaultArm !== undefined
-					? `(v ?? ${asciiJson(f.optionDefaultArm)})`
+					? `(${nodeStorage.slots.filter((slot) => branch!.keys.includes(slot.propertyName)).map((slot) => `data.${slot.storageKey} !== undefined`).join(' || ')} ? (v ?? ${asciiJson(f.optionDefaultArm)}) : undefined)`
 					: 'v';
 		const setOf = (cleared: string): string =>
 			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;

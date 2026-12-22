@@ -4,8 +4,9 @@ import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs } from '@sittir/types';
 import { restItems } from '@sittir/common/utils';
-import { stageLeaf, stageNode } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
+import * as R from './raw.js';
 
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
 	const { _content } = D.buildPattern$data(value);
@@ -375,3 +376,125 @@ export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePro
 		D.buildUnicodePropertyName$text(text)
 	) as unknown as LeafLiteral<T.UnicodePropertyName.Bound['$type']>;
 }
+
+export const draftKinds: DraftKinds = {
+	[TSKindId.Pattern]: { build: (slots) => R.buildPattern(slots._content as never) },
+	[TSKindId.Alternation]: {
+		build: (slots) => R.buildAlternation(...((slots._terms ?? []) as unknown as Parameters<typeof R.buildAlternation>)),
+		many: ['terms']
+	},
+	[TSKindId.Term]: {
+		build: (slots) => R.buildTerm(...((slots._term_group ?? []) as unknown as Parameters<typeof R.buildTerm>)),
+		many: ['termGroups']
+	},
+	[TSKindId.LookaroundAssertion]: { build: (slots) => R.buildLookaroundAssertion(slots._content as never) },
+	[TSKindId.LookaheadAssertion]: {
+		build: (slots) => R.buildLookaheadAssertion({ operator: slots._operator, pattern: slots._pattern } as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.LookbehindAssertion]: {
+		build: (slots) => R.buildLookbehindAssertion({ operator: slots._operator, pattern: slots._pattern } as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.CharacterClass]: {
+		build: (slots) =>
+			R.buildCharacterClass({
+				negation: slots._negation,
+				leading: slots._leading,
+				classAtoms: slots._class_atoms,
+				trailing: slots._trailing
+			} as never),
+		many: ['classAtoms']
+	},
+	[TSKindId.PosixCharacterClass]: { build: (slots) => R.buildPosixCharacterClass(slots._posix_class_name as never) },
+	[TSKindId.ClassRange]: { build: (slots) => R.buildClassRange({ start: slots._start, end: slots._end } as never) },
+	[TSKindId.AnonymousCapturingGroup]: {
+		build: (slots) => R.buildAnonymousCapturingGroup(slots._pattern as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.NamedCapturingGroup]: {
+		build: (slots) =>
+			R.buildNamedCapturingGroup({
+				operator: slots._operator,
+				groupName: slots._group_name,
+				pattern: slots._pattern
+			} as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.NonCapturingGroup]: {
+		build: (slots) => R.buildNonCapturingGroup(slots._pattern as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.ZeroOrMore]: { build: (slots) => R.buildZeroOrMore({ lazy: slots._lazy } as never) },
+	[TSKindId.OneOrMore]: { build: (slots) => R.buildOneOrMore({ lazy: slots._lazy } as never) },
+	[TSKindId.Optional]: { build: (slots) => R.buildOptional({ lazy: slots._lazy } as never) },
+	[TSKindId.CountQuantifier]: {
+		build: (slots) => R.buildCountQuantifier({ content: slots._content, lazy: slots._lazy } as never)
+	},
+	[TSKindId.BackreferenceEscape]: { build: (slots) => R.buildBackreferenceEscape(slots._group_name as never) },
+	[TSKindId.NamedGroupBackreference]: { build: (slots) => R.buildNamedGroupBackreference(slots._group_name as never) },
+	[TSKindId.CharacterClassEscape]: { build: (slots) => R.buildCharacterClassEscape(slots._content as never) },
+	[TSKindId.UnicodePropertyValueExpression]: {
+		build: (slots) =>
+			R.buildUnicodePropertyValueExpression({
+				unicodePropertyValueExpressionGroup: slots._unicode_property_value_expression_group,
+				unicodePropertyValue: slots._unicode_property_value
+			} as never)
+	},
+	[TSKindId.IdentityEscape]: { build: (slots) => R.buildIdentityEscape(slots._content as never), texts: ['content'] },
+	[TSKindId.TermGroup]: {
+		build: (slots) => R.buildTermGroup({ content: slots._content, quantifier: slots._quantifier } as never)
+	},
+	[TSKindId.CountQuantifierGroup]: { build: (slots) => R.buildCountQuantifierGroup(slots._decimal_digits as never) },
+	[TSKindId.CountQuantifierArm]: {
+		build: (slots) =>
+			R.buildCountQuantifierArm({
+				decimalDigits: slots._decimal_digits,
+				countQuantifierGroup: slots._count_quantifier_group
+			} as never)
+	},
+	[TSKindId.CharacterClassEscapeArm]: {
+		build: (slots) =>
+			R.buildCharacterClassEscapeArm({
+				characterClassEscapeText2: slots._character_class_escape_text2,
+				unicodePropertyValueExpression: slots._unicode_property_value_expression
+			} as never)
+	},
+	[TSKindId.UnicodePropertyValueExpressionGroup]: {
+		build: (slots) => R.buildUnicodePropertyValueExpressionGroup(slots._unicode_property_name as never)
+	},
+	[TSKindId.InlineFlagsGroupEnable]: {
+		build: (slots) => R.buildInlineFlagsGroupEnable({ enabled: slots._enabled, pattern: slots._pattern } as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.InlineFlagsGroupToggle]: {
+		build: (slots) =>
+			R.buildInlineFlagsGroupToggle({
+				enabled: slots._enabled,
+				disabled: slots._disabled,
+				pattern: slots._pattern
+			} as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	},
+	[TSKindId.InlineFlagsGroupDisable]: {
+		build: (slots) => R.buildInlineFlagsGroupDisable({ disabled: slots._disabled, pattern: slots._pattern } as never),
+		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
+	}
+};
+
+export const draftLeaves: DraftLeaves = {
+	[TSKindId.PatternCharacter]: R.objectPatternCharacter$view,
+	[TSKindId.PosixClassName]: R.objectPosixClassName$view,
+	[TSKindId.ClassCharacter]: R.objectClassCharacter$view,
+	[TSKindId.Flags]: R.objectFlags$view,
+	[TSKindId.DecimalEscape]: R.objectDecimalEscape$view,
+	[TSKindId.CharacterClassEscapeText1]: R.objectCharacterClassEscapeText1$view,
+	[TSKindId.CharacterClassEscapeText2]: R.objectCharacterClassEscapeText2$view,
+	[TSKindId.UnicodeCharacterEscape]: R.objectUnicodeCharacterEscape$view,
+	[TSKindId.UnicodePropertyValue]: R.objectUnicodePropertyValue$view,
+	[TSKindId.ControlEscape]: R.objectControlEscape$view,
+	[TSKindId.ControlLetterEscape]: R.objectControlLetterEscape$view,
+	[TSKindId.GroupName]: R.objectGroupName$view,
+	[TSKindId.DecimalDigits]: R.objectDecimalDigits$view,
+	[TSKindId.UnicodePropertyName]: R.objectUnicodePropertyName$view
+};

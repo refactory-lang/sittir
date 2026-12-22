@@ -3922,10 +3922,7 @@ export function wrapResourceSpecification(
 	node[SELF] = node;
 	node.$with = { resources: O.objectResourceSpecification$with$resources, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapResourceSpecification$listRead)
-	);
+	holdReadItems(node, wrapResourceSpecification$listRead);
 	return node as unknown as T.ResourceSpecification.Parsed;
 }
 function wrapResourceSpecification$with(node: Held, setter: string, args: readonly unknown[]): unknown {

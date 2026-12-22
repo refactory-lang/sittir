@@ -18,7 +18,7 @@ import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivi
 import { draftInScope } from './draft.ts';
 import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, patchListOptions, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
@@ -297,17 +297,33 @@ function triviaWriter(target: object, handle: EngineHandle | undefined) {
 		writeTrivia(node, { [side]: scoped(() => items.map((item) => triviaEntryOf(item, handle.current))) });
 		return node;
 	};
-	const inner = (items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] => {
+	const refuseInner = (items: readonly unknown[]): void => {
 		if (!facts.innerKinds.has(kind())) throw new Error(`trivia: ${kind()} has no inner site; attach to a child with leading/trailing`);
-		if (items.length === 0) return read('inner');
-		if (!isEmptyNode(node)) throw new Error(`trivia: ${kind()} is not empty; attach to a child with leading/trailing`);
-		return write('inner', items);
+		if (items.length > 0 && !isEmptyNode(node)) throw new Error(`trivia: ${kind()} is not empty; attach to a child with leading/trailing`);
+	};
+	const inner = (items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] => {
+		refuseInner(items);
+		return items.length === 0 ? read('inner') : write('inner', items);
 	};
 	return {
+		set: (side: TriviaSideName, items: readonly unknown[]): AnyUntypedNode => {
+			if (side === 'inner') refuseInner(items);
+			return write(side, items);
+		},
 		side: (position: 'leading' | 'trailing', items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] =>
 			items.length === 0 ? read(position) : write(position, items),
 		inner
 	};
+}
+
+export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<unknown>): void {
+	const writer = triviaWriter(node, handle);
+	for (const side of TRIVIA_SIDES) if (sides[side] !== undefined) writer.set(side, sides[side]);
+}
+
+export function sideRead(node: object, handle: EngineHandle, side: TriviaSideName): readonly TriviaEntry[] {
+	const writer = triviaWriter(node, handle);
+	return (side === 'inner' ? writer.inner([]) : writer.side(side, [])) as readonly TriviaEntry[];
 }
 
 function hydratedEntries(entries: readonly TriviaEntry[], tree: TreeHandle | undefined): readonly TriviaEntry[] {
@@ -382,22 +398,49 @@ export function patchesByCopy(source: object): boolean {
 	return isParsedPosition(source) && source.$tree.arena !== undefined;
 }
 
+export interface SlotChange {
+	readonly at: number;
+	readonly accessor: string;
+	readonly value: unknown;
+}
+
 export function setSlot(source: object, kind: number, kindName: string, at: number, accessor: string, value: unknown): object {
-	const handle = currentHandle();
-	admitEngines(handle, kindName, accessor, value);
-	const arena = handleArena(handle);
+	admitEngines(currentHandle(), kindName, accessor, value);
+	return setSlots(source, kind, [{ at, accessor, value }]);
+}
+
+export function setListOptions(source: object, kind: number, delimiter: number | undefined, separator: number | undefined): object {
+	return setSlots(source, kind, NO_CHANGES, [delimiter, separator]);
+}
+
+const NO_CHANGES: readonly SlotChange[] = [];
+
+export function setSlots(source: object, kind: number, changes: readonly SlotChange[], listOptions?: readonly [delimiter: number | undefined, separator: number | undefined]): object {
+	const arena = handleArena(currentHandle());
 	return arena.scope(() => {
-		const record = arena.copy(source, kind, at);
-		const place = arena.placeAt(kind, at);
-		if (place.length === 1) patchCount(record, place[0], value);
-		else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
-		else if (place[0] !== 'side') {
-			if (!place[1]) patchCell(arena, record, place[0], carriedSlot(source, accessor, value));
-			else patchList(arena, record, place[0], value as readonly unknown[]);
+		const record = arena.copy(source, kind);
+		const places = arena.placesOf(kind);
+		if (record.copyOf !== undefined) for (const change of changes) setPlace(arena, source, record, places[change.at]!, change);
+		else {
+			let next = 0;
+			for (let at = 0; at < places.length; at++) {
+				const place = places[at]!;
+				if (changes[next]?.at === at) setPlace(arena, source, record, place, changes[next++]!);
+				else if (listOptions === undefined || place[0] !== 'side') arena.carry(source, record, place);
+			}
 		}
-		arena.carry(source, record, at);
+		if (listOptions !== undefined) patchListOptions(arena, record, ...listOptions);
 		return arena.view(record);
 	});
+}
+
+function setPlace(arena: Arena, source: object, record: BuiltDraft, place: BuiltPlaceRow, { accessor, value }: SlotChange): void {
+	if (place.length === 1) patchCount(record, place[0], value);
+	else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
+	else if (place[0] !== 'side') {
+		if (!place[1]) patchCell(arena, record, place[0], carriedSlot(source, accessor, value));
+		else patchList(arena, record, place[0], value as readonly unknown[]);
+	}
 }
 
 export function carriedSlot(source: object, accessor: string, value: unknown): unknown {
@@ -524,18 +567,6 @@ function textEntryOf(text: string, facts: TriviaFacts): TriviaEntry {
 	return spelled === undefined ? facts.comment(text) : spelled.build(text);
 }
 
-interface StoredDecoration {
-	readonly accessor: string;
-	readonly storage: string;
-	readonly many: boolean;
-}
-
-interface ListViewWrapper {
-	readonly kind: number;
-	readonly content: string;
-	readonly decorations: readonly (string | StoredDecoration)[];
-}
-
 interface ElementConfig {
 	readonly keys?: readonly string[];
 	readonly make: (config: never) => unknown;
@@ -594,8 +625,6 @@ void readonlyArrayCovered;
 
 export const LIST_VIEW_MEMBERS: readonly string[] = [...READONLY_ARRAY_METHODS, 'length'];
 
-const holdsDecoration = (value: unknown): boolean => value !== undefined && value !== false && !(Array.isArray(value) && value.length === 0);
-
 const collapseWrapper = (item: unknown, wrapper: ListViewWrapper | undefined): unknown => {
 	if (wrapper === undefined || item === null || typeof item !== 'object') return item;
 	const node = item as Members & Record<string, unknown>;
@@ -620,6 +649,7 @@ export const LIST_METHODS = Object.fromEntries(
 export const listIterator: (this: ArrayLike<unknown>) => ArrayIterator<unknown> = Array.prototype.values;
 
 export { holdListItems, holdReadItems } from './list-fills.ts';
+import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
 
 export function holdBuiltItems(node: object, key: string, wrapper?: ListViewWrapper): void {
 	if ((node as Record<string, unknown>)[key] == null) return;
@@ -1018,6 +1048,7 @@ export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spa
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
 export { stageLeaf, stageNode } from './draft.ts';
+export type { DraftKinds, DraftLeaves } from './draft-kinds.ts';
 export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
 import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';

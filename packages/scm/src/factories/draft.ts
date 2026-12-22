@@ -4,8 +4,9 @@ import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs } from '@sittir/types';
 import { restItems } from '@sittir/common/utils';
-import { stageLeaf, stageNode } from '@sittir/common/utils';
+import { stageLeaf, stageNode, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
+import * as R from './raw.js';
 
 export function buildProgram(...args: unknown[]): T.Program.Bound {
 	const children = restItems(args) as unknown as Admit<T.Definition[]>;
@@ -236,3 +237,113 @@ export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBla
 export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export const draftKinds: DraftKinds = {
+	[TSKindId.Program]: {
+		build: (slots) => R.buildProgram(...((slots._definitions ?? []) as unknown as Parameters<typeof R.buildProgram>)),
+		many: ['definitions']
+	},
+	[TSKindId.EscapeSequence]: { build: (slots) => R.buildEscapeSequence(slots._content as never), texts: ['content'] },
+	[TSKindId.Capture]: { build: (slots) => R.buildCapture(slots._name as never) },
+	[TSKindId.String]: {
+		build: (slots) => R.buildString(slots._string_content as never),
+		properties: { stringContent: { via: [[TSKindId.StringContent, 'contents']] } }
+	},
+	[TSKindId.ImmediateString]: {
+		build: (slots) => R.buildImmediateString(slots._string_content as never),
+		properties: { stringContent: { via: [[TSKindId.StringContent, 'contents']] } }
+	},
+	[TSKindId.StringContent]: {
+		build: (slots) =>
+			R.buildStringContent(...((slots._content ?? []) as unknown as Parameters<typeof R.buildStringContent>)),
+		many: ['contents']
+	},
+	[TSKindId.Parameters]: {
+		build: (slots) =>
+			R.buildParameters(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildParameters>)),
+		many: ['elements']
+	},
+	[TSKindId.Comment]: { build: (slots) => R.buildComment(slots._content as never), texts: ['content'] },
+	[TSKindId.List]: {
+		build: (slots) => R.buildList({ definitions: slots._definitions, elements: slots._elements } as never),
+		many: ['definitions', 'elements']
+	},
+	[TSKindId.Grouping]: {
+		build: (slots) => R.buildGrouping({ groupingGroups: slots._grouping_group, elements: slots._elements } as never),
+		many: ['groupingGroups', 'elements']
+	},
+	[TSKindId.MissingNode]: {
+		build: (slots) => R.buildMissingNode({ name: slots._name, elements: slots._elements } as never),
+		many: ['elements']
+	},
+	[TSKindId.AnonymousNode]: {
+		build: (slots) => R.buildAnonymousNode({ name: slots._name, elements: slots._elements } as never),
+		many: ['elements']
+	},
+	[TSKindId.FieldDefinition]: {
+		build: (slots) => R.buildFieldDefinition({ name: slots._name, definition: slots._definition } as never)
+	},
+	[TSKindId.NegatedField]: { build: (slots) => R.buildNegatedField(slots._identifier as never) },
+	[TSKindId.Predicate]: {
+		build: (slots) =>
+			R.buildPredicate({
+				prefix: slots._prefix,
+				name: slots._name,
+				type: slots._type,
+				parameters: slots._parameters
+			} as never),
+		properties: { parameters: { via: [[TSKindId.Parameters, 'elements']] } }
+	},
+	[TSKindId.ListElementQuantifier]: { build: (slots) => R.buildListElementQuantifier(slots._quantifier as never) },
+	[TSKindId.GroupExpressionArm]: {
+		build: (slots) => R.buildGroupExpressionArm({ left: slots._left, right: slots._right } as never)
+	},
+	[TSKindId.NamedNodeExpressionArm]: {
+		build: (slots) => R.buildNamedNodeExpressionArm({ left: slots._left, right: slots._right } as never)
+	},
+	[TSKindId.GroupingGroup]: {
+		build: (slots) => R.buildGroupingGroup({ groupExpression: slots._group_expression, anchor: slots._anchor } as never)
+	},
+	[TSKindId.NamedNodePlain]: {
+		build: (slots) =>
+			R.buildNamedNodePlain({
+				name: slots._name,
+				namedNodeGroup: slots._named_node_group,
+				elements: slots._elements
+			} as never),
+		many: ['elements']
+	},
+	[TSKindId.NamedNodeSupertyped]: {
+		build: (slots) =>
+			R.buildNamedNodeSupertyped({
+				supertype: slots._supertype,
+				name: slots._name,
+				namedNodeGroup: slots._named_node_group,
+				elements: slots._elements
+			} as never),
+		many: ['elements']
+	},
+	[TSKindId.NamedNodeGroupChildren]: {
+		build: (slots) =>
+			R.buildNamedNodeGroupChildren({
+				anchor: slots._anchor,
+				namedNodeExpressions: slots._named_node_expressions
+			} as never),
+		many: ['namedNodeExpressions']
+	},
+	[TSKindId.NamedNodeGroupAnchoredLast]: {
+		build: (slots) =>
+			R.buildNamedNodeGroupAnchoredLast({
+				anchor: slots._anchor,
+				namedNodeExpressions: slots._named_node_expressions,
+				last: slots._last
+			} as never),
+		many: ['namedNodeExpressions']
+	}
+};
+
+export const draftLeaves: DraftLeaves = {
+	[TSKindId.Identifier]: R.objectIdentifier$view,
+	[TSKindId.ImmediateIdentifier]: R.objectImmediateIdentifier$view,
+	[TSKindId.StringContentText]: R.objectStringContentText$view
+};

@@ -39,6 +39,9 @@ import {
 	refuseParsedStub,
 	elementsWith,
 	holdBuiltItems,
+	holdReadItems,
+	listItems,
+	ownerElements,
 	storedElements,
 	rebuilt,
 	refuseJSON,
@@ -21462,6 +21465,9 @@ export function objectAnonymousObjectMemberDeclarators$with$delimiter(this: With
 	return callSetter(this, 'delimiter', args);
 }
 
+function buildCollectionElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildCollectionElements<A extends NonEmptyArgs<Admit<T.CollectionElement>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCollectionElements>;
@@ -21559,7 +21565,7 @@ function _buildCollectionElements(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildCollectionElements$listRead);
 	return node as unknown as T.CollectionElements.Bound;
 }
 

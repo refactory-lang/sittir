@@ -374,7 +374,9 @@ export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: st
 		postlude: [
 			environment === 'factory'
 				? '  holdListItems(node, heldItems(listView.list));'
-				: `  holdReadItems(node, ownerRead(listView, (value) => hydrate(value, tree), ${wrapper.ref}, ${prefix}$listRead));`
+				: plan.hoisted
+					? listReadPostlude(prefix)
+					: `  holdReadItems(node, ownerRead(listView, (value) => hydrate(value, tree), ${wrapper.ref}, ${prefix}$listRead));`
 		]
 	};
 }

@@ -122,7 +122,7 @@ function attempting<T>(handle: EngineHandle, run: () => T): T {
 
 type Builder = (...args: never[]) => unknown;
 
-type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[]) => unknown;
+type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
 function engineCall(handle: EngineHandle): BuilderCall {
 	return (builder, self, args) =>
@@ -132,29 +132,34 @@ function engineCall(handle: EngineHandle): BuilderCall {
 		});
 }
 
+function draftCall(session: DraftSession): BuilderCall {
+	return (builder, self, args, path) => session.build(builder, self, args, path);
+}
+
 function scopedBuild<B>(build: B, call: BuilderCall): B {
 	const proxies = new WeakMap<object, unknown>();
-	const scope = (value: unknown): unknown => {
+	const scope = (value: unknown, key: string | symbol, holder?: string): unknown => {
 		if (value === null || (typeof value !== 'function' && typeof value !== 'object')) return value;
 		const known = proxies.get(value);
 		if (known !== undefined) return known;
+		const path = holder === undefined ? String(key) : `${holder}.${String(key)}`;
 		const shell = typeof value === 'function' ? () => undefined : {};
 		const proxy = new Proxy(shell, {
 			get: (_, key, receiver) => {
 				const member: unknown = Reflect.get(value, key, receiver);
-				return Object.hasOwn(value, key) ? scope(member) : member;
+				return Object.hasOwn(value, key) ? scope(member, key, path) : member;
 			},
 			has: (_, key) => Reflect.has(value, key),
 			ownKeys: () => Reflect.ownKeys(value),
 			getOwnPropertyDescriptor: (_, key) => {
 				const descriptor = Reflect.getOwnPropertyDescriptor(value, key);
 				if (descriptor === undefined) return undefined;
-				return 'value' in descriptor ? { ...descriptor, value: scope(descriptor.value), configurable: true } : { ...descriptor, configurable: true };
+				return 'value' in descriptor ? { ...descriptor, value: scope(descriptor.value, key, path), configurable: true } : { ...descriptor, configurable: true };
 			},
 			getPrototypeOf: () => Reflect.getPrototypeOf(value),
 			apply: (_, self, args: unknown[]) => {
 				if (typeof value !== 'function') throw new TypeError('builder is not callable');
-				return call(value as Builder, self, args);
+				return call(value as Builder, self, args, path);
 			},
 			set: refuseWrite,
 			defineProperty: refuseWrite,
@@ -165,7 +170,7 @@ function scopedBuild<B>(build: B, call: BuilderCall): B {
 		proxies.set(value, proxy);
 		return proxy;
 	};
-	return scope(build) as B;
+	return scope(build, 'build') as B;
 }
 
 function releasing(rendered: Rendered, release: () => void, writeText: TextWriter): Rendered {
@@ -202,6 +207,7 @@ export function scopeBuilders<T extends object>(engine: object, table: T): T {
 export interface OpenDraft {
 	readonly build: object;
 	readonly session: DraftSession;
+	readonly handle: TreeEngineHandle;
 }
 
 const draftOpeners = new WeakMap<object, () => OpenDraft>();
@@ -469,7 +475,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	builderScopes.set(frozen, (table) => scopedBuild(table, call));
 	draftOpeners.set(frozen, () => {
 		const session = new DraftSession(handle, draftBuilders);
-		return { session, build: scopedBuild(table, (builder, self, args) => session.build(builder, self, args)) };
+		return { session, handle, build: scopedBuild(table, draftCall(session)) };
 	});
 	if (records !== undefined) {
 		const built = nativeArenaRecords(native);

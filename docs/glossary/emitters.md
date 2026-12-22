@@ -13188,21 +13188,61 @@ The store a slot's place takes: a count writes its word, a presence bit sets its
 
 Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`factories/draft.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to.
 
-### `packages/codegen/src/emitters/factories.ts::DraftOptions`
-
-The function a draft builder stages beside its slots to build the kind again with an option replaced: its name and its lines.
-
-### `packages/codegen/src/emitters/factories.ts::draftOptionsLines`
-
-The `<builder>$withOptions` function of a draft builder whose kind takes options beside its one value or its elements: it calls the builder with the stored value and the stored options, the given ones over them. `undefined` for a kind with no option.
-
 ### `packages/codegen/src/emitters/factories.ts::stageLine`
 
 The return of a compound's or list's draft builder: its kind and the slots its data constructor filled, staged and typed as the object builder's result.
 
+### `packages/codegen/src/emitters/factories.ts::DraftArguments`
+
+How a kind's stored slots are passed back to its builder: the storage key of its one value, of its items, or its config's slots, and the list settings it stores (`[option, storage key]`). With `settings` present, even empty, the builder takes options.
+
+### `packages/codegen/src/emitters/factories.ts::draftBuildOf`
+
+The `build` of a kind's draft facts: a function of stored slots, and of options for a kind that takes them, that calls the kind's own builder. A draft builds through it, so a value written in a draft is stored exactly as the builder stores it. Items take their options first, as list builders do.
+
+### `packages/codegen/src/emitters/factories.ts::draftStepsOf`
+
+The wrappers between a slot and the content its accessor shows, as `[wrapper kind, slot in it]` steps from the slot's own wrapper chain (`wrapperChainFor`), up to and including the first wrapper slot that repeats. The chain is the slot's own because chains do not compose: the steps below a wrapper are not always the ones the wrapper's slot has by itself.
+
+### `packages/codegen/src/emitters/factories.ts::draftPropertiesOf`
+
+The public names of a kind whose place in the stored slots differs from the slot of that name: a wrapped slot (`via`), a repeated slot of wrapped items (`each`), a slot whose one kind builds from items (`list`), and each key a seated group shows on its parent (`group`).
+
+### `packages/codegen/src/emitters/factories.ts::draftNameOf`
+
+How a draft turns a string assigned to `name` into a word: through the one word leaf the slot takes, refusing the words the slot reserves (`wordAt`). `undefined` when the kind has no single `name`, or when its slot takes no word or more than one, since a string would then name no kind.
+
+### `packages/codegen/src/emitters/factories.ts::draftKindFacts`
+
+What a draft needs to edit a node of a kind, beside its `build`: which slots repeat, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the names above, the list view, and the check a delimited kind runs on its finished node. A fact is written only where the kind has it.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
+
+One kind's draft facts as source text: its kind discriminant, its `build` and the facts `draftKindFacts` wrote.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable`
+
+Collects one pass's draft facts for `factories/draft.ts`: a table by kind, the leaf views, and each distinct set of refused words once.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::add`
+
+Adds a kind. Two builders of one kind fail generation, since a draft of the kind would have two ways to be built.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::leaf`
+
+Adds the view a leaf literal of a kind is given, so a leaf made in a draft reads as a built one does.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::words`
+
+The name of the constant holding a set of refused words, made on first use and shared by every kind that refuses the same words.
+
+### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
+
+The source of the tables `draftKinds` and `draftLeaves`, after the word sets they name.
+
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
-Fails generation when a kind's builder sets an option on the child it is given (a string its quote on its start) and that child's draft builder would stage no `withOptions` to do it with.
+Fails generation when a kind's builder sets an option on the child it is given (a string its quote on its start) and that child's builder does not take one value and options, so a draft could not build the child again with the option.
 
 ### `packages/codegen/src/emitters/factories.ts::BuilderModule`
 

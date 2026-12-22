@@ -12530,10 +12530,7 @@ export function wrapCollectionExpression(
 	node[SELF] = node;
 	node.$with = { collectionElements: O.objectCollectionExpression$with$collectionElements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCollectionExpression$listRead)
-	);
+	holdReadItems(node, wrapCollectionExpression$listRead);
 	return node as unknown as T.CollectionExpression.Parsed;
 }
 function wrapCollectionExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {

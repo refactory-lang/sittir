@@ -143,7 +143,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, restItems, withOptions, wordAt } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -1676,18 +1676,12 @@ function emitResolverHelpers(
 	lines.push(`const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set(${asciiJson(slotless)});`);
 	lines.push('');
 
-	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined): AnyUntypedNode | number {');
-	lines.push('  const reason = refused.get(v);');
-	lines.push("  if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);");
-	lines.push('  return word(v);');
-	lines.push('}');
-	lines.push('');
 	lines.push('function _buildGuardedText(v: string, kind: string, refused?: ReadonlyMap<string, string>, where?: string): AnyUntypedNode | number {');
 	lines.push('  const entry = _leafRegistry[kind]!;');
 	lines.push('  if (entry.values !== undefined && !entry.values.includes(v)) {');
 	lines.push('    throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);');
 	lines.push('  }');
-	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
+	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where);');
 	lines.push('}');
 	lines.push('');
 	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
@@ -1707,7 +1701,7 @@ function emitResolverHelpers(
 	lines.push('    const entry = _leafRegistry[kind]!;');
 	lines.push('    if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;');
 	lines.push('    if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);');
-	lines.push('    return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
+	lines.push('    return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where);');
 	lines.push('  }');
 	lines.push('  return undefined;');
 	lines.push('}');

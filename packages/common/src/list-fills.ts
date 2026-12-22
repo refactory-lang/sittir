@@ -1,3 +1,19 @@
+export interface StoredDecoration {
+	readonly accessor: string;
+	readonly storage: string;
+	readonly many: boolean;
+}
+
+export interface ListViewWrapper {
+	readonly kind: number;
+	readonly content: string;
+	readonly decorations: readonly (string | StoredDecoration)[];
+}
+
+export function holdsDecoration(value: unknown): boolean {
+	return value !== undefined && value !== false && !(Array.isArray(value) && value.length === 0);
+}
+
 type ListRead = (this: object) => ArrayLike<unknown>;
 
 const pendingReads: (object | ListRead)[] = [];

@@ -175,7 +175,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		const word = one.build.identifier('x');
 		expect(() => two.build.parameter({ name: word, type: 'T' })).toThrow(OUTSIDE);
 		expect(() => two.dataOf(word)).toThrow(OUTSIDE);
-		for (const held of [word, [word]]) expect(() => two.session.node(kinds.Block, { _unlisted: held }, undefined), 'a slot the kind has no row for').toThrow(OUTSIDE);
+		for (const held of [word, [word]]) expect(() => two.session.node(kinds.Block, { _unlisted: held }), 'a slot the kind has no row for').toThrow(OUTSIDE);
 	});
 
 	it('refuse an ordinary node the engine would refuse', () => {
@@ -207,6 +207,26 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		expect(() => draftOf(engine).build.parameter({ name: word, type: 'T' })).toThrow(OUTSIDE);
 	});
 
+	it("refuse a construction's member kept past the callback: a slot, an option, and one forwarded to an ordinary node", () => {
+		const { build, session, dataOf } = draftOf(engine);
+		const list = engine.build.enumVariantListElements([engine.build.enumVariant({ name: 'A' })]);
+		const parameter = build.parameter({ name: 'x', type: 'X' });
+		const optioned = build.enumVariantListElements({ delimiter: Delimiter.Trailing }, list);
+		const kept = new Map<string, () => unknown>();
+		build.parameter({
+			get name() {
+				for (const [member, read] of [['slot', parameter.name], ['option', optioned.delimiter], ['forwarded', optioned.items]] as const) kept.set(member, read);
+				return 'y';
+			},
+			type: 'Y'
+		});
+		expect(dataOf(kept.get('slot')!())).toMatchObject({ form: 'leaf', text: 'x' });
+		expect(kept.get('option')!()).toBe(Delimiter.Trailing);
+		expect(kept.get('forwarded')!()).toHaveLength(1);
+		session.end();
+		for (const [member, read] of kept) expect(read, member).toThrow(OUTSIDE);
+	});
+
 	it("set a string's quote on the start they make, as the engine's own builder does", () => {
 		const { build, slot } = draftOf(py);
 		const quote = { quote: "'''" } as const;
@@ -221,7 +241,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		const before = engine.diagnostics.arenaMemory?.();
 		const trailing = build.enumVariantListElements({ delimiter: Delimiter.Trailing }, list);
 		expect(engine.diagnostics.arenaMemory?.()).toEqual(before);
-		expect(dataOf(trailing)).toEqual({ form: 'options', kind: kinds.EnumVariantListElements, node: list, options: { delimiter: Delimiter.Trailing } });
+		expect(dataOf(trailing)).toEqual({ form: 'options', kind: kinds.EnumVariantListElements, node: list, options: { delimiter: Delimiter.Trailing }, calls: { delimiter: 'build.enumVariantListElements' } });
 		const again = session.build(() => session.withOptions(trailing, { delimiter: Delimiter.None }), undefined, []);
 		expect(dataOf(again)).toMatchObject({ form: 'options', options: { delimiter: Delimiter.None } });
 		for (const value of [list, build.identifier('x')]) expect(() => session.withOptions(value, { nothing: 1 })).toThrow("cannot set the option 'nothing': the node has no $with setter for it");

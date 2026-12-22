@@ -25,6 +25,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'patchFlag',
 	'patchList',
 	'patchListOptions',
+	'setListOptions',
 	'handleOf',
 	'leafText',
 	'RELEASE_COUNT',
@@ -130,23 +131,22 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		return { place, local: slot.storageKey, accessor: slot.propertyName };
 	});
 	const options = spec.listOptions;
-	const listOptions = options === undefined ? undefined : `arena, record, ${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
-	const tailOf = (record: string, slots: readonly PlacedSlot[], store: (slot: PlacedSlot) => readonly string[], storeOptions: string | undefined, carried: readonly string[] = [], viewArgs = ''): string[] => [
+	const listOptions = options === undefined ? undefined : `${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
+	const tailOf = (record: string, store: (slot: PlacedSlot) => readonly string[], storeOptions: string, viewArgs: string): string[] => [
 		'  const arena = engineArenaOf(handle);',
-		...(storeOptions === undefined ? [] : [`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`]),
+		`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`,
 		'  return arena.scope(() => {',
 		`    const record = ${record};`,
-		...slots.flatMap((slot) => store(slot).map((line) => `  ${line}`)),
-		...carried,
-		...(listOptions === undefined || storeOptions === undefined ? [] : [`    ${storeOptions}(${listOptions});`]),
+		...placed.flatMap((slot) => store(slot).map((line) => `  ${line}`)),
+		...(listOptions === undefined ? [] : [`    ${storeOptions}(arena, record, ${listOptions});`]),
 		`    const node = arena.view(record${viewArgs});`,
-		...(spec.check === undefined || storeOptions === undefined ? [] : [`    ${spec.check};`]),
+		...(spec.check === undefined ? [] : [`    ${spec.check};`]),
 		`    return node as unknown as ${spec.result};`,
 		'  });'
 	];
 	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
-	const tail = tailOf(`arena.record(${spec.kind})`, placed, slotStore, 'storeListOptions', [], owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
-	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, placed, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), 'patchListOptions', [], owned === undefined ? '' : `, ${owned.place.word}, carried`);
+	const tail = tailOf(`arena.record(${spec.kind})`, slotStore, 'storeListOptions', owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
+	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), 'patchListOptions', owned === undefined ? '' : `, ${owned.place.word}, carried`);
 	const slotTail = (storageKey: string): string[] => {
 		if (spec.check !== undefined) throw new Error(`recordParts: ${spec.node.kind} checks its slots together, so no one slot is written alone`);
 		const at = placed.findIndex((candidate) => candidate.local === storageKey);
@@ -154,9 +154,7 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		return [`  return setSlot(source, ${spec.kind}, ${asciiJson(spec.node.kind)}, ${at}, ${asciiJson(placed[at]!.accessor)}, ${storageKey}) as unknown as ${spec.result};`];
 	};
 	const sided = options !== undefined && (options.delimiter || options.separator);
-	const optionsTail = sided
-		? tailOf(`arena.copy(source, ${spec.kind}, ${placed.length})`, [], slotPatch, undefined, [`    patchListOptions(${listOptions});`, `    arena.carry(source, record, ${placed.length});`])
-		: undefined;
+	const optionsTail = sided ? [`  return setListOptions(source, ${spec.kind}, ${listOptions}) as unknown as ${spec.result};`] : undefined;
 	if (spec.inputs === 'kind') {
 		views.requireWith(spec.node);
 		return { tail, patchTail, slotTail, optionsTail, after: [] };

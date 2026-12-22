@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { emitFactoryModules } from '../../__tests__/helpers/emit-factories.ts';
@@ -48,10 +48,25 @@ describe('the draft builders', () => {
 describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages', grammar, 'src/factories')] as const).filter(([, factories]) => existsSync(factories)))("%s's draft builders", (_, factories) => {
 	const module = (name: string): string => readFileSync(join(factories, `${name}.ts`), 'utf8');
 
-	it('are one for each ordinary builder, with the same constants, and call no other builder module', () => {
+	it('are one for each ordinary builder, with the same constants', () => {
+		expect(buildersOf(module('draft'))).toEqual(buildersOf(module('objects')));
+	});
+
+	it('call no other builder module: only the table of kinds does, through the one that picks the backend in scope', () => {
 		const drafts = module('draft');
-		expect(buildersOf(drafts)).toEqual(buildersOf(module('objects')));
-		expect(drafts).not.toMatch(/ from '\.\/(?:objects|records|raw|coerce)\.js'/);
+		expect(drafts).not.toMatch(/ from '\.\/(?:objects|records|coerce)\.js'/);
+		expect(buildersOf(drafts).functions.filter((builder) => /\bR\./.test(bodyOf(drafts, builder)))).toEqual([]);
+		const [builders, table] = drafts.split('export const draftKinds: DraftKinds = {');
+		expect(builders!.split('export function')[0]).not.toMatch(/\bR\./);
+		expect(table).toMatch(/build: \([^)]*\) => R\.build/);
+	});
+
+	it('are named by the api alone, which imports them when an engine is made, so no module loaded up front brings them in', () => {
+		const source = join(factories, '..');
+		const files = readdirSync(source, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts'));
+		const naming = files.filter((file) => /['"](?:\.{1,2}\/)+(?:factories\/)?draft\.js['"]/.test(readFileSync(join(source, file), 'utf8')));
+		expect(naming).toEqual(['api.ts']);
+		expect(readFileSync(join(source, 'api.ts'), 'utf8').match(/^.*\/draft\.js.*$/gm)).toEqual(["\tdraftBuilders: () => import('./factories/draft.js'),"]);
 	});
 
 	it('each end in a staged construction or another draft builder', () => {

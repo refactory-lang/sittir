@@ -35,6 +35,9 @@ import {
 	listOption,
 	refuseParsedStub,
 	holdBuiltItems,
+	holdReadItems,
+	listItems,
+	ownerElements,
 	storedElements,
 	elementsWith,
 	rebuilt,
@@ -12364,6 +12367,9 @@ export function objectArrayCreationExpressionArm2$with$value(this: WithMembers, 
 	return callSetter(this, 'value', args);
 }
 
+function buildResources$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildResources<A extends NonEmptyArgs<Admit<T.Resource>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResources>;
@@ -12457,7 +12463,7 @@ function _buildResources(
 	node[SELF] = node;
 	node.$with = { items: objectResources$with$items, delimiter: objectResources$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildResources$listRead);
 	return node as unknown as T.Resources.Bound;
 }
 

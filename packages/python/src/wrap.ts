@@ -3178,10 +3178,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 	node[SELF] = node;
 	node.$with = { types: O.objectTypeParameter$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapTypeParameter$listRead)
-	);
+	holdReadItems(node, wrapTypeParameter$listRead);
 	return node as unknown as T.TypeParameter.Parsed;
 }
 function wrapTypeParameter$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -9706,10 +9703,7 @@ export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle)
 	node[SELF] = node;
 	node.$with = { elements: O.objectCaseTuplePattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseTuplePattern$listRead)
-	);
+	holdReadItems(node, wrapCaseTuplePattern$listRead);
 	return node as unknown as T.CaseTuplePattern.Parsed;
 }
 function wrapCaseTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -9821,10 +9815,7 @@ export function wrapCaseListPattern(data: T.CaseListPattern, tree: TreeHandle): 
 	node[SELF] = node;
 	node.$with = { elements: O.objectCaseListPattern$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseListPattern$listRead)
-	);
+	holdReadItems(node, wrapCaseListPattern$listRead);
 	return node as unknown as T.CaseListPattern.Parsed;
 }
 function wrapCaseListPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -11021,7 +11012,15 @@ function wrapFloatPoint$with(node: Held, setter: string, args: readonly unknown[
 			return applySetter(args, (v: NonNullable<T.FloatPoint['_marker']>) =>
 				rebuilt(node, handle, () =>
 					wrapFloatPoint(
-						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.FloatPoint, 'marker', v ?? 'e') },
+						{
+							...$edited(data),
+							_marker: admitSlot(
+								handle,
+								TSKindId.FloatPoint,
+								'marker',
+								data._exponent_sign !== undefined || data._exponent !== undefined ? (v ?? 'e') : undefined
+							)
+						},
 						tree
 					)
 				)
@@ -11133,7 +11132,15 @@ function wrapFloatLeadingPoint$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (v: NonNullable<T.FloatLeadingPoint['_marker']>) =>
 				rebuilt(node, handle, () =>
 					wrapFloatLeadingPoint(
-						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.FloatLeadingPoint, 'marker', v ?? 'e') },
+						{
+							...$edited(data),
+							_marker: admitSlot(
+								handle,
+								TSKindId.FloatLeadingPoint,
+								'marker',
+								data._exponent_sign !== undefined || data._exponent !== undefined ? (v ?? 'e') : undefined
+							)
+						},
 						tree
 					)
 				)
@@ -12418,10 +12425,7 @@ export function wrapWithClauseParen(data: T.WithClauseParen, tree: TreeHandle): 
 	node[SELF] = node;
 	node.$with = { withItems: O.objectWithClauseParen$with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapWithClauseParen$listRead)
-	);
+	holdReadItems(node, wrapWithClauseParen$listRead);
 	return node as unknown as T.WithClauseParen.Parsed;
 }
 function wrapWithClauseParen$with(node: Held, setter: string, args: readonly unknown[]): unknown {

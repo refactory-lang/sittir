@@ -41,6 +41,12 @@ export function rejectBareText<T>(value: T, where: string, expected: string): T 
 
 export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];
 
+export function wordAt<T>(text: string, build: (text: string) => T, refused: ReadonlyMap<string, string>, where: string | undefined): T {
+	const reason = refused.get(text);
+	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
+	return build(text);
+}
+
 export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly AliasBuilder[]): T {
 	if (Array.isArray(value)) return value.map((item) => admitAliasContent(item, aliases)) as T;
 	const id =

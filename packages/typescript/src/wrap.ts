@@ -13272,7 +13272,15 @@ function wrapNumberFloatPoint$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.NumberFloatPoint['_marker']>) =>
 				rebuilt(node, handle, () =>
 					wrapNumberFloatPoint(
-						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.NumberFloatPoint, 'marker', v ?? 'e') },
+						{
+							...$edited(data),
+							_marker: admitSlot(
+								handle,
+								TSKindId.NumberFloatPoint,
+								'marker',
+								data._exponent_sign !== undefined || data._exponent !== undefined ? (v ?? 'e') : undefined
+							)
+						},
 						tree
 					)
 				)
@@ -13368,7 +13376,15 @@ function wrapNumberFloatLeadingPoint$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.NumberFloatLeadingPoint['_marker']>) =>
 				rebuilt(node, handle, () =>
 					wrapNumberFloatLeadingPoint(
-						{ ...$edited(data), _marker: admitSlot(handle, TSKindId.NumberFloatLeadingPoint, 'marker', v ?? 'e') },
+						{
+							...$edited(data),
+							_marker: admitSlot(
+								handle,
+								TSKindId.NumberFloatLeadingPoint,
+								'marker',
+								data._exponent_sign !== undefined || data._exponent !== undefined ? (v ?? 'e') : undefined
+							)
+						},
 						tree
 					)
 				)

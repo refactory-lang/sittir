@@ -34,7 +34,8 @@ import {
 	listStorage,
 	numberRefusal,
 	restItems,
-	withOptions
+	withOptions,
+	wordAt
 } from '@sittir/common/utils';
 
 const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
@@ -179,17 +180,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'crate_visibility_modifier'
 ]);
 
-function _wordAt(
-	v: string,
-	word: (text: string) => AnyUntypedNode | number,
-	refused: ReadonlyMap<string, string>,
-	where: string | undefined
-): AnyUntypedNode | number {
-	const reason = refused.get(v);
-	if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
-	return word(v);
-}
-
 function _buildGuardedText(
 	v: string,
 	kind: string,
@@ -200,7 +190,7 @@ function _buildGuardedText(
 	if (entry.values !== undefined && !entry.values.includes(v)) {
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
-	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
+	return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where);
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
@@ -264,9 +254,7 @@ function _resolveBareText(
 		const entry = _leafRegistry[kind]!;
 		if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
-		return refused === undefined || entry.word === undefined
-			? entry.factory(v)
-			: _wordAt(v, entry.word, refused, where);
+		return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where);
 	}
 	return undefined;
 }

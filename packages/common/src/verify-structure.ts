@@ -131,16 +131,20 @@ function listInput(args: readonly unknown[], slot: string, arrival: 'key' | numb
 	return isConfigInput(only) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
 }
 
-export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
+export function checkFilled(node: Readonly<Record<string, unknown>>, row: StructureRow, written: (storage: string) => boolean = () => true): void {
 	for (const [storage, slot] of row.required ?? []) {
-		if (node[storage] === undefined || node[storage] === null) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
-	}
-	for (const [storage, label] of row.single ?? []) {
-		if (Array.isArray(node[storage])) throw new Error(`${label}: holds one value, not a list`);
+		if (written(storage) && (node[storage] === undefined || node[storage] === null)) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
 	}
 	for (const [storage, label] of row.nonEmpty ?? []) {
 		const items = node[storage];
-		if (!Array.isArray(items) || items.length === 0) throw new Error(`${label}: requires at least one element`);
+		if (written(storage) && (!Array.isArray(items) || items.length === 0)) throw new Error(`${label}: requires at least one element`);
+	}
+}
+
+export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
+	checkFilled(node, row);
+	for (const [storage, label] of row.single ?? []) {
+		if (Array.isArray(node[storage])) throw new Error(`${label}: holds one value, not a list`);
 	}
 	for (const [storage, label, rest, last] of row.final ?? []) checkFinal(node[storage], label, rest, last, membership);
 	for (const [storage, label, expected, kinds] of row.nodeOnly ?? []) {
@@ -162,10 +166,11 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 	for (const [storage, label, texts] of row.texts ?? []) {
 		requireScalar(node[storage], label, `one of ${texts.map((text) => `'${text}'`).join(' / ')}`, (value) => typeof value === 'string' && texts.includes(value));
 	}
-	if (row.arms !== undefined) checkArms(node, row.kind, row.arms);
+	checkArms(node, row);
 }
 
-function checkArms(node: Readonly<Record<string, unknown>>, kind: string, arms: NonNullable<StructureRow['arms']>): void {
+export function checkArms(node: Readonly<Record<string, unknown>>, { kind, arms }: StructureRow): void {
+	if (arms === undefined) return;
 	const slots = new Map(arms.flatMap(([holds]) => holds));
 	const filled = [...slots.keys()].filter((storage) => fillsSlot(node[storage]));
 	const admits = ([holds, needs]: (typeof arms)[number]): boolean =>

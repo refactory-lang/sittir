@@ -1,12 +1,13 @@
 import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
+import type { DraftKind, DraftKinds, DraftLeaves } from './draft-kinds.ts';
+import { leafLiteral, type LeafLiteral, type LeafView } from './leaf-literal.ts';
 import { optionSetter } from './handle.ts';
 import { Source } from './source.ts';
 import { SOURCE } from './source-stamp.ts';
 
 type Stored = Readonly<Record<string, unknown>>;
-
-export type WithOptions = (slots: Stored, options: object) => unknown;
+type Member = (...args: unknown[]) => unknown;
 
 export interface DraftLeafData {
 	readonly form: 'leaf';
@@ -18,7 +19,6 @@ export interface DraftSlotsData {
 	readonly form: 'slots';
 	readonly kind: number;
 	readonly slots: Stored;
-	readonly withOptions?: WithOptions;
 }
 
 export interface DraftOptionsData {
@@ -26,6 +26,7 @@ export interface DraftOptionsData {
 	readonly kind: number;
 	readonly node: AnyUntypedNode;
 	readonly options: Stored;
+	readonly calls: Readonly<Record<string, string>>;
 }
 
 export type DraftData = DraftLeafData | DraftSlotsData | DraftOptionsData;
@@ -79,13 +80,19 @@ Object.setPrototypeOf(DraftNode.prototype, members);
 
 export class DraftSession {
 	readonly #querySlots: QuerySlots;
+	readonly #kinds: DraftKinds;
+	readonly #leaves: DraftLeaves;
 	readonly #handle: DraftHandle;
 	#engine: EngineHandle | undefined;
 	#nodes: WeakMap<DraftNode, DraftData> | undefined;
+	#call = 'build';
 
 	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object) {
 		this.#engine = engine;
 		this.#querySlots = engine.querySlots;
+		const { draftKinds, draftLeaves } = builders as { readonly draftKinds?: DraftKinds; readonly draftLeaves?: DraftLeaves };
+		this.#kinds = draftKinds ?? {};
+		this.#leaves = draftLeaves ?? {};
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
@@ -97,27 +104,43 @@ export class DraftSession {
 		};
 	}
 
-	build(builder: (...args: never[]) => unknown, self: unknown, args: readonly unknown[]): unknown {
+	build(builder: (...args: never[]) => unknown, self: unknown, args: readonly unknown[], call = this.#call): unknown {
 		if (!isLive(this.#live().current)) throw new Error('engine disposed; build with a live engine');
-		return inEngine(this.#handle, () => Reflect.apply(builder, self, args));
+		const outer = this.#call;
+		this.#call = call;
+		try {
+			return inEngine(this.#handle, () => Reflect.apply(builder, self, args));
+		} finally {
+			this.#call = outer;
+		}
 	}
 
 	leaf(kind: number, text: string): DraftNode {
 		return this.#keep({ form: 'leaf', kind, text });
 	}
 
-	node(kind: number, slots: Stored, withOptions: WithOptions | undefined): DraftNode {
-		return this.#keep({ form: 'slots', kind, slots: this.#admitted(kind, slots), ...(withOptions === undefined ? {} : { withOptions }) });
+	node(kind: number, slots: Stored): DraftNode {
+		return this.#keep({ form: 'slots', kind, slots: this.#admitted(kind, slots) });
+	}
+
+	literal({ kind, text }: DraftLeafData, handle: EngineHandle): LeafLiteral {
+		return leafLiteral(kind, text, this.#leaves[kind] as LeafView | undefined, handle);
+	}
+
+	kindOf(kind: number): DraftKind | undefined {
+		return this.#kinds[kind];
 	}
 
 	withOptions(value: unknown, options: object): unknown {
 		const given = Object.fromEntries(Object.entries(options).filter(([, option]) => option !== undefined));
 		if (Object.keys(given).length === 0) return value;
 		const data = value instanceof DraftNode ? this.dataOf(value) : undefined;
-		if (data?.form === 'slots' && data.withOptions !== undefined) return data.withOptions(data.slots, given);
+		if (data?.form === 'slots') return this.#kinds[data.kind]!.build(data.slots, given);
 		const node = data?.form === 'options' ? data.node : (value as AnyUntypedNode);
 		for (const option of Object.keys(given)) optionSetter(node, option);
-		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...(data?.form === 'options' ? data.options : {}), ...given }) });
+		const staged = data?.form === 'options' ? data : undefined;
+		const calls = Object.fromEntries(Object.keys(given).map((option) => [option, this.#call]));
+		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }) });
 	}
 
 	dataOf(value: DraftNode): DraftData {
@@ -126,20 +149,24 @@ export class DraftSession {
 		return data;
 	}
 
-	memberOf(value: DraftNode, name: string): (() => unknown) | undefined {
-		const data = this.dataOf(value);
-		if (data.form === 'leaf') return undefined;
-		if (data.form === 'options') {
-			const { node, options } = data;
-			return name in options ? () => options[name] : (node as unknown as Readonly<Record<string, (() => unknown) | undefined>>)[name]?.bind(node);
-		}
-		const slot = this.#querySlots[data.kind]?.find(([accessor]) => accessor === name);
-		return slot === undefined ? undefined : () => data.slots[slot[3]];
+	memberOf(value: DraftNode, name: string): Member | undefined {
+		if (this.#memberIn(this.dataOf(value), name) === undefined) return undefined;
+		return (...args) => this.#memberIn(this.dataOf(value), name)?.(...args);
 	}
 
 	end(): void {
 		this.#engine = undefined;
 		this.#nodes = undefined;
+	}
+
+	#memberIn(data: DraftData, name: string): Member | undefined {
+		if (data.form === 'leaf') return undefined;
+		if (data.form === 'options') {
+			const { node, options } = data;
+			return name in options ? () => options[name] : (node as unknown as Readonly<Record<string, Member | undefined>>)[name]?.bind(node);
+		}
+		const slot = this.#querySlots[data.kind]?.find(([accessor]) => accessor === name);
+		return slot === undefined ? undefined : () => data.slots[slot[3]];
 	}
 
 	#live(): EngineHandle {
@@ -185,8 +212,8 @@ function draftSession(): DraftSession {
 	return session;
 }
 
-export function stageNode(kind: number, slots: Stored, withOptions?: WithOptions): unknown {
-	return draftSession().node(kind, slots, withOptions);
+export function stageNode(kind: number, slots: Stored): unknown {
+	return draftSession().node(kind, slots);
 }
 
 export function stageLeaf(kind: number, text: string): unknown {

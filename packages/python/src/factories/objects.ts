@@ -38,6 +38,9 @@ import {
 	listOption,
 	refuseParsedStub,
 	holdBuiltItems,
+	holdReadItems,
+	listItems,
+	ownerElements,
 	storedElements,
 	elementsWith,
 	seatWith,
@@ -9965,6 +9968,9 @@ export function objectSubjects$with$delimiter(this: WithMembers, ...args: unknow
 	return callSetter(this, 'delimiter', args);
 }
 
+function buildWithClauseWithItems$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildWithClauseWithItems<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildWithClauseWithItems>;
@@ -10062,7 +10068,7 @@ function _buildWithClauseWithItems(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildWithClauseWithItems$listRead);
 	return node as unknown as T.WithClauseWithItems.Bound;
 }
 
@@ -10118,6 +10124,9 @@ export function objectWithClauseWithItems$with$delimiter(this: WithMembers, ...a
 	return callSetter(this, 'delimiter', args);
 }
 
+function buildTypes$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildTypes<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
@@ -10211,7 +10220,7 @@ function _buildTypes(
 	node[SELF] = node;
 	node.$with = { items: objectTypes$with$items, delimiter: objectTypes$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildTypes$listRead);
 	return node as unknown as T.Types.Bound;
 }
 
@@ -10430,6 +10439,9 @@ export function objectArgumentListElements$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
+function buildListPatternCasePatterns$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
@@ -10527,7 +10539,7 @@ function _buildListPatternCasePatterns(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildListPatternCasePatterns$listRead);
 	return node as unknown as T.ListPatternCasePatterns.Bound;
 }
 
@@ -14895,6 +14907,9 @@ export function objectExpressionStatementTuple$with$delimiter(this: WithMembers,
 	return callSetter(this, 'delimiter', args);
 }
 
+function buildWithClauseBare$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
 export function buildWithClauseBare<A extends NonEmptyArgs<Admit<T.WithItem>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildWithClauseBare>;
@@ -14992,7 +15007,7 @@ function _buildWithClauseBare(
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_item');
+	holdReadItems(node, buildWithClauseBare$listRead);
 	return node as unknown as T.WithClauseBare.Bound;
 }
 

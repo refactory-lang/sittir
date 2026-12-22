@@ -59,6 +59,7 @@ import {
 	patchFlag,
 	patchList,
 	patchListOptions,
+	setListOptions,
 	handleOf,
 	leafText,
 	RELEASE_COUNT,
@@ -15097,15 +15098,7 @@ function _buildResources$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.Resources as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.Resources.Bound;
-			});
+			return setListOptions(source, TSKindId.Resources as const, _delimiter, undefined) as unknown as T.Resources.Bound;
 		}
 	}
 }
@@ -15278,15 +15271,12 @@ function _buildElementValues$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.ElementValues as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.ElementValues.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.ElementValues as const,
+				_delimiter,
+				undefined
+			) as unknown as T.ElementValues.Bound;
 		}
 	}
 }
@@ -15438,15 +15428,12 @@ function _buildEnumConstants$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.EnumConstants as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.EnumConstants.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.EnumConstants as const,
+				_delimiter,
+				undefined
+			) as unknown as T.EnumConstants.Bound;
 		}
 	}
 }
@@ -15827,15 +15814,12 @@ function _buildVariableInitializers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.VariableInitializers as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.VariableInitializers.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.VariableInitializers as const,
+				_delimiter,
+				undefined
+			) as unknown as T.VariableInitializers.Bound;
 		}
 	}
 }

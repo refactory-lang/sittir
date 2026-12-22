@@ -67,6 +67,7 @@ import {
 	patchFlag,
 	patchList,
 	patchListOptions,
+	setListOptions,
 	handleOf,
 	leafText,
 	RELEASE_COUNT,
@@ -17265,15 +17266,12 @@ function _buildExportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.ExportSpecifiers as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.ExportSpecifiers.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.ExportSpecifiers as const,
+				_delimiter,
+				undefined
+			) as unknown as T.ExportSpecifiers.Bound;
 		}
 	}
 }
@@ -17415,15 +17413,12 @@ function _buildImportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.ImportSpecifiers as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.ImportSpecifiers.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.ImportSpecifiers as const,
+				_delimiter,
+				undefined
+			) as unknown as T.ImportSpecifiers.Bound;
 		}
 	}
 }
@@ -17570,15 +17565,12 @@ function _buildFormalParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.FormalParametersElements as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.FormalParametersElements.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.FormalParametersElements as const,
+				_delimiter,
+				undefined
+			) as unknown as T.FormalParametersElements.Bound;
 		}
 	}
 }
@@ -17763,15 +17755,12 @@ function _buildEnumBodyElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.EnumBodyElements as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.EnumBodyElements.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.EnumBodyElements as const,
+				_delimiter,
+				undefined
+			) as unknown as T.EnumBodyElements.Bound;
 		}
 	}
 }
@@ -17901,15 +17890,7 @@ function _buildTypes$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.Types as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.Types.Bound;
-			});
+			return setListOptions(source, TSKindId.Types as const, _delimiter, undefined) as unknown as T.Types.Bound;
 		}
 	}
 }
@@ -18057,15 +18038,12 @@ function _buildTypeParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.TypeParametersElements as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.TypeParametersElements.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.TypeParametersElements as const,
+				_delimiter,
+				undefined
+			) as unknown as T.TypeParametersElements.Bound;
 		}
 	}
 }
@@ -18234,15 +18212,12 @@ function _buildTupleTypeMembers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.TupleTypeMembers as const, 1);
-				patchListOptions(arena, record, _delimiter, undefined);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.TupleTypeMembers.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.TupleTypeMembers as const,
+				_delimiter,
+				undefined
+			) as unknown as T.TupleTypeMembers.Bound;
 		}
 	}
 }
@@ -19058,15 +19033,12 @@ function _buildObjectTypeContent$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
-			const handle = currentHandle();
-			const arena = engineArenaOf(handle);
-			return arena.scope(() => {
-				const record = arena.copy(source, TSKindId.ObjectTypeContent as const, 1);
-				patchListOptions(arena, record, _delimiter, _separator);
-				arena.carry(source, record, 1);
-				const node = arena.view(record);
-				return node as unknown as T.ObjectTypeContent.Bound;
-			});
+			return setListOptions(
+				source,
+				TSKindId.ObjectTypeContent as const,
+				_delimiter,
+				_separator
+			) as unknown as T.ObjectTypeContent.Bound;
 		}
 	}
 }
