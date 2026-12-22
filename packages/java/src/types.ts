@@ -8252,63 +8252,171 @@ export namespace Program {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly toplevelStatements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assertStatementArm?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly breakStatement?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly continueStatement?: { readonly after?: LayoutKindId };
-				readonly doStatement?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assertStatementArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly breakStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly continueStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly doStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enhancedForStatement?: { readonly after?: LayoutKindId };
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly expressionStatement?: { readonly after?: LayoutKindId };
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly forStatement?: { readonly after?: LayoutKindId };
-				readonly ifStatement?: { readonly after?: LayoutKindId };
-				readonly importDeclaration?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly labeledStatement?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly localVariableDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly moduleDeclaration?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly packageDeclaration?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
-				readonly returnStatement?: { readonly after?: LayoutKindId };
+				readonly enhancedForStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly expressionStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly importDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly labeledStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly localVariableDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly moduleDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly packageDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly returnStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly synchronizedStatement?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly throwStatement?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tryStatementCatches?: { readonly after?: LayoutKindId };
-				readonly tryStatementFinally?: { readonly after?: LayoutKindId };
-				readonly tryWithResourcesStatement?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
-				readonly whileStatement?: { readonly after?: LayoutKindId };
-				readonly yieldStatement?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly synchronizedStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly throwStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementCatches?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementFinally?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryWithResourcesStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly yieldStatement?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -8317,8 +8425,12 @@ export namespace Program {
 export namespace StringInterpolation {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly bslashLbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly bslashLbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8326,17 +8438,35 @@ export namespace StringInterpolation {
 export namespace CastExpression {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 			readonly type?: {
-				readonly annotatedType?: { readonly after?: LayoutKindId };
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly annotatedType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly amp?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -8349,7 +8479,10 @@ export namespace AssignmentExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly operator?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly operator?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8359,7 +8492,10 @@ export namespace BinaryExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly operator?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly operator?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8369,7 +8505,10 @@ export namespace InstanceofExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly instanceofKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly instanceofKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8379,7 +8518,10 @@ export namespace LambdaExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dashGt?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8392,12 +8534,19 @@ export namespace InferredParameters {
 			readonly element?: {
 				readonly end?: LayoutKindId;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8407,8 +8556,14 @@ export namespace TernaryExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly colon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly qmark?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly colon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly qmark?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8418,7 +8573,9 @@ export namespace UnaryExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly operator?: { readonly after?: LayoutKindId };
+			readonly operator?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8428,14 +8585,20 @@ export namespace ArrayCreationExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly newKeyword?: { readonly after?: LayoutKindId };
+			readonly newKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8445,15 +8608,24 @@ export namespace DimensionsExpr {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly lbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
+			readonly lbrack?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8463,8 +8635,12 @@ export namespace ParenthesizedExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8474,8 +8650,13 @@ export namespace ClassLiteral {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly classKeyword?: { readonly before?: LayoutKindId };
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly classKeyword?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8485,14 +8666,20 @@ export namespace UnqualifiedObjectCreationExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly newKeyword?: { readonly after?: LayoutKindId };
+			readonly newKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8502,7 +8689,10 @@ export namespace FieldAccess {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8512,7 +8702,10 @@ export namespace TemplateExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8522,15 +8715,23 @@ export namespace ArrayAccess {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
+			readonly lbrack?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace MethodInvocation {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -8540,40 +8741,99 @@ export namespace ArgumentList {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly expression?: {
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8583,8 +8843,13 @@ export namespace MethodReference {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly colonColon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly newKeyword?: { readonly before?: LayoutKindId };
+			readonly colonColon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly newKeyword?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8595,20 +8860,39 @@ export namespace TypeArguments {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly element?: {
-				readonly annotatedType?: { readonly after?: LayoutKindId };
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly annotatedType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly wildcard?: { readonly after?: LayoutKindId };
+				readonly wildcard?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly gt?: { readonly before?: LayoutKindId };
-			readonly lt?: { readonly after?: LayoutKindId };
+			readonly gt?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly lt?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8618,21 +8902,32 @@ export namespace Wildcard {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly qmark?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly qmark?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace WildcardBounds {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly extendsKeyword?: { readonly after?: LayoutKindId } };
+		readonly __optionsHint__?: {
+			readonly extendsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+		};
 	}
 }
 
@@ -8641,15 +8936,24 @@ export namespace Dimensions {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly lbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
+			readonly lbrack?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8659,7 +8963,9 @@ export namespace SwitchExpression {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly switchKeyword?: { readonly after?: LayoutKindId };
+			readonly switchKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8671,11 +8977,19 @@ export namespace SwitchBlock {
 			readonly before?: LayoutKindId;
 			readonly content?: {
 				readonly separator?: WhitespaceKindId;
-				readonly switchBlockStatementGroup?: { readonly after?: LayoutKindId };
-				readonly switchRule?: { readonly after?: LayoutKindId };
+				readonly switchBlockStatementGroup?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchRule?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8686,66 +9000,177 @@ export namespace SwitchBlockStatementGroup {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly statements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assertStatementArm?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly breakStatement?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly continueStatement?: { readonly after?: LayoutKindId };
-				readonly doStatement?: { readonly after?: LayoutKindId };
-				readonly enhancedForStatement?: { readonly after?: LayoutKindId };
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly expressionStatement?: { readonly after?: LayoutKindId };
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly forStatement?: { readonly after?: LayoutKindId };
-				readonly ifStatement?: { readonly after?: LayoutKindId };
-				readonly importDeclaration?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly labeledStatement?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly localVariableDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly moduleDeclaration?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly packageDeclaration?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
-				readonly returnStatement?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assertStatementArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly breakStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly continueStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly doStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly enhancedForStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly expressionStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly importDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly labeledStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly localVariableDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly moduleDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly packageDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly returnStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly synchronizedStatement?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly throwStatement?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tryStatementCatches?: { readonly after?: LayoutKindId };
-				readonly tryStatementFinally?: { readonly after?: LayoutKindId };
-				readonly tryWithResourcesStatement?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
-				readonly whileStatement?: { readonly after?: LayoutKindId };
-				readonly yieldStatement?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly synchronizedStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly throwStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementCatches?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementFinally?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryWithResourcesStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly yieldStatement?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 			readonly switchLabel?: {
 				readonly separator?: {
-					readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly colon?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
-				readonly switchLabelArm?: { readonly after?: LayoutKindId };
+				readonly switchLabelArm?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -8756,7 +9181,10 @@ export namespace SwitchRule {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dashGt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dashGt?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8766,14 +9194,19 @@ export namespace TypePattern {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly finalKeyword?: { readonly after?: LayoutKindId };
+			readonly finalKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace RecordPattern {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -8784,15 +9217,26 @@ export namespace RecordPatternBody {
 			readonly before?: LayoutKindId;
 			readonly element?: {
 				readonly end?: LayoutKindId;
-				readonly recordPattern?: { readonly after?: LayoutKindId };
-				readonly recordPatternComponentArm?: { readonly after?: LayoutKindId };
+				readonly recordPattern?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordPatternComponentArm?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8802,7 +9246,9 @@ export namespace Guard {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly whenKeyword?: { readonly after?: LayoutKindId };
+			readonly whenKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8812,65 +9258,175 @@ export namespace Block {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 			readonly statements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assertStatementArm?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly breakStatement?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly continueStatement?: { readonly after?: LayoutKindId };
-				readonly doStatement?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assertStatementArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly breakStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly continueStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly doStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enhancedForStatement?: { readonly after?: LayoutKindId };
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly expressionStatement?: { readonly after?: LayoutKindId };
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly forStatement?: { readonly after?: LayoutKindId };
-				readonly ifStatement?: { readonly after?: LayoutKindId };
-				readonly importDeclaration?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly labeledStatement?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly localVariableDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly moduleDeclaration?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly packageDeclaration?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
-				readonly returnStatement?: { readonly after?: LayoutKindId };
+				readonly enhancedForStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly expressionStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly importDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly labeledStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly localVariableDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly moduleDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly packageDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly returnStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly synchronizedStatement?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly throwStatement?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tryStatementCatches?: { readonly after?: LayoutKindId };
-				readonly tryStatementFinally?: { readonly after?: LayoutKindId };
-				readonly tryWithResourcesStatement?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
-				readonly whileStatement?: { readonly after?: LayoutKindId };
-				readonly yieldStatement?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly synchronizedStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly throwStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementCatches?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementFinally?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryWithResourcesStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly yieldStatement?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -8881,7 +9437,9 @@ export namespace ExpressionStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8891,7 +9449,10 @@ export namespace LabeledStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly colon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly colon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8899,8 +9460,12 @@ export namespace LabeledStatement {
 export namespace AssertStatement {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly assertKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly assertKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8910,9 +9475,16 @@ export namespace DoStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly doKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly whileKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly doKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly whileKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8922,8 +9494,12 @@ export namespace BreakStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly breakKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly breakKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8933,8 +9509,12 @@ export namespace ContinueStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly continueKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly continueKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8944,8 +9524,12 @@ export namespace ReturnStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly returnKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly returnKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8955,8 +9539,12 @@ export namespace YieldStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly yieldKeyword?: { readonly after?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly yieldKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8966,7 +9554,9 @@ export namespace SynchronizedStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly synchronizedKeyword?: { readonly after?: LayoutKindId };
+			readonly synchronizedKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8976,8 +9566,12 @@ export namespace ThrowStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly throwKeyword?: { readonly after?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly throwKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -8987,16 +9581,27 @@ export namespace CatchClause {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly catchKeyword?: { readonly after?: LayoutKindId };
-			readonly lparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly catchKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace CatchFormalParameter {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -9006,13 +9611,24 @@ export namespace CatchType {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly unannotatedType?: {
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly pipe?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -9025,7 +9641,9 @@ export namespace FinallyClause {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly finallyKeyword?: { readonly after?: LayoutKindId };
+			readonly finallyKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9036,12 +9654,16 @@ export namespace TryWithResourcesStatement {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly catchClause?: {
-				readonly catchClause?: { readonly after?: LayoutKindId };
+				readonly catchClause?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly tryKeyword?: { readonly after?: LayoutKindId };
+			readonly tryKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9051,8 +9673,12 @@ export namespace ResourceSpecification {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9062,8 +9688,13 @@ export namespace IfStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly elseKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly ifKeyword?: { readonly after?: LayoutKindId };
+			readonly elseKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly ifKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9073,7 +9704,9 @@ export namespace WhileStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly whileKeyword?: { readonly after?: LayoutKindId };
+			readonly whileKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9083,42 +9716,108 @@ export namespace ForStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly forKeyword?: { readonly after?: LayoutKindId };
-			readonly lparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly semi?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly forKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 			readonly update?: {
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -9129,10 +9828,21 @@ export namespace EnhancedForStatement {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly colon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly forKeyword?: { readonly after?: LayoutKindId };
-			readonly lparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly colon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly forKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9141,7 +9851,9 @@ export namespace MarkerAnnotation {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
-			readonly at?: { readonly after?: LayoutKindId };
+			readonly at?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 		};
 	}
@@ -9151,7 +9863,9 @@ export namespace Annotation {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
-			readonly at?: { readonly after?: LayoutKindId };
+			readonly at?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 		};
 	}
@@ -9163,44 +9877,111 @@ export namespace AnnotationArgumentList {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly content?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly elementValueArrayInitializer?: { readonly after?: LayoutKindId };
-				readonly elementValuePair?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly elementValueArrayInitializer?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly elementValuePair?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9210,7 +9991,10 @@ export namespace ElementValuePair {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly eq?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9220,8 +10004,12 @@ export namespace ElementValueArrayInitializer {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9231,15 +10019,25 @@ export namespace ModuleDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly moduleKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly reflective?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly moduleKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly reflective?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9249,18 +10047,32 @@ export namespace ModuleBody {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly moduleDirectives?: {
 				readonly end?: LayoutKindId;
-				readonly exportsModuleDirective?: { readonly after?: LayoutKindId };
-				readonly opensModuleDirective?: { readonly after?: LayoutKindId };
-				readonly providesModuleDirective?: { readonly after?: LayoutKindId };
-				readonly requiresModuleDirective?: { readonly after?: LayoutKindId };
+				readonly exportsModuleDirective?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly opensModuleDirective?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly providesModuleDirective?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly requiresModuleDirective?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly usesModuleDirective?: { readonly after?: LayoutKindId };
+				readonly usesModuleDirective?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9275,8 +10087,12 @@ export namespace RequiresModuleDirective {
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly requiresKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly requiresKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9286,17 +10102,29 @@ export namespace ExportsModuleDirective {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly exportsKeyword?: { readonly after?: LayoutKindId };
+			readonly exportsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly modules?: {
 				readonly end?: LayoutKindId;
-				readonly scopedIdentifier?: { readonly after?: LayoutKindId };
+				readonly scopedIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly toKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly toKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9308,15 +10136,27 @@ export namespace OpensModuleDirective {
 			readonly before?: LayoutKindId;
 			readonly modules?: {
 				readonly end?: LayoutKindId;
-				readonly scopedIdentifier?: { readonly after?: LayoutKindId };
+				readonly scopedIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly opensKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly toKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly opensKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly toKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9326,8 +10166,12 @@ export namespace UsesModuleDirective {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly usesKeyword?: { readonly after?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly usesKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9339,15 +10183,27 @@ export namespace ProvidesModuleDirective {
 			readonly before?: LayoutKindId;
 			readonly provider?: {
 				readonly end?: LayoutKindId;
-				readonly scopedIdentifier?: { readonly after?: LayoutKindId };
+				readonly scopedIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly providesKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly withKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly providesKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly withKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9357,15 +10213,24 @@ export namespace PackageDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly packageKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly packageKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9375,9 +10240,16 @@ export namespace ImportDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly importKeyword?: { readonly after?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
-			readonly staticKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly importKeyword?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly staticKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9387,8 +10259,13 @@ export namespace Asterisk {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly star?: { readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly star?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9398,7 +10275,10 @@ export namespace EnumDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly enumKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly enumKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9408,8 +10288,12 @@ export namespace EnumBody {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9420,29 +10304,56 @@ export namespace EnumBodyDeclarations {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly classBodyDeclarations?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly compactConstructorDeclaration?: { readonly after?: LayoutKindId };
-				readonly constructorDeclaration?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly compactConstructorDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly constructorDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly fieldDeclaration?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodDeclaration?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly staticInitializer?: { readonly after?: LayoutKindId };
+				readonly staticInitializer?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly semi?: { readonly after?: LayoutKindId };
+			readonly semi?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace EnumConstant {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -9451,7 +10362,10 @@ export namespace ClassDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly classKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly classKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9462,9 +10376,13 @@ export namespace Modifiers {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly elements?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
@@ -9477,15 +10395,24 @@ export namespace TypeParameters {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly gt?: { readonly before?: LayoutKindId };
-			readonly lt?: { readonly after?: LayoutKindId };
+			readonly gt?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly lt?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly typeParameter?: {
 				readonly end?: LayoutKindId;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly typeParameter?: { readonly after?: LayoutKindId };
+				readonly typeParameter?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -9496,9 +10423,13 @@ export namespace TypeParameter {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
@@ -9512,16 +10443,31 @@ export namespace TypeBound {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly extendsKeyword?: { readonly after?: LayoutKindId };
+			readonly extendsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly type?: {
-				readonly annotatedType?: { readonly after?: LayoutKindId };
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly annotatedType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly amp?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly amp?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -9534,7 +10480,9 @@ export namespace Superclass {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly extendsKeyword?: { readonly after?: LayoutKindId };
+			readonly extendsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9544,7 +10492,9 @@ export namespace SuperInterfaces {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly implementsKeyword?: { readonly after?: LayoutKindId };
+			readonly implementsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9555,14 +10505,27 @@ export namespace TypeList {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly type?: {
-				readonly annotatedType?: { readonly after?: LayoutKindId };
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly annotatedType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -9575,7 +10538,9 @@ export namespace Permits {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly permitsKeyword?: { readonly after?: LayoutKindId };
+			readonly permitsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9586,23 +10551,49 @@ export namespace ClassBody {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly classBodyDeclarations?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly compactConstructorDeclaration?: { readonly after?: LayoutKindId };
-				readonly constructorDeclaration?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly compactConstructorDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly constructorDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly fieldDeclaration?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodDeclaration?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly staticInitializer?: { readonly after?: LayoutKindId };
+				readonly staticInitializer?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9612,14 +10603,19 @@ export namespace StaticInitializer {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly staticKeyword?: { readonly after?: LayoutKindId };
+			readonly staticKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace ConstructorDeclaration {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -9628,65 +10624,175 @@ export namespace ConstructorBody {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 			readonly statements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assertStatementArm?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly block?: { readonly after?: LayoutKindId };
-				readonly breakStatement?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
-				readonly continueStatement?: { readonly after?: LayoutKindId };
-				readonly doStatement?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assertStatementArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly block?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly breakStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly continueStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly doStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enhancedForStatement?: { readonly after?: LayoutKindId };
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly expressionStatement?: { readonly after?: LayoutKindId };
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly forStatement?: { readonly after?: LayoutKindId };
-				readonly ifStatement?: { readonly after?: LayoutKindId };
-				readonly importDeclaration?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly labeledStatement?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly localVariableDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly moduleDeclaration?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly packageDeclaration?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
-				readonly returnStatement?: { readonly after?: LayoutKindId };
+				readonly enhancedForStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly expressionStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly importDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly labeledStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly localVariableDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly moduleDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly packageDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly returnStatement?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly synchronizedStatement?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly throwStatement?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly tryStatementCatches?: { readonly after?: LayoutKindId };
-				readonly tryStatementFinally?: { readonly after?: LayoutKindId };
-				readonly tryWithResourcesStatement?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
-				readonly whileStatement?: { readonly after?: LayoutKindId };
-				readonly yieldStatement?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly synchronizedStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly throwStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementCatches?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryStatementFinally?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly tryWithResourcesStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly yieldStatement?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -9697,7 +10803,9 @@ export namespace ExplicitConstructorInvocation {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9707,7 +10815,10 @@ export namespace ScopedIdentifier {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9720,12 +10831,19 @@ export namespace FieldDeclaration {
 			readonly declarator?: {
 				readonly end?: LayoutKindId;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly variableDeclarator?: { readonly after?: LayoutKindId };
+				readonly variableDeclarator?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9735,7 +10853,10 @@ export namespace RecordDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly recordKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly recordKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9744,7 +10865,10 @@ export namespace AnnotationTypeDeclaration {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
-			readonly atinterface?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly atinterface?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 		};
 	}
@@ -9756,18 +10880,34 @@ export namespace AnnotationTypeBody {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly elements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly annotationTypeElementDeclaration?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly constantDeclaration?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly annotationTypeElementDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly constantDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9777,10 +10917,21 @@ export namespace AnnotationTypeElementDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly defaultKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly lparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly defaultKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9790,7 +10941,10 @@ export namespace InterfaceDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly interfaceKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly interfaceKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9800,7 +10954,9 @@ export namespace ExtendsInterfaces {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly extendsKeyword?: { readonly after?: LayoutKindId };
+			readonly extendsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9811,19 +10967,37 @@ export namespace InterfaceBody {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly elements?: {
-				readonly annotationTypeDeclaration?: { readonly after?: LayoutKindId };
-				readonly classDeclaration?: { readonly after?: LayoutKindId };
-				readonly constantDeclaration?: { readonly after?: LayoutKindId };
+				readonly annotationTypeDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly constantDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly enumDeclaration?: { readonly after?: LayoutKindId };
-				readonly interfaceDeclaration?: { readonly after?: LayoutKindId };
-				readonly methodDeclaration?: { readonly after?: LayoutKindId };
-				readonly recordDeclaration?: { readonly after?: LayoutKindId };
+				readonly enumDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly interfaceDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordDeclaration?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9836,12 +11010,19 @@ export namespace ConstantDeclaration {
 			readonly declarator?: {
 				readonly end?: LayoutKindId;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly variableDeclarator?: { readonly after?: LayoutKindId };
+				readonly variableDeclarator?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9851,7 +11032,10 @@ export namespace VariableDeclarator {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly eq?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9861,8 +11045,12 @@ export namespace ArrayInitializer {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lbrace?: { readonly after?: LayoutKindId };
-			readonly rbrace?: { readonly before?: LayoutKindId };
+			readonly lbrace?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9872,9 +11060,13 @@ export namespace AnnotatedType {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
@@ -9888,33 +11080,49 @@ export namespace ScopedTypeIdentifier {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace GenericType {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
 export namespace ArrayType {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
 export namespace FormalParameter {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -9923,17 +11131,26 @@ export namespace ReceiverParameter {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 			readonly before?: LayoutKindId;
 			readonly identifier?: {
 				readonly separator?: {
-					readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly dot?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
-			readonly this?: { readonly before?: LayoutKindId };
+			readonly this?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9943,14 +11160,21 @@ export namespace SpreadParameter {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly dotDotDot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dotDotDot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -9960,16 +11184,31 @@ export namespace Throws {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly throwsKeyword?: { readonly after?: LayoutKindId };
+			readonly throwsKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly type?: {
-				readonly annotatedType?: { readonly after?: LayoutKindId };
-				readonly arrayType?: { readonly after?: LayoutKindId };
-				readonly booleanType?: { readonly after?: LayoutKindId };
+				readonly annotatedType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly booleanType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly genericType?: { readonly after?: LayoutKindId };
-				readonly scopedTypeIdentifier?: { readonly after?: LayoutKindId };
+				readonly genericType?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly scopedTypeIdentifier?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -9985,12 +11224,19 @@ export namespace LocalVariableDeclaration {
 			readonly declarator?: {
 				readonly end?: LayoutKindId;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly variableDeclarator?: { readonly after?: LayoutKindId };
+				readonly variableDeclarator?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10000,21 +11246,30 @@ export namespace MethodDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace CompactConstructorDeclaration {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10024,8 +11279,12 @@ export namespace ArrayCreationExpressionArm1 {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly dimensions?: {
-				readonly dimensions?: { readonly after?: LayoutKindId };
-				readonly dimensionsExpr?: { readonly after?: LayoutKindId };
+				readonly dimensions?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly dimensionsExpr?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
@@ -10036,7 +11295,10 @@ export namespace ArrayCreationExpressionArm1 {
 
 export namespace ArrayCreationExpressionArm2 {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10048,10 +11310,17 @@ export namespace Resources {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly resourceArm?: { readonly after?: LayoutKindId };
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly resourceArm?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly semi?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly semi?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -10065,41 +11334,102 @@ export namespace ElementValues {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly elementValueArrayInitializer?: { readonly after?: LayoutKindId };
+				readonly elementValueArrayInitializer?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -10113,9 +11443,14 @@ export namespace EnumConstants {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
-				readonly enumConstant?: { readonly after?: LayoutKindId };
+				readonly enumConstant?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
 			};
@@ -10125,7 +11460,10 @@ export namespace EnumConstants {
 
 export namespace ExplicitConstructorInvocationArm1 {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10134,8 +11472,13 @@ export namespace ExplicitConstructorInvocationArm2 {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly constructor_?: { readonly before?: LayoutKindId };
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly constructor_?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10146,39 +11489,96 @@ export namespace VariableInitializers {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly arrayInitializer?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayInitializer?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -10189,8 +11589,13 @@ export namespace CastExpressionArm {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10200,15 +11605,25 @@ export namespace ObjectCreationExpressionArm {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly annotations?: {
-				readonly annotation?: { readonly after?: LayoutKindId };
+				readonly annotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly markerAnnotation?: { readonly after?: LayoutKindId };
+				readonly markerAnnotation?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly newKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly newKeyword?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10218,14 +11633,20 @@ export namespace MethodInvocationArm {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace WildcardBoundsArm {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10234,41 +11655,102 @@ export namespace SwitchLabelArm {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly caseKeyword?: { readonly after?: LayoutKindId };
+			readonly caseKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly content?: {
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
-				readonly recordPattern?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly recordPattern?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly typePattern?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly typePattern?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
 		};
 	}
@@ -10276,7 +11758,10 @@ export namespace SwitchLabelArm {
 
 export namespace RecordPatternComponentArm {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10284,10 +11769,17 @@ export namespace AssertStatementArm {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
-			readonly assertKeyword?: { readonly after?: LayoutKindId };
+			readonly assertKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
-			readonly colon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly colon?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10297,7 +11789,10 @@ export namespace ResourceArm {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly eq?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10308,39 +11803,96 @@ export namespace ForStatementArm {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly init?: {
-				readonly arrayAccess?: { readonly after?: LayoutKindId };
-				readonly arrayCreationExpression?: { readonly after?: LayoutKindId };
-				readonly assignmentExpression?: { readonly after?: LayoutKindId };
-				readonly binaryExpression?: { readonly after?: LayoutKindId };
-				readonly classLiteral?: { readonly after?: LayoutKindId };
+				readonly arrayAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly arrayCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly assignmentExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly binaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly classLiteral?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
-				readonly false?: { readonly after?: LayoutKindId };
-				readonly fieldAccess?: { readonly after?: LayoutKindId };
-				readonly instanceofExpression?: { readonly after?: LayoutKindId };
-				readonly lambdaExpression?: { readonly after?: LayoutKindId };
-				readonly methodInvocation?: { readonly after?: LayoutKindId };
-				readonly methodReference?: { readonly after?: LayoutKindId };
-				readonly nullLiteral?: { readonly after?: LayoutKindId };
-				readonly objectCreationExpressionArm?: { readonly after?: LayoutKindId };
-				readonly parenthesizedExpression?: { readonly after?: LayoutKindId };
-				readonly qualifiedThis?: { readonly after?: LayoutKindId };
+				readonly false?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly fieldAccess?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly instanceofExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodInvocation?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly methodReference?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly nullLiteral?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly objectCreationExpressionArm?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly qualifiedThis?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 				readonly start?: LayoutKindId;
-				readonly stringLiteralLine?: { readonly after?: LayoutKindId };
-				readonly stringLiteralTextBlock?: { readonly after?: LayoutKindId };
-				readonly switchExpression?: { readonly after?: LayoutKindId };
-				readonly templateExpression?: { readonly after?: LayoutKindId };
-				readonly ternaryExpression?: { readonly after?: LayoutKindId };
-				readonly this?: { readonly after?: LayoutKindId };
-				readonly true?: { readonly after?: LayoutKindId };
-				readonly unaryExpression?: { readonly after?: LayoutKindId };
-				readonly unqualifiedObjectCreationExpression?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPostfix?: { readonly after?: LayoutKindId };
-				readonly updateExpressionPrefix?: { readonly after?: LayoutKindId };
+				readonly stringLiteralLine?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly stringLiteralTextBlock?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly switchExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly templateExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly ternaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly this?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly true?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unaryExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly unqualifiedObjectCreationExpression?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPostfix?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly updateExpressionPrefix?: {
+					readonly after?: LayoutKindId;
+				};
 			};
-			readonly semi?: { readonly before?: LayoutKindId };
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10350,8 +11902,13 @@ export namespace QualifiedSuper {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly field?: { readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly field?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10361,8 +11918,13 @@ export namespace QualifiedThis {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly field?: { readonly before?: LayoutKindId };
+			readonly dot?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly field?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10372,8 +11934,12 @@ export namespace FormalParametersReceiver {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10383,31 +11949,51 @@ export namespace FormalParametersList {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly comma?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 			readonly element?: {
 				readonly end?: LayoutKindId;
-				readonly formalParameter?: { readonly after?: LayoutKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly formalParameter?: {
+					readonly after?: LayoutKindId;
 				};
-				readonly spreadParameter?: { readonly after?: LayoutKindId };
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly spreadParameter?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly start?: LayoutKindId;
 			};
-			readonly lparen?: { readonly after?: LayoutKindId };
-			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly lparen?: {
+				readonly after?: LayoutKindId;
+			};
+			readonly rparen?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
 
 export namespace StringLiteralLine {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
 export namespace StringLiteralTextBlock {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+		};
 	}
 }
 
@@ -10417,12 +12003,16 @@ export namespace TryStatementCatches {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly catchClause?: {
-				readonly catchClause?: { readonly after?: LayoutKindId };
+				readonly catchClause?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly tryKeyword?: { readonly after?: LayoutKindId };
+			readonly tryKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10433,12 +12023,16 @@ export namespace TryStatementFinally {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly catchClause?: {
-				readonly catchClause?: { readonly after?: LayoutKindId };
+				readonly catchClause?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly end?: LayoutKindId;
 				readonly separator?: WhitespaceKindId;
 				readonly start?: LayoutKindId;
 			};
-			readonly tryKeyword?: { readonly after?: LayoutKindId };
+			readonly tryKeyword?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10448,7 +12042,9 @@ export namespace UpdateExpressionPostfix {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly operator?: { readonly before?: LayoutKindId };
+			readonly operator?: {
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10458,7 +12054,9 @@ export namespace UpdateExpressionPrefix {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly operator?: { readonly after?: LayoutKindId };
+			readonly operator?: {
+				readonly after?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10466,8 +12064,14 @@ export namespace UpdateExpressionPrefix {
 export namespace DecimalFloatingPointLiteralArm4Arm1 {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly dash?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly plus?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dash?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly plus?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10475,8 +12079,14 @@ export namespace DecimalFloatingPointLiteralArm4Arm1 {
 export namespace DecimalFloatingPointLiteralArm4Arm2 {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly dash?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly plus?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dash?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly plus?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -10484,8 +12094,14 @@ export namespace DecimalFloatingPointLiteralArm4Arm2 {
 export namespace HexFloatingPointLiteralArm1 {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly dash?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-			readonly plus?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dash?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
+			readonly plus?: {
+				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
+			};
 		};
 	}
 }
@@ -19279,57 +20895,210 @@ export namespace TextBlockWhiteSpace {
 export interface JavaTypeMap extends GrammarTypeMap {
 	readonly namespaces: NamespaceMap;
 	readonly empty:
-		| { readonly node: Program; readonly empty: EmptyProgram }
-		| { readonly node: Program.Bound; readonly empty: EmptyProgram }
-		| { readonly node: Program.Parsed; readonly empty: EmptyProgram.Parsed }
-		| { readonly node: ArgumentList; readonly empty: EmptyArgumentList }
-		| { readonly node: ArgumentList.Bound; readonly empty: EmptyArgumentList }
-		| { readonly node: ArgumentList.Parsed; readonly empty: EmptyArgumentList.Parsed }
-		| { readonly node: TypeArguments; readonly empty: EmptyTypeArguments }
-		| { readonly node: TypeArguments.Bound; readonly empty: EmptyTypeArguments }
-		| { readonly node: TypeArguments.Parsed; readonly empty: EmptyTypeArguments.Parsed }
-		| { readonly node: RecordPatternBody; readonly empty: EmptyRecordPatternBody }
-		| { readonly node: RecordPatternBody.Bound; readonly empty: EmptyRecordPatternBody }
-		| { readonly node: RecordPatternBody.Parsed; readonly empty: EmptyRecordPatternBody.Parsed }
-		| { readonly node: Block; readonly empty: EmptyBlock }
-		| { readonly node: Block.Bound; readonly empty: EmptyBlock }
-		| { readonly node: Block.Parsed; readonly empty: EmptyBlock.Parsed }
-		| { readonly node: BreakStatement; readonly empty: EmptyBreakStatement }
-		| { readonly node: BreakStatement.Bound; readonly empty: EmptyBreakStatement }
-		| { readonly node: BreakStatement.Parsed; readonly empty: EmptyBreakStatement.Parsed }
-		| { readonly node: ContinueStatement; readonly empty: EmptyContinueStatement }
-		| { readonly node: ContinueStatement.Bound; readonly empty: EmptyContinueStatement }
-		| { readonly node: ContinueStatement.Parsed; readonly empty: EmptyContinueStatement.Parsed }
-		| { readonly node: ReturnStatement; readonly empty: EmptyReturnStatement }
-		| { readonly node: ReturnStatement.Bound; readonly empty: EmptyReturnStatement }
-		| { readonly node: ReturnStatement.Parsed; readonly empty: EmptyReturnStatement.Parsed }
-		| { readonly node: ElementValueArrayInitializer; readonly empty: EmptyElementValueArrayInitializer }
-		| { readonly node: ElementValueArrayInitializer.Bound; readonly empty: EmptyElementValueArrayInitializer }
-		| { readonly node: ElementValueArrayInitializer.Parsed; readonly empty: EmptyElementValueArrayInitializer.Parsed }
-		| { readonly node: ModuleBody; readonly empty: EmptyModuleBody }
-		| { readonly node: ModuleBody.Bound; readonly empty: EmptyModuleBody }
-		| { readonly node: ModuleBody.Parsed; readonly empty: EmptyModuleBody.Parsed }
-		| { readonly node: EnumBody; readonly empty: EmptyEnumBody }
-		| { readonly node: EnumBody.Bound; readonly empty: EmptyEnumBody }
-		| { readonly node: EnumBody.Parsed; readonly empty: EmptyEnumBody.Parsed }
-		| { readonly node: ClassBody; readonly empty: EmptyClassBody }
-		| { readonly node: ClassBody.Bound; readonly empty: EmptyClassBody }
-		| { readonly node: ClassBody.Parsed; readonly empty: EmptyClassBody.Parsed }
-		| { readonly node: ConstructorBody; readonly empty: EmptyConstructorBody }
-		| { readonly node: ConstructorBody.Bound; readonly empty: EmptyConstructorBody }
-		| { readonly node: ConstructorBody.Parsed; readonly empty: EmptyConstructorBody.Parsed }
-		| { readonly node: AnnotationTypeBody; readonly empty: EmptyAnnotationTypeBody }
-		| { readonly node: AnnotationTypeBody.Bound; readonly empty: EmptyAnnotationTypeBody }
-		| { readonly node: AnnotationTypeBody.Parsed; readonly empty: EmptyAnnotationTypeBody.Parsed }
-		| { readonly node: InterfaceBody; readonly empty: EmptyInterfaceBody }
-		| { readonly node: InterfaceBody.Bound; readonly empty: EmptyInterfaceBody }
-		| { readonly node: InterfaceBody.Parsed; readonly empty: EmptyInterfaceBody.Parsed }
-		| { readonly node: ArrayInitializer; readonly empty: EmptyArrayInitializer }
-		| { readonly node: ArrayInitializer.Bound; readonly empty: EmptyArrayInitializer }
-		| { readonly node: ArrayInitializer.Parsed; readonly empty: EmptyArrayInitializer.Parsed }
-		| { readonly node: FormalParametersList; readonly empty: EmptyFormalParametersList }
-		| { readonly node: FormalParametersList.Bound; readonly empty: EmptyFormalParametersList }
-		| { readonly node: FormalParametersList.Parsed; readonly empty: EmptyFormalParametersList.Parsed };
+		| {
+				readonly node: Program;
+				readonly empty: EmptyProgram;
+		  }
+		| {
+				readonly node: Program.Bound;
+				readonly empty: EmptyProgram;
+		  }
+		| {
+				readonly node: Program.Parsed;
+				readonly empty: EmptyProgram.Parsed;
+		  }
+		| {
+				readonly node: ArgumentList;
+				readonly empty: EmptyArgumentList;
+		  }
+		| {
+				readonly node: ArgumentList.Bound;
+				readonly empty: EmptyArgumentList;
+		  }
+		| {
+				readonly node: ArgumentList.Parsed;
+				readonly empty: EmptyArgumentList.Parsed;
+		  }
+		| {
+				readonly node: TypeArguments;
+				readonly empty: EmptyTypeArguments;
+		  }
+		| {
+				readonly node: TypeArguments.Bound;
+				readonly empty: EmptyTypeArguments;
+		  }
+		| {
+				readonly node: TypeArguments.Parsed;
+				readonly empty: EmptyTypeArguments.Parsed;
+		  }
+		| {
+				readonly node: RecordPatternBody;
+				readonly empty: EmptyRecordPatternBody;
+		  }
+		| {
+				readonly node: RecordPatternBody.Bound;
+				readonly empty: EmptyRecordPatternBody;
+		  }
+		| {
+				readonly node: RecordPatternBody.Parsed;
+				readonly empty: EmptyRecordPatternBody.Parsed;
+		  }
+		| {
+				readonly node: Block;
+				readonly empty: EmptyBlock;
+		  }
+		| {
+				readonly node: Block.Bound;
+				readonly empty: EmptyBlock;
+		  }
+		| {
+				readonly node: Block.Parsed;
+				readonly empty: EmptyBlock.Parsed;
+		  }
+		| {
+				readonly node: BreakStatement;
+				readonly empty: EmptyBreakStatement;
+		  }
+		| {
+				readonly node: BreakStatement.Bound;
+				readonly empty: EmptyBreakStatement;
+		  }
+		| {
+				readonly node: BreakStatement.Parsed;
+				readonly empty: EmptyBreakStatement.Parsed;
+		  }
+		| {
+				readonly node: ContinueStatement;
+				readonly empty: EmptyContinueStatement;
+		  }
+		| {
+				readonly node: ContinueStatement.Bound;
+				readonly empty: EmptyContinueStatement;
+		  }
+		| {
+				readonly node: ContinueStatement.Parsed;
+				readonly empty: EmptyContinueStatement.Parsed;
+		  }
+		| {
+				readonly node: ReturnStatement;
+				readonly empty: EmptyReturnStatement;
+		  }
+		| {
+				readonly node: ReturnStatement.Bound;
+				readonly empty: EmptyReturnStatement;
+		  }
+		| {
+				readonly node: ReturnStatement.Parsed;
+				readonly empty: EmptyReturnStatement.Parsed;
+		  }
+		| {
+				readonly node: ElementValueArrayInitializer;
+				readonly empty: EmptyElementValueArrayInitializer;
+		  }
+		| {
+				readonly node: ElementValueArrayInitializer.Bound;
+				readonly empty: EmptyElementValueArrayInitializer;
+		  }
+		| {
+				readonly node: ElementValueArrayInitializer.Parsed;
+				readonly empty: EmptyElementValueArrayInitializer.Parsed;
+		  }
+		| {
+				readonly node: ModuleBody;
+				readonly empty: EmptyModuleBody;
+		  }
+		| {
+				readonly node: ModuleBody.Bound;
+				readonly empty: EmptyModuleBody;
+		  }
+		| {
+				readonly node: ModuleBody.Parsed;
+				readonly empty: EmptyModuleBody.Parsed;
+		  }
+		| {
+				readonly node: EnumBody;
+				readonly empty: EmptyEnumBody;
+		  }
+		| {
+				readonly node: EnumBody.Bound;
+				readonly empty: EmptyEnumBody;
+		  }
+		| {
+				readonly node: EnumBody.Parsed;
+				readonly empty: EmptyEnumBody.Parsed;
+		  }
+		| {
+				readonly node: ClassBody;
+				readonly empty: EmptyClassBody;
+		  }
+		| {
+				readonly node: ClassBody.Bound;
+				readonly empty: EmptyClassBody;
+		  }
+		| {
+				readonly node: ClassBody.Parsed;
+				readonly empty: EmptyClassBody.Parsed;
+		  }
+		| {
+				readonly node: ConstructorBody;
+				readonly empty: EmptyConstructorBody;
+		  }
+		| {
+				readonly node: ConstructorBody.Bound;
+				readonly empty: EmptyConstructorBody;
+		  }
+		| {
+				readonly node: ConstructorBody.Parsed;
+				readonly empty: EmptyConstructorBody.Parsed;
+		  }
+		| {
+				readonly node: AnnotationTypeBody;
+				readonly empty: EmptyAnnotationTypeBody;
+		  }
+		| {
+				readonly node: AnnotationTypeBody.Bound;
+				readonly empty: EmptyAnnotationTypeBody;
+		  }
+		| {
+				readonly node: AnnotationTypeBody.Parsed;
+				readonly empty: EmptyAnnotationTypeBody.Parsed;
+		  }
+		| {
+				readonly node: InterfaceBody;
+				readonly empty: EmptyInterfaceBody;
+		  }
+		| {
+				readonly node: InterfaceBody.Bound;
+				readonly empty: EmptyInterfaceBody;
+		  }
+		| {
+				readonly node: InterfaceBody.Parsed;
+				readonly empty: EmptyInterfaceBody.Parsed;
+		  }
+		| {
+				readonly node: ArrayInitializer;
+				readonly empty: EmptyArrayInitializer;
+		  }
+		| {
+				readonly node: ArrayInitializer.Bound;
+				readonly empty: EmptyArrayInitializer;
+		  }
+		| {
+				readonly node: ArrayInitializer.Parsed;
+				readonly empty: EmptyArrayInitializer.Parsed;
+		  }
+		| {
+				readonly node: FormalParametersList;
+				readonly empty: EmptyFormalParametersList;
+		  }
+		| {
+				readonly node: FormalParametersList.Bound;
+				readonly empty: EmptyFormalParametersList;
+		  }
+		| {
+				readonly node: FormalParametersList.Parsed;
+				readonly empty: EmptyFormalParametersList.Parsed;
+		  };
 	readonly trivia: BlockComment | Layout | LineComment;
 }
 

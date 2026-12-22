@@ -53,9 +53,11 @@ export function readonlyType(type: TypeExpression): TypeExpression {
 }
 
 export function needsOperandParentheses(operand: TypeExpression): boolean {
-	if (operand.kind === 'unionType' || operand.kind === 'intersectionType' || operand.kind === 'functionType' || operand.kind === 'readonlyType') return true;
+	if (operand.kind === 'unionType' || operand.kind === 'intersectionType' || operand.kind === 'functionType' || operand.kind === 'readonlyType' || operand.kind === 'keyofType') return true;
 	return operand.kind === 'verbatimType' && parenthesizeUnion(operand.text) !== operand.text;
 }
+
+export const keyofType = (type: TypeExpression): TypeExpression => ({ kind: 'keyofType', type });
 
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
 
@@ -136,6 +138,8 @@ export function printTypeExpression(type: TypeExpression): string {
 			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
 		case 'restType':
 			return `...${printTypeExpression(type.type)}`;
+		case 'keyofType':
+			return `keyof ${grouped(type.type)}`;
 		case 'readonlyType':
 			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
 		case 'objectType':

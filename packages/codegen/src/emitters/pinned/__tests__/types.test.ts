@@ -3,7 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType } from '../../type-expression.ts';
 import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -166,6 +166,28 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(text).toContain('export interface Bound extends Base {\n\treadonly $type: K.A;\n\treadonly a: X;\n\treadonly b?: (y: Z) => W;\n}');
 		expect(text).toContain('\texport interface Bound extends Base {\n\t\treadonly $type: K.A;\n\t\treadonly a: X;\n\t\treadonly b?: (y: Z) => W;\n\t}');
 		expect(printItem(surface(true))).toBe('export interface Bound extends Base {\n  readonly $type: K.A;\n  readonly a: X;\n  readonly b?: (y: Z) => W;\n}');
+	});
+
+	it('writes an alias with type parameters, a constraint and a keyof type, and parenthesizes a keyof array element', async () => {
+		const map = typeIdentifier('NamespaceMap');
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'typeAlias',
+					name: 'ConfigFor',
+					exported: true,
+					typeParameters: [{ name: 'K', constraint: keyofType(map) }],
+					type: lookupType(lookupType(map, typeIdentifier('K')), literalType('Config'))
+				},
+				{ kind: 'typeAlias', name: 'Setter', exported: true, typeParameters: [{ name: 'Self' }, { name: 'N', constraint: typeIdentifier('Base') }], type: genericType('TriviaSetter', typeIdentifier('Self'), typeIdentifier('N')) },
+				{ kind: 'typeAlias', name: 'Keys', exported: true, type: arrayType(keyofType(map)) }
+			]
+		};
+		const text = await written('src/types.ts', input);
+		expect(text).toContain("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Config'];");
+		expect(text).toContain('export type Setter<Self, N extends Base> = TriviaSetter<Self, N>;');
+		expect(text).toContain('export type Keys = (keyof NamespaceMap)[];');
+		expect(printItem(input.items[0]!)).toBe("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K][\"Config\"];");
 	});
 
 	it('prints the verbatim type text as written', () => {

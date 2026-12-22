@@ -6,10 +6,16 @@ export interface VerbatimItem {
 	readonly text: string;
 }
 
+export interface TypeParameter {
+	readonly name: string;
+	readonly constraint?: TypeExpression;
+}
+
 export interface TypeAliasItem {
 	readonly kind: 'typeAlias';
 	readonly name: string;
 	readonly exported: boolean;
+	readonly typeParameters?: readonly TypeParameter[];
 	readonly type: TypeExpression;
 	readonly comment?: readonly string[];
 	readonly doc?: string;

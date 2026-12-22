@@ -21,7 +21,7 @@ import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, InterfaceItem, KindNameCaseItem, NamespaceItem, NamespaceMember, TypeAliasItem } from './inputs/types.ts';
-import { arrayType, computedPropertyName, functionType, genericType, lookupType, parenthesizedType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
+import { arrayType, computedPropertyName, functionType, genericType, keyofType, lookupType, parenthesizedType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
 export { collectKindEntries, kindIdMemberName, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -68,7 +68,7 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
 import { refineFormTypeName, collectRefineKindInfos, refineDefaultOf, omittableWithDefaultType } from './refine-emit.ts';
 import type { RefineKindInfo } from './refine-emit.ts';
-import { layoutKindAliasesOf, hintEmitterOf, hintText, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
+import { layoutKindAliasesOf, hintEmitterOf, hintType, optionArmsType, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
 import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -148,8 +148,8 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	emitKindIdEnumAndLookups(lines, kindEntries.filter((entry) => !isUncarriedCopyEntry(entry, nodeMap)), nodeMap);
 	const aliases = config.sites === undefined ? undefined : layoutKindAliasesOf(nodeMap, kindEntries, config.sites);
 	if (aliases !== undefined) {
-		lines.push(`export type WhitespaceKindId = ${aliases.whitespaceType};`);
-		lines.push(`export type LayoutKindId = ${aliases.layoutType};`);
+		lines.item({ kind: 'typeAlias', name: 'WhitespaceKindId', exported: true, type: optionArmsType(aliases.whitespace) });
+		lines.item({ kind: 'typeAlias', name: 'LayoutKindId', exported: true, type: optionArmsType(aliases.layout) });
 		lines.push('');
 	}
 	const hints = config.addresses !== undefined ? hintEmitterOf(config.addresses, kindEntries, aliases, displayedKinds(nodeMap)) : undefined;
@@ -178,10 +178,11 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 
 	lines.heading('Node types: concrete interfaces');
 
-	const wordUnions: string[] = [];
+	const wordUnions: TypeExpression[] = [];
 	const wordUnionOf = (words: ReadonlyMap<string, string>): string => {
-		const union = stringUnion([...words.keys()]);
-		const index = wordUnions.indexOf(union);
+		const union = stringUnionType([...words.keys()]);
+		const text = printTypeExpression(union);
+		const index = wordUnions.findIndex((existing) => printTypeExpression(existing) === text);
 		return `_W${index === -1 ? wordUnions.push(union) - 1 : index}`;
 	};
 
@@ -197,7 +198,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			wordUnionOf
 		);
 	}
-	for (const [index, union] of wordUnions.entries()) lines.push(`type _W${index} = ${union};`);
+	for (const [index, union] of wordUnions.entries()) lines.item({ kind: 'typeAlias', name: `_W${index}`, exported: false, type: union });
 	lines.push('');
 
 	emitLeafTerminalAliases(lines, leafKinds, nodeMap, generatedTypes, kindEntries);
@@ -302,12 +303,10 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.item({ kind: 'interface', name: 'TypeKeyOf', exported: true, members: keyedBy(namespaceMapKinds, (node, kind) => (node.typeKey === undefined || !hasKindId(kind, kindEntries) ? undefined : literalType(node.typeKey))) });
 	lines.push('');
 
-	lines.push("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Config'];");
-	lines.push("export type BoundFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Bound'];");
-	lines.push("export type LooseFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Loose'];");
-	lines.push("export type LooseConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseConfig'];");
-	lines.push("export type BuildArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['BuildArgs'];");
-	lines.push("export type LooseArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseArgs'];");
+	for (const member of ['Config', 'Bound', 'Loose', 'LooseConfig', 'BuildArgs', 'LooseArgs']) {
+		const map = typeIdentifier('NamespaceMap');
+		lines.item({ kind: 'typeAlias', name: `${member}For`, exported: true, typeParameters: [{ name: 'K', constraint: keyofType(map) }], type: lookupType(lookupType(map, typeIdentifier('K')), literalType(member)) });
+	}
 	lines.push('');
 
 	lines.heading('Namespace sugar: merges with each data interface so consumers can write');
@@ -337,7 +336,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	}
 	lines.push('');
 
-	lines.push(...emitGrammarTypeMap(config));
+	emitGrammarTypeMap(lines, config);
 	for (const [node, empty] of surfacedEmptyForms(config)) {
 		const innerTrivia = (self: TypeExpression): PropertySignature => ({ name: '$trivia', readonly: true, type: intersectionType(genericType('TriviaSetterOf', self), genericType('InnerTrivia', self)) });
 		const bound = qualifiedIdentifier(node.typeName, 'Bound');
@@ -486,28 +485,41 @@ function surfacedEmptyForms(config: EmitTypesConfig): readonly (readonly [node: 
 	});
 }
 
-function emitGrammarTypeMap(config: EmitTypesConfig): string[] {
+function emitGrammarTypeMap(lines: TypesLines, config: EmitTypesConfig): void {
 	const { grammar, nodeMap } = config;
 	const triviaKinds = config.triviaKinds ?? [];
 	const map = grammarTypeMapName(grammar);
-	const trivia = `${map}['trivia']`;
-	const empties = surfacedEmptyForms(config).flatMap(([{ typeName }, empty]) => [
-		`{ readonly node: ${typeName}; readonly empty: ${empty.typeName} }`,
-		`{ readonly node: ${typeName}.Bound; readonly empty: ${empty.typeName} }`,
-		`{ readonly node: ${typeName}.Parsed; readonly empty: ${empty.typeName}.Parsed }`
-	]);
-	return [
-		`export interface ${map} extends GrammarTypeMap {`,
-		'  readonly namespaces: NamespaceMap;',
-		`  readonly empty: ${empties.length > 0 ? empties.join(' | ') : 'never'};`,
-		`  readonly trivia: ${buildTriviaNodeType(resolveTriviaTypeNames(triviaKinds, nodeMap))};`,
-		'}',
-		'',
-		`export type NodeMethodsOf = NodeMethods & HoldsTrivia<${trivia}>;`,
-		`export type TriviaSetterOf<Self> = TriviaSetter<Self, ${trivia}>;`,
-		`export type InnerTrivia<N> = GrammarInnerTrivia<N, ${trivia}>;`,
-		''
-	];
+	const trivia = lookupType(typeIdentifier(map), literalType('trivia'));
+	const empties = surfacedEmptyForms(config).flatMap(([{ typeName }, empty]) =>
+		[
+			[typeIdentifier(typeName), typeIdentifier(empty.typeName)],
+			[qualifiedIdentifier(typeName, 'Bound'), typeIdentifier(empty.typeName)],
+			[qualifiedIdentifier(typeName, 'Parsed'), qualifiedIdentifier(empty.typeName, 'Parsed')]
+		].map(([node, form]) =>
+			objectType([
+				{ name: 'node', readonly: true, type: node! },
+				{ name: 'empty', readonly: true, type: form! }
+			])
+		)
+	);
+	lines.item({
+		kind: 'interface',
+		name: map,
+		exported: true,
+		extends: [typeIdentifier('GrammarTypeMap')],
+		members: [
+			{ name: 'namespaces', readonly: true, type: typeIdentifier('NamespaceMap') },
+			{ name: 'empty', readonly: true, type: unionType(empties) },
+			{ name: 'trivia', readonly: true, type: buildTriviaNodeType(resolveTriviaTypeNames(triviaKinds, nodeMap)) }
+		]
+	});
+	lines.push('');
+	const self = typeIdentifier('Self');
+	const node = typeIdentifier('N');
+	lines.item({ kind: 'typeAlias', name: 'NodeMethodsOf', exported: true, type: intersectionType(typeIdentifier('NodeMethods'), genericType('HoldsTrivia', trivia)) });
+	lines.item({ kind: 'typeAlias', name: 'TriviaSetterOf', exported: true, typeParameters: [{ name: 'Self' }], type: genericType('TriviaSetter', self, trivia) });
+	lines.item({ kind: 'typeAlias', name: 'InnerTrivia', exported: true, typeParameters: [{ name: 'N' }], type: genericType('GrammarInnerTrivia', node, trivia) });
+	lines.push('');
 }
 
 interface NodeCategories {
@@ -718,20 +730,21 @@ function emitOptionsHints(
 	}
 	const homeless = [...kindRoots.keys()].filter((name) => !homes.has(name));
 	if (homeless.length > 0) throw emitShapeFailure({ code: 'options-root-homeless', message: `types emitter: options roots with no declared type to carry their hint: ${homeless.join(', ')}` });
-	lines.push('export interface OptionsHintMap {');
-	for (const entries of homes.values())
-		lines.push(`  ${entries[0]!.root.key}: ${entries.map(({ typeName }) => `${typeName}.Hints`).join(' | ')};`);
-	lines.push('}');
+	lines.item({
+		kind: 'interface',
+		name: 'OptionsHintMap',
+		exported: true,
+		members: [...homes.values()].map((entries) => ({ name: propertyName(entries[0]!.root.key), type: unionType(entries.map(({ typeName }) => qualifiedIdentifier(typeName, 'Hints'))) }))
+	});
 	lines.push('');
 	for (const { typeName, root, internal } of [...homes.values()].flat()) {
-		(internal ? internalLines : lines).push(
-			`export namespace ${typeName} {`,
-			'  export interface Hints {',
-			`    readonly __optionsHint__?: ${hintText(root.body)};`,
-			'  }',
-			'}',
-			''
-		);
+		(internal ? internalLines : lines).item({
+			kind: 'namespace',
+			name: typeName,
+			exported: true,
+			members: [{ kind: 'interface', name: 'Hints', exported: true, members: [{ name: '__optionsHint__', readonly: true, optional: true, type: hintType(root.body) }] }]
+		});
+		(internal ? internalLines : lines).push('');
 	}
 }
 
@@ -1255,10 +1268,6 @@ function supertypeRefsOf(node: AssembledNode | undefined): readonly NodeOrTermin
 	return nodeStorage instanceof AssembledSupertype ? nodeStorage.subtypes : [];
 }
 
-
-function stringUnion(values: readonly string[]): string {
-	return values.length === 0 ? 'never' : values.map((value) => asciiJson(value)).join(' | ');
-}
 
 function enumStorageDiscriminantType(
 	storageInfo: ReturnType<typeof resolveFieldStorageInfo>,

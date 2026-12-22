@@ -1,4 +1,4 @@
-import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
@@ -15,7 +15,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const typesOf = (item: TypesItem | NamespaceMember): readonly TypeExpression[] => {
 		switch (item.kind) {
 			case 'typeAlias':
-				return [item.type];
+				return [item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint]))];
 			case 'interface':
 				return [objectType(item.members), ...(item.extends ?? [])];
 			case 'namespace':
@@ -37,7 +37,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
 	}
 	const groupedKinds: Record<OperandPosition, ReadonlySet<number>> = {
-		element: new Set([kinds.UnionType, kinds.IntersectionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType, kinds.ReadonlyType]),
+		element: new Set([kinds.UnionType, kinds.IntersectionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType, kinds.ReadonlyType, kinds.IndexTypeQuery]),
 		union: new Set([kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType]),
 		intersection: new Set([kinds.UnionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType])
 	};
@@ -48,7 +48,15 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const comment = (node: { readonly $trivia: { leading(...comments: ReturnType<B['comment']['line']>[]): unknown } }, lines: readonly string[] | undefined) =>
 		lines === undefined || lines.length === 0 ? node : (node.$trivia.leading(...lines.map((line) => t.comment.line(` ${line}`))) as typeof node);
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
-	const alias = (item: TypeAliasItem) => exportedWhen(item.exported, t.typeAliasDeclaration({ name: item.name, value: typeNodeOf(t, item.type, verbatim) }));
+	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
+		const [first, ...rest] = parameters.map((parameter) => t.typeParameter({ name: parameter.name, ...(parameter.constraint === undefined ? {} : { constraint: t.constraint(typeNodeOf(t, parameter.constraint, verbatim) as never) }) }));
+		return t.typeParameters(first!, ...rest);
+	};
+	const alias = (item: TypeAliasItem) =>
+		exportedWhen(
+			item.exported,
+			t.typeAliasDeclaration({ name: item.name, ...(item.typeParameters === undefined || item.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(item.typeParameters) }), value: typeNodeOf(t, item.type, verbatim) })
+		);
 	const declaredInterface = (item: InterfaceItem) => {
 		const body = t.interfaceBody.curly({ members: [...item.members.map((member) => signatureOf(t, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
 		const heritage = item.extends === undefined || item.extends.length === 0 ? undefined : t.extendsTypeClause(...(item.extends.map((type) => typeNodeOf(t, type, verbatim)) as [never, ...never[]]));

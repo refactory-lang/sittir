@@ -1239,7 +1239,7 @@ The name an import specifier binds in the module: `Y` for `X as Y`, otherwise `X
 
 ### `packages/codegen/src/emitters/types.ts::VOCABULARY_IMPORTS`
 
-The `@sittir/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `pruneUnusedImports` keeps only those the module's body uses, so there is no per-name usage flag to keep in step with the list.
+The `@sittir/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `pruneUnusedImports` keeps only those the module's body uses, so there is no per-name usage flag to keep in step with the list. The keyword-presence brand is imported as `BaseBooleanKeyword`, with the same `Base` prefix as the other vocabulary imports, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
 
 ### `packages/codegen/src/emitters/types.ts::surfacedEmptyForms`
 
@@ -5470,28 +5470,6 @@ A slot's type parts, one per distinct component in the order `fieldTypeComponent
 
 The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
 
-### `packages/codegen/src/emitters/types.ts::stringUnion`
-
-```text
-/**
- * Wrap a field's type expression with the keyword-presence brand the
- * field classifies as, or leave it bare.
- *
- * Precedence:
- *   1. `BooleanKeyword<T>` when the storage kind is `boolean`.
- *   2. `Bitflag<ConstEnumName, T>` when the storage kind is `bitflag`.
- *   3. Bare `T` otherwise.
- *
- * The two branded domains do not overlap: boolean requires an optional
- * slot, bitflag requires a repeated one.
- */
-```
-
-#### `BaseBooleanKeyword`
-
-The keyword-presence brand is imported as `BaseBooleanKeyword`, the same `Base` prefix the other vocabulary imports
-take, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
-
 ### `packages/codegen/src/emitters/shared.ts::quoteKey`
 
 ```text
@@ -7015,7 +6993,11 @@ One member of an object type: its name, its type, and whether it is `readonly` o
 
 ### `packages/codegen/src/emitters/inputs/types.ts::TypeAliasItem`
 
-An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, the line comments that open it, and an optional doc comment.
+An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, the line comments that open it, an optional doc comment, and its type parameters.
+
+### `packages/codegen/src/emitters/inputs/types.ts::TypeParameter`
+
+A type parameter of an alias: its name and, when it has one, the type it extends.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::EnumMemberItem`
 
@@ -7080,6 +7062,10 @@ The type expression of a tuple of element types, in order.
 ### `packages/codegen/src/emitters/type-expression.ts::restType`
 
 The type expression of a rest element inside a tuple.
+
+### `packages/codegen/src/emitters/type-expression.ts::keyofType`
+
+The type expression of the keys of a type, `keyof T`. It takes parentheses as an array element or the object of a lookup.
 
 ### `packages/codegen/src/emitters/type-expression.ts::readonlyType`
 
@@ -11422,7 +11408,15 @@ What `deriveAddressTables` resolves each preference arm with, so a caller can su
 
 ### `packages/codegen/src/emitters/options.ts::optionArmText`
 
-The single printer of an `OptionArm` as type text: `TSKindId.<member>`, the numeric id, `null` for blank, or the delimiter member's text. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
+The text of an `OptionArm`, the print of `optionArmType`.
+
+### `packages/codegen/src/emitters/options.ts::optionArmType`
+
+The type of an `OptionArm`: `TSKindId.<member>`, the numeric id as a literal, `null` for blank, or the delimiter member. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
+
+### `packages/codegen/src/emitters/options.ts::optionArmsType`
+
+The arms of one site as a union type, in site order and without removing repeats.
 
 ### `packages/codegen/src/emitters/options.ts::optionArmsText`
 
@@ -11476,10 +11470,10 @@ tables used for `path` and `children`.
 
 ### `packages/codegen/src/emitters/options.ts::LayoutKindAliases`
 
-The two unions every layout leaf is typed by: `whitespaceType`, the
+The two arm lists every layout leaf is typed by: `whitespace`, the
 whitespace kinds (the `_layout` members a separator admits), and
-`layoutType`, the layout kinds (every member, indent and dedent included,
-when some site admits depth; otherwise the same as `whitespaceType`).
+`layout`, the layout kinds (every member, indent and dedent included,
+when some site admits depth; otherwise the same as `whitespace`).
 
 ### `packages/codegen/src/emitters/options.ts::layoutKindAliasesOf`
 
@@ -11500,9 +11494,13 @@ of the trie as a `HintRoot`, in the shared index's order.
 
 One root of the address trie as the hint surfaces see it: its snake `name` (a kind's public name or a label), its `key` (`optionKey`), its structured `body`, and whether it is a `label`.
 
+### `packages/codegen/src/emitters/options.ts::hintType`
+
+A hint body or leaf as a type: nested object types of optional readonly members, an alias by name, a leaf as its arms' union. The one derivation `types.ts` reads.
+
 ### `packages/codegen/src/emitters/options.ts::hintText`
 
-A hint body or leaf as type text: nested object types of optional readonly members, an alias by name, a leaf as its arms' union. The one printer `types.ts` reads.
+A hint body or leaf as type text, the print of `hintType`.
 
 ### `packages/codegen/src/emitters/options.ts::hintEmitterOf`
 

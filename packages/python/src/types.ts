@@ -7502,17 +7502,37 @@ export namespace Module {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly statements?: {
-				readonly classDefinition?: { readonly after?: WhitespaceKindId };
-				readonly decoratedDefinition?: { readonly after?: WhitespaceKindId };
-				readonly forStatement?: { readonly after?: WhitespaceKindId };
-				readonly functionDefinition?: { readonly after?: WhitespaceKindId };
-				readonly ifStatement?: { readonly after?: WhitespaceKindId };
-				readonly matchStatement?: { readonly after?: WhitespaceKindId };
+				readonly classDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratedDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly functionDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly matchStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
-				readonly simpleStatements?: { readonly after?: WhitespaceKindId };
-				readonly tryStatement?: { readonly after?: WhitespaceKindId };
-				readonly whileStatement?: { readonly after?: WhitespaceKindId };
-				readonly withStatement?: { readonly after?: WhitespaceKindId };
+				readonly simpleStatements?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tryStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly withStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -7520,7 +7540,10 @@ export namespace Module {
 
 export namespace SimpleStatements {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -7529,14 +7552,19 @@ export namespace ImportStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly importKeyword?: { readonly after?: WhitespaceKindId };
+			readonly importKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
 
 export namespace RelativeImport {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -7545,9 +7573,17 @@ export namespace FutureImportStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly fromKeyword?: { readonly after?: WhitespaceKindId };
-			readonly future__Keyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly importKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly fromKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly future__Keyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly importKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7557,9 +7593,16 @@ export namespace ImportFromStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly fromKeyword?: { readonly after?: WhitespaceKindId };
-			readonly importKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly star?: { readonly before?: WhitespaceKindId };
+			readonly fromKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly importKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly star?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7568,11 +7611,18 @@ export namespace ImportList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly name?: {
-				readonly aliasedImport?: { readonly after?: WhitespaceKindId };
+				readonly aliasedImport?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dottedName?: { readonly after?: WhitespaceKindId };
+				readonly dottedName?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -7583,7 +7633,10 @@ export namespace AliasedImport {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly asKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -7594,7 +7647,9 @@ export namespace Chevron {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly gtGt?: { readonly after?: WhitespaceKindId };
+			readonly gtGt?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7603,9 +7658,14 @@ export namespace AssertStatement {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly assertKeyword?: { readonly after?: WhitespaceKindId };
+			readonly assertKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly comma?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7615,7 +7675,10 @@ export namespace NamedExpression {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colonEq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colonEq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7625,7 +7688,9 @@ export namespace ReturnStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly returnKeyword?: { readonly after?: WhitespaceKindId };
+			readonly returnKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7635,7 +7700,9 @@ export namespace DeleteStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly delKeyword?: { readonly after?: WhitespaceKindId };
+			readonly delKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7645,8 +7712,13 @@ export namespace RaiseStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly fromKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly raiseKeyword?: { readonly after?: WhitespaceKindId };
+			readonly fromKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly raiseKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7656,8 +7728,13 @@ export namespace IfStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly ifKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly ifKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7667,8 +7744,13 @@ export namespace ElifClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly elifKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly elifKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7678,8 +7760,13 @@ export namespace ElseClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly elseKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly elseKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7689,8 +7776,13 @@ export namespace MatchStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly matchKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly matchKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7700,7 +7792,9 @@ export namespace MatchBlock {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly alternative?: {
-				readonly caseClause?: { readonly after?: WhitespaceKindId };
+				readonly caseClause?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 			readonly before?: WhitespaceKindId;
@@ -7713,8 +7807,13 @@ export namespace CaseClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly caseKeyword?: { readonly after?: WhitespaceKindId };
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly caseKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7723,11 +7822,22 @@ export namespace ForStatement {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asyncKeyword?: { readonly after?: WhitespaceKindId };
+			readonly asyncKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly forKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly inKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly forKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly inKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7737,8 +7847,13 @@ export namespace WhileStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly whileKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly whileKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7748,12 +7863,19 @@ export namespace TryStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly handlers?: {
-				readonly exceptClause?: { readonly after?: WhitespaceKindId };
+				readonly exceptClause?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
-			readonly tryKeyword?: { readonly after?: WhitespaceKindId };
+			readonly tryKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7763,9 +7885,17 @@ export namespace ExceptClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly exceptKeyword?: { readonly after?: WhitespaceKindId };
-			readonly group?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly exceptKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly group?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7775,8 +7905,13 @@ export namespace FinallyClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly finallyKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly finallyKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7785,10 +7920,18 @@ export namespace WithStatement {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asyncKeyword?: { readonly after?: WhitespaceKindId };
+			readonly asyncKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly withKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly withKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7797,11 +7940,22 @@ export namespace FunctionDefinition {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asyncKeyword?: { readonly after?: WhitespaceKindId };
+			readonly asyncKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly dashGt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly defKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly dashGt?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly defKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7811,8 +7965,12 @@ export namespace Parameters {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7822,7 +7980,9 @@ export namespace ListSplat {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly star?: { readonly after?: WhitespaceKindId };
+			readonly star?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7832,7 +7992,9 @@ export namespace DictionarySplat {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly starStar?: { readonly after?: WhitespaceKindId };
+			readonly starStar?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7842,10 +8004,15 @@ export namespace GlobalStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly globalKeyword?: { readonly after?: WhitespaceKindId };
+			readonly globalKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly names?: {
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -7859,10 +8026,15 @@ export namespace NonlocalStatement {
 			readonly before?: WhitespaceKindId;
 			readonly names?: {
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
-			readonly nonlocalKeyword?: { readonly after?: WhitespaceKindId };
+			readonly nonlocalKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7872,42 +8044,108 @@ export namespace ExecStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly execKeyword?: { readonly after?: WhitespaceKindId };
-			readonly inClause?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+			readonly execKeyword?: {
+				readonly after?: WhitespaceKindId;
 			};
-			readonly inKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly inClause?: {
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+			};
+			readonly inKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7917,8 +8155,13 @@ export namespace TypeAliasStatement {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly typeKeyword?: { readonly after?: WhitespaceKindId };
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly typeKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7928,8 +8171,13 @@ export namespace ClassDefinition {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly classKeyword?: { readonly after?: WhitespaceKindId };
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly classKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7939,8 +8187,12 @@ export namespace TypeParameter {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7950,8 +8202,12 @@ export namespace ParenthesizedListSplat {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7961,8 +8217,12 @@ export namespace ArgumentList {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -7973,7 +8233,9 @@ export namespace DecoratedDefinition {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly decorator?: {
-				readonly decorator?: { readonly after?: WhitespaceKindId };
+				readonly decorator?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 		};
@@ -7984,7 +8246,9 @@ export namespace Decorator {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly at?: { readonly after?: WhitespaceKindId };
+			readonly at?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -7996,17 +8260,37 @@ export namespace Block {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly statements?: {
-				readonly classDefinition?: { readonly after?: WhitespaceKindId };
-				readonly decoratedDefinition?: { readonly after?: WhitespaceKindId };
-				readonly forStatement?: { readonly after?: WhitespaceKindId };
-				readonly functionDefinition?: { readonly after?: WhitespaceKindId };
-				readonly ifStatement?: { readonly after?: WhitespaceKindId };
-				readonly matchStatement?: { readonly after?: WhitespaceKindId };
+				readonly classDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratedDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly functionDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly matchStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
-				readonly simpleStatements?: { readonly after?: WhitespaceKindId };
-				readonly tryStatement?: { readonly after?: WhitespaceKindId };
-				readonly whileStatement?: { readonly after?: WhitespaceKindId };
-				readonly withStatement?: { readonly after?: WhitespaceKindId };
+				readonly simpleStatements?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tryStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly withStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8016,39 +8300,100 @@ export namespace ExpressionList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8059,7 +8404,10 @@ export namespace DottedName {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly dot?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8068,7 +8416,10 @@ export namespace CaseAsPattern {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly asKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -8079,7 +8430,10 @@ export namespace UnionPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly pipe?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8089,8 +8443,12 @@ export namespace DictPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8100,7 +8458,10 @@ export namespace KeyValuePattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8110,7 +8471,10 @@ export namespace KeywordPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8120,8 +8484,13 @@ export namespace ClassPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8131,8 +8500,13 @@ export namespace ComplexPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly operator?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly sign?: { readonly after?: WhitespaceKindId };
+			readonly operator?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly sign?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8141,18 +8515,37 @@ export namespace ParametersElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly defaultParameter?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly keywordSeparator?: { readonly after?: WhitespaceKindId };
-				readonly mapRestPattern?: { readonly after?: WhitespaceKindId };
-				readonly positionalSeparator?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly defaultParameter?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly tuplePattern?: { readonly after?: WhitespaceKindId };
-				readonly typedDefaultParameter?: { readonly after?: WhitespaceKindId };
-				readonly typedParameter?: { readonly after?: WhitespaceKindId };
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly keywordSeparator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly mapRestPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly positionalSeparator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly tuplePattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly typedDefaultParameter?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly typedParameter?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8162,15 +8555,28 @@ export namespace Patterns {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly listPattern?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly tuplePattern?: { readonly after?: WhitespaceKindId };
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly listPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuplePattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8181,8 +8587,12 @@ export namespace TuplePattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8192,8 +8602,12 @@ export namespace ListPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8203,7 +8617,10 @@ export namespace DefaultParameter {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8213,8 +8630,14 @@ export namespace TypedDefaultParameter {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8223,7 +8646,10 @@ export namespace AsPattern {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly asKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -8234,7 +8660,9 @@ export namespace NotOperator {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly notKeyword?: { readonly after?: WhitespaceKindId };
+			readonly notKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8244,7 +8672,10 @@ export namespace BooleanOperator {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly operator?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly operator?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8254,7 +8685,10 @@ export namespace BinaryOperator {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly operator?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly operator?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8264,10 +8698,18 @@ export namespace UnaryOperator {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly dash?: { readonly before?: WhitespaceKindId };
-			readonly operator?: { readonly after?: WhitespaceKindId };
-			readonly plus?: { readonly before?: WhitespaceKindId };
-			readonly tilde?: { readonly before?: WhitespaceKindId };
+			readonly dash?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly operator?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly plus?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly tilde?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8278,7 +8720,9 @@ export namespace ComparisonOperator {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly comparators?: {
-				readonly comparisonOperatorComparator?: { readonly after?: WhitespaceKindId };
+				readonly comparisonOperatorComparator?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 		};
@@ -8290,7 +8734,10 @@ export namespace AugmentedAssignment {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly operator?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly operator?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8300,7 +8747,9 @@ export namespace Yield {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly yieldKeyword?: { readonly after?: WhitespaceKindId };
+			readonly yieldKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8310,7 +8759,10 @@ export namespace Attribute {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly dot?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8320,8 +8772,13 @@ export namespace Subscript {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8331,14 +8788,20 @@ export namespace Slice {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
 
 export namespace Call {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -8347,7 +8810,10 @@ export namespace TypedParameter {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8357,14 +8823,19 @@ export namespace SplatType {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly star?: { readonly after?: WhitespaceKindId };
+			readonly star?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
 
 export namespace GenericType {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -8373,7 +8844,10 @@ export namespace UnionType {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly pipe?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8383,7 +8857,10 @@ export namespace ConstrainedType {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8393,7 +8870,10 @@ export namespace MemberType {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly dot?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly dot?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8403,7 +8883,10 @@ export namespace KeywordArgument {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8413,8 +8896,12 @@ export namespace List {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8424,8 +8911,12 @@ export namespace Set {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8435,8 +8926,12 @@ export namespace Tuple {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8446,8 +8941,12 @@ export namespace Dictionary {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8457,7 +8956,10 @@ export namespace Pair {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8467,8 +8969,12 @@ export namespace ListComprehension {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8478,8 +8984,12 @@ export namespace DictionaryComprehension {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8489,8 +8999,12 @@ export namespace SetComprehension {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8500,8 +9014,12 @@ export namespace GeneratorExpression {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8511,8 +9029,12 @@ export namespace ParenthesizedExpression {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8521,42 +9043,109 @@ export namespace CollectionElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly listSplat?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedListSplat?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly yield?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedListSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly yield?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8566,44 +9155,115 @@ export namespace ForInClause {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asyncKeyword?: { readonly after?: WhitespaceKindId };
+			readonly asyncKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly comma?: { readonly before?: WhitespaceKindId };
-			readonly forKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly inKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly comma?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly forKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly inKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly iterables?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 			readonly trailingComma?: TSKindId.Comma | null;
 		};
@@ -8615,7 +9275,9 @@ export namespace IfClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly ifKeyword?: { readonly after?: WhitespaceKindId };
+			readonly ifKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8625,8 +9287,14 @@ export namespace ConditionalExpression {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly elseKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly ifKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly elseKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly ifKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8638,7 +9306,9 @@ export namespace ConcatenatedString {
 			readonly before?: WhitespaceKindId;
 			readonly string?: {
 				readonly separator?: WhitespaceKindId;
-				readonly string?: { readonly after?: WhitespaceKindId };
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8646,23 +9316,35 @@ export namespace ConcatenatedString {
 
 export namespace String {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
 export namespace Interpolation {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly debug?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lbrace?: { readonly after?: WhitespaceKindId };
-			readonly rbrace?: { readonly before?: WhitespaceKindId };
+			readonly debug?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lbrace?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrace?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
 
 export namespace FormatSpecifier {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -8670,7 +9352,9 @@ export namespace Await {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly awaitKeyword?: { readonly after?: WhitespaceKindId };
+			readonly awaitKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -8680,60 +9364,163 @@ export namespace SimpleStatementsElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly assertStatement?: { readonly after?: WhitespaceKindId };
-				readonly assignmentEq?: { readonly after?: WhitespaceKindId };
-				readonly assignmentType?: { readonly after?: WhitespaceKindId };
-				readonly assignmentTyped?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly augmentedAssignment?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly breakStatement?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly continueStatement?: { readonly after?: WhitespaceKindId };
-				readonly deleteStatement?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly execStatement?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly futureImportStatement?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly globalStatement?: { readonly after?: WhitespaceKindId };
-				readonly importFromStatement?: { readonly after?: WhitespaceKindId };
-				readonly importStatement?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly nonlocalStatement?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly passStatement?: { readonly after?: WhitespaceKindId };
-				readonly printStatementChevron?: { readonly after?: WhitespaceKindId };
-				readonly printStatementPlain?: { readonly after?: WhitespaceKindId };
-				readonly raiseStatement?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly returnStatement?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly semi?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly typeAliasStatement?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly yield?: { readonly after?: WhitespaceKindId };
+				readonly assertStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly assignmentEq?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly assignmentType?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly assignmentTyped?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly augmentedAssignment?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly breakStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly continueStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly deleteStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly execStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly futureImportStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly globalStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly importFromStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly importStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly nonlocalStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly passStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly printStatementChevron?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly printStatementPlain?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly raiseStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly returnStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly semi?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly typeAliasStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly yield?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8743,39 +9530,100 @@ export namespace Subjects {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8787,7 +9635,10 @@ export namespace WithClauseWithItems {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -8798,44 +9649,115 @@ export namespace Types {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly constrainedType?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly genericType?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly memberType?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly splatType?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly unionType?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly constrainedType?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly genericType?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly memberType?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly splatType?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unionType?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8845,43 +9767,112 @@ export namespace ArgumentListElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly dictionarySplat?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly keywordArgument?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly listSplat?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedListSplat?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionarySplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly keywordArgument?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedListSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8891,11 +9882,18 @@ export namespace ListPatternCasePatterns {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly caseAsPattern?: { readonly after?: WhitespaceKindId };
+				readonly caseAsPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly keywordPattern?: { readonly after?: WhitespaceKindId };
+				readonly keywordPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -8907,11 +9905,20 @@ export namespace DictPatternElements {
 		readonly __optionsHint__?: {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly keyValuePattern?: { readonly after?: WhitespaceKindId };
-				readonly mapRestPattern?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
+				readonly keyValuePattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly mapRestPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -8922,40 +9929,103 @@ export namespace Subscripts {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly slice?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly slice?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -8966,10 +10036,17 @@ export namespace DictionaryElements {
 		readonly __optionsHint__?: {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionarySplat?: { readonly after?: WhitespaceKindId };
-				readonly pair?: { readonly after?: WhitespaceKindId };
+				readonly dictionarySplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly pair?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -8981,7 +10058,9 @@ export namespace SliceGroup {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -8991,8 +10070,12 @@ export namespace TypeParams {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9003,11 +10086,20 @@ export namespace TypeParamsItems {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
-				readonly typeParamParamSpec?: { readonly after?: WhitespaceKindId };
-				readonly typeParamTypeVar?: { readonly after?: WhitespaceKindId };
-				readonly typeParamTypeVarTuple?: { readonly after?: WhitespaceKindId };
+				readonly typeParamParamSpec?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly typeParamTypeVar?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly typeParamTypeVarTuple?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9017,15 +10109,28 @@ export namespace TuplePatternElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly listPattern?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly tuplePattern?: { readonly after?: WhitespaceKindId };
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly listPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuplePattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9035,42 +10140,109 @@ export namespace TupleElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly listSplat?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedListSplat?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly yield?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedListSplat?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly yield?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9080,7 +10252,10 @@ export namespace ExceptClauseExceptionAs {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly asKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
 		};
 	}
@@ -9091,8 +10266,12 @@ export namespace CaseTuplePattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9102,8 +10281,12 @@ export namespace CaseListPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly lbrack?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rbrack?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9112,39 +10295,100 @@ export namespace PrintArguments {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9154,39 +10398,100 @@ export namespace PrintChevronArguments {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly item?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9197,7 +10502,9 @@ export namespace PrintStatementChevron {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly printKeyword?: { readonly after?: WhitespaceKindId };
+			readonly printKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9207,7 +10514,9 @@ export namespace PrintStatementPlain {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly printKeyword?: { readonly after?: WhitespaceKindId };
+			readonly printKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9216,8 +10525,12 @@ export namespace ComprehensionClauses {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly content?: {
-				readonly forInClause?: { readonly after?: WhitespaceKindId };
-				readonly ifClause?: { readonly after?: WhitespaceKindId };
+				readonly forInClause?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ifClause?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 		};
@@ -9229,7 +10542,9 @@ export namespace SimplePatternNegative {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly dash?: { readonly after?: WhitespaceKindId };
+			readonly dash?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9238,38 +10553,99 @@ export namespace ExceptClauseExceptionList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly value?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9280,8 +10656,12 @@ export namespace ParenthesizedImportList {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9291,7 +10671,10 @@ export namespace AssignmentEq {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9301,7 +10684,10 @@ export namespace AssignmentType {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9311,8 +10697,14 @@ export namespace AssignmentTyped {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly eq?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9321,39 +10713,100 @@ export namespace ExpressionStatementTuple {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly asPattern?: { readonly after?: WhitespaceKindId };
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly await?: { readonly after?: WhitespaceKindId };
-				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
-				readonly call?: { readonly after?: WhitespaceKindId };
-				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
-				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
-				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly dictionary?: { readonly after?: WhitespaceKindId };
-				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
-				readonly ellipsis?: { readonly after?: WhitespaceKindId };
-				readonly false?: { readonly after?: WhitespaceKindId };
-				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
-				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
-				readonly list?: { readonly after?: WhitespaceKindId };
-				readonly listComprehension?: { readonly after?: WhitespaceKindId };
-				readonly namedExpression?: { readonly after?: WhitespaceKindId };
-				readonly none?: { readonly after?: WhitespaceKindId };
-				readonly notOperator?: { readonly after?: WhitespaceKindId };
-				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly asPattern?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly set?: { readonly after?: WhitespaceKindId };
-				readonly setComprehension?: { readonly after?: WhitespaceKindId };
-				readonly string?: { readonly after?: WhitespaceKindId };
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly true?: { readonly after?: WhitespaceKindId };
-				readonly tuple?: { readonly after?: WhitespaceKindId };
-				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly await?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly binaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly call?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly dictionary?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly dictionaryComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ellipsis?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly false?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly generatorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly lambdaExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly list?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly parenthesizedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly set?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly string?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly true?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuple?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly unaryOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9365,7 +10818,10 @@ export namespace WithClauseBare {
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
 				};
 			};
 		};
@@ -9377,41 +10833,75 @@ export namespace WithClauseParen {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
 
 export namespace SuiteInline {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
 export namespace SuiteBlock {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
 export namespace ComparisonOperatorComparator {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly IsNot?: { readonly before?: WhitespaceKindId };
-			readonly NotIn?: { readonly before?: WhitespaceKindId };
+			readonly IsNot?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly NotIn?: {
+				readonly before?: WhitespaceKindId;
+			};
 			readonly after?: WhitespaceKindId;
-			readonly bangEq?: { readonly before?: WhitespaceKindId };
+			readonly bangEq?: {
+				readonly before?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly eqEq?: { readonly before?: WhitespaceKindId };
-			readonly gt?: { readonly before?: WhitespaceKindId };
-			readonly gtEq?: { readonly before?: WhitespaceKindId };
-			readonly inKeyword?: { readonly before?: WhitespaceKindId };
-			readonly isKeyword?: { readonly before?: WhitespaceKindId };
-			readonly lt?: { readonly before?: WhitespaceKindId };
-			readonly ltEq?: { readonly before?: WhitespaceKindId };
-			readonly ltGt?: { readonly before?: WhitespaceKindId };
-			readonly operators?: { readonly after?: WhitespaceKindId };
+			readonly eqEq?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly gt?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly gtEq?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly inKeyword?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly isKeyword?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lt?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly ltEq?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly ltGt?: {
+				readonly before?: WhitespaceKindId;
+			};
+			readonly operators?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9421,7 +10911,9 @@ export namespace YieldFromClause {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly fromKeyword?: { readonly after?: WhitespaceKindId };
+			readonly fromKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9431,7 +10923,10 @@ export namespace TypeParamTypeVar {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9441,7 +10936,9 @@ export namespace TypeParamTypeVarTuple {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly star?: { readonly after?: WhitespaceKindId };
+			readonly star?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9451,7 +10948,9 @@ export namespace TypeParamParamSpec {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly starStar?: { readonly after?: WhitespaceKindId };
+			readonly starStar?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9460,11 +10959,22 @@ export namespace ConstructorDeclaration {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly asyncKeyword?: { readonly after?: WhitespaceKindId };
+			readonly asyncKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly dashGt?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly defKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly dashGt?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly defKeyword?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9475,17 +10985,37 @@ export namespace BlockClassDeclaration {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly statements?: {
-				readonly classDefinition?: { readonly after?: WhitespaceKindId };
-				readonly constructorDeclaration?: { readonly after?: WhitespaceKindId };
-				readonly decoratedDefinitionClassDeclaration?: { readonly after?: WhitespaceKindId };
-				readonly forStatement?: { readonly after?: WhitespaceKindId };
-				readonly ifStatement?: { readonly after?: WhitespaceKindId };
-				readonly matchStatement?: { readonly after?: WhitespaceKindId };
+				readonly classDefinition?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly constructorDeclaration?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratedDefinitionClassDeclaration?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly forStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly ifStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly matchStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
-				readonly simpleStatements?: { readonly after?: WhitespaceKindId };
-				readonly tryStatement?: { readonly after?: WhitespaceKindId };
-				readonly whileStatement?: { readonly after?: WhitespaceKindId };
-				readonly withStatement?: { readonly after?: WhitespaceKindId };
+				readonly simpleStatements?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tryStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly whileStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly withStatement?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9493,7 +11023,10 @@ export namespace BlockClassDeclaration {
 
 export namespace SuiteBlockClassDeclaration {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+		};
 	}
 }
 
@@ -9503,7 +11036,9 @@ export namespace DecoratedDefinitionClassDeclaration {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly decorator?: {
-				readonly decorator?: { readonly after?: WhitespaceKindId };
+				readonly decorator?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly separator?: WhitespaceKindId;
 			};
 		};
@@ -9514,17 +11049,34 @@ export namespace BareTuplePattern {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly elements?: {
-				readonly attribute?: { readonly after?: WhitespaceKindId };
-				readonly caseAsPattern?: { readonly after?: WhitespaceKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-				readonly keywordPattern?: { readonly after?: WhitespaceKindId };
-				readonly listPattern?: { readonly after?: WhitespaceKindId };
-				readonly restPattern?: { readonly after?: WhitespaceKindId };
-				readonly separator?: {
-					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				readonly attribute?: {
+					readonly after?: WhitespaceKindId;
 				};
-				readonly subscript?: { readonly after?: WhitespaceKindId };
-				readonly tuplePattern?: { readonly after?: WhitespaceKindId };
+				readonly caseAsPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly keywordPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly listPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly restPattern?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly subscript?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly tuplePattern?: {
+					readonly after?: WhitespaceKindId;
+				};
 			};
 		};
 	}
@@ -9535,7 +11087,9 @@ export namespace RestPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly star?: { readonly after?: WhitespaceKindId };
+			readonly star?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9545,7 +11099,9 @@ export namespace MapRestPattern {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly starStar?: { readonly after?: WhitespaceKindId };
+			readonly starStar?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -9555,8 +11111,13 @@ export namespace LambdaExpression {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly colon?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly lambdaKeyword?: { readonly after?: WhitespaceKindId };
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lambdaKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
 		};
 	}
 }
@@ -19795,42 +21356,150 @@ export namespace EscapeInterpolation {
 export interface PythonTypeMap extends GrammarTypeMap {
 	readonly namespaces: NamespaceMap;
 	readonly empty:
-		| { readonly node: Module; readonly empty: EmptyModule }
-		| { readonly node: Module.Bound; readonly empty: EmptyModule }
-		| { readonly node: Module.Parsed; readonly empty: EmptyModule.Parsed }
-		| { readonly node: MatchBlock; readonly empty: EmptyMatchBlock }
-		| { readonly node: MatchBlock.Bound; readonly empty: EmptyMatchBlock }
-		| { readonly node: MatchBlock.Parsed; readonly empty: EmptyMatchBlock.Parsed }
-		| { readonly node: Parameters; readonly empty: EmptyParameters }
-		| { readonly node: Parameters.Bound; readonly empty: EmptyParameters }
-		| { readonly node: Parameters.Parsed; readonly empty: EmptyParameters.Parsed }
-		| { readonly node: ArgumentList; readonly empty: EmptyArgumentList }
-		| { readonly node: ArgumentList.Bound; readonly empty: EmptyArgumentList }
-		| { readonly node: ArgumentList.Parsed; readonly empty: EmptyArgumentList.Parsed }
-		| { readonly node: DictPattern; readonly empty: EmptyDictPattern }
-		| { readonly node: DictPattern.Bound; readonly empty: EmptyDictPattern }
-		| { readonly node: DictPattern.Parsed; readonly empty: EmptyDictPattern.Parsed }
-		| { readonly node: TuplePattern; readonly empty: EmptyTuplePattern }
-		| { readonly node: TuplePattern.Bound; readonly empty: EmptyTuplePattern }
-		| { readonly node: TuplePattern.Parsed; readonly empty: EmptyTuplePattern.Parsed }
-		| { readonly node: ListPattern; readonly empty: EmptyListPattern }
-		| { readonly node: ListPattern.Bound; readonly empty: EmptyListPattern }
-		| { readonly node: ListPattern.Parsed; readonly empty: EmptyListPattern.Parsed }
-		| { readonly node: List; readonly empty: EmptyList }
-		| { readonly node: List.Bound; readonly empty: EmptyList }
-		| { readonly node: List.Parsed; readonly empty: EmptyList.Parsed }
-		| { readonly node: Tuple; readonly empty: EmptyTuple }
-		| { readonly node: Tuple.Bound; readonly empty: EmptyTuple }
-		| { readonly node: Tuple.Parsed; readonly empty: EmptyTuple.Parsed }
-		| { readonly node: Dictionary; readonly empty: EmptyDictionary }
-		| { readonly node: Dictionary.Bound; readonly empty: EmptyDictionary }
-		| { readonly node: Dictionary.Parsed; readonly empty: EmptyDictionary.Parsed }
-		| { readonly node: CaseTuplePattern; readonly empty: EmptyCaseTuplePattern }
-		| { readonly node: CaseTuplePattern.Bound; readonly empty: EmptyCaseTuplePattern }
-		| { readonly node: CaseTuplePattern.Parsed; readonly empty: EmptyCaseTuplePattern.Parsed }
-		| { readonly node: CaseListPattern; readonly empty: EmptyCaseListPattern }
-		| { readonly node: CaseListPattern.Bound; readonly empty: EmptyCaseListPattern }
-		| { readonly node: CaseListPattern.Parsed; readonly empty: EmptyCaseListPattern.Parsed };
+		| {
+				readonly node: Module;
+				readonly empty: EmptyModule;
+		  }
+		| {
+				readonly node: Module.Bound;
+				readonly empty: EmptyModule;
+		  }
+		| {
+				readonly node: Module.Parsed;
+				readonly empty: EmptyModule.Parsed;
+		  }
+		| {
+				readonly node: MatchBlock;
+				readonly empty: EmptyMatchBlock;
+		  }
+		| {
+				readonly node: MatchBlock.Bound;
+				readonly empty: EmptyMatchBlock;
+		  }
+		| {
+				readonly node: MatchBlock.Parsed;
+				readonly empty: EmptyMatchBlock.Parsed;
+		  }
+		| {
+				readonly node: Parameters;
+				readonly empty: EmptyParameters;
+		  }
+		| {
+				readonly node: Parameters.Bound;
+				readonly empty: EmptyParameters;
+		  }
+		| {
+				readonly node: Parameters.Parsed;
+				readonly empty: EmptyParameters.Parsed;
+		  }
+		| {
+				readonly node: ArgumentList;
+				readonly empty: EmptyArgumentList;
+		  }
+		| {
+				readonly node: ArgumentList.Bound;
+				readonly empty: EmptyArgumentList;
+		  }
+		| {
+				readonly node: ArgumentList.Parsed;
+				readonly empty: EmptyArgumentList.Parsed;
+		  }
+		| {
+				readonly node: DictPattern;
+				readonly empty: EmptyDictPattern;
+		  }
+		| {
+				readonly node: DictPattern.Bound;
+				readonly empty: EmptyDictPattern;
+		  }
+		| {
+				readonly node: DictPattern.Parsed;
+				readonly empty: EmptyDictPattern.Parsed;
+		  }
+		| {
+				readonly node: TuplePattern;
+				readonly empty: EmptyTuplePattern;
+		  }
+		| {
+				readonly node: TuplePattern.Bound;
+				readonly empty: EmptyTuplePattern;
+		  }
+		| {
+				readonly node: TuplePattern.Parsed;
+				readonly empty: EmptyTuplePattern.Parsed;
+		  }
+		| {
+				readonly node: ListPattern;
+				readonly empty: EmptyListPattern;
+		  }
+		| {
+				readonly node: ListPattern.Bound;
+				readonly empty: EmptyListPattern;
+		  }
+		| {
+				readonly node: ListPattern.Parsed;
+				readonly empty: EmptyListPattern.Parsed;
+		  }
+		| {
+				readonly node: List;
+				readonly empty: EmptyList;
+		  }
+		| {
+				readonly node: List.Bound;
+				readonly empty: EmptyList;
+		  }
+		| {
+				readonly node: List.Parsed;
+				readonly empty: EmptyList.Parsed;
+		  }
+		| {
+				readonly node: Tuple;
+				readonly empty: EmptyTuple;
+		  }
+		| {
+				readonly node: Tuple.Bound;
+				readonly empty: EmptyTuple;
+		  }
+		| {
+				readonly node: Tuple.Parsed;
+				readonly empty: EmptyTuple.Parsed;
+		  }
+		| {
+				readonly node: Dictionary;
+				readonly empty: EmptyDictionary;
+		  }
+		| {
+				readonly node: Dictionary.Bound;
+				readonly empty: EmptyDictionary;
+		  }
+		| {
+				readonly node: Dictionary.Parsed;
+				readonly empty: EmptyDictionary.Parsed;
+		  }
+		| {
+				readonly node: CaseTuplePattern;
+				readonly empty: EmptyCaseTuplePattern;
+		  }
+		| {
+				readonly node: CaseTuplePattern.Bound;
+				readonly empty: EmptyCaseTuplePattern;
+		  }
+		| {
+				readonly node: CaseTuplePattern.Parsed;
+				readonly empty: EmptyCaseTuplePattern.Parsed;
+		  }
+		| {
+				readonly node: CaseListPattern;
+				readonly empty: EmptyCaseListPattern;
+		  }
+		| {
+				readonly node: CaseListPattern.Bound;
+				readonly empty: EmptyCaseListPattern;
+		  }
+		| {
+				readonly node: CaseListPattern.Parsed;
+				readonly empty: EmptyCaseListPattern.Parsed;
+		  };
 	readonly trivia: Comment | Dedent | Indent | Layout | LineContinuation;
 }
 

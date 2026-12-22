@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
-import type { InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypesItem } from './inputs/types.ts';
+import type { InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
 
@@ -8,9 +8,14 @@ export type DeclaredItem = Exclude<TypesItem, { readonly kind: 'verbatim' }>;
 
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
+function printTypeParameters(parameters: readonly TypeParameter[] | undefined): string {
+	if (parameters === undefined || parameters.length === 0) return '';
+	return `<${parameters.map((parameter) => (parameter.constraint === undefined ? parameter.name : `${parameter.name} extends ${printTypeExpression(parameter.constraint)}`)).join(', ')}>`;
+}
+
 function printAlias(item: TypeAliasItem): string {
 	const value = item.type.kind === 'objectType' && item.type.members.length > 0 ? `{\n${printMembers(item.type.members, 1)}}` : printTypeExpression(item.type);
-	return `${item.exported ? 'export ' : ''}type ${item.name} = ${value};`;
+	return `${item.exported ? 'export ' : ''}type ${item.name}${printTypeParameters(item.typeParameters)} = ${value};`;
 }
 
 function printMembers(members: readonly PropertySignature[], depth: number): string {
