@@ -6,7 +6,7 @@ import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type RefusingParams } from '../shared.ts';
+import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { classifyFactoryShape, ownTextLeaf, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import { leadingOptionsSplit, listHasOptions, rowTuple, valueStorageExpr, type BuiltTypeSurface } from '../factories.ts';
@@ -463,7 +463,7 @@ export const ERASED_HELPERS = [
 	''
 ];
 
-const optionsOf = (parentRef: string): string => `options?: OptionsArg<${parentRef}>`;
+const optionsOf = (parentRef: string): Parameter => ({ label: 'options', optional: true, type: `OptionsArg<${parentRef}>` });
 
 const refusingConfig = (type: string, parentRef: string, loose: LooseRefusal, optional = false): RefusingParams =>
 	withTrailingParam(refusingParam('config', type, { optional, loose }), optionsOf(parentRef));
@@ -525,7 +525,7 @@ function shape(
 								`export const ${m} = <${PF}>(parent: PF, value: unknown) =>`,
 								`	(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ ${k}: value } as never, options as never);`
 							],
-				paramFor: (p) => plainParams(optionsOf(p))
+				paramFor: (p) => plainParams([optionsOf(p)])
 			};
 		}
 		if (positional) {

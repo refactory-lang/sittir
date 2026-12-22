@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { declaredOverload, optionalRefusing, plainParams, refusingParam, withTrailingParam, type Parameter, type RefusingParams } from '../shared.ts';
+
+const options: Parameter = { label: 'options', optional: true, type: 'T.X.Options' };
+const printed = (refusing: RefusingParams): string => declaredOverload('f', refusing, 'R');
+
+describe('refusingParam', () => {
+	it('spells the refusal beside a required, a rest and an omittable parameter', () => {
+		expect(printed(refusingParam('value', 'T.X'))).toBe('f<V extends T.X>(value: V & RefuseUndeclared<V>): R;');
+		expect(printed(refusingParam('children', 'T.X[]', { rest: true }))).toBe('f<A extends T.X[]>(...children: A & RefuseUndeclared<A>): R;');
+		expect(printed(refusingParam('child', 'T.X', { optional: true }))).toBe('f<V extends T.X>(...child: [child?: V] & RefuseUndeclared<V>): R;');
+	});
+});
+
+describe('withTrailingParam', () => {
+	it('appends an options parameter to a zero-argument target without a leading comma', () => {
+		expect(printed(withTrailingParam(plainParams([]), options))).toBe('f(options?: T.X.Options): R;');
+	});
+
+	it('puts the options inside the tuple of an omittable refusing parameter', () => {
+		expect(printed(withTrailingParam(refusingParam('child', 'T.X', { optional: true }), options))).toBe(
+			'f<V extends T.X>(...child: [child?: V, options?: T.X.Options] & RefuseUndeclared<V>): R;'
+		);
+	});
+
+	it('puts the options after a required refusing parameter', () => {
+		expect(printed(withTrailingParam(refusingParam('value', 'T.X'), options))).toBe(
+			'f<V extends T.X>(value: V & RefuseUndeclared<V>, options?: T.X.Options): R;'
+		);
+	});
+});
+
+describe('optionalRefusing', () => {
+	it('moves a required refusing parameter and what follows it into an omittable tuple', () => {
+		expect(printed(optionalRefusing(withTrailingParam(refusingParam('value', 'T.X'), options)))).toBe(
+			'f<V extends T.X>(...value: [value?: V, options?: T.X.Options] & RefuseUndeclared<V>): R;'
+		);
+	});
+
+	it('marks a plain first parameter optional', () => {
+		expect(printed(optionalRefusing(plainParams([{ label: 'value', type: 'T.X' }])))).toBe('f(value?: T.X): R;');
+	});
+
+	it('leaves a parameter list that already omits its first parameter as it is', () => {
+		const plain = plainParams([options]);
+		expect(optionalRefusing(plain)).toBe(plain);
+	});
+});

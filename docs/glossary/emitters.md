@@ -8982,18 +8982,6 @@ Whether the loose row's parameter may be left out, where that differs from the s
 
 The factory's strict parameter list (`Parameter`), without the parentheses. `rowParams` and `rowLooseParams` are the lists its `BuildArgs` and `LooseArgs` tuples are projected from.
 
-### `packages/codegen/src/emitters/factories.ts::declarationParams`
-
-`declaredParameters` for a refusing form's parameter text (`RefusingParams.params`), which is not yet a list. It consumes only the initializer (`= {}`), never what follows it.
-
-### `packages/codegen/src/emitters/factories.ts::paramText`
-
-```text
-/** Render a parameter's signature text against one of its two type columns.
- *  A rest parameter is never `?`-marked, and a defaulted one carries its
- *  initializer instead of the marker. */
-```
-
 ### `packages/codegen/src/emitters/factories.ts::renderSurfaceParams`
 
 The strict, strict-row and loose-row lists of one parameter, the one place they are composed.
@@ -12774,19 +12762,11 @@ Whether a key can be written bare, as an object key or after a dot. `quoteKey` a
 
 ### `packages/codegen/src/emitters/shared.ts::RefusingParams`
 
-A refusing overload's type parameter list and parameter list: the two parts of a declaration that change when a parameter refuses an untyped node. The implementation keeps its plain parameters.
+A refusing overload's type parameter list (text) and parameter list (`Parameter`): the two parts of a declaration that change when a parameter refuses an untyped node. The implementation keeps its plain parameters.
 
 ### `packages/codegen/src/emitters/shared.ts::refusingParam`
 
 The refusing form of one parameter, generic over its value. A required value is `label: V & RefuseUndeclared<V>`, a rest `...label: A & RefuseUndeclared<A>`, and an optional value the rest tuple `...label: [label?: V] & RefuseUndeclared<V>`. The optional form is a tuple for two reasons: `label?: V & RefuseUndeclared<V>` reads as a union with `undefined`, against which TypeScript infers a union value one member at a time (`RefusingConfig`), and the tuple reads back through `ArgsOf` as the same optional parameter the kind's row declares. A loose parameter is `const`, as the loose input's other refusals need, and passes its declared input to `RefuseUndeclared`. A strict parameter passes `declared` when the caller gives one: the slot's words (`refusedWordsAt`), never the slot's type.
-
-### `packages/codegen/src/emitters/shared.ts::OPTIONAL_REFUSING`
-
-The optional single-value parameter list `refusingParam` writes, the rest tuple, read back by `withTrailingParam`.
-
-### `packages/codegen/src/emitters/shared.ts::REQUIRED_REFUSING`
-
-The required single-value parameter list `refusingParam` writes, with any parameters after it, read back by `optionalRefusing`.
 
 ### `packages/codegen/src/emitters/shared.ts::withTrailingParam`
 
@@ -12998,7 +12978,7 @@ A surface's declared parameter list: its refusing form, or its plain parameters 
 
 ### `packages/codegen/src/emitters/factories.ts::declarationOf`
 
-A declared parameter list without its initializers (`declarationParams`), as an overload declaration needs.
+A declared parameter list without its initializers (`declaredParameters`), as an overload declaration needs.
 
 ### `packages/codegen/src/emitters/factories.ts::ledByOptions`
 
@@ -14425,7 +14405,7 @@ Prints a coercer declared by its seats: the zero-argument overload when the kind
 
 ### `packages/codegen/src/emitters/shared.ts::Parameter`
 
-One parameter of an emitted signature, held as data: label, optional marker, rest marker, type text and default. `optional` means the `?` is printed, so a parameter with an `initializer` does not set it. Factory surfaces hold lists of these, and a change to a list (a trailing `options`, leading options, an optional first parameter) edits an entry instead of rewriting text.
+One parameter of an emitted signature, held as data: label, optional marker, rest marker, type, refusal and default. The type is text, or a list of parameters for a rest tuple (`...child: [child?: V]`). `refusal` is what the parameter is intersected with so that an untyped node is refused. `optional` means the `?` is printed, so a parameter with an `initializer` does not set it. Factory surfaces hold lists of these, and a change to a list (a trailing `options`, leading options, an optional first parameter) edits an entry instead of rewriting text.
 
 ### `packages/codegen/src/emitters/shared.ts::parameterListText`
 
@@ -14434,10 +14414,6 @@ The text of a parameter list, without the parentheses. An empty list is empty te
 ### `packages/codegen/src/emitters/shared.ts::declaredParameters`
 
 A parameter list as it appears where an initializer is illegal: an overload declaration and a tuple element reject `= {}`, so a defaulted parameter is declared optional.
-
-### `packages/codegen/src/emitters/shared.ts::appendParam`
-
-Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isSupertypeCopy`
 

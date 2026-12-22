@@ -1115,7 +1115,7 @@ function fieldCarryingBuiltTypeSurface(
 	const rowsOf = (params: readonly Parameter[]): string =>
 		surface.leadingOptions === undefined
 			? paramsToTuple(params)
-			: `${paramsToTuple(params)} | ${paramsToTuple(ledByOptionsParameter(surface.leadingOptions.type, params))}`;
+			: `${paramsToTuple(params)} | ${paramsToTuple(withLeadingOptions(surface.leadingOptions.type, params))}`;
 	const arrayArgs = (strict: boolean): string => {
 		const array = itemsArrayOf(surface, strict);
 		return array === undefined ? '' : ` | ${rowsOf([parameterOf({ ...array.param, rest: false }, array.type)])}`;
@@ -1343,10 +1343,6 @@ interface NullaryFactorySurface extends FactorySurfaceFields {
 
 type FactorySurface = ParamFactorySurface | NullaryFactorySurface;
 
-export function declarationParams(params: string): string {
-	return params.replace(/(\w+)\??: (.+?) = [^,]+/, '$1?: $2');
-}
-
 function parameterOf(param: FactoryParam, type: string): Parameter {
 	return {
 		label: param.label,
@@ -1355,10 +1351,6 @@ function parameterOf(param: FactoryParam, type: string): Parameter {
 		type,
 		...(param.defaultValue === undefined ? {} : { initializer: param.defaultValue })
 	};
-}
-
-function paramText(param: FactoryParam, type: string): string {
-	return parameterListText([parameterOf(param, type)]);
 }
 
 function renderSurfaceParams(param: FactoryParam): {
@@ -1417,7 +1409,7 @@ function refusingSlots(
 	const defaultOf = (required: boolean, constraint: string): string => (!defaulted ? '' : ` = ${required ? constraint : 'undefined'}`);
 	return {
 		typeParams: `<${[...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ name, constraint, required }) => `${name} extends ${constraint}${defaultOf(required, constraint)}`)].join(', ')}>`,
-		params: paramText(param, numeric === undefined ? refusing : slotParams.length === 0 ? numeric.type : `${numeric.type} & ${refusing}`)
+		params: [parameterOf(param, numeric === undefined ? refusing : slotParams.length === 0 ? numeric.type : `${numeric.type} & ${refusing}`)]
 	};
 }
 
@@ -1491,7 +1483,7 @@ function publicParams(surface: {
 	readonly optionsParam?: true;
 	readonly param?: FactoryParam;
 }): RefusingParams {
-	const declared = surface.generic ?? plainParams(parameterListText(surface.params));
+	const declared = surface.generic ?? plainParams(surface.params);
 	return {
 		...declared,
 		...(surface.optionsParam === true ? { optionsParam: true as const } : {}),
@@ -1500,7 +1492,7 @@ function publicParams(surface: {
 }
 
 function declarationOf(declared: RefusingParams): RefusingParams {
-	return { ...declared, params: declarationParams(declared.params) };
+	return { ...declared, params: declaredParameters(declared.params) };
 }
 
 function ledByOptions(optionsType: string, declared: RefusingParams): RefusingParams {
@@ -1514,10 +1506,6 @@ function coercedChildElementType(slot: AssembledNonterminal, nodeMap: NodeMap, k
 
 function paramsToTuple(params: readonly Parameter[]): string {
 	return `[${parameterListText(declaredParameters(params))}]`;
-}
-
-function ledByOptionsParameter(optionsType: string, params: readonly Parameter[]): Parameter[] {
-	return [{ label: 'options', type: listOptionsParam(optionsType) }, ...params];
 }
 
 function admitNodes(type: string): string {
@@ -1607,7 +1595,7 @@ function withTrailingOptions(surface: FactorySurface, optionsType: string): Fact
 	return {
 		...surface,
 		params: [...surface.params, trailing],
-		...(surface.generic === undefined ? {} : { generic: withTrailingParam(surface.generic, parameterListText([trailing])) }),
+		...(surface.generic === undefined ? {} : { generic: withTrailingParam(surface.generic, trailing) }),
 		rowParams: [...surface.rowParams, trailing],
 		rowLooseParams: [...surface.rowLooseParams, trailing],
 		arity: surface.arity === undefined ? undefined : surface.arity + 1,
@@ -1713,7 +1701,7 @@ function resolveConfigFactorySurface(
 						...valueParam,
 						generic: {
 							typeParams: `<const N extends string | ${numberInputType(singleShape)}>`,
-							params: paramText(valueParam, admitNodes(`${baseType} | (N & NumericLiteral<N, ${singleShape.base === 'float' ? 'false' : 'true'}>)`))
+							params: [parameterOf(valueParam, admitNodes(`${baseType} | (N & NumericLiteral<N, ${singleShape.base === 'float' ? 'false' : 'true'}>)`))]
 						}
 					};
 		return {
@@ -1783,6 +1771,10 @@ interface ForwardedConstruction {
 	readonly rows: readonly string[];
 	readonly hasOwnOptions: boolean;
 	readonly optionsOnly: boolean;
+}
+
+function overloadKey(declared: RefusingParams): string {
+	return JSON.stringify({ ...declared, params: parameterListText(declared.params) });
 }
 
 const OPTION_CHAIN_MAX_HOPS = 8;
@@ -1856,14 +1848,13 @@ function forwardedConstruction(
 	const targetSurface = constructorSurface(target, nodeMap, kindEntries, { immediate: true });
 	const chainedSurface = constructorSurface(target, nodeMap, kindEntries);
 	const targetParams = targetSurface?.params;
-	const trailingFor = (entry: Pick<OverloadParams, 'optionsParam' | 'valueForm'>): string | undefined =>
-		trailingOptions === undefined || entry.optionsParam === true || (forwardedOptions !== undefined && entry.valueForm === true)
-			? undefined
-			: trailingOptions;
-	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (entry: OverloadParams) => string | undefined): readonly (readonly Parameter[])[] =>
-		(surfaceOf?.paramsOverloads ?? (surfaceOf?.params === undefined ? [] : [{ params: surfaceOf.params, optionsParam: surfaceOf.optionsParam }])).map((entry) =>
-			trailing?.(entry) === undefined ? entry.params : [...entry.params, trailingParameter!]
-		);
+	const trailingFor = (entry: Pick<OverloadParams, 'optionsParam' | 'valueForm'>): Parameter | undefined =>
+		entry.optionsParam === true || (forwardedOptions !== undefined && entry.valueForm === true) ? undefined : trailingParameter;
+	const surfaceOverloads = (surfaceOf: typeof targetSurface, trailing?: (entry: OverloadParams) => Parameter | undefined): readonly (readonly Parameter[])[] =>
+		(surfaceOf?.paramsOverloads ?? (surfaceOf?.params === undefined ? [] : [{ params: surfaceOf.params, optionsParam: surfaceOf.optionsParam }])).map((entry) => {
+			const extra = trailing?.(entry);
+			return extra === undefined ? entry.params : [...entry.params, extra];
+		});
 	const targetOverloads = withheld
 		? []
 		: targetSurface === undefined
@@ -1881,14 +1872,14 @@ function forwardedConstruction(
 		return extra === undefined ? entry : withTrailingParam(entry, extra);
 	});
 	const uniqueForwardingDeclarations = forwardingTargetDeclarations && [
-		...new Map(forwardingTargetDeclarations.map((entry) => [JSON.stringify(entry), entry])).values()
+		...new Map(forwardingTargetDeclarations.map((entry) => [overloadKey(entry), entry])).values()
 	];
 	const targetDeclarations = withheld
 		? []
 		: targetSurface === undefined
 			? undefined
 			: (uniqueForwardingDeclarations ??
-				[...new Map([...targetSurface.declarations, ...chainedDeclarations].map((entry) => [JSON.stringify(entry), entry])).values()]);
+				[...new Map([...targetSurface.declarations, ...chainedDeclarations].map((entry) => [overloadKey(entry), entry])).values()]);
 	const ownSurface = forwardedOptionsTarget(node, nodeMap) === undefined ? surface : resolveConfigFactorySurface(node, nodeMap, kindEntries);
 	const ordered = <E>(all: readonly E[], paramsOf: (entry: E) => string): E[] => [
 		...all.filter((entry) => paramsOf(entry) === ''),
@@ -1899,10 +1890,10 @@ function forwardedConstruction(
 		target,
 		targetParams,
 		hasOwnOptions: spellingTypeOf(nodeStorage, nodeMap, kindEntries) !== undefined,
-		optionsOnly: trailingOptions !== undefined && (targetDeclarations ?? []).some((entry) => entry.params === trailingOptions),
+		optionsOnly: trailingOptions !== undefined && (targetDeclarations ?? []).some((entry) => parameterListText(entry.params) === trailingOptions),
 		overloads: ordered(
-			[publicParams(ownSurface), ...(targetDeclarations ?? [plainParams(`...args: Parameters<typeof ${targetNode.rawFactoryName!}>`)])].map(declarationOf),
-			(declared) => declared.params
+			[publicParams(ownSurface), ...(targetDeclarations ?? [plainParams([{ label: 'args', rest: true, type: `Parameters<typeof ${targetNode.rawFactoryName!}>` }])])].map(declarationOf),
+			(declared) => parameterListText(declared.params)
 		),
 		rows
 	};
@@ -1970,7 +1961,7 @@ function constructorFamilySurface(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): ConstructorSurface {
-	const plain = (params: readonly Parameter[]): readonly RefusingParams[] => [plainParams(parameterListText(params))];
+	const plain = (params: readonly Parameter[]): readonly RefusingParams[] => [plainParams(params)];
 	switch (family) {
 		case 'list': {
 			const list = separatedListSurface(target as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
@@ -1983,7 +1974,7 @@ function constructorFamilySurface(
 				? { params: forms[0]!.params, paramsOverloads: forms.map(({ params }) => ({ params })), declarations: forms.map(({ declared }) => declared) }
 				: {
 						params: forms[0]!.params,
-						paramsOverloads: forms.flatMap(({ params }) => [{ params: ledByOptionsParameter(list.optionsType!, params), optionsParam: true as const }, { params }]),
+						paramsOverloads: forms.flatMap(({ params }) => [{ params: withLeadingOptions(list.optionsType!, params), optionsParam: true as const }, { params }]),
 						declarations: forms.flatMap(({ declared }) => [ledByOptions(list.optionsType!, declared), declared])
 					};
 		}
@@ -2006,7 +1997,7 @@ function constructorFamilySurface(
 						? { declarations: [optionalized ? optionalRefusing(declared) : declared] }
 						: { paramsOverloads: forms.map(({ params }) => ({ params })), declarations: forms.map((form) => form.declared) }
 					: {
-							paramsOverloads: forms.flatMap(({ params }) => [{ params: ledByOptionsParameter(surface.leadingOptions!.type, params), optionsParam: true as const }, { params }]),
+							paramsOverloads: forms.flatMap(({ params }) => [{ params: withLeadingOptions(surface.leadingOptions!.type, params), optionsParam: true as const }, { params }]),
 							declarations: forms.flatMap((form) => [ledByOptions(surface.leadingOptions!.type, form.declared), form.declared])
 						}),
 				...(surface.optionsParam === true ? { optionsParam: true as const } : {})
@@ -2845,7 +2836,7 @@ function emitRefineFormFactory(
 		nodeMap,
 		kindEntries
 	);
-	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${formGeneric.params}${optionsParam}): ${formBuiltName};`);
+	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${parameterListText(formGeneric.params)}${optionsParam}): ${formBuiltName};`);
 	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
 	lines.push(...admitStatement(node.kind, nodeMap, kindEntries, '[config]', slots.filter((slot) => !narrowed.has(slot.name)).map((slot) => slot.propertyName)));
 	for (const f of allSlots) {
@@ -3596,8 +3587,8 @@ export function declaredSeparatorDefault(
 }
 
 
-export function withLeadingOptions(optionsType: string, params: string): string {
-	return `${parameterListText(ledByOptionsParameter(optionsType, []))}, ${params}`;
+export function withLeadingOptions(optionsType: string, params: readonly Parameter[]): Parameter[] {
+	return [{ label: 'options', type: listOptionsParam(optionsType) }, ...params];
 }
 
 export interface KeyedConfigSplit {
@@ -3682,8 +3673,8 @@ function emitSeparatedListFactory(
 	const elementsArrayBuilt = elementsArrayNarrowed ?? `ReturnType<typeof _${fn}>`;
 	if (hasOptions) {
 		if (!surface.separatorRequired) {
-			lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ${elementsBuilt};`);
-			lines.push(`export function ${fn}${elementsArray.typeParams}(${elementsArray.params}): ${elementsArrayBuilt};`);
+			lines.push(`export function ${fn}${elements.typeParams}(${parameterListText(elements.params)}): ${elementsBuilt};`);
+			lines.push(`export function ${fn}${elementsArray.typeParams}(${parameterListText(elementsArray.params)}): ${elementsArrayBuilt};`);
 		}
 		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elements), elementsBuilt));
 		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elementsArray), elementsArrayBuilt));
@@ -3694,8 +3685,8 @@ function emitSeparatedListFactory(
 		lines.push('}');
 		lines.push(`function _${fn}(elements: ${elementsType}, options: ${optionsType}): ${listBuiltName} {`);
 	} else {
-		lines.push(`export function ${fn}${elements.typeParams}(${elements.params}): ${elementsNarrowed ?? listBuiltName};`);
-		lines.push(`export function ${fn}${elementsArray.typeParams}(${elementsArray.params}): ${elementsArrayNarrowed ?? listBuiltName};`);
+		lines.push(`export function ${fn}${elements.typeParams}(${parameterListText(elements.params)}): ${elementsNarrowed ?? listBuiltName};`);
+		lines.push(`export function ${fn}${elementsArray.typeParams}(${parameterListText(elementsArray.params)}): ${elementsArrayNarrowed ?? listBuiltName};`);
 		lines.push(`export function ${fn}(...given: unknown[]): ${listBuiltName} {`);
 		lines.push(`  const elements = restItems(given) as unknown as ${elementsType};`);
 	}
