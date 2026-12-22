@@ -103965,6 +103965,7 @@ const declaration_member_method_special$359 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
+	if (input.name === undefined) return missing('declaration.member.method.special.name');
 	if (!/^__(?<stem>.*)__$/u.test(input.name))
 		throw new Error(
 			'portable build: the declaration.member.method.special name in name does not read as declaration.member.method.special'

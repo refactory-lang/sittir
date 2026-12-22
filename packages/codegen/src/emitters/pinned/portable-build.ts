@@ -1146,7 +1146,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (seat === undefined) return fail(`${slot.name} has no seat in the list its first item opens`);
 		const item = listItemFunction(owner, arm, slot, seat);
 		const given = dot(value, slot.name);
-		if (slot.list === true) return wrapList(seat.within!, { first: lead, rest: call(dot(listOf(given), 'map'), id(item)) });
+		if (slot.list === true) {
+			const items = call(dot(listOf(given), 'map'), id(item));
+			return wrapList(seat.within!, { first: lead, rest: route.nonEmpty === true ? nonEmptyOf(owner, route, items) : items });
+		}
 		const where = str(`${owner}.${slot.name}`);
 		const one = ternary(call(id(uses('listed')), given), call(id(uses('unlisted')), where), wrapList(seat.within!, { each: [lead, call(id(item), given)] }));
 		return ternary(binary(given, '===', id('undefined')), call(id(uses('missing')), where), one);
@@ -1414,7 +1417,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const { slot, match } = arm.template;
 			const unspelled = not(call(dot(regexOf(t, { source: match, flags: 'u' }), 'test'), dot(input(), slot)));
 			const refusal = raise(str(`portable build: the ${path} name in ${slot} does not read as ${path}`));
-			return [when(unspelled, refusal), ...armBody(path, { ...arm, template: undefined }, input)];
+			const missing = when(binary(dot(input(), slot), '===', id('undefined')), ret(call(id(uses('missing')), str(`${path}.${slot}`))));
+			return [missing, when(unspelled, refusal), ...armBody(path, { ...arm, template: undefined }, input)];
 		}
 		if (arm.sole !== undefined) return fail(`a sole-item delimiter on ${arm.sole.slot}`);
 		if (arm.scalar !== undefined) return numberBody(path, arm, input);

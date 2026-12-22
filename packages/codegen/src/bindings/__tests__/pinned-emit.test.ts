@@ -1795,6 +1795,12 @@ describe('the generated build of a route to the items after a first one', () => 
 		expect(build([])).toEqual(built('self'));
 	}, 60_000);
 
+	it('refuses no items where the slot requires one, though the preset first item fills the list', async () => {
+		const build = await method({ name: 'parameters', steps: rest, multiple: true, list: true, nonEmpty: true, seats: [item] });
+		expect(build(['x'])).toEqual(built('self', 'x'));
+		expect(() => build([])).toThrow(/parameters/);
+	}, 60_000);
+
 	it('takes exactly one item where the route holds one', async () => {
 		const build = await method({ name: 'parameters', steps: rest, multiple: false, seats: [item] });
 		expect(build('x')).toEqual(built('self', 'x'));
@@ -1854,5 +1860,6 @@ describe('the generated build of a slot spelled from holes', () => {
 		const { special } = await paths();
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
+		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
 	}, 60_000);
 });
