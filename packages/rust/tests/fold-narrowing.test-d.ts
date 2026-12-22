@@ -72,3 +72,29 @@ export function aSuperPathFillsNoTypePosition(): void {
 	// @ts-expect-error a path ending in super names no type
 	rs.build.referenceType({ type: path });
 }
+
+type HeldPath<Held> = Extract<Held, { readonly $type: T.QualifiedIdentifier['$type'] }>;
+
+export function aSetterOnAPathHeldAsATypeKeepsWhatItIsGiven(
+	built: HeldPath<ReturnType<T.FieldDeclaration.Bound['type']>>,
+	parsed: HeldPath<ReturnType<T.FieldDeclaration.Parsed['type']>>
+): void {
+	const ir = rsStrict.build;
+	const field = (type: T.FieldDeclaration.BuildArgs[0]['type']): unknown => ir.fieldDeclaration({ name: ir.identifier('a'), type });
+	const name = ir.identifier('Y');
+	const free = ir.qualifiedIdentifier({ qualifier: ir.identifier('x'), name: rsStrict.kinds.Super });
+	field(built.$with.name(name));
+	field(parsed.$with.name(name));
+	field(free.$with.name(name));
+	field(built.$with.name(rsStrict.kinds.Super).$with.name(name));
+	field(built.$with.qualifier(ir.identifier('z')));
+	field(built.$with.qualifier());
+	// @ts-expect-error a built path held as a type, set to end in super
+	field(built.$with.name(rsStrict.kinds.Super));
+	// @ts-expect-error a parsed path held as a type, set to end in super
+	field(parsed.$with.name(rsStrict.kinds.Super));
+	// @ts-expect-error setting its qualifier leaves its name super
+	field(free.$with.qualifier(ir.identifier('z')));
+	const wide: T.QualifiedIdentifier.Bound[] = [built, free, free.$with.name(name)];
+	void wide;
+}

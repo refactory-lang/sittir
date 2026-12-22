@@ -134,7 +134,26 @@ type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : 
 
 type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
 type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts> : never;
-type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
+/** A node of kind `S` read as narrower than its kind: a slot in `K` reads as the narrowing `R` gives it, and every other slot as `S` does. Its `$with` setters take what `S`'s take. Each returns the node narrowed by the exact type of the value given, with the other slots' narrowings kept, except those that setting this slot clears. */
+export type Narrowed<S, R, K extends keyof R, ByKindId> = { readonly $with: NarrowedSetters<S, R, ByKindId> } & Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
+type NarrowedSetters<S, R, ByKindId> = {
+	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, P, ByKindId> : NarrowedSetter<S, R, P, ByKindId>;
+};
+type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
+type NarrowedSetter<S, R, P extends keyof SlotHintsOf<S>, ByKindId> = (<V extends Admit<SlotInput<S, P>>>(value: V & RefuseUndeclared<V, RefusedWordsAt<S, P>>) => SetNarrowed<S, R, P, V, ByKindId>) & (SlotOptional<S, P> extends true ? () => SetNarrowed<S, R, P, undefined, ByKindId> : unknown);
+type NarrowedItemsSetter<S, R, P extends keyof SlotHintsOf<S>, ByKindId> = AdmittedItems<S, P> extends infer Items extends readonly unknown[]
+	? (<A extends Items>(...values: A & RefuseUndeclared<A, RefusedWordsAt<S, P>>) => SetNarrowed<S, R, P, A, ByKindId>) &
+			(<A extends ListItems<Items>>(values: A & RefuseUndeclared<A, RefusedWordsAt<S, P>>) => SetNarrowed<S, R, P, A, ByKindId>)
+	: {};
+type AdmittedItems<S, P extends keyof SlotHintsOf<S>> = SlotInput<S, P> extends infer Rest extends readonly unknown[]
+	? Admit<WidenElements<Rest, SlotConfig<S, P>>> extends infer Admitted extends readonly unknown[]
+		? RestItems<Admitted>
+		: never
+	: never;
+type SetNarrowed<S, R, P extends PropertyKey, V, ByKindId> = MembersOf<MembersOf<S, '$with'>, P> extends (...args: never[]) => infer Set
+	? NarrowedBy<Set, Omit<R, P | ClearedBy<S, P>> & { readonly [Q in P]: () => V }, ByKindId>
+	: never;
+type NarrowedBy<S, R, ByKindId> = [NarrowedKeys<R>] extends [never] ? S : Narrowed<S, R, NarrowedKeys<R>, ByKindId>;
 
 type Resolve<R, ByKindId> = R extends number
 	? R

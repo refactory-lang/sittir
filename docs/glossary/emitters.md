@@ -14718,6 +14718,10 @@ The arguments a builder or a setter takes for the kind a slot holds, on the stri
 
 Every place that offers a held kind's arguments reads this one: a list setter (`slotHintMembers`), the strict and loose rows of a builder that takes its list's items (`fieldCarryingBuiltTypeSurface`), a forwarded row with no constructor surface (`forwardedConstruction`), and the coercer's spread overload.
 
+### `packages/codegen/src/emitters/factories.ts::heldArgumentsText`
+
+`heldArgumentsType` printed, for the rows and signatures that are written as text.
+
 ### `packages/codegen/src/emitters/factories.ts::kindsHeldAs`
 
 The nodes whose arguments stand for a kind in one slot: the copies the slot holds, where it holds nothing but copies that narrow the kind (`foldPositionsOf`), and otherwise the kind itself.

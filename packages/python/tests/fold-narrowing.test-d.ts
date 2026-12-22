@@ -45,6 +45,68 @@ export function aStrictlyBuiltTuplesElementsAreNotWrittenTo(name: T.Identifier.B
 	buildBareTuplePattern(name).elements().push(name);
 }
 
+type HeldAs<Held, Kind extends { readonly $type: unknown }> = Extract<Held, { readonly $type: Kind['$type'] }>;
+
+export function aSetterOnARestHeldAsAParameterKeepsWhatItIsGiven(
+	built: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>,
+	parsed: HeldAs<ReturnType<T.TypedParameter.Parsed['name']>, T.RestPattern>,
+	builtMap: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.MapRestPattern>,
+	parsedMap: HeldAs<ReturnType<T.TypedParameter.Parsed['name']>, T.MapRestPattern>
+): void {
+	const ir = py.build;
+	const [name, type, wildcard] = [ir.identifier('b'), ir.identifier('int'), py.kinds.Underscore] as const;
+	ir.typedParameter({ name: built.$with.pattern(name), type });
+	ir.typedParameter({ name: parsed.$with.pattern(name), type });
+	ir.typedParameter({ name: ir.restPattern('_').$with.pattern(name), type });
+	ir.typedParameter({ name: built.$with.pattern(wildcard).$with.pattern(name), type });
+	ir.typedParameter({ name: builtMap.$with.pattern(name), type });
+	ir.typedParameter({ name: parsedMap.$with.pattern(name), type });
+	// @ts-expect-error a built rest, set to _, names no parameter
+	ir.typedParameter({ name: built.$with.pattern(wildcard), type });
+	// @ts-expect-error a parsed rest, set to _, names no parameter
+	ir.typedParameter({ name: parsed.$with.pattern(wildcard), type });
+	// @ts-expect-error a rest of its own, set to _, names no parameter
+	ir.typedParameter({ name: ir.restPattern('args').$with.pattern(wildcard), type });
+	// @ts-expect-error a built mapping rest, set to _, names no parameter
+	ir.typedParameter({ name: builtMap.$with.pattern(wildcard), type });
+	// @ts-expect-error a parsed mapping rest, set to _, names no parameter
+	ir.typedParameter({ name: parsedMap.$with.pattern(wildcard), type });
+	const wide: T.RestPattern.Bound[] = [built, ir.restPattern('args').$with.pattern(name)];
+	const wideMap: T.MapRestPattern.Bound = builtMap;
+	void [wide, wideMap];
+}
+
+export function aSetterOnATupleKeepsTheItemsItIsGiven(
+	built: HeldAs<ReturnType<T.CaseClause.Bound['pattern']>, T.BareTuplePattern>,
+	parsed: HeldAs<ReturnType<T.CaseClause.Parsed['pattern']>, T.BareTuplePattern>,
+	body: ReturnType<T.CaseClause.Bound['body']>
+): void {
+	const ir = py.build;
+	const item = built.elements()[0]!;
+	ir.caseClause({ pattern: built.$with.elements(item), body });
+	ir.caseClause({ pattern: built.$with.elements(item, item), body });
+	ir.caseClause({ pattern: built.$with.elements([item]), body });
+	ir.caseClause({ pattern: parsed.$with.elements(item), body });
+	ir.caseClause({ pattern: ir.bareTuplePattern(ir.listPattern()).$with.elements(item), body });
+	// @ts-expect-error a built case tuple, set to plain patterns
+	ir.caseClause({ pattern: built.$with.elements(ir.listPattern()), body });
+	// @ts-expect-error a parsed case tuple, set to plain patterns
+	ir.caseClause({ pattern: parsed.$with.elements([ir.listPattern()]), body });
+	// @ts-expect-error a tuple holds an item
+	built.$with.elements();
+	const wide: T.BareTuplePattern.Bound[] = [built, built.$with.elements(item)];
+	void wide;
+}
+
+export function aSetterOnALambdaKeepsItsOtherReads(): void {
+	const ir = py.build;
+	const lambda = ir.lambdaExpression({ body: ir.identifier('b') });
+	const set = lambda.$with.body(ir.identifier('c'));
+	const bodies: T.Identifier.Bound[] = [set.body(), lambda.$with.parameters().body(), set.$with.body(ir.identifier('d')).body()];
+	const wide: T.LambdaExpression.Bound[] = [lambda, set];
+	void [bodies, wide];
+}
+
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}
 
