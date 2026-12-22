@@ -15,9 +15,9 @@ import { hydrateSlotRefs } from '../assemble.ts';
 import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
-import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
+import { AbstractAssembledCompound, foldedKindOf, isNodeRef, slotMinimum, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
-import { emitTypesModules } from '../../emitters/types.ts';
+import { emitTypesModules, foldNarrowingsOf, printTypesInput } from '../../emitters/types.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -118,6 +118,46 @@ describe('a merge folds its kinds into one display node', () => {
 	it('takes lists whose elements hold the same kind of another fold', () => {
 		const { nodeMap } = assembleUnsurfaced(outerFolds(listOf(innerOf('inner_a')), listOf(innerOf('inner_a'))));
 		expect(nodeMap.nodes.get('outer')!.foldedKinds?.map((kind) => kind.kind)).toEqual(['outer_a', 'outer_b']);
+	});
+
+	describe('over lists that differ in how many items they need', () => {
+		const REPEAT1 = (content: unknown) => ({ type: 'REPEAT1', content });
+		const barred = (item: string) => SEQ(STRING('|'), FIELD('item', SYM(item)));
+		const twoOrMore = (item: string) => SEQ(FIELD('item', SYM(item)), REPEAT1(barred(item)));
+		const oneOrMore = (item: string) => SEQ(STRING('|'), FIELD('item', SYM(item)), REPEAT(barred(item)));
+		const barsOf = (first: unknown, other: unknown) => {
+			const raw = {
+				...predictedRawGrammarOf({
+					program: SEQ(ALIAS(SYM('first'), 'bars'), ALIAS(SYM('other'), 'bars')),
+					first,
+					other,
+					word: PATTERN('[a-z]+'),
+					digits: PATTERN('[0-9]+')
+				}),
+				bindingEffects: [{ kind: 'merge', name: 'bars', kinds: ['first', 'other'] }]
+			} as RawGrammar;
+			return assembleUnsurfaced(raw);
+		};
+		const minimumOf = (first: unknown, other: unknown): number =>
+			slotMinimum(storageNodeOf(barsOf(first, other).nodeMap.nodes.get('bars')!).slots.find((slot) => slot.name === 'item')!);
+		const narrowed = (first: unknown, other: unknown): readonly string[] => {
+			const { nodeMap, generatedIdTables } = barsOf(first, other);
+			return [...foldNarrowingsOf(nodeMap, collectKindEntries(nodeMap, generatedIdTables)).keys()].map(({ kind }) => kind);
+		};
+
+		it('needs one item when a kind under it takes one, whichever kind comes first', () => {
+			expect(minimumOf(twoOrMore('word'), oneOrMore('word'))).toBe(1);
+			expect(minimumOf(oneOrMore('word'), twoOrMore('word'))).toBe(1);
+		});
+
+		it('needs two items when every kind under it does', () => {
+			expect(minimumOf(twoOrMore('word'), twoOrMore('digits'))).toBe(2);
+		});
+
+		it('narrows no kind under it by how many items the kind needs, since a node of the fold takes its form from its items', () => {
+			expect(narrowed(twoOrMore('word'), oneOrMore('word'))).toEqual([]);
+			expect(narrowed(twoOrMore('word'), twoOrMore('digits'))).toEqual(['first', 'other']);
+		});
 	});
 
 	it('refuses kinds that hold different kinds of another fold in one slot, since the run-time check places a node of that fold by its kind id alone', () => {
@@ -400,8 +440,8 @@ describe('a copy shown as its source', () => {
 		const keyOf = async (declared: boolean) => {
 			const bindings = `rules: { _mapping_key: ($) => ${KEY}, _key_value_pattern: ($) => seq(field('key', $._mapping_key), ':', field('value', $.case_pattern)) }`;
 			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar({ ...UPSTREAM, ...(declared ? { supertypes: '$._simple_pattern' } : {}) }, '', { bindings }));
-			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never) as unknown as Record<string, unknown>;
-			const types = Object.values(modules).map((module) => (typeof module === 'string' ? module : JSON.stringify(module))).join('\n');
+			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never);
+			const types = [printTypesInput(modules.types), printTypesInput(modules.internal), JSON.stringify(modules.kinds)].join('\n');
 			const keys = types.split('\n').find((line) => line.trim().startsWith('readonly keys: () =>'))!;
 			return { nodeMap, types, keys, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
 		};

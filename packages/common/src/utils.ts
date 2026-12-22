@@ -547,6 +547,7 @@ interface ListSlotSpec {
 	readonly make: (...args: never[]) => unknown;
 	readonly element?: ElementConfig;
 	readonly forms?: readonly number[];
+	readonly units?: readonly number[];
 }
 
 type Members = Record<string, (...args: unknown[]) => unknown>;
@@ -731,11 +732,17 @@ export function listSlotWith(
 	return args.length === 0 && spec.optional ? run() : run(listSlotValue(args, spec));
 }
 
+function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>): boolean {
+	if (value === undefined) return true;
+	if (typeof value === 'number') return spec.units?.includes(value) === true;
+	const type = (value as { $type?: unknown } | null)?.$type;
+	return type === spec.kind || spec.forms?.includes(type as number) === true;
+}
+
 function listSlotValue(args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>): unknown {
 	const make = spec.make as (...args: unknown[]) => unknown;
 	if (args.length === 0) return make();
-	const whole = args.length === 1 && (args[0] === undefined || (args[0] as { $type?: unknown } | null)?.$type === spec.kind || spec.forms?.includes((args[0] as { $type?: number } | null)?.$type as number) === true);
-	return whole ? args[0] : make(...convertElements(restItems(args), spec.element));
+	return args.length === 1 && isWholeListSlotValue(args[0], spec) ? args[0] : make(...convertElements(restItems(args), spec.element));
 }
 
 interface ElementsSeatSpec extends ElementConfig {

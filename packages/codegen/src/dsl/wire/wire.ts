@@ -8,6 +8,7 @@ import type { AnyRule } from '@sittir/model/rule';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
+import type { PATH_MODE_PLACEHOLDERS } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
 import { INDENT_KEY, LABELS_KEY, type OptionsConfig, type LayoutConfig } from './options-block.ts';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
@@ -59,7 +60,7 @@ import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
-import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
+import type { IsPath, PeelPrec, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
 import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -90,7 +91,13 @@ export interface PatchSite {
 	readonly path: string;
 	readonly form: PatchForm;
 	readonly name?: string;
+	readonly renames?: readonly string[];
 	readonly lifts?: readonly string[];
+}
+
+export interface FieldRename {
+	readonly from: string;
+	readonly to: string;
 }
 
 export interface WireContext {
@@ -146,6 +153,7 @@ export interface WireContext {
 	readonly baseSupertypeNames: ReadonlySet<string>;
 	readonly liftBodies: Map<string, RuntimeRule>;
 	readonly liftClaims: Map<string, Set<string>>;
+	readonly renamedFields: Map<string, readonly FieldRename[]>;
 	readonly liftEditors: Map<string, Set<string>>;
 	readonly elementSupertypes: ReadonlyMap<string, string>;
 	activePatchSites: readonly string[];
@@ -225,6 +233,7 @@ export const WIRE_ENTRY_ROLES = {
 	baseSupertypeNames: 'outside',
 	liftBodies: 'undone',
 	liftClaims: 'undone',
+	renamedFields: 'undone',
 	liftEditors: 'undone',
 	elementSupertypes: 'outside',
 	activePatchSites: 'scoped',
@@ -802,6 +811,16 @@ function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string):
 	return part ?? refuse('edit-site-missing', 'the path names no part of the rule');
 }
 
+export function continuedRenames(earlier: readonly FieldRename[], from: string, to: string): readonly FieldRename[] {
+	const continued = earlier.filter((rename) => rename.to === from);
+	return [...earlier.filter((rename) => rename.to !== from), ...(continued.length === 0 ? [{ from, to }] : continued.map((rename) => ({ from: rename.from, to })))];
+}
+
+export function wireRecordRenamedField(from: string, to: string): void {
+	if (!currentContext) return;
+	for (const key of currentContext.activePatchSites) currentContext.renamedFields.set(key, continuedRenames(currentContext.renamedFields.get(key) ?? [], from, to));
+}
+
 function recordLiftClaim(liftName: string): void {
 	if (!currentContext) return;
 	for (const key of currentContext.activePatchSites) {
@@ -992,6 +1011,7 @@ export function withWireContext<T>(
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
 		liftBodies: new Map(),
 		liftClaims: new Map(),
+		renamedFields: new Map(),
 		liftEditors: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],
@@ -1039,50 +1059,81 @@ export type PatchMap = Record<string, unknown>;
 
 type RulesOf<B> = B extends { readonly rules: infer R } ? R : never;
 
-type PatchKeyCheck<Rule, M, Minted extends string, Replaced extends string = never> = {
-	readonly [Path in keyof M]: Path extends string | number
-		? string extends Path
-			? M[Path]
-			: `${Path}` extends typeof EVERY_ARM_KEY
-				? M[Path]
-				: `${Path}` extends `${Replaced}/${string}`
-				? M[Path]
-				: IsPath<Rule, `${Path}`, Minted> extends true
+type PathModeValue = ((...args: never[]) => unknown) | { readonly __sittirPlaceholder: (typeof PATH_MODE_PLACEHOLDERS)[number] };
+
+type RunsFlat<M> = true extends {
+	readonly [K in keyof M]: `${K & (string | number)}` extends `-${string}`
+		? true
+		: `${K & (string | number)}` extends `${bigint}`
+			? [Extract<M[K], PathModeValue>] extends [never]
+				? false
+				: true
+			: true;
+}[keyof M]
+	? false
+	: true;
+
+type PatchKeyCheck<Rule, M, Minted extends string, Rules, Replaced extends string = never> = [RunsFlat<M>, PeelPrec<Rule>] extends [
+	true,
+	{ readonly type: 'CHOICE' } | { readonly content: unknown }
+]
+	? M
+	: {
+			readonly [Path in keyof M]: Path extends string | number
+				? string extends Path
 					? M[Path]
-					: { readonly 'edits: no such path in this rule': `${Path}` }
-		: M[Path];
-};
+					: `${Path}` extends typeof EVERY_ARM_KEY
+						? M[Path]
+						: '.' extends Replaced
+							? M[Path]
+							: `${Path}` extends `${Replaced}/${string}`
+								? M[Path]
+								: IsPath<Rule, `${Path}`, Minted, Rules> extends true
+									? M[Path]
+									: { readonly 'edits: no such path in this rule': `${Path}` }
+				: M[Path];
+		};
 
-type ReplacedKeys<M> = {
-	readonly [K in keyof M]: M[K] extends (...args: never[]) => unknown ? `${K & (string | number)}` : never;
-}[keyof M];
+type ReplacedKeys<M> = M extends unknown
+	? {
+			readonly [K in keyof M]: M[K] extends ((...args: never[]) => unknown) | { readonly type: string } | string ? `${K & (string | number)}` : never;
+		}[keyof M]
+	: never;
 
-type MintedLabels<M> = {
-	readonly [K in keyof M]: M[K] extends { readonly name: infer N extends string }
-		? M[K] extends { readonly __sittirPlaceholder: 'field' } | { readonly type: 'FIELD' }
-			? N
-			: never
-		: never;
-}[keyof M];
+type MintedLabels<M> = M extends unknown
+	? {
+			readonly [K in keyof M]: M[K] extends { readonly name: infer N extends string }
+				? M[K] extends { readonly __sittirPlaceholder: 'field' } | { readonly type: 'FIELD' }
+					? N
+					: never
+				: never;
+		}[keyof M]
+	: never;
 
-type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Replaced extends string = never> = E extends readonly [
+type CheckMaps<Rule, E extends readonly unknown[], Minted extends string, Rules, Replaced extends string = never> = E extends readonly [
 	infer Head,
 	...infer Tail
 ]
-	? readonly [PatchKeyCheck<Rule, Head, Minted, Replaced>, ...CheckMaps<Rule, Tail, Minted | MintedLabels<Head>, Replaced | ReplacedKeys<Head>>]
+	? readonly [PatchKeyCheck<Rule, Head, Minted, Rules, Replaced>, ...CheckMaps<Rule, Tail, Minted | MintedLabels<Head>, Rules, Replaced | ReplacedKeys<Head>>]
 	: readonly [];
 
-type PatchEntryCheck<Rule, E> = E extends readonly unknown[]
+type PatchEntryCheck<Rule, E, Rules> = E extends readonly unknown[]
 	? number extends E['length']
-		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], never> }
-		: CheckMaps<Rule, E, never>
-	: PatchKeyCheck<Rule, E, never>;
+		? { readonly [I in keyof E]: PatchKeyCheck<Rule, E[I], MintedLabels<E[number]>, Rules, ReplacedKeys<E[number]>> }
+		: CheckMaps<Rule, E, never, Rules>
+	: PatchKeyCheck<Rule, E, never, Rules>;
 
 export type IsShaped<B> = 0 extends 1 & B ? false : [GrammarRule] extends [RulesOf<B>[keyof RulesOf<B>]] ? false : true;
 
-export type EditsCheck<B, P> = IsShaped<B> extends false
+export type EditsCheck<B, P, Reauthored extends PropertyKey = never> = IsShaped<B> extends false
 	? unknown
-	: { readonly [K in keyof P]: K extends keyof RulesOf<B> ? PatchEntryCheck<RulesOf<B>[K], P[K]> : P[K] };
+	: {
+			readonly [K in keyof P]: K extends (string extends Reauthored ? never : Reauthored)
+				? P[K]
+				: K extends keyof RulesOf<B>
+					? PatchEntryCheck<RulesOf<B>[K], P[K], RulesOf<B>>
+					: P[K];
+		};
 
 type DeclaredLabels<O> = {
 	[K in Exclude<keyof O, typeof LABELS_KEY | typeof INDENT_KEY> & string]: `${K}/${keyof O[K] & string}`;
@@ -1175,8 +1226,12 @@ export interface WiredOpts {
 type RuleFn = SittirRuleFn;
 type DollarFn<T> = (this: unknown, $: unknown, previous?: T) => T;
 
-export function wire<B extends GrammarJson = any, const P = EditsConfig<B>, const O = OptionsConfig>(
-	config: WireConfig<B> & { readonly edits?: P & NoInfer<EditsCheck<B, P>>; readonly options?: O & OptionsCheck<B, O> },
+export function wire<B extends GrammarJson = any, const P = EditsConfig<B>, const O = OptionsConfig, const Reauthored extends string = never>(
+	config: WireConfig<B> & {
+		readonly rules?: { readonly [K in Reauthored]: unknown };
+		readonly edits?: P & NoInfer<EditsCheck<B, P, Reauthored>>;
+		readonly options?: O & OptionsCheck<B, O>;
+	},
 	base: B,
 	source: unknown = base
 ): WiredOpts {
@@ -1246,6 +1301,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),
 		liftBodies: new Map(),
 		liftClaims: new Map(),
+		renamedFields: new Map(),
 		liftEditors: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],

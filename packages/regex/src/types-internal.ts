@@ -2,7 +2,6 @@
 
 import type { TSKindId } from './types.js';
 export type * from './types.js';
-
 export interface SubBuilderRowKind {
 	'inlineFlagsGroup.disable': TSKindId.InlineFlagsGroupDisable;
 	'inlineFlagsGroup.enable': TSKindId.InlineFlagsGroupEnable;

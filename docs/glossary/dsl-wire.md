@@ -900,7 +900,7 @@ Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredRe
 One `edits:` entry: the owner kind it patches, its path key, and the form
 of its placeholder (`PatchForm`: `field`, `variant`, `alias`, `rule`,
 `default`, `group`, `flatten`, `regex`, `refine`, `preference`, `narrow`, `lead`, or `literal` for a raw
-rule value), with the placeholder's name where it has one. `lifts` names the enrich lifts the entry rewrote or
+rule value), with the placeholder's name where it has one. `renames` lists the fields a one-argument `field()` entry relabelled (`WireContext.renamedFields`): the old names beside `name`'s new one, several where the entry unifies a choice's arms, recorded where the entry applied. Each is the first name when entries at one site relabel in turn, in one layer or across layers. An entry that replaces the field's content records none. So the reauthored-field guard reads a rename in a variant the rule mints, or at a position the rule's own layout moved, without matching paths against upstream's rule. `lifts` names the enrich lifts the entry rewrote or
 renamed while it applied (`WireContext.liftClaims`), so the diagnostic records credit it with the records those
 lifts own.
 
@@ -1051,7 +1051,7 @@ Adds a lift to the claims of every active patch site; a no-op outside a wire con
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftClaims`
 
-The lifts each patch site rewrote or renamed, by `patchSiteKey`. `drainPatchSitesMetadata` copies them onto
+The lifts each patch site rewrote or renamed, by `patchSiteKey`. `layer.ts::ownRecordsOf` copies them onto
 `PatchSite.lifts`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::activePatchSites`
@@ -1269,7 +1269,7 @@ and the loose `GrammarJson` (rules typed as the open union) do not, and every
 check degrades to `unknown` for them — walking the open union would recurse
 without end.
 
-`dsl/layer.ts::BaseEditsCheck` asks it of the base before enriching it, so the loose base is never enriched at the type level either.
+`dsl/layer.ts::BaseEditsCheck` asks it of the upstream base, then checks the edits against `EnrichedGrammar` of that base.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchKeyCheck`
 
@@ -1277,20 +1277,34 @@ One patch map with each written key judged by `IsPath` against the rule.
 A key the walker would throw on maps to an object demanding the property
 `edits: no such path in this rule`, so the error lands on that key and
 names it. A non-literal key (`string`) passes: there is nothing to judge.
+So does a key under a member an earlier map in the list replaced with a
+function, a rule or a literal (`Replaced`), which walks the replacement no
+type holds, and every key once an earlier map replaced the whole rule (`.`).
+A map that runs flat (`RunsFlat`) is judged the same way on a rule that is
+a SEQ after PREC, where a flat index and a path index name the same member,
+and passes whole on a CHOICE or a wrapper, where flat keys index inside
+every arm or through the wrapper and the walk of a path does neither.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchEntryCheck`
 
-`PatchKeyCheck` over one map or over each map of the array form.
+`PatchKeyCheck` over one map or over each map of the array form. A tuple of maps threads each map's minted labels and replacements to the maps after it (`CheckMaps`), as the run time applies them in order. An array whose order the type cannot see (one held in a variable without `as const`) gives every map the labels and replacements of all of them, so a key is exempt when any map could have changed what it walks.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::EditsCheck`
 
 The `edits:` block with each key that names a rule of the typed base judged
-against that rule's post-enrich shape, so a path the rule lacks fails
-assignability at its own line. A key the typed base lacks passes unjudged:
-it may name a rule of the layer's `rules:`, or a kind enrich or the layer
-mints, none of which the base type carries. One that names no rule when the
-layer evaluates is `edit-site-missing` (`refuseEditSite`). Intersected with
-the written block in `wire()`'s parameter.
+against that rule's enriched shape by `IsPath`, with the base's rules as the
+map a path enters, so a path the rule lacks fails assignability at its own
+line. Two kinds of key pass unjudged: one the layer's `rules:` block writes
+(`Reauthored`), whose edits walk the body the callback returns, which no type
+holds, unless the block is typed as a wide map, whose keys name no rule, and
+then every key is judged against its base body (a wide map intersected with
+named callbacks is wide too, so its named rules' edits are judged against
+their base bodies); and one the typed base lacks, which may name a rule only the layer
+defines or a kind enrich or the layer mints. The run time checks both: a key
+that names no rule is `edit-site-missing` (`refuseEditSite`), and the walk
+refuses a path the body lacks. A path that enters a rule the layer writes or
+edits walks that rule's base body. Intersected with the written block in
+`wire()`'s and `layerOptions`' parameter.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::DeclaredLabels`
 
@@ -1526,7 +1540,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig::rules`
 
-The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. `B` is the schema already enriched by `enrich()`'s typed return, so `B['rules'][K]` is the post-enrich shape and `EnrichRule` is not applied again. The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
+The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`). The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
 
 #### body
 
@@ -1708,6 +1722,8 @@ return what that call computed. The layer pass also passes its handle (`WireLaye
 // precise `WireConfig<B>` (typed `$`, per-rule `previous`/`original`).
 // No explicit `WireConfig` annotation is needed at the call site.
 ```
+
+`Reauthored` is inferred from the keys of `rules:`, and `EditsCheck` leaves edits keyed on those rules unjudged, as `dsl/layer.ts::layerOptions` does.
 
 The `edits` and `options` blocks are inferred on their own (`P`, `O`) so
 their written keys can be judged by `EditsCheck` and `OptionsCheck`. They
@@ -2442,6 +2458,34 @@ A `copy.base` copy's body, or the refusal. It selects its part from the upstream
 ### `packages/codegen/src/dsl/wire/wire.ts::queuedEditOwner`
 
 The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the copy whose body the running edit changes, the innermost of the context's `editing` copies, and the kind whose callback is running outside any copy edit. An entry's path is written against the body its edit runs on, so this pairs the two: `edit(copy(x), { '.': … })` reaches the copy wherever the copy is made.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireConfig`
+
+The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `B`'s own body, plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::RunsFlat`
+
+`true` when the run time applies patch map `M` flat (`transform/transform.ts::applyPatchSet`): every key a non-negative index and no value a `PathModeValue`. A `field()` edit keyed by index runs flat, which is the common form.
+
+### `packages/codegen/src/dsl/wire/wire.ts::PathModeValue`
+
+A patch value that puts its map in path mode: a function, or a placeholder whose form is in `transform/transform.ts::PATH_MODE_PLACEHOLDERS`, the list `applyPatchSet` reads.
+
+### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
+
+Records, for each active patch site, that its entry relabelled field `from` as `to` (`WireContext.renamedFields`); a no-op outside a wire context. Where an earlier entry at the same site produced `from`, the site keeps that entry's first name (`continuedRenames`), so edits applied in turn (`left` to `intermediate`, then to `bounded`) record `left`. `transform.ts::resolveFieldPlaceholder`, `transform.ts::relabelUniformFieldSet` and `transform.ts::unifyChoiceArmFieldNames` call it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::renamedFields`
+
+The fields each patch site relabelled, by `patchSiteKey` (`FieldRename`: each one's first name and the latest). `layer.ts::ownRecordsOf` copies the first names onto `PatchSite.renames`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::FieldRename`
+
+One relabel a patch site made: the field's first name (`from`) and the name it carries now (`to`). A site can hold several, one per field an entry relabelled (each arm of a choice `field()` unifies). `continuedRenames` keeps them when entries rename in turn.
+
+### `packages/codegen/src/dsl/wire/wire.ts::continuedRenames`
+
+A site's relabels after one more relabels field `from` as `to`. A relabel whose `to` is `from` produced the field being renamed, so it carries on with its first name and the new `to`. Where none did, `from` itself is the first name. `left` to `intermediate`, then to `bounded`, gives `left` to `bounded`. The one rule for both places a site's renames continue: `wireRecordRenamedField`, within a layer, and `layer-record.ts::continuedSite`, across layers. It matches names only, so a field replaced between two relabels and then renamed under the same name joins the first name. The relabels it reads have no record of field identity to tell them apart.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

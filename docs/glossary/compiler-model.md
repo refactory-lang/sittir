@@ -3999,13 +3999,21 @@ The whitespace kinds: `layoutKindsOf` less the depth movers (`DEPTH_KINDS`),
 the members that write a whitespace run. They are what a separator gap
 admits, where moving depth has no meaning.
 
+### `packages/codegen/src/compiler/model/layout-kinds.ts::DepthDeclarations`
+
+Every node that declares each depth move, `indent` and `dedent`, in node-map order; empty where the grammar declares none.
+
+### `packages/codegen/src/compiler/model/layout-kinds.ts::depthDeclarationsOf`
+
+Each depth move's declarations, found by the stamped fact, never by spelling: a kind an external's declared role names (`externalRole`, python's scanner tokens), and a fixed-text kind whose text is the depth mark (`INDENT_TEXT`/`DEDENT_TEXT`, the members `enrichWhitespace` mints). It keeps every match, so a check over them (`planRenderOptions`) sees a conflicting declaration whatever the node order.
+
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::DepthMembers`
 
 The kinds that move indentation depth by one level, `indent` and `dedent`, each absent where the grammar has none.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::depthMembersOf`
 
-The grammar's depth pair, found by the stamped fact, never by spelling: the kind an external's declared role names (`externalRole`, python's scanner tokens) or the fixed-text kind whose text is the depth mark (`INDENT_TEXT`/`DEDENT_TEXT`, the members `enrichWhitespace` mints). The template's structural depth and a layout run's excess both use this one pair.
+The grammar's depth pair: the first declaration of each depth move that `depthDeclarationsOf` finds. The template's structural depth and a layout run's excess both use this one pair. A grammar whose declarations of one move name more than one kind never reaches them: `planRenderOptions` refuses it (`depth-move-declared-twice`).
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::RootEdgeKinds`
 
@@ -4973,7 +4981,19 @@ The context of a walk that finds the leftmost node: the normalized rules a symbo
 
 ### `packages/codegen/src/compiler/model/node-map.ts::ListSlotFactsCtx`
 
-The context in which a list slot's facts are read.
+The context in which a list slot's facts are read: its separator and that separator's kind id, whether its last element may be elided, and its minimum item count when its rule needs two.
+
+### `packages/codegen/src/compiler/model/node-map.ts::slotMinimum`
+
+The fewest items a list slot takes: 0 when it may be empty, 1 when it is never empty, 2 when every repeated value of it comes from a rule that needs two items (a head element followed by a `repeat1` run of separator and element). It is read off the values' stamped `minimum` beside `isNonEmpty`, and every low-level type of the list (builder rows, setters, reads, the one-array form) takes the number from here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::withoutMinimum`
+
+A slot's values without their stamped `minimum`, so `slotMinimum` reads the list as needing one item. A fold whose kinds differ in how many items they need takes it: its display slot (`alias-envelopes.ts::withHeldSlots`) and the comparison of a kind's reads with the display's (`emitters/types.ts::foldNarrowingsOf`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::minimum`
+
+The slot's `slotMinimum`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::copyOf`
 

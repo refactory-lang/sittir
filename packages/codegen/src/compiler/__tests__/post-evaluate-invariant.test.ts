@@ -214,7 +214,8 @@ describe('post-evaluate invariant', () => {
 				// collectGrammarDiagnosticsForGrammar for `desugar-divergence-*`.
 				'desugarDivergences',
 				'derivationRecords',
-				'layerDiagnostics'
+				'layerDiagnostics',
+				'firstLayerBase'
 			]);
 			const extra = Object.keys(raw as unknown as Record<string, unknown>).filter((k) => !ALLOWED.has(k));
 			expect(extra, `unexpected RawGrammar fields: ${extra.join(', ')}`).toEqual([]);

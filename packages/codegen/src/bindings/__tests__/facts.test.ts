@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { type BindingFacts, type BoundNaming, type ClaimFact, bindFacts, refineClaims } from '../index.ts';
 import { boundNameAt } from '../../dsl/bind.ts';
 
-const NO_NAMESPACES: BoundNaming = { shortened: new Set(), subNamespaces: new Set() };
+const NO_NAMESPACES: ReadonlySet<string> = new Set();
+const NO_NAMING: BoundNaming = { shortened: new Set(), subNamespaces: new Set() };
 
 const claim = (vocab: string, kind: string | null, extra: Partial<ClaimFact> = {}): ClaimFact => ({
 	vocab,
@@ -39,7 +40,7 @@ describe('bindFacts', () => {
 		templates: [{ vocabs: ['declaration.function'], target: 'function_item', template: '', holes: [], match: '^$' }],
 		unclaimed: [{ kind: 'line_comment', reason: null }]
 	};
-	const bound = bindFacts(facts, (kind) => `bound_${kind}`, NO_NAMESPACES);
+	const bound = bindFacts(facts, (kind) => `bound_${kind}`, NO_NAMING);
 
 	it('binds field selectors against their owning kinds through nested routes', () => {
 		const step = (field: string, kind: string) => ({ field, kind, after: null, anchor: null });
@@ -80,7 +81,7 @@ describe('bindFacts', () => {
 				]
 			},
 			(kind) => kind,
-			NO_NAMESPACES,
+			NO_NAMING,
 			(owner: string, field: string) => fields[owner]?.[field] ?? field
 		);
 		expect(mapped.slots).toEqual([
@@ -119,7 +120,7 @@ describe('bindFacts', () => {
 				]
 			},
 			(kind) => kind,
-			NO_NAMESPACES,
+			NO_NAMING,
 			(owner: string, field: string) => fields[owner]?.[field] ?? field
 		);
 		const bound = [step('items', 'pair_pattern'), step('name', 'object_pattern')];
@@ -149,7 +150,7 @@ describe('bindFacts', () => {
 				]
 			},
 			(kind) => `bound_${kind}`,
-			NO_NAMESPACES
+			NO_NAMING
 		).claims;
 		const boundStep = { ...step, kind: 'bound_block' };
 		expect(claimed?.predicates).toEqual([{ operator: 'kind-eq', capture: 'r', arguments: [{ text: 'bound_self' }], subject: { up: 0, down: [boundStep] } }]);
@@ -171,7 +172,7 @@ describe('bindFacts', () => {
 				]
 			},
 			(kind) => `bound_${kind}`,
-			NO_NAMESPACES
+			NO_NAMING
 		).claims;
 		const boundOp = { ...op, kind: 'bound_cmp_op' };
 		expect(claimed?.children).toEqual([
@@ -205,7 +206,8 @@ describe('refineClaims', () => {
 		const [parent, child] = refineClaims(
 			[claim('expression.binary', 'binary_expression'), claim('expression.binary.add', 'binary_expression', { fieldLiterals: { operator: '+' } })],
 			SAME,
-			UNMOUNTED
+			UNMOUNTED,
+			NO_NAMESPACES
 		);
 		expect([parent?.refines, parent?.refinement]).toEqual([null, null]);
 		expect([child?.refines, child?.refinement]).toEqual(['expression.binary', 'field-literal']);
@@ -219,8 +221,8 @@ describe('refineClaims', () => {
 			claim('literal.number.integer.big', 'number', { within: ['call'], tokens: ['n'] })
 		];
 		const expected = [null, 'literal.number', 'literal.number.integer', null];
-		expect(refineClaims(claims, SAME, UNMOUNTED).map((c) => c.refines)).toEqual(expected);
-		expect(refineClaims([...claims].reverse(), SAME, UNMOUNTED).map((c) => c.refines)).toEqual([...expected].reverse());
+		expect(refineClaims(claims, SAME, UNMOUNTED, NO_NAMESPACES).map((c) => c.refines)).toEqual(expected);
+		expect(refineClaims([...claims].reverse(), SAME, UNMOUNTED, NO_NAMESPACES).map((c) => c.refines)).toEqual([...expected].reverse());
 	});
 
 	it('names how a refinement tells its nodes apart: predicate, field literal, token, negated field or child pattern', () => {
@@ -233,7 +235,8 @@ describe('refineClaims', () => {
 				claim('identifier.receiver.untyped', 'identifier', { absent: ['type'] })
 			],
 			SAME,
-			UNMOUNTED
+			UNMOUNTED,
+			NO_NAMESPACES
 		);
 		expect(claims.map((c) => c.refinement)).toEqual([null, 'predicate', 'token', 'child-pattern', 'negated-field']);
 	});
@@ -245,7 +248,8 @@ describe('refineClaims', () => {
 		const claims = refineClaims(
 			[claim('declaration.struct', '_struct'), claim('declaration.struct.named', 'struct_named'), claim('declaration.struct.unit', 'struct_unit', { children: [unit] })],
 			formsOf,
-			UNMOUNTED
+			UNMOUNTED,
+			NO_NAMESPACES
 		);
 		expect(claims.map((c) => [c.refines, c.refinement])).toEqual([
 			[null, null],
@@ -257,29 +261,29 @@ describe('refineClaims', () => {
 	it("refines a mounted kind's claim by its holder's claim, names the holder, and takes no child pattern for its refinement", () => {
 		const holders = (kind: string): readonly string[] => (kind === 'yield_from_clause' ? ['yield'] : []);
 		const operand = { subject: { up: 0, down: [] }, kinds: ['expression'], captured: true };
-		const [holder, delegate] = refineClaims([claim('expression.yield', 'yield'), claim('expression.yield.delegate', 'yield_from_clause', { children: [operand] })], SAME, holders);
+		const [holder, delegate] = refineClaims([claim('expression.yield', 'yield'), claim('expression.yield.delegate', 'yield_from_clause', { children: [operand] })], SAME, holders, NO_NAMESPACES);
 		expect([holder?.refines, holder?.mountedIn]).toEqual([null, null]);
 		expect([delegate?.refines, delegate?.refinement, delegate?.mountedIn]).toEqual(['expression.yield', null, 'yield']);
-		expect(refineClaims([claim('expression.yield.delegate', 'yield_from_clause', { children: [operand] })], SAME, holders)[0]?.refines).toBeNull();
+		expect(refineClaims([claim('expression.yield.delegate', 'yield_from_clause', { children: [operand] })], SAME, holders, NO_NAMESPACES)[0]?.refines).toBeNull();
 	});
 
 	it('refuses a mounted claim that refines one parent through one holder and another through another', () => {
 		const holders = (kind: string): readonly string[] => (kind === 'negative' ? ['pattern', 'key'] : []);
 		const claims = [claim('literal', 'pattern'), claim('literal.number', 'key'), claim('literal.number.negative', 'negative')];
-		expect(() => refineClaims(claims, SAME, holders)).toThrow('bindings: negative is mounted by pattern and key');
-		expect(refineClaims([claim('literal.number', 'pattern'), claim('literal.number', 'key'), claim('literal.number.negative', 'negative')], SAME, holders)[2]?.refines).toBe('literal.number');
+		expect(() => refineClaims(claims, SAME, holders, NO_NAMESPACES)).toThrow('bindings: negative is mounted by pattern and key');
+		expect(refineClaims([claim('literal.number', 'pattern'), claim('literal.number', 'key'), claim('literal.number.negative', 'negative')], SAME, holders, NO_NAMESPACES)[2]?.refines).toBe('literal.number');
 	});
 
 	it("refuses a mounted claim that reaches its parent through two holders, both forms of the parent's kind", () => {
 		const forms = (kind: string): readonly string[] => (kind === 'pattern' ? ['pattern', 'pattern_a', 'pattern_b'] : [kind]);
 		const holders = (kind: string): readonly string[] => (kind === 'negative' ? ['pattern_a', 'pattern_b'] : []);
-		expect(() => refineClaims([claim('literal', 'pattern'), claim('literal.negative', 'negative')], forms, holders)).toThrow(
+		expect(() => refineClaims([claim('literal', 'pattern'), claim('literal.negative', 'negative')], forms, holders, NO_NAMESPACES)).toThrow(
 			'bindings: negative is mounted by pattern_a and pattern_b, both forms of pattern, so literal.negative reaches literal through two holders'
 		);
 	});
 
 	it("keeps an unrefined claim's own predicate, field literal or token as its refinement kind", () => {
-		const [claimed] = refineClaims([claim('identifier.receiver', 'identifier', { tokens: ['self'] })], SAME, UNMOUNTED);
+		const [claimed] = refineClaims([claim('identifier.receiver', 'identifier', { tokens: ['self'] })], SAME, UNMOUNTED, NO_NAMESPACES);
 		expect([claimed?.refines, claimed?.refinement]).toEqual([null, 'token']);
 	});
 });
@@ -306,7 +310,7 @@ describe('bindFacts names a placed claim through the aliases at its sites', () =
 			unclaimed: []
 		},
 		same,
-		NO_NAMESPACES,
+		NO_NAMING,
 		undefined,
 		boundNameAt(same, aliases)
 	);
@@ -324,15 +328,15 @@ describe('bindFacts names a placed claim through the aliases at its sites', () =
 		const shown = [{ kind: 'alias', from: 'attributed_argument', to: 'argument', scope: 'arguments' }] as const;
 		const placed = { claims: [claim('argument', 'attributed_argument', { toplevel: false, within: ['arguments_elements', 'arguments'] })], slots: [], containers: [], templates: [], unclaimed: [] };
 		const row = (facts: BindingFacts) => facts.claims.map((c) => [c.vocab, c.kind, c.within, c.toplevel]);
-		expect(row(bindFacts(placed, same, NO_NAMESPACES, undefined, boundNameAt(same, shown, new Set(['arguments_elements']))))).toEqual([['argument', 'argument', [], true]]);
-		expect(row(bindFacts(placed, same, NO_NAMESPACES, undefined, boundNameAt(same, shown)))).toEqual([['argument', 'attributed_argument', ['arguments_elements', 'arguments'], false]]);
+		expect(row(bindFacts(placed, same, NO_NAMING, undefined, boundNameAt(same, shown, new Set(['arguments_elements']))))).toEqual([['argument', 'argument', [], true]]);
+		expect(row(bindFacts(placed, same, NO_NAMING, undefined, boundNameAt(same, shown)))).toEqual([['argument', 'attributed_argument', ['arguments_elements', 'arguments'], false]]);
 	});
 
 	it('names a claim at a site that shows its kind under two names by the name its own path binds to, and refuses one whose path names neither', () => {
 		const beside = [...aliases.slice(0, 2), { kind: 'alias', from: 'function_item', to: 'constructor_declaration', scope: 'impl_body' }] as const;
 		const placed = (vocab: string) => claim(vocab, 'function_item', { toplevel: false, within: ['declaration_list', 'impl_item'] });
 		const bindAll = (vocabs: readonly string[]) =>
-			bindFacts({ claims: vocabs.map(placed), slots: [], containers: [], templates: [], unclaimed: [] }, same, NO_NAMESPACES, undefined, boundNameAt(same, beside));
+			bindFacts({ claims: vocabs.map(placed), slots: [], containers: [], templates: [], unclaimed: [] }, same, NO_NAMING, undefined, boundNameAt(same, beside));
 		expect(bindAll(['declaration.method', 'declaration.constructor']).claims.map((c) => [c.vocab, c.kind, c.within, c.toplevel])).toEqual([
 			['declaration.method', 'method_declaration', [], true],
 			['declaration.constructor', 'constructor_declaration', [], true]

@@ -1147,6 +1147,8 @@ A skip that reaches an entry's application (`transform.ts::appliedAtSite`) is th
 
 ### `packages/codegen/src/dsl/transform/transform.ts::unifyChoiceArmFieldNames`
 
+Each arm it relabels is recorded on the active patch sites (`wire.ts::wireRecordRenamedField`), so the site lists every name it replaced.
+
 ```text
 /**
  * When an override wraps a REAL (non-optional-shaped) CHOICE in a field —
@@ -1435,6 +1437,8 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::relabelUniformFieldSet`
 
+Where it relabels, it records the one name it replaced on the active patch sites (`wire.ts::wireRecordRenamedField`).
+
 ```text
 /**
  * When the subtree under an override's `field(name)` position carries
@@ -1476,7 +1480,7 @@ Only a HIDDEN group lift (`isHiddenKind`) is looked through. A visible lift is a
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveFieldPlaceholder`
 
-A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
+A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Where it relabels a field the site already holds, it records the old name on the active patch sites (`wire.ts::wireRecordRenamedField`). That holds for the site's own field, for an enrich-shaped field under transparent wrappers, for a uniform field set (`relabelUniformFieldSet`) and for each arm of a choice whose fields it unifies (`unifyChoiceArmFieldNames`). A two-argument `field()` entry supplies new content, never comes here, and records no rename. Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
 
 #### body
 
@@ -1794,7 +1798,7 @@ The arms a forms split gives: each arm, with every arm that is itself a forms ch
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyPatchSet`
 
-Applies one patch set: records its sites, then applies it in path mode when any key is a path or any value a placeholder of the listed kinds, and flat otherwise. A flat set indexes the members of the first SEQ under the rule; on a CHOICE it indexes inside every arm, so a plain index there never selects an arm. A flat set applies through `appliedAtSite`, keyed by its keys joined with `, `, so a set that no position of the rule takes is `edit-site-missing`.
+Applies one patch set: records its sites, then applies it in path mode when any key is a path or any value a function or a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`, and flat otherwise: a `field()` or `preference()` value, a rule or a literal leaves a set of index keys flat. A flat set indexes the members of the first SEQ under the rule; on a CHOICE it indexes inside every arm, so a plain index there never selects an arm. A flat set applies through `appliedAtSite`, keyed by its keys joined with `, `, so a set that no position of the rule takes is `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::recordFieldEffect`
 
@@ -1855,6 +1859,14 @@ The content of an optional when the path step addresses it: index 0 of an `OPTIO
 ### `packages/codegen/src/dsl/transform/transform.ts::SiblingVariantHoistPlan`
 
 What `planSiblingVariantHoist` hands `buildHoistedVariants`: the prec stack, the body each arm takes, the choice and its arms, the variant paths, the arms an enrich lift carries, and the records of the empty choices the hoist erases: by arm for those the arm's variant takes the place of (`armErased`), the rest for the rebuilt choice (`erased`). `tryHoistSiblingVariants` records those once the hoist is going ahead.
+
+### `packages/codegen/src/dsl/transform/transform.ts::PATH_MODE_PLACEHOLDERS`
+
+The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in path mode (`applyPatchSet`), with a function value. `field` and `preference` are not among them, so a set of index keys whose values are fields, preferences, rules or literals runs flat. The edits type check reads the same list (`dsl/wire/wire.ts::RunsFlat`), so the type knows which sets run flat.
+
+### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
+
+Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

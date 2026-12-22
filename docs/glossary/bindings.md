@@ -198,7 +198,7 @@ How a refinement claim tells its nodes apart from the claim it refines: a predic
 
 ### `packages/codegen/src/bindings/facts.ts::RefinedClaim`
 
-A claim with what it refines: `refines` is the deepest path, among all the claims on the same kind in the same placement, that the claim's path extends, so claim order never decides it; and `refinement` is how it tells its nodes apart. A top-level claim that refines nothing still carries a refinement kind when it pins something (a predicate, a field literal or a token); one that pins nothing has none and is a plain claim.
+A claim with what it refines: `refines` is the deepest path, among all the claims on the same kind in the same placement, that the claim's path extends, so claim order never decides it; and `refinement` is how it tells its nodes apart. A top-level claim that refines nothing still carries a refinement kind when it pins something (a predicate, a field literal or a token); one that pins nothing has none and is a plain claim. `basePath` is, for a tested claim that refines nothing, the path of its kind's base: the untested claim on the same kind in the same placement whose reading the claim's replaces where its test holds, though the claim's path lies outside it (`basePathOf`). It is kept apart from `refines`, which the vocabulary and the grammar layer read: a literal split on a claim that refines nothing mints its kind whether or not the claim has a base.
 
 ### `packages/codegen/src/bindings/facts.ts::refinementKindOf`
 
@@ -206,7 +206,7 @@ The claim's `RefinementKind`, in order: any predicate, then any field literal, t
 
 ### `packages/codegen/src/bindings/facts.ts::refineClaims`
 
-Every claim as a `RefinedClaim`, derived from the claims and the forms each kind takes (`formsOf`, passed by the caller), so the reader stays a reader and every consumer refines the same way. A claim refines the deepest claim at a prefix of its path in the same placement, on its own kind or on a supertype its kind is a form of. A form's claim that refines a supertype's claim and tests nothing of its own (no predicate, field literal, token or child pattern) is no refinement: the form's kind tells its nodes apart, so the claim names the form. A wildcard or group claim refines nothing.
+Every claim as a `RefinedClaim`, derived from the claims and the forms each kind takes (`formsOf`, passed by the caller), so the reader stays a reader and every consumer refines the same way. A claim refines the deepest claim at a prefix of its path in the same placement, on its own kind or on a supertype its kind is a form of. A form's claim that refines a supertype's claim and tests nothing of its own (no predicate, field literal, token or child pattern) is no refinement: the form's kind tells its nodes apart, so the claim names the form. A wildcard or group claim refines nothing. A tested claim with no such parent takes its kind's base as `basePath` (`basePathOf`), by path facts over the vocabulary's `namespaces`, passed by the caller.
 
 ### `packages/codegen/src/bindings/facts.ts::bindSelector`
 
@@ -2153,6 +2153,10 @@ Whether the record stamps the kind hidden: not a named node (`AssembledNodeBase.
 
 Whether the record stamps the kind a clone of its `splitFrom` (`AssembledNodeBase.clone`): a copy a path's `(kind as name)` segment made.
 
+### `packages/codegen/src/bindings/facts.ts::basePathOf`
+
+The base path a tested claim refines from outside it, by path facts (`pathHasFacts` over the vocabulary's namespaces, which `refineClaims` passes): among the untested claims on the claim's kind in its placement, less those whose paths already have the claim's facts (they refine it, so a link back would make two entries refine each other), the paths no other of them refines. A claim at or under one of their paths is not outside its base and has none. One such path is the base; none is no base. Two at different paths are refused, since either could be the reading the claim replaces. go's `(unary_expression operator: "&") @expression.reference` has `expression.unary`.
+
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
 The read entries that claim a kind: the entries on the kind itself, else those of the nearest supertype that has any. The one lookup the typed reads, the exact slots and the build table ask, so no emitter keeps its own list of claimed kinds.
@@ -2272,6 +2276,14 @@ Whether a split copy has no display besides its source's: it is hidden (`ModelNo
 ### `packages/codegen/src/bindings/routes.ts::copyOfAVariantAmong`
 
 Whether a kind is a split copy (`ModelNode.splitFrom`) of a variant (`ModelNode.variantOf`) among the given forms. `formsOf` asks it of each subtype a supertype lists, over the forms the supertype already reaches, so typescript's `constructor_declaration`, a `copy()` of `method_definition_plain` that the class body's clone of `method_definition` lists beside the getter, plain and setter variants, is one of the clone's forms. A copy of an ordinary supertype's subtype is not, since that subtype is no variant. Both facts come from the model; nothing is read from names.
+
+### `packages/codegen/src/bindings/routes.ts::stampRefinements`
+
+Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): the closure, over the kind's entries, of path nesting (an entry whose path has the facts of another's, `pathHasFacts` over the vocabulary's namespaces, so a path with several modifiers refines each path holding some of them) and the claim's link to its base (`RefinedClaim.basePath`). `resolveRoutes` runs it on the final entries, after mounted reads are lifted and layout defaults copied.
+
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::refines`
+
+The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the table rows carry it as `PortableReadEntry.refines` for the run time's `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 
@@ -2399,4 +2411,4 @@ The slots of a child's bag that its parent reads as accessors of its own, outsid
 
 ### `packages/codegen/src/bindings/read.ts::emitModule`
 
-Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode). The memo keys the entry by the output file the request names, so each emitted file keeps one stored emit, replaced when its input or an emitter changes.
+Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.

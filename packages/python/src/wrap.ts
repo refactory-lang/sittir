@@ -80,7 +80,7 @@ import {
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
+import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptyModule } from './types.js';
 import { Delimiter } from '@sittir/common/utils';
@@ -2342,7 +2342,8 @@ function wrapFunctionDefinition$with(node: Held, setter: string, args: readonly 
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -3030,7 +3031,8 @@ function wrapTypeAliasStatement$with(node: Held, setter: string, args: readonly 
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -4000,7 +4002,7 @@ function wrapUnionPattern$with(node: Held, setter: string, args: readonly unknow
 		case 'patterns':
 			return applySetter(
 				args,
-				(...v: NonEmptyArray<NonNullable<T.UnionPattern['_patterns']>[number] | Admit<T.SimplePattern>>) =>
+				(...v: TwoOrMoreArray<NonNullable<T.UnionPattern['_patterns']>[number] | Admit<T.SimplePattern>>) =>
 					rebuilt(node, handle, () =>
 						wrapUnionPattern(
 							{
@@ -5076,7 +5078,8 @@ function wrapTypedDefaultParameter$with(node: Held, setter: string, args: readon
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -5943,7 +5946,8 @@ function wrapTypedParameter$with(node: Held, setter: string, args: readonly unkn
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -6196,7 +6200,7 @@ function wrapUnionType$with(node: Held, setter: string, args: readonly unknown[]
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonEmptyArray<NonNullable<T.UnionType['_types']>[number]>) =>
+					applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.UnionType['_types']>[number]>) =>
 						rebuilt(node, handle, () =>
 							wrapUnionType(
 								{ ...$edited(data), _types: admitSlot(handle, TSKindId.UnionType, 'types', restItems(v)) },
@@ -6313,7 +6317,8 @@ function wrapConstrainedType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -6407,7 +6412,8 @@ function wrapConstrainedType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -6548,7 +6554,8 @@ function wrapMemberType$with(node: Held, setter: string, args: readonly unknown[
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -12346,7 +12353,8 @@ function wrapAssignmentType$with(node: Held, setter: string, args: readonly unkn
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -12494,7 +12502,8 @@ function wrapAssignmentTyped$with(node: Held, setter: string, args: readonly unk
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -13368,7 +13377,8 @@ function wrapTypeParamTypeVar$with(node: Held, setter: string, args: readonly un
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -13793,7 +13803,8 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -14820,7 +14831,8 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,

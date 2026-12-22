@@ -7274,7 +7274,7 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and every two kinds' slots and template structure, their lists' delimiters with it, must agree (`foldDifference` over each kind's `shapeOf`, the first against the rest first, else `merge-shape-differs`), but for one list one leads with its separator and the other doesn't, over the same kinds. It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind must be a compound, the only kind with a template to compare (else `merge-shape-differs`), and every two kinds' slots and template structure, their lists' delimiters with it, must agree (`foldDifference` over each kind's `shapeOf`, the first against the rest first, else `merge-shape-differs`), but for one list one leads with its separator and the other doesn't, over the same kinds. It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name, the fewest items any of them takes and, where the kinds' slots differ by a leading delimiter, the leading delimiter written only for one item (`withHeldSlots`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7282,7 +7282,7 @@ The identity of one value a slot holds, for de-duplication: a text by its text; 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldSlots`
 
-A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. When some of those slots take a leading delimiter (`mandatory`) and the rest take none (the one template difference `mergeDifference` lets through, over the same kinds), the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`.
+A copy of a slot, on its own prototype, whose values are its own followed by the values the given held slots hold, each once (`valueKey`). `linkFold` gives a fold's display slot its kinds' slots of that name. The copy needs two items only when every one of those slots does (`slotMinimum`); when one takes a single item, no value of the copy keeps the two-item minimum (`withoutMinimum`), so a list form beside a form for one item builds and reads one. When some of those slots take a leading delimiter (`mandatory`) and the rest take none (the one template difference `mergeDifference` lets through, over the same kinds), the copy takes none and is stamped `singleElementNeedsLeading`: typescript's union forms, the list (`A | B`, two items or more) and the leading `|` (`| A`, one item or more), fold so that `| B` keeps its `|` and re-parses as a union, while `| B | C` renders `B | C`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::foldStorages`
 
@@ -7601,6 +7601,10 @@ the word reads (`diagnostics/rule-causes.ts::derivesForm`). Enrich compiles its 
 (`dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`), which no evaluated grammar carries. The two are separate facts, the base's
 word rule and the authored grammar's, which the config may reauthor; the word-matcher pin test holds them equal, so a
 config that changes the word's language fails it.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::firstLayerBase`
+
+The rules of the base the first layer edits (`dsl/layer-record.ts::LayerRecord::firstLayerBase`), which gen emits as the grammar's enriched shape (`grammar-shapes/emit-grammar-shape.ts::emitEnrichedShapeSource`). Absent when the evaluated grammar carries no layer record.
 
 ### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
 

@@ -34,6 +34,7 @@ import { WORKSPACE_CHECK, runWorkspaceCheck } from './scripts/workspace-check.ts
 import { assertAsciiSource } from './util/generated-source.ts';
 import { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, portableTsconfigText, type PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { tsrsDiagnostics } from './typecheck.ts';
+import { ENRICHED_SHAPE_FILE } from './grammar-shapes/emit-grammar-shape.ts';
 import { compareOrdinal } from './util/ordinal.ts';
 export interface CodegenOptions {
 	grammar: string;
@@ -388,6 +389,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	const projectFile = join(outDir, PORTABLE_PROJECT_FILE);
 	rmSync(projectFile, { force: true });
 	await writeFile(join(sittirDir, NODE_MODEL_FILE), result.nodeModel);
+	if (result.enrichedShape === undefined) rmSync(join(sittirDir, ENRICHED_SHAPE_FILE), { force: true });
+	else await writeFile(join(sittirDir, ENRICHED_SHAPE_FILE), result.enrichedShape);
 	if (result.portableNodeModel === undefined) rmSync(join(sittirDir, PORTABLE_NODE_MODEL_FILE), { force: true });
 	else await writeFile(join(sittirDir, PORTABLE_NODE_MODEL_FILE), result.portableNodeModel);
 	if (result.portable === undefined) rmSync(join(outDir, PORTABLE_SURFACE_FILE), { force: true });
@@ -399,7 +402,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	if (result.portableTable !== undefined && result.portable !== undefined) {
 		const projection = await emitGenerated(grammar, {
 			module: 'src/portable/project.ts',
-			file: relative(REPO_ROOT, projectFile),
 			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'))
 		});
 		if (projection.diagnostics.length > 0) throw new Error(`${grammar}: the portable projection is not generated: ${projection.diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);

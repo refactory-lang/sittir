@@ -9,6 +9,7 @@ import type {
 	ListItems,
 	ListOptions,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
@@ -18324,14 +18325,14 @@ function withUseWildcardGroup(node: object, setter: string, args: readonly unkno
 	throw new Error(`use_wildcard_group has no $with.${setter}`);
 }
 
-export function buildOrPatternElements<A extends NonEmptyArgs<Admit<T.PatternNoTopAlt>>>(
+export function buildOrPatternElements<A extends TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrPatternElements, 'items'>>
 ): T.OrPatternElements.Bound;
-export function buildOrPatternElements<V extends ListItems<NonEmptyArgs<Admit<T.PatternNoTopAlt>>>>(
+export function buildOrPatternElements<V extends ListItems<TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternElements, 'items'>>
 ): T.OrPatternElements.Bound;
 export function buildOrPatternElements(...args: unknown[]): T.OrPatternElements.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PatternNoTopAlt>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>;
 	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
 	const _item = rejectBareText(children, 'OrPatternElements.items', 'a built PatternNoTopAlt');
 	const handle = currentHandle();
@@ -18347,7 +18348,7 @@ export function buildOrPatternElements(...args: unknown[]): T.OrPatternElements.
 }
 
 function buildOrPatternElements$patch(source: object, ...args: unknown[]): T.OrPatternElements.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PatternNoTopAlt>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>;
 	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
 	const _item = rejectBareText(children, 'OrPatternElements.items', 'a built PatternNoTopAlt');
 	const handle = currentHandle();
@@ -18365,7 +18366,7 @@ function withOrPatternElements(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.PatternNoTopAlt>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>) =>
 				rebuilt(node, handle, () => buildOrPatternElements$patch(node, ...restItems(vs)))
 			);
 	}

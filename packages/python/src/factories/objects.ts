@@ -9,6 +9,7 @@ import type {
 	ListItems,
 	ListOptions,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
@@ -2858,7 +2859,8 @@ function buildFunctionDefinition$with(node: Held, setter: string, args: readonly
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -3669,7 +3671,8 @@ function buildTypeAliasStatement$with(node: Held, setter: string, args: readonly
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -4874,7 +4877,7 @@ export function objectCaseAsPattern$with$identifier(this: WithMembers, ...args: 
 }
 
 export function buildUnionPattern<
-	A extends NonEmptyArgs<
+	A extends TwoOrMoreArgs<
 		Admit<
 			| (
 					| T.ClassPattern
@@ -4900,7 +4903,7 @@ export function buildUnionPattern<
 >(...children: A & RefuseUndeclared<A>): T.UnionPattern.Bound;
 export function buildUnionPattern<
 	V extends ListItems<
-		NonEmptyArgs<
+		TwoOrMoreArgs<
 			Admit<
 				| (
 						| T.ClassPattern
@@ -4926,7 +4929,7 @@ export function buildUnionPattern<
 	>
 >(children: V & RefuseUndeclared<V>): T.UnionPattern.Bound;
 export function buildUnionPattern(...args: unknown[]): T.UnionPattern.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<
+	const children = restItems(args) as unknown as TwoOrMoreArgs<
 		Admit<
 			| (
 					| T.ClassPattern
@@ -4990,7 +4993,7 @@ function buildUnionPattern$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(
 				args,
 				(
-					...vs: NonEmptyArgs<
+					...vs: TwoOrMoreArgs<
 						Admit<
 							| (
 									| T.ClassPattern
@@ -6294,7 +6297,8 @@ function buildTypedDefaultParameter$with(node: Held, setter: string, args: reado
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -7339,7 +7343,8 @@ function buildTypedParameter$with(node: Held, setter: string, args: readonly unk
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -7583,14 +7588,14 @@ export function objectGenericType$with$typeParameter(this: WithMembers, ...args:
 	return callSetter(this, 'typeParameter', args);
 }
 
-export function buildUnionType<A extends NonEmptyArgs<Admit<T.Type>>>(
+export function buildUnionType<A extends TwoOrMoreArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.UnionType.Bound;
-export function buildUnionType<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+export function buildUnionType<V extends ListItems<TwoOrMoreArgs<Admit<T.Type>>>>(
 	children: V & RefuseUndeclared<V>
 ): T.UnionType.Bound;
 export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.UnionType, children);
 	const _types = rejectBareText(children, 'UnionType.types', 'a built Type');
 	const handle = currentHandle();
@@ -7631,7 +7636,7 @@ function buildUnionType$with(node: Held, setter: string, args: readonly unknown[
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+					applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Type>>) =>
 						rebuilt(node, handle, () => buildUnionType(...restItems(vs)))
 					),
 				undefined,
@@ -7754,7 +7759,8 @@ function buildConstrainedType$with(node: Held, setter: string, args: readonly un
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -7837,7 +7843,8 @@ function buildConstrainedType$with(node: Held, setter: string, args: readonly un
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -7979,7 +7986,8 @@ function buildMemberType$with(node: Held, setter: string, args: readonly unknown
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -15548,7 +15556,8 @@ function buildAssignmentType$with(node: Held, setter: string, args: readonly unk
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -15706,7 +15715,8 @@ function buildAssignmentTyped$with(node: Held, setter: string, args: readonly un
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -16768,7 +16778,8 @@ function buildTypeParamTypeVar$with(node: Held, setter: string, args: readonly u
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -17372,7 +17383,8 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,
@@ -18699,7 +18711,8 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						TSKindId.GenericType,
 						TSKindId.ConstrainedType,
 						TSKindId.MemberType
-					]
+					],
+					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
 				},
 				handle,
 				args,

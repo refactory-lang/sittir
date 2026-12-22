@@ -237,15 +237,16 @@ function completePendingBase(pending: PendingBase, completed: GrammarResult): vo
 	copyProperties(pending, completed, new Set(['grammar']));
 }
 
-type BaseEditsCheck<B, P> = IsShaped<B> extends true ? EditsCheck<EnrichedGrammar<B>, P> : unknown;
+type BaseEditsCheck<B, P, Reauthored extends PropertyKey> = IsShaped<B> extends true ? EditsCheck<EnrichedGrammar<B>, P, Reauthored> : unknown;
 
 type BaseOptionsCheck<B, O> = B extends GrammarJson ? OptionsCheck<EnrichedGrammar<B>, O> : unknown;
 
 type BaseLayerConfig<B> = Omit<B extends GrammarJson ? LayerConfig<B> : LayerConfig<GrammarJson>, 'edits' | 'options'>;
 
-export function layerOptions<B = any, const P = unknown, const O = unknown>(
+export function layerOptions<B = any, const P = unknown, const O = unknown, const Reauthored extends string = never>(
 	config: BaseLayerConfig<NoInfer<B>> & {
-		readonly edits?: P & NoInfer<BaseEditsCheck<B, P>> & Readonly<Record<string, TransformPatchMap | readonly TransformPatchMap[]>>;
+		readonly rules?: { readonly [K in Reauthored]: unknown };
+		readonly edits?: P & NoInfer<BaseEditsCheck<B, P, Reauthored>> & Readonly<Record<string, TransformPatchMap | readonly TransformPatchMap[]>>;
 		readonly options?: O & BaseOptionsCheck<NoInfer<B>, O> & OptionsConfig;
 	}
 ): LayerOptions<B> {
@@ -622,6 +623,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const record: LayerRecord = {
 		depth,
 		upstream: ctx.upstream,
+		firstLayerBase: ctx.inherited?.firstLayerBase ?? ctx.base,
 		generated,
 		fixpoint,
 		resolutions: ctx.resolutions,
@@ -689,8 +691,9 @@ export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRec
 	const patchSites = [...wire.patchSites]
 		.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 		.map(([key, site]) => {
+			const renames = wire.renamedFields.get(key)?.map((rename) => rename.from);
 			const lifts = wire.liftClaims.get(key);
-			return lifts === undefined ? site : { ...site, lifts: [...lifts].sort() };
+			return { ...site, ...(renames === undefined ? {} : { renames }), ...(lifts === undefined ? {} : { lifts: [...lifts].sort() }) };
 		});
 	return {
 		options: nonEmpty(wire.options),

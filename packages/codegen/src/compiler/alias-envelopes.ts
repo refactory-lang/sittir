@@ -8,7 +8,7 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { asSourceHolds, foldDifference, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
@@ -316,8 +316,10 @@ function valueKey(value: NodeOrTerminal): string {
 }
 
 function withHeldSlots(slot: AssembledNonterminal, held: readonly AssembledNonterminal[]): AssembledNonterminal {
+	const values = heldUnion(slot.values, held.flatMap(({ values }) => values));
+	const everyKindNeedsTwo = held.every((each) => slotMinimum(each) === 2);
 	return Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, {
-		values: heldUnion(slot.values, held.flatMap(({ values }) => values)),
+		values: everyKindNeedsTwo ? values : withoutMinimum(values),
 		...(leadsOneItem(held) ? { leadingDelimiter: 'none', singleElementNeedsLeading: true } : {})
 	});
 }

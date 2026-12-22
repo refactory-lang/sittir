@@ -9,6 +9,7 @@ import type {
 	ListItems,
 	ListOptions,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
@@ -15275,14 +15276,14 @@ export function objectUseWildcardGroup$with$path(this: WithMembers, ...args: unk
 	return callSetter(this, 'path', args);
 }
 
-export function buildOrPatternElements<A extends NonEmptyArgs<Admit<T.PatternNoTopAlt>>>(
+export function buildOrPatternElements<A extends TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrPatternElements, 'items'>>
 ): T.OrPatternElements.Bound;
-export function buildOrPatternElements<V extends ListItems<NonEmptyArgs<Admit<T.PatternNoTopAlt>>>>(
+export function buildOrPatternElements<V extends ListItems<TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternElements, 'items'>>
 ): T.OrPatternElements.Bound;
 export function buildOrPatternElements(...args: unknown[]): T.OrPatternElements.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PatternNoTopAlt>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>;
 	currentHandle()?.admit?.(TSKindId.OrPatternElements, children);
 	const _item = rejectBareText(children, 'OrPatternElements.items', 'a built PatternNoTopAlt');
 	const handle = currentHandle();
@@ -15313,7 +15314,7 @@ function buildOrPatternElements$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.PatternNoTopAlt>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.PatternNoTopAlt>>) =>
 				rebuilt(node, handle, () => buildOrPatternElements(...restItems(vs)))
 			);
 	}

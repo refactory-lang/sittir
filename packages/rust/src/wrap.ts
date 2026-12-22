@@ -78,7 +78,7 @@ import {
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
+import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptySourceFile } from './types.js';
 import { Delimiter } from '@sittir/common/utils';
@@ -11564,7 +11564,7 @@ function wrapOrPatternElements$with(node: Held, setter: string, args: readonly u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.OrPatternElements['_item']>[number]>) =>
+			return applySetter(args, (...v: TwoOrMoreArray<NonNullable<T.OrPatternElements['_item']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapOrPatternElements(
 						{ ...$edited(data), _item: admitSlot(handle, TSKindId.OrPatternElements, 'items', restItems(v)) },

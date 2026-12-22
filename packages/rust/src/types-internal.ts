@@ -67,7 +67,6 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-
 export type TokenPattern =
 	| TokenTreePattern
 	| TokenRepetitionPattern

@@ -72,6 +72,8 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 
 			readonly optionalElement?: boolean;
 
+			readonly minimum?: number;
+
 			readonly coOptional?: { readonly required: boolean };
 
 			readonly tokenized?: boolean;
@@ -176,6 +178,7 @@ export type Repeat1Rule<T extends PhaseName = 'link'> = T extends 'link'
 			readonly type: typeof REPEAT1;
 			readonly content: Rule<T>;
 			readonly separator?: RuleSeparator<Rule<T>>;
+			readonly minimum?: number;
 		}
 	: T extends 'evaluate'
 		? RuleBase<T> & {

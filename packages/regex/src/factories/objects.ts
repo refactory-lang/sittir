@@ -7,6 +7,7 @@ import type {
 	LeafLiteral,
 	ListItems,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -116,14 +117,14 @@ export function objectPattern$with$content(this: WithMembers, ...args: unknown[]
 	return callSetter(this, 'content', args);
 }
 
-export function buildAlternation<A extends NonEmptyArgs<Admit<T.Term> | null>>(
+export function buildAlternation<A extends TwoOrMoreArgs<Admit<T.Term> | null>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Alternation.Bound;
-export function buildAlternation<V extends ListItems<NonEmptyArgs<Admit<T.Term> | null>>>(
+export function buildAlternation<V extends ListItems<TwoOrMoreArgs<Admit<T.Term> | null>>>(
 	children: V & RefuseUndeclared<V>
 ): T.Alternation.Bound;
 export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Term> | null>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
 	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
@@ -154,7 +155,7 @@ function buildAlternation$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'terms':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Term>>) =>
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Term>>) =>
 				rebuilt(node, handle, () => buildAlternation(...restItems(vs)))
 			);
 	}

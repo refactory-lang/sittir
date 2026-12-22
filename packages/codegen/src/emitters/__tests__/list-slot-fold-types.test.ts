@@ -8,8 +8,8 @@ import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../..
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
-import { emitTypesModules } from '../types.ts';
-import { emitIs } from '../is.ts';
+import { emitTypesModules, printTypesInput } from '../types.ts';
+import { isEmitInput } from '../is.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -70,9 +70,9 @@ it.skipIf(!isBootstrapped(bootstrapDir()))('a list slot holding folded kinds tak
 	try {
 		const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
 		writeFileSync(join(dir, 'kinds.ts'), emitThroughPin('src/kinds.ts', modules.kinds).text!);
-		writeFileSync(join(dir, 'types.ts'), modules.types);
-		writeFileSync(join(dir, 'types-internal.ts'), modules.internal);
-		writeFileSync(join(dir, 'is.ts'), emitIs({ grammar: 'demo', nodeMap, generatedIdTables }));
+		writeFileSync(join(dir, 'types.ts'), printTypesInput(modules.types));
+		writeFileSync(join(dir, 'types-internal.ts'), printTypesInput(modules.internal));
+		writeFileSync(join(dir, 'is.ts'), emitThroughPin('src/is.ts', isEmitInput({ grammar: 'demo', nodeMap, generatedIdTables })).text!);
 		writeFileSync(join(dir, 'check.ts'), CHECK);
 		writeFileSync(
 			join(dir, 'tsconfig.json'),

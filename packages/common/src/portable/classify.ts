@@ -1,6 +1,6 @@
 import type { PortableFact, PortablePath, PortableReadEntry, PortableRows, PortableStep, QueryPlan, QuerySlotEntry, QuerySubject, SlotSubject } from '@sittir/types';
 import { engineOf, isLive } from '../engine-scope.ts';
-import { conditionHolds, holds, planSubjects, reachedBy, slotItems, type PlanItems, type PlanSubjects } from '../query-holds.ts';
+import { holds, planSubjects, reachedBy, slotItems, type PlanItems, type PlanSubjects } from '../query-holds.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { sourceTextOf } from '../node-data.ts';
@@ -315,7 +315,7 @@ function rowsReader({ table, querySlots, modifiers: flags }: PortableRows): Rows
 	const builtReadsAs = (path: string, node: Node): boolean => {
 		const entries = (table.entries[node.$type] ?? []).filter((entry) => portablePathHasFacts(path, entry.path));
 		if (entries.length === 0 || !entries.every(unplaced)) return true;
-		return entries.some((entry) => entry.test.every((condition) => conditionHolds(condition, node, items)));
+		return portablePathHasFacts(path, classify(node));
 	};
 	return { classify, factsOf, slotsOf, readSlots, otherTested, modifierHolders: flagHolders, modifierHolds: flagHolds, builtReadsAs, textOf };
 }

@@ -1,4 +1,4 @@
-import { nullaryBuilt, portablePathHasFacts, readableEntries, readableModifiers, textBuilt, type PortableCarry } from '@sittir/common/engine';
+import { nullaryBuilt, readableEntries, readableModifiers, textBuilt, type PortableCarry } from '@sittir/common/engine';
 import type { PortableBuildArm } from '@sittir/types';
 import { type ModelNode, type SlotModel } from '../../../bindings/facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
@@ -18,8 +18,7 @@ export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry
 			: entries
 					.filter(
 						(other) =>
-							other.vocab !== entry.vocab &&
-							portablePathHasFacts(entry.vocab, other.vocab) &&
+							other.refines.includes(entry.vocab) &&
 							other.claim.within.length === 0 &&
 							other.children.length === 1 &&
 							other.pins.length === 0 &&
@@ -96,7 +95,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 	const nodeOf = (kind: string): ModelNode | undefined => modelNode(model, kind);
 	const entries = [...routes.readEntries].filter(([, list]) => list.length > 0).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 	const readPathsOf = (list: readonly ReadEntry[]): string[] => [
-		...new Set(readableEntries(list.map((entry) => ({ entry, path: entry.vocab, within: entry.claim.within, test: readTest(entry) }))).flatMap(({ entry, path }) => (covered.has(entry) ? [] : [path])))
+		...new Set(readableEntries(list.map((entry) => ({ entry, path: entry.vocab, refines: entry.refines, within: entry.claim.within, test: readTest(entry) }))).flatMap(({ entry, path }) => (covered.has(entry) ? [] : [path])))
 	];
 	const readable = entries.filter(([kind]) => (nodeOf(kind)?.subtypes.length ?? 0) === 0);
 	const readPaths = new Set(readable.flatMap(([, list]) => readPathsOf(list)));

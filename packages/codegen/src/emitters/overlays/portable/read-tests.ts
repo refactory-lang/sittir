@@ -20,10 +20,16 @@ export type TypeOf = (kind: string) => number | undefined;
 
 export function tableReadEntries<Id>(readEntries: ReadonlyMap<string, readonly ReadEntry[]>, factOf: (entry: ReadEntry) => unknown, idOf: (kind: string) => Id | undefined): ReadonlyMap<Id, readonly ReadEntry[]> {
 	const byId = new Map<Id, ReadEntry[]>();
+	const kindOf = new Map<Id, string>();
 	for (const [kind, read] of [...readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
 		const id = idOf(kind);
 		if (id === undefined) continue;
-		for (const entry of read) if (factOf(entry) === undefined) (byId.get(id) ?? byId.set(id, []).get(id)!).push(entry);
+		const rowed = read.filter((entry) => factOf(entry) === undefined);
+		if (rowed.length === 0) continue;
+		const other = kindOf.get(id);
+		if (other !== undefined) throw new Error(`portable: ${other} and ${kind} read under one kind id; a read entry stamps only the paths it refines among its own kind's entries`);
+		kindOf.set(id, kind);
+		byId.set(id, rowed);
 	}
 	return byId;
 }
@@ -159,13 +165,14 @@ export const loweredPlan = (via: readonly PortableStep[], plan: QueryPlan<QueryS
 	via.reduceRight<QueryPlan<QuerySubject>>((of, step) => ({ op: 'child', slots: step.slots, ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of }), plan);
 
 export function distinctReadEntries(entries: readonly ReadEntry[]): ReadEntry[] {
-	const seen = new Set<string>();
-	return entries.filter((entry) => {
+	const kept = new Map<string, ReadEntry>();
+	for (const entry of entries) {
 		const key = JSON.stringify([entry.vocab, entry.claim.within, testedFactsOf(entry)]);
-		if (seen.has(key)) return false;
-		seen.add(key);
-		return true;
-	});
+		const first = kept.get(key);
+		if (first === undefined) kept.set(key, entry);
+		else if (entry.refines.some((path) => !first.refines.includes(path))) kept.set(key, { ...first, refines: [...new Set([...first.refines, ...entry.refines])] });
+	}
+	return [...kept.values()];
 }
 
 export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf, presenceOf: PresenceKeywordOf, typeOf: TypeOf): PortableCondition[] {

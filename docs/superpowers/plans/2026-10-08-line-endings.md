@@ -14,10 +14,7 @@
 
 1. The option is `render: { layout: { newline } }`, text-valued like `indent`, one of `'\n' | '\r\n' | '\r'`, typed from `_newline`'s arms. It is accepted per engine and per call. Default `'\n'`.
    - The `layout` group (ruled 2026-10-09) holds every whole-render layout setting: `indent` and `newline` now, and the width setting's `width` and `breaking` when they land. `indent` moves from `render.indent` to `render.layout.indent` in Task 4, with no alias at the old key.
-2. Every line break in the output takes the preference: the writer's breaks, and the breaks inside source slices, comments and literals. A render has one line ending. This is safe for rust, typescript and python, because none of them lets a CR or CRLF inside a literal carry meaning:
-   - rust normalizes CRLF to LF before lexing and refuses a bare CR in any string literal, raw ones included;
-   - a JavaScript string literal cannot hold an unescaped line terminator (only a line continuation, which adds nothing to the value), and template literals normalize CR and CRLF to LF in both their cooked and raw values;
-   - python reads source with universal newlines, so CR and CRLF are LF before it tokenizes.
+2. Every layout line break in the output takes the preference: the writer's breaks and the layout breaks copied from source. The bytes inside a token, string literals included, and inside a comment keep their line breaks under every setting (the user, 2026-12-21, "Keep token bytes", replacing the 2026-10-08 rule that respelled breaks inside comments and literals too). A grammar's literal can give a line break meaning: a C# verbatim string keeps its source line breaks in its value, per the C# language specification. A render can therefore mix line endings where a token or comment carries source breaks that differ from the preference.
 3. The line ending is global. There is no per-site override, and the amendment's "explicit site overrides" test does not apply to it (recorded in the addendum).
 4. It is applied by a `fmt::Write` adapter at the end of every root render. The `Output` trait stays the width setting's first stage.
 5. `blankline` and `double_blankline` stay named members, with their arm names unchanged, defined as two and three references to `newline`. There is no general whitespace-count primitive.

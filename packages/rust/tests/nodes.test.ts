@@ -3866,7 +3866,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.orPatternList({
 				$type: TSKindId.OrPatternElements,
-				items: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				items: [
+					{ $type: TSKindId.Identifier, text: 'test' } as never,
+					{ $type: TSKindId.Identifier, text: 'test' } as never
+				]
 			} as never);
 			expect(node.$type).toBe(TSKindId.OrPatternList);
 			expectBuiltNode(node);
@@ -3874,7 +3877,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.orPatternList({
 				$type: TSKindId.OrPatternElements,
-				items: [{ $type: TSKindId.Identifier, text: 'test' } as never]
+				items: [
+					{ $type: TSKindId.Identifier, text: 'test' } as never,
+					{ $type: TSKindId.Identifier, text: 'test' } as never
+				]
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

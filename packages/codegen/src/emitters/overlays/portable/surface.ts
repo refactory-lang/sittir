@@ -38,14 +38,17 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	const reached = (kind: string): readonly ReadEntry[] | undefined => {
 		const read = routes.readEntries.get(kind) ?? [];
 		const last = read.findIndex((entry) => entry.claim.within.length === 0 && readTest(entry).length === 0);
-		return last < 0 ? undefined : read.slice(0, last + 1);
+		if (last < 0) return undefined;
+		const first = read.slice(0, last + 1);
+		return [...first, ...read.slice(last + 1).filter((entry) => first.some((at) => entry.refines.includes(at.vocab)))];
 	};
 	const exact = (n: NamespaceNode): boolean =>
 		n.kinds.every((kind) => reached(kind)?.every((entry) => portableRowHasFacts(n.path, n.targets, entry.vocab)) ?? false);
 	const entries = [...routes.readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 	const entryRecord = (entry: ReadEntry): string => {
 		const within = entry.claim.within.map((kind) => (kind === WILDCARD ? 'null' : kindIdOf(kind)));
-		return `{ path: ${q(entry.vocab)}, within: [${within.join(', ')}], test: ${asciiJson(readTest(entry))} }`;
+		const refines = entry.refines.length === 0 ? '' : `, refines: [${entry.refines.map(q).join(', ')}]`;
+		return `{ path: ${q(entry.vocab)}, within: [${within.join(', ')}], test: ${asciiJson(readTest(entry))}${refines} }`;
 	};
 	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
 	const textById = new Map(fixedText.filter(([id]) => !literals.includes(id)));

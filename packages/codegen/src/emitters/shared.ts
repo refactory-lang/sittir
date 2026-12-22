@@ -36,6 +36,7 @@ import {
 	isRequired,
 	isMultiple,
 	isNonEmpty,
+	slotMinimum,
 	hasOptionalElements,
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
@@ -91,7 +92,9 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 	return delimiters;
 }
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { kindIdRef, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
+import { kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
@@ -100,7 +103,7 @@ import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareContentSlot, isAffixedLeaf, wordConstructibleText } from '../compiler/model/bare-text.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
 
-export { isRequired, isMultiple, isNonEmpty, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
+export { isRequired, isMultiple, isNonEmpty, slotMinimum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
 export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
 	const out = new Map<string, string>();
@@ -377,8 +380,9 @@ export function parenthesizeUnion(elemType: string): string {
 	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
 }
 
-export function arrayTypeOf(nonEmpty: boolean, element: string, form: 'readonly' | 'mutable'): string {
-	if (nonEmpty) return `NonEmptyArray<${element}>`;
+export function arrayTypeOf(minimum: 0 | 1 | 2, element: string, form: 'readonly' | 'mutable'): string {
+	if (minimum === 2) return `TwoOrMoreArray<${element}>`;
+	if (minimum === 1) return `NonEmptyArray<${element}>`;
 	return form === 'readonly' ? `readonly (${element})[]` : `${parenthesizeUnion(element)}[]`;
 }
 
@@ -388,28 +392,31 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
-export function itemsTypeOf(nonEmpty: boolean, element: string): string {
-	return nonEmpty ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;
+export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
+	if (minimum === 2) return `TwoOrMoreArgs<${element}>`;
+	return minimum === 1 ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;
 }
 
 export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string): string {
-	return finalSeatOf(slot) === undefined ? itemsTypeOf(isNonEmpty(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
+	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
 export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeOf(isNonEmpty(slot) || armRequired, element(slot), form);
-	return `${form === 'readonly' ? 'readonly ' : ''}[...${parenthesizeUnion(element(seat.rest))}[], ${element(seat.last)}]`;
+	if (seat === undefined) return arrayTypeOf(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
+	const rest = parenthesizeUnion(element(seat.rest));
+	return `${form === 'readonly' ? 'readonly ' : ''}[...${rest}[], ${element(seat.last)}]`;
 }
 
 export function listRestParamType(
-	nonEmpty: boolean,
+	minimum: 0 | 1 | 2,
 	element: string,
 	options: string | undefined,
 	optionsRequired = false,
-	arrayElement = element
+	arrayElement = element,
+	lone?: string
 ): string {
-	return listRows([`...elements: ${itemsTypeOf(nonEmpty, element)}`, `elements: ListItems<${itemsTypeOf(nonEmpty, arrayElement)}>`], options, optionsRequired);
+	return listRows([`...elements: ${itemsTypeOf(minimum, element)}`, `elements: ListItems<${itemsTypeOf(minimum, arrayElement)}>`, ...(lone === undefined ? [] : [lone])], options, optionsRequired);
 }
 
 function listRows(forms: readonly string[], options: string | undefined, optionsRequired: boolean): string {
@@ -663,17 +670,20 @@ export function reportSkippedParserSymbol(
 	);
 }
 
-export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): string {
-	const members: string[] = [];
+export function enumMemberDiscriminantType(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const members: TypeExpression[] = [];
 	for (const value of node.values) {
 		const rec = node.resolvedByText.get(value);
 		const entry = rec !== undefined ? findKindEntry(kindEntries, rec.kind) : findKindEntry(kindEntries, value);
 		if (entry) {
-			members.push(kindIdRef(entry));
+			members.push(kindIdType(entry));
 		}
 	}
-	if (members.length === 0) return 'number';
-	return members.join(' | ');
+	return members.length === 0 ? predefinedType('number') : unionType(members);
+}
+
+export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonly KindEnumEntry[]): string {
+	return printTypeExpression(enumMemberDiscriminantType(node, kindEntries));
 }
 
 export function expandToConcreteParseKinds(names: readonly string[], nodeMap: NodeMap): string[] {

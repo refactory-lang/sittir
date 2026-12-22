@@ -5,6 +5,7 @@ import { bindMatch } from '../dsl/verbs/effects.ts';
 import { type LeadMatch } from '@sittir/model/effects';
 import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { pathHasFacts } from '@sittir/model/path-facts';
 import { boundKindName } from './names.ts';
 import type { BoundNaming } from './vocabulary.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
@@ -238,6 +239,7 @@ export interface RefinedClaim extends ClaimFact {
 	readonly refines: string | null;
 	readonly refinement: RefinementKind | null;
 	readonly mountedIn: string | null;
+	readonly basePath: string | null;
 }
 
 const untested = (claim: ClaimFact): boolean =>
@@ -272,10 +274,11 @@ export function literalClaimOf(claim: ClaimFact): LiteralText | undefined {
 export function refineClaims(
 	claims: readonly ClaimFact[],
 	formsOf: (kind: string) => readonly string[],
-	mountHoldersOf: (kind: string) => readonly string[]
+	mountHoldersOf: (kind: string) => readonly string[],
+	namespaces: ReadonlySet<string>
 ): RefinedClaim[] {
 	return claims.map((claim) => {
-		const unrefined = { ...claim, refines: null, refinement: null, mountedIn: null };
+		const unrefined = { ...claim, refines: null, refinement: null, mountedIn: null, basePath: null };
 		const kind = claim.kind;
 		if (kind === null || kind === WILDCARD) return unrefined;
 		const placement = claim.within.join('/');
@@ -303,11 +306,25 @@ export function refineClaims(
 		const refinement = refinementKindOf(claim);
 		if (first !== undefined) {
 			const [holder, parent] = first;
-			if (holder !== kind) return { ...claim, refines: parent.vocab, refinement: refinement === 'child-pattern' ? null : refinement, mountedIn: holder };
-			return { ...claim, refines: parent.vocab, refinement: parent.kind !== kind && untested(claim) ? null : refinement, mountedIn: null };
+			if (holder !== kind) return { ...claim, refines: parent.vocab, refinement: refinement === 'child-pattern' ? null : refinement, mountedIn: holder, basePath: null };
+			return { ...claim, refines: parent.vocab, refinement: parent.kind !== kind && untested(claim) ? null : refinement, mountedIn: null, basePath: null };
 		}
-		return refinement === 'child-pattern' ? unrefined : { ...claim, refines: null, refinement, mountedIn: null };
+		const basePath = untested(claim) ? null : basePathOf(claim, claims, namespaces);
+		return refinement === 'child-pattern' ? { ...unrefined, basePath } : { ...claim, refines: null, refinement, mountedIn: null, basePath };
 	});
+}
+
+function basePathOf(claim: ClaimFact, claims: readonly ClaimFact[], namespaces: ReadonlySet<string>): string | null {
+	const placement = claim.within.join('/');
+	const below = (path: string, under: string): boolean => path !== under && pathHasFacts(namespaces, under, path);
+	const bases = claims.filter(
+		(base) => base !== claim && base.kind === claim.kind && base.part === undefined && base.within.join('/') === placement && untested(base) && !below(base.vocab, claim.vocab)
+	);
+	if (bases.some((base) => pathHasFacts(namespaces, base.vocab, claim.vocab))) return null;
+	const deepest = [...new Set(bases.filter((base) => !bases.some((other) => below(other.vocab, base.vocab))).map((base) => base.vocab))];
+	const [path, other] = deepest;
+	if (other !== undefined) throw new Error(`bindings: ${claim.vocab} tests ${claim.kind} outside its base paths ${path} and ${other}, and neither refines the other`);
+	return path ?? null;
 }
 
 type FieldNameOf = (owner: string, field: string) => string;

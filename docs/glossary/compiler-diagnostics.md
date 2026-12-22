@@ -1006,6 +1006,18 @@ One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.em
 
 Every `PATTERN` that carries flags, as `FlaggedPattern`s: those in the rules (with `ownerKind` and the path from the rule's root), then those in the extras (path `extras.<index>`), then those in each reserved word set (path `reserved.<set>.<index>`), the last two without an `ownerKind`. A pattern carries flags only when its RegExp had some, since `dsl/rule-patterns.ts::ruleOf` writes them as tree-sitter's `dsl.js` does and leaves the field off otherwise. `canonicalGrammar` runs it on the evaluated grammar and stamps the result as `RawGrammar.flaggedPatterns`.
 
+### `packages/codegen/src/compiler/diagnostics/list-minimum-shapes.ts::UnsupportedMinimumList`
+
+One list the low-level types cannot hold at its minimum: the kind that holds it, its path in that kind's rule, the shape (`optional` or `final-item`) and, for an optional position that holds a hidden list kind, that kind.
+
+### `packages/codegen/src/compiler/diagnostics/list-minimum-shapes.ts::unsupportedMinimumLists`
+
+The lists of a grammar's rules that need two items (a head element followed by a `repeat1` run, read by `separatedListBodyInfo`) in a shape their types do not hold: inside an optional position (an `optional`, a `repeat` or a choice with a blank arm), or as a hidden list kind an optional position holds; and repeated items followed by a required final item whose repeat is a `repeat1`. A list in a required position, whole or inline, is held, so it is not found.
+
+### `packages/codegen/src/compiler/diagnostics/list-minimum-shapes.ts::listMinimumShapeRecords`
+
+One blocking `list-minimum-unsupported` diagnostic per list `unsupportedMinimumLists` finds, naming the kind and the shape. It costs nothing at run time: the grammar is refused at generation, so no type half-holds a minimum of two. Support for a shape waits until a grammar needs it.
+
 ### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternRecords`
 
 One blocking `flagged-pattern` diagnostic per stamped `FlaggedPattern` (`RawGrammar.flaggedPatterns`), naming the rule when there is one, the path and the flags, with the path and flags in `details`. tree-sitter builds its lexer from the pattern with its flags, but the compiler's readers that build a matcher from a pattern (the word matcher, token interiors, leaf patterns, composed token text) read only its source. A flagged pattern would be read as a different token than the parser lexes, so it is refused instead. The refusal goes once every such reader honours flags; until a grammar needs a flag, none does. `evaluateRecords` raises it, and it cannot be expected away. The proposal is to write the pattern without flags.

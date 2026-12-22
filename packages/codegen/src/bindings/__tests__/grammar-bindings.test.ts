@@ -111,7 +111,7 @@ const bind = (
 		wordMatcher: compileWordMatcher(input.base.word, input.base.rules),
 		naming: { shortened: new Set<string>(), subNamespaces: new Set<string>() },
 		...input,
-		routes: { ...input.routes, claims: refineClaims(input.facts.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder)) }
+		routes: { ...input.routes, claims: refineClaims(input.facts.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder), new Set<string>()) }
 	} as GrammarBindingsInput);
 
 beforeAll(async () => {

@@ -10,6 +10,7 @@ import type {
 	LeafNs,
 	Terminal,
 	NonEmptyArray,
+	TwoOrMoreArray,
 	BooleanKeyword as BaseBooleanKeyword,
 	CountedKeyword as BaseCountedKeyword,
 	KindEnum,
@@ -36,6 +37,7 @@ import type {
 	ListOptions,
 	ListItems,
 	NonEmptyArgs,
+	TwoOrMoreArgs,
 	SupertypeSurface,
 	WithNode,
 	BoundWithNode,
@@ -51,7 +53,6 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
-
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -939,8 +940,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[65535, 'ERROR']
 ]);
 
-/** Parser display label of each kind id: the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch. */
-export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
+/** Parser display label of each kind id: the spelling of an anonymous token the reader sends without text, and the label validator bridging matches. Never use for wrapNode dispatch. */ export const KIND_DISPLAY_NAMES: ReadonlyMap<
+	number,
+	string
+> = new Map([
 	[1, 'identifier'],
 	[2, 'extern'],
 	[3, 'alias'],
@@ -1556,8 +1559,10 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[65535, 'ERROR']
 ]);
 
-/** Reverse of a separatedList kind's own separator-candidate resolution (factories.ts's emitSeparatedListFactory): the exact string each candidate resolves to, keyed by its resolved id. NOT a general anonymous-token-to-text map: entry.symbolName (tree-sitter's raw parser production name) is unreliable for that, as it can be shared across many distinct catalog kinds aliased to one token-producing rule (e.g. rust's primitive_type family), so it is deliberately not used here. Built by walking every separatedList's separatorRule with the SAME resolver (findKindEntry) the forward direction (factories.ts) already uses, guaranteeing round-trip correctness by construction. Absent for kinds that never appear as a separator candidate. */
-export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([]);
+/** Reverse of a separatedList kind's own separator-candidate resolution (factories.ts's emitSeparatedListFactory): the exact string each candidate resolves to, keyed by its resolved id. NOT a general anonymous-token-to-text map: entry.symbolName (tree-sitter's raw parser production name) is unreliable for that, as it can be shared across many distinct catalog kinds aliased to one token-producing rule (e.g. rust's primitive_type family), so it is deliberately not used here. Built by walking every separatedList's separatorRule with the SAME resolver (findKindEntry) the forward direction (factories.ts) already uses, guaranteeing round-trip correctness by construction. Absent for kinds that never appear as a separator candidate. */ export const KIND_LITERAL_TEXT: ReadonlyMap<
+	number,
+	string
+> = new Map([]);
 
 export function kindIdFromName(kindName: string): TSKindId {
 	switch (kindName) {
@@ -3211,6 +3216,7 @@ export type WhitespaceKindId =
 	| TSKindId.Newline
 	| TSKindId.Blankline
 	| TSKindId.DoubleBlankline;
+
 export type LayoutKindId =
 	| TSKindId.Tight
 	| TSKindId.Space
@@ -8126,7 +8132,7 @@ export interface ScopedType {
 
 export interface TupleType {
 	readonly $type: TSKindId.TupleType;
-	readonly _tuple_element: NonEmptyArray<TupleElement>;
+	readonly _tuple_element: TwoOrMoreArray<TupleElement>;
 	readonly __slotNames__?: {
 		readonly _tuple_element: 'tupleElements';
 	};
@@ -8134,9 +8140,9 @@ export interface TupleType {
 		readonly tupleElements: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly tupleElements: SlotHint<NonEmptyArray<T.TupleElement>, false, true>;
+		readonly tupleElements: SlotHint<TwoOrMoreArray<T.TupleElement>, false, true>;
 	};
-	readonly tupleElements: () => NonEmptyArray<TupleElement>;
+	readonly tupleElements: () => TwoOrMoreArray<TupleElement>;
 }
 
 export interface TupleElement {
@@ -12850,7 +12856,7 @@ export interface RangeExpression {
 
 export interface TupleExpression {
 	readonly $type: TSKindId.TupleExpression;
-	readonly _argument: NonEmptyArray<Argument>;
+	readonly _argument: TwoOrMoreArray<Argument>;
 	readonly __slotNames__?: {
 		readonly _argument: 'arguments';
 	};
@@ -12858,9 +12864,9 @@ export interface TupleExpression {
 		readonly arguments: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly arguments: SlotHint<NonEmptyArray<T.Argument>, false, true>;
+		readonly arguments: SlotHint<TwoOrMoreArray<T.Argument>, false, true>;
 	};
-	readonly arguments: () => NonEmptyArray<Argument>;
+	readonly arguments: () => TwoOrMoreArray<Argument>;
 }
 
 export interface CharacterLiteral {
@@ -14928,7 +14934,7 @@ export interface SwitchStatementTuple {
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
-		readonly value: NonEmptyArray<Argument>;
+		readonly value: TwoOrMoreArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
 	readonly __wrapperHints__?: {
@@ -14936,7 +14942,7 @@ export interface SwitchStatementTuple {
 		readonly body: SwitchBody;
 	};
 	readonly __looseHints__?: {
-		readonly value: NonEmptyArray<Argument>;
+		readonly value: TwoOrMoreArray<Argument>;
 		readonly body: readonly SwitchSection[];
 	};
 	readonly __shadowedTexts__?: {
@@ -14951,7 +14957,7 @@ export interface SwitchStatementTuple {
 			readonly body: ListSlotHint<T.SwitchBody.BuildArgs>;
 		};
 	};
-	readonly value: () => NonEmptyArray<Argument>;
+	readonly value: () => TwoOrMoreArray<Argument>;
 	readonly body: () => readonly SwitchSection[];
 }
 
@@ -16006,9 +16012,9 @@ type _W7 =
 	| 'Stdcall'
 	| 'Thiscall'
 	| 'Fastcall';
-
 // Leaf node types
 export type AttributeTargetSpecifier = Terminal<TSKindId.AttributeTargetSpecifier, string>;
+
 export type Modifier =
 	| TSKindId.AbstractKeyword
 	| TSKindId.AsyncKeyword
@@ -16030,8 +16036,11 @@ export type Modifier =
 	| TSKindId.UnsafeKeyword
 	| TSKindId.VirtualKeyword
 	| TSKindId.VolatileKeyword;
+
 export type ConstructorConstraint = TSKindId.ConstructorConstraint;
+
 export type ImplicitType = TSKindId.ImplicitType;
+
 export type PredefinedType =
 	| TSKindId.BoolKeyword
 	| TSKindId.ByteKeyword
@@ -16051,54 +16060,103 @@ export type PredefinedType =
 	| TSKindId.NintKeyword
 	| TSKindId.NuintKeyword
 	| TSKindId.VoidKeyword;
+
 export type BreakStatement = TSKindId.BreakStatement;
+
 export type ContinueStatement = TSKindId.ContinueStatement;
+
 export type EmptyStatement = TSKindId.EmptyStatement;
+
 export type Discard = TSKindId.Discard;
+
 export type InterpolationFormatClause = Terminal<TSKindId.InterpolationFormatClause, string>;
+
 export type NullLiteral = TSKindId.NullLiteral;
+
 export type CharacterLiteralContent = Terminal<TSKindId.CharacterLiteralContent, string>;
+
 export type StringLiteralContent = Terminal<TSKindId.StringLiteralContent, string>;
+
 export type StringLiteralEncoding = Terminal<TSKindId.StringLiteralEncoding, string>;
+
 export type RawStringLiteralText = Terminal<TSKindId.RawStringLiteralText, string>;
+
 export type BooleanLiteral = TSKindId.TrueKeyword | TSKindId.FalseKeyword;
+
 export type Identifier = Terminal<TSKindId.Identifier, string>;
+
 export type PreprocIfText2 = Terminal<TSKindId.PreprocIfText2, string>;
+
 export type PreprocArg = Terminal<TSKindId.PreprocArg, string>;
+
 export type IntegerLiteralArm1 = Terminal<TSKindId.IntegerLiteralArm1, string>;
+
 export type IntegerLiteralArm2 = Terminal<TSKindId.IntegerLiteralArm2, string>;
+
 export type IntegerLiteralArm3 = Terminal<TSKindId.IntegerLiteralArm3, string>;
+
 export type EscapeSequenceArm1 = Terminal<TSKindId.EscapeSequenceArm1, string>;
+
 export type EscapeSequenceArm2 = Terminal<TSKindId.EscapeSequenceArm2, string>;
+
 export type EscapeSequenceArm3 = Terminal<TSKindId.EscapeSequenceArm3, string>;
+
 export type EscapeSequenceArm4 = Terminal<TSKindId.EscapeSequenceArm4, string>;
+
 export type RefReadonly = TSKindId.RefReadonly;
+
 export type TypeParameterConstraintClass = Terminal<TSKindId.TypeParameterConstraintClass, string>;
+
 export type TypeParameterConstraintStruct = TSKindId.TypeParameterConstraintStruct;
+
 export type TypeParameterConstraintNotnull = TSKindId.TypeParameterConstraintNotnull;
+
 export type TypeParameterConstraintUnmanaged = TSKindId.TypeParameterConstraintUnmanaged;
+
 export type DeclarationListBodyWithoutBody = TSKindId.DeclarationListBodyWithoutBody;
+
 export type OptionalSemi = TSKindId.OptionalSemi;
+
 export type InterpolationRegularStart = Terminal<TSKindId.InterpolationRegularStart, string>;
+
 export type InterpolationVerbatimStart = Terminal<TSKindId.InterpolationVerbatimStart, string>;
+
 export type InterpolationRawStart = Terminal<TSKindId.InterpolationRawStart, string>;
+
 export type InterpolationStartQuote = Terminal<TSKindId.InterpolationStartQuote, string>;
+
 export type InterpolationEndQuote = Terminal<TSKindId.InterpolationEndQuote, string>;
+
 export type InterpolationOpenBrace = Terminal<TSKindId.InterpolationOpenBrace, string>;
+
 export type InterpolationCloseBrace = Terminal<TSKindId.InterpolationCloseBrace, string>;
+
 export type StringContent = Terminal<TSKindId.StringContent, string>;
+
 export type RawStringStart = Terminal<TSKindId.RawStringStart, string>;
+
 export type RawStringEnd = Terminal<TSKindId.RawStringEnd, string>;
+
 export type RawStringContent = Terminal<TSKindId.RawStringContent, string>;
+
 export type Tight = TSKindId.Tight;
+
 export type Space = TSKindId.Space;
+
 export type Tab = TSKindId.Tab;
+
 export type Newline = TSKindId.Newline;
+
 export type Blankline = TSKindId.Blankline;
+
 export type DoubleBlankline = TSKindId.DoubleBlankline;
+
 export type Indent = TSKindId.Indent;
+
 export type Dedent = TSKindId.Dedent;
+
 export type ThisKeyword = TSKindId.ThisKeyword;
+
 export type BaseKeyword = TSKindId.BaseKeyword;
 
 // Supertype unions
@@ -16410,7 +16468,6 @@ export namespace Layout {
 }
 
 // Token type aliases (only tokens referenced in field/child unions)
-
 export type CsharpNode = NodeOfNamespaces<NamespaceMap>;
 
 export interface OptionsHintMap {
@@ -20140,6 +20197,7 @@ export interface CompilationUnitNs extends NodeNs<
 	readonly BuildArgs: CompilationUnit.BuildArgs;
 	readonly LooseArgs: CompilationUnit.LooseArgs;
 }
+
 export interface GlobalStatementNs extends NodeNs<
 	GlobalStatement,
 	LeafScalarMap,
@@ -20154,6 +20212,7 @@ export interface GlobalStatementNs extends NodeNs<
 	readonly BuildArgs: GlobalStatement.BuildArgs;
 	readonly LooseArgs: GlobalStatement.LooseArgs;
 }
+
 export interface ExternAliasDirectiveNs extends NodeNs<
 	ExternAliasDirective,
 	LeafScalarMap,
@@ -20168,6 +20227,7 @@ export interface ExternAliasDirectiveNs extends NodeNs<
 	readonly BuildArgs: ExternAliasDirective.BuildArgs;
 	readonly LooseArgs: ExternAliasDirective.LooseArgs;
 }
+
 export interface UsingDirectiveNs extends NodeNs<
 	UsingDirective,
 	LeafScalarMap,
@@ -20182,6 +20242,7 @@ export interface UsingDirectiveNs extends NodeNs<
 	readonly BuildArgs: UsingDirective.BuildArgs;
 	readonly LooseArgs: UsingDirective.LooseArgs;
 }
+
 export interface GlobalAttributeNs extends NodeNs<
 	GlobalAttribute,
 	LeafScalarMap,
@@ -20196,6 +20257,7 @@ export interface GlobalAttributeNs extends NodeNs<
 	readonly BuildArgs: GlobalAttribute.BuildArgs;
 	readonly LooseArgs: GlobalAttribute.LooseArgs;
 }
+
 export interface AttributeNs extends NodeNs<
 	Attribute,
 	LeafScalarMap,
@@ -20210,6 +20272,7 @@ export interface AttributeNs extends NodeNs<
 	readonly BuildArgs: Attribute.BuildArgs;
 	readonly LooseArgs: Attribute.LooseArgs;
 }
+
 export interface AttributeArgumentListNs extends NodeNs<
 	AttributeArgumentList,
 	LeafScalarMap,
@@ -20224,6 +20287,7 @@ export interface AttributeArgumentListNs extends NodeNs<
 	readonly BuildArgs: AttributeArgumentList.BuildArgs;
 	readonly LooseArgs: AttributeArgumentList.LooseArgs;
 }
+
 export interface AttributeArgumentNs extends NodeNs<
 	AttributeArgument,
 	LeafScalarMap,
@@ -20238,6 +20302,7 @@ export interface AttributeArgumentNs extends NodeNs<
 	readonly BuildArgs: AttributeArgument.BuildArgs;
 	readonly LooseArgs: AttributeArgument.LooseArgs;
 }
+
 export interface AttributeListNs extends NodeNs<
 	AttributeList,
 	LeafScalarMap,
@@ -20252,6 +20317,7 @@ export interface AttributeListNs extends NodeNs<
 	readonly BuildArgs: AttributeList.BuildArgs;
 	readonly LooseArgs: AttributeList.LooseArgs;
 }
+
 export interface NamespaceDeclarationNs extends NodeNs<
 	NamespaceDeclaration,
 	LeafScalarMap,
@@ -20266,6 +20332,7 @@ export interface NamespaceDeclarationNs extends NodeNs<
 	readonly BuildArgs: NamespaceDeclaration.BuildArgs;
 	readonly LooseArgs: NamespaceDeclaration.LooseArgs;
 }
+
 export interface FileScopedNamespaceDeclarationNs extends NodeNs<
 	FileScopedNamespaceDeclaration,
 	LeafScalarMap,
@@ -20280,6 +20347,7 @@ export interface FileScopedNamespaceDeclarationNs extends NodeNs<
 	readonly BuildArgs: FileScopedNamespaceDeclaration.BuildArgs;
 	readonly LooseArgs: FileScopedNamespaceDeclaration.LooseArgs;
 }
+
 export interface ClassDeclarationNs extends NodeNs<
 	ClassDeclaration,
 	LeafScalarMap,
@@ -20294,6 +20362,7 @@ export interface ClassDeclarationNs extends NodeNs<
 	readonly BuildArgs: ClassDeclaration.BuildArgs;
 	readonly LooseArgs: ClassDeclaration.LooseArgs;
 }
+
 export interface StructDeclarationNs extends NodeNs<
 	StructDeclaration,
 	LeafScalarMap,
@@ -20308,6 +20377,7 @@ export interface StructDeclarationNs extends NodeNs<
 	readonly BuildArgs: StructDeclaration.BuildArgs;
 	readonly LooseArgs: StructDeclaration.LooseArgs;
 }
+
 export interface EnumMemberDeclarationListNs extends NodeNs<
 	EnumMemberDeclarationList,
 	LeafScalarMap,
@@ -20322,6 +20392,7 @@ export interface EnumMemberDeclarationListNs extends NodeNs<
 	readonly BuildArgs: EnumMemberDeclarationList.BuildArgs;
 	readonly LooseArgs: EnumMemberDeclarationList.LooseArgs;
 }
+
 export interface EnumMemberDeclarationNs extends NodeNs<
 	EnumMemberDeclaration,
 	LeafScalarMap,
@@ -20336,6 +20407,7 @@ export interface EnumMemberDeclarationNs extends NodeNs<
 	readonly BuildArgs: EnumMemberDeclaration.BuildArgs;
 	readonly LooseArgs: EnumMemberDeclaration.LooseArgs;
 }
+
 export interface InterfaceDeclarationNs extends NodeNs<
 	InterfaceDeclaration,
 	LeafScalarMap,
@@ -20350,6 +20422,7 @@ export interface InterfaceDeclarationNs extends NodeNs<
 	readonly BuildArgs: InterfaceDeclaration.BuildArgs;
 	readonly LooseArgs: InterfaceDeclaration.LooseArgs;
 }
+
 export interface DelegateDeclarationNs extends NodeNs<
 	DelegateDeclaration,
 	LeafScalarMap,
@@ -20364,6 +20437,7 @@ export interface DelegateDeclarationNs extends NodeNs<
 	readonly BuildArgs: DelegateDeclaration.BuildArgs;
 	readonly LooseArgs: DelegateDeclaration.LooseArgs;
 }
+
 export interface RecordDeclarationNs extends NodeNs<
 	RecordDeclaration,
 	LeafScalarMap,
@@ -20378,6 +20452,7 @@ export interface RecordDeclarationNs extends NodeNs<
 	readonly BuildArgs: RecordDeclaration.BuildArgs;
 	readonly LooseArgs: RecordDeclaration.LooseArgs;
 }
+
 export interface PrimaryConstructorBaseTypeNs extends NodeNs<
 	PrimaryConstructorBaseType,
 	LeafScalarMap,
@@ -20392,6 +20467,7 @@ export interface PrimaryConstructorBaseTypeNs extends NodeNs<
 	readonly BuildArgs: PrimaryConstructorBaseType.BuildArgs;
 	readonly LooseArgs: PrimaryConstructorBaseType.LooseArgs;
 }
+
 export interface TypeParameterListNs extends NodeNs<
 	TypeParameterList,
 	LeafScalarMap,
@@ -20406,6 +20482,7 @@ export interface TypeParameterListNs extends NodeNs<
 	readonly BuildArgs: TypeParameterList.BuildArgs;
 	readonly LooseArgs: TypeParameterList.LooseArgs;
 }
+
 export interface TypeParameterNs extends NodeNs<
 	TypeParameter,
 	LeafScalarMap,
@@ -20420,6 +20497,7 @@ export interface TypeParameterNs extends NodeNs<
 	readonly BuildArgs: TypeParameter.BuildArgs;
 	readonly LooseArgs: TypeParameter.LooseArgs;
 }
+
 export interface BaseListNs extends NodeNs<
 	BaseList,
 	LeafScalarMap,
@@ -20434,6 +20512,7 @@ export interface BaseListNs extends NodeNs<
 	readonly BuildArgs: BaseList.BuildArgs;
 	readonly LooseArgs: BaseList.LooseArgs;
 }
+
 export interface TypeParameterConstraintsClauseNs extends NodeNs<
 	TypeParameterConstraintsClause,
 	LeafScalarMap,
@@ -20448,6 +20527,7 @@ export interface TypeParameterConstraintsClauseNs extends NodeNs<
 	readonly BuildArgs: TypeParameterConstraintsClause.BuildArgs;
 	readonly LooseArgs: TypeParameterConstraintsClause.LooseArgs;
 }
+
 export interface OperatorDeclarationNs extends NodeNs<
 	OperatorDeclaration,
 	LeafScalarMap,
@@ -20462,6 +20542,7 @@ export interface OperatorDeclarationNs extends NodeNs<
 	readonly BuildArgs: OperatorDeclaration.BuildArgs;
 	readonly LooseArgs: OperatorDeclaration.LooseArgs;
 }
+
 export interface ConversionOperatorDeclarationNs extends NodeNs<
 	ConversionOperatorDeclaration,
 	LeafScalarMap,
@@ -20476,6 +20557,7 @@ export interface ConversionOperatorDeclarationNs extends NodeNs<
 	readonly BuildArgs: ConversionOperatorDeclaration.BuildArgs;
 	readonly LooseArgs: ConversionOperatorDeclaration.LooseArgs;
 }
+
 export interface DeclarationListNs extends NodeNs<
 	DeclarationList,
 	LeafScalarMap,
@@ -20490,6 +20572,7 @@ export interface DeclarationListNs extends NodeNs<
 	readonly BuildArgs: DeclarationList.BuildArgs;
 	readonly LooseArgs: DeclarationList.LooseArgs;
 }
+
 export interface FieldDeclarationNs extends NodeNs<
 	FieldDeclaration,
 	LeafScalarMap,
@@ -20504,6 +20587,7 @@ export interface FieldDeclarationNs extends NodeNs<
 	readonly BuildArgs: FieldDeclaration.BuildArgs;
 	readonly LooseArgs: FieldDeclaration.LooseArgs;
 }
+
 export interface ConstructorDeclarationNs extends NodeNs<
 	ConstructorDeclaration,
 	LeafScalarMap,
@@ -20518,6 +20602,7 @@ export interface ConstructorDeclarationNs extends NodeNs<
 	readonly BuildArgs: ConstructorDeclaration.BuildArgs;
 	readonly LooseArgs: ConstructorDeclaration.LooseArgs;
 }
+
 export interface DestructorDeclarationNs extends NodeNs<
 	DestructorDeclaration,
 	LeafScalarMap,
@@ -20532,6 +20617,7 @@ export interface DestructorDeclarationNs extends NodeNs<
 	readonly BuildArgs: DestructorDeclaration.BuildArgs;
 	readonly LooseArgs: DestructorDeclaration.LooseArgs;
 }
+
 export interface MethodDeclarationNs extends NodeNs<
 	MethodDeclaration,
 	LeafScalarMap,
@@ -20546,6 +20632,7 @@ export interface MethodDeclarationNs extends NodeNs<
 	readonly BuildArgs: MethodDeclaration.BuildArgs;
 	readonly LooseArgs: MethodDeclaration.LooseArgs;
 }
+
 export interface EventDeclarationNs extends NodeNs<
 	EventDeclaration,
 	LeafScalarMap,
@@ -20560,6 +20647,7 @@ export interface EventDeclarationNs extends NodeNs<
 	readonly BuildArgs: EventDeclaration.BuildArgs;
 	readonly LooseArgs: EventDeclaration.LooseArgs;
 }
+
 export interface EventFieldDeclarationNs extends NodeNs<
 	EventFieldDeclaration,
 	LeafScalarMap,
@@ -20574,6 +20662,7 @@ export interface EventFieldDeclarationNs extends NodeNs<
 	readonly BuildArgs: EventFieldDeclaration.BuildArgs;
 	readonly LooseArgs: EventFieldDeclaration.LooseArgs;
 }
+
 export interface AccessorListNs extends NodeNs<
 	AccessorList,
 	LeafScalarMap,
@@ -20588,6 +20677,7 @@ export interface AccessorListNs extends NodeNs<
 	readonly BuildArgs: AccessorList.BuildArgs;
 	readonly LooseArgs: AccessorList.LooseArgs;
 }
+
 export interface AccessorDeclarationNs extends NodeNs<
 	AccessorDeclaration,
 	LeafScalarMap,
@@ -20602,6 +20692,7 @@ export interface AccessorDeclarationNs extends NodeNs<
 	readonly BuildArgs: AccessorDeclaration.BuildArgs;
 	readonly LooseArgs: AccessorDeclaration.LooseArgs;
 }
+
 export interface IndexerDeclarationNs extends NodeNs<
 	IndexerDeclaration,
 	LeafScalarMap,
@@ -20616,6 +20707,7 @@ export interface IndexerDeclarationNs extends NodeNs<
 	readonly BuildArgs: IndexerDeclaration.BuildArgs;
 	readonly LooseArgs: IndexerDeclaration.LooseArgs;
 }
+
 export interface BracketedParameterListNs extends NodeNs<
 	BracketedParameterList,
 	LeafScalarMap,
@@ -20630,6 +20722,7 @@ export interface BracketedParameterListNs extends NodeNs<
 	readonly BuildArgs: BracketedParameterList.BuildArgs;
 	readonly LooseArgs: BracketedParameterList.LooseArgs;
 }
+
 export interface PropertyDeclarationNs extends NodeNs<
 	PropertyDeclaration,
 	LeafScalarMap,
@@ -20644,6 +20737,7 @@ export interface PropertyDeclarationNs extends NodeNs<
 	readonly BuildArgs: PropertyDeclaration.BuildArgs;
 	readonly LooseArgs: PropertyDeclaration.LooseArgs;
 }
+
 export interface ExplicitInterfaceSpecifierNs extends NodeNs<
 	ExplicitInterfaceSpecifier,
 	LeafScalarMap,
@@ -20658,6 +20752,7 @@ export interface ExplicitInterfaceSpecifierNs extends NodeNs<
 	readonly BuildArgs: ExplicitInterfaceSpecifier.BuildArgs;
 	readonly LooseArgs: ExplicitInterfaceSpecifier.LooseArgs;
 }
+
 export interface ParameterListNs extends NodeNs<
 	ParameterList,
 	LeafScalarMap,
@@ -20672,6 +20767,7 @@ export interface ParameterListNs extends NodeNs<
 	readonly BuildArgs: ParameterList.BuildArgs;
 	readonly LooseArgs: ParameterList.LooseArgs;
 }
+
 export interface ParameterNs extends NodeNs<
 	Parameter,
 	LeafScalarMap,
@@ -20686,6 +20782,7 @@ export interface ParameterNs extends NodeNs<
 	readonly BuildArgs: Parameter.BuildArgs;
 	readonly LooseArgs: Parameter.LooseArgs;
 }
+
 export interface ParameterArrayNs extends NodeNs<
 	ParameterArray,
 	LeafScalarMap,
@@ -20700,6 +20797,7 @@ export interface ParameterArrayNs extends NodeNs<
 	readonly BuildArgs: ParameterArray.BuildArgs;
 	readonly LooseArgs: ParameterArray.LooseArgs;
 }
+
 export interface ConstructorInitializerNs extends NodeNs<
 	ConstructorInitializer,
 	LeafScalarMap,
@@ -20714,6 +20812,7 @@ export interface ConstructorInitializerNs extends NodeNs<
 	readonly BuildArgs: ConstructorInitializer.BuildArgs;
 	readonly LooseArgs: ConstructorInitializer.LooseArgs;
 }
+
 export interface ArgumentListNs extends NodeNs<
 	ArgumentList,
 	LeafScalarMap,
@@ -20728,6 +20827,7 @@ export interface ArgumentListNs extends NodeNs<
 	readonly BuildArgs: ArgumentList.BuildArgs;
 	readonly LooseArgs: ArgumentList.LooseArgs;
 }
+
 export interface TuplePatternNs extends NodeNs<
 	TuplePattern,
 	LeafScalarMap,
@@ -20742,6 +20842,7 @@ export interface TuplePatternNs extends NodeNs<
 	readonly BuildArgs: TuplePattern.BuildArgs;
 	readonly LooseArgs: TuplePattern.LooseArgs;
 }
+
 export interface ArgumentNs extends NodeNs<
 	Argument,
 	LeafScalarMap,
@@ -20756,6 +20857,7 @@ export interface ArgumentNs extends NodeNs<
 	readonly BuildArgs: Argument.BuildArgs;
 	readonly LooseArgs: Argument.LooseArgs;
 }
+
 export interface BlockNs extends NodeNs<
 	Block,
 	LeafScalarMap,
@@ -20770,6 +20872,7 @@ export interface BlockNs extends NodeNs<
 	readonly BuildArgs: Block.BuildArgs;
 	readonly LooseArgs: Block.LooseArgs;
 }
+
 export interface ArrowExpressionClauseNs extends NodeNs<
 	ArrowExpressionClause,
 	LeafScalarMap,
@@ -20784,6 +20887,7 @@ export interface ArrowExpressionClauseNs extends NodeNs<
 	readonly BuildArgs: ArrowExpressionClause.BuildArgs;
 	readonly LooseArgs: ArrowExpressionClause.LooseArgs;
 }
+
 export interface VariableDeclarationNs extends NodeNs<
 	VariableDeclaration,
 	LeafScalarMap,
@@ -20798,6 +20902,7 @@ export interface VariableDeclarationNs extends NodeNs<
 	readonly BuildArgs: VariableDeclaration.BuildArgs;
 	readonly LooseArgs: VariableDeclaration.LooseArgs;
 }
+
 export interface UsingVariableDeclarationNs extends NodeNs<
 	UsingVariableDeclaration,
 	LeafScalarMap,
@@ -20812,6 +20917,7 @@ export interface UsingVariableDeclarationNs extends NodeNs<
 	readonly BuildArgs: UsingVariableDeclaration.BuildArgs;
 	readonly LooseArgs: UsingVariableDeclaration.LooseArgs;
 }
+
 export interface VariableDeclaratorNs extends NodeNs<
 	VariableDeclarator,
 	LeafScalarMap,
@@ -20826,6 +20932,7 @@ export interface VariableDeclaratorNs extends NodeNs<
 	readonly BuildArgs: VariableDeclarator.BuildArgs;
 	readonly LooseArgs: VariableDeclarator.LooseArgs;
 }
+
 export interface UsingVariableDeclaratorNs extends NodeNs<
 	UsingVariableDeclarator,
 	LeafScalarMap,
@@ -20840,6 +20947,7 @@ export interface UsingVariableDeclaratorNs extends NodeNs<
 	readonly BuildArgs: UsingVariableDeclarator.BuildArgs;
 	readonly LooseArgs: UsingVariableDeclarator.LooseArgs;
 }
+
 export interface BracketedArgumentListNs extends NodeNs<
 	BracketedArgumentList,
 	LeafScalarMap,
@@ -20854,6 +20962,7 @@ export interface BracketedArgumentListNs extends NodeNs<
 	readonly BuildArgs: BracketedArgumentList.BuildArgs;
 	readonly LooseArgs: BracketedArgumentList.LooseArgs;
 }
+
 export interface AliasQualifiedNameNs extends NodeNs<
 	AliasQualifiedName,
 	LeafScalarMap,
@@ -20868,6 +20977,7 @@ export interface AliasQualifiedNameNs extends NodeNs<
 	readonly BuildArgs: AliasQualifiedName.BuildArgs;
 	readonly LooseArgs: AliasQualifiedName.LooseArgs;
 }
+
 export interface QualifiedNameNs extends NodeNs<
 	QualifiedName,
 	LeafScalarMap,
@@ -20882,6 +20992,7 @@ export interface QualifiedNameNs extends NodeNs<
 	readonly BuildArgs: QualifiedName.BuildArgs;
 	readonly LooseArgs: QualifiedName.LooseArgs;
 }
+
 export interface GenericNameNs extends NodeNs<
 	GenericName,
 	LeafScalarMap,
@@ -20896,6 +21007,7 @@ export interface GenericNameNs extends NodeNs<
 	readonly BuildArgs: GenericName.BuildArgs;
 	readonly LooseArgs: GenericName.LooseArgs;
 }
+
 export interface ArrayTypeNs extends NodeNs<
 	ArrayType,
 	LeafScalarMap,
@@ -20910,6 +21022,7 @@ export interface ArrayTypeNs extends NodeNs<
 	readonly BuildArgs: ArrayType.BuildArgs;
 	readonly LooseArgs: ArrayType.LooseArgs;
 }
+
 export interface ArrayRankSpecifierNs extends NodeNs<
 	ArrayRankSpecifier,
 	LeafScalarMap,
@@ -20924,6 +21037,7 @@ export interface ArrayRankSpecifierNs extends NodeNs<
 	readonly BuildArgs: ArrayRankSpecifier.BuildArgs;
 	readonly LooseArgs: ArrayRankSpecifier.LooseArgs;
 }
+
 export interface NullableTypeNs extends NodeNs<
 	NullableType,
 	LeafScalarMap,
@@ -20938,6 +21052,7 @@ export interface NullableTypeNs extends NodeNs<
 	readonly BuildArgs: NullableType.BuildArgs;
 	readonly LooseArgs: NullableType.LooseArgs;
 }
+
 export interface PointerTypeNs extends NodeNs<
 	PointerType,
 	LeafScalarMap,
@@ -20952,6 +21067,7 @@ export interface PointerTypeNs extends NodeNs<
 	readonly BuildArgs: PointerType.BuildArgs;
 	readonly LooseArgs: PointerType.LooseArgs;
 }
+
 export interface FunctionPointerTypeNs extends NodeNs<
 	FunctionPointerType,
 	LeafScalarMap,
@@ -20966,6 +21082,7 @@ export interface FunctionPointerTypeNs extends NodeNs<
 	readonly BuildArgs: FunctionPointerType.BuildArgs;
 	readonly LooseArgs: FunctionPointerType.LooseArgs;
 }
+
 export interface CallingConventionNs extends NodeNs<
 	CallingConvention,
 	LeafScalarMap,
@@ -20980,6 +21097,7 @@ export interface CallingConventionNs extends NodeNs<
 	readonly BuildArgs: CallingConvention.BuildArgs;
 	readonly LooseArgs: CallingConvention.LooseArgs;
 }
+
 export interface FunctionPointerParameterNs extends NodeNs<
 	FunctionPointerParameter,
 	LeafScalarMap,
@@ -20994,6 +21112,7 @@ export interface FunctionPointerParameterNs extends NodeNs<
 	readonly BuildArgs: FunctionPointerParameter.BuildArgs;
 	readonly LooseArgs: FunctionPointerParameter.LooseArgs;
 }
+
 export interface RefTypeNs extends NodeNs<
 	RefType,
 	LeafScalarMap,
@@ -21008,6 +21127,7 @@ export interface RefTypeNs extends NodeNs<
 	readonly BuildArgs: RefType.BuildArgs;
 	readonly LooseArgs: RefType.LooseArgs;
 }
+
 export interface ScopedTypeNs extends NodeNs<
 	ScopedType,
 	LeafScalarMap,
@@ -21022,6 +21142,7 @@ export interface ScopedTypeNs extends NodeNs<
 	readonly BuildArgs: ScopedType.BuildArgs;
 	readonly LooseArgs: ScopedType.LooseArgs;
 }
+
 export interface TupleTypeNs extends NodeNs<
 	TupleType,
 	LeafScalarMap,
@@ -21036,6 +21157,7 @@ export interface TupleTypeNs extends NodeNs<
 	readonly BuildArgs: TupleType.BuildArgs;
 	readonly LooseArgs: TupleType.LooseArgs;
 }
+
 export interface TupleElementNs extends NodeNs<
 	TupleElement,
 	LeafScalarMap,
@@ -21050,6 +21172,7 @@ export interface TupleElementNs extends NodeNs<
 	readonly BuildArgs: TupleElement.BuildArgs;
 	readonly LooseArgs: TupleElement.LooseArgs;
 }
+
 export interface CheckedStatementNs extends NodeNs<
 	CheckedStatement,
 	LeafScalarMap,
@@ -21064,6 +21187,7 @@ export interface CheckedStatementNs extends NodeNs<
 	readonly BuildArgs: CheckedStatement.BuildArgs;
 	readonly LooseArgs: CheckedStatement.LooseArgs;
 }
+
 export interface DoStatementNs extends NodeNs<
 	DoStatement,
 	LeafScalarMap,
@@ -21078,6 +21202,7 @@ export interface DoStatementNs extends NodeNs<
 	readonly BuildArgs: DoStatement.BuildArgs;
 	readonly LooseArgs: DoStatement.LooseArgs;
 }
+
 export interface ExpressionStatementNs extends NodeNs<
 	ExpressionStatement,
 	LeafScalarMap,
@@ -21092,6 +21217,7 @@ export interface ExpressionStatementNs extends NodeNs<
 	readonly BuildArgs: ExpressionStatement.BuildArgs;
 	readonly LooseArgs: ExpressionStatement.LooseArgs;
 }
+
 export interface FixedStatementNs extends NodeNs<
 	FixedStatement,
 	LeafScalarMap,
@@ -21106,6 +21232,7 @@ export interface FixedStatementNs extends NodeNs<
 	readonly BuildArgs: FixedStatement.BuildArgs;
 	readonly LooseArgs: FixedStatement.LooseArgs;
 }
+
 export interface ForStatementNs extends NodeNs<
 	ForStatement,
 	LeafScalarMap,
@@ -21120,6 +21247,7 @@ export interface ForStatementNs extends NodeNs<
 	readonly BuildArgs: ForStatement.BuildArgs;
 	readonly LooseArgs: ForStatement.LooseArgs;
 }
+
 export interface ReturnStatementNs extends NodeNs<
 	ReturnStatement,
 	LeafScalarMap,
@@ -21134,6 +21262,7 @@ export interface ReturnStatementNs extends NodeNs<
 	readonly BuildArgs: ReturnStatement.BuildArgs;
 	readonly LooseArgs: ReturnStatement.LooseArgs;
 }
+
 export interface LockStatementNs extends NodeNs<
 	LockStatement,
 	LeafScalarMap,
@@ -21148,6 +21277,7 @@ export interface LockStatementNs extends NodeNs<
 	readonly BuildArgs: LockStatement.BuildArgs;
 	readonly LooseArgs: LockStatement.LooseArgs;
 }
+
 export interface YieldStatementNs extends NodeNs<
 	YieldStatement,
 	LeafScalarMap,
@@ -21162,6 +21292,7 @@ export interface YieldStatementNs extends NodeNs<
 	readonly BuildArgs: YieldStatement.BuildArgs;
 	readonly LooseArgs: YieldStatement.LooseArgs;
 }
+
 export interface SwitchBodyNs extends NodeNs<
 	SwitchBody,
 	LeafScalarMap,
@@ -21176,6 +21307,7 @@ export interface SwitchBodyNs extends NodeNs<
 	readonly BuildArgs: SwitchBody.BuildArgs;
 	readonly LooseArgs: SwitchBody.LooseArgs;
 }
+
 export interface SwitchSectionNs extends NodeNs<
 	SwitchSection,
 	LeafScalarMap,
@@ -21190,6 +21322,7 @@ export interface SwitchSectionNs extends NodeNs<
 	readonly BuildArgs: SwitchSection.BuildArgs;
 	readonly LooseArgs: SwitchSection.LooseArgs;
 }
+
 export interface ThrowStatementNs extends NodeNs<
 	ThrowStatement,
 	LeafScalarMap,
@@ -21204,6 +21337,7 @@ export interface ThrowStatementNs extends NodeNs<
 	readonly BuildArgs: ThrowStatement.BuildArgs;
 	readonly LooseArgs: ThrowStatement.LooseArgs;
 }
+
 export interface TryStatementNs extends NodeNs<
 	TryStatement,
 	LeafScalarMap,
@@ -21218,6 +21352,7 @@ export interface TryStatementNs extends NodeNs<
 	readonly BuildArgs: TryStatement.BuildArgs;
 	readonly LooseArgs: TryStatement.LooseArgs;
 }
+
 export interface CatchClauseNs extends NodeNs<
 	CatchClause,
 	LeafScalarMap,
@@ -21232,6 +21367,7 @@ export interface CatchClauseNs extends NodeNs<
 	readonly BuildArgs: CatchClause.BuildArgs;
 	readonly LooseArgs: CatchClause.LooseArgs;
 }
+
 export interface CatchDeclarationNs extends NodeNs<
 	CatchDeclaration,
 	LeafScalarMap,
@@ -21246,6 +21382,7 @@ export interface CatchDeclarationNs extends NodeNs<
 	readonly BuildArgs: CatchDeclaration.BuildArgs;
 	readonly LooseArgs: CatchDeclaration.LooseArgs;
 }
+
 export interface CatchFilterClauseNs extends NodeNs<
 	CatchFilterClause,
 	LeafScalarMap,
@@ -21260,6 +21397,7 @@ export interface CatchFilterClauseNs extends NodeNs<
 	readonly BuildArgs: CatchFilterClause.BuildArgs;
 	readonly LooseArgs: CatchFilterClause.LooseArgs;
 }
+
 export interface FinallyClauseNs extends NodeNs<
 	FinallyClause,
 	LeafScalarMap,
@@ -21274,6 +21412,7 @@ export interface FinallyClauseNs extends NodeNs<
 	readonly BuildArgs: FinallyClause.BuildArgs;
 	readonly LooseArgs: FinallyClause.LooseArgs;
 }
+
 export interface UnsafeStatementNs extends NodeNs<
 	UnsafeStatement,
 	LeafScalarMap,
@@ -21288,6 +21427,7 @@ export interface UnsafeStatementNs extends NodeNs<
 	readonly BuildArgs: UnsafeStatement.BuildArgs;
 	readonly LooseArgs: UnsafeStatement.LooseArgs;
 }
+
 export interface UsingStatementNs extends NodeNs<
 	UsingStatement,
 	LeafScalarMap,
@@ -21302,6 +21442,7 @@ export interface UsingStatementNs extends NodeNs<
 	readonly BuildArgs: UsingStatement.BuildArgs;
 	readonly LooseArgs: UsingStatement.LooseArgs;
 }
+
 export interface ForeachStatementNs extends NodeNs<
 	ForeachStatement,
 	LeafScalarMap,
@@ -21316,6 +21457,7 @@ export interface ForeachStatementNs extends NodeNs<
 	readonly BuildArgs: ForeachStatement.BuildArgs;
 	readonly LooseArgs: ForeachStatement.LooseArgs;
 }
+
 export interface GotoStatementNs extends NodeNs<
 	GotoStatement,
 	LeafScalarMap,
@@ -21330,6 +21472,7 @@ export interface GotoStatementNs extends NodeNs<
 	readonly BuildArgs: GotoStatement.BuildArgs;
 	readonly LooseArgs: GotoStatement.LooseArgs;
 }
+
 export interface LabeledStatementNs extends NodeNs<
 	LabeledStatement,
 	LeafScalarMap,
@@ -21344,6 +21487,7 @@ export interface LabeledStatementNs extends NodeNs<
 	readonly BuildArgs: LabeledStatement.BuildArgs;
 	readonly LooseArgs: LabeledStatement.LooseArgs;
 }
+
 export interface IfStatementNs extends NodeNs<
 	IfStatement,
 	LeafScalarMap,
@@ -21358,6 +21502,7 @@ export interface IfStatementNs extends NodeNs<
 	readonly BuildArgs: IfStatement.BuildArgs;
 	readonly LooseArgs: IfStatement.LooseArgs;
 }
+
 export interface WhileStatementNs extends NodeNs<
 	WhileStatement,
 	LeafScalarMap,
@@ -21372,6 +21517,7 @@ export interface WhileStatementNs extends NodeNs<
 	readonly BuildArgs: WhileStatement.BuildArgs;
 	readonly LooseArgs: WhileStatement.LooseArgs;
 }
+
 export interface LocalDeclarationStatementNs extends NodeNs<
 	LocalDeclarationStatement,
 	LeafScalarMap,
@@ -21386,6 +21532,7 @@ export interface LocalDeclarationStatementNs extends NodeNs<
 	readonly BuildArgs: LocalDeclarationStatement.BuildArgs;
 	readonly LooseArgs: LocalDeclarationStatement.LooseArgs;
 }
+
 export interface LocalFunctionStatementNs extends NodeNs<
 	LocalFunctionStatement,
 	LeafScalarMap,
@@ -21400,6 +21547,7 @@ export interface LocalFunctionStatementNs extends NodeNs<
 	readonly BuildArgs: LocalFunctionStatement.BuildArgs;
 	readonly LooseArgs: LocalFunctionStatement.LooseArgs;
 }
+
 export interface ParenthesizedPatternWithDesignationNs extends NodeNs<
 	ParenthesizedPatternWithDesignation,
 	LeafScalarMap,
@@ -21414,6 +21562,7 @@ export interface ParenthesizedPatternWithDesignationNs extends NodeNs<
 	readonly BuildArgs: ParenthesizedPatternWithDesignation.BuildArgs;
 	readonly LooseArgs: ParenthesizedPatternWithDesignation.LooseArgs;
 }
+
 export interface ConstantPatternNs extends NodeNs<
 	ConstantPattern,
 	LeafScalarMap,
@@ -21428,6 +21577,7 @@ export interface ConstantPatternNs extends NodeNs<
 	readonly BuildArgs: ConstantPattern.BuildArgs;
 	readonly LooseArgs: ConstantPattern.LooseArgs;
 }
+
 export interface NameInvocationPatternNs extends NodeNs<
 	NameInvocationPattern,
 	LeafScalarMap,
@@ -21442,6 +21592,7 @@ export interface NameInvocationPatternNs extends NodeNs<
 	readonly BuildArgs: NameInvocationPattern.BuildArgs;
 	readonly LooseArgs: NameInvocationPattern.LooseArgs;
 }
+
 export interface ComplexInvocationExpressionNs extends NodeNs<
 	ComplexInvocationExpression,
 	LeafScalarMap,
@@ -21456,6 +21607,7 @@ export interface ComplexInvocationExpressionNs extends NodeNs<
 	readonly BuildArgs: ComplexInvocationExpression.BuildArgs;
 	readonly LooseArgs: ComplexInvocationExpression.LooseArgs;
 }
+
 export interface ParenthesizedPatternNs extends NodeNs<
 	ParenthesizedPattern,
 	LeafScalarMap,
@@ -21470,6 +21622,7 @@ export interface ParenthesizedPatternNs extends NodeNs<
 	readonly BuildArgs: ParenthesizedPattern.BuildArgs;
 	readonly LooseArgs: ParenthesizedPattern.LooseArgs;
 }
+
 export interface VarPatternNs extends NodeNs<
 	VarPattern,
 	LeafScalarMap,
@@ -21484,6 +21637,7 @@ export interface VarPatternNs extends NodeNs<
 	readonly BuildArgs: VarPattern.BuildArgs;
 	readonly LooseArgs: VarPattern.LooseArgs;
 }
+
 export interface TypePatternNs extends NodeNs<
 	TypePattern,
 	LeafScalarMap,
@@ -21498,6 +21652,7 @@ export interface TypePatternNs extends NodeNs<
 	readonly BuildArgs: TypePattern.BuildArgs;
 	readonly LooseArgs: TypePattern.LooseArgs;
 }
+
 export interface ListPatternNs extends NodeNs<
 	ListPattern,
 	LeafScalarMap,
@@ -21512,6 +21667,7 @@ export interface ListPatternNs extends NodeNs<
 	readonly BuildArgs: ListPattern.BuildArgs;
 	readonly LooseArgs: ListPattern.LooseArgs;
 }
+
 export interface RecursivePatternNs extends NodeNs<
 	RecursivePattern,
 	LeafScalarMap,
@@ -21526,6 +21682,7 @@ export interface RecursivePatternNs extends NodeNs<
 	readonly BuildArgs: RecursivePattern.BuildArgs;
 	readonly LooseArgs: RecursivePattern.LooseArgs;
 }
+
 export interface PositionalPatternClauseNs extends NodeNs<
 	PositionalPatternClause,
 	LeafScalarMap,
@@ -21540,6 +21697,7 @@ export interface PositionalPatternClauseNs extends NodeNs<
 	readonly BuildArgs: PositionalPatternClause.BuildArgs;
 	readonly LooseArgs: PositionalPatternClause.LooseArgs;
 }
+
 export interface PropertyPatternClauseNs extends NodeNs<
 	PropertyPatternClause,
 	LeafScalarMap,
@@ -21554,6 +21712,7 @@ export interface PropertyPatternClauseNs extends NodeNs<
 	readonly BuildArgs: PropertyPatternClause.BuildArgs;
 	readonly LooseArgs: PropertyPatternClause.LooseArgs;
 }
+
 export interface SubpatternNs extends NodeNs<
 	Subpattern,
 	LeafScalarMap,
@@ -21568,6 +21727,7 @@ export interface SubpatternNs extends NodeNs<
 	readonly BuildArgs: Subpattern.BuildArgs;
 	readonly LooseArgs: Subpattern.LooseArgs;
 }
+
 export interface RelationalPatternNs extends NodeNs<
 	RelationalPattern,
 	LeafScalarMap,
@@ -21582,6 +21742,7 @@ export interface RelationalPatternNs extends NodeNs<
 	readonly BuildArgs: RelationalPattern.BuildArgs;
 	readonly LooseArgs: RelationalPattern.LooseArgs;
 }
+
 export interface NegatedPatternNs extends NodeNs<
 	NegatedPattern,
 	LeafScalarMap,
@@ -21596,6 +21757,7 @@ export interface NegatedPatternNs extends NodeNs<
 	readonly BuildArgs: NegatedPattern.BuildArgs;
 	readonly LooseArgs: NegatedPattern.LooseArgs;
 }
+
 export interface AndPatternNs extends NodeNs<
 	AndPattern,
 	LeafScalarMap,
@@ -21610,6 +21772,7 @@ export interface AndPatternNs extends NodeNs<
 	readonly BuildArgs: AndPattern.BuildArgs;
 	readonly LooseArgs: AndPattern.LooseArgs;
 }
+
 export interface OrPatternNs extends NodeNs<
 	OrPattern,
 	LeafScalarMap,
@@ -21624,6 +21787,7 @@ export interface OrPatternNs extends NodeNs<
 	readonly BuildArgs: OrPattern.BuildArgs;
 	readonly LooseArgs: OrPattern.LooseArgs;
 }
+
 export interface DeclarationPatternNs extends NodeNs<
 	DeclarationPattern,
 	LeafScalarMap,
@@ -21638,6 +21802,7 @@ export interface DeclarationPatternNs extends NodeNs<
 	readonly BuildArgs: DeclarationPattern.BuildArgs;
 	readonly LooseArgs: DeclarationPattern.LooseArgs;
 }
+
 export interface VariableDesignationNs extends NodeNs<
 	VariableDesignation,
 	LeafScalarMap,
@@ -21652,6 +21817,7 @@ export interface VariableDesignationNs extends NodeNs<
 	readonly BuildArgs: VariableDesignation.BuildArgs;
 	readonly LooseArgs: VariableDesignation.LooseArgs;
 }
+
 export interface ParenthesizedVariableDesignationNs extends NodeNs<
 	ParenthesizedVariableDesignation,
 	LeafScalarMap,
@@ -21666,6 +21832,7 @@ export interface ParenthesizedVariableDesignationNs extends NodeNs<
 	readonly BuildArgs: ParenthesizedVariableDesignation.BuildArgs;
 	readonly LooseArgs: ParenthesizedVariableDesignation.LooseArgs;
 }
+
 export interface AssignmentExpressionNs extends NodeNs<
 	AssignmentExpression,
 	LeafScalarMap,
@@ -21680,6 +21847,7 @@ export interface AssignmentExpressionNs extends NodeNs<
 	readonly BuildArgs: AssignmentExpression.BuildArgs;
 	readonly LooseArgs: AssignmentExpression.LooseArgs;
 }
+
 export interface BinaryExpressionNs extends NodeNs<
 	BinaryExpression,
 	LeafScalarMap,
@@ -21694,6 +21862,7 @@ export interface BinaryExpressionNs extends NodeNs<
 	readonly BuildArgs: BinaryExpression.BuildArgs;
 	readonly LooseArgs: BinaryExpression.LooseArgs;
 }
+
 export interface PostfixUnaryExpressionNs extends NodeNs<
 	PostfixUnaryExpression,
 	LeafScalarMap,
@@ -21708,6 +21877,7 @@ export interface PostfixUnaryExpressionNs extends NodeNs<
 	readonly BuildArgs: PostfixUnaryExpression.BuildArgs;
 	readonly LooseArgs: PostfixUnaryExpression.LooseArgs;
 }
+
 export interface PrefixUnaryExpressionNs extends NodeNs<
 	PrefixUnaryExpression,
 	LeafScalarMap,
@@ -21722,6 +21892,7 @@ export interface PrefixUnaryExpressionNs extends NodeNs<
 	readonly BuildArgs: PrefixUnaryExpression.BuildArgs;
 	readonly LooseArgs: PrefixUnaryExpression.LooseArgs;
 }
+
 export interface PointerIndirectionExpressionNs extends NodeNs<
 	PointerIndirectionExpression,
 	LeafScalarMap,
@@ -21736,6 +21907,7 @@ export interface PointerIndirectionExpressionNs extends NodeNs<
 	readonly BuildArgs: PointerIndirectionExpression.BuildArgs;
 	readonly LooseArgs: PointerIndirectionExpression.LooseArgs;
 }
+
 export interface QueryExpressionNs extends NodeNs<
 	QueryExpression,
 	LeafScalarMap,
@@ -21750,6 +21922,7 @@ export interface QueryExpressionNs extends NodeNs<
 	readonly BuildArgs: QueryExpression.BuildArgs;
 	readonly LooseArgs: QueryExpression.LooseArgs;
 }
+
 export interface FromClauseNs extends NodeNs<
 	FromClause,
 	LeafScalarMap,
@@ -21764,6 +21937,7 @@ export interface FromClauseNs extends NodeNs<
 	readonly BuildArgs: FromClause.BuildArgs;
 	readonly LooseArgs: FromClause.LooseArgs;
 }
+
 export interface JoinClauseNs extends NodeNs<
 	JoinClause,
 	LeafScalarMap,
@@ -21778,6 +21952,7 @@ export interface JoinClauseNs extends NodeNs<
 	readonly BuildArgs: JoinClause.BuildArgs;
 	readonly LooseArgs: JoinClause.LooseArgs;
 }
+
 export interface JoinIntoClauseNs extends NodeNs<
 	JoinIntoClause,
 	LeafScalarMap,
@@ -21792,6 +21967,7 @@ export interface JoinIntoClauseNs extends NodeNs<
 	readonly BuildArgs: JoinIntoClause.BuildArgs;
 	readonly LooseArgs: JoinIntoClause.LooseArgs;
 }
+
 export interface LetClauseNs extends NodeNs<
 	LetClause,
 	LeafScalarMap,
@@ -21806,6 +21982,7 @@ export interface LetClauseNs extends NodeNs<
 	readonly BuildArgs: LetClause.BuildArgs;
 	readonly LooseArgs: LetClause.LooseArgs;
 }
+
 export interface OrderByClauseNs extends NodeNs<
 	OrderByClause,
 	LeafScalarMap,
@@ -21820,6 +21997,7 @@ export interface OrderByClauseNs extends NodeNs<
 	readonly BuildArgs: OrderByClause.BuildArgs;
 	readonly LooseArgs: OrderByClause.LooseArgs;
 }
+
 export interface WhereClauseNs extends NodeNs<
 	WhereClause,
 	LeafScalarMap,
@@ -21834,6 +22012,7 @@ export interface WhereClauseNs extends NodeNs<
 	readonly BuildArgs: WhereClause.BuildArgs;
 	readonly LooseArgs: WhereClause.LooseArgs;
 }
+
 export interface GroupClauseNs extends NodeNs<
 	GroupClause,
 	LeafScalarMap,
@@ -21848,6 +22027,7 @@ export interface GroupClauseNs extends NodeNs<
 	readonly BuildArgs: GroupClause.BuildArgs;
 	readonly LooseArgs: GroupClause.LooseArgs;
 }
+
 export interface SelectClauseNs extends NodeNs<
 	SelectClause,
 	LeafScalarMap,
@@ -21862,6 +22042,7 @@ export interface SelectClauseNs extends NodeNs<
 	readonly BuildArgs: SelectClause.BuildArgs;
 	readonly LooseArgs: SelectClause.LooseArgs;
 }
+
 export interface ConditionalExpressionNs extends NodeNs<
 	ConditionalExpression,
 	LeafScalarMap,
@@ -21876,6 +22057,7 @@ export interface ConditionalExpressionNs extends NodeNs<
 	readonly BuildArgs: ConditionalExpression.BuildArgs;
 	readonly LooseArgs: ConditionalExpression.LooseArgs;
 }
+
 export interface ConditionalAccessExpressionNs extends NodeNs<
 	ConditionalAccessExpression,
 	LeafScalarMap,
@@ -21890,6 +22072,7 @@ export interface ConditionalAccessExpressionNs extends NodeNs<
 	readonly BuildArgs: ConditionalAccessExpression.BuildArgs;
 	readonly LooseArgs: ConditionalAccessExpression.LooseArgs;
 }
+
 export interface AsExpressionNs extends NodeNs<
 	AsExpression,
 	LeafScalarMap,
@@ -21904,6 +22087,7 @@ export interface AsExpressionNs extends NodeNs<
 	readonly BuildArgs: AsExpression.BuildArgs;
 	readonly LooseArgs: AsExpression.LooseArgs;
 }
+
 export interface IsExpressionNs extends NodeNs<
 	IsExpression,
 	LeafScalarMap,
@@ -21918,6 +22102,7 @@ export interface IsExpressionNs extends NodeNs<
 	readonly BuildArgs: IsExpression.BuildArgs;
 	readonly LooseArgs: IsExpression.LooseArgs;
 }
+
 export interface IsPatternExpressionNs extends NodeNs<
 	IsPatternExpression,
 	LeafScalarMap,
@@ -21932,6 +22117,7 @@ export interface IsPatternExpressionNs extends NodeNs<
 	readonly BuildArgs: IsPatternExpression.BuildArgs;
 	readonly LooseArgs: IsPatternExpression.LooseArgs;
 }
+
 export interface CastExpressionNs extends NodeNs<
 	CastExpression,
 	LeafScalarMap,
@@ -21946,6 +22132,7 @@ export interface CastExpressionNs extends NodeNs<
 	readonly BuildArgs: CastExpression.BuildArgs;
 	readonly LooseArgs: CastExpression.LooseArgs;
 }
+
 export interface CheckedExpressionNs extends NodeNs<
 	CheckedExpression,
 	LeafScalarMap,
@@ -21960,6 +22147,7 @@ export interface CheckedExpressionNs extends NodeNs<
 	readonly BuildArgs: CheckedExpression.BuildArgs;
 	readonly LooseArgs: CheckedExpression.LooseArgs;
 }
+
 export interface InvocationExpressionNs extends NodeNs<
 	InvocationExpression,
 	LeafScalarMap,
@@ -21974,6 +22162,7 @@ export interface InvocationExpressionNs extends NodeNs<
 	readonly BuildArgs: InvocationExpression.BuildArgs;
 	readonly LooseArgs: InvocationExpression.LooseArgs;
 }
+
 export interface SwitchExpressionNs extends NodeNs<
 	SwitchExpression,
 	LeafScalarMap,
@@ -21988,6 +22177,7 @@ export interface SwitchExpressionNs extends NodeNs<
 	readonly BuildArgs: SwitchExpression.BuildArgs;
 	readonly LooseArgs: SwitchExpression.LooseArgs;
 }
+
 export interface SwitchExpressionArmNs extends NodeNs<
 	SwitchExpressionArm,
 	LeafScalarMap,
@@ -22002,6 +22192,7 @@ export interface SwitchExpressionArmNs extends NodeNs<
 	readonly BuildArgs: SwitchExpressionArm.BuildArgs;
 	readonly LooseArgs: SwitchExpressionArm.LooseArgs;
 }
+
 export interface WhenClauseNs extends NodeNs<
 	WhenClause,
 	LeafScalarMap,
@@ -22016,6 +22207,7 @@ export interface WhenClauseNs extends NodeNs<
 	readonly BuildArgs: WhenClause.BuildArgs;
 	readonly LooseArgs: WhenClause.LooseArgs;
 }
+
 export interface AwaitExpressionNs extends NodeNs<
 	AwaitExpression,
 	LeafScalarMap,
@@ -22030,6 +22222,7 @@ export interface AwaitExpressionNs extends NodeNs<
 	readonly BuildArgs: AwaitExpression.BuildArgs;
 	readonly LooseArgs: AwaitExpression.LooseArgs;
 }
+
 export interface ThrowExpressionNs extends NodeNs<
 	ThrowExpression,
 	LeafScalarMap,
@@ -22044,6 +22237,7 @@ export interface ThrowExpressionNs extends NodeNs<
 	readonly BuildArgs: ThrowExpression.BuildArgs;
 	readonly LooseArgs: ThrowExpression.LooseArgs;
 }
+
 export interface ElementAccessExpressionNs extends NodeNs<
 	ElementAccessExpression,
 	LeafScalarMap,
@@ -22058,6 +22252,7 @@ export interface ElementAccessExpressionNs extends NodeNs<
 	readonly BuildArgs: ElementAccessExpression.BuildArgs;
 	readonly LooseArgs: ElementAccessExpression.LooseArgs;
 }
+
 export interface InterpolatedStringExpressionNs extends NodeNs<
 	InterpolatedStringExpression,
 	LeafScalarMap,
@@ -22072,6 +22267,7 @@ export interface InterpolatedStringExpressionNs extends NodeNs<
 	readonly BuildArgs: InterpolatedStringExpression.BuildArgs;
 	readonly LooseArgs: InterpolatedStringExpression.LooseArgs;
 }
+
 export interface InterpolationNs extends NodeNs<
 	Interpolation,
 	LeafScalarMap,
@@ -22086,6 +22282,7 @@ export interface InterpolationNs extends NodeNs<
 	readonly BuildArgs: Interpolation.BuildArgs;
 	readonly LooseArgs: Interpolation.LooseArgs;
 }
+
 export interface InterpolationAlignmentClauseNs extends NodeNs<
 	InterpolationAlignmentClause,
 	LeafScalarMap,
@@ -22100,6 +22297,7 @@ export interface InterpolationAlignmentClauseNs extends NodeNs<
 	readonly BuildArgs: InterpolationAlignmentClause.BuildArgs;
 	readonly LooseArgs: InterpolationAlignmentClause.LooseArgs;
 }
+
 export interface MemberAccessExpressionNs extends NodeNs<
 	MemberAccessExpression,
 	LeafScalarMap,
@@ -22114,6 +22312,7 @@ export interface MemberAccessExpressionNs extends NodeNs<
 	readonly BuildArgs: MemberAccessExpression.BuildArgs;
 	readonly LooseArgs: MemberAccessExpression.LooseArgs;
 }
+
 export interface MemberBindingExpressionNs extends NodeNs<
 	MemberBindingExpression,
 	LeafScalarMap,
@@ -22128,6 +22327,7 @@ export interface MemberBindingExpressionNs extends NodeNs<
 	readonly BuildArgs: MemberBindingExpression.BuildArgs;
 	readonly LooseArgs: MemberBindingExpression.LooseArgs;
 }
+
 export interface ObjectCreationExpressionNs extends NodeNs<
 	ObjectCreationExpression,
 	LeafScalarMap,
@@ -22142,6 +22342,7 @@ export interface ObjectCreationExpressionNs extends NodeNs<
 	readonly BuildArgs: ObjectCreationExpression.BuildArgs;
 	readonly LooseArgs: ObjectCreationExpression.LooseArgs;
 }
+
 export interface ParenthesizedExpressionNs extends NodeNs<
 	ParenthesizedExpression,
 	LeafScalarMap,
@@ -22156,6 +22357,7 @@ export interface ParenthesizedExpressionNs extends NodeNs<
 	readonly BuildArgs: ParenthesizedExpression.BuildArgs;
 	readonly LooseArgs: ParenthesizedExpression.LooseArgs;
 }
+
 export interface ParenthesizedLvalueExpressionNs extends NodeNs<
 	ParenthesizedLvalueExpression,
 	LeafScalarMap,
@@ -22170,6 +22372,7 @@ export interface ParenthesizedLvalueExpressionNs extends NodeNs<
 	readonly BuildArgs: ParenthesizedLvalueExpression.BuildArgs;
 	readonly LooseArgs: ParenthesizedLvalueExpression.LooseArgs;
 }
+
 export interface LambdaExpressionNs extends NodeNs<
 	LambdaExpression,
 	LeafScalarMap,
@@ -22184,6 +22387,7 @@ export interface LambdaExpressionNs extends NodeNs<
 	readonly BuildArgs: LambdaExpression.BuildArgs;
 	readonly LooseArgs: LambdaExpression.LooseArgs;
 }
+
 export interface ArrayCreationExpressionNs extends NodeNs<
 	ArrayCreationExpression,
 	LeafScalarMap,
@@ -22198,6 +22402,7 @@ export interface ArrayCreationExpressionNs extends NodeNs<
 	readonly BuildArgs: ArrayCreationExpression.BuildArgs;
 	readonly LooseArgs: ArrayCreationExpression.LooseArgs;
 }
+
 export interface AnonymousMethodExpressionNs extends NodeNs<
 	AnonymousMethodExpression,
 	LeafScalarMap,
@@ -22212,6 +22417,7 @@ export interface AnonymousMethodExpressionNs extends NodeNs<
 	readonly BuildArgs: AnonymousMethodExpression.BuildArgs;
 	readonly LooseArgs: AnonymousMethodExpression.LooseArgs;
 }
+
 export interface AnonymousObjectCreationExpressionNs extends NodeNs<
 	AnonymousObjectCreationExpression,
 	LeafScalarMap,
@@ -22226,6 +22432,7 @@ export interface AnonymousObjectCreationExpressionNs extends NodeNs<
 	readonly BuildArgs: AnonymousObjectCreationExpression.BuildArgs;
 	readonly LooseArgs: AnonymousObjectCreationExpression.LooseArgs;
 }
+
 export interface ImplicitArrayCreationExpressionNs extends NodeNs<
 	ImplicitArrayCreationExpression,
 	LeafScalarMap,
@@ -22240,6 +22447,7 @@ export interface ImplicitArrayCreationExpressionNs extends NodeNs<
 	readonly BuildArgs: ImplicitArrayCreationExpression.BuildArgs;
 	readonly LooseArgs: ImplicitArrayCreationExpression.LooseArgs;
 }
+
 export interface ImplicitObjectCreationExpressionNs extends NodeNs<
 	ImplicitObjectCreationExpression,
 	LeafScalarMap,
@@ -22254,6 +22462,7 @@ export interface ImplicitObjectCreationExpressionNs extends NodeNs<
 	readonly BuildArgs: ImplicitObjectCreationExpression.BuildArgs;
 	readonly LooseArgs: ImplicitObjectCreationExpression.LooseArgs;
 }
+
 export interface ImplicitStackallocExpressionNs extends NodeNs<
 	ImplicitStackallocExpression,
 	LeafScalarMap,
@@ -22268,6 +22477,7 @@ export interface ImplicitStackallocExpressionNs extends NodeNs<
 	readonly BuildArgs: ImplicitStackallocExpression.BuildArgs;
 	readonly LooseArgs: ImplicitStackallocExpression.LooseArgs;
 }
+
 export interface CollectionExpressionNs extends NodeNs<
 	CollectionExpression,
 	LeafScalarMap,
@@ -22282,6 +22492,7 @@ export interface CollectionExpressionNs extends NodeNs<
 	readonly BuildArgs: CollectionExpression.BuildArgs;
 	readonly LooseArgs: CollectionExpression.LooseArgs;
 }
+
 export interface CollectionElementNs extends NodeNs<
 	CollectionElement,
 	LeafScalarMap,
@@ -22296,6 +22507,7 @@ export interface CollectionElementNs extends NodeNs<
 	readonly BuildArgs: CollectionElement.BuildArgs;
 	readonly LooseArgs: CollectionElement.LooseArgs;
 }
+
 export interface ExpressionElementNs extends NodeNs<
 	ExpressionElement,
 	LeafScalarMap,
@@ -22310,6 +22522,7 @@ export interface ExpressionElementNs extends NodeNs<
 	readonly BuildArgs: ExpressionElement.BuildArgs;
 	readonly LooseArgs: ExpressionElement.LooseArgs;
 }
+
 export interface SpreadElementNs extends NodeNs<
 	SpreadElement,
 	LeafScalarMap,
@@ -22324,6 +22537,7 @@ export interface SpreadElementNs extends NodeNs<
 	readonly BuildArgs: SpreadElement.BuildArgs;
 	readonly LooseArgs: SpreadElement.LooseArgs;
 }
+
 export interface InitializerExpressionNs extends NodeNs<
 	InitializerExpression,
 	LeafScalarMap,
@@ -22338,6 +22552,7 @@ export interface InitializerExpressionNs extends NodeNs<
 	readonly BuildArgs: InitializerExpression.BuildArgs;
 	readonly LooseArgs: InitializerExpression.LooseArgs;
 }
+
 export interface DeclarationExpressionNs extends NodeNs<
 	DeclarationExpression,
 	LeafScalarMap,
@@ -22352,6 +22567,7 @@ export interface DeclarationExpressionNs extends NodeNs<
 	readonly BuildArgs: DeclarationExpression.BuildArgs;
 	readonly LooseArgs: DeclarationExpression.LooseArgs;
 }
+
 export interface DefaultExpressionNs extends NodeNs<
 	DefaultExpression,
 	LeafScalarMap,
@@ -22366,6 +22582,7 @@ export interface DefaultExpressionNs extends NodeNs<
 	readonly BuildArgs: DefaultExpression.BuildArgs;
 	readonly LooseArgs: DefaultExpression.LooseArgs;
 }
+
 export interface WithExpressionNs extends NodeNs<
 	WithExpression,
 	LeafScalarMap,
@@ -22380,6 +22597,7 @@ export interface WithExpressionNs extends NodeNs<
 	readonly BuildArgs: WithExpression.BuildArgs;
 	readonly LooseArgs: WithExpression.LooseArgs;
 }
+
 export interface WithInitializerNs extends NodeNs<
 	WithInitializer,
 	LeafScalarMap,
@@ -22394,6 +22612,7 @@ export interface WithInitializerNs extends NodeNs<
 	readonly BuildArgs: WithInitializer.BuildArgs;
 	readonly LooseArgs: WithInitializer.LooseArgs;
 }
+
 export interface SizeofExpressionNs extends NodeNs<
 	SizeofExpression,
 	LeafScalarMap,
@@ -22408,6 +22627,7 @@ export interface SizeofExpressionNs extends NodeNs<
 	readonly BuildArgs: SizeofExpression.BuildArgs;
 	readonly LooseArgs: SizeofExpression.LooseArgs;
 }
+
 export interface TypeofExpressionNs extends NodeNs<
 	TypeofExpression,
 	LeafScalarMap,
@@ -22422,6 +22642,7 @@ export interface TypeofExpressionNs extends NodeNs<
 	readonly BuildArgs: TypeofExpression.BuildArgs;
 	readonly LooseArgs: TypeofExpression.LooseArgs;
 }
+
 export interface MakerefExpressionNs extends NodeNs<
 	MakerefExpression,
 	LeafScalarMap,
@@ -22436,6 +22657,7 @@ export interface MakerefExpressionNs extends NodeNs<
 	readonly BuildArgs: MakerefExpression.BuildArgs;
 	readonly LooseArgs: MakerefExpression.LooseArgs;
 }
+
 export interface RefExpressionNs extends NodeNs<
 	RefExpression,
 	LeafScalarMap,
@@ -22450,6 +22672,7 @@ export interface RefExpressionNs extends NodeNs<
 	readonly BuildArgs: RefExpression.BuildArgs;
 	readonly LooseArgs: RefExpression.LooseArgs;
 }
+
 export interface ReftypeExpressionNs extends NodeNs<
 	ReftypeExpression,
 	LeafScalarMap,
@@ -22464,6 +22687,7 @@ export interface ReftypeExpressionNs extends NodeNs<
 	readonly BuildArgs: ReftypeExpression.BuildArgs;
 	readonly LooseArgs: ReftypeExpression.LooseArgs;
 }
+
 export interface RefvalueExpressionNs extends NodeNs<
 	RefvalueExpression,
 	LeafScalarMap,
@@ -22478,6 +22702,7 @@ export interface RefvalueExpressionNs extends NodeNs<
 	readonly BuildArgs: RefvalueExpression.BuildArgs;
 	readonly LooseArgs: RefvalueExpression.LooseArgs;
 }
+
 export interface StackallocExpressionNs extends NodeNs<
 	StackallocExpression,
 	LeafScalarMap,
@@ -22492,6 +22717,7 @@ export interface StackallocExpressionNs extends NodeNs<
 	readonly BuildArgs: StackallocExpression.BuildArgs;
 	readonly LooseArgs: StackallocExpression.LooseArgs;
 }
+
 export interface RangeExpressionNs extends NodeNs<
 	RangeExpression,
 	LeafScalarMap,
@@ -22506,6 +22732,7 @@ export interface RangeExpressionNs extends NodeNs<
 	readonly BuildArgs: RangeExpression.BuildArgs;
 	readonly LooseArgs: RangeExpression.LooseArgs;
 }
+
 export interface TupleExpressionNs extends NodeNs<
 	TupleExpression,
 	LeafScalarMap,
@@ -22520,6 +22747,7 @@ export interface TupleExpressionNs extends NodeNs<
 	readonly BuildArgs: TupleExpression.BuildArgs;
 	readonly LooseArgs: TupleExpression.LooseArgs;
 }
+
 export interface CharacterLiteralNs extends NodeNs<
 	CharacterLiteral,
 	LeafScalarMap,
@@ -22534,6 +22762,7 @@ export interface CharacterLiteralNs extends NodeNs<
 	readonly BuildArgs: CharacterLiteral.BuildArgs;
 	readonly LooseArgs: CharacterLiteral.LooseArgs;
 }
+
 export interface StringLiteralNs extends NodeNs<
 	StringLiteral,
 	LeafScalarMap,
@@ -22548,6 +22777,7 @@ export interface StringLiteralNs extends NodeNs<
 	readonly BuildArgs: StringLiteral.BuildArgs;
 	readonly LooseArgs: StringLiteral.LooseArgs;
 }
+
 export interface VerbatimStringLiteralNs extends NodeNs<
 	VerbatimStringLiteral,
 	LeafScalarMap,
@@ -22562,6 +22792,7 @@ export interface VerbatimStringLiteralNs extends NodeNs<
 	readonly BuildArgs: VerbatimStringLiteral.BuildArgs;
 	readonly LooseArgs: VerbatimStringLiteral.LooseArgs;
 }
+
 export interface RawStringLiteralNs extends NodeNs<
 	RawStringLiteral,
 	LeafScalarMap,
@@ -22576,6 +22807,7 @@ export interface RawStringLiteralNs extends NodeNs<
 	readonly BuildArgs: RawStringLiteral.BuildArgs;
 	readonly LooseArgs: RawStringLiteral.LooseArgs;
 }
+
 export interface PreprocIfNs extends NodeNs<
 	PreprocIf,
 	LeafScalarMap,
@@ -22590,6 +22822,7 @@ export interface PreprocIfNs extends NodeNs<
 	readonly BuildArgs: PreprocIf.BuildArgs;
 	readonly LooseArgs: PreprocIf.LooseArgs;
 }
+
 export interface PreprocElseNs extends NodeNs<
 	PreprocElse,
 	LeafScalarMap,
@@ -22604,6 +22837,7 @@ export interface PreprocElseNs extends NodeNs<
 	readonly BuildArgs: PreprocElse.BuildArgs;
 	readonly LooseArgs: PreprocElse.LooseArgs;
 }
+
 export interface PreprocElifNs extends NodeNs<
 	PreprocElif,
 	LeafScalarMap,
@@ -22618,6 +22852,7 @@ export interface PreprocElifNs extends NodeNs<
 	readonly BuildArgs: PreprocElif.BuildArgs;
 	readonly LooseArgs: PreprocElif.LooseArgs;
 }
+
 export interface PreprocIfInTopLevelNs extends NodeNs<
 	PreprocIfInTopLevel,
 	LeafScalarMap,
@@ -22632,6 +22867,7 @@ export interface PreprocIfInTopLevelNs extends NodeNs<
 	readonly BuildArgs: PreprocIfInTopLevel.BuildArgs;
 	readonly LooseArgs: PreprocIfInTopLevel.LooseArgs;
 }
+
 export interface PreprocElseInTopLevelNs extends NodeNs<
 	PreprocElseInTopLevel,
 	LeafScalarMap,
@@ -22646,6 +22882,7 @@ export interface PreprocElseInTopLevelNs extends NodeNs<
 	readonly BuildArgs: PreprocElseInTopLevel.BuildArgs;
 	readonly LooseArgs: PreprocElseInTopLevel.LooseArgs;
 }
+
 export interface PreprocElifInTopLevelNs extends NodeNs<
 	PreprocElifInTopLevel,
 	LeafScalarMap,
@@ -22660,6 +22897,7 @@ export interface PreprocElifInTopLevelNs extends NodeNs<
 	readonly BuildArgs: PreprocElifInTopLevel.BuildArgs;
 	readonly LooseArgs: PreprocElifInTopLevel.LooseArgs;
 }
+
 export interface PreprocIfInExpressionNs extends NodeNs<
 	PreprocIfInExpression,
 	LeafScalarMap,
@@ -22674,6 +22912,7 @@ export interface PreprocIfInExpressionNs extends NodeNs<
 	readonly BuildArgs: PreprocIfInExpression.BuildArgs;
 	readonly LooseArgs: PreprocIfInExpression.LooseArgs;
 }
+
 export interface PreprocElseInExpressionNs extends NodeNs<
 	PreprocElseInExpression,
 	LeafScalarMap,
@@ -22688,6 +22927,7 @@ export interface PreprocElseInExpressionNs extends NodeNs<
 	readonly BuildArgs: PreprocElseInExpression.BuildArgs;
 	readonly LooseArgs: PreprocElseInExpression.LooseArgs;
 }
+
 export interface PreprocElifInExpressionNs extends NodeNs<
 	PreprocElifInExpression,
 	LeafScalarMap,
@@ -22702,6 +22942,7 @@ export interface PreprocElifInExpressionNs extends NodeNs<
 	readonly BuildArgs: PreprocElifInExpression.BuildArgs;
 	readonly LooseArgs: PreprocElifInExpression.LooseArgs;
 }
+
 export interface PreprocIfInEnumMemberDeclarationNs extends NodeNs<
 	PreprocIfInEnumMemberDeclaration,
 	LeafScalarMap,
@@ -22716,6 +22957,7 @@ export interface PreprocIfInEnumMemberDeclarationNs extends NodeNs<
 	readonly BuildArgs: PreprocIfInEnumMemberDeclaration.BuildArgs;
 	readonly LooseArgs: PreprocIfInEnumMemberDeclaration.LooseArgs;
 }
+
 export interface PreprocElseInEnumMemberDeclarationNs extends NodeNs<
 	PreprocElseInEnumMemberDeclaration,
 	LeafScalarMap,
@@ -22730,6 +22972,7 @@ export interface PreprocElseInEnumMemberDeclarationNs extends NodeNs<
 	readonly BuildArgs: PreprocElseInEnumMemberDeclaration.BuildArgs;
 	readonly LooseArgs: PreprocElseInEnumMemberDeclaration.LooseArgs;
 }
+
 export interface PreprocElifInEnumMemberDeclarationNs extends NodeNs<
 	PreprocElifInEnumMemberDeclaration,
 	LeafScalarMap,
@@ -22744,6 +22987,7 @@ export interface PreprocElifInEnumMemberDeclarationNs extends NodeNs<
 	readonly BuildArgs: PreprocElifInEnumMemberDeclaration.BuildArgs;
 	readonly LooseArgs: PreprocElifInEnumMemberDeclaration.LooseArgs;
 }
+
 export interface PreprocIfInAttributeListNs extends NodeNs<
 	PreprocIfInAttributeList,
 	LeafScalarMap,
@@ -22758,6 +23002,7 @@ export interface PreprocIfInAttributeListNs extends NodeNs<
 	readonly BuildArgs: PreprocIfInAttributeList.BuildArgs;
 	readonly LooseArgs: PreprocIfInAttributeList.LooseArgs;
 }
+
 export interface PreprocElseInAttributeListNs extends NodeNs<
 	PreprocElseInAttributeList,
 	LeafScalarMap,
@@ -22772,6 +23017,7 @@ export interface PreprocElseInAttributeListNs extends NodeNs<
 	readonly BuildArgs: PreprocElseInAttributeList.BuildArgs;
 	readonly LooseArgs: PreprocElseInAttributeList.LooseArgs;
 }
+
 export interface PreprocElifInAttributeListNs extends NodeNs<
 	PreprocElifInAttributeList,
 	LeafScalarMap,
@@ -22786,6 +23032,7 @@ export interface PreprocElifInAttributeListNs extends NodeNs<
 	readonly BuildArgs: PreprocElifInAttributeList.BuildArgs;
 	readonly LooseArgs: PreprocElifInAttributeList.LooseArgs;
 }
+
 export interface PreprocParenthesizedExpressionNs extends NodeNs<
 	PreprocParenthesizedExpression,
 	LeafScalarMap,
@@ -22800,6 +23047,7 @@ export interface PreprocParenthesizedExpressionNs extends NodeNs<
 	readonly BuildArgs: PreprocParenthesizedExpression.BuildArgs;
 	readonly LooseArgs: PreprocParenthesizedExpression.LooseArgs;
 }
+
 export interface UnaryExpressionNs extends NodeNs<
 	UnaryExpression,
 	LeafScalarMap,
@@ -22815,6 +23063,7 @@ export interface UnaryExpressionNs extends NodeNs<
 	readonly BuildArgs: UnaryExpression.BuildArgs;
 	readonly LooseArgs: UnaryExpression.LooseArgs;
 }
+
 export interface PreprocBinaryExpressionNs extends NodeNs<
 	PreprocBinaryExpression,
 	LeafScalarMap,
@@ -22829,6 +23078,7 @@ export interface PreprocBinaryExpressionNs extends NodeNs<
 	readonly BuildArgs: PreprocBinaryExpression.BuildArgs;
 	readonly LooseArgs: PreprocBinaryExpression.LooseArgs;
 }
+
 export interface PreprocRegionNs extends NodeNs<
 	PreprocRegion,
 	LeafScalarMap,
@@ -22843,6 +23093,7 @@ export interface PreprocRegionNs extends NodeNs<
 	readonly BuildArgs: PreprocRegion.BuildArgs;
 	readonly LooseArgs: PreprocRegion.LooseArgs;
 }
+
 export interface PreprocEndregionNs extends NodeNs<
 	PreprocEndregion,
 	LeafScalarMap,
@@ -22857,6 +23108,7 @@ export interface PreprocEndregionNs extends NodeNs<
 	readonly BuildArgs: PreprocEndregion.BuildArgs;
 	readonly LooseArgs: PreprocEndregion.LooseArgs;
 }
+
 export interface PreprocLineNs extends NodeNs<
 	PreprocLine,
 	LeafScalarMap,
@@ -22871,6 +23123,7 @@ export interface PreprocLineNs extends NodeNs<
 	readonly BuildArgs: PreprocLine.BuildArgs;
 	readonly LooseArgs: PreprocLine.LooseArgs;
 }
+
 export interface PreprocPragmaNs extends NodeNs<
 	PreprocPragma,
 	LeafScalarMap,
@@ -22885,6 +23138,7 @@ export interface PreprocPragmaNs extends NodeNs<
 	readonly BuildArgs: PreprocPragma.BuildArgs;
 	readonly LooseArgs: PreprocPragma.LooseArgs;
 }
+
 export interface PreprocNullableNs extends NodeNs<
 	PreprocNullable,
 	LeafScalarMap,
@@ -22899,6 +23153,7 @@ export interface PreprocNullableNs extends NodeNs<
 	readonly BuildArgs: PreprocNullable.BuildArgs;
 	readonly LooseArgs: PreprocNullable.LooseArgs;
 }
+
 export interface PreprocErrorNs extends NodeNs<
 	PreprocError,
 	LeafScalarMap,
@@ -22913,6 +23168,7 @@ export interface PreprocErrorNs extends NodeNs<
 	readonly BuildArgs: PreprocError.BuildArgs;
 	readonly LooseArgs: PreprocError.LooseArgs;
 }
+
 export interface PreprocWarningNs extends NodeNs<
 	PreprocWarning,
 	LeafScalarMap,
@@ -22927,6 +23183,7 @@ export interface PreprocWarningNs extends NodeNs<
 	readonly BuildArgs: PreprocWarning.BuildArgs;
 	readonly LooseArgs: PreprocWarning.LooseArgs;
 }
+
 export interface PreprocDefineNs extends NodeNs<
 	PreprocDefine,
 	LeafScalarMap,
@@ -22941,6 +23198,7 @@ export interface PreprocDefineNs extends NodeNs<
 	readonly BuildArgs: PreprocDefine.BuildArgs;
 	readonly LooseArgs: PreprocDefine.LooseArgs;
 }
+
 export interface PreprocUndefNs extends NodeNs<
 	PreprocUndef,
 	LeafScalarMap,
@@ -22955,6 +23213,7 @@ export interface PreprocUndefNs extends NodeNs<
 	readonly BuildArgs: PreprocUndef.BuildArgs;
 	readonly LooseArgs: PreprocUndef.LooseArgs;
 }
+
 export interface ShebangDirectiveNs extends NodeNs<
 	ShebangDirective,
 	LeafScalarMap,
@@ -22970,6 +23229,7 @@ export interface ShebangDirectiveNs extends NodeNs<
 	readonly BuildArgs: ShebangDirective.BuildArgs;
 	readonly LooseArgs: ShebangDirective.LooseArgs;
 }
+
 export interface RealLiteralArm1Ns extends NodeNs<
 	RealLiteralArm1,
 	LeafScalarMap,
@@ -22984,6 +23244,7 @@ export interface RealLiteralArm1Ns extends NodeNs<
 	readonly BuildArgs: RealLiteralArm1.BuildArgs;
 	readonly LooseArgs: RealLiteralArm1.LooseArgs;
 }
+
 export interface RealLiteralArm2Ns extends NodeNs<
 	RealLiteralArm2,
 	LeafScalarMap,
@@ -22998,6 +23259,7 @@ export interface RealLiteralArm2Ns extends NodeNs<
 	readonly BuildArgs: RealLiteralArm2.BuildArgs;
 	readonly LooseArgs: RealLiteralArm2.LooseArgs;
 }
+
 export interface RealLiteralArm3Ns extends NodeNs<
 	RealLiteralArm3,
 	LeafScalarMap,
@@ -23012,6 +23274,7 @@ export interface RealLiteralArm3Ns extends NodeNs<
 	readonly BuildArgs: RealLiteralArm3.BuildArgs;
 	readonly LooseArgs: RealLiteralArm3.LooseArgs;
 }
+
 export interface RealLiteralArm4Ns extends NodeNs<
 	RealLiteralArm4,
 	LeafScalarMap,
@@ -23026,6 +23289,7 @@ export interface RealLiteralArm4Ns extends NodeNs<
 	readonly BuildArgs: RealLiteralArm4.BuildArgs;
 	readonly LooseArgs: RealLiteralArm4.LooseArgs;
 }
+
 export interface CommentArm1Ns extends NodeNs<
 	CommentArm1,
 	LeafScalarMap,
@@ -23041,6 +23305,7 @@ export interface CommentArm1Ns extends NodeNs<
 	readonly BuildArgs: CommentArm1.BuildArgs;
 	readonly LooseArgs: CommentArm1.LooseArgs;
 }
+
 export interface CommentArm2Ns extends NodeNs<
 	CommentArm2,
 	LeafScalarMap,
@@ -23056,6 +23321,7 @@ export interface CommentArm2Ns extends NodeNs<
 	readonly BuildArgs: CommentArm2.BuildArgs;
 	readonly LooseArgs: CommentArm2.LooseArgs;
 }
+
 export interface AttributesNs extends NodeNs<
 	Attributes,
 	LeafScalarMap,
@@ -23070,6 +23336,7 @@ export interface AttributesNs extends NodeNs<
 	readonly BuildArgs: Attributes.BuildArgs;
 	readonly LooseArgs: Attributes.LooseArgs;
 }
+
 export interface EnumMemberDeclarationListElementsNs extends NodeNs<
 	EnumMemberDeclarationListElements,
 	LeafScalarMap,
@@ -23084,6 +23351,7 @@ export interface EnumMemberDeclarationListElementsNs extends NodeNs<
 	readonly BuildArgs: EnumMemberDeclarationListElements.BuildArgs;
 	readonly LooseArgs: EnumMemberDeclarationListElements.LooseArgs;
 }
+
 export interface ArgumentsNs extends NodeNs<
 	Arguments,
 	LeafScalarMap,
@@ -23098,6 +23366,7 @@ export interface ArgumentsNs extends NodeNs<
 	readonly BuildArgs: Arguments.BuildArgs;
 	readonly LooseArgs: Arguments.LooseArgs;
 }
+
 export interface ForStatementConditionsInitializerNs extends NodeNs<
 	ForStatementConditionsInitializer,
 	LeafScalarMap,
@@ -23112,6 +23381,7 @@ export interface ForStatementConditionsInitializerNs extends NodeNs<
 	readonly BuildArgs: ForStatementConditionsInitializer.BuildArgs;
 	readonly LooseArgs: ForStatementConditionsInitializer.LooseArgs;
 }
+
 export interface SwitchSectionArm1Ns extends NodeNs<
 	SwitchSectionArm1,
 	LeafScalarMap,
@@ -23126,6 +23396,7 @@ export interface SwitchSectionArm1Ns extends NodeNs<
 	readonly BuildArgs: SwitchSectionArm1.BuildArgs;
 	readonly LooseArgs: SwitchSectionArm1.LooseArgs;
 }
+
 export interface SwitchSectionArm2Ns extends NodeNs<
 	SwitchSectionArm2,
 	LeafScalarMap,
@@ -23140,6 +23411,7 @@ export interface SwitchSectionArm2Ns extends NodeNs<
 	readonly BuildArgs: SwitchSectionArm2.BuildArgs;
 	readonly LooseArgs: SwitchSectionArm2.LooseArgs;
 }
+
 export interface ListPatternElementsNs extends NodeNs<
 	ListPatternElements,
 	LeafScalarMap,
@@ -23154,6 +23426,7 @@ export interface ListPatternElementsNs extends NodeNs<
 	readonly BuildArgs: ListPatternElements.BuildArgs;
 	readonly LooseArgs: ListPatternElements.LooseArgs;
 }
+
 export interface SubpatternsNs extends NodeNs<
 	Subpatterns,
 	LeafScalarMap,
@@ -23168,6 +23441,7 @@ export interface SubpatternsNs extends NodeNs<
 	readonly BuildArgs: Subpatterns.BuildArgs;
 	readonly LooseArgs: Subpatterns.LooseArgs;
 }
+
 export interface SwitchExpressionArmsNs extends NodeNs<
 	SwitchExpressionArms,
 	LeafScalarMap,
@@ -23182,6 +23456,7 @@ export interface SwitchExpressionArmsNs extends NodeNs<
 	readonly BuildArgs: SwitchExpressionArms.BuildArgs;
 	readonly LooseArgs: SwitchExpressionArms.LooseArgs;
 }
+
 export interface AnonymousObjectMemberDeclaratorsNs extends NodeNs<
 	AnonymousObjectMemberDeclarators,
 	LeafScalarMap,
@@ -23196,6 +23471,7 @@ export interface AnonymousObjectMemberDeclaratorsNs extends NodeNs<
 	readonly BuildArgs: AnonymousObjectMemberDeclarators.BuildArgs;
 	readonly LooseArgs: AnonymousObjectMemberDeclarators.LooseArgs;
 }
+
 export interface CollectionElementsNs extends NodeNs<
 	CollectionElements,
 	LeafScalarMap,
@@ -23210,6 +23486,7 @@ export interface CollectionElementsNs extends NodeNs<
 	readonly BuildArgs: CollectionElements.BuildArgs;
 	readonly LooseArgs: CollectionElements.LooseArgs;
 }
+
 export interface ExpressionsNs extends NodeNs<
 	Expressions,
 	LeafScalarMap,
@@ -23224,6 +23501,7 @@ export interface ExpressionsNs extends NodeNs<
 	readonly BuildArgs: Expressions.BuildArgs;
 	readonly LooseArgs: Expressions.LooseArgs;
 }
+
 export interface WithInitializersNs extends NodeNs<
 	WithInitializers,
 	LeafScalarMap,
@@ -23238,6 +23516,7 @@ export interface WithInitializersNs extends NodeNs<
 	readonly BuildArgs: WithInitializers.BuildArgs;
 	readonly LooseArgs: WithInitializers.LooseArgs;
 }
+
 export interface PreprocLineArm1Ns extends NodeNs<
 	PreprocLineArm1,
 	LeafScalarMap,
@@ -23252,6 +23531,7 @@ export interface PreprocLineArm1Ns extends NodeNs<
 	readonly BuildArgs: PreprocLineArm1.BuildArgs;
 	readonly LooseArgs: PreprocLineArm1.LooseArgs;
 }
+
 export interface PreprocLineArm2Ns extends NodeNs<
 	PreprocLineArm2,
 	LeafScalarMap,
@@ -23266,6 +23546,7 @@ export interface PreprocLineArm2Ns extends NodeNs<
 	readonly BuildArgs: PreprocLineArm2.BuildArgs;
 	readonly LooseArgs: PreprocLineArm2.LooseArgs;
 }
+
 export interface PreprocPragmaArm1Ns extends NodeNs<
 	PreprocPragmaArm1,
 	LeafScalarMap,
@@ -23280,6 +23561,7 @@ export interface PreprocPragmaArm1Ns extends NodeNs<
 	readonly BuildArgs: PreprocPragmaArm1.BuildArgs;
 	readonly LooseArgs: PreprocPragmaArm1.LooseArgs;
 }
+
 export interface PreprocPragmaArm2Ns extends NodeNs<
 	PreprocPragmaArm2,
 	LeafScalarMap,
@@ -23294,6 +23576,7 @@ export interface PreprocPragmaArm2Ns extends NodeNs<
 	readonly BuildArgs: PreprocPragmaArm2.BuildArgs;
 	readonly LooseArgs: PreprocPragmaArm2.LooseArgs;
 }
+
 export interface AttributeArgumentArmNs extends NodeNs<
 	AttributeArgumentArm,
 	LeafScalarMap,
@@ -23308,6 +23591,7 @@ export interface AttributeArgumentArmNs extends NodeNs<
 	readonly BuildArgs: AttributeArgumentArm.BuildArgs;
 	readonly LooseArgs: AttributeArgumentArm.LooseArgs;
 }
+
 export interface PropertyDeclarationArmNs extends NodeNs<
 	PropertyDeclarationArm,
 	LeafScalarMap,
@@ -23322,6 +23606,7 @@ export interface PropertyDeclarationArmNs extends NodeNs<
 	readonly BuildArgs: PropertyDeclarationArm.BuildArgs;
 	readonly LooseArgs: PropertyDeclarationArm.LooseArgs;
 }
+
 export interface CallingConventionArmNs extends NodeNs<
 	CallingConventionArm,
 	LeafScalarMap,
@@ -23336,6 +23621,7 @@ export interface CallingConventionArmNs extends NodeNs<
 	readonly BuildArgs: CallingConventionArm.BuildArgs;
 	readonly LooseArgs: CallingConventionArm.LooseArgs;
 }
+
 export interface ForeachStatementInitializerArmNs extends NodeNs<
 	ForeachStatementInitializerArm,
 	LeafScalarMap,
@@ -23350,6 +23636,7 @@ export interface ForeachStatementInitializerArmNs extends NodeNs<
 	readonly BuildArgs: ForeachStatementInitializerArm.BuildArgs;
 	readonly LooseArgs: ForeachStatementInitializerArm.LooseArgs;
 }
+
 export interface SubpatternArmNs extends NodeNs<
 	SubpatternArm,
 	LeafScalarMap,
@@ -23364,6 +23651,7 @@ export interface SubpatternArmNs extends NodeNs<
 	readonly BuildArgs: SubpatternArm.BuildArgs;
 	readonly LooseArgs: SubpatternArm.LooseArgs;
 }
+
 export interface QueryBodyGroupNs extends NodeNs<
 	QueryBodyGroup,
 	LeafScalarMap,
@@ -23378,6 +23666,7 @@ export interface QueryBodyGroupNs extends NodeNs<
 	readonly BuildArgs: QueryBodyGroup.BuildArgs;
 	readonly LooseArgs: QueryBodyGroup.LooseArgs;
 }
+
 export interface AnonymousObjectMemberDeclaratorArmNs extends NodeNs<
 	AnonymousObjectMemberDeclaratorArm,
 	LeafScalarMap,
@@ -23392,6 +23681,7 @@ export interface AnonymousObjectMemberDeclaratorArmNs extends NodeNs<
 	readonly BuildArgs: AnonymousObjectMemberDeclaratorArm.BuildArgs;
 	readonly LooseArgs: AnonymousObjectMemberDeclaratorArm.LooseArgs;
 }
+
 export interface OrderingNs extends NodeNs<
 	Ordering,
 	LeafScalarMap,
@@ -23406,6 +23696,7 @@ export interface OrderingNs extends NodeNs<
 	readonly BuildArgs: Ordering.BuildArgs;
 	readonly LooseArgs: Ordering.LooseArgs;
 }
+
 export interface SwitchStatementParenthesizedNs extends NodeNs<
 	SwitchStatementParenthesized,
 	LeafScalarMap,
@@ -23420,6 +23711,7 @@ export interface SwitchStatementParenthesizedNs extends NodeNs<
 	readonly BuildArgs: SwitchStatementParenthesized.BuildArgs;
 	readonly LooseArgs: SwitchStatementParenthesized.LooseArgs;
 }
+
 export interface SwitchStatementTupleNs extends NodeNs<
 	SwitchStatementTuple,
 	LeafScalarMap,
@@ -23434,6 +23726,7 @@ export interface SwitchStatementTupleNs extends NodeNs<
 	readonly BuildArgs: SwitchStatementTuple.BuildArgs;
 	readonly LooseArgs: SwitchStatementTuple.LooseArgs;
 }
+
 export interface TypeParameterConstraintDefaultNs extends NodeNs<
 	TypeParameterConstraintDefault,
 	LeafScalarMap,
@@ -23448,6 +23741,7 @@ export interface TypeParameterConstraintDefaultNs extends NodeNs<
 	readonly BuildArgs: TypeParameterConstraintDefault.BuildArgs;
 	readonly LooseArgs: TypeParameterConstraintDefault.LooseArgs;
 }
+
 export interface EnumDeclarationWithBodyNs extends NodeNs<
 	EnumDeclarationWithBody,
 	LeafScalarMap,
@@ -23462,6 +23756,7 @@ export interface EnumDeclarationWithBodyNs extends NodeNs<
 	readonly BuildArgs: EnumDeclarationWithBody.BuildArgs;
 	readonly LooseArgs: EnumDeclarationWithBody.LooseArgs;
 }
+
 export interface EnumDeclarationWithoutBodyNs extends NodeNs<
 	EnumDeclarationWithoutBody,
 	LeafScalarMap,
@@ -23476,6 +23771,7 @@ export interface EnumDeclarationWithoutBodyNs extends NodeNs<
 	readonly BuildArgs: EnumDeclarationWithoutBody.BuildArgs;
 	readonly LooseArgs: EnumDeclarationWithoutBody.LooseArgs;
 }
+
 export interface DeclarationListBodyWithBodyNs extends NodeNs<
 	DeclarationListBodyWithBody,
 	LeafScalarMap,
@@ -23490,6 +23786,7 @@ export interface DeclarationListBodyWithBodyNs extends NodeNs<
 	readonly BuildArgs: DeclarationListBodyWithBody.BuildArgs;
 	readonly LooseArgs: DeclarationListBodyWithBody.LooseArgs;
 }
+
 export interface TypeArgumentListUnboundNs extends NodeNs<
 	TypeArgumentListUnbound,
 	LeafScalarMap,
@@ -23504,6 +23801,7 @@ export interface TypeArgumentListUnboundNs extends NodeNs<
 	readonly BuildArgs: TypeArgumentListUnbound.BuildArgs;
 	readonly LooseArgs: TypeArgumentListUnbound.LooseArgs;
 }
+
 export interface TypeArgumentListBoundNs extends NodeNs<
 	TypeArgumentListBound,
 	LeafScalarMap,
@@ -23518,6 +23816,7 @@ export interface TypeArgumentListBoundNs extends NodeNs<
 	readonly BuildArgs: TypeArgumentListBound.BuildArgs;
 	readonly LooseArgs: TypeArgumentListBound.LooseArgs;
 }
+
 export interface RecordBaseNamesNs extends NodeNs<
 	RecordBaseNames,
 	LeafScalarMap,
@@ -23532,6 +23831,7 @@ export interface RecordBaseNamesNs extends NodeNs<
 	readonly BuildArgs: RecordBaseNames.BuildArgs;
 	readonly LooseArgs: RecordBaseNames.LooseArgs;
 }
+
 export interface RecordBasePrimaryConstructorNs extends NodeNs<
 	RecordBasePrimaryConstructor,
 	LeafScalarMap,
@@ -23546,6 +23846,7 @@ export interface RecordBasePrimaryConstructorNs extends NodeNs<
 	readonly BuildArgs: RecordBasePrimaryConstructor.BuildArgs;
 	readonly LooseArgs: RecordBasePrimaryConstructor.LooseArgs;
 }
+
 export interface UsingDirectiveAliasNs extends NodeNs<
 	UsingDirectiveAlias,
 	LeafScalarMap,
@@ -23560,6 +23861,7 @@ export interface UsingDirectiveAliasNs extends NodeNs<
 	readonly BuildArgs: UsingDirectiveAlias.BuildArgs;
 	readonly LooseArgs: UsingDirectiveAlias.LooseArgs;
 }
+
 export interface ElementBindingExpressionNs extends NodeNs<
 	ElementBindingExpression,
 	LeafScalarMap,
@@ -23574,195 +23876,246 @@ export interface ElementBindingExpressionNs extends NodeNs<
 	readonly BuildArgs: ElementBindingExpression.BuildArgs;
 	readonly LooseArgs: ElementBindingExpression.LooseArgs;
 }
+
 export interface ConstructorConstraintNs extends KeywordNs<
 	TSKindId.ConstructorConstraint,
 	'new()',
 	TSKindId.ConstructorConstraint
 > {}
+
 export interface ImplicitTypeNs extends KeywordNs<TSKindId.ImplicitType, 'var', TSKindId.ImplicitType> {}
+
 export interface BreakStatementNs extends KeywordNs<TSKindId.BreakStatement, 'break;', TSKindId.BreakStatement> {}
+
 export interface ContinueStatementNs extends KeywordNs<
 	TSKindId.ContinueStatement,
 	'continue;',
 	TSKindId.ContinueStatement
 > {}
+
 export interface EmptyStatementNs extends KeywordNs<TSKindId.EmptyStatement, ';', TSKindId.EmptyStatement> {}
+
 export interface DiscardNs extends KeywordNs<TSKindId.Discard, '_', TSKindId.Discard> {}
+
 export interface NullLiteralNs extends KeywordNs<TSKindId.NullLiteral, 'null', TSKindId.NullLiteral> {}
+
 export interface RefReadonlyNs extends KeywordNs<TSKindId.RefReadonly, 'ref readonly', TSKindId.RefReadonly> {}
+
 export interface TypeParameterConstraintStructNs extends KeywordNs<
 	TSKindId.TypeParameterConstraintStruct,
 	'struct',
 	TSKindId.TypeParameterConstraintStruct
 > {}
+
 export interface TypeParameterConstraintNotnullNs extends KeywordNs<
 	TSKindId.TypeParameterConstraintNotnull,
 	'notnull',
 	TSKindId.TypeParameterConstraintNotnull
 > {}
+
 export interface TypeParameterConstraintUnmanagedNs extends KeywordNs<
 	TSKindId.TypeParameterConstraintUnmanaged,
 	'unmanaged',
 	TSKindId.TypeParameterConstraintUnmanaged
 > {}
+
 export interface DeclarationListBodyWithoutBodyNs extends KeywordNs<
 	TSKindId.DeclarationListBodyWithoutBody,
 	';',
 	TSKindId.DeclarationListBodyWithoutBody
 > {}
+
 export interface OptionalSemiNs extends KeywordNs<TSKindId.OptionalSemi, ';', TSKindId.OptionalSemi> {}
+
 export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
+
 export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
+
 export interface TabNs extends LayoutNs<TSKindId.Tab, TSKindId.Tab> {}
+
 export interface NewlineNs extends LayoutNs<TSKindId.Newline, TSKindId.Newline> {}
+
 export interface BlanklineNs extends LayoutNs<TSKindId.Blankline, TSKindId.Blankline> {}
+
 export interface DoubleBlanklineNs extends LayoutNs<TSKindId.DoubleBlankline, TSKindId.DoubleBlankline> {}
+
 export interface IndentNs extends LayoutNs<TSKindId.Indent, TSKindId.Indent> {}
+
 export interface DedentNs extends LayoutNs<TSKindId.Dedent, TSKindId.Dedent> {}
+
 export interface ThisKeywordNs extends KeywordNs<TSKindId.ThisKeyword, 'this', TSKindId.ThisKeyword> {}
+
 export interface BaseKeywordNs extends KeywordNs<TSKindId.BaseKeyword, 'base', TSKindId.BaseKeyword> {}
+
 export interface AttributeTargetSpecifierNs extends LeafNs<
 	AttributeTargetSpecifier,
 	string,
 	AttributeTargetSpecifier.Bound,
 	TSKindId.AttributeTargetSpecifier
 > {}
+
 export interface InterpolationFormatClauseNs extends LeafNs<
 	InterpolationFormatClause,
 	string,
 	InterpolationFormatClause.Bound,
 	TSKindId.InterpolationFormatClause
 > {}
+
 export interface CharacterLiteralContentNs extends LeafNs<
 	CharacterLiteralContent,
 	string,
 	CharacterLiteralContent.Bound,
 	TSKindId.CharacterLiteralContent
 > {}
+
 export interface StringLiteralContentNs extends LeafNs<
 	StringLiteralContent,
 	string,
 	StringLiteralContent.Bound,
 	TSKindId.StringLiteralContent
 > {}
+
 export interface StringLiteralEncodingNs extends LeafNs<
 	StringLiteralEncoding,
 	string,
 	StringLiteralEncoding.Bound,
 	TSKindId.StringLiteralEncoding
 > {}
+
 export interface RawStringLiteralTextNs extends LeafNs<
 	RawStringLiteralText,
 	string,
 	RawStringLiteralText.Bound,
 	TSKindId.RawStringLiteralText
 > {}
+
 export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+
 export interface PreprocIfText2Ns extends LeafNs<
 	PreprocIfText2,
 	string,
 	PreprocIfText2.Bound,
 	TSKindId.PreprocIfText2
 > {}
+
 export interface PreprocArgNs extends LeafNs<PreprocArg, string, PreprocArg.Bound, TSKindId.PreprocArg> {}
+
 export interface IntegerLiteralArm1Ns extends LeafNs<
 	IntegerLiteralArm1,
 	string | number | bigint,
 	IntegerLiteralArm1.Bound,
 	TSKindId.IntegerLiteralArm1
 > {}
+
 export interface IntegerLiteralArm2Ns extends LeafNs<
 	IntegerLiteralArm2,
 	string | number | bigint,
 	IntegerLiteralArm2.Bound,
 	TSKindId.IntegerLiteralArm2
 > {}
+
 export interface IntegerLiteralArm3Ns extends LeafNs<
 	IntegerLiteralArm3,
 	string | number | bigint,
 	IntegerLiteralArm3.Bound,
 	TSKindId.IntegerLiteralArm3
 > {}
+
 export interface EscapeSequenceArm1Ns extends LeafNs<
 	EscapeSequenceArm1,
 	string,
 	EscapeSequenceArm1.Bound,
 	TSKindId.EscapeSequenceArm1
 > {}
+
 export interface EscapeSequenceArm2Ns extends LeafNs<
 	EscapeSequenceArm2,
 	string,
 	EscapeSequenceArm2.Bound,
 	TSKindId.EscapeSequenceArm2
 > {}
+
 export interface EscapeSequenceArm3Ns extends LeafNs<
 	EscapeSequenceArm3,
 	string,
 	EscapeSequenceArm3.Bound,
 	TSKindId.EscapeSequenceArm3
 > {}
+
 export interface EscapeSequenceArm4Ns extends LeafNs<
 	EscapeSequenceArm4,
 	string,
 	EscapeSequenceArm4.Bound,
 	TSKindId.EscapeSequenceArm4
 > {}
+
 export interface TypeParameterConstraintClassNs extends LeafNs<
 	TypeParameterConstraintClass,
 	string,
 	TypeParameterConstraintClass.Bound,
 	TSKindId.TypeParameterConstraintClass
 > {}
+
 export interface InterpolationRegularStartNs extends LeafNs<
 	InterpolationRegularStart,
 	string,
 	InterpolationRegularStart.Bound,
 	TSKindId.InterpolationRegularStart
 > {}
+
 export interface InterpolationVerbatimStartNs extends LeafNs<
 	InterpolationVerbatimStart,
 	string,
 	InterpolationVerbatimStart.Bound,
 	TSKindId.InterpolationVerbatimStart
 > {}
+
 export interface InterpolationRawStartNs extends LeafNs<
 	InterpolationRawStart,
 	string,
 	InterpolationRawStart.Bound,
 	TSKindId.InterpolationRawStart
 > {}
+
 export interface InterpolationStartQuoteNs extends LeafNs<
 	InterpolationStartQuote,
 	string,
 	InterpolationStartQuote.Bound,
 	TSKindId.InterpolationStartQuote
 > {}
+
 export interface InterpolationEndQuoteNs extends LeafNs<
 	InterpolationEndQuote,
 	string,
 	InterpolationEndQuote.Bound,
 	TSKindId.InterpolationEndQuote
 > {}
+
 export interface InterpolationOpenBraceNs extends LeafNs<
 	InterpolationOpenBrace,
 	string,
 	InterpolationOpenBrace.Bound,
 	TSKindId.InterpolationOpenBrace
 > {}
+
 export interface InterpolationCloseBraceNs extends LeafNs<
 	InterpolationCloseBrace,
 	string,
 	InterpolationCloseBrace.Bound,
 	TSKindId.InterpolationCloseBrace
 > {}
+
 export interface StringContentNs extends LeafNs<StringContent, string, StringContent.Bound, TSKindId.StringContent> {}
+
 export interface RawStringStartNs extends LeafNs<
 	RawStringStart,
 	string,
 	RawStringStart.Bound,
 	TSKindId.RawStringStart
 > {}
+
 export interface RawStringEndNs extends LeafNs<RawStringEnd, string, RawStringEnd.Bound, TSKindId.RawStringEnd> {}
+
 export interface RawStringContentNs extends LeafNs<
 	RawStringContent,
 	string,
@@ -25152,10 +25505,15 @@ export interface TypeKeyOf {
 }
 
 export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Config'];
+
 export type BoundFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Bound'];
+
 export type LooseFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Loose'];
+
 export type LooseConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseConfig'];
+
 export type BuildArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['BuildArgs'];
+
 export type LooseArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseArgs'];
 
 // Namespace sugar: merges with each data interface so consumers can write
@@ -25185,6 +25543,7 @@ export namespace CompilationUnit {
 	export type LooseArgs = [config?: T.CompilationUnit.Loose];
 	export type Kind = TSKindId.CompilationUnit;
 }
+
 export namespace GlobalStatement {
 	export type Config = ConfigFor<TSKindId.GlobalStatement>;
 	export interface Bound extends BoundOf<T.GlobalStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25209,6 +25568,7 @@ export namespace GlobalStatement {
 	export type LooseArgs = [value: T.GlobalStatement.Loose];
 	export type Kind = TSKindId.GlobalStatement;
 }
+
 export namespace ExternAliasDirective {
 	export type Config = ConfigFor<TSKindId.ExternAliasDirective>;
 	export interface Bound extends BoundOf<T.ExternAliasDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25234,6 +25594,7 @@ export namespace ExternAliasDirective {
 	export type LooseArgs = [value: T.ExternAliasDirective.Loose];
 	export type Kind = TSKindId.ExternAliasDirective;
 }
+
 export namespace UsingDirective {
 	export type Config = ConfigFor<TSKindId.UsingDirective>;
 	export interface Bound extends BoundOf<T.UsingDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25258,6 +25619,7 @@ export namespace UsingDirective {
 	export type LooseArgs = [config: T.UsingDirective.Loose];
 	export type Kind = TSKindId.UsingDirective;
 }
+
 export namespace GlobalAttribute {
 	export type Config = ConfigFor<TSKindId.GlobalAttribute>;
 	export interface Bound extends BoundOf<T.GlobalAttribute, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25290,6 +25652,7 @@ export namespace GlobalAttribute {
 	];
 	export type Kind = TSKindId.GlobalAttribute;
 }
+
 export namespace Attribute {
 	export type Config = ConfigFor<TSKindId.Attribute>;
 	export interface Bound extends BoundOf<T.Attribute, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25314,6 +25677,7 @@ export namespace Attribute {
 	export type LooseArgs = [config: T.Attribute.Loose];
 	export type Kind = TSKindId.Attribute;
 }
+
 export namespace AttributeArgumentList {
 	export type Config = ConfigFor<TSKindId.AttributeArgumentList>;
 	export interface Bound extends BoundOf<T.AttributeArgumentList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25348,6 +25712,7 @@ export namespace AttributeArgumentList {
 		| [children: ListItems<LooseValue<T.AttributeArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.AttributeArgumentList;
 }
+
 export namespace AttributeArgument {
 	export type Config = ConfigFor<TSKindId.AttributeArgument>;
 	export interface Bound extends BoundOf<T.AttributeArgument, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25372,6 +25737,7 @@ export namespace AttributeArgument {
 	export type LooseArgs = [config: T.AttributeArgument.Loose];
 	export type Kind = TSKindId.AttributeArgument;
 }
+
 export namespace AttributeList {
 	export type Config = ConfigFor<TSKindId.AttributeList>;
 	export interface Bound extends BoundOf<T.AttributeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25404,6 +25770,7 @@ export namespace AttributeList {
 	];
 	export type Kind = TSKindId.AttributeList;
 }
+
 export namespace NamespaceDeclaration {
 	export type Config = ConfigFor<TSKindId.NamespaceDeclaration>;
 	export interface Bound extends BoundOf<T.NamespaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25429,6 +25796,7 @@ export namespace NamespaceDeclaration {
 	export type LooseArgs = [config: T.NamespaceDeclaration.Loose];
 	export type Kind = TSKindId.NamespaceDeclaration;
 }
+
 export namespace FileScopedNamespaceDeclaration {
 	export type Config = ConfigFor<TSKindId.FileScopedNamespaceDeclaration>;
 	export interface Bound extends BoundOf<T.FileScopedNamespaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25454,6 +25822,7 @@ export namespace FileScopedNamespaceDeclaration {
 	export type LooseArgs = [value: T.FileScopedNamespaceDeclaration.Loose];
 	export type Kind = TSKindId.FileScopedNamespaceDeclaration;
 }
+
 export namespace ClassDeclaration {
 	export type Config = ConfigFor<TSKindId.ClassDeclaration>;
 	export interface Bound extends BoundOf<T.ClassDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25478,6 +25847,7 @@ export namespace ClassDeclaration {
 	export type LooseArgs = [config: T.ClassDeclaration.Loose];
 	export type Kind = TSKindId.ClassDeclaration;
 }
+
 export namespace StructDeclaration {
 	export type Config = ConfigFor<TSKindId.StructDeclaration>;
 	export interface Bound extends BoundOf<T.StructDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25502,6 +25872,7 @@ export namespace StructDeclaration {
 	export type LooseArgs = [config: T.StructDeclaration.Loose];
 	export type Kind = TSKindId.StructDeclaration;
 }
+
 export namespace EnumMemberDeclarationList {
 	export type Config = ConfigFor<TSKindId.EnumMemberDeclarationList>;
 	export interface Bound extends BoundOf<T.EnumMemberDeclarationList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25529,6 +25900,7 @@ export namespace EnumMemberDeclarationList {
 	export type LooseArgs = [value?: T.EnumMemberDeclarationList.Loose] | T.EnumMemberDeclarationListElements.LooseArgs;
 	export type Kind = TSKindId.EnumMemberDeclarationList;
 }
+
 export namespace EnumMemberDeclaration {
 	export type Config = ConfigFor<TSKindId.EnumMemberDeclaration>;
 	export interface Bound extends BoundOf<T.EnumMemberDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25554,6 +25926,7 @@ export namespace EnumMemberDeclaration {
 	export type LooseArgs = [config: T.EnumMemberDeclaration.Loose];
 	export type Kind = TSKindId.EnumMemberDeclaration;
 }
+
 export namespace InterfaceDeclaration {
 	export type Config = ConfigFor<TSKindId.InterfaceDeclaration>;
 	export interface Bound extends BoundOf<T.InterfaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25579,6 +25952,7 @@ export namespace InterfaceDeclaration {
 	export type LooseArgs = [config: T.InterfaceDeclaration.Loose];
 	export type Kind = TSKindId.InterfaceDeclaration;
 }
+
 export namespace DelegateDeclaration {
 	export type Config = ConfigFor<TSKindId.DelegateDeclaration>;
 	export interface Bound extends BoundOf<T.DelegateDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25604,6 +25978,7 @@ export namespace DelegateDeclaration {
 	export type LooseArgs = [config: T.DelegateDeclaration.Loose];
 	export type Kind = TSKindId.DelegateDeclaration;
 }
+
 export namespace RecordDeclaration {
 	export type Config = ConfigFor<TSKindId.RecordDeclaration>;
 	export interface Bound extends BoundOf<T.RecordDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25628,6 +26003,7 @@ export namespace RecordDeclaration {
 	export type LooseArgs = [config: T.RecordDeclaration.Loose];
 	export type Kind = TSKindId.RecordDeclaration;
 }
+
 export namespace PrimaryConstructorBaseType {
 	export type Config = ConfigFor<TSKindId.PrimaryConstructorBaseType>;
 	export interface Bound extends BoundOf<T.PrimaryConstructorBaseType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25653,6 +26029,7 @@ export namespace PrimaryConstructorBaseType {
 	export type LooseArgs = [config: T.PrimaryConstructorBaseType.Loose];
 	export type Kind = TSKindId.PrimaryConstructorBaseType;
 }
+
 export namespace TypeParameterList {
 	export type Config = ConfigFor<TSKindId.TypeParameterList>;
 	export interface Bound extends BoundOf<T.TypeParameterList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25694,6 +26071,7 @@ export namespace TypeParameterList {
 		]
 	>;
 }
+
 export namespace TypeParameter {
 	export type Config = ConfigFor<TSKindId.TypeParameter>;
 	export interface Bound extends BoundOf<T.TypeParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25718,6 +26096,7 @@ export namespace TypeParameter {
 	export type LooseArgs = [config: T.TypeParameter.Loose];
 	export type Kind = TSKindId.TypeParameter;
 }
+
 export namespace BaseList {
 	export type Config = ConfigFor<TSKindId.BaseList>;
 	export interface Bound extends BoundOf<T.BaseList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25742,6 +26121,7 @@ export namespace BaseList {
 	export type LooseArgs = [config?: T.BaseList.Loose];
 	export type Kind = TSKindId.BaseList;
 }
+
 export namespace TypeParameterConstraintsClause {
 	export type Config = ConfigFor<TSKindId.TypeParameterConstraintsClause>;
 	export interface Bound extends BoundOf<T.TypeParameterConstraintsClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25774,6 +26154,7 @@ export namespace TypeParameterConstraintsClause {
 		]
 	>;
 }
+
 export namespace OperatorDeclaration {
 	export type Config = ConfigFor<TSKindId.OperatorDeclaration>;
 	export interface Bound extends BoundOf<T.OperatorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25803,6 +26184,7 @@ export namespace OperatorDeclaration {
 	export type LooseArgs = ArmRows<[config: T.OperatorDeclaration.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.OperatorDeclaration;
 }
+
 export namespace ConversionOperatorDeclaration {
 	export type Config = ConfigFor<TSKindId.ConversionOperatorDeclaration>;
 	export interface Bound extends BoundOf<T.ConversionOperatorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25843,6 +26225,7 @@ export namespace ConversionOperatorDeclaration {
 		]
 	>;
 }
+
 export namespace DeclarationList {
 	export type Config = ConfigFor<TSKindId.DeclarationList>;
 	export interface Bound extends BoundOf<T.DeclarationList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25874,6 +26257,7 @@ export namespace DeclarationList {
 		| [children: ListItems<LooseValue<T.Declaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.DeclarationList;
 }
+
 export namespace FieldDeclaration {
 	export type Config = ConfigFor<TSKindId.FieldDeclaration>;
 	export interface Bound extends BoundOf<T.FieldDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25898,6 +26282,7 @@ export namespace FieldDeclaration {
 	export type LooseArgs = [config: T.FieldDeclaration.Loose];
 	export type Kind = TSKindId.FieldDeclaration;
 }
+
 export namespace ConstructorDeclaration {
 	export type Config = ConfigFor<TSKindId.ConstructorDeclaration>;
 	export interface Bound extends BoundOf<T.ConstructorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25927,6 +26312,7 @@ export namespace ConstructorDeclaration {
 	export type LooseArgs = ArmRows<[config: T.ConstructorDeclaration.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.ConstructorDeclaration;
 }
+
 export namespace DestructorDeclaration {
 	export type Config = ConfigFor<TSKindId.DestructorDeclaration>;
 	export interface Bound extends BoundOf<T.DestructorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25956,6 +26342,7 @@ export namespace DestructorDeclaration {
 	export type LooseArgs = ArmRows<[config: T.DestructorDeclaration.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.DestructorDeclaration;
 }
+
 export namespace MethodDeclaration {
 	export type Config = ConfigFor<TSKindId.MethodDeclaration>;
 	export interface Bound extends BoundOf<T.MethodDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -25980,6 +26367,7 @@ export namespace MethodDeclaration {
 	export type LooseArgs = ArmRows<[config: T.MethodDeclaration.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.MethodDeclaration;
 }
+
 export namespace EventDeclaration {
 	export type Config = ConfigFor<TSKindId.EventDeclaration>;
 	export interface Bound extends BoundOf<T.EventDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26012,6 +26400,7 @@ export namespace EventDeclaration {
 	>;
 	export type Kind = TSKindId.EventDeclaration;
 }
+
 export namespace EventFieldDeclaration {
 	export type Config = ConfigFor<TSKindId.EventFieldDeclaration>;
 	export interface Bound extends BoundOf<T.EventFieldDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26037,6 +26426,7 @@ export namespace EventFieldDeclaration {
 	export type LooseArgs = [config: T.EventFieldDeclaration.Loose];
 	export type Kind = TSKindId.EventFieldDeclaration;
 }
+
 export namespace AccessorList {
 	export type Config = ConfigFor<TSKindId.AccessorList>;
 	export interface Bound extends BoundOf<T.AccessorList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26070,6 +26460,7 @@ export namespace AccessorList {
 		| [children: ListItems<LooseValue<T.AccessorDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.AccessorList;
 }
+
 export namespace AccessorDeclaration {
 	export type Config = ConfigFor<TSKindId.AccessorDeclaration>;
 	export interface Bound extends BoundOf<T.AccessorDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26099,6 +26490,7 @@ export namespace AccessorDeclaration {
 	export type LooseArgs = ArmRows<[config: T.AccessorDeclaration.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.AccessorDeclaration;
 }
+
 export namespace IndexerDeclaration {
 	export type Config = ConfigFor<TSKindId.IndexerDeclaration>;
 	export interface Bound extends BoundOf<T.IndexerDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26132,6 +26524,7 @@ export namespace IndexerDeclaration {
 	>;
 	export type Kind = TSKindId.IndexerDeclaration;
 }
+
 export namespace BracketedParameterList {
 	export type Config = ConfigFor<TSKindId.BracketedParameterList>;
 	export interface Bound extends BoundOf<T.BracketedParameterList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26170,6 +26563,7 @@ export namespace BracketedParameterList {
 		  ];
 	export type Kind = TSKindId.BracketedParameterList;
 }
+
 export namespace PropertyDeclaration {
 	export type Config = ConfigFor<TSKindId.PropertyDeclaration>;
 	export interface Bound extends BoundOf<T.PropertyDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26195,6 +26589,7 @@ export namespace PropertyDeclaration {
 	export type LooseArgs = [config: T.PropertyDeclaration.Loose];
 	export type Kind = TSKindId.PropertyDeclaration;
 }
+
 export namespace ExplicitInterfaceSpecifier {
 	export type Config = ConfigFor<TSKindId.ExplicitInterfaceSpecifier>;
 	export interface Bound extends BoundOf<T.ExplicitInterfaceSpecifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26220,6 +26615,7 @@ export namespace ExplicitInterfaceSpecifier {
 	export type LooseArgs = [value: T.ExplicitInterfaceSpecifier.Loose];
 	export type Kind = TSKindId.ExplicitInterfaceSpecifier;
 }
+
 export namespace ParameterList {
 	export type Config = ConfigFor<TSKindId.ParameterList>;
 	export interface Bound extends BoundOf<T.ParameterList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26257,6 +26653,7 @@ export namespace ParameterList {
 		  ];
 	export type Kind = TSKindId.ParameterList;
 }
+
 export namespace Parameter {
 	export type Config = ConfigFor<TSKindId.Parameter>;
 	export interface Bound extends BoundOf<T.Parameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26281,6 +26678,7 @@ export namespace Parameter {
 	export type LooseArgs = [config: T.Parameter.Loose];
 	export type Kind = TSKindId.Parameter;
 }
+
 export namespace ParameterArray {
 	export type Config = ConfigFor<TSKindId.ParameterArray>;
 	export interface Bound extends BoundOf<T.ParameterArray, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26305,6 +26703,7 @@ export namespace ParameterArray {
 	export type LooseArgs = [config: T.ParameterArray.Loose];
 	export type Kind = TSKindId.ParameterArray;
 }
+
 export namespace ConstructorInitializer {
 	export type Config = ConfigFor<TSKindId.ConstructorInitializer>;
 	export interface Bound extends BoundOf<T.ConstructorInitializer, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26330,6 +26729,7 @@ export namespace ConstructorInitializer {
 	export type LooseArgs = [config: T.ConstructorInitializer.Loose];
 	export type Kind = TSKindId.ConstructorInitializer;
 }
+
 export namespace ArgumentList {
 	export type Config = ConfigFor<TSKindId.ArgumentList>;
 	export interface Bound extends BoundOf<T.ArgumentList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26356,6 +26756,7 @@ export namespace ArgumentList {
 		| [children: ListItems<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.ArgumentList;
 }
+
 export namespace TuplePattern {
 	export type Config = ConfigFor<TSKindId.TuplePattern>;
 	export interface Bound extends BoundOf<T.TuplePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26399,6 +26800,7 @@ export namespace TuplePattern {
 		]
 	>;
 }
+
 export namespace Argument {
 	export type Config = ConfigFor<TSKindId.Argument>;
 	export interface Bound extends BoundOf<T.Argument, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26423,6 +26825,7 @@ export namespace Argument {
 	export type LooseArgs = [config: T.Argument.Loose];
 	export type Kind = TSKindId.Argument;
 }
+
 export namespace Block {
 	export type Config = ConfigFor<TSKindId.Block>;
 	export interface Bound extends BoundOf<T.Block, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26449,6 +26852,7 @@ export namespace Block {
 		| [children: ListItems<LooseValue<T.Statement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.Block;
 }
+
 export namespace ArrowExpressionClause {
 	export type Config = ConfigFor<TSKindId.ArrowExpressionClause>;
 	export interface Bound extends BoundOf<T.ArrowExpressionClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26474,6 +26878,7 @@ export namespace ArrowExpressionClause {
 	export type LooseArgs = [value: T.ArrowExpressionClause.Loose];
 	export type Kind = TSKindId.ArrowExpressionClause;
 }
+
 export namespace VariableDeclaration {
 	export type Config = ConfigFor<TSKindId.VariableDeclaration>;
 	export interface Bound extends BoundOf<T.VariableDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26506,6 +26911,7 @@ export namespace VariableDeclaration {
 		]
 	>;
 }
+
 export namespace UsingVariableDeclaration {
 	export type Config = ConfigFor<TSKindId.UsingVariableDeclaration>;
 	export interface Bound extends BoundOf<T.UsingVariableDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26538,6 +26944,7 @@ export namespace UsingVariableDeclaration {
 		]
 	>;
 }
+
 export namespace VariableDeclarator {
 	export type Config = ConfigFor<TSKindId.VariableDeclarator>;
 	export interface Bound extends BoundOf<T.VariableDeclarator, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26563,6 +26970,7 @@ export namespace VariableDeclarator {
 	export type LooseArgs = [config: T.VariableDeclarator.Loose];
 	export type Kind = TSKindId.VariableDeclarator;
 }
+
 export namespace UsingVariableDeclarator {
 	export type Config = ConfigFor<TSKindId.UsingVariableDeclarator>;
 	export interface Bound extends BoundOf<T.UsingVariableDeclarator, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26588,6 +26996,7 @@ export namespace UsingVariableDeclarator {
 	export type LooseArgs = [config: T.UsingVariableDeclarator.Loose];
 	export type Kind = TSKindId.UsingVariableDeclarator;
 }
+
 export namespace BracketedArgumentList {
 	export type Config = ConfigFor<TSKindId.BracketedArgumentList>;
 	export interface Bound extends BoundOf<T.BracketedArgumentList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26613,6 +27022,7 @@ export namespace BracketedArgumentList {
 	export type LooseArgs = [value: T.BracketedArgumentList.Loose] | T.Arguments.LooseArgs;
 	export type Kind = TSKindId.BracketedArgumentList;
 }
+
 export namespace AliasQualifiedName {
 	export type Config = ConfigFor<TSKindId.AliasQualifiedName>;
 	export interface Bound extends BoundOf<T.AliasQualifiedName, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26638,6 +27048,7 @@ export namespace AliasQualifiedName {
 	export type LooseArgs = [config: T.AliasQualifiedName.Loose];
 	export type Kind = TSKindId.AliasQualifiedName;
 }
+
 export namespace QualifiedName {
 	export type Config = ConfigFor<TSKindId.QualifiedName>;
 	export interface Bound extends BoundOf<T.QualifiedName, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26662,6 +27073,7 @@ export namespace QualifiedName {
 	export type LooseArgs = [config: T.QualifiedName.Loose];
 	export type Kind = TSKindId.QualifiedName;
 }
+
 export namespace GenericName {
 	export type Config = ConfigFor<TSKindId.GenericName>;
 	export interface Bound extends BoundOf<T.GenericName, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26686,6 +27098,7 @@ export namespace GenericName {
 	export type LooseArgs = [config: T.GenericName.Loose];
 	export type Kind = TSKindId.GenericName;
 }
+
 export namespace ArrayType {
 	export type Config = ConfigFor<TSKindId.ArrayType>;
 	export interface Bound extends BoundOf<T.ArrayType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26710,6 +27123,7 @@ export namespace ArrayType {
 	export type LooseArgs = [config: T.ArrayType.Loose];
 	export type Kind = TSKindId.ArrayType;
 }
+
 export namespace ArrayRankSpecifier {
 	export type Config = ConfigFor<TSKindId.ArrayRankSpecifier>;
 	export interface Bound extends BoundOf<T.ArrayRankSpecifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26744,6 +27158,7 @@ export namespace ArrayRankSpecifier {
 		| [children: ListItems<LooseValue<T.Expression, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.ArrayRankSpecifier;
 }
+
 export namespace NullableType {
 	export type Config = ConfigFor<TSKindId.NullableType>;
 	export interface Bound extends BoundOf<T.NullableType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26795,6 +27210,7 @@ export namespace NullableType {
 	export type LooseArgs = [value: T.NullableType.Loose];
 	export type Kind = TSKindId.NullableType;
 }
+
 export namespace PointerType {
 	export type Config = ConfigFor<TSKindId.PointerType>;
 	export interface Bound extends BoundOf<T.PointerType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26848,6 +27264,7 @@ export namespace PointerType {
 	export type LooseArgs = [value: T.PointerType.Loose];
 	export type Kind = TSKindId.PointerType;
 }
+
 export namespace FunctionPointerType {
 	export type Config = ConfigFor<TSKindId.FunctionPointerType>;
 	export interface Bound extends BoundOf<T.FunctionPointerType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26873,6 +27290,7 @@ export namespace FunctionPointerType {
 	export type LooseArgs = [config: T.FunctionPointerType.Loose];
 	export type Kind = TSKindId.FunctionPointerType;
 }
+
 export namespace CallingConvention {
 	export type Config = ConfigFor<TSKindId.CallingConvention>;
 	export interface Bound extends BoundOf<T.CallingConvention, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26897,6 +27315,7 @@ export namespace CallingConvention {
 	export type LooseArgs = [value: T.CallingConvention.Loose];
 	export type Kind = TSKindId.CallingConvention;
 }
+
 export namespace FunctionPointerParameter {
 	export type Config = ConfigFor<TSKindId.FunctionPointerParameter>;
 	export interface Bound extends BoundOf<T.FunctionPointerParameter, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26922,6 +27341,7 @@ export namespace FunctionPointerParameter {
 	export type LooseArgs = [config: T.FunctionPointerParameter.Loose];
 	export type Kind = TSKindId.FunctionPointerParameter;
 }
+
 export namespace RefType {
 	export type Config = ConfigFor<TSKindId.RefType>;
 	export interface Bound extends BoundOf<T.RefType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26946,6 +27366,7 @@ export namespace RefType {
 	export type LooseArgs = [config: T.RefType.Loose];
 	export type Kind = TSKindId.RefType;
 }
+
 export namespace ScopedType {
 	export type Config = ConfigFor<TSKindId.ScopedType>;
 	export interface Bound extends BoundOf<T.ScopedType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26972,6 +27393,7 @@ export namespace ScopedType {
 	export type LooseArgs = [value: T.ScopedType.Loose];
 	export type Kind = TSKindId.ScopedType;
 }
+
 export namespace TupleType {
 	export type Config = ConfigFor<TSKindId.TupleType>;
 	export interface Bound extends BoundOf<T.TupleType, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -26993,15 +27415,17 @@ export namespace TupleType {
 	export type Loose = LooseFor<TSKindId.TupleType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TupleType>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.TupleElement>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.TupleElement>>>];
+		| [...children: TwoOrMoreArgs<Admit<T.TupleElement>>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.TupleElement>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TupleType.Loose | LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleType.Loose]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<TwoOrMoreArgs<LooseValue<T.TupleElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>
+		  ];
 	export type Kind = TSKindId.TupleType;
 	type NonEmptySlots = Proven<
 		[
@@ -27011,6 +27435,7 @@ export namespace TupleType {
 		]
 	>;
 }
+
 export namespace TupleElement {
 	export type Config = ConfigFor<TSKindId.TupleElement>;
 	export interface Bound extends BoundOf<T.TupleElement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27035,6 +27460,7 @@ export namespace TupleElement {
 	export type LooseArgs = [config: T.TupleElement.Loose];
 	export type Kind = TSKindId.TupleElement;
 }
+
 export namespace CheckedStatement {
 	export type Config = ConfigFor<TSKindId.CheckedStatement>;
 	export interface Bound extends BoundOf<T.CheckedStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27059,6 +27485,7 @@ export namespace CheckedStatement {
 	export type LooseArgs = [config: T.CheckedStatement.Loose];
 	export type Kind = TSKindId.CheckedStatement;
 }
+
 export namespace DoStatement {
 	export type Config = ConfigFor<TSKindId.DoStatement>;
 	export interface Bound extends BoundOf<T.DoStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27083,6 +27510,7 @@ export namespace DoStatement {
 	export type LooseArgs = [config: T.DoStatement.Loose];
 	export type Kind = TSKindId.DoStatement;
 }
+
 export namespace ExpressionStatement {
 	export type Config = ConfigFor<TSKindId.ExpressionStatement>;
 	export interface Bound extends BoundOf<T.ExpressionStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27118,6 +27546,7 @@ export namespace ExpressionStatement {
 	export type LooseArgs = [value: T.ExpressionStatement.Loose];
 	export type Kind = TSKindId.ExpressionStatement;
 }
+
 export namespace FixedStatement {
 	export type Config = ConfigFor<TSKindId.FixedStatement>;
 	export interface Bound extends BoundOf<T.FixedStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27142,6 +27571,7 @@ export namespace FixedStatement {
 	export type LooseArgs = [config: T.FixedStatement.Loose];
 	export type Kind = TSKindId.FixedStatement;
 }
+
 export namespace ForStatement {
 	export type Config = ConfigFor<TSKindId.ForStatement>;
 	export interface Bound extends BoundOf<T.ForStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27178,6 +27608,7 @@ export namespace ForStatement {
 	];
 	export type Kind = TSKindId.ForStatement;
 }
+
 export namespace ReturnStatement {
 	export type Config = ConfigFor<TSKindId.ReturnStatement>;
 	export interface Bound extends BoundOf<T.ReturnStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27202,6 +27633,7 @@ export namespace ReturnStatement {
 	export type LooseArgs = [value?: T.ReturnStatement.Loose];
 	export type Kind = TSKindId.ReturnStatement;
 }
+
 export namespace LockStatement {
 	export type Config = ConfigFor<TSKindId.LockStatement>;
 	export interface Bound extends BoundOf<T.LockStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27226,6 +27658,7 @@ export namespace LockStatement {
 	export type LooseArgs = [config: T.LockStatement.Loose];
 	export type Kind = TSKindId.LockStatement;
 }
+
 export namespace YieldStatement {
 	export type Config = ConfigFor<TSKindId.YieldStatement>;
 	export interface Bound extends BoundOf<T.YieldStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27258,6 +27691,7 @@ export namespace YieldStatement {
 	>;
 	export type Kind = TSKindId.YieldStatement;
 }
+
 export namespace SwitchBody {
 	export type Config = ConfigFor<TSKindId.SwitchBody>;
 	export interface Bound extends BoundOf<T.SwitchBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27289,6 +27723,7 @@ export namespace SwitchBody {
 		| [children: ListItems<LooseValue<T.SwitchSection, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.SwitchBody;
 }
+
 export namespace SwitchSection {
 	export type Config = ConfigFor<TSKindId.SwitchSection>;
 	export interface Bound extends BoundOf<T.SwitchSection, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27313,6 +27748,7 @@ export namespace SwitchSection {
 	export type LooseArgs = [config: T.SwitchSection.Loose];
 	export type Kind = TSKindId.SwitchSection;
 }
+
 export namespace ThrowStatement {
 	export type Config = ConfigFor<TSKindId.ThrowStatement>;
 	export interface Bound extends BoundOf<T.ThrowStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27337,6 +27773,7 @@ export namespace ThrowStatement {
 	export type LooseArgs = [value?: T.ThrowStatement.Loose];
 	export type Kind = TSKindId.ThrowStatement;
 }
+
 export namespace TryStatement {
 	export type Config = ConfigFor<TSKindId.TryStatement>;
 	export interface Bound extends BoundOf<T.TryStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27361,6 +27798,7 @@ export namespace TryStatement {
 	export type LooseArgs = [config?: T.TryStatement.Loose];
 	export type Kind = TSKindId.TryStatement;
 }
+
 export namespace CatchClause {
 	export type Config = ConfigFor<TSKindId.CatchClause>;
 	export interface Bound extends BoundOf<T.CatchClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27385,6 +27823,7 @@ export namespace CatchClause {
 	export type LooseArgs = [config?: T.CatchClause.Loose];
 	export type Kind = TSKindId.CatchClause;
 }
+
 export namespace CatchDeclaration {
 	export type Config = ConfigFor<TSKindId.CatchDeclaration>;
 	export interface Bound extends BoundOf<T.CatchDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27409,6 +27848,7 @@ export namespace CatchDeclaration {
 	export type LooseArgs = [config: T.CatchDeclaration.Loose];
 	export type Kind = TSKindId.CatchDeclaration;
 }
+
 export namespace CatchFilterClause {
 	export type Config = ConfigFor<TSKindId.CatchFilterClause>;
 	export interface Bound extends BoundOf<T.CatchFilterClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27433,6 +27873,7 @@ export namespace CatchFilterClause {
 	export type LooseArgs = [value: T.CatchFilterClause.Loose];
 	export type Kind = TSKindId.CatchFilterClause;
 }
+
 export namespace FinallyClause {
 	export type Config = ConfigFor<TSKindId.FinallyClause>;
 	export interface Bound extends BoundOf<T.FinallyClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27457,6 +27898,7 @@ export namespace FinallyClause {
 	export type LooseArgs = [value?: T.FinallyClause.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.FinallyClause;
 }
+
 export namespace UnsafeStatement {
 	export type Config = ConfigFor<TSKindId.UnsafeStatement>;
 	export interface Bound extends BoundOf<T.UnsafeStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27481,6 +27923,7 @@ export namespace UnsafeStatement {
 	export type LooseArgs = [value?: T.UnsafeStatement.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.UnsafeStatement;
 }
+
 export namespace UsingStatement {
 	export type Config = ConfigFor<TSKindId.UsingStatement>;
 	export interface Bound extends BoundOf<T.UsingStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27505,6 +27948,7 @@ export namespace UsingStatement {
 	export type LooseArgs = [config: T.UsingStatement.Loose];
 	export type Kind = TSKindId.UsingStatement;
 }
+
 export namespace ForeachStatement {
 	export type Config = ConfigFor<TSKindId.ForeachStatement>;
 	export interface Bound extends BoundOf<T.ForeachStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27529,6 +27973,7 @@ export namespace ForeachStatement {
 	export type LooseArgs = [config: T.ForeachStatement.Loose];
 	export type Kind = TSKindId.ForeachStatement;
 }
+
 export namespace GotoStatement {
 	export type Config = ConfigFor<TSKindId.GotoStatement>;
 	export interface Bound extends BoundOf<T.GotoStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27553,6 +27998,7 @@ export namespace GotoStatement {
 	export type LooseArgs = [config?: T.GotoStatement.Loose];
 	export type Kind = TSKindId.GotoStatement;
 }
+
 export namespace LabeledStatement {
 	export type Config = ConfigFor<TSKindId.LabeledStatement>;
 	export interface Bound extends BoundOf<T.LabeledStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27577,6 +28023,7 @@ export namespace LabeledStatement {
 	export type LooseArgs = [config: T.LabeledStatement.Loose];
 	export type Kind = TSKindId.LabeledStatement;
 }
+
 export namespace IfStatement {
 	export type Config = ConfigFor<TSKindId.IfStatement>;
 	export interface Bound extends BoundOf<T.IfStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27601,6 +28048,7 @@ export namespace IfStatement {
 	export type LooseArgs = [config: T.IfStatement.Loose];
 	export type Kind = TSKindId.IfStatement;
 }
+
 export namespace WhileStatement {
 	export type Config = ConfigFor<TSKindId.WhileStatement>;
 	export interface Bound extends BoundOf<T.WhileStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27625,6 +28073,7 @@ export namespace WhileStatement {
 	export type LooseArgs = [config: T.WhileStatement.Loose];
 	export type Kind = TSKindId.WhileStatement;
 }
+
 export namespace LocalDeclarationStatement {
 	export type Config = ConfigFor<TSKindId.LocalDeclarationStatement>;
 	export interface Bound extends BoundOf<T.LocalDeclarationStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27650,6 +28099,7 @@ export namespace LocalDeclarationStatement {
 	export type LooseArgs = [config: T.LocalDeclarationStatement.Loose];
 	export type Kind = TSKindId.LocalDeclarationStatement;
 }
+
 export namespace LocalFunctionStatement {
 	export type Config = ConfigFor<TSKindId.LocalFunctionStatement>;
 	export interface Bound extends BoundOf<T.LocalFunctionStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27679,6 +28129,7 @@ export namespace LocalFunctionStatement {
 	export type LooseArgs = ArmRows<[config: T.LocalFunctionStatement.Loose], 'body', [['body', 'body'], [never, never]]>;
 	export type Kind = TSKindId.LocalFunctionStatement;
 }
+
 export namespace ParenthesizedPatternWithDesignation {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.ParenthesizedPatternWithDesignation>,
@@ -27721,6 +28172,7 @@ export namespace ParenthesizedPatternWithDesignation {
 	export type LooseArgs = [config: T.ParenthesizedPatternWithDesignation.Loose];
 	export type Kind = TSKindId.ParenthesizedPatternWithDesignation;
 }
+
 export namespace ConstantPattern {
 	export type Config = ConfigFor<TSKindId.ConstantPattern>;
 	export interface Bound extends BoundOf<T.ConstantPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27764,6 +28216,7 @@ export namespace ConstantPattern {
 	export type LooseArgs = [value: T.ConstantPattern.Loose];
 	export type Kind = TSKindId.ConstantPattern;
 }
+
 export namespace NameInvocationPattern {
 	export type Config = ConfigFor<TSKindId.NameInvocationPattern>;
 	export interface Bound extends BoundOf<T.NameInvocationPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27789,6 +28242,7 @@ export namespace NameInvocationPattern {
 	export type LooseArgs = [config: T.NameInvocationPattern.Loose];
 	export type Kind = TSKindId.NameInvocationPattern;
 }
+
 export namespace ComplexInvocationExpression {
 	export type Config = ConfigFor<TSKindId.ComplexInvocationExpression>;
 	export interface Bound extends BoundOf<T.ComplexInvocationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27814,6 +28268,7 @@ export namespace ComplexInvocationExpression {
 	export type LooseArgs = [config: T.ComplexInvocationExpression.Loose];
 	export type Kind = TSKindId.ComplexInvocationExpression;
 }
+
 export namespace ParenthesizedPattern {
 	export type Config = ConfigFor<TSKindId.ParenthesizedPattern>;
 	export interface Bound extends BoundOf<T.ParenthesizedPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27839,6 +28294,7 @@ export namespace ParenthesizedPattern {
 	export type LooseArgs = [value: T.ParenthesizedPattern.Loose];
 	export type Kind = TSKindId.ParenthesizedPattern;
 }
+
 export namespace VarPattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.VarPattern>,
@@ -27874,6 +28330,7 @@ export namespace VarPattern {
 	export type LooseArgs = [value: T.VarPattern.Loose];
 	export type Kind = TSKindId.VarPattern;
 }
+
 export namespace TypePattern {
 	export type Config = ConfigFor<TSKindId.TypePattern>;
 	export interface Bound extends BoundOf<T.TypePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27898,6 +28355,7 @@ export namespace TypePattern {
 	export type LooseArgs = [value: T.TypePattern.Loose];
 	export type Kind = TSKindId.TypePattern;
 }
+
 export namespace ListPattern {
 	export type Config = ConfigFor<TSKindId.ListPattern>;
 	export interface Bound extends BoundOf<T.ListPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -27932,6 +28390,7 @@ export namespace ListPattern {
 	];
 	export type Kind = TSKindId.ListPattern;
 }
+
 export namespace RecursivePattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RecursivePattern>,
@@ -28012,6 +28471,7 @@ export namespace RecursivePattern {
 	>;
 	export type Kind = TSKindId.RecursivePattern;
 }
+
 export namespace PositionalPatternClause {
 	export type Config = ConfigFor<TSKindId.PositionalPatternClause>;
 	export interface Bound extends BoundOf<T.PositionalPatternClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28044,6 +28504,7 @@ export namespace PositionalPatternClause {
 		| [children: ListItems<LooseValue<T.Subpattern, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.PositionalPatternClause;
 }
+
 export namespace PropertyPatternClause {
 	export type Config = ConfigFor<TSKindId.PropertyPatternClause>;
 	export interface Bound extends BoundOf<T.PropertyPatternClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28069,6 +28530,7 @@ export namespace PropertyPatternClause {
 	export type LooseArgs = [value?: T.PropertyPatternClause.Loose] | T.Subpatterns.LooseArgs;
 	export type Kind = TSKindId.PropertyPatternClause;
 }
+
 export namespace Subpattern {
 	export type Config = ConfigFor<TSKindId.Subpattern>;
 	export interface Bound extends BoundOf<T.Subpattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28093,6 +28555,7 @@ export namespace Subpattern {
 	export type LooseArgs = [config: T.Subpattern.Loose];
 	export type Kind = TSKindId.Subpattern;
 }
+
 export namespace RelationalPattern {
 	export type Config = ConfigFor<TSKindId.RelationalPattern>;
 	export interface Bound extends BoundOf<T.RelationalPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28117,6 +28580,7 @@ export namespace RelationalPattern {
 	export type LooseArgs = [config: T.RelationalPattern.Loose];
 	export type Kind = TSKindId.RelationalPattern;
 }
+
 export namespace NegatedPattern {
 	export type Config = ConfigFor<TSKindId.NegatedPattern>;
 	export interface Bound extends BoundOf<T.NegatedPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28141,6 +28605,7 @@ export namespace NegatedPattern {
 	export type LooseArgs = [value: T.NegatedPattern.Loose];
 	export type Kind = TSKindId.NegatedPattern;
 }
+
 export namespace AndPattern {
 	export type Config = ConfigFor<TSKindId.AndPattern>;
 	export interface Bound extends BoundOf<T.AndPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28165,6 +28630,7 @@ export namespace AndPattern {
 	export type LooseArgs = [config: T.AndPattern.Loose];
 	export type Kind = TSKindId.AndPattern;
 }
+
 export namespace OrPattern {
 	export type Config = ConfigFor<TSKindId.OrPattern>;
 	export interface Bound extends BoundOf<T.OrPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28189,6 +28655,7 @@ export namespace OrPattern {
 	export type LooseArgs = [config: T.OrPattern.Loose];
 	export type Kind = TSKindId.OrPattern;
 }
+
 export namespace DeclarationPattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DeclarationPattern>,
@@ -28224,6 +28691,7 @@ export namespace DeclarationPattern {
 	export type LooseArgs = [config: T.DeclarationPattern.Loose];
 	export type Kind = TSKindId.DeclarationPattern;
 }
+
 export namespace VariableDesignation {
 	export type Config = ConfigFor<TSKindId.VariableDesignation>;
 	export interface Bound extends BoundOf<T.VariableDesignation, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28249,6 +28717,7 @@ export namespace VariableDesignation {
 	export type LooseArgs = [value: T.VariableDesignation.Loose];
 	export type Kind = TSKindId.VariableDesignation;
 }
+
 export namespace ParenthesizedVariableDesignation {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.ParenthesizedVariableDesignation>,
@@ -28322,6 +28791,7 @@ export namespace ParenthesizedVariableDesignation {
 		  ];
 	export type Kind = TSKindId.ParenthesizedVariableDesignation;
 }
+
 export namespace AssignmentExpression {
 	export type Config = ConfigFor<TSKindId.AssignmentExpression>;
 	export interface Bound extends BoundOf<T.AssignmentExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28347,6 +28817,7 @@ export namespace AssignmentExpression {
 	export type LooseArgs = [config: T.AssignmentExpression.Loose];
 	export type Kind = TSKindId.AssignmentExpression;
 }
+
 export namespace BinaryExpression {
 	export type Config = ConfigFor<TSKindId.BinaryExpression>;
 	export interface Bound extends BoundOf<T.BinaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28371,6 +28842,7 @@ export namespace BinaryExpression {
 	export type LooseArgs = [config: T.BinaryExpression.Loose];
 	export type Kind = TSKindId.BinaryExpression;
 }
+
 export namespace PostfixUnaryExpression {
 	export type Config = ConfigFor<TSKindId.PostfixUnaryExpression>;
 	export interface Bound extends BoundOf<T.PostfixUnaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28396,6 +28868,7 @@ export namespace PostfixUnaryExpression {
 	export type LooseArgs = [config: T.PostfixUnaryExpression.Loose];
 	export type Kind = TSKindId.PostfixUnaryExpression;
 }
+
 export namespace PrefixUnaryExpression {
 	export type Config = ConfigFor<TSKindId.PrefixUnaryExpression>;
 	export interface Bound extends BoundOf<T.PrefixUnaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28421,6 +28894,7 @@ export namespace PrefixUnaryExpression {
 	export type LooseArgs = [config: T.PrefixUnaryExpression.Loose];
 	export type Kind = TSKindId.PrefixUnaryExpression;
 }
+
 export namespace PointerIndirectionExpression {
 	export type Config = ConfigFor<TSKindId.PointerIndirectionExpression>;
 	export interface Bound extends BoundOf<T.PointerIndirectionExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28446,6 +28920,7 @@ export namespace PointerIndirectionExpression {
 	export type LooseArgs = [value: T.PointerIndirectionExpression.Loose];
 	export type Kind = TSKindId.PointerIndirectionExpression;
 }
+
 export namespace QueryExpression {
 	export type Config = ConfigFor<TSKindId.QueryExpression>;
 	export interface Bound extends BoundOf<T.QueryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28500,6 +28975,7 @@ export namespace QueryExpression {
 	];
 	export type Kind = TSKindId.QueryExpression;
 }
+
 export namespace FromClause {
 	export type Config = ConfigFor<TSKindId.FromClause>;
 	export interface Bound extends BoundOf<T.FromClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28524,6 +29000,7 @@ export namespace FromClause {
 	export type LooseArgs = [config: T.FromClause.Loose];
 	export type Kind = TSKindId.FromClause;
 }
+
 export namespace JoinClause {
 	export type Config = ConfigFor<TSKindId.JoinClause>;
 	export interface Bound extends BoundOf<T.JoinClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28548,6 +29025,7 @@ export namespace JoinClause {
 	export type LooseArgs = [config: T.JoinClause.Loose];
 	export type Kind = TSKindId.JoinClause;
 }
+
 export namespace JoinIntoClause {
 	export type Config = ConfigFor<TSKindId.JoinIntoClause>;
 	export interface Bound extends BoundOf<T.JoinIntoClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28572,6 +29050,7 @@ export namespace JoinIntoClause {
 	export type LooseArgs = [value: T.JoinIntoClause.Loose];
 	export type Kind = TSKindId.JoinIntoClause;
 }
+
 export namespace LetClause {
 	export type Config = ConfigFor<TSKindId.LetClause>;
 	export interface Bound extends BoundOf<T.LetClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28596,6 +29075,7 @@ export namespace LetClause {
 	export type LooseArgs = [config: T.LetClause.Loose];
 	export type Kind = TSKindId.LetClause;
 }
+
 export namespace OrderByClause {
 	export type Config = ConfigFor<TSKindId.OrderByClause>;
 	export interface Bound extends BoundOf<T.OrderByClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28635,6 +29115,7 @@ export namespace OrderByClause {
 		]
 	>;
 }
+
 export namespace WhereClause {
 	export type Config = ConfigFor<TSKindId.WhereClause>;
 	export interface Bound extends BoundOf<T.WhereClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28659,6 +29140,7 @@ export namespace WhereClause {
 	export type LooseArgs = [value: T.WhereClause.Loose];
 	export type Kind = TSKindId.WhereClause;
 }
+
 export namespace GroupClause {
 	export type Config = ConfigFor<TSKindId.GroupClause>;
 	export interface Bound extends BoundOf<T.GroupClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28683,6 +29165,7 @@ export namespace GroupClause {
 	export type LooseArgs = [config: T.GroupClause.Loose];
 	export type Kind = TSKindId.GroupClause;
 }
+
 export namespace SelectClause {
 	export type Config = ConfigFor<TSKindId.SelectClause>;
 	export interface Bound extends BoundOf<T.SelectClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28707,6 +29190,7 @@ export namespace SelectClause {
 	export type LooseArgs = [value: T.SelectClause.Loose];
 	export type Kind = TSKindId.SelectClause;
 }
+
 export namespace ConditionalExpression {
 	export type Config = ConfigFor<TSKindId.ConditionalExpression>;
 	export interface Bound extends BoundOf<T.ConditionalExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28732,6 +29216,7 @@ export namespace ConditionalExpression {
 	export type LooseArgs = [config: T.ConditionalExpression.Loose];
 	export type Kind = TSKindId.ConditionalExpression;
 }
+
 export namespace ConditionalAccessExpression {
 	export type Config = ConfigFor<TSKindId.ConditionalAccessExpression>;
 	export interface Bound extends BoundOf<T.ConditionalAccessExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28757,6 +29242,7 @@ export namespace ConditionalAccessExpression {
 	export type LooseArgs = [config: T.ConditionalAccessExpression.Loose];
 	export type Kind = TSKindId.ConditionalAccessExpression;
 }
+
 export namespace AsExpression {
 	export type Config = ConfigFor<TSKindId.AsExpression>;
 	export interface Bound extends BoundOf<T.AsExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28781,6 +29267,7 @@ export namespace AsExpression {
 	export type LooseArgs = [config: T.AsExpression.Loose];
 	export type Kind = TSKindId.AsExpression;
 }
+
 export namespace IsExpression {
 	export type Config = ConfigFor<TSKindId.IsExpression>;
 	export interface Bound extends BoundOf<T.IsExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28805,6 +29292,7 @@ export namespace IsExpression {
 	export type LooseArgs = [config: T.IsExpression.Loose];
 	export type Kind = TSKindId.IsExpression;
 }
+
 export namespace IsPatternExpression {
 	export type Config = ConfigFor<TSKindId.IsPatternExpression>;
 	export interface Bound extends BoundOf<T.IsPatternExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28830,6 +29318,7 @@ export namespace IsPatternExpression {
 	export type LooseArgs = [config: T.IsPatternExpression.Loose];
 	export type Kind = TSKindId.IsPatternExpression;
 }
+
 export namespace CastExpression {
 	export type Config = ConfigFor<TSKindId.CastExpression>;
 	export interface Bound extends BoundOf<T.CastExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28854,6 +29343,7 @@ export namespace CastExpression {
 	export type LooseArgs = [config: T.CastExpression.Loose];
 	export type Kind = TSKindId.CastExpression;
 }
+
 export namespace CheckedExpression {
 	export type Config = ConfigFor<TSKindId.CheckedExpression>;
 	export interface Bound extends BoundOf<T.CheckedExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28878,6 +29368,7 @@ export namespace CheckedExpression {
 	export type LooseArgs = [config: T.CheckedExpression.Loose];
 	export type Kind = TSKindId.CheckedExpression;
 }
+
 export namespace InvocationExpression {
 	export type Config = ConfigFor<TSKindId.InvocationExpression>;
 	export interface Bound extends BoundOf<T.InvocationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28903,6 +29394,7 @@ export namespace InvocationExpression {
 	export type LooseArgs = [config: T.InvocationExpression.Loose];
 	export type Kind = TSKindId.InvocationExpression;
 }
+
 export namespace SwitchExpression {
 	export type Config = ConfigFor<TSKindId.SwitchExpression>;
 	export interface Bound extends BoundOf<T.SwitchExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28939,6 +29431,7 @@ export namespace SwitchExpression {
 	];
 	export type Kind = TSKindId.SwitchExpression;
 }
+
 export namespace SwitchExpressionArm {
 	export type Config = ConfigFor<TSKindId.SwitchExpressionArm>;
 	export interface Bound extends BoundOf<T.SwitchExpressionArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28964,6 +29457,7 @@ export namespace SwitchExpressionArm {
 	export type LooseArgs = [config: T.SwitchExpressionArm.Loose];
 	export type Kind = TSKindId.SwitchExpressionArm;
 }
+
 export namespace WhenClause {
 	export type Config = ConfigFor<TSKindId.WhenClause>;
 	export interface Bound extends BoundOf<T.WhenClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28988,6 +29482,7 @@ export namespace WhenClause {
 	export type LooseArgs = [value: T.WhenClause.Loose];
 	export type Kind = TSKindId.WhenClause;
 }
+
 export namespace AwaitExpression {
 	export type Config = ConfigFor<TSKindId.AwaitExpression>;
 	export interface Bound extends BoundOf<T.AwaitExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29012,6 +29507,7 @@ export namespace AwaitExpression {
 	export type LooseArgs = [value: T.AwaitExpression.Loose];
 	export type Kind = TSKindId.AwaitExpression;
 }
+
 export namespace ThrowExpression {
 	export type Config = ConfigFor<TSKindId.ThrowExpression>;
 	export interface Bound extends BoundOf<T.ThrowExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29036,6 +29532,7 @@ export namespace ThrowExpression {
 	export type LooseArgs = [value: T.ThrowExpression.Loose];
 	export type Kind = TSKindId.ThrowExpression;
 }
+
 export namespace ElementAccessExpression {
 	export type Config = ConfigFor<TSKindId.ElementAccessExpression>;
 	export interface Bound extends BoundOf<T.ElementAccessExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29061,6 +29558,7 @@ export namespace ElementAccessExpression {
 	export type LooseArgs = [config: T.ElementAccessExpression.Loose];
 	export type Kind = TSKindId.ElementAccessExpression;
 }
+
 export namespace InterpolatedStringExpression {
 	export type Config = ConfigFor<TSKindId.InterpolatedStringExpression>;
 	export interface Bound extends BoundOf<T.InterpolatedStringExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29122,6 +29620,7 @@ export namespace InterpolatedStringExpression {
 	>;
 	export type Kind = TSKindId.InterpolatedStringExpression;
 }
+
 export namespace Interpolation {
 	export type Config = ConfigFor<TSKindId.Interpolation>;
 	export interface Bound extends BoundOf<T.Interpolation, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29146,6 +29645,7 @@ export namespace Interpolation {
 	export type LooseArgs = [config: T.Interpolation.Loose];
 	export type Kind = TSKindId.Interpolation;
 }
+
 export namespace InterpolationAlignmentClause {
 	export type Config = ConfigFor<TSKindId.InterpolationAlignmentClause>;
 	export interface Bound extends BoundOf<T.InterpolationAlignmentClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29171,6 +29671,7 @@ export namespace InterpolationAlignmentClause {
 	export type LooseArgs = [value: T.InterpolationAlignmentClause.Loose];
 	export type Kind = TSKindId.InterpolationAlignmentClause;
 }
+
 export namespace MemberAccessExpression {
 	export type Config = ConfigFor<TSKindId.MemberAccessExpression>;
 	export interface Bound extends BoundOf<T.MemberAccessExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29196,6 +29697,7 @@ export namespace MemberAccessExpression {
 	export type LooseArgs = [config: T.MemberAccessExpression.Loose];
 	export type Kind = TSKindId.MemberAccessExpression;
 }
+
 export namespace MemberBindingExpression {
 	export type Config = ConfigFor<TSKindId.MemberBindingExpression>;
 	export interface Bound extends BoundOf<T.MemberBindingExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29221,6 +29723,7 @@ export namespace MemberBindingExpression {
 	export type LooseArgs = [value: T.MemberBindingExpression.Loose];
 	export type Kind = TSKindId.MemberBindingExpression;
 }
+
 export namespace ObjectCreationExpression {
 	export type Config = ConfigFor<TSKindId.ObjectCreationExpression>;
 	export interface Bound extends BoundOf<T.ObjectCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29246,6 +29749,7 @@ export namespace ObjectCreationExpression {
 	export type LooseArgs = [config: T.ObjectCreationExpression.Loose];
 	export type Kind = TSKindId.ObjectCreationExpression;
 }
+
 export namespace ParenthesizedExpression {
 	export type Config = ConfigFor<TSKindId.ParenthesizedExpression>;
 	export interface Bound extends BoundOf<T.ParenthesizedExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29271,6 +29775,7 @@ export namespace ParenthesizedExpression {
 	export type LooseArgs = [value: T.ParenthesizedExpression.Loose];
 	export type Kind = TSKindId.ParenthesizedExpression;
 }
+
 export namespace ParenthesizedLvalueExpression {
 	export type Config = ConfigFor<TSKindId.ParenthesizedLvalueExpression>;
 	export interface Bound extends BoundOf<T.ParenthesizedLvalueExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29296,6 +29801,7 @@ export namespace ParenthesizedLvalueExpression {
 	export type LooseArgs = [value: T.ParenthesizedLvalueExpression.Loose];
 	export type Kind = TSKindId.ParenthesizedLvalueExpression;
 }
+
 export namespace LambdaExpression {
 	export type Config = ConfigFor<TSKindId.LambdaExpression>;
 	export interface Bound extends BoundOf<T.LambdaExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29320,6 +29826,7 @@ export namespace LambdaExpression {
 	export type LooseArgs = [config: T.LambdaExpression.Loose];
 	export type Kind = TSKindId.LambdaExpression;
 }
+
 export namespace ArrayCreationExpression {
 	export type Config = ConfigFor<TSKindId.ArrayCreationExpression>;
 	export interface Bound extends BoundOf<T.ArrayCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29345,6 +29852,7 @@ export namespace ArrayCreationExpression {
 	export type LooseArgs = [config: T.ArrayCreationExpression.Loose];
 	export type Kind = TSKindId.ArrayCreationExpression;
 }
+
 export namespace AnonymousMethodExpression {
 	export type Config = ConfigFor<TSKindId.AnonymousMethodExpression>;
 	export interface Bound extends BoundOf<T.AnonymousMethodExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29370,6 +29878,7 @@ export namespace AnonymousMethodExpression {
 	export type LooseArgs = [config?: T.AnonymousMethodExpression.Loose];
 	export type Kind = TSKindId.AnonymousMethodExpression;
 }
+
 export namespace AnonymousObjectCreationExpression {
 	export type Config = ConfigFor<TSKindId.AnonymousObjectCreationExpression>;
 	export interface Bound
@@ -29400,6 +29909,7 @@ export namespace AnonymousObjectCreationExpression {
 		| T.AnonymousObjectMemberDeclarators.LooseArgs;
 	export type Kind = TSKindId.AnonymousObjectCreationExpression;
 }
+
 export namespace ImplicitArrayCreationExpression {
 	export type Config = ConfigFor<TSKindId.ImplicitArrayCreationExpression>;
 	export interface Bound extends BoundOf<T.ImplicitArrayCreationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29425,6 +29935,7 @@ export namespace ImplicitArrayCreationExpression {
 	export type LooseArgs = [config?: T.ImplicitArrayCreationExpression.Loose];
 	export type Kind = TSKindId.ImplicitArrayCreationExpression;
 }
+
 export namespace ImplicitObjectCreationExpression {
 	export type Config = ConfigFor<TSKindId.ImplicitObjectCreationExpression>;
 	export interface Bound
@@ -29451,6 +29962,7 @@ export namespace ImplicitObjectCreationExpression {
 	export type LooseArgs = [config?: T.ImplicitObjectCreationExpression.Loose];
 	export type Kind = TSKindId.ImplicitObjectCreationExpression;
 }
+
 export namespace ImplicitStackallocExpression {
 	export type Config = ConfigFor<TSKindId.ImplicitStackallocExpression>;
 	export interface Bound extends BoundOf<T.ImplicitStackallocExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29476,6 +29988,7 @@ export namespace ImplicitStackallocExpression {
 	export type LooseArgs = [value?: T.ImplicitStackallocExpression.Loose] | T.InitializerExpression.LooseArgs;
 	export type Kind = TSKindId.ImplicitStackallocExpression;
 }
+
 export namespace CollectionExpression {
 	export type Config = ConfigFor<TSKindId.CollectionExpression>;
 	export interface Bound extends BoundOf<T.CollectionExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29501,6 +30014,7 @@ export namespace CollectionExpression {
 	export type LooseArgs = [value?: T.CollectionExpression.Loose] | T.CollectionElements.LooseArgs;
 	export type Kind = TSKindId.CollectionExpression;
 }
+
 export namespace CollectionElement {
 	export type Config = ConfigFor<TSKindId.CollectionElement>;
 	export interface Bound extends BoundOf<T.CollectionElement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29525,6 +30039,7 @@ export namespace CollectionElement {
 	export type LooseArgs = [value: T.CollectionElement.Loose];
 	export type Kind = TSKindId.CollectionElement;
 }
+
 export namespace ExpressionElement {
 	export type Config = ConfigFor<TSKindId.ExpressionElement>;
 	export interface Bound extends BoundOf<T.ExpressionElement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29549,6 +30064,7 @@ export namespace ExpressionElement {
 	export type LooseArgs = [value: T.ExpressionElement.Loose];
 	export type Kind = TSKindId.ExpressionElement;
 }
+
 export namespace SpreadElement {
 	export type Config = ConfigFor<TSKindId.SpreadElement>;
 	export interface Bound extends BoundOf<T.SpreadElement, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29573,6 +30089,7 @@ export namespace SpreadElement {
 	export type LooseArgs = [value: T.SpreadElement.Loose];
 	export type Kind = TSKindId.SpreadElement;
 }
+
 export namespace InitializerExpression {
 	export type Config = ConfigFor<TSKindId.InitializerExpression>;
 	export interface Bound extends BoundOf<T.InitializerExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29598,6 +30115,7 @@ export namespace InitializerExpression {
 	export type LooseArgs = [value?: T.InitializerExpression.Loose] | T.Expressions.LooseArgs;
 	export type Kind = TSKindId.InitializerExpression;
 }
+
 export namespace DeclarationExpression {
 	export type Config = ConfigFor<TSKindId.DeclarationExpression>;
 	export interface Bound extends BoundOf<T.DeclarationExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29623,6 +30141,7 @@ export namespace DeclarationExpression {
 	export type LooseArgs = [config: T.DeclarationExpression.Loose];
 	export type Kind = TSKindId.DeclarationExpression;
 }
+
 export namespace DefaultExpression {
 	export type Config = ConfigFor<TSKindId.DefaultExpression>;
 	export interface Bound extends BoundOf<T.DefaultExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29647,6 +30166,7 @@ export namespace DefaultExpression {
 	export type LooseArgs = [value?: T.DefaultExpression.Loose];
 	export type Kind = TSKindId.DefaultExpression;
 }
+
 export namespace WithExpression {
 	export type Config = ConfigFor<TSKindId.WithExpression>;
 	export interface Bound extends BoundOf<T.WithExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29683,6 +30203,7 @@ export namespace WithExpression {
 	];
 	export type Kind = TSKindId.WithExpression;
 }
+
 export namespace WithInitializer {
 	export type Config = ConfigFor<TSKindId.WithInitializer>;
 	export interface Bound extends BoundOf<T.WithInitializer, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29707,6 +30228,7 @@ export namespace WithInitializer {
 	export type LooseArgs = [config: T.WithInitializer.Loose];
 	export type Kind = TSKindId.WithInitializer;
 }
+
 export namespace SizeofExpression {
 	export type Config = ConfigFor<TSKindId.SizeofExpression>;
 	export interface Bound extends BoundOf<T.SizeofExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29731,6 +30253,7 @@ export namespace SizeofExpression {
 	export type LooseArgs = [value: T.SizeofExpression.Loose];
 	export type Kind = TSKindId.SizeofExpression;
 }
+
 export namespace TypeofExpression {
 	export type Config = ConfigFor<TSKindId.TypeofExpression>;
 	export interface Bound extends BoundOf<T.TypeofExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29755,6 +30278,7 @@ export namespace TypeofExpression {
 	export type LooseArgs = [value: T.TypeofExpression.Loose];
 	export type Kind = TSKindId.TypeofExpression;
 }
+
 export namespace MakerefExpression {
 	export type Config = ConfigFor<TSKindId.MakerefExpression>;
 	export interface Bound extends BoundOf<T.MakerefExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29779,6 +30303,7 @@ export namespace MakerefExpression {
 	export type LooseArgs = [value: T.MakerefExpression.Loose];
 	export type Kind = TSKindId.MakerefExpression;
 }
+
 export namespace RefExpression {
 	export type Config = ConfigFor<TSKindId.RefExpression>;
 	export interface Bound extends BoundOf<T.RefExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29803,6 +30328,7 @@ export namespace RefExpression {
 	export type LooseArgs = [value: T.RefExpression.Loose];
 	export type Kind = TSKindId.RefExpression;
 }
+
 export namespace ReftypeExpression {
 	export type Config = ConfigFor<TSKindId.ReftypeExpression>;
 	export interface Bound extends BoundOf<T.ReftypeExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29827,6 +30353,7 @@ export namespace ReftypeExpression {
 	export type LooseArgs = [value: T.ReftypeExpression.Loose];
 	export type Kind = TSKindId.ReftypeExpression;
 }
+
 export namespace RefvalueExpression {
 	export type Config = ConfigFor<TSKindId.RefvalueExpression>;
 	export interface Bound extends BoundOf<T.RefvalueExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29852,6 +30379,7 @@ export namespace RefvalueExpression {
 	export type LooseArgs = [config: T.RefvalueExpression.Loose];
 	export type Kind = TSKindId.RefvalueExpression;
 }
+
 export namespace StackallocExpression {
 	export type Config = ConfigFor<TSKindId.StackallocExpression>;
 	export interface Bound extends BoundOf<T.StackallocExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29877,6 +30405,7 @@ export namespace StackallocExpression {
 	export type LooseArgs = [config: T.StackallocExpression.Loose];
 	export type Kind = TSKindId.StackallocExpression;
 }
+
 export namespace RangeExpression {
 	export type Config = ConfigFor<TSKindId.RangeExpression>;
 	export interface Bound extends BoundOf<T.RangeExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29901,6 +30430,7 @@ export namespace RangeExpression {
 	export type LooseArgs = [config?: T.RangeExpression.Loose];
 	export type Kind = TSKindId.RangeExpression;
 }
+
 export namespace TupleExpression {
 	export type Config = ConfigFor<TSKindId.TupleExpression>;
 	export interface Bound extends BoundOf<T.TupleExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29922,15 +30452,15 @@ export namespace TupleExpression {
 	export type Loose = LooseFor<TSKindId.TupleExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TupleExpression>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.Argument>>]
-		| [children: ListItems<NonEmptyArgs<Admit<T.Argument>>>];
+		| [...children: TwoOrMoreArgs<Admit<T.Argument>>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.Argument>>>];
 	export type LooseArgs =
 		| [
-				...children: NonEmptyArgs<
-					T.TupleExpression.Loose | LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
-				>
+				...children:
+					| TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| [T.TupleExpression.Loose]
 		  ]
-		| [children: ListItems<NonEmptyArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Argument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.TupleExpression;
 	type NonEmptySlots = Proven<
 		[
@@ -29940,6 +30470,7 @@ export namespace TupleExpression {
 		]
 	>;
 }
+
 export namespace CharacterLiteral {
 	export type Config = ConfigFor<TSKindId.CharacterLiteral>;
 	export interface Bound extends BoundOf<T.CharacterLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -29964,6 +30495,7 @@ export namespace CharacterLiteral {
 	export type LooseArgs = [value: T.CharacterLiteral.Loose];
 	export type Kind = TSKindId.CharacterLiteral;
 }
+
 export namespace StringLiteral {
 	export type Config = ConfigFor<TSKindId.StringLiteral>;
 	export interface Bound extends BoundOf<T.StringLiteral, BoundByKindId>, NodeMethods, HoldsSource {
@@ -29988,6 +30520,7 @@ export namespace StringLiteral {
 	export type LooseArgs = [config?: T.StringLiteral.Loose];
 	export type Kind = TSKindId.StringLiteral;
 }
+
 export namespace VerbatimStringLiteral {
 	export type Config = ConfigFor<TSKindId.VerbatimStringLiteral>;
 	export interface Bound extends BoundOf<T.VerbatimStringLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30013,6 +30546,7 @@ export namespace VerbatimStringLiteral {
 	export type LooseArgs = [config: T.VerbatimStringLiteral.Loose];
 	export type Kind = TSKindId.VerbatimStringLiteral;
 }
+
 export namespace RawStringLiteral {
 	export type Config = ConfigFor<TSKindId.RawStringLiteral>;
 	export interface Bound extends BoundOf<T.RawStringLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30037,6 +30571,7 @@ export namespace RawStringLiteral {
 	export type LooseArgs = [config: T.RawStringLiteral.Loose];
 	export type Kind = TSKindId.RawStringLiteral;
 }
+
 export namespace PreprocIf {
 	export type Config = ConfigFor<TSKindId.PreprocIf>;
 	export interface Bound extends BoundOf<T.PreprocIf, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30061,6 +30596,7 @@ export namespace PreprocIf {
 	export type LooseArgs = [config: T.PreprocIf.Loose];
 	export type Kind = TSKindId.PreprocIf;
 }
+
 export namespace PreprocElse {
 	export type Config = ConfigFor<TSKindId.PreprocElse>;
 	export interface Bound extends BoundOf<T.PreprocElse, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30092,6 +30628,7 @@ export namespace PreprocElse {
 		| [children: ListItems<LooseValue<T.Declaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
 	export type Kind = TSKindId.PreprocElse;
 }
+
 export namespace PreprocElif {
 	export type Config = ConfigFor<TSKindId.PreprocElif>;
 	export interface Bound extends BoundOf<T.PreprocElif, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30116,6 +30653,7 @@ export namespace PreprocElif {
 	export type LooseArgs = [config: T.PreprocElif.Loose];
 	export type Kind = TSKindId.PreprocElif;
 }
+
 export namespace PreprocIfInTopLevel {
 	export type Config = ConfigFor<TSKindId.PreprocIfInTopLevel>;
 	export interface Bound extends BoundOf<T.PreprocIfInTopLevel, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30141,6 +30679,7 @@ export namespace PreprocIfInTopLevel {
 	export type LooseArgs = [config: T.PreprocIfInTopLevel.Loose];
 	export type Kind = TSKindId.PreprocIfInTopLevel;
 }
+
 export namespace PreprocElseInTopLevel {
 	export type Config = ConfigFor<TSKindId.PreprocElseInTopLevel>;
 	export interface Bound extends BoundOf<T.PreprocElseInTopLevel, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30231,6 +30770,7 @@ export namespace PreprocElseInTopLevel {
 		  ];
 	export type Kind = TSKindId.PreprocElseInTopLevel;
 }
+
 export namespace PreprocElifInTopLevel {
 	export type Config = ConfigFor<TSKindId.PreprocElifInTopLevel>;
 	export interface Bound extends BoundOf<T.PreprocElifInTopLevel, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30256,6 +30796,7 @@ export namespace PreprocElifInTopLevel {
 	export type LooseArgs = [config: T.PreprocElifInTopLevel.Loose];
 	export type Kind = TSKindId.PreprocElifInTopLevel;
 }
+
 export namespace PreprocIfInExpression {
 	export type Config = ConfigFor<TSKindId.PreprocIfInExpression>;
 	export interface Bound extends BoundOf<T.PreprocIfInExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30281,6 +30822,7 @@ export namespace PreprocIfInExpression {
 	export type LooseArgs = [config: T.PreprocIfInExpression.Loose];
 	export type Kind = TSKindId.PreprocIfInExpression;
 }
+
 export namespace PreprocElseInExpression {
 	export type Config = ConfigFor<TSKindId.PreprocElseInExpression>;
 	export interface Bound extends BoundOf<T.PreprocElseInExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30306,6 +30848,7 @@ export namespace PreprocElseInExpression {
 	export type LooseArgs = [value?: T.PreprocElseInExpression.Loose];
 	export type Kind = TSKindId.PreprocElseInExpression;
 }
+
 export namespace PreprocElifInExpression {
 	export type Config = ConfigFor<TSKindId.PreprocElifInExpression>;
 	export interface Bound extends BoundOf<T.PreprocElifInExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30331,6 +30874,7 @@ export namespace PreprocElifInExpression {
 	export type LooseArgs = [config: T.PreprocElifInExpression.Loose];
 	export type Kind = TSKindId.PreprocElifInExpression;
 }
+
 export namespace PreprocIfInEnumMemberDeclaration {
 	export type Config = ConfigFor<TSKindId.PreprocIfInEnumMemberDeclaration>;
 	export interface Bound
@@ -30357,6 +30901,7 @@ export namespace PreprocIfInEnumMemberDeclaration {
 	export type LooseArgs = [config: T.PreprocIfInEnumMemberDeclaration.Loose];
 	export type Kind = TSKindId.PreprocIfInEnumMemberDeclaration;
 }
+
 export namespace PreprocElseInEnumMemberDeclaration {
 	export type Config = ConfigFor<TSKindId.PreprocElseInEnumMemberDeclaration>;
 	export interface Bound
@@ -30383,6 +30928,7 @@ export namespace PreprocElseInEnumMemberDeclaration {
 	export type LooseArgs = [value?: T.PreprocElseInEnumMemberDeclaration.Loose];
 	export type Kind = TSKindId.PreprocElseInEnumMemberDeclaration;
 }
+
 export namespace PreprocElifInEnumMemberDeclaration {
 	export type Config = ConfigFor<TSKindId.PreprocElifInEnumMemberDeclaration>;
 	export interface Bound
@@ -30409,6 +30955,7 @@ export namespace PreprocElifInEnumMemberDeclaration {
 	export type LooseArgs = [config: T.PreprocElifInEnumMemberDeclaration.Loose];
 	export type Kind = TSKindId.PreprocElifInEnumMemberDeclaration;
 }
+
 export namespace PreprocIfInAttributeList {
 	export type Config = ConfigFor<TSKindId.PreprocIfInAttributeList>;
 	export interface Bound extends BoundOf<T.PreprocIfInAttributeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30434,6 +30981,7 @@ export namespace PreprocIfInAttributeList {
 	export type LooseArgs = [config: T.PreprocIfInAttributeList.Loose];
 	export type Kind = TSKindId.PreprocIfInAttributeList;
 }
+
 export namespace PreprocElseInAttributeList {
 	export type Config = ConfigFor<TSKindId.PreprocElseInAttributeList>;
 	export interface Bound extends BoundOf<T.PreprocElseInAttributeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30459,6 +31007,7 @@ export namespace PreprocElseInAttributeList {
 	export type LooseArgs = [value?: T.PreprocElseInAttributeList.Loose];
 	export type Kind = TSKindId.PreprocElseInAttributeList;
 }
+
 export namespace PreprocElifInAttributeList {
 	export type Config = ConfigFor<TSKindId.PreprocElifInAttributeList>;
 	export interface Bound extends BoundOf<T.PreprocElifInAttributeList, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30484,6 +31033,7 @@ export namespace PreprocElifInAttributeList {
 	export type LooseArgs = [config: T.PreprocElifInAttributeList.Loose];
 	export type Kind = TSKindId.PreprocElifInAttributeList;
 }
+
 export namespace PreprocParenthesizedExpression {
 	export type Config = ConfigFor<TSKindId.PreprocParenthesizedExpression>;
 	export interface Bound extends BoundOf<T.PreprocParenthesizedExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30520,6 +31070,7 @@ export namespace PreprocParenthesizedExpression {
 	export type LooseArgs = [value: T.PreprocParenthesizedExpression.Loose];
 	export type Kind = TSKindId.PreprocParenthesizedExpression;
 }
+
 export namespace UnaryExpression {
 	export type Config = ConfigFor<TSKindId.UnaryExpression>;
 	export interface Bound extends BoundOf<T.UnaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30555,6 +31106,7 @@ export namespace UnaryExpression {
 	export type LooseArgs = [value: T.UnaryExpression.Loose];
 	export type Kind = TSKindId.UnaryExpression;
 }
+
 export namespace PreprocBinaryExpression {
 	export type Config = ConfigFor<TSKindId.PreprocBinaryExpression>;
 	export interface Bound extends BoundOf<T.PreprocBinaryExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30580,6 +31132,7 @@ export namespace PreprocBinaryExpression {
 	export type LooseArgs = [config: T.PreprocBinaryExpression.Loose];
 	export type Kind = TSKindId.PreprocBinaryExpression;
 }
+
 export namespace PreprocRegion {
 	export type Config = ConfigFor<TSKindId.PreprocRegion>;
 	export interface Bound extends BoundOf<T.PreprocRegion, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30604,6 +31157,7 @@ export namespace PreprocRegion {
 	export type LooseArgs = [config: T.PreprocRegion.Loose];
 	export type Kind = TSKindId.PreprocRegion;
 }
+
 export namespace PreprocEndregion {
 	export type Config = ConfigFor<TSKindId.PreprocEndregion>;
 	export interface Bound extends BoundOf<T.PreprocEndregion, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30628,6 +31182,7 @@ export namespace PreprocEndregion {
 	export type LooseArgs = [config: T.PreprocEndregion.Loose];
 	export type Kind = TSKindId.PreprocEndregion;
 }
+
 export namespace PreprocLine {
 	export type Config = ConfigFor<TSKindId.PreprocLine>;
 	export interface Bound extends BoundOf<T.PreprocLine, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30652,6 +31207,7 @@ export namespace PreprocLine {
 	export type LooseArgs = [config: T.PreprocLine.Loose];
 	export type Kind = TSKindId.PreprocLine;
 }
+
 export namespace PreprocPragma {
 	export type Config = ConfigFor<TSKindId.PreprocPragma>;
 	export interface Bound extends BoundOf<T.PreprocPragma, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30676,6 +31232,7 @@ export namespace PreprocPragma {
 	export type LooseArgs = [config: T.PreprocPragma.Loose];
 	export type Kind = TSKindId.PreprocPragma;
 }
+
 export namespace PreprocNullable {
 	export type Config = ConfigFor<TSKindId.PreprocNullable>;
 	export interface Bound extends BoundOf<T.PreprocNullable, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30700,6 +31257,7 @@ export namespace PreprocNullable {
 	export type LooseArgs = [config: T.PreprocNullable.Loose];
 	export type Kind = TSKindId.PreprocNullable;
 }
+
 export namespace PreprocError {
 	export type Config = ConfigFor<TSKindId.PreprocError>;
 	export interface Bound extends BoundOf<T.PreprocError, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30724,6 +31282,7 @@ export namespace PreprocError {
 	export type LooseArgs = [config: T.PreprocError.Loose];
 	export type Kind = TSKindId.PreprocError;
 }
+
 export namespace PreprocWarning {
 	export type Config = ConfigFor<TSKindId.PreprocWarning>;
 	export interface Bound extends BoundOf<T.PreprocWarning, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30748,6 +31307,7 @@ export namespace PreprocWarning {
 	export type LooseArgs = [config: T.PreprocWarning.Loose];
 	export type Kind = TSKindId.PreprocWarning;
 }
+
 export namespace PreprocDefine {
 	export type Config = ConfigFor<TSKindId.PreprocDefine>;
 	export interface Bound extends BoundOf<T.PreprocDefine, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30772,6 +31332,7 @@ export namespace PreprocDefine {
 	export type LooseArgs = [config: T.PreprocDefine.Loose];
 	export type Kind = TSKindId.PreprocDefine;
 }
+
 export namespace PreprocUndef {
 	export type Config = ConfigFor<TSKindId.PreprocUndef>;
 	export interface Bound extends BoundOf<T.PreprocUndef, BoundByKindId>, NodeMethods, HoldsSource {
@@ -30796,6 +31357,7 @@ export namespace PreprocUndef {
 	export type LooseArgs = [config: T.PreprocUndef.Loose];
 	export type Kind = TSKindId.PreprocUndef;
 }
+
 export namespace ShebangDirective {
 	export type Config = ConfigFor<TSKindId.ShebangDirective>;
 	export interface Bound extends BoundOf<T.ShebangDirective, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30820,6 +31382,7 @@ export namespace ShebangDirective {
 	export type LooseArgs = [content: string, affix?: true] | [text: `#!${string}`, affix: false];
 	export type Kind = TSKindId.ShebangDirective;
 }
+
 export namespace RealLiteralArm1 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm1>,
@@ -30874,6 +31437,7 @@ export namespace RealLiteralArm1 {
 	>;
 	export type Kind = TSKindId.RealLiteralArm1;
 }
+
 export namespace RealLiteralArm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm2>,
@@ -30920,6 +31484,7 @@ export namespace RealLiteralArm2 {
 	>;
 	export type Kind = TSKindId.RealLiteralArm2;
 }
+
 export namespace RealLiteralArm3 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm3>,
@@ -30956,6 +31521,7 @@ export namespace RealLiteralArm3 {
 	export type LooseArgs = [config: T.RealLiteralArm3.Loose];
 	export type Kind = TSKindId.RealLiteralArm3;
 }
+
 export namespace RealLiteralArm4 {
 	export type Config = WidenSlots<ConfigFor<TSKindId.RealLiteralArm4>, { integer: number | bigint }>;
 	export interface Bound extends BoundOf<T.RealLiteralArm4, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -30983,6 +31549,7 @@ export namespace RealLiteralArm4 {
 	export type LooseArgs = [config: T.RealLiteralArm4.Loose];
 	export type Kind = TSKindId.RealLiteralArm4;
 }
+
 export namespace CommentArm1 {
 	export type Config = ConfigFor<TSKindId.CommentArm1>;
 	export interface Bound extends BoundOf<T.CommentArm1, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31007,6 +31574,7 @@ export namespace CommentArm1 {
 	export type LooseArgs = [content: string, affix?: true] | [text: `//${string}`, affix: false];
 	export type Kind = TSKindId.CommentArm1;
 }
+
 export namespace CommentArm2 {
 	export type Config = ConfigFor<TSKindId.CommentArm2>;
 	export interface Bound extends BoundOf<T.CommentArm2, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31031,6 +31599,7 @@ export namespace CommentArm2 {
 	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
 	export type Kind = TSKindId.CommentArm2;
 }
+
 export namespace Attributes {
 	export type Config = ConfigFor<TSKindId.Attributes>;
 	export interface Bound extends BoundOf<T.Attributes, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31128,6 +31697,7 @@ export namespace Attributes {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace EnumMemberDeclarationListElements {
 	export type Config = ConfigFor<TSKindId.EnumMemberDeclarationListElements>;
 	export interface Bound
@@ -31215,6 +31785,7 @@ export namespace EnumMemberDeclarationListElements {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace Arguments {
 	export type Config = ConfigFor<TSKindId.Arguments>;
 	export interface Bound extends BoundOf<T.Arguments, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31300,6 +31871,7 @@ export namespace Arguments {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace ForStatementConditionsInitializer {
 	export type Config = ConfigFor<TSKindId.ForStatementConditionsInitializer>;
 	export interface Bound
@@ -31348,6 +31920,7 @@ export namespace ForStatementConditionsInitializer {
 		]
 	>;
 }
+
 export namespace SwitchSectionArm1 {
 	export type Config = ConfigFor<TSKindId.SwitchSectionArm1>;
 	export interface Bound extends BoundOf<T.SwitchSectionArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31372,6 +31945,7 @@ export namespace SwitchSectionArm1 {
 	export type LooseArgs = [config: T.SwitchSectionArm1.Loose];
 	export type Kind = TSKindId.SwitchSectionArm1;
 }
+
 export namespace SwitchSectionArm2 {
 	export type Config = ConfigFor<TSKindId.SwitchSectionArm2>;
 	export interface Bound extends BoundOf<T.SwitchSectionArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31396,6 +31970,7 @@ export namespace SwitchSectionArm2 {
 	export type LooseArgs = [value: T.SwitchSectionArm2.Loose];
 	export type Kind = TSKindId.SwitchSectionArm2;
 }
+
 export namespace ListPatternElements {
 	export type Config = ConfigFor<TSKindId.ListPatternElements>;
 	export interface Bound extends BoundOf<T.ListPatternElements, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31458,6 +32033,7 @@ export namespace ListPatternElements {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace Subpatterns {
 	export type Config = ConfigFor<TSKindId.Subpatterns>;
 	export interface Bound extends BoundOf<T.Subpatterns, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31517,6 +32093,7 @@ export namespace Subpatterns {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace SwitchExpressionArms {
 	export type Config = ConfigFor<TSKindId.SwitchExpressionArms>;
 	export interface Bound extends BoundOf<T.SwitchExpressionArms, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31579,6 +32156,7 @@ export namespace SwitchExpressionArms {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace AnonymousObjectMemberDeclarators {
 	export type Config = ConfigFor<TSKindId.AnonymousObjectMemberDeclarators>;
 	export interface Bound
@@ -31688,6 +32266,7 @@ export namespace AnonymousObjectMemberDeclarators {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace CollectionElements {
 	export type Config = ConfigFor<TSKindId.CollectionElements>;
 	export interface Bound extends BoundOf<T.CollectionElements, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31748,6 +32327,7 @@ export namespace CollectionElements {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace Expressions {
 	export type Config = ConfigFor<TSKindId.Expressions>;
 	export interface Bound extends BoundOf<T.Expressions, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31801,6 +32381,7 @@ export namespace Expressions {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace WithInitializers {
 	export type Config = ConfigFor<TSKindId.WithInitializers>;
 	export interface Bound extends BoundOf<T.WithInitializers, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31860,6 +32441,7 @@ export namespace WithInitializers {
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
 }
+
 export namespace PreprocLineArm1 {
 	export type Config = ConfigFor<TSKindId.PreprocLineArm1>;
 	export interface Bound extends BoundOf<T.PreprocLineArm1, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31884,6 +32466,7 @@ export namespace PreprocLineArm1 {
 	export type LooseArgs = [config: T.PreprocLineArm1.Loose];
 	export type Kind = TSKindId.PreprocLineArm1;
 }
+
 export namespace PreprocLineArm2 {
 	export type Config = ConfigFor<TSKindId.PreprocLineArm2>;
 	export interface Bound extends BoundOf<T.PreprocLineArm2, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31908,6 +32491,7 @@ export namespace PreprocLineArm2 {
 	export type LooseArgs = [config: T.PreprocLineArm2.Loose];
 	export type Kind = TSKindId.PreprocLineArm2;
 }
+
 export namespace PreprocPragmaArm1 {
 	export type Config = ConfigFor<TSKindId.PreprocPragmaArm1>;
 	export interface Bound extends BoundOf<T.PreprocPragmaArm1, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31932,6 +32516,7 @@ export namespace PreprocPragmaArm1 {
 	export type LooseArgs = [config: T.PreprocPragmaArm1.Loose];
 	export type Kind = TSKindId.PreprocPragmaArm1;
 }
+
 export namespace PreprocPragmaArm2 {
 	export type Config = ConfigFor<TSKindId.PreprocPragmaArm2>;
 	export interface Bound extends BoundOf<T.PreprocPragmaArm2, BoundByKindId>, NodeMethods, HoldsSource {
@@ -31956,6 +32541,7 @@ export namespace PreprocPragmaArm2 {
 	export type LooseArgs = [config?: T.PreprocPragmaArm2.Loose];
 	export type Kind = TSKindId.PreprocPragmaArm2;
 }
+
 export namespace AttributeArgumentArm {
 	export type Config = ConfigFor<TSKindId.AttributeArgumentArm>;
 	export interface Bound extends BoundOf<T.AttributeArgumentArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -31981,6 +32567,7 @@ export namespace AttributeArgumentArm {
 	export type LooseArgs = [config: T.AttributeArgumentArm.Loose];
 	export type Kind = TSKindId.AttributeArgumentArm;
 }
+
 export namespace PropertyDeclarationArm {
 	export type Config = ConfigFor<TSKindId.PropertyDeclarationArm>;
 	export interface Bound extends BoundOf<T.PropertyDeclarationArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32006,6 +32593,7 @@ export namespace PropertyDeclarationArm {
 	export type LooseArgs = [config?: T.PropertyDeclarationArm.Loose];
 	export type Kind = TSKindId.PropertyDeclarationArm;
 }
+
 export namespace CallingConventionArm {
 	export type Config = ConfigFor<TSKindId.CallingConventionArm>;
 	export interface Bound extends BoundOf<T.CallingConventionArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32112,6 +32700,7 @@ export namespace CallingConventionArm {
 		  ];
 	export type Kind = TSKindId.CallingConventionArm;
 }
+
 export namespace ForeachStatementInitializerArm {
 	export type Config = ConfigFor<TSKindId.ForeachStatementInitializerArm>;
 	export interface Bound extends BoundOf<T.ForeachStatementInitializerArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32137,6 +32726,7 @@ export namespace ForeachStatementInitializerArm {
 	export type LooseArgs = [config: T.ForeachStatementInitializerArm.Loose];
 	export type Kind = TSKindId.ForeachStatementInitializerArm;
 }
+
 export namespace SubpatternArm {
 	export type Config = ConfigFor<TSKindId.SubpatternArm>;
 	export interface Bound extends BoundOf<T.SubpatternArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32169,6 +32759,7 @@ export namespace SubpatternArm {
 	>;
 	export type Kind = TSKindId.SubpatternArm;
 }
+
 export namespace QueryBodyGroup {
 	export type Config = ConfigFor<TSKindId.QueryBodyGroup>;
 	export interface Bound extends BoundOf<T.QueryBodyGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32193,6 +32784,7 @@ export namespace QueryBodyGroup {
 	export type LooseArgs = [config: T.QueryBodyGroup.Loose];
 	export type Kind = TSKindId.QueryBodyGroup;
 }
+
 export namespace AnonymousObjectMemberDeclaratorArm {
 	export type Config = ConfigFor<TSKindId.AnonymousObjectMemberDeclaratorArm>;
 	export interface Bound
@@ -32219,6 +32811,7 @@ export namespace AnonymousObjectMemberDeclaratorArm {
 	export type LooseArgs = [config: T.AnonymousObjectMemberDeclaratorArm.Loose];
 	export type Kind = TSKindId.AnonymousObjectMemberDeclaratorArm;
 }
+
 export namespace Ordering {
 	export namespace Ascending {
 		export type Config = Omit<ConfigFor<TSKindId.Ordering>, 'direction'>;
@@ -32286,6 +32879,7 @@ export namespace Ordering {
 	export type LooseArgs = [config: T.Ordering.Loose];
 	export type Kind = TSKindId.Ordering;
 }
+
 export namespace SwitchStatementParenthesized {
 	export type Config = ConfigFor<TSKindId.SwitchStatementParenthesized>;
 	export interface Bound extends BoundOf<T.SwitchStatementParenthesized, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32311,6 +32905,7 @@ export namespace SwitchStatementParenthesized {
 	export type LooseArgs = [config: T.SwitchStatementParenthesized.Loose];
 	export type Kind = TSKindId.SwitchStatementParenthesized;
 }
+
 export namespace SwitchStatementTuple {
 	export type Config = ConfigFor<TSKindId.SwitchStatementTuple>;
 	export interface Bound extends BoundOf<T.SwitchStatementTuple, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32336,6 +32931,7 @@ export namespace SwitchStatementTuple {
 	export type LooseArgs = [config: T.SwitchStatementTuple.Loose];
 	export type Kind = TSKindId.SwitchStatementTuple;
 }
+
 export namespace TypeParameterConstraintDefault {
 	export type Config = ConfigFor<TSKindId.TypeParameterConstraintDefault>;
 	export interface Bound extends BoundOf<T.TypeParameterConstraintDefault, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32361,6 +32957,7 @@ export namespace TypeParameterConstraintDefault {
 	export type LooseArgs = [value: T.TypeParameterConstraintDefault.Loose];
 	export type Kind = TSKindId.TypeParameterConstraintDefault;
 }
+
 export namespace EnumDeclarationWithBody {
 	export type Config = ConfigFor<TSKindId.EnumDeclarationWithBody>;
 	export interface Bound extends BoundOf<T.EnumDeclarationWithBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32386,6 +32983,7 @@ export namespace EnumDeclarationWithBody {
 	export type LooseArgs = [config: T.EnumDeclarationWithBody.Loose];
 	export type Kind = TSKindId.EnumDeclarationWithBody;
 }
+
 export namespace EnumDeclarationWithoutBody {
 	export type Config = ConfigFor<TSKindId.EnumDeclarationWithoutBody>;
 	export interface Bound extends BoundOf<T.EnumDeclarationWithoutBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32411,6 +33009,7 @@ export namespace EnumDeclarationWithoutBody {
 	export type LooseArgs = [config: T.EnumDeclarationWithoutBody.Loose];
 	export type Kind = TSKindId.EnumDeclarationWithoutBody;
 }
+
 export namespace DeclarationListBodyWithBody {
 	export type Config = ConfigFor<TSKindId.DeclarationListBodyWithBody>;
 	export interface Bound extends BoundOf<T.DeclarationListBodyWithBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32436,6 +33035,7 @@ export namespace DeclarationListBodyWithBody {
 	export type LooseArgs = [value?: T.DeclarationListBodyWithBody.Loose] | T.DeclarationList.LooseArgs;
 	export type Kind = TSKindId.DeclarationListBodyWithBody;
 }
+
 export namespace TypeArgumentListUnbound {
 	export type Config = ConfigFor<TSKindId.TypeArgumentListUnbound>;
 	export interface Bound extends BoundOf<T.TypeArgumentListUnbound, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32461,6 +33061,7 @@ export namespace TypeArgumentListUnbound {
 	export type LooseArgs = [config?: T.TypeArgumentListUnbound.Loose];
 	export type Kind = TSKindId.TypeArgumentListUnbound;
 }
+
 export namespace TypeArgumentListBound {
 	export type Config = ConfigFor<TSKindId.TypeArgumentListBound>;
 	export interface Bound extends BoundOf<T.TypeArgumentListBound, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32497,6 +33098,7 @@ export namespace TypeArgumentListBound {
 		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
 	>;
 }
+
 export namespace RecordBaseNames {
 	export type Config = ConfigFor<TSKindId.RecordBaseNames>;
 	export interface Bound extends BoundOf<T.RecordBaseNames, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32549,6 +33151,7 @@ export namespace RecordBaseNames {
 		[KeyRefusesEmpty<Config, 'names'>, KeyRefusesEmpty<LooseConfig, 'names'>, SetterRefusesEmpty<Bound, 'names'>]
 	>;
 }
+
 export namespace RecordBasePrimaryConstructor {
 	export type Config = ConfigFor<TSKindId.RecordBasePrimaryConstructor>;
 	export interface Bound extends BoundOf<T.RecordBasePrimaryConstructor, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32574,6 +33177,7 @@ export namespace RecordBasePrimaryConstructor {
 	export type LooseArgs = [config: T.RecordBasePrimaryConstructor.Loose];
 	export type Kind = TSKindId.RecordBasePrimaryConstructor;
 }
+
 export namespace UsingDirectiveAlias {
 	export type Config = ConfigFor<TSKindId.UsingDirectiveAlias>;
 	export interface Bound extends BoundOf<T.UsingDirectiveAlias, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32599,6 +33203,7 @@ export namespace UsingDirectiveAlias {
 	export type LooseArgs = [config: T.UsingDirectiveAlias.Loose];
 	export type Kind = TSKindId.UsingDirectiveAlias;
 }
+
 export namespace ElementBindingExpression {
 	export type Config = ConfigFor<TSKindId.ElementBindingExpression>;
 	export interface Bound extends BoundOf<T.ElementBindingExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -32624,6 +33229,7 @@ export namespace ElementBindingExpression {
 	export type LooseArgs = [value: T.ElementBindingExpression.Loose] | T.Arguments.LooseArgs;
 	export type Kind = TSKindId.ElementBindingExpression;
 }
+
 export namespace ConstructorConstraint {
 	export type Config = ConstructorConstraintNs['Config'];
 	export type Bound = ConstructorConstraintNs['Bound'];
@@ -32634,6 +33240,7 @@ export namespace ConstructorConstraint {
 	export type LooseArgs = ConstructorConstraintNs['LooseArgs'];
 	export type Kind = TSKindId.ConstructorConstraint;
 }
+
 export namespace ImplicitType {
 	export type Config = ImplicitTypeNs['Config'];
 	export type Bound = ImplicitTypeNs['Bound'];
@@ -32644,6 +33251,7 @@ export namespace ImplicitType {
 	export type LooseArgs = ImplicitTypeNs['LooseArgs'];
 	export type Kind = TSKindId.ImplicitType;
 }
+
 export namespace BreakStatement {
 	export type Config = BreakStatementNs['Config'];
 	export type Bound = BreakStatementNs['Bound'];
@@ -32654,6 +33262,7 @@ export namespace BreakStatement {
 	export type LooseArgs = BreakStatementNs['LooseArgs'];
 	export type Kind = TSKindId.BreakStatement;
 }
+
 export namespace ContinueStatement {
 	export type Config = ContinueStatementNs['Config'];
 	export type Bound = ContinueStatementNs['Bound'];
@@ -32664,6 +33273,7 @@ export namespace ContinueStatement {
 	export type LooseArgs = ContinueStatementNs['LooseArgs'];
 	export type Kind = TSKindId.ContinueStatement;
 }
+
 export namespace EmptyStatement {
 	export type Config = EmptyStatementNs['Config'];
 	export type Bound = EmptyStatementNs['Bound'];
@@ -32674,6 +33284,7 @@ export namespace EmptyStatement {
 	export type LooseArgs = EmptyStatementNs['LooseArgs'];
 	export type Kind = TSKindId.EmptyStatement;
 }
+
 export namespace Discard {
 	export type Config = DiscardNs['Config'];
 	export type Bound = DiscardNs['Bound'];
@@ -32684,6 +33295,7 @@ export namespace Discard {
 	export type LooseArgs = DiscardNs['LooseArgs'];
 	export type Kind = TSKindId.Discard;
 }
+
 export namespace NullLiteral {
 	export type Config = NullLiteralNs['Config'];
 	export type Bound = NullLiteralNs['Bound'];
@@ -32694,6 +33306,7 @@ export namespace NullLiteral {
 	export type LooseArgs = NullLiteralNs['LooseArgs'];
 	export type Kind = TSKindId.NullLiteral;
 }
+
 export namespace RefReadonly {
 	export type Config = RefReadonlyNs['Config'];
 	export type Bound = RefReadonlyNs['Bound'];
@@ -32704,6 +33317,7 @@ export namespace RefReadonly {
 	export type LooseArgs = RefReadonlyNs['LooseArgs'];
 	export type Kind = TSKindId.RefReadonly;
 }
+
 export namespace TypeParameterConstraintStruct {
 	export type Config = TypeParameterConstraintStructNs['Config'];
 	export type Bound = TypeParameterConstraintStructNs['Bound'];
@@ -32714,6 +33328,7 @@ export namespace TypeParameterConstraintStruct {
 	export type LooseArgs = TypeParameterConstraintStructNs['LooseArgs'];
 	export type Kind = TSKindId.TypeParameterConstraintStruct;
 }
+
 export namespace TypeParameterConstraintNotnull {
 	export type Config = TypeParameterConstraintNotnullNs['Config'];
 	export type Bound = TypeParameterConstraintNotnullNs['Bound'];
@@ -32724,6 +33339,7 @@ export namespace TypeParameterConstraintNotnull {
 	export type LooseArgs = TypeParameterConstraintNotnullNs['LooseArgs'];
 	export type Kind = TSKindId.TypeParameterConstraintNotnull;
 }
+
 export namespace TypeParameterConstraintUnmanaged {
 	export type Config = TypeParameterConstraintUnmanagedNs['Config'];
 	export type Bound = TypeParameterConstraintUnmanagedNs['Bound'];
@@ -32734,6 +33350,7 @@ export namespace TypeParameterConstraintUnmanaged {
 	export type LooseArgs = TypeParameterConstraintUnmanagedNs['LooseArgs'];
 	export type Kind = TSKindId.TypeParameterConstraintUnmanaged;
 }
+
 export namespace DeclarationListBodyWithoutBody {
 	export type Config = DeclarationListBodyWithoutBodyNs['Config'];
 	export type Bound = DeclarationListBodyWithoutBodyNs['Bound'];
@@ -32744,6 +33361,7 @@ export namespace DeclarationListBodyWithoutBody {
 	export type LooseArgs = DeclarationListBodyWithoutBodyNs['LooseArgs'];
 	export type Kind = TSKindId.DeclarationListBodyWithoutBody;
 }
+
 export namespace OptionalSemi {
 	export type Config = OptionalSemiNs['Config'];
 	export type Bound = OptionalSemiNs['Bound'];
@@ -32754,6 +33372,7 @@ export namespace OptionalSemi {
 	export type LooseArgs = OptionalSemiNs['LooseArgs'];
 	export type Kind = TSKindId.OptionalSemi;
 }
+
 export namespace Tight {
 	export type Config = TightNs['Config'];
 	export type Bound = TightNs['Bound'];
@@ -32764,6 +33383,7 @@ export namespace Tight {
 	export type LooseArgs = TightNs['LooseArgs'];
 	export type Kind = TSKindId.Tight;
 }
+
 export namespace Space {
 	export type Config = SpaceNs['Config'];
 	export type Bound = SpaceNs['Bound'];
@@ -32774,6 +33394,7 @@ export namespace Space {
 	export type LooseArgs = SpaceNs['LooseArgs'];
 	export type Kind = TSKindId.Space;
 }
+
 export namespace Tab {
 	export type Config = TabNs['Config'];
 	export type Bound = TabNs['Bound'];
@@ -32784,6 +33405,7 @@ export namespace Tab {
 	export type LooseArgs = TabNs['LooseArgs'];
 	export type Kind = TSKindId.Tab;
 }
+
 export namespace Newline {
 	export type Config = NewlineNs['Config'];
 	export type Bound = NewlineNs['Bound'];
@@ -32794,6 +33416,7 @@ export namespace Newline {
 	export type LooseArgs = NewlineNs['LooseArgs'];
 	export type Kind = TSKindId.Newline;
 }
+
 export namespace Blankline {
 	export type Config = BlanklineNs['Config'];
 	export type Bound = BlanklineNs['Bound'];
@@ -32804,6 +33427,7 @@ export namespace Blankline {
 	export type LooseArgs = BlanklineNs['LooseArgs'];
 	export type Kind = TSKindId.Blankline;
 }
+
 export namespace DoubleBlankline {
 	export type Config = DoubleBlanklineNs['Config'];
 	export type Bound = DoubleBlanklineNs['Bound'];
@@ -32814,6 +33438,7 @@ export namespace DoubleBlankline {
 	export type LooseArgs = DoubleBlanklineNs['LooseArgs'];
 	export type Kind = TSKindId.DoubleBlankline;
 }
+
 export namespace Indent {
 	export type Config = IndentNs['Config'];
 	export type Bound = IndentNs['Bound'];
@@ -32824,6 +33449,7 @@ export namespace Indent {
 	export type LooseArgs = IndentNs['LooseArgs'];
 	export type Kind = TSKindId.Indent;
 }
+
 export namespace Dedent {
 	export type Config = DedentNs['Config'];
 	export type Bound = DedentNs['Bound'];
@@ -32834,6 +33460,7 @@ export namespace Dedent {
 	export type LooseArgs = DedentNs['LooseArgs'];
 	export type Kind = TSKindId.Dedent;
 }
+
 export namespace ThisKeyword {
 	export type Config = ThisKeywordNs['Config'];
 	export type Bound = ThisKeywordNs['Bound'];
@@ -32844,6 +33471,7 @@ export namespace ThisKeyword {
 	export type LooseArgs = ThisKeywordNs['LooseArgs'];
 	export type Kind = TSKindId.ThisKeyword;
 }
+
 export namespace BaseKeyword {
 	export type Config = BaseKeywordNs['Config'];
 	export type Bound = BaseKeywordNs['Bound'];
@@ -32854,6 +33482,7 @@ export namespace BaseKeyword {
 	export type LooseArgs = BaseKeywordNs['LooseArgs'];
 	export type Kind = TSKindId.BaseKeyword;
 }
+
 export namespace AttributeTargetSpecifier {
 	export type Config = AttributeTargetSpecifierNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32870,6 +33499,7 @@ export namespace AttributeTargetSpecifier {
 	export type LooseArgs = AttributeTargetSpecifierNs['LooseArgs'];
 	export type Kind = TSKindId.AttributeTargetSpecifier;
 }
+
 export namespace InterpolationFormatClause {
 	export type Config = InterpolationFormatClauseNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32886,6 +33516,7 @@ export namespace InterpolationFormatClause {
 	export type LooseArgs = InterpolationFormatClauseNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationFormatClause;
 }
+
 export namespace CharacterLiteralContent {
 	export type Config = CharacterLiteralContentNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32902,6 +33533,7 @@ export namespace CharacterLiteralContent {
 	export type LooseArgs = CharacterLiteralContentNs['LooseArgs'];
 	export type Kind = TSKindId.CharacterLiteralContent;
 }
+
 export namespace StringLiteralContent {
 	export type Config = StringLiteralContentNs['Config'];
 	export interface Bound extends NodeMethods, HoldsSource {
@@ -32918,6 +33550,7 @@ export namespace StringLiteralContent {
 	export type LooseArgs = StringLiteralContentNs['LooseArgs'];
 	export type Kind = TSKindId.StringLiteralContent;
 }
+
 export namespace StringLiteralEncoding {
 	export type Config = StringLiteralEncodingNs['Config'];
 	export interface Bound extends NodeMethods, HoldsSource {
@@ -32934,6 +33567,7 @@ export namespace StringLiteralEncoding {
 	export type LooseArgs = StringLiteralEncodingNs['LooseArgs'];
 	export type Kind = TSKindId.StringLiteralEncoding;
 }
+
 export namespace RawStringLiteralText {
 	export type Config = RawStringLiteralTextNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32950,6 +33584,7 @@ export namespace RawStringLiteralText {
 	export type LooseArgs = RawStringLiteralTextNs['LooseArgs'];
 	export type Kind = TSKindId.RawStringLiteralText;
 }
+
 export namespace Identifier {
 	export type Config = IdentifierNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32966,6 +33601,7 @@ export namespace Identifier {
 	export type LooseArgs = IdentifierNs['LooseArgs'];
 	export type Kind = TSKindId.Identifier;
 }
+
 export namespace PreprocIfText2 {
 	export type Config = PreprocIfText2Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -32982,6 +33618,7 @@ export namespace PreprocIfText2 {
 	export type LooseArgs = PreprocIfText2Ns['LooseArgs'];
 	export type Kind = TSKindId.PreprocIfText2;
 }
+
 export namespace PreprocArg {
 	export type Config = PreprocArgNs['Config'];
 	export interface Bound extends NodeMethods, HoldsSource {
@@ -32998,6 +33635,7 @@ export namespace PreprocArg {
 	export type LooseArgs = PreprocArgNs['LooseArgs'];
 	export type Kind = TSKindId.PreprocArg;
 }
+
 export namespace IntegerLiteralArm1 {
 	export type Config = IntegerLiteralArm1Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33014,6 +33652,7 @@ export namespace IntegerLiteralArm1 {
 	export type LooseArgs = IntegerLiteralArm1Ns['LooseArgs'];
 	export type Kind = TSKindId.IntegerLiteralArm1;
 }
+
 export namespace IntegerLiteralArm2 {
 	export type Config = IntegerLiteralArm2Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33030,6 +33669,7 @@ export namespace IntegerLiteralArm2 {
 	export type LooseArgs = IntegerLiteralArm2Ns['LooseArgs'];
 	export type Kind = TSKindId.IntegerLiteralArm2;
 }
+
 export namespace IntegerLiteralArm3 {
 	export type Config = IntegerLiteralArm3Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33046,6 +33686,7 @@ export namespace IntegerLiteralArm3 {
 	export type LooseArgs = IntegerLiteralArm3Ns['LooseArgs'];
 	export type Kind = TSKindId.IntegerLiteralArm3;
 }
+
 export namespace EscapeSequenceArm1 {
 	export type Config = EscapeSequenceArm1Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33062,6 +33703,7 @@ export namespace EscapeSequenceArm1 {
 	export type LooseArgs = EscapeSequenceArm1Ns['LooseArgs'];
 	export type Kind = TSKindId.EscapeSequenceArm1;
 }
+
 export namespace EscapeSequenceArm2 {
 	export type Config = EscapeSequenceArm2Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33078,6 +33720,7 @@ export namespace EscapeSequenceArm2 {
 	export type LooseArgs = EscapeSequenceArm2Ns['LooseArgs'];
 	export type Kind = TSKindId.EscapeSequenceArm2;
 }
+
 export namespace EscapeSequenceArm3 {
 	export type Config = EscapeSequenceArm3Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33094,6 +33737,7 @@ export namespace EscapeSequenceArm3 {
 	export type LooseArgs = EscapeSequenceArm3Ns['LooseArgs'];
 	export type Kind = TSKindId.EscapeSequenceArm3;
 }
+
 export namespace EscapeSequenceArm4 {
 	export type Config = EscapeSequenceArm4Ns['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33110,6 +33754,7 @@ export namespace EscapeSequenceArm4 {
 	export type LooseArgs = EscapeSequenceArm4Ns['LooseArgs'];
 	export type Kind = TSKindId.EscapeSequenceArm4;
 }
+
 export namespace TypeParameterConstraintClass {
 	export type Config = TypeParameterConstraintClassNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33126,6 +33771,7 @@ export namespace TypeParameterConstraintClass {
 	export type LooseArgs = TypeParameterConstraintClassNs['LooseArgs'];
 	export type Kind = TSKindId.TypeParameterConstraintClass;
 }
+
 export namespace InterpolationRegularStart {
 	export type Config = InterpolationRegularStartNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33142,6 +33788,7 @@ export namespace InterpolationRegularStart {
 	export type LooseArgs = InterpolationRegularStartNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationRegularStart;
 }
+
 export namespace InterpolationVerbatimStart {
 	export type Config = InterpolationVerbatimStartNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33158,6 +33805,7 @@ export namespace InterpolationVerbatimStart {
 	export type LooseArgs = InterpolationVerbatimStartNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationVerbatimStart;
 }
+
 export namespace InterpolationRawStart {
 	export type Config = InterpolationRawStartNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33174,6 +33822,7 @@ export namespace InterpolationRawStart {
 	export type LooseArgs = InterpolationRawStartNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationRawStart;
 }
+
 export namespace InterpolationStartQuote {
 	export type Config = InterpolationStartQuoteNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33190,6 +33839,7 @@ export namespace InterpolationStartQuote {
 	export type LooseArgs = InterpolationStartQuoteNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationStartQuote;
 }
+
 export namespace InterpolationEndQuote {
 	export type Config = InterpolationEndQuoteNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33206,6 +33856,7 @@ export namespace InterpolationEndQuote {
 	export type LooseArgs = InterpolationEndQuoteNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationEndQuote;
 }
+
 export namespace InterpolationOpenBrace {
 	export type Config = InterpolationOpenBraceNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33222,6 +33873,7 @@ export namespace InterpolationOpenBrace {
 	export type LooseArgs = InterpolationOpenBraceNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationOpenBrace;
 }
+
 export namespace InterpolationCloseBrace {
 	export type Config = InterpolationCloseBraceNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33238,6 +33890,7 @@ export namespace InterpolationCloseBrace {
 	export type LooseArgs = InterpolationCloseBraceNs['LooseArgs'];
 	export type Kind = TSKindId.InterpolationCloseBrace;
 }
+
 export namespace StringContent {
 	export type Config = StringContentNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33254,6 +33907,7 @@ export namespace StringContent {
 	export type LooseArgs = StringContentNs['LooseArgs'];
 	export type Kind = TSKindId.StringContent;
 }
+
 export namespace RawStringStart {
 	export type Config = RawStringStartNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33270,6 +33924,7 @@ export namespace RawStringStart {
 	export type LooseArgs = RawStringStartNs['LooseArgs'];
 	export type Kind = TSKindId.RawStringStart;
 }
+
 export namespace RawStringEnd {
 	export type Config = RawStringEndNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33286,6 +33941,7 @@ export namespace RawStringEnd {
 	export type LooseArgs = RawStringEndNs['LooseArgs'];
 	export type Kind = TSKindId.RawStringEnd;
 }
+
 export namespace RawStringContent {
 	export type Config = RawStringContentNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
@@ -33399,204 +34055,253 @@ export interface CsharpTypeMap extends GrammarTypeMap {
 }
 
 export type NodeMethodsOf = NodeMethods & HoldsTrivia<CsharpTypeMap['trivia']>;
+
 export type TriviaSetterOf<Self> = TriviaSetter<Self, CsharpTypeMap['trivia']>;
+
 export type InnerTrivia<N> = GrammarInnerTrivia<N, CsharpTypeMap['trivia']>;
 
 export interface EmptyCompilationUnit extends CompilationUnit.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyCompilationUnit {
 	export type Parsed = CompilationUnit.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyCompilationUnit.Parsed> & InnerTrivia<EmptyCompilationUnit.Parsed>;
 	};
 }
+
 export interface EmptyAttributeArgumentList extends AttributeArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyAttributeArgumentList {
 	export type Parsed = AttributeArgumentList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyAttributeArgumentList.Parsed> &
 			InnerTrivia<EmptyAttributeArgumentList.Parsed>;
 	};
 }
+
 export interface EmptyEnumMemberDeclarationList extends EnumMemberDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyEnumMemberDeclarationList {
 	export type Parsed = EnumMemberDeclarationList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyEnumMemberDeclarationList.Parsed> &
 			InnerTrivia<EmptyEnumMemberDeclarationList.Parsed>;
 	};
 }
+
 export interface EmptyBaseList extends BaseList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyBaseList {
 	export type Parsed = BaseList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyBaseList.Parsed> & InnerTrivia<EmptyBaseList.Parsed>;
 	};
 }
+
 export interface EmptyDeclarationList extends DeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyDeclarationList {
 	export type Parsed = DeclarationList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyDeclarationList.Parsed> & InnerTrivia<EmptyDeclarationList.Parsed>;
 	};
 }
+
 export interface EmptyAccessorList extends AccessorList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyAccessorList {
 	export type Parsed = AccessorList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyAccessorList.Parsed> & InnerTrivia<EmptyAccessorList.Parsed>;
 	};
 }
+
 export interface EmptyBracketedParameterList extends BracketedParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyBracketedParameterList {
 	export type Parsed = BracketedParameterList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyBracketedParameterList.Parsed> &
 			InnerTrivia<EmptyBracketedParameterList.Parsed>;
 	};
 }
+
 export interface EmptyParameterList extends ParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyParameterList {
 	export type Parsed = ParameterList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyParameterList.Parsed> & InnerTrivia<EmptyParameterList.Parsed>;
 	};
 }
+
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyArgumentList {
 	export type Parsed = ArgumentList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyArgumentList.Parsed> & InnerTrivia<EmptyArgumentList.Parsed>;
 	};
 }
+
 export interface EmptyBlock extends Block.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyBlock {
 	export type Parsed = Block.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyBlock.Parsed> & InnerTrivia<EmptyBlock.Parsed>;
 	};
 }
+
 export interface EmptyArrayRankSpecifier extends ArrayRankSpecifier.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyArrayRankSpecifier {
 	export type Parsed = ArrayRankSpecifier.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyArrayRankSpecifier.Parsed> & InnerTrivia<EmptyArrayRankSpecifier.Parsed>;
 	};
 }
+
 export interface EmptyReturnStatement extends ReturnStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyReturnStatement {
 	export type Parsed = ReturnStatement.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyReturnStatement.Parsed> & InnerTrivia<EmptyReturnStatement.Parsed>;
 	};
 }
+
 export interface EmptyYieldStatement extends YieldStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyYieldStatement {
 	export type Parsed = YieldStatement.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyYieldStatement.Parsed> & InnerTrivia<EmptyYieldStatement.Parsed>;
 	};
 }
+
 export interface EmptySwitchBody extends SwitchBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptySwitchBody {
 	export type Parsed = SwitchBody.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptySwitchBody.Parsed> & InnerTrivia<EmptySwitchBody.Parsed>;
 	};
 }
+
 export interface EmptyThrowStatement extends ThrowStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyThrowStatement {
 	export type Parsed = ThrowStatement.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyThrowStatement.Parsed> & InnerTrivia<EmptyThrowStatement.Parsed>;
 	};
 }
+
 export interface EmptyGotoStatement extends GotoStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyGotoStatement {
 	export type Parsed = GotoStatement.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyGotoStatement.Parsed> & InnerTrivia<EmptyGotoStatement.Parsed>;
 	};
 }
+
 export interface EmptyListPattern extends ListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyListPattern {
 	export type Parsed = ListPattern.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyListPattern.Parsed> & InnerTrivia<EmptyListPattern.Parsed>;
 	};
 }
+
 export interface EmptyPositionalPatternClause extends PositionalPatternClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyPositionalPatternClause {
 	export type Parsed = PositionalPatternClause.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyPositionalPatternClause.Parsed> &
 			InnerTrivia<EmptyPositionalPatternClause.Parsed>;
 	};
 }
+
 export interface EmptyPropertyPatternClause extends PropertyPatternClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyPropertyPatternClause {
 	export type Parsed = PropertyPatternClause.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyPropertyPatternClause.Parsed> &
 			InnerTrivia<EmptyPropertyPatternClause.Parsed>;
 	};
 }
+
 export interface EmptyParenthesizedVariableDesignation extends ParenthesizedVariableDesignation.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyParenthesizedVariableDesignation {
 	export type Parsed = ParenthesizedVariableDesignation.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyParenthesizedVariableDesignation.Parsed> &
 			InnerTrivia<EmptyParenthesizedVariableDesignation.Parsed>;
 	};
 }
+
 export interface EmptyAnonymousObjectCreationExpression extends AnonymousObjectCreationExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyAnonymousObjectCreationExpression {
 	export type Parsed = AnonymousObjectCreationExpression.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyAnonymousObjectCreationExpression.Parsed> &
 			InnerTrivia<EmptyAnonymousObjectCreationExpression.Parsed>;
 	};
 }
+
 export interface EmptyCollectionExpression extends CollectionExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyCollectionExpression {
 	export type Parsed = CollectionExpression.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyCollectionExpression.Parsed> & InnerTrivia<EmptyCollectionExpression.Parsed>;
 	};
 }
+
 export interface EmptyInitializerExpression extends InitializerExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyInitializerExpression {
 	export type Parsed = InitializerExpression.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyInitializerExpression.Parsed> &
 			InnerTrivia<EmptyInitializerExpression.Parsed>;
 	};
 }
+
 export interface EmptyTypeArgumentListUnbound extends TypeArgumentListUnbound.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
+
 export namespace EmptyTypeArgumentListUnbound {
 	export type Parsed = TypeArgumentListUnbound.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyTypeArgumentListUnbound.Parsed> &
