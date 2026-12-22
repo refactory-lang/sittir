@@ -72,6 +72,12 @@ describe.each(allGrammars())('%s: a slot that holds only enum members', (grammar
 		expect(resolver).not.toContain('as const');
 	});
 
+	it('imports the member helper exactly when a resolver uses it', () => {
+		const imported = /import \{[^}]*\bmemberStorage\b[^}]*\} from '@sittir\/common\/utils'/.test(coerce);
+		expect(imported).toBe(slots.length > 0);
+		expect(/\bmemberStorage\s*[<(]/.test(coerce)).toBe(slots.length > 0);
+	});
+
 	it('finds the slots the grammar holds', () => {
 		expect(slots.length).toBe({ rust: 1, typescript: 17, java: 1, csharp: 19, scm: 2 }[grammar] ?? 0);
 	});
