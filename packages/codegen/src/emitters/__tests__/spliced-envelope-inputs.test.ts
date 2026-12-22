@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { widenSlotInputs } from '../factories.ts';
+import { widenSlotInputs, widenSlotInputsType } from '../factories.ts';
+import { printTypeExpression, typeIdentifier } from '../type-expression.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 
@@ -38,5 +39,9 @@ describe('a slot that splices a materialized hidden rule takes its envelope', ()
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 		expect(widenSlotInputs('C', nodeMap.nodes.get('pair')!, nodeMap, kindEntries)).toBe('WidenSlots<C, { "left": Admit<T.E>; "right": Admit<T.E> }>');
 		expect(widenSlotInputs('C', nodeMap.nodes.get('list')!, nodeMap, kindEntries)).toBe('WidenSlots<C, {}, { "items": Admit<T.E> }>');
+		const widened = widenSlotInputsType(typeIdentifier('C'), nodeMap.nodes.get('pair')!, nodeMap, kindEntries);
+		expect(widened).toMatchObject({ kind: 'genericType', name: 'WidenSlots' });
+		expect(printTypeExpression(widened)).toBe('WidenSlots<C, { "left": Admit<T.E>; "right": Admit<T.E> }>');
+		expect(widenSlotInputsType(typeIdentifier('C'), nodeMap.nodes.get('wrap')!, nodeMap, kindEntries)).toEqual(typeIdentifier('C'));
 	});
 });

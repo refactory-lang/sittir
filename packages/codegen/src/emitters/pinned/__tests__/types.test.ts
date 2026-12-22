@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
-import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType } from '../../type-expression.ts';
-import { TypesLines } from '../../type-items.ts';
+import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType } from '../../type-expression.ts';
+import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
 const written = async (module: 'src/types.ts' | 'src/types-internal.ts', input: TypesEmitInput): Promise<string> => {
@@ -51,7 +51,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 				{ kind: 'typeAlias', name: 'Term', exported: true, type: intersectionType(genericType('Terminal', qualifiedIdentifier('TSKindId', 'X'), typeIdentifier('string')), typeIdentifier('Flanks')) },
 				{ kind: 'typeAlias', name: 'Hidden', exported: false, type: unionType([]) },
 				{ kind: 'enum', name: 'Scoped', members: [{ name: 'A', value: 'a' }, { name: 'B', value: 'b c' }] },
-				{ kind: 'namespace', name: 'Scoped', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: literalType('scoped') }] }
+				{ kind: 'namespace', name: 'Scoped', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: literalType('scoped') }] }
 			]
 		};
 		expect(await written('src/types.ts', input)).toBe(
@@ -104,6 +104,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 				{
 					kind: 'interface',
 					name: 'Node',
+					exported: true,
 					members: [
 						{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'Foo') },
 						{ name: propertyName('a-b'), readonly: true, optional: true, type: verbatimType('readonly A[] | ((x: B) => C)') },
@@ -116,6 +117,100 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(await written('src/types.ts', input)).toBe(
 			"export interface Node {\n\treadonly $type: TSKindId.Foo;\n\treadonly 'a-b'?: readonly A[] | ((x: B) => C);\n\treadonly clears: {\n\t\treadonly a: 'b';\n\t\treadonly c: 'd';\n\t};\n\treadonly hints?: {\n\t\treadonly c: () => number;\n\t\treadonly c: () => number;\n\t};\n}\n"
 		);
+	});
+
+	it('writes heritage clauses, interfaces and namespaces nested in a namespace, and doc comments', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'interface',
+					name: 'FooNs',
+					exported: true,
+					extends: [genericType('NodeNs', typeIdentifier('Foo'), typeIdentifier('A')), typeIdentifier('Base')],
+					members: [{ name: 'BuildArgs', readonly: true, type: qualifiedIdentifier('Foo', 'BuildArgs') }]
+				},
+				{
+					kind: 'namespace',
+					name: 'Foo',
+					exported: true,
+					members: [
+						{ kind: 'typeAlias', name: 'Config', exported: true, doc: 'Default form.', type: typeIdentifier('A') },
+						{ kind: 'interface', name: 'Bound', exported: true, extends: [typeIdentifier('X')], members: [] },
+						{ kind: 'interface', name: 'Surface', exported: false, members: [] },
+						{ kind: 'typeAlias', name: 'Hidden', exported: false, type: typeIdentifier('Y') },
+						{ kind: 'namespace', name: 'Curly', exported: true, members: [{ kind: 'typeAlias', name: 'Config', exported: true, type: typeIdentifier('Z') }] }
+					]
+				}
+			]
+		};
+		const text = await written('src/types.ts', input);
+		expect(text).toContain('export interface FooNs extends NodeNs<Foo, A>, Base {\n\treadonly BuildArgs: Foo.BuildArgs;\n}');
+		expect(text).toContain('/** Default form. */');
+		expect(text).toContain('export type Config = A;');
+		expect(text).toContain('export interface Bound extends X {}');
+		expect(text).toContain('\tinterface Surface {}');
+		expect(text).toContain('\ttype Hidden = Y;');
+		expect(text).toContain('\texport namespace Curly {\n\t\texport type Config = Z;\n\t}');
+	});
+
+	it('writes the member text of a surface after the typed members, in the interface and in a namespace', async () => {
+		const surface = (exported: boolean): InterfaceItem => ({
+			kind: 'interface',
+			name: 'Bound',
+			exported,
+			extends: [typeIdentifier('Base')],
+			members: [{ name: '$type', readonly: true, type: qualifiedIdentifier('K', 'A') }],
+			verbatimMembers: ['readonly a: X;', 'readonly b?: (y: Z) => W;']
+		});
+		const text = await written('src/types.ts', { items: [surface(true), { kind: 'namespace', name: 'Foo', exported: true, members: [surface(true)] }] });
+		expect(text).toContain('export interface Bound extends Base {\n\treadonly $type: K.A;\n\treadonly a: X;\n\treadonly b?: (y: Z) => W;\n}');
+		expect(text).toContain('\texport interface Bound extends Base {\n\t\treadonly $type: K.A;\n\t\treadonly a: X;\n\t\treadonly b?: (y: Z) => W;\n\t}');
+		expect(printItem(surface(true))).toBe('export interface Bound extends Base {\n  readonly $type: K.A;\n  readonly a: X;\n  readonly b?: (y: Z) => W;\n}');
+	});
+
+	it('writes an alias with type parameters, a constraint and a keyof type, and parenthesizes a keyof array element', async () => {
+		const map = typeIdentifier('NamespaceMap');
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'typeAlias',
+					name: 'ConfigFor',
+					exported: true,
+					typeParameters: [{ name: 'K', constraint: keyofType(map) }],
+					type: lookupType(lookupType(map, typeIdentifier('K')), literalType('Config'))
+				},
+				{ kind: 'typeAlias', name: 'Setter', exported: true, typeParameters: [{ name: 'Self' }, { name: 'N', constraint: typeIdentifier('Base') }], type: genericType('TriviaSetter', typeIdentifier('Self'), typeIdentifier('N')) },
+				{ kind: 'typeAlias', name: 'Keys', exported: true, type: arrayType(keyofType(map)) }
+			]
+		};
+		const text = await written('src/types.ts', input);
+		expect(text).toContain("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Config'];");
+		expect(text).toContain('export type Setter<Self, N extends Base> = TriviaSetter<Self, N>;');
+		expect(text).toContain('export type Keys = (keyof NamespaceMap)[];');
+		expect(printItem(input.items[0]!)).toBe("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K][\"Config\"];");
+	});
+
+	it('reads a verbatim operand beneath keyof, in a heritage argument', async () => {
+		const input: TypesEmitInput = { items: [{ kind: 'interface', name: 'I', exported: true, extends: [genericType('Base', keyofType(verbatimType('A | B')))], members: [] }] };
+		expect(await written('src/types.ts', input)).toContain('export interface I extends Base<keyof (A | B)> {}');
+	});
+
+	it('keeps the doc comment of a top-level alias, interface and namespace beside its heading', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{ kind: 'typeAlias', name: 'A', exported: true, doc: '@deprecated alias', comment: ['heading a'], type: typeIdentifier('X') },
+				{ kind: 'interface', name: 'I', exported: true, doc: '@deprecated interface', comment: ['heading i'], members: [] },
+				{ kind: 'namespace', name: 'N', exported: true, doc: '@deprecated namespace', comment: ['heading n'], members: [] }
+			]
+		};
+		const text = await written('src/types.ts', input);
+		for (const word of ['alias', 'interface', 'namespace']) expect(text).toContain(`/** @deprecated ${word} */`);
+		expect(text).toMatch(/\/\/ heading a\n(?:\/\*\* @deprecated alias \*\/ )?export type A/);
+	});
+
+	it('refuses member text that parses to no member', () => {
+		const run = () => emitThroughPin('src/types.ts', { items: [{ kind: 'interface', name: 'I', exported: true, members: [], verbatimMembers: ['// only a comment'] }] });
+		expect(run).toThrow(/no member/);
 	});
 
 	it('prints the verbatim type text as written', () => {

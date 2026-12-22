@@ -1,4 +1,5 @@
-import { asciiJson } from '../util/generated-source.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, propertyName, unionType, verbatimType } from './type-expression.ts';
 import type { NodeMap, LinkedRefineForm, NarrowedField } from '../compiler/types.ts';
 import { AbstractAssembledCompound, storageNodeOf, type AssembledNode } from '../compiler/model/node-map.ts';
 import { pascalCase } from '../compiler/model/casing.ts';
@@ -93,8 +94,12 @@ export function formDefinedProperties(nodeMap: NodeMap, kind: string): ReadonlyS
 	return new Set(nodeStorage.slots.filter((slot) => pinned.has(slot.name)).map((slot) => slot.propertyName));
 }
 
+export function omittableWithDefaultType(fullConfig: TypeExpression, pinnedProperties: readonly string[]): TypeExpression {
+	const keys = unionType(pinnedProperties.map((name) => literalType(name)));
+	const refused = objectType(pinnedProperties.map((name) => ({ name: propertyName(name), readonly: true, optional: true, type: predefinedType('never') })));
+	return unionType([parenthesizedType(intersectionType(genericType('OmitEach', fullConfig, keys), refused)), fullConfig]);
+}
+
 export function omittableWithDefault(fullConfig: string, pinnedProperties: readonly string[]): string {
-	const keys = pinnedProperties.map((name) => asciiJson(name)).join(' | ');
-	const refused = pinnedProperties.map((name) => `readonly ${name}?: never`).join('; ');
-	return `(OmitEach<${fullConfig}, ${keys}> & { ${refused} }) | ${fullConfig}`;
+	return printTypeExpression(omittableWithDefaultType(verbatimType(fullConfig), pinnedProperties));
 }
