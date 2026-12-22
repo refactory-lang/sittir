@@ -1,7 +1,7 @@
 import type { SittirRuleFn } from '@sittir/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
-import { withHoistedAnnotation } from '../annotations.ts';
+import { emptyChoicesAt, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AnyRule } from '@sittir/model/rule';
@@ -38,7 +38,7 @@ import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName }
 import { divergeSharedLifts } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
-import { aliasOf, isBlank, isComplexBody, onlyAliasedSymbols, rulesEqual, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { aliasOf, isBlank, isComplexBody, onlyAliasedSymbols, rulesEqual, withBareSequencesSpliced, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
@@ -306,19 +306,27 @@ export function wireMintKeyword(fieldName: string, text: string, body: RuntimeRu
 	return name;
 }
 
-export function wireRegisterMintedRule(name: string, body: RuntimeRule): void {
+export function wireRegisterMintedRule(name: string, shown: string, body: RuntimeRule): void {
 	const context = currentContext;
 	if (context === null) throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
 	const site = { kind: context.currentRuleKind ?? '', path: context.activeEntryPath ?? '' };
 	const earlier = context.mintedRules.get(name);
-	if (earlier !== undefined && !rulesEqual(earlier.body, body)) {
+	if (earlier === undefined) {
+		const issue = shown === name ? undefined : wireAliasTargetIssue(name);
+		if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
+		context.mintedRules.set(name, { ...site, body });
+		wireRegisterSyntheticRule(name, body);
+		return;
+	}
+	if (!rulesEqual(withBareSequencesSpliced(earlier.body), withBareSequencesSpliced(body))) {
 		throw new VerbRefusal('edit-site-conflict', `'${earlier.kind}' at '${earlier.path}' and '${site.kind}' at '${site.path}' mint '${name}' two ways`, {
 			rule: name,
 			sites: [{ kind: earlier.kind, path: earlier.path }, site]
 		});
 	}
-	if (earlier === undefined) context.mintedRules.set(name, { ...site, body });
-	wireRegisterSyntheticRule(name, body);
+	const kept = context.deposits.get(name) ?? earlier.body;
+	const held = emptyChoicesAt(kept);
+	wireRegisterSyntheticRule(name, withEmptyChoices(kept, emptyChoicesAt(body).filter((record) => !held.includes(record))));
 }
 
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {

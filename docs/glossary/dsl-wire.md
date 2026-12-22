@@ -1607,7 +1607,7 @@ Records a refusal against the wire context the running rule callback evaluates i
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireAliasTargetIssue`
 
-Why an alias edit from `from` to `to` cannot stand in the running layer, or `undefined`. Layer 1, the authored grammar, may alias freely. A layer above it may not flip hiddenness, and its target may not name a rule of the layer's base: tree-sitter folds an alias whose value names a rule into that rule's kind, so such a target would change the parse; a group that has to share a name with a rule is a merge.
+Why an alias edit from `from` to `to` cannot stand in the running layer, or `undefined`. Layer 1, the authored grammar, may alias freely. A layer above it may not flip hiddenness, and its target may not name a rule of the layer's base: tree-sitter folds an alias whose value names a rule into that rule's kind, so such a target would change the parse; a group that has to share a name with a rule is a merge. The same question is asked of the hidden rule `_<name>` that an `alias()` over structure mints (`wireRegisterMintedRule`), because minting it again would replace the base's rule.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueLead`
 
@@ -2475,8 +2475,8 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 
 Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It first checks the name against the rules this context has already minted (`WireContext::mintedRules`):
 
-- **A name not yet minted** is stamped with the site minting it (the rule being evaluated and the active entry path) and its body.
-- **A name minted again with an equal body** (`rulesEqual`) is shared: one name over one body is one kind, which is what an alias means.
+- **A name not yet minted in this layer** is stamped with the site minting it (the rule being evaluated and the active entry path) and its body. When the mint is an alias's (its `shown` name differs from the rule's name), `wireAliasTargetIssue` is asked about the rule's name first. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body, so a layer never replaces an inherited rule through an alias.
+- **A name minted again with an equal body** is shared: one name over one body is one kind, which is what an alias means. Bodies are compared with `rulesEqual` after `dsl/rule-patterns.ts::withBareSequencesSpliced`, so a bare nested sequence matches its spliced form. The shared rule keeps the deposit it already has, which may have been edited since the first mint, and gains only the second mint's empty-choice records it lacks (`emptyChoicesAt`, `withEmptyChoices`). Each site's erased empty choices are still reported under the rule.
 - **A name minted again with a different body** throws `edit-site-conflict` (`VerbRefusal`), naming both sites in its message and in `details.sites`. The entry machinery records that as a diagnostic and drops the second entry, so the first rule keeps its body.
 
 Without the check, a second `alias()` of one name would silently replace the first rule's body, so the first site would parse the second site's text.

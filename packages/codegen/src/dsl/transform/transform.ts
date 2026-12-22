@@ -967,7 +967,7 @@ function renameEnrichLift(
 	ruleName: string,
 	nodeName: string
 ): RuntimeRule {
-	if (!wireHasAuthoredRule(ruleName)) wireRegisterMintedRule(ruleName, wireIsBaseSupertype(lift.liftName) ? lift.body : withHoistedAnnotation(lift.body));
+	if (!wireHasAuthoredRule(ruleName)) wireRegisterMintedRule(ruleName, nodeName, wireIsBaseSupertype(lift.liftName) ? lift.body : withHoistedAnnotation(lift.body));
 	wireRenameLift(lift.liftName, ruleName);
 	if (ruleName === nodeName) return { ...lift.symbol, name: nodeName } as unknown as RuntimeRule;
 	if ((member as { type?: string }).type !== 'ALIAS') return ruleRef(ruleName, nodeName);
@@ -1553,7 +1553,7 @@ export function registerAliasedVariant(
 	const carved = factored ? withEmptyChoices(factored.nonEmpty, factored.erased) : originalMember;
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
-	wireRegisterMintedRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)));
+	wireRegisterMintedRule(ruleName, nodeName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)));
 	const aliasNode = ruleRef(ruleName, nodeName);
 	if (factored) {
 		const optional = (globalThis as { optional?: (c: unknown) => unknown }).optional;

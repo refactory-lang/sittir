@@ -9209,6 +9209,12 @@ Whether a list reading's choices are positions of the list itself rather than ar
 
 The wrappers a minted body needs so that tree-sitter gives it the precedence its position had. `ambientPrecs` are the precedence and reserved wrappers enclosing the position, outermost first; `content` is the body, with its own leading wrappers. Tree-sitter merges wrappers that sit directly inside one another into one, the outer winning per parameter; `FIELD` and `ALIAS` are metadata too, so they don't separate them. Wrappers a sequence or choice separates apply inner-wins. The static wrappers (`prec`, `prec.left`, `prec.right`) of `ambientPrecs` and of the content's leading run are grouped by that adjacency, followed through `.content` by identity. The effective number is the outermost wrapper's in the innermost group; the effective associativity is that of the innermost group with an associative wrapper. One static wrapper, carrying both, is returned only when the content's own leading wrappers, grouped the same way, don't already give them. The innermost enclosing `RESERVED` comes first, outside it, so the static wrapper still merges with the content's leading wrappers. A dynamic precedence is not carried: the enclosing rule keeps its wrapper, and tree-sitter sums dynamic precedence over a production's children, so a copy on the minted body would count it twice. Empty when the position needs nothing.
 
+### `packages/codegen/src/dsl/rule-patterns.ts::withBareSequencesSpliced`
+
+A runtime rule with every bare nested sequence spliced into its parent sequence and every blank member dropped (`withoutBlankMembers`); a sequence left with one member becomes that member. It applies at wire time the equivalence that `isSpliceableBareMember` applies in the IR, where a runtime `SEQ` inside a `SEQ` carries no field, separator or multiplicity of its own (those are `FIELD` and `REPEAT` wrappers). So `seq(seq('(', ':'), $.a)` and `seq('(', ':', $.a)` come out alike.
+
+It is a comparison form, not a rewrite: `wire/wire.ts::wireRegisterMintedRule` compares two mints of one name in this form and deposits the bodies as written.
+
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 
 One entry of the C enum table.

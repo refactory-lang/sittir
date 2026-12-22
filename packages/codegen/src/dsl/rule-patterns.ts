@@ -183,6 +183,17 @@ export function withoutBlankMembers<R extends RuleLike & { readonly members: rea
 	return seq.members.some(blank) ? { ...seq, members: seq.members.filter((member) => !blank(member)) } : seq;
 }
 
+type RuntimeNode = RuntimeRule & { readonly members?: readonly RuntimeNode[]; readonly content?: RuntimeNode };
+
+export function withBareSequencesSpliced(rule: RuntimeNode): RuntimeNode {
+	const content = rule.content === undefined ? {} : { content: withBareSequencesSpliced(rule.content) };
+	if (rule.members === undefined) return { ...rule, ...content };
+	const members = rule.members.map(withBareSequencesSpliced);
+	if (!isSeqType(rule.type)) return { ...rule, members };
+	const spliced = withoutBlankMembers({ ...rule, members: members.flatMap((member) => (isSeqType(member.type) ? (member.members ?? []) : [member])) });
+	return spliced.members.length === 1 ? spliced.members[0]! : spliced;
+}
+
 export function optionalContentOf<R extends RuleLike>(rule: R, blank: (rule: unknown) => boolean = isBlank): R | undefined {
 	if (rule.type === OPTIONAL) return (rule as unknown as { content: R }).content;
 	if (rule.type !== CHOICE) return undefined;
