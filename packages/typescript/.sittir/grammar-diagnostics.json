@@ -2889,6 +2889,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.ambient: a preset at content that is not one keyword or text"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.function: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
   },
   {

@@ -2093,10 +2093,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('module builds the ambient_declaration_module form', () => {
-			const node = ir.ambientDeclaration.module({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
+			const node = ir.ambientDeclaration
+				.module({
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					type: { $type: TSKindId.Identifier, text: 'test' } as never
+				})
+				.$with.terminator(TSKindId.AutomaticSemicolon);
 			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -3373,46 +3375,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.tupleTypeMembers(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('ambient_declaration_global', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationGlobal);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('ambient_declaration_module', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
