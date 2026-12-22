@@ -80,7 +80,7 @@ describe('generate — new pipeline end-to-end', () => {
 			expect(result.types).toContain('export interface BinaryExpression {');
 			expect(result.types).toContain('readonly _operator: TSKindId.AmpAmp | TSKindId.PipePipe | TSKindId.Amp | TSKindId.Pipe | TSKindId.Caret | TSKindId.EqEq | TSKindId.BangEq | TSKindId.Lt | TSKindId.LtEq | TSKindId.Gt | TSKindId.GtEq | TSKindId.LtLt | TSKindId.GtGt | TSKindId.Plus | TSKindId.Dash | TSKindId.Star | TSKindId.Slash | TSKindId.Percent;');
 			expect(result.types).toContain(
-				'readonly operator: KindEnum<"&&" | "||" | "&" | "|" | "^" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "<<" | ">>" | "+" | "-" | "*" | "/" | "%",'
+				"readonly operator: KindEnum<'&&' | '||' | '&' | '|' | '^' | '==' | '!=' | '<' | '<=' | '>' | '>=' | '<<' | '>>' | '+' | '-' | '*' | '/' | '%',"
 			);
 			expect(result.factories.length).toBeGreaterThan(0);
 			expect(result.nodeMap.nodes.size).toBeGreaterThan(100);
@@ -111,7 +111,7 @@ describe('generate — new pipeline end-to-end', () => {
 			// `private_property_identifier` (for `#field in obj`), which doesn't
 			// fit the uniform `left: Expression` shape the other operators share.
 			for (const token of ['&&', '||', '**', 'instanceof', '??']) {
-				expect(result.types).toContain(`"${token}"`);
+				expect(result.types).toContain(`'${token}'`);
 			}
 			expect(result.types).toContain('export interface BinaryExpressionIn {');
 			expect(result.factories.length).toBeGreaterThan(0);
