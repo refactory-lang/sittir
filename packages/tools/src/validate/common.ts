@@ -30,6 +30,7 @@ import { scopeBuilders } from '@sittir/common/engine';
 import {
 	carryParsed,
 	carryPlace,
+	carryRoute,
 	detachCoordinate,
 	holdsSlots,
 	SOURCE,
@@ -950,7 +951,10 @@ function materializeValue(
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
 	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
-	if (token !== undefined) holdTreeOn(materialized, token);
+	if (token !== undefined) {
+		holdTreeOn(materialized, token);
+		carryRoute(value, materialized);
+	}
 	return carryParsed(value, materialized);
 }
 

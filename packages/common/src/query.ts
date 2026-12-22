@@ -21,6 +21,7 @@ import type { TreeHandle } from './read.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
+import { linkUnder } from './record-view.ts';
 import { nodeEquals } from './equals.ts';
 import { refuse, slotItems } from './query-holds.ts';
 import { portablePathOf, readsAs } from './portable/classify.ts';
@@ -73,7 +74,7 @@ export function queryFacet(node: object, hooks: QueryHooks): object {
 	const from = nodeAddressOf(node as AnyUntypedNode);
 	if (tree?.query === undefined || from === undefined) throw new Error(NO_TREE);
 	const kind = (node as AnyUntypedNode).$type;
-	const context: Context = { tree, query: tree.query, hooks };
+	const context: Context = { tree, query: tree.query, hooks, receiver: node };
 	return new Proxy<Facet>({ node, kind: typeof kind === 'number' ? kind : -1, from, context }, FACET);
 }
 
@@ -81,6 +82,7 @@ interface Context {
 	readonly tree: TreeHandle;
 	readonly query: TreeQuery;
 	readonly hooks: QueryHooks;
+	readonly receiver: object;
 }
 
 interface Facet {
@@ -386,7 +388,7 @@ function* batches(
 	kinds: readonly number[],
 	plan: QueryPlan | undefined
 ): Iterable<readonly Entry[]> {
-	const { query, tree, hooks } = context;
+	const { query } = context;
 	let from = source.from;
 	let resume: readonly number[] | undefined;
 	for (let call = 0; ; call++) {
@@ -399,7 +401,7 @@ function* batches(
 			...(resume === undefined ? {} : { resume }),
 			...(source.depth === undefined ? {} : { depth: source.depth })
 		});
-		yield batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : '$textRef' in item ? entryOfLeaf(item, tree, hooks) : entryOfCoordinate(item, tree, hooks)));
+		yield batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : '$textRef' in item ? entryOfLeaf(item, context) : entryOfCoordinate(item, context)));
 		if (batch.resume === null) return;
 		from = batch.origin;
 		resume = batch.resume;
@@ -468,21 +470,23 @@ function entryOfItem(item: unknown): Entry {
 	};
 }
 
-function entryOfCoordinate(coordinate: NodeCoordinate, tree: TreeHandle, hooks: QueryHooks): Entry {
+function entryOfCoordinate(coordinate: NodeCoordinate, { tree, hooks, receiver }: Context): Entry {
+	const arena = tree.arena;
+	const named = arena !== undefined && '$node' in coordinate;
 	return {
 		kind: coordinate.$type,
 		address: coordinateAddress(coordinate),
-		hydrate: () => inTreeEngine(tree, () => hydrateWith(coordinate, tree, hooks.wrap))
+		hydrate: () => inTreeEngine(tree, () => hydrateWith(named ? arena.named(coordinate as never, linkUnder(receiver, arena)) : coordinate, tree, hooks.wrap))
 	};
 }
 
-function entryOfLeaf(leaf: NamedLeaf, tree: TreeHandle, hooks: QueryHooks): Entry {
+function entryOfLeaf(leaf: NamedLeaf, { tree, hooks, receiver }: Context): Entry {
 	const arena = tree.arena;
 	if (arena === undefined) throw new Error(`a query named the leaf at word ${leaf.$site[0]} of the record at ${leaf.$node} by its TextRef, but its tree has no arena`);
 	return {
 		kind: arena.textRefSlice(leaf.$textRef).kind,
 		address: { $node: leaf.$node, $site: leaf.$site },
-		hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(leaf), tree, hooks.wrap))
+		hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(leaf, linkUnder(receiver, arena)), tree, hooks.wrap))
 	};
 }
 

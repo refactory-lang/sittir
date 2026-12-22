@@ -922,17 +922,14 @@ impl ArenaChunks {
         }
         let allocation = AllocationIdentity(self.next_allocation);
         let next = self.next_allocation.checked_add(1).ok_or(ArenaError::Full)?;
-        let chunk = match u32::try_from(self.chunks.len()).ok().filter(|&n| n < MAX_BUILT_CHUNKS) {
-            Some(chunk) => {
-                self.chunks.push(None);
-                self.allocations.push(allocation);
-                chunk
-            }
-            None => {
-                let chunk = self.free.pop_front().ok_or(ArenaError::Full)?;
-                self.allocations[chunk as usize] = allocation;
-                chunk
-            }
+        let chunk = if let Some(chunk) = u32::try_from(self.chunks.len()).ok().filter(|&n| n < MAX_BUILT_CHUNKS) {
+            self.chunks.push(None);
+            self.allocations.push(allocation);
+            chunk
+        } else {
+            let chunk = self.free.pop_front().ok_or(ArenaError::Full)?;
+            self.allocations[chunk as usize] = allocation;
+            chunk
         };
         self.next_allocation = next;
         Ok(chunk)
@@ -964,6 +961,17 @@ impl ArenaChunks {
             return Ok(());
         }
         Err(ArenaError::Released(read.at))
+    }
+
+    /// Whether the live read `read` wrote the record at `record`: it lies
+    /// in the read's spans.
+    ///
+    /// # Errors
+    ///
+    /// What `live_read` refuses, and what reading the read's spans refuses.
+    pub fn read_wrote(&self, read: ReadIdentity, record: Address) -> Result<bool, ArenaError> {
+        self.live_read(read)?;
+        Ok(crate::arena::read_spans(self, read.at)?.iter().any(|span| span.contains(&record)))
     }
 
     fn opened(&mut self, form: usize, chunk: u32, shared: bool) -> Result<Option<u32>, ArenaError> {

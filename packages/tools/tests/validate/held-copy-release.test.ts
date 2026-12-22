@@ -96,8 +96,8 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		const read = arenaRefOf(elements)!.at!;
 		const sided = () => {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
-			const { arena, at } = arenaRefOf(built)! as { arena: { writeSide(at: number, side: string, entries: readonly object[]): void }; at: number };
-			arena.writeSide(at, 'leading', [{ $node: read, $type: elements.$type, $span: { start: 0, end: 11 } }]);
+			const { arena, at } = arenaRefOf(built)! as unknown as { arena: { writeSide(at: number, side: string, entries: readonly object[], read: undefined): void }; at: number };
+			arena.writeSide(at, 'leading', [{ $node: read, $type: elements.$type, $span: { start: 0, end: 11 } }], undefined);
 			return built;
 		};
 		expect(() => releaseRounds(engine, [sided, sided, () => engine.build.simpleStatements({ statements: elements })])).not.toThrow();
@@ -113,13 +113,13 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		const other = engine.parse('y = 2\n', { depth: Infinity });
 		const released = arenaRefOf(other)!.at!;
 		other[Symbol.dispose]?.();
-		type Kept = { writeSide(at: number, side: string, entries: readonly object[]): void; withKeptSides(sides: object, use: () => void): void; refuseReleased(at: number): void };
+		type Kept = { writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; refuseReleased(at: number): void };
 		const entries = [
 			{ $record: owned, $type: python.kinds.Module },
 			{ $node: live, $type: elements.$type, $span: { start: 0, end: 11 } },
 			{ $node: released, $type: python.kinds.Module, $span: { start: 0, end: 6 } }
 		];
-		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
+		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries, undefined), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
 			expect(() => write(arena, at)).toThrow(/was released/);
@@ -136,13 +136,13 @@ describe('a side of a built record naming a read record by its coordinate', () =
 	it('gives back every text count it took when it refuses a later text', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
-		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[]): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
+		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
 		const { format } = arenaRefOf(engine.build.expressionStatement(engine.build.identifier('b')))!.arena as unknown as Kept;
 		const entries = [
 			{ $type: python.kinds.Comment, $text: '# c' },
 			{ $type: 2 ** (32 - format.textRef.lengthBits), $text: '# d' }
 		];
-		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
+		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries, undefined), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
 			const held = vi.spyOn(arena, 'holdText');

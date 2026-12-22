@@ -179,7 +179,7 @@ function releaseBuilt(node: object): void {
 export function isEmptyNode(node: AnyUntypedNode): boolean {
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.isEmpty !== undefined && index !== undefined) return tree.isEmpty(index);
+	if (tree?.isEmpty !== undefined && index !== undefined) return tree.isEmpty(index, tree.arena?.readOfView(node));
 	const facts = engineOf(node)?.trivia;
 	return storesNothingIn(node, typeof node.$type === 'number' ? facts?.innerRegions.get(node.$type) : undefined, facts?.namedUnits);
 }
@@ -217,11 +217,12 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 		return;
 	}
 	const wired = wireSides(node, trivia);
+	const read = at.tree.arena?.readOfView(node);
 	for (const side of TRIVIA_SIDES) {
 		const entries = trivia[side];
 		const wire = wired[side];
 		if (entries === undefined || wire === undefined) continue;
-		at.tree.writeTriviaSide(at.index, side, wire);
+		at.tree.writeTriviaSide(at.index, read, side, wire);
 		holdSideEntries(at.tree, `${at.index}:${side}`, entries);
 	}
 }
@@ -254,7 +255,7 @@ export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): v
 		return;
 	}
 	const wire = entryWire(node);
-	at.tree.writeUnitSides(at.index, units.map((unit) => ({ ...unit, ...mapTriviaEntries(unit as TriviaSides<TriviaEntry>, (entries) => entries.map(wire)) })));
+	at.tree.writeUnitSides(at.index, at.tree.arena?.readOfView(node), units.map((unit) => ({ ...unit, ...mapTriviaEntries(unit as TriviaSides<TriviaEntry>, (entries) => entries.map(wire)) })));
 	holdSideEntries(at.tree, `${at.index}:units`, units.flatMap((unit) => TRIVIA_SIDES.flatMap((side) => unit[side] ?? [])));
 }
 
@@ -1046,12 +1047,13 @@ export {
 	rowTrivia,
 	rowWith,
 	builtInputs,
+	carryRoute,
 	chosenSeparatorOf,
 	listSettingsOf,
 	slotValuesOf,
 	storedSlotValues,
 	type RefusedSlot
 } from './record-view.ts';
-export { callSetter, HANDLE, handleDispose, SELF, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+export { callSetter, CELL_WORD, HANDLE, handleDispose, SELF, INPUT, isLeafHandle, isRecordPosition, ITEM, LINK, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Link, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
 export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith, patchCount, storeCount } from './built-arena.ts';

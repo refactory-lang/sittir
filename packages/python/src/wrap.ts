@@ -43,6 +43,9 @@ import {
 	treeTokenOf,
 	HANDLE,
 	SELF,
+	LINK,
+	CELL_WORD,
+	ITEM,
 	INPUT,
 	READ_TREE,
 	WITH,
@@ -14287,6 +14290,9 @@ function viewModule(data: RecordPosition, tree: TreeHandle): T.Module.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14352,6 +14358,9 @@ function viewSimpleStatements(data: RecordPosition, tree: TreeHandle): T.SimpleS
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14424,6 +14433,9 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14458,6 +14470,9 @@ function viewImportPrefix(data: RecordPosition, tree: TreeHandle): T.ImportPrefi
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14492,6 +14507,9 @@ function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeI
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14522,6 +14540,9 @@ function viewFutureImportStatement(data: RecordPosition, tree: TreeHandle): T.Fu
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14556,6 +14577,9 @@ function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.Impo
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14621,6 +14645,9 @@ function viewImportList(data: RecordPosition, tree: TreeHandle): T.ImportList.Pa
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14658,6 +14685,9 @@ function viewAliasedImport(data: RecordPosition, tree: TreeHandle): T.AliasedImp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14688,6 +14718,9 @@ function viewPrintStatement(data: RecordPosition, tree: TreeHandle): T.PrintStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14718,6 +14751,9 @@ function viewChevron(data: RecordPosition, tree: TreeHandle): T.Chevron.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14752,6 +14788,9 @@ function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14782,6 +14821,9 @@ function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.Expr
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14816,6 +14858,9 @@ function viewNamedExpression(data: RecordPosition, tree: TreeHandle): T.NamedExp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14846,6 +14891,9 @@ function viewNamedExpressionLhs(data: RecordPosition, tree: TreeHandle): T.Named
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14876,6 +14924,9 @@ function viewReturnStatement(data: RecordPosition, tree: TreeHandle): T.ReturnSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14906,6 +14957,9 @@ function viewDeleteStatement(data: RecordPosition, tree: TreeHandle): T.DeleteSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14940,6 +14994,9 @@ function viewRaiseStatement(data: RecordPosition, tree: TreeHandle): T.RaiseStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14978,6 +15035,9 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15021,6 +15081,9 @@ function viewElifClause(data: RecordPosition, tree: TreeHandle): T.ElifClause.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15056,6 +15119,9 @@ function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15104,6 +15170,9 @@ function viewMatchStatement(data: RecordPosition, tree: TreeHandle): T.MatchStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15134,6 +15203,9 @@ function viewMatchBlock(data: RecordPosition, tree: TreeHandle): T.MatchBlock.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15183,6 +15255,9 @@ function viewCaseClause(data: RecordPosition, tree: TreeHandle): T.CaseClause.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15240,6 +15315,9 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15296,6 +15374,9 @@ function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15360,6 +15441,9 @@ function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatemen
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15415,6 +15499,9 @@ function viewExceptClause(data: RecordPosition, tree: TreeHandle): T.ExceptClaus
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15445,6 +15532,9 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15483,6 +15573,9 @@ function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatem
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15513,6 +15606,9 @@ function viewWithItem(data: RecordPosition, tree: TreeHandle): T.WithItem.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15583,6 +15679,9 @@ function viewFunctionDefinition(data: RecordPosition, tree: TreeHandle): T.Funct
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15659,6 +15758,9 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15731,6 +15833,9 @@ function viewLambdaParameters(data: RecordPosition, tree: TreeHandle): T.LambdaP
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15765,6 +15870,9 @@ function viewListSplat(data: RecordPosition, tree: TreeHandle): T.ListSplat.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15795,6 +15903,9 @@ function viewDictionarySplat(data: RecordPosition, tree: TreeHandle): T.Dictiona
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15825,6 +15936,9 @@ function viewGlobalStatement(data: RecordPosition, tree: TreeHandle): T.GlobalSt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15855,6 +15969,9 @@ function viewNonlocalStatement(data: RecordPosition, tree: TreeHandle): T.Nonloc
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15889,6 +16006,9 @@ function viewExecStatement(data: RecordPosition, tree: TreeHandle): T.ExecStatem
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15944,6 +16064,9 @@ function viewTypeAliasStatement(data: RecordPosition, tree: TreeHandle): T.TypeA
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15989,6 +16112,9 @@ function viewClassDefinition(data: RecordPosition, tree: TreeHandle): T.ClassDef
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16077,6 +16203,9 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16111,6 +16240,9 @@ function viewParenthesizedListSplat(data: RecordPosition, tree: TreeHandle): T.P
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16179,6 +16311,9 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16228,6 +16363,9 @@ function viewDecoratedDefinition(data: RecordPosition, tree: TreeHandle): T.Deco
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16258,6 +16396,9 @@ function viewDecorator(data: RecordPosition, tree: TreeHandle): T.Decorator.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16288,6 +16429,9 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16353,6 +16497,9 @@ function viewExpressionList(data: RecordPosition, tree: TreeHandle): T.Expressio
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16390,6 +16537,9 @@ function viewDottedName(data: RecordPosition, tree: TreeHandle): T.DottedName.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16420,6 +16570,9 @@ function viewCasePattern(data: RecordPosition, tree: TreeHandle): T.CasePattern.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16468,6 +16621,9 @@ function viewSimplePattern(data: RecordPosition, tree: TreeHandle): T.SimplePatt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16513,6 +16669,9 @@ function viewCaseAsPattern(data: RecordPosition, tree: TreeHandle): T.CaseAsPatt
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16583,6 +16742,9 @@ function viewUnionPattern(data: RecordPosition, tree: TreeHandle): T.UnionPatter
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16651,6 +16813,9 @@ function viewDictPattern(data: RecordPosition, tree: TreeHandle): T.DictPattern.
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16718,6 +16883,9 @@ function viewKeyValuePattern(data: RecordPosition, tree: TreeHandle): T.KeyValue
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16770,6 +16938,9 @@ function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16818,6 +16989,9 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16860,6 +17034,9 @@ function viewComplexPattern(data: RecordPosition, tree: TreeHandle): T.ComplexPa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16931,6 +17108,9 @@ function viewParametersElements(data: RecordPosition, tree: TreeHandle): T.Param
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16999,6 +17179,9 @@ function viewPatterns(data: RecordPosition, tree: TreeHandle): T.Patterns.Parsed
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17070,6 +17253,9 @@ function viewTuplePattern(data: RecordPosition, tree: TreeHandle): T.TuplePatter
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17142,6 +17328,9 @@ function viewListPattern(data: RecordPosition, tree: TreeHandle): T.ListPattern.
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17180,6 +17369,9 @@ function viewDefaultParameter(data: RecordPosition, tree: TreeHandle): T.Default
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17232,6 +17424,9 @@ function viewTypedDefaultParameter(data: RecordPosition, tree: TreeHandle): T.Ty
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17266,6 +17461,9 @@ function viewAsPattern(data: RecordPosition, tree: TreeHandle): T.AsPattern.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17296,6 +17494,9 @@ function viewNotOperator(data: RecordPosition, tree: TreeHandle): T.NotOperator.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17334,6 +17535,9 @@ function viewBooleanOperator(data: RecordPosition, tree: TreeHandle): T.BooleanO
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17372,6 +17576,9 @@ function viewBinaryOperator(data: RecordPosition, tree: TreeHandle): T.BinaryOpe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17406,6 +17613,9 @@ function viewUnaryOperator(data: RecordPosition, tree: TreeHandle): T.UnaryOpera
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17440,6 +17650,9 @@ function viewComparisonOperator(data: RecordPosition, tree: TreeHandle): T.Compa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17478,6 +17691,9 @@ function viewAugmentedAssignment(data: RecordPosition, tree: TreeHandle): T.Augm
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17508,6 +17724,9 @@ function viewYield(data: RecordPosition, tree: TreeHandle): T.Yield.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17542,6 +17761,9 @@ function viewAttribute(data: RecordPosition, tree: TreeHandle): T.Attribute.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17579,6 +17801,9 @@ function viewSubscript(data: RecordPosition, tree: TreeHandle): T.Subscript.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17622,6 +17847,9 @@ function viewSlice(data: RecordPosition, tree: TreeHandle): T.Slice.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17663,6 +17891,9 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17711,6 +17942,9 @@ function viewTypedParameter(data: RecordPosition, tree: TreeHandle): T.TypedPara
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17741,6 +17975,9 @@ function viewType(data: RecordPosition, tree: TreeHandle): T.Type.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17771,6 +18008,9 @@ function viewSplatType(data: RecordPosition, tree: TreeHandle): T.SplatType.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17825,6 +18065,9 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17887,6 +18130,9 @@ function viewUnionType(data: RecordPosition, tree: TreeHandle): T.UnionType.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17949,6 +18195,9 @@ function viewConstrainedType(data: RecordPosition, tree: TreeHandle): T.Constrai
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -17997,6 +18246,9 @@ function viewMemberType(data: RecordPosition, tree: TreeHandle): T.MemberType.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18031,6 +18283,9 @@ function viewKeywordArgument(data: RecordPosition, tree: TreeHandle): T.KeywordA
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18099,6 +18354,9 @@ function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18171,6 +18429,9 @@ function viewSet(data: RecordPosition, tree: TreeHandle): T.Set.Parsed {
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18243,6 +18504,9 @@ function viewTuple(data: RecordPosition, tree: TreeHandle): T.Tuple.Parsed {
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18315,6 +18579,9 @@ function viewDictionary(data: RecordPosition, tree: TreeHandle): T.Dictionary.Pa
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18353,6 +18620,9 @@ function viewPair(data: RecordPosition, tree: TreeHandle): T.Pair.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18398,6 +18668,9 @@ function viewListComprehension(data: RecordPosition, tree: TreeHandle): T.ListCo
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18443,6 +18716,9 @@ function viewDictionaryComprehension(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18488,6 +18764,9 @@ function viewSetComprehension(data: RecordPosition, tree: TreeHandle): T.SetComp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18533,6 +18812,9 @@ function viewGeneratorExpression(data: RecordPosition, tree: TreeHandle): T.Gene
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18563,6 +18845,9 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18628,6 +18913,9 @@ function viewCollectionElements(data: RecordPosition, tree: TreeHandle): T.Colle
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18673,6 +18961,9 @@ function viewForInClause(data: RecordPosition, tree: TreeHandle): T.ForInClause.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18709,6 +19000,9 @@ function viewIfClause(data: RecordPosition, tree: TreeHandle): T.IfClause.Parsed
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18747,6 +19041,9 @@ function viewConditionalExpression(data: RecordPosition, tree: TreeHandle): T.Co
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18782,6 +19079,9 @@ function viewConcatenatedString(data: RecordPosition, tree: TreeHandle): T.Conca
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18825,6 +19125,9 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18866,6 +19169,9 @@ function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringCont
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18908,6 +19214,9 @@ function viewInterpolation(data: RecordPosition, tree: TreeHandle): T.Interpolat
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18944,6 +19253,9 @@ function viewFormatSpecifier(data: RecordPosition, tree: TreeHandle): T.FormatSp
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18974,6 +19286,9 @@ function viewAwait(data: RecordPosition, tree: TreeHandle): T.Await.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19004,6 +19319,9 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19069,6 +19387,9 @@ function viewSimpleStatementsElements(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19137,6 +19458,9 @@ function viewSubjects(data: RecordPosition, tree: TreeHandle): T.Subjects.Parsed
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19216,6 +19540,9 @@ function viewWithClauseWithItems(data: RecordPosition, tree: TreeHandle): T.With
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19298,6 +19625,9 @@ function viewTypes(data: RecordPosition, tree: TreeHandle): T.Types.Parsed {
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19370,6 +19700,9 @@ function viewArgumentListElements(data: RecordPosition, tree: TreeHandle): T.Arg
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19449,6 +19782,9 @@ function viewListPatternCasePatterns(data: RecordPosition, tree: TreeHandle): T.
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19517,6 +19853,9 @@ function viewDictPatternElements(data: RecordPosition, tree: TreeHandle): T.Dict
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19585,6 +19924,9 @@ function viewSubscripts(data: RecordPosition, tree: TreeHandle): T.Subscripts.Pa
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19653,6 +19995,9 @@ function viewDictionaryElements(data: RecordPosition, tree: TreeHandle): T.Dicti
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19686,6 +20031,9 @@ function viewSliceGroup(data: RecordPosition, tree: TreeHandle): T.SliceGroup.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19754,6 +20102,9 @@ function viewTypeParams(data: RecordPosition, tree: TreeHandle): T.TypeParams.Pa
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19823,6 +20174,9 @@ function viewTypeParamsItems(data: RecordPosition, tree: TreeHandle): T.TypePara
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19891,6 +20245,9 @@ function viewTuplePatternElements(data: RecordPosition, tree: TreeHandle): T.Tup
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19959,6 +20316,9 @@ function viewTupleElements(data: RecordPosition, tree: TreeHandle): T.TupleEleme
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19996,6 +20356,9 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20075,6 +20438,9 @@ function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTup
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20158,6 +20524,9 @@ function viewCaseListPattern(data: RecordPosition, tree: TreeHandle): T.CaseList
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20227,6 +20596,9 @@ function viewPrintArguments(data: RecordPosition, tree: TreeHandle): T.PrintArgu
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20295,6 +20667,9 @@ function viewPrintChevronArguments(data: RecordPosition, tree: TreeHandle): T.Pr
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20346,6 +20721,9 @@ function viewPrintStatementChevron(data: RecordPosition, tree: TreeHandle): T.Pr
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20414,6 +20792,9 @@ function viewPrintStatementPlain(data: RecordPosition, tree: TreeHandle): T.Prin
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20448,6 +20829,9 @@ function viewComprehensionClauses(data: RecordPosition, tree: TreeHandle): T.Com
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20487,6 +20871,9 @@ function viewIntegerHexLong(data: RecordPosition, tree: TreeHandle): T.IntegerHe
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20523,6 +20910,9 @@ function viewIntegerHexPlain(data: RecordPosition, tree: TreeHandle): T.IntegerH
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20563,6 +20953,9 @@ function viewIntegerOctalLong(data: RecordPosition, tree: TreeHandle): T.Integer
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20599,6 +20992,9 @@ function viewIntegerOctalPlain(data: RecordPosition, tree: TreeHandle): T.Intege
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20639,6 +21035,9 @@ function viewIntegerBinaryLong(data: RecordPosition, tree: TreeHandle): T.Intege
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20675,6 +21074,9 @@ function viewIntegerBinaryPlain(data: RecordPosition, tree: TreeHandle): T.Integ
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20711,6 +21113,9 @@ function viewIntegerLegacyOctalLong(data: RecordPosition, tree: TreeHandle): T.I
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20743,6 +21148,9 @@ function viewIntegerLegacyOctalPlain(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20779,6 +21187,9 @@ function viewIntegerDecimalLong(data: RecordPosition, tree: TreeHandle): T.Integ
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20832,6 +21243,9 @@ function viewFloatPoint(data: RecordPosition, tree: TreeHandle): T.FloatPoint.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20893,6 +21307,9 @@ function viewFloatLeadingPoint(data: RecordPosition, tree: TreeHandle): T.FloatL
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20949,6 +21366,9 @@ function viewFloatScientific(data: RecordPosition, tree: TreeHandle): T.FloatSci
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -20988,6 +21408,9 @@ function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle):
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21020,6 +21443,9 @@ function viewEscapeSequenceUnicodeWide(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21052,6 +21478,9 @@ function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.Escape
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21084,6 +21513,9 @@ function viewEscapeSequenceOctal(data: RecordPosition, tree: TreeHandle): T.Esca
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21116,6 +21548,9 @@ function viewEscapeSequenceLineBreak(data: RecordPosition, tree: TreeHandle): T.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21148,6 +21583,9 @@ function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.Esc
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21180,6 +21618,9 @@ function viewEscapeSequenceNamed(data: RecordPosition, tree: TreeHandle): T.Esca
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21211,6 +21652,9 @@ function viewSimplePatternNegative(data: RecordPosition, tree: TreeHandle): T.Si
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21241,6 +21685,9 @@ function viewExceptClauseExceptionList(data: RecordPosition, tree: TreeHandle): 
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21271,6 +21718,9 @@ function viewExceptClauseException(data: RecordPosition, tree: TreeHandle): T.Ex
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21339,6 +21789,9 @@ function viewParenthesizedImportList(data: RecordPosition, tree: TreeHandle): T.
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21377,6 +21830,9 @@ function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21425,6 +21881,9 @@ function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.Assignmen
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21477,6 +21936,9 @@ function viewAssignmentTyped(data: RecordPosition, tree: TreeHandle): T.Assignme
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21542,6 +22004,9 @@ function viewExpressionStatementTuple(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21621,6 +22086,9 @@ function viewWithClauseBare(data: RecordPosition, tree: TreeHandle): T.WithClaus
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21703,6 +22171,9 @@ function viewWithClauseParen(data: RecordPosition, tree: TreeHandle): T.WithClau
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21775,6 +22246,9 @@ function viewSuiteInline(data: RecordPosition, tree: TreeHandle): T.SuiteInline.
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21820,6 +22294,9 @@ function viewSuiteBlock(data: RecordPosition, tree: TreeHandle): T.SuiteBlock.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21850,6 +22327,9 @@ function viewSuiteEmpty(data: RecordPosition, tree: TreeHandle): T.SuiteEmpty.Pa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21887,6 +22367,9 @@ function viewComparisonOperatorComparator(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21917,6 +22400,9 @@ function viewYieldFromClause(data: RecordPosition, tree: TreeHandle): T.YieldFro
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21965,6 +22451,9 @@ function viewTypeParamTypeVar(data: RecordPosition, tree: TreeHandle): T.TypePar
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -21995,6 +22484,9 @@ function viewTypeParamTypeVarTuple(data: RecordPosition, tree: TreeHandle): T.Ty
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22025,6 +22517,9 @@ function viewTypeParamParamSpec(data: RecordPosition, tree: TreeHandle): T.TypeP
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22130,6 +22625,9 @@ function viewStringStart(data: RecordPosition, tree: TreeHandle): T.StringStart.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22166,6 +22664,9 @@ function viewStringEnd(data: RecordPosition, tree: TreeHandle): T.StringEnd.Pars
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22233,6 +22734,9 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22275,6 +22779,9 @@ function viewBlockClassDeclaration(data: RecordPosition, tree: TreeHandle): T.Bl
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22321,6 +22828,9 @@ function viewSuiteBlockClassDeclaration(data: RecordPosition, tree: TreeHandle):
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22369,6 +22879,9 @@ function viewDecoratedDefinitionClassDeclaration(
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22434,6 +22947,9 @@ function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22502,6 +23018,9 @@ function viewBareTuplePattern(data: RecordPosition, tree: TreeHandle): T.BareTup
 		$engine: handleEngine,
 		[Symbol.iterator]: listIterator,
 		[Symbol.isConcatSpreadable]: true,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22535,6 +23054,9 @@ function viewRestPattern(data: RecordPosition, tree: TreeHandle): T.RestPattern.
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22565,6 +23087,9 @@ function viewMapRestPattern(data: RecordPosition, tree: TreeHandle): T.MapRestPa
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22595,6 +23120,9 @@ function viewAsPatternTarget(data: RecordPosition, tree: TreeHandle): T.AsPatter
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22636,6 +23164,9 @@ function viewLambdaExpression(data: RecordPosition, tree: TreeHandle): T.LambdaE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22678,6 +23209,9 @@ function viewFormatExpression(data: RecordPosition, tree: TreeHandle): T.FormatE
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -22754,6 +23288,9 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[LINK]: data[LINK],
+		[CELL_WORD]: data[CELL_WORD],
+		[ITEM]: data[ITEM],
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};

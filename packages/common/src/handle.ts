@@ -2,9 +2,32 @@ import type { NodeCoordinate } from '@sittir/types';
 import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
 import type { LeafLiteral } from './leaf-literal.ts';
-import type { ChunkWords, TreeHandle } from './read.ts';
+import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
 
-export interface RecordPosition {
+export const LINK: unique symbol = Symbol('sittir.link');
+export const CELL_WORD: unique symbol = Symbol('sittir.cellWord');
+export const ITEM: unique symbol = Symbol('sittir.item');
+
+export interface RouteRoot {
+	readonly read: ReadIdentity | undefined;
+}
+
+export interface Link {
+	readonly link: Link | null;
+	readonly word: number;
+	readonly item: number;
+	readonly at: number;
+	readonly allocation: number;
+	readonly root: RouteRoot;
+}
+
+export interface Routed {
+	readonly [LINK]?: Link | null;
+	readonly [CELL_WORD]?: number;
+	readonly [ITEM]?: number;
+}
+
+export interface RecordPosition extends Routed {
 	readonly $type: number;
 	readonly $tree: TreeHandle;
 	readonly $at: number;
@@ -13,12 +36,13 @@ export interface RecordPosition {
 
 export interface RecordHandle extends RecordPosition {
 	readonly $words: ChunkWords;
-	$cache: { [slot: number]: unknown; [RELEASE_COUNT]?: number } | undefined;
+	$cache: { [slot: number]: unknown; [RELEASE_COUNT]?: number; [LINK]?: Link | null } | undefined;
 }
 
 export type LeafSite = number | readonly number[];
 
 export interface LeafHandle {
+	readonly [LINK]?: Link | null;
 	readonly $type: number;
 	readonly $tree: TreeHandle;
 	readonly $textRef: BuiltText;
@@ -29,7 +53,7 @@ export interface LeafHandle {
 
 export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
 
-export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number) => object;
+export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 

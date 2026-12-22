@@ -84,7 +84,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		const array = root.$query().$descendants.ofType(typescript.kinds.Array).at(0);
 		expect(() => array.$trivia.inner(ts.build.comment('/* c */'))).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
 		const { arena } = arenaRefOf(root)!;
-		expect(() => arena.writeSide(indexOf(array)!, 'inner', [])).toThrow(/an inner side on a node that is not empty/);
+		expect(() => arena.writeSide(indexOf(array)!, 'inner', [], arena.readOfView(array))).toThrow(/an inner side on a node that is not empty/);
 		expect(String(root.$render())).toBe('x([/* A */ a, /* B */ b]);\n');
 	});
 });

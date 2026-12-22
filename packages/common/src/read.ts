@@ -3,9 +3,13 @@ import type { CellFormat, CellSite } from './record-cell.ts';
 import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@sittir/types';
 import type { TreeQuery } from './query.ts';
 import type { TreeToken } from './tree-token.ts';
+import type { Link } from './handle.ts';
 
 /** A side of a node that holds trivia: before its first token, after its last, or, for a node with no named child, between its own tokens. */
 export type TriviaSideName = 'leading' | 'trailing' | 'inner';
+
+/** A read's identity: the address of its directory, the read's own side record, with the allocation identity of the chunk that holds it. */
+export type ReadIdentity = readonly [at: number, allocation: number];
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */
 export interface TreeHandle {
@@ -18,22 +22,22 @@ export interface TreeHandle {
 	/** The parse's ERROR and MISSING regions (`NativeParseResult.errors`); absent for a tree no parse produced. */
 	errors?: readonly ErrorRegion[];
 	query?: TreeQuery;
-	/** A snapshot's layout of the node at descendant `index` and of each node under it a read gives a layout, as `[row, layout]` pairs, measured from the byte `holderByte`, or from where it or its leading side begins (`snapshotOf`). */
-	snapshotLayouts?(index: number, holderByte?: number): readonly (readonly [number, object])[];
-	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it. */
-	triviaSide?(index: number, side: TriviaSideName): WireNode[] | undefined;
-	/** Replaces `side` of the node at descendant `index` with `entries`. */
-	writeTriviaSide?(index: number, side: TriviaSideName, entries: readonly WireNode[]): void;
-	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`). */
-	unitSides?(index: number): UnitSidesWire[];
-	/** Replaces every side of the unit children of the node at descendant `index` with `units`, by slot and item (`NodeLayout.units`). */
-	writeUnitSides?(index: number, units: readonly UnitSidesWire[]): void;
-	/** The stored layout of each list slot of the node at descendant `index` that stores any (`NodeLayout.slots`). */
-	slotLayouts?(index: number): SlotLayoutWire[];
-	/** The separator the list at descendant `index` writes between its items: its slot's stored one, else the read-time options'. */
-	slotSeparator?(index: number): number | undefined;
-	/** Whether the node at descendant `index` is empty: no child of it has width. */
-	isEmpty?(index: number): boolean;
+	/** A snapshot's layout of the node at descendant `index` and of each node under it a read gives a layout, as `[row, layout]` pairs, measured from the byte `holderByte`, or from where it or its leading side begins (`snapshotOf`). `read` is the read the node's route starts at, `undefined` for a route from a built owner. */
+	snapshotLayouts?(index: number, read: ReadIdentity | undefined, holderByte?: number): readonly (readonly [number, object])[];
+	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it, each reached through `link`, the link the node's sides are reached through. */
+	triviaSide?(index: number, side: TriviaSideName, link?: Link | null): WireNode[] | undefined;
+	/** Replaces `side` of the node at descendant `index`, reached through `read`, with `entries`. */
+	writeTriviaSide?(index: number, read: ReadIdentity | undefined, side: TriviaSideName, entries: readonly WireNode[]): void;
+	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`), each entry reached through `link`. */
+	unitSides?(index: number, link?: Link | null): UnitSidesWire[];
+	/** Replaces every side of the unit children of the node at descendant `index`, reached through `read`, with `units`, by slot and item (`NodeLayout.units`). */
+	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[]): void;
+	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
+	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
+	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
+	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;
+	/** Whether the node at descendant `index`, reached through `read`, is empty: no child of it has width. */
+	isEmpty?(index: number, read: ReadIdentity | undefined): boolean;
 	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
 	arena?: Arena;
 	token?: TreeToken;

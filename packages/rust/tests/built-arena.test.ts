@@ -50,18 +50,21 @@ function chunksOf() {
 	return {
 		words: (length: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint32Array(length),
 			meta: new Uint8Array(metaBytes(length)),
 			freed: []
 		}),
 		bytes: (least: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint8Array(Math.max(least, 1024)),
 			meta: new Uint8Array(8),
 			freed: []
 		}),
 		textRefs: (least: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint32Array(Math.max(least, 256)),
 			meta: new Uint8Array(8),
 			freed: []
@@ -132,7 +135,7 @@ function readRecordIn(chunk: number): {
 	return {
 		at: chunk * 2 ** format!.chunkShift,
 		counts,
-		read: (asked) => (asked === chunk ? { data, meta } : undefined)
+		read: (asked) => (asked === chunk ? { data, meta, allocation: 1 } : undefined)
 	};
 }
 
@@ -198,12 +201,13 @@ describe('a built arena', () => {
 		let made = 0;
 		const words = (length: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint32Array(length),
 			meta: new Uint8Array(metaBytes(length)),
 			freed: made === 2 ? [1] : []
 		});
 		const record = new Uint32Array(2 ** format!.chunkShift);
-		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
+		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)), allocation: 1 };
 		const arena = new Arena(
 			granted({
 				format: format!,
@@ -240,7 +244,7 @@ describe('a built arena', () => {
 			const freed = first === undefined ? [] : [1];
 			if (first !== undefined) structuredClone(first.buffer, { transfer: [first.buffer] });
 			first ??= data;
-			return { chunk: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
+			return { chunk: 1, allocation: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
 		};
 		const arena = new Arena(
 			granted({
@@ -326,6 +330,7 @@ describe('a built arena', () => {
 		let made = 40;
 		const bytes = (least: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint8Array(Math.max(least, 32)),
 			meta: new Uint8Array(8),
 			freed: []
@@ -343,7 +348,7 @@ describe('a built arena', () => {
 		const meta = new Uint8Array(8);
 		const marks = new Uint32Array(meta.buffer);
 		marks[1] = 8;
-		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes: () => ({ chunk: 9, data, meta, freed: [] }) });
+		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes: () => ({ chunk: 9, allocation: 1, data, meta, freed: [] }) });
 		const entry = arena.entry('name');
 		expect([chunkOf(entry, format!), wordOf(entry, format!)]).toEqual([9, 8]);
 		expect(Array.from(data.subarray(0, 8))).toEqual(Array.from({ length: 8 }, () => 0xaa));
@@ -356,6 +361,7 @@ describe('a built arena', () => {
 		let made = 30;
 		const bytes = (least: number) => ({
 			chunk: ++made,
+			allocation: 1,
 			data: new Uint8Array(Math.max(least, 2 * limit + 64)),
 			meta: new Uint8Array(8),
 			freed: []
@@ -372,7 +378,7 @@ describe('a built arena', () => {
 		let made = 20;
 		const asked: number[] = [];
 		const bytes = (least: number) => (
-			asked.push(least), { chunk: ++made, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] }
+			asked.push(least), { chunk: ++made, allocation: 1, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] }
 		);
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
 		const placed = ['aaaa', 'bbbbbbbb', 'c'.repeat(16)].map((text) => arena.entry(text));

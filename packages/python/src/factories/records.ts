@@ -79,9 +79,10 @@ import {
 	leafTrailing,
 	handleRender,
 	handleEngine,
-	handleDispose
+	handleDispose,
+	LINK
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
 
 import {
@@ -10934,7 +10935,8 @@ function leafFormatSpecifierText(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.FormatSpecifierText as const,
@@ -10951,6 +10953,7 @@ function leafFormatSpecifierText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -10974,7 +10977,8 @@ function leafTypeConversion(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.TypeConversion as const,
@@ -10991,6 +10995,7 @@ function leafTypeConversion(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -11018,7 +11023,8 @@ function leafIdentifier(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
@@ -11035,6 +11041,7 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15306,7 +15313,8 @@ function leafIntegerDecimalImaginary(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.IntegerDecimalImaginary as const,
@@ -15323,6 +15331,7 @@ function leafIntegerDecimalImaginary(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15354,7 +15363,8 @@ function leafIntegerDecimalPlain(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.IntegerDecimalPlain as const,
@@ -15371,6 +15381,7 @@ function leafIntegerDecimalPlain(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -16725,7 +16736,8 @@ function leafLineContinuationNewline(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.LineContinuationNewline as const,
@@ -16741,6 +16753,7 @@ function leafLineContinuationNewline(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18552,7 +18565,8 @@ function leafStringFragment(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.StringFragment as const,
@@ -18569,6 +18583,7 @@ function leafStringFragment(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -18594,7 +18609,8 @@ function leafEscapeInterpolation(
 	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
-	releaseCount: number
+	releaseCount: number,
+	link: Link | null
 ): object {
 	const node = {
 		$type: TSKindId.EscapeInterpolation as const,
@@ -18611,6 +18627,7 @@ function leafEscapeInterpolation(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
+		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};

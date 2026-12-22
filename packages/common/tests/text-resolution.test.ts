@@ -33,8 +33,8 @@ function chunks(): Records['read'] {
 	new Uint32Array(meta.buffer, 0, 2).set([1, fixture.words.length]);
 	const sources = new Set(fixture.refs.map(({ entry }) => chunkOf(entry, format!)));
 	return (chunk) => {
-		if (chunk === refsChunk) return { refs, meta };
-		return sources.has(chunk) ? { meta: new Uint8Array(8) } : undefined;
+		if (chunk === refsChunk) return { refs, meta, allocation: 1 };
+		return sources.has(chunk) ? { meta: new Uint8Array(8), allocation: 1 } : undefined;
 	};
 }
 

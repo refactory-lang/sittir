@@ -5,9 +5,9 @@ import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfTo
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
-import { storedSlotValues } from './record-view.ts';
+import { linkUnder, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -92,7 +92,7 @@ export function parseErrorsOf(node: object): readonly ErrorRegion[] | undefined 
 	const tree = treeOf(node);
 	const at = coordinateOf(node);
 	if (tree?.arena === undefined || at === undefined || !('$node' in at)) return tree?.errors;
-	return tree.arena.errorsOf(coordinateIndex(at, tree.arena.format.nodeId)) as readonly ErrorRegion[];
+	return tree.arena.errorsOf(coordinateIndex(at, tree.arena.format.nodeId), tree.arena.readOfView(node)) as readonly ErrorRegion[];
 }
 
 /** The trivia a node owns: its layout's, read or written. */
@@ -385,12 +385,12 @@ function sourceTree(source: SourceIdentity): TreeHandle | undefined {
  * was rebuilt from (`placeOf`); `undefined` when none answers.
  */
 export function unitSidesOf(node: object, built: ArenaRef | undefined = arenaRefOf(node)): readonly UnitSidesWire[] | undefined {
-	if (built !== undefined) return built.at === undefined ? undefined : built.arena.tree.unitSides(built.at);
+	if (built !== undefined) return built.at === undefined ? undefined : built.arena.tree.unitSides(built.at, linkUnder(node, built.arena));
 	const held = heldUnitSides(node);
 	if (held !== undefined) return held;
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.unitSides !== undefined && index !== undefined) return tree.unitSides(index);
+	if (tree?.unitSides !== undefined && index !== undefined) return tree.unitSides(index, tree.arena === undefined ? undefined : linkUnder(node, tree.arena));
 	const source = placeOf(node);
 	const from = source === undefined ? undefined : sourceTree(source);
 	return source === undefined || from === undefined ? undefined : carriedUnitSides(node, source.index, from);
@@ -406,10 +406,10 @@ export function slotsOf(node: object): readonly unknown[] | undefined {
 	if (held !== undefined) return held;
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.slotLayouts !== undefined && index !== undefined) return tree.slotLayouts(index);
+	if (tree?.slotLayouts !== undefined && index !== undefined) return tree.slotLayouts(index, tree.arena?.readOfView(node));
 	const source = placeOf(node);
 	const from = source === undefined ? undefined : sourceTree(source);
-	return source === undefined ? undefined : from?.slotLayouts?.(source.index);
+	return source === undefined ? undefined : from?.slotLayouts?.(source.index, undefined);
 }
 
 /**
@@ -420,10 +420,10 @@ export function slotsOf(node: object): readonly unknown[] | undefined {
 export function slotSeparatorOf(node: object): number | undefined {
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.slotSeparator !== undefined && index !== undefined) return tree.slotSeparator(index);
+	if (tree?.slotSeparator !== undefined && index !== undefined) return tree.slotSeparator(index, tree.arena?.readOfView(node));
 	const source = placeOf(node);
 	const from = source === undefined ? undefined : sourceTree(source);
-	return source === undefined ? undefined : from?.slotSeparator?.(source.index);
+	return source === undefined ? undefined : from?.slotSeparator?.(source.index, undefined);
 }
 
 export function heldUnitSides(node: object): readonly UnitSidesWire[] | undefined {
@@ -570,7 +570,7 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	const site = sitedLeaf(node);
 	if (site !== undefined) return { entries: (siteSide(site, side) ?? []) as TriviaEntry[], tree: undefined };
 	const at = tableAt(node, built ?? arenaRefOf(node));
-	const written = at?.tree.triviaSide(at.index, side);
+	const written = at?.tree.triviaSide(at.index, side, at.tree.arena === undefined ? undefined : linkUnder(node, at.tree.arena));
 	if (written !== undefined) return { entries: written as TriviaEntry[], tree: treeOf(node) };
 	const stored = triviaOf(node)?.[side];
 	if (stored !== undefined) return { entries: stored, tree: undefined };
@@ -589,7 +589,7 @@ function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$
 	if (arena === undefined) return undefined;
 	refuseReleasedLeaf(leaf, arena);
 	const [holder, word, item] = siteOf(leaf.$site);
-	return arena.leafSide(holder!, word!, item!, side);
+	return arena.leafSide(holder!, word!, item!, side, leaf[LINK] ?? null);
 }
 
 function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {
@@ -615,7 +615,7 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
 	if (site !== undefined) return sidesWhere((side) => siteSide(site, side));
 	const built = resolved ?? arenaRefOf(node);
 	if (built?.at === undefined) return triviaOf(node);
-	return sidesWhere((side) => built.arena.tree.triviaSide(built.at, side));
+	return sidesWhere((side) => built.arena.tree.triviaSide(built.at, side, linkUnder(node, built.arena)));
 }
 
 /**

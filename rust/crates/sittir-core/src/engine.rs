@@ -1526,8 +1526,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// chunk was freed or handed out again, and what reading the read
     /// refuses.
     pub fn in_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
-        built.live_read(read)?;
-        if !crate::arena::read_spans(built, read.at)?.iter().any(|span| span.contains(&record)) {
+        if !built.read_wrote(read, record)? {
             return Ok(None);
         }
         let records = Self::of_read(engine, built, read.at)?;

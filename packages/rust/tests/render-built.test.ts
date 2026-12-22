@@ -270,19 +270,21 @@ describe('a built arena rendered natively', () => {
 			const block = (engine.parse('fn f() {\n    ;\n    x();\n}\n').statements()[0] as unknown as { body(): object }).body();
 			const tree = treeOf(block)!;
 			const holder = (block as { readonly $at: number }).$at;
+			const read = tree.arena!.readOfView(block);
 			const key = (site: readonly [number, number]): number => coordinateIndex({ $node: holder, $site: site, $span: { start: 0, end: 0 }, $type: 0 } as never, tree.arena!.format.nodeId);
 			const sites = Array.from({ length: 16 }, (_, word) => [word + 1, 0] as const);
 			const comments = sites.map(() => engine.build.blockComment(engine.build.blockCommentRegular(' c ')));
 			const unit = sites.findIndex((site, n) => {
 				try {
-					tree.writeTriviaSide!(key(site), 'leading', [writtenEntry(comments[n]!)]);
+					tree.writeTriviaSide!(key(site), read, 'leading', [writtenEntry(comments[n]!)]);
 				} catch {
 					return false;
 				}
-				return (tree.unitSides!(holder) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), 'leading', []), false);
+				return (tree.unitSides!(holder) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), read, 'leading', []), false);
 			});
 			expect(unit).not.toBe(-1);
-			expect((tree.unitSides!(holder) as readonly { leading: readonly unknown[] }[])[0]!.leading).toEqual([comments[unit]]);
+			const [entry, ...rest] = (tree.unitSides!(holder) as readonly { leading: readonly { $equals(other: unknown): boolean }[] }[])[0]!.leading;
+			expect([rest.length, entry?.$equals(comments[unit])]).toEqual([0, true]);
 			expect(JSON.stringify(snapshotOf(block))).toContain('" c "');
 		});
 	});

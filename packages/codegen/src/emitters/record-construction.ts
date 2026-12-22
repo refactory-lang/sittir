@@ -35,10 +35,11 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'handleToString',
 	'handleEngine',
 	'handleDispose',
-	'SELF'
+	'SELF',
+	'LINK'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
 	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
@@ -192,7 +193,7 @@ const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeadin
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number): object {`,
+		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
@@ -208,6 +209,7 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
+		'    [LINK]: link,',
 		'    [SELF]: undefined as unknown as object,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',

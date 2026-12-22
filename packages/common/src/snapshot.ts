@@ -4,7 +4,8 @@ import { coordinateIndex, coordinateOf, enterPath, isDataKey, isStorageKey, mapS
 import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
 import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
-import { storedSlotValues } from './record-view.ts';
+import { linkUnder, storedSlotValues } from './record-view.ts';
+import type { Link } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -38,6 +39,7 @@ interface Measure {
 	readonly tree: SnapshotTree;
 	readonly own: TreeToken | undefined;
 	readonly rows: ReadonlyMap<number, Record<string, unknown>>;
+	readonly link: Link | null;
 }
 
 interface Parsed {
@@ -94,14 +96,16 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 }
 
 function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
-	const pairs = tree.snapshotLayouts(row) as Iterable<readonly [number, Record<string, unknown>]>;
-	return { tree, own: treeTokenOf(value), rows: new Map(pairs) };
+	const arena = tree.arena;
+	const pairs = tree.snapshotLayouts(row, arena?.readOfView(value)) as Iterable<readonly [number, Record<string, unknown>]>;
+	return { tree, own: treeTokenOf(value), rows: new Map(pairs), link: arena === undefined ? null : linkUnder(value, arena) };
 }
 
-function detachedLayout(layout: Record<string, unknown>, { tree, own }: Measure): Record<string, unknown> {
+function detachedLayout(layout: Record<string, unknown>, { tree, own, link }: Measure): Record<string, unknown> {
+	const route = link === null ? undefined : { link, step: -1 };
 	const visit = (entry: unknown): unknown => {
-		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree), undefined);
-		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, entry) : readCoordinate(tree, entry, own), undefined);
+		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree, route), undefined);
+		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, tree.arena?.named(entry as never, link) ?? entry) : readCoordinate(tree, entry, own), undefined);
 		return entry;
 	};
 	if (isRecord(layout.trivia)) layout.trivia = mapSideEntries(layout.trivia as TriviaSides<unknown>, visit);

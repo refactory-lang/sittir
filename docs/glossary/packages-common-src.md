@@ -134,7 +134,7 @@ The tree handle of the parse a node was read from, through the token the node ho
 
 ### `packages/common/src/query.ts::queryFacet`
 
-Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, pointing at `$commit()`. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written.
+Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, pointing at `$commit()`. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written. In arena storage each hit carries the queried node's link (`linkUnder`), so it names the same read, with no step of its own recorded.
 
 ### `packages/common/src/query.ts::TreeQuery`
 
@@ -1102,7 +1102,7 @@ The one read of a node's provenance, public through `@sittir/common`: the stamp 
 
 ### `packages/common/src/record-view.ts::recordSlot`
 
-Reads a one-cell slot at its emitted literal word, the same word in a parsed and a built record. The cell's word goes to the shared decoder; no runtime layout descriptor is read. The resulting coordinate, leaf, unit or child is mapped to the same read data as the object path.
+Reads a one-cell slot at its emitted literal word, the same word in a parsed and a built record. The cell's word goes to the shared decoder; no runtime layout descriptor is read. The resulting coordinate, leaf, unit or child is mapped to the same read data as the object path. A child or leaf carries the holder's link (`holderLink`); a caller that only copies the cell passes `null` for it, so the copy makes no link.
 
 ### `packages/common/src/record-view.ts::recordSlots`
 
@@ -1122,7 +1122,7 @@ A node a read left with no record of its own, as read data. It carries the words
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
-The position a view of a read record starts from: its coordinate names it by its address alone, with the span its side record holds and the kind its header holds. The built arena's views of read records are made from it.
+The position a view of a read record starts from: its coordinate names it by its address alone, with the span its side record holds and the kind its header holds. It holds the route its caller passes, none by default. The built arena's views of read records are made from it.
 
 ### `packages/common/src/built-arena.ts::Arena`
 
@@ -1172,6 +1172,10 @@ What every record view reads its words through, a parsed tree's records and a bu
 ### `packages/common/src/read.ts::RecordWords::textRefs`
 
 The words of the `TextRef` chunk an address lies in, a read's or a builder's, and `undefined` for a chunk of any other kind. `decodeCell` asks it first: an address it answers for names a leaf's or captured text's `TextRef`, and any other names a record.
+
+### `packages/common/src/read.ts::ReadIdentity`
+
+A read's identity as JavaScript carries it: `[at, allocation]`, the address of the read's directory (its own side record) and the allocation identity `ArenaChunks::number` minted for the chunk that holds it (`ParsedRecords.allocation`). `Arena::parse` makes one per parse, its root's `RouteRoot` holds it, and a view reaches it through its route (`Arena::readOfView`). A native node-key entry given one refuses it once its allocation identity is no longer current or its directory was released, and refuses a name it did not write. A name never derives it.
 
 ### `packages/common/src/engine.ts::nativeArenaRecords`
 
@@ -1251,7 +1255,7 @@ Crosses the releases and holds waiting in JavaScript to native now, keeping a re
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 
-The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It is not the handle the record's builder returned; the two are `$equals`.
+The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It carries the route it was reached by (the holder's link, the cell word and the item its caller passes), none for a caller with no holder. It is not the handle the record's builder returned; the two are `$equals`, though their routes differ.
 
 ### `packages/common/src/built-arena.ts::Arena::hold`
 
@@ -1271,7 +1275,7 @@ Runs a build callback as one commit. A callback that throws settles its commit a
 
 ### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
-Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each read's regions under the read's own side record when it has any, and a node finds its read from its own record (`readOf`), so every node of one parse answers the same frozen list, and each of two reads of one text answers its own. `parseErrorsOf` is its caller.
+Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each read's regions by its read identity when it has any. The caller supplies the read its node's route starts at, so a node of a released read never answers the errors of a later read at the same address; for a route that names no read, the node's own record names it (`readOf`). Every node of one parse answers the same frozen list, and each of two reads of one text answers its own. `parseErrorsOf` is its caller.
 
 ### `packages/common/src/built-arena.ts::Arena::isRoot`
 
@@ -1279,11 +1283,11 @@ Whether a record is the root `parse` recorded for its source. `rootEdges` asks i
 
 ### `packages/common/src/built-arena.ts::Arena::named`
 
-Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`parsedLeaf`). A name that carries the leaf's `TextRef` (`NamedLeaf`, as a query names a leaf) gives its kind, span and source entry through `textRefSlice`, so the leaf never looks up its holder's source; a name with a span and a kind gives those, and the leaf finds its source through its holder (`sourceOf`). Names come back this way from a coordinate (`readNode`), from a query (`entryOfLeaf`) and from a side entry that names a read node (`sideEntryNodes`).
+Turns a node's name back into the node: with no site, a record's view (`node`); with a site, the node a cell of the record names, made as read data (`parsedLeaf`). A name that carries the leaf's `TextRef` (`NamedLeaf`, as a query names a leaf) gives its kind, span and source entry through `textRefSlice`, so the leaf never looks up its holder's source; a name with a span and a kind gives those, and the leaf finds its source through its holder (`sourceOf`). The node carries the link its caller passes, a query's receiver's or a side's holder's; with none, no route reaches it. Names come back this way from a coordinate (`readNode`), from a query (`entryOfLeaf`) and from a side entry that names a read node (`sideEntryNodes`).
 
 ### `packages/common/src/built-arena.ts::Arena::parse`
 
-Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root, with its read's identity (the read's own side record and its allocation identity), for `isRoot` and keeps the error regions by the read's own side record for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
+Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot`, stamps the root's view with the start link that holds its read's identity (`RouteRoot`), and keeps the error regions by that identity for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
 
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
@@ -1315,7 +1319,7 @@ What a records parse answers: the address of the root's record, null when the ro
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk; and `allocation`, the chunk's allocation identity, which the arena keeps by chunk number for the links it makes (`Arena::linkOf`). A chunk of its sources answers its `meta` alone: JavaScript never holds a source's bytes, and reads an entry's text through `ArenaRecords.entryText`; the meta's view tells it whether the chunk is still held. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
 ### `packages/common/src/built-arena.ts::Arena::adopt`
 
@@ -1387,7 +1391,7 @@ The little-endian `u32` at a byte offset of a string chunk's view: a source entr
 
 ### `packages/common/src/built-arena.ts::Arena::writeSide`
 
-Replaces one side of a node, named by its key, with the entries a `$trivia` write gives, written into the arena's chunks. The tree's `writeTriviaSide` calls it for every node, built or parsed. Which of the two a node is comes from the record's own chunk (`parsed`), not from the caller.
+Replaces one side of a node, named by its key, with the entries a `$trivia` write gives, written into the arena's chunks. The tree's `writeTriviaSide` calls it for every node, built or parsed. Which of the two a node is comes from the record's own chunk (`parsed`), not from the caller. The caller does supply the read the node's route starts at, which the native calls a parsed node's write makes take (`isEmpty`, `unitSpan`).
 
 A parsed node's side is a range of its source that the side's entries replace. The arena writes an entry into the parse's list of replaced ranges: the node, its side, the byte the side starts at, and a row holding the entries whole, with no header codes. A trailing side starts where the node ends. A leading or inner side starts where the first record the parse placed there starts, else where the node starts. A leaf's span comes from its cell, and a unit's, which no cell keeps, from native (`ArenaRecords.unitSpan`), the only native call such a write makes. A list one count holds that already has an entry for the side is written over, its row too where it can be. Any other list is written anew in a builder's chunk, holding each row it keeps once more, and the old list is given back (`held.replaced`). The parse's records keep the rows it placed. An inner side of a unit or a leaf takes no entries, and neither does the inner side of a node that is not empty.
 
@@ -1558,6 +1562,22 @@ Whether the record at `at`, in the chunk `words` is the words view of, is still 
 ### `packages/common/src/built-arena.ts::ArenaRecords::crossKeepingFailure`
 
 `cross` that never throws: a refusal a release or hold meets is kept for the next engine function to throw, as the crossing at the end of the microtask keeps it (`NativeEngineLike::crossKeepingFailure`).
+
+### `packages/common/src/built-arena.ts::Arena::linkOf`
+
+Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity the arena noted when its chunk's words arrived, and its route's root. `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
+
+### `packages/common/src/built-arena.ts::Arena::readOfView`
+
+The read a view's route starts at, which the native node-key entries take: its link's root's, or its coordinate's link's for a parsed leaf. `undefined` for a root that names no read (`RouteRoot`). Refuses a view no route reached, rather than let native find a read from its address.
+
+### `packages/common/src/built-arena.ts::Arena::sideLink`
+
+The link a record a side holds is reached through: its holder's, when the holder's own read left that record; else a copy whose root names no read. A write can place any record in a read's side, and one another read left, or a built one holding another read's records, would be refused under the holder's read.
+
+### `packages/common/src/built-arena.ts::SideRoute`
+
+How the entries of one side are reached: the link of the side's holder, and the side as `CELL_WORD` encodes it; each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' root names no read.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -2167,11 +2187,35 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
-A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's words and the arena's release count, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
+A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's words, the arena's release count and its holder's link, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
 
 ### `packages/common/src/handle.ts::SELF`
 
 The member every generated node holds itself under, set right after its literal is built (`node[SELF] = node`), in object, built and arena views alike. A copy of a node (a spread, `Object.assign`) carries the original's pointer, so `nodeEquals` tells a node from its copy by `node[SELF] === node`: one load at equality, nothing on a read.
+
+### `packages/common/src/handle.ts::LINK`
+
+The member under which an arena view holds the last link of its route (`Link`): a record view or a built leaf holds the link its holder made; a parsed leaf holds it in its coordinate, the link of the record its `$node` names. A root holds a start link (`at` -1, no `link`), which carries the route's root. `null` marks a view no route reached, which `Arena::readOfView` refuses. The generated literals declare it at their end, beside `SELF`, so a view's shape never changes. A record view's slot cache holds the link the view makes for its own children under the same symbol (`holderLink`).
+
+### `packages/common/src/handle.ts::CELL_WORD`
+
+The member under which an arena record view holds the word of the cell its holder names it by: with `LINK` and `ITEM`, the last step of its route. `-1` for a root and for a step no caller recorded, such as a query hit's. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
+
+### `packages/common/src/handle.ts::ITEM`
+
+The member under which an arena record view holds its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root and for a step no caller recorded.
+
+### `packages/common/src/handle.ts::Link`
+
+One holder on the routes of the children it hydrates: the holder's own last step (`link`, `word`, `item`), its address with its chunk's allocation identity, and the route's root. A holder makes one at its first child hydration and all its children share it (`holderLink`), so a cached accessor read makes none. It holds addresses, never a view, so a child kept past its parent keeps no parent view alive.
+
+### `packages/common/src/handle.ts::RouteRoot`
+
+What a route starts at. A parse's root holds its read's identity (`read`), stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address. A built owner holds none, and neither does a record placed in a side of a node its own read did not leave (`Arena::sideLink`): the native entries then take the read the name's record names (`Engine::read_holding`). Every link of a route shares its root.
+
+### `packages/common/src/handle.ts::Routed`
+
+The members a view's route occupies (`LINK`, `CELL_WORD`, `ITEM`). An arena view holds `null` or `-1` in one with nothing to say, never `undefined`: Vitest's `toEqual` counts every enumerable symbol member and then requires it defined, so an `undefined` one makes a view equal nothing.
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 
@@ -2264,6 +2308,22 @@ A held fact as the structure records it: the index of the container item that sp
 ### `packages/common/src/record-view.ts::treeOfNode`
 
 The tree a node was read from or built into, `undefined` for a node with neither.
+
+### `packages/common/src/record-view.ts::holderLink`
+
+The link `holder`'s children are reached through, made at the first child hydration (`Arena::linkOf`) and kept in the holder's slot cache, so it goes when a release drops the cache.
+
+### `packages/common/src/record-view.ts::linkUnder`
+
+The link what lies under `node` is reached through, its sides' entries and a query's hits: a record view's link as a holder (`holderLink`), or the link a leaf holds, since a leaf has no record to make one from.
+
+### `packages/common/src/record-view.ts::carryRoute`
+
+Gives `to` the route `from` holds, and returns it: for a tool that copies read data by its string keys and still renders the copy, as the validator's materialization does. A node with no route leaves `to` as it is.
+
+### `packages/common/src/record-view.ts::routeReadOf`
+
+`Arena::readOfView` for a caller that has a node and not its arena; `undefined` for a node no arena holds.
 
 ### `packages/common/src/stored-slot.ts::WrapNode`
 

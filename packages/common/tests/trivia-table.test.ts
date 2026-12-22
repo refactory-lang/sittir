@@ -35,7 +35,7 @@ describe('the trivia table through the tree handle', () => {
 		const [f = -1, g = -1] = statements;
 		const placed = sides.triviaSide(f, 'trailing');
 		expect(sides.triviaSide(g, 'leading')).not.toEqual([]);
-		sides.writeTriviaSide(g, 'leading', []);
+		sides.writeTriviaSide(g, undefined, 'leading', []);
 		expect(sides.triviaSide(g, 'leading')).toEqual([]);
 		expect(sides.triviaSide(f, 'trailing')).toEqual(placed);
 	});

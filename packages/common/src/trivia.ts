@@ -26,12 +26,12 @@ export function forEachTriviaList<Entry>(trivia: TriviaSides<Entry>, visit: (ent
  */
 export function mapTriviaEntries<In, Out>(
 	trivia: TriviaSides<In>,
-	map: (entries: readonly In[]) => readonly Out[]
+	map: (entries: readonly In[], side: 'leading' | 'trailing' | 'inner') => readonly Out[]
 ): TriviaSides<Out> {
 	const { leading, trailing, inner } = trivia;
 	return {
-		...(leading && { leading: map(leading) }),
-		...(trailing && { trailing: map(trailing) }),
-		...(inner && { inner: map(inner) })
+		...(leading && { leading: map(leading, 'leading') }),
+		...(trailing && { trailing: map(trailing, 'trailing') }),
+		...(inner && { inner: map(inner, 'inner') })
 	};
 }

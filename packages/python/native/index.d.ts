@@ -134,7 +134,7 @@ export declare function arenaBump(engine: object, address: number, more: number)
  * r" words, its `data` a `Uint8Array`; its meta holds the cell
  * r" count, then the bytes written, where the next entry goes.
  */
-export declare function arenaBytes(engine: object, least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
+export declare function arenaBytes(engine: object, least: number): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" `descendants` for a node a read left records of in the built
@@ -191,28 +191,33 @@ export declare function arenaRelease(engine: object, batch: Float64Array): Array
  * r" holds: the engine that built the arena, which its records'
  * r" side writes went to. Its options are `options` over this
  * r" engine's. Its line endings
- * r" are spelled. Refuses an address naming no record its words
- * r" admit, a `source` no read wrote, and a record whose render
- * r" refuses.
+ * r" are spelled. `read` is the read the record's route starts at
+ * r" (`read_key`), absent for a route that names none. Refuses an
+ * r" address naming no record its words admit, a read that did not
+ * r" write the record (`refuse_other_read`), a `source` no read
+ * r" wrote, and a record whose render refuses.
  */
-export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null): string
+export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null, read?: readonly [number, number] | undefined | null): string
 
 /**
  * r" `renderAt` for the node a read left in the built arena that
  * r" the key `node` names: rendered as a render root whose
  * r" `leading` and `trailing` edges have no neighbour, under
  * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
- * r" Refuses an engine already disposed, a number that is no key,
- * r" a name no read's record holds, and a node whose render
- * r" refuses.
+ * r" `read` is the read the node's route starts at, as
+ * r" `read_unit_span` takes it, absent for a route from a built
+ * r" owner. Refuses an engine already disposed, a number that is
+ * r" no key, a read no longer the one named or that did not write
+ * r" the name's record, a name no read's record holds, and a node
+ * r" whose render refuses.
  */
-export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
+export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null, read?: readonly [number, number] | undefined | null): string
 
 /**
  * r" `arena_render`'s text written to `path` (`save_rendered`),
  * r" answering whether it wrote.
  */
-export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null, read?: readonly [number, number] | undefined | null): boolean
 
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
 export declare function arenaSlotLayouts(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('@sittir/types').SlotLayoutWire[]
@@ -242,12 +247,13 @@ export declare function arenaStoredLayout(engine: object, node: number, read?: r
  * r" holds the chunk's count, then the words written, where the
  * r" next `TextRef` goes.
  */
-export declare function arenaTextRefs(engine: object, least: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
+export declare function arenaTextRefs(engine: object, least: number): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" A new chunk of `length` words of the built arena this
- * r" engine's builders write, zeroed: `{ chunk, data, meta,
- * r" freed, sealed }`, its number, a `Uint32Array` over its
+ * r" engine's builders write, zeroed: `{ chunk, allocation, data,
+ * r" meta, freed, sealed }`, its number, the allocation identity
+ * r" that hand-out of the number took, a `Uint32Array` over its
  * r" native memory, which the builders write records into, a
  * r" `Uint8Array` over its counts' meta (`count`), the chunks
  * r" freed since the last chunk was made, and the chunk this one
@@ -260,7 +266,7 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" disposed, and a runtime that does not allow external array
  * r" buffers.
  */
-export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
 
 /**
  * r" Whether the records a read of `source` leaves answer its nodes
@@ -534,7 +540,7 @@ export declare function readUnitSpan(engine: object, node: number, read?: readon
  * r" the engine, detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
-export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | { meta: Uint8Array } | null
+export declare function readWords(engine: object, chunk: number): { allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null
 
 /**
  * r" The bits above a record header's kind field that no writer
