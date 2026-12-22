@@ -481,6 +481,13 @@ The recipe, for every file `overlays/builder-namespace.ts` returns: `src/factori
 
 The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 
+**Shape (ruled):** the module's emit input is an ordered item list, written through the types-module emitter.
+- **Tables** (the interned kind lists and site maps, the leaf registry, the wrap tables, the bare-routing tables, the from-map, the slot keys) are structured constant items: a name, a type expression and a value expression. Arrow-function table values stay in a named text field, listed site by site in the none-remains test, unless they come from a few patterns, which become a small union.
+- **Coercers** carry a structured signature (name, type parameters, overload signatures, parameters, return type) and the body as a named text field.
+- **Fixed helpers** (identical in every grammar) are one named text field on the emitter's side; the helpers that differ per grammar (`_resolveOne` and `_resolveOneLeaf` in two versions, `_resolveScalar`, `_wrapWithChildren`) are in the input.
+- **Imports** are derived from the model, after the change that adds a name to `pruneUnusedImports`' list in `from.ts` is on master; its test (an import is present exactly when the grammar needs it) keeps passing against the derived imports.
+- Task 13 stays token-identical in every grammar.
+
 ### Task 14: The factory modules
 
 The recipe, for:
@@ -491,6 +498,8 @@ The recipe, for:
 - The element chain that writes `SlotSetter.input`, `elemType` and the list view's `element` returns type expressions: about 34 functions (22 in `factories.ts`, 7 in `shared.ts`) from `fieldElementType` to `arrayTypeOf` and `slotListTypeOf`, with about 65 call sites that print them. The surface's `mainType`, `members`, `buildArgs` and `looseArgs` and the `Options` member types are converted the same way, from the one `BuiltTypeSurface` derivation. The types module's named exceptions to the none-remains test go with it, and the test then asserts none at all.
 - `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
+
+- **The fixed coercer helpers leave text.** Measure them as shared functions in `@sittir/common` that take each module's tables, against today's module-local functions, on the loose-build rows. If nothing slows down, move them; if something does, the numbers go to sittir-brainstorm.
 
 May split into two PRs (objects and records, then raw) if the diff passes review size.
 
