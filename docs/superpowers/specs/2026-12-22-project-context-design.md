@@ -1,268 +1,250 @@
-# A project: names and scopes across an engine's files
+# A project owns the program before it has files
 
-**Status:** approved by the user on 2026-12-22, with its calls as written. Written by sittir-brainstorm from the user's words the same day:
-- "at minimum we need to build out the concept of a project (within an engine) where names and scopes can be "registered"";
-- on names registered by hand and names read from files: "Both would be in scope - but we should design out the project context fully - if a file (or directory) is added to a project - in theory it's contents would be registered on parse, and if a builder was invoked within a project's context (in theory we can wire up project.build.* over the engine's builders) builder output would automatically be registered as needed";
-- "normalizing things to the vocabulary (in the portable api but possibly in the lower level api if we're renaming everything there anyway) should allow us to implement these tools generically";
-- "A", on when a reference's name is decided: when it is asked for, for a given file (§ Approaches).
+**Status · Approved by the user, 2026-12-22.** The user’s follow-up replaces the earlier decision to choose a name for a file when a reference is requested. Symbol resolution requires a project. A program can be built and resolved before the caller decides how to distribute it across files. Printing chooses the spelling of each symbolic use, including any qualification, import or export. The public names and signatures below are proposals for API review.
 
-It carries the portable resolver (`2026-12-10-portable-resolver-design.md`) and the portable transforms (`2026-12-10-portable-transforms-design.md`): the resolver fills a project's names, and a transform's writes go through a project. Every public name below is a placeholder. The plan offers them as API rows.
+The [resolver](2026-12-10-portable-resolver-design.md) specifies how the project answers questions about names. The [transforms](2026-12-10-portable-transforms-design.md) use those answers and stage changes in the project. The [implementation roadmap](../plans/2026-12-22-project-roadmap.md) maps the four phases and the prerequisites from vocabulary and TextRef.
 
-## Why
+## One program, two outputs
 
-A name means something only in a scope, and it is written differently in each file that uses it. `FunctionItem` is `FunctionItem` where it is declared, `FunctionItem` with an import in another file, and `T.FunctionItem` in a file that imports the module as `T`. Nothing in sittir knows this today:
-- a caller who has a declaration and wants to use it picks the form, the name and the import by hand;
-- the pinned emitters keep their own small version, a record per generated name holding its value, its type and whether it needs the builders, and they derive each file's import list from it;
-- rename, inline and extract need the names of a whole set of files, and a place to stage the files they change.
-
-## Today
-
-- **`Project` is a type with nothing behind it.** `packages/types/src/engine-api.ts` declares it with `directory`, `engine`, `staged`, `diff`, `files`, `save` and `discard`. No code creates one. It holds engines; this design puts the project in an engine.
-- **`engine.read(path)` isn't built.** It rejects as not implemented. `engine.write` and `engine.create` are built, and each returns a `Pending` write.
-- **Every engine builder is already called through a wrapper.** `createEngine` wraps the language's builder table once, runs each call inside the engine and settles its result. `create(path, fn)` hands `fn` that table.
-- **What the vocabulary gives each language**, counted on 2026-12-22 on the vocabulary branch, over the five languages with bindings:
-
-| A tool needs | Typescript, python, rust | Go, java |
-| --- | --- | --- |
-| A declaration's name: `name`, holding an identifier | yes, in nearly every declaration that has one; typescript's `let` and `const` hold `declarators`, each with its `name` | functions, methods and types do; fields and variables hold `names` or `declarators` |
-| Call `{callee, arguments}`, member access `{object, property}`, dotted name `{qualifier, name}` | the same paths and slots | partly raw: go's call has no `arguments`, its member access is `{operand, field}` |
-| Imports | a shape per language; the vocabulary's import rows bring them to one standard (the bindings spec, § 3.6) | a shape per language, in the same rows |
-| Creating an instance | differs by language: `expression.call.construct` in typescript, a plain call in python, `expression.collection.struct` in rust | the struct form in go, `expression.call.construct` in java |
-
-  C#, regex and scm have no bindings.
-- **Placing a node can copy it.** Under the TextRef design (`2026-12-16-textref-rendered-text-design.md`), each placement has records of its own, and a node placed twice makes two. No field or mark on a node says where it came from.
-
-## Goals
-
-- **One place that knows a set of files' names.** A project holds the scopes and declarations of its files, whichever way they came in.
-- **Names register themselves.** Adding a file registers its names when it is parsed. Building in a project registers what is built when something needs it. A name no file shows is registered by hand.
-- **A reference is built from its declaration,** in the form asked for, under the name the file it stands in uses, with the import it needs.
-- **One implementation, over vocabulary paths.** No branch on a language outside the module adapters. A low-level node goes in and comes out, since the portable builders call the strict ones.
-- **Nothing when unused.** `engine.parse`, `engine.build` and `engine.render` do no project work and cost what they cost today.
-- **All or none.** A project's changed files are checked together and saved together.
-
-## Non-goals
-
-- **Names across languages.** A project has one language. A repository with two has two projects, saved one after the other.
-- **Types.** Nothing is inferred. A call's arguments are counted, not type-checked.
-- **Members found through a type.** `x.method` needs the type of `x`, so the caller supplies the object (§ The forms).
-- **Fixing a file's existing imports.** Imports the file already had are used and extended, never removed or sorted.
-- **Import cycles.** Two files may import each other if the caller builds them so. The project doesn't look for cycles, and python can fail on one when it runs.
-- **Watching the disk.** A file changed by someone else after it was added is noticed at save, and refused.
-
-## Anti-goals
-
-- **No invented names.** Where a name is taken, the project refuses and says what took it. It never appends a number.
-- **No mark on a node.** A reference is an ordinary name node.
-- **No guess.** A name the rules can't settle is a refusal with its reason.
-- **No node kept alive by being registered.** The project holds names and places, never nodes.
-
-## Approaches
-
-**A. A reference's name is decided when it is asked for, for a file (the user's pick, 2026-12-22).** The file knows its own names and imports, so it returns a finished name node and notes the import it needs. When the file is finished, one check confirms that every use of the name still means that declaration.
-- The caller says which file is being built before building in it.
-- Nothing has to follow the node through copies.
-
-**B. The name is decided when the project is saved.** Pieces could be built before their files are known. Each reference would have to remember its declaration after being placed, and a placement can copy it, so nodes would carry a mark, which the TextRef design rules out. It would also report a clash long after the call that caused it.
-
-**C. A register the caller asks by hand:** "is this name free here?", "which import is this?". It is part of A, as the resolver's questions, but alone it leaves the form, the name and the import to every caller, as today.
-
-## The end state
-
-```mermaid
-flowchart LR
-  disk["files and directories"] -->|"add: parse"| reg["the project's names: files, scopes, declarations"]
-  hand["register(module, names)"] --> reg
-  subgraph file["one file being built or edited"]
-    build["build.*: the engine's builders"] --> root["the file's root"]
-    ref["reference(declaration)"] --> root
-    ref -.->|"notes"| imports["the imports it needs"]
-    imports --> root
-  end
-  reg --> ref
-  root -->|"finished: names read, uses checked"| reg
-  root --> staged["staged: diff"]
-  staged -->|"save: every file checked, then all written or none"| out["files"]
-```
-
-### A project
-
-`engine.openProject({ directory? })` opens a project in an engine. It has the engine's language, storage, builder mode and render options. An engine can have several projects, and each knows only its own files. Disposing a project drops its names and its unsaved changes. Disposing the engine disposes its projects.
-
-The call isn't `engine.project`: that name is taken by `engine.project(node)`, which gives a node's portable structure (`2026-11-13-portable-generated-builders-design.md`).
-
-A language with no bindings has no declarations or scopes to register, so `openProject` refuses it and says why.
-
-### How names get in
-
-| What happens | What is registered | When |
-| --- | --- | --- |
-| `await project.add('src')` | every scope and declaration in each file | as each file is parsed |
-| `project.parse(source, 'a.ts')` | the same, for one source with no file behind it | at the call |
-| a file is created or edited in the project | the same, read from the finished tree | when the file is finished |
-| a declaration is built in a file, and a reference to it is asked for before the file is finished | that one declaration, provisionally | at the first reference |
-| `project.register('node:fs', ['readFileSync'])` | the names given, as that module's exports | at the call |
-
-- **`add` takes files and directories.** A directory gives every file with one of the language's extensions, except what git ignores. `add` returns the files it took and each file's parse errors. Names inside a region that didn't parse are not registered.
-- **Building registers nothing by itself.** The project's builders are the engine's, behind a wrapper of the same kind. For a kind that declares a name, the wrapper notes which file the node was built in, in a weak map, and does nothing else. So a piece built and thrown away leaves nothing behind.
-- **A provisional declaration is confirmed or refused.** When the file is finished, its names are read from its tree, and they replace the provisional ones. A reference whose declaration isn't there (never placed, or renamed before it was placed) is refused.
-- **A hand-registered name is trusted until its file is there.** `register` takes a module outside the project, or a file of the project that isn't written yet, which is how two new files refer to each other. Once that file is finished, or at save, a name it doesn't declare is refused. A module outside the project is never checked.
-- **A name has a namespace.** By hand, `['readFileSync']` registers values, and `{ types: ['Stats'], values: ['readFileSync'] }` says which is which. From a tree, it comes from the declaration's path (the resolver spec, § The facts).
-
-**An edit makes a file's names out of date.** They are read again at the next question. A `Declaration` a caller still holds is looked up again by its file, scope and name, and refused if it is gone.
-
-### Building in a file
-
-`project.create(path, fn)` and `project.update(path, fn)` give `fn` what the engine's own verbs give, and the file:
+A caller wants `Service` to extend the particular class it built as `Model`. It knows that fact before it knows an import path.
 
 ```ts
-await using project = engine.openProject({ directory: 'packages/rust/src' });
-await project.add('types.ts');
-project.register('node:fs', ['readFileSync']);
+using project = engine.openProject()
 
-project.create('wrap.ts', (build, file) => {
-  const item = project.find('FunctionItem', { in: 'types.ts' });
-  const wrap = build.functionDeclaration({
-    name: 'wrapItem',
-    parameters: [build.requiredParameter({ name: 'item', type: file.reference(item, { as: 'type' }) })],
-    statements: [/* … */]
-  });
-  return build.program([wrap, build.expressionStatement(file.call(wrap, [/* … */]))]);
-});
+const model = project.build.classDeclaration({ name: 'Model' })
+const service = project.build.classDeclaration({
+  name: 'Service',
+  extends: model.$reference
+})
 
-await project.save();
+const [modelSite, serviceSite] = project.add([model, service])
+
+const together = { 'all.ts': [modelSite, serviceSite] }
+const apart = { 'model.ts': [modelSite], 'service.ts': [serviceSite] }
+
+const one = project.print(together)
+const two = project.print(apart)
+const again = project.print(together)
 ```
+
+Reading `model.$reference` identifies the target before either class has been admitted. `extends` supplies the value use. The same field can supply a type annotation elsewhere.
+
+These are proposed builder calls. The grammar supplies the actual class and heritage slots. The two classes enter the same logical scope in declaration order. `add` selects the program’s roots. No caller lists the names those roots declare. Between `add` and the first print the project can already answer which declaration the base class use denotes.
+
+**Together**, the output for `all.ts` is
 
 ```ts
-import type { FunctionItem } from './types.js';
-
-function wrapItem(item: FunctionItem) { /* … */ }
-wrapItem(/* … */);
+class Model {}
+class Service extends Model {}
 ```
 
-- `create` stages a new file, and refuses one that exists, as `engine.create` does.
-- `update` hands `fn` the file's draft: `(draft, build, file)`, as `$update` does with its two.
-- `project.build` is the same builders with no file. It builds pieces, and it can't build a reference, since a reference's name depends on the file. A declaration built with it belongs to the file that refers to it.
-- `fn` is synchronous. Two files are built one after the other, never one inside the other, as the engine's own builds are.
+**Apart**, the output for `model.ts` is
 
-### How a reference is written
+```ts
+export class Model {}
+```
 
-The project knows the file but not the place, since the node isn't placed yet. So a name is written as the file's top scope sees it, and the check covers what lies between. The first rule that applies decides:
+The output for `service.ts` is
 
-1. **Declared in this file, or in a scope around it** (a go or java package): its own name. A declaration inside a namespace or a module is reached through it, `N.inner`. One inside a function keeps its own name, and is good only in that function.
-2. **Already imported by name:** the name that import declares, which may be a rename.
-3. **Its module already imported whole:** through that name, `T.FunctionItem`.
-4. **Otherwise the file imports it,** in the form the language has: by name in typescript, python, rust and java, and the whole package in go, where the reference is then `types.FunctionItem`.
+```ts
+import { Model } from './model.js'
+class Service extends Model {}
+```
 
-`file.reference(item, { local: 'RustFunction' })` imports it under another name. The project refuses when:
+The base of `extends` needs the value. A type-only import would be wrong. The example assumes generated declarations with no fixed export policy, a TypeScript configuration permitting both arrangements, and a relative `.js` import convention. `outputs` that cannot preserve the intended bindings are refused. The last result must equal the first byte for byte. None of these calls writes to disk or changes the program’s logical scopes.
 
-| Reason | Example |
+## Responsibilities
+
+| Owner | Facts it owns | Lifetime |
+| --- | --- | --- |
+| [Vocabulary](2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots) | Declaration facts and slot types, including reference targets, namespaces, scope rules, visibility and call forms | Authored on vocabulary interfaces and composed by features |
+| Bindings compiler | Projections of those facts onto the grammar’s kinds, forms and slot routes for builders and resolution | Generated with the grammar |
+| Project | Admitted source and construction values, scopes, bindings, declaration sites, reference occurrences, external names and staged changes | Until removed, discarded or disposed |
+| Resolver inside the project | The indexes and rules by which a use reaches its binding, including imports and enclosing scopes | Current project analysis |
+| One print | Ordered destinations, chosen names, generated imports and exports, temporary concrete roots, checked output | One output request |
+| Engine and [TextRef](2026-12-16-textref-rendered-text-design.md) | Ordinary syntax, storage, rendering and release | Normal engine ownership rules |
+
+There is one native resolver in `sittir-core`. Its tables are the project’s register. JavaScript and Rust clients ask through a project. There is no public `engine.resolve`, freestanding `Resolution` or environment parameter. Project-free parse, build, projection, query and render keep their existing contracts and pay no project cost.
+
+A file supplies bytes, an origin or a destination. It has no independent semantic API. In Go, declarations in several inputs can share a package scope while an import has narrower reach. A Rust module can be inline or have source of its own. A TypeScript source can contribute to a shared script scope or declare a module. Vocabulary facts and module adapters decide which scopes exist. Creating one scope per pathname would lose these distinctions.
+
+Parsed inputs retain origin, module context, authored visibility and imports. Those facts can affect meaning immediately. A generated program needs no synthetic path to obtain a scope. A logical module or package that affects name lookup must be known before lookup can succeed. When context is missing, report what is missing. Printing cannot silently select a different target to fill the gap.
+
+## Project lifecycle
+
+`engine.openProject({ directory? })` takes its language, storage, builder mode and render options from the engine. The directory is a base for I/O. It can be absent. The name `engine.project(node)` is reserved for portable projection. One engine can host several isolated projects. Disposing a project releases its values, analyses and staged changes. Disposing the engine disposes its projects. An unsupported language is refused with a diagnostic naming the missing bindings.
+
+The pinned emitters currently track generated names and assemble per-output imports by hand. They are the first test of whether the project can replace that work without changing generated bytes.
+
+The current engine has a declared `Project` type with no implementation, a pending-write API and ordinary builder wrappers. The type’s `engine()` is replaced by the engine opening the project. The engine’s `create` and `write` keep their behavior. Project printing is separate from a pending engine write.
+
+### How a program enters the project
+
+| Operation | Effect |
 | --- | --- |
-| the name is taken in the file | `wrap.ts` declares its own `FunctionItem`, and no `local` was given |
-| it isn't visible outside its file, or its file doesn't say | a function that isn't exported; a rust item with no `pub` |
-| its module has no path from here | a file outside the project's directory, with no path the adapter knows |
-| it is a member and no object was given | a method, with no `on` |
+| `project.parse(source, origin?)` | Parse an in-memory source and admit the result. Record diagnostics. An optional origin helps relative lookup and default output placement. It does not assert that a disk file was read. |
+| `project.add(rootOrRoots, { in: scope })` | Admit one or more ordered contributions to an existing logical scope. Omit the options to use the project’s outer scope. A contribution can be a concrete tree or a project construction. |
+| `project.build.*` | Prepare a construction using the grammar’s builders. Nested or abandoned constructions do not leak names into the outer scope. |
+| `project.register(module, names)` | Declare trusted exports of an external module, including their namespaces. |
+| `project.register(scope, names)` | Promise declarations in a logical project scope for forward or cyclic uses. Confirm them against real declarations. |
+| `await project.add(path)` | Read a file or directory, retain its disk baseline, parse and admit the contributions. Directory traversal takes the language’s extensions and omits git-ignored paths. |
+| `project.update(root, fn)` | Stage a replacement for an admitted root through a private edit. Recheck affected scopes and uses. |
 
-### The forms
+For in-memory input, a successful `parse` or single-root `add` returns the admitted root occurrence. A batch returns the occurrences in input order. A caller can navigate an occurrence by a model slot and, for a list, its index. It can obtain the scope enclosing that occurrence and the scope opened by a declaration or block. The project exposes its outer scope for registrations. Diagnostics belong to the corresponding input. `outputs` uses the returned top-level occurrences, so even two placements built from one value remain distinguishable.
 
-`file.reference(declaration, { as })` gives the name alone, `as: 'type'` in a type and `as: 'value'` elsewhere, the default. The declaration doesn't settle this: a class is `Foo` after `extends`, `Foo` in a type, and `new Foo()` where an instance is made. So the caller says which:
+The first two operations give the project an in-memory program without disk access. When a module is represented by syntax, admitting that syntax introduces its scope. A caller can also choose an existing logical module or package scope when contributing another root. A detached subtree has syntax. Semantic questions require a particular admitted occurrence.
 
-| Call | Typescript | Python | Rust |
-| --- | --- | --- | --- |
-| `file.reference(cls, { as: 'type' })` | `Foo` | `Foo` | `Foo` |
-| `file.call(fn, args)` | `bar(1)` | `bar(1)` | `bar(1)` |
-| `file.construct(cls, args)` | `new Foo(1)` | `Foo(1)` | `Foo { a: 1 }` |
-| `file.reference(field, { on: object })` | `object.a` | `object.a` | `object.a` |
+Admit a batch in two steps. First collect the candidate declarations, scopes and occurrences of the whole batch. Then bind them using the surrounding project. The same rule handles forward uses, subject to the language’s visibility boundaries. A failed admission publishes none of the batch. A parse with diagnostics can contribute analyzable regions. Opaque error regions contribute no fabricated names. An unresolved source reference remains queryable with its reason.
 
-- **What creates an instance is stated once per language, on the declaration's path,** beside the resolver's facts: `expression.call.construct` for typescript's class, `expression.call` for python's, `expression.collection.struct` for rust's struct. `construct` reads the fact. A declaration whose language states none is refused.
-- **`call` and `construct` count their arguments** where the declaration's parameters are known. Too few or too many is refused, with defaults and variadic parameters allowed for. A declaration with several signatures takes the arguments if one of them does. Where an instance is made from fields, as in rust and go, `construct` takes them by name, and refuses one the type doesn't have or a missing one the language requires. A hand-registered name isn't checked.
-- Each form is built through the language's generated portable builders, so the result is an ordinary node of the engine. A default engine can already run them: the generated-build tests wrap them for one with `scopeBuilders`.
+### Identity and placement
 
-### Imports
+- A **binding** is the name a use denotes. It can have several declaration sites and be visible in several namespaces. A class may denote one binding in both the type and value namespaces. Two successive Rust `let` bindings can have the same spelling and scope.
+- An **occurrence** is a particular placement within an admitted root. Placement decides its enclosing scopes. An unqualified identifier used in two subtrees can resolve differently in each. A symbolic reference to a particular binding keeps that target at both sites. Each site must be expressible there.
+- A **destination** is an output path with an ordered list of contributions. Changing a destination does not create a second logical declaration. Printing cannot make an otherwise inaccessible local visible by moving its use.
 
-- **An added import is part of the finished file.** It joins an import of the same module where that one takes names, and otherwise follows the file's last import. In a file with none it comes first, after the file's opening comment and any directive or docstring.
-- **It is there only if its name is.** A reference that was asked for and never placed adds nothing.
-- **Typescript's `import type`** is used when every use of the name in the file is in a type.
-- **How one file names another** is the module adapter's answer, the reverse of the one the resolver asks: from `wrap.ts`, `types.ts` is `./types.js`. The extension, the package root and the crate path are the project's settings, read from the language's own configuration once the adapters read it.
+A reference to an unplaced declaration construction names that construction provisionally. On admission, match it to its declaration site. A surviving use with no target stays pending until the target arrives. If one construction gives rise to multiple distinct bindings, require the caller to select a binding or a particular declaration occurrence. Never pick the first one. A reference that never enters the program imposes no obligation. A live pending, stale, ambiguous or foreign target blocks the affected output.
 
-### When a file is finished
+For `register`, a string denotes an external module and a scope handle denotes a project promise. The short list form declares values. `{ types: ['Stats'], values: ['readFileSync'] }` names both namespaces. A promised binding must be supplied in its declared scope and namespace. Cross-module use must also match the actual exported name and visibility, including any alias. A nested homonym cannot satisfy the promise. Trust an external registration only for the facts given. Disk existence never decides which rule applies.
 
-A file is finished when its `create` or `update` callback returns. Then:
-1. the noted imports are placed;
-2. it is rendered and parsed again, and the parse must be the tree that was built; its scopes and declarations are read from that parse and replace what was registered for it, so names always come from a parse;
-3. for each name the file wrote for a reference, **every use of that name in the file must resolve to that declaration**. A nested declaration that hides it where it is used is refused, naming both places;
-4. the file is staged.
+**Proposed registration result.** Return read-only `types` and `values` lists of binding handles, in input order within each namespace. The short form populates `values`. This selects an external name without searching the entire project for its spelling.
 
-If the callback throws or a check refuses, nothing is staged and the project's names are as they were.
+```ts
+const { values: [read], types: [stats] } = project.register('node:fs', {
+  values: ['readFileSync'],
+  types: ['Stats']
+})
+```
 
-Before the resolver can answer step 3, the rule is stricter and needs only declarations: no other declaration in the file, at any depth, may have that name in the same namespace.
+Here `read.$reference` and `stats.$reference` retain their module and declared namespace restrictions. A name in both lists does not by itself prove a shared declaration. Preserve each selection and unite sites only when the language and the actual declarations license it.
 
-### What a caller asks
+### Questions a caller can ask
 
-The resolver's questions are asked of the project, over all its files: a reference's declarations, or why it has none; a declaration's references; what a name would mean at a place; a subtree's free names. The project adds two:
-- `project.find(name, { in?, namespace? })`: the declarations registered under a name;
-- how a file would write a declaration, without building it: the name, and the import if one is needed. This is rules 1 to 4, and `reference` uses the same answer.
+| Proposed call | Answer |
+| --- | --- |
+| `project.find(name, { in?, namespace? })` | All matching bindings, possibly none. An overload group can be one binding. |
+| `project.lookup(name, { at, namespace })` | What the name would mean at a particular occurrence. |
+| `project.resolve(occurrence)` | The binding introduced at a declaration site or denoted by a use, with all contributing sites or the reason it cannot be settled. |
+| `project.references(binding)` | Its uses in project contribution order and then tree order. |
+| `project.freeNames(subtree)` | Uses within this occurrence whose bindings lie outside it. |
 
-### Saving
+For example, in the two-class program, `project.resolve(modelSite)` identifies the class binding. When a declaration introduces several names, select a particular name site first. `project.references` returns the base class occurrence under `serviceSite`. Asking `project.resolve` there gives the original binding. Both answers are available before `project.print`.
 
-- `staged()`, `diff()` and `files()` show the changed files. `discard()` drops them.
-- **`save()` checks every file before it writes any.** Each was parsed again and compared when it was finished, as the transforms spec's check does. Now every hand-registered name of a project file must be declared. A file whose text on disk is not what `add` or `update` read is refused.
-- **Then it writes them all.** If a write fails, the files already written get their old text back. A crash in the middle can leave some written: there is no journal.
-- A project is the transaction the transforms spec describes. A transform run stages into it, and several can share one.
+A lookup result is specific to its project and the inputs to that answer. On changes, invalidate affected analyses and dependent links before answering again. Reacquire a handle whose identity can no longer be established. Removing a binding and adding another with the same spelling must never retarget an outstanding reference. Implementations may recompute the whole affected analysis. No version or semantic mark is added to an engine node.
 
-### Where it runs, and what it costs
+## Constructing a symbolic use
 
-- **The register is native,** in `sittir-core` beside the resolver: files, scopes joined to their parents, and declarations by name and namespace. Hand-registered names go into the same tables. JavaScript holds a project's staged changes and its handles.
-- **It holds no tree.** A declaration keeps its file, its place and its path. Its node is read again from the file when a caller asks for it.
-- **Costs land only in a project:** one pass over each added or finished file for its names; one table lookup per builder call, and a weak-map entry for each built declaration; the check over a file's names. Not measured: any of them, or the register's size for a large repository.
+`project.build` follows the selected builder namespace, with the same slots, coercions, options and validation where the required facts are available. It also accepts compatible project values at those slots. `engine.build` continues to produce concrete syntax. An engine builder, renderer or ordinary editor rejects an unmaterialized project value. No normal engine call silently prints a project.
 
-## Verification
+A project-bound node that identifies a single declaration binding exposes a read-only `$reference` field. Its value is a reusable [`RefTo<Kind>`](#typed-references). Reading it alone creates no use, registration, import or obligation to print. Placing it in a construction supplies the context for a use. Admitting the construction gives that use an occurrence.
 
-- **Names in.** Each row of § How names get in has a fixture in each language it covers, with the refusals: a provisional declaration never placed, a hand-registered name its file doesn't declare, an edit that removes a held declaration.
-- **References.** Rules 1 to 4, each refusal and each form have a fixture per language. Each result is rendered and parsed again, and the resolver, once it is there, resolves the reference to the declaration it came from.
-- **The language's own server agrees.** Over sampled declarations of each corpus project, a reference built into another file resolves, by the server's `textDocument/definition`, to that declaration. It runs in the corpus workflow with a floor that only rises, beside the resolver's.
-- **Two new files that refer to each other** build, save and type-check.
-- **Saving.** A write that fails halfway leaves every file with its old text. A file changed on disk since it was added is refused.
-- **No cost outside a project.** The paired parse, build, render and query rows don't move. New rows time `add` against `parse`, and building in a project against building in the engine.
-- **A real user.** One pinned emitter drops its hand-kept import list, and its generated output is byte for byte the same.
+| Where the caller gets the field | What it identifies |
+| --- | --- |
+| `model.$reference` on a declaration construction | The provisional declaration, including before `add` |
+| `modelSite.$reference` on a project-bound declaration occurrence | The binding at that particular placement, whether parsed or built |
+| `binding.$reference` on a selected project binding | The selected binding, including a registered external name, promise or overload group |
+
+A declaration of several names, such as `const a = 1, b = 2`, requires selecting the declarator or name site first. For a scalar site use the binding returned by successful resolution. A declaration placed twice can yield distinct bindings. In that case use the particular occurrence. Refuse an ambiguous provisional target, including a reference obtained before the second placement. Neither an array of search results nor a node with no binding supplies a target.
+
+Expose the field directly where the vocabulary guarantees a single target. Otherwise require narrowing or binding selection first. For an existing use, `project.resolve(occurrence)` gives the binding or a reason resolution failed. An unresolved spelling supplies no reference. Plain engine nodes and callback drafts have no `$reference` field.
+
+| Construction | Meaning | Examples after materialization |
+| --- | --- | --- |
+| `model.$reference` in a type annotation | Type use | `Model`, `types.Model` |
+| `model.$reference` in a class base | Value use in TypeScript | `Model`, `T.Model` |
+| `field.$reference` in the member slot of an access with a receiver | Member of that object | `object.a` |
+| `project.call(fn, args)` | Call using `fn.$reference` | `bar(1)` |
+| `project.construct(cls, args)` | Instance form using `cls.$reference` | TypeScript `new Foo(1)`, Python `Foo(1)`, Rust `Foo { a: 1 }` |
+
+The call and construction helpers take a single binding or a project declaration identifying one. They use the same slot admission as a direct builder. An instance member needs a receiver in the enclosing construction. Check the receiver’s own references. The project cannot infer its type or prove which implementation runs. Report that limitation when a guarantee depends on it.
+
+Read the instance form from the declaration path. Examples are `expression.call.construct`, `expression.call` and `expression.collection.struct`. Refuse an unsupported form. Check known positional counts with defaults, variadics and overloads. Accept a count admitted by any signature. Check required and unknown named fields for struct forms. A registration without signatures gives no arity guarantee. Check what is known at construction, what depends on placement at admission, and what depends on output only at printing.
+
+### Typed references
+
+The symbolic identifier exposed by `$reference` has type `RefTo<Kind>`. The type argument describes its target declaration. A reference to the same function keeps that type whether printing eventually produces `load`, `read` or `io.load`. Its binding distinguishes two different functions of the same kind and spelling.
+
+Given a function declaration construction `load`, a portable project can use the reference in an ordinary call slot.
+
+```ts
+const direct = project.build.expression.call({ callee: load.$reference, arguments: [] })
+const shorthand = project.call(load, [])
+```
+
+Infer the specific target from `load`. In a generic grammar `G`, `load.$reference` can be passed wherever `RefTo<V.Declaration.Function.Any<G>>` is accepted. Reading back the callee of that construction should preserve the supplied reference type. Both calls use the same slot checks and report the same count diagnostic if the function requires an argument.
+
+**The [vocabulary slot type](2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots) owns the alternatives.** A general call can have a function reference, a reference to a variable or parameter holding a value, or an expression such as the inner call in `getHandler()()`. A call through a parameter targets the parameter binding. It gives no proof about which function will run. Narrow on the actual form and target evidence. A macro call, for example, accepts a macro reference in its `callee` slot. It cannot take the value reference above.
+
+The vocabulary declares `Slot<G, P, M, Syntax, Target>` with a bare declaration kind-set as `Target`. Only the project projection adds `RefTo<Target>` to the eligible syntax inputs and construction reads. Omit the arm for `never`. Apply this to each eligible element before optionality and list wrapping. Keep existing syntax inputs. Parsed reads still expose syntax.
+
+**Namespace belongs to the occurrence.** Infer it from the holding slot and active form, following transparent wrappers. Validate it against the selected binding. The same `model.$reference` can supply both occurrences of `Model` in `const item: Model = new Model()`. An operand of TypeScript’s `typeof` type query also looks up a value, even though the query itself is erased. Import and export forms can restrict or carry several namespaces. Preserve the local alias’s restrictions when following it to its target. A type-only import cannot supply a runtime constructor. Report missing context if the use cannot be classified.
+
+**Passing and storage.** Declare the opaque `RefTo<Kind>` type in `@sittir/types`. Only the project supplies values of that type. Preserve the kind parameter in the type so unrelated targets cannot be interchanged. Registering a value by name alone establishes neither a specific declaration kind nor a signature. Require narrowing before admitting it to a more specific position.
+
+Implement the read-only field on the project view. It can be lazy. Reading it repeatedly identifies the same target while it is valid. Compare project-local target keys, independent of JavaScript object identity. A construction stores the reference directly in its slot, including inside a list. Its key identifies the selected binding or provisional declaration. Each admitted placement gets its own use record. Receivers and arguments remain in the surrounding construction. Import alias preferences belong to the output. A reference contains no spelling, namespace choice, receiver, path, borrowed view or copy of its declaration.
+
+At admission check the project owner, lifetime, applicable target kind, slot role and permitted namespaces, including for untyped callers. Recheck the binding and each placement before printing. Materialize into an allowed concrete form through ordinary slot admission. No symbolic value reaches the concrete renderer or release walk.
+
+### Ownership
+
+Reuse the generated data constructors, admission rules and normalization that serve [scoped builders](2026-12-16-textref-rendered-text-design.md#generated-builders-and-internal-binding). The project has its own lifetime. A callback’s `DraftSession` still ends on every exit. Never store a draft token, extracted callback builder, lazy read or arena address as a project construction.
+
+Capture input lists and configuration by value. Import concrete inputs into project-owned values while they are live, preserving syntax, comments and reusable bytes under normal copy rules. A donor’s later edit or release must leave the project unchanged. Reject expired inputs and values from another project. The resolver holds occurrence facts only. Registering a name never keeps a caller’s tree alive.
+
+Keep an abandoned construction collectible. Retain what an admitted root needs. At materialization each concrete placement owns its structure and TextRef descriptors. Only immutable backing bytes may be shared. A short-lived disposal scope owns all temporary builds, edits, renders and verification parses for an output attempt. Close it on success and on every failure. Preserve the user’s outer scope.
+
+## Printing
+
+`project.print(outputs)` returns an ordered, read-only map from output path to text. `outputs` maps paths to ordered lists of admitted top-level contributions. It has nothing to do with the `layout` option group, which sets indent, newline and line width. For an explicit import alias, a destination may instead supply `{ roots, aliases }`, with the same ordered roots and a list of `{ target: model.$reference, local: 'Base' }` entries. Output paths refer to the project directory when one is present. They can be entirely virtual. A previously admitted input has its origin as the default destination when available. Generated roots and anonymous inputs need an explicit destination if no default exists. No output path is required by the resolver.
+
+1. **Collect all of `outputs`.** Normalize output paths. Reject duplicate destinations, foreign roots, missing contributions and accidental duplicate placement of a top-level declaration. Validate required language boundaries and ordering. Fix the destination of every participating declaration before processing any use, including mutually referring roots. Preserve source-backed inputs by default. A contribution admitted for analysis inside a nested scope requires a specific enclosing syntax slot and position to print. Without that placement, refuse it. Never hoist it to the top level by default.
+2. **Read the intended uses.** Visit surviving occurrences in their logical contexts. Validate each symbolic target and record the bindings of concrete uses that must be preserved. Collect all existing imports and exports, including aliases and type-only forms, before choosing any new ones. A discarded request needs nothing. A property named `A` cannot turn a discarded request for `A` into an import.
+3. **Plan names and access together.** Use the rules below. Combine requirements for the same destination and binding across all occurrences. Check real use sites, including nested scopes, before admitting a name. An unrelated local with the same spelling elsewhere is harmless. A captured use is refused with the use and both relevant declaration sites.
+4. **Materialize concrete syntax.** Use the grammar’s generated builders for each chosen form, import and export. Build the required output roots and wrappers. Reuse compatible existing syntax and preserve authored comments. Keep a temporary correspondence from logical sites to their concrete occurrences through wrapper insertion, list changes and import aliases. A single logical binding can gain a local import binding in several outputs.
+5. **Render and verify the batch.** Render through the ordinary engine. Parse the output and compare its structure with the materialized syntax, reporting the first differing route. Verify preserved bytes and comments for transforms. Analyze all candidate outputs together with the same project resolver rules in isolated temporary state, including the relevant unchanged dependencies. Follow generated aliases to their targets. Compare declaration sites and references by the recorded correspondence, never by equal spelling or coincident numeric IDs. Reject capture, an unintended change to an existing use, an unsupported required relationship or a lost site. An unrelated unresolved source use cannot count as proof of success.
+6. **Return the checked text.** On any failure, release temporary owners and report the affected destination, occurrence and reason. No output from a failed batch is available for saving. Printing leaves the logical program, user choices, original input and other `outputs` unchanged.
+
+### Choosing the spelling
+
+The logical binding is fixed before these rules run. An optional `local` constraint in `outputs` requests an import alias for a particular destination and binding. Two destinations may choose different aliases for one target. Apply the constraint only to surviving uses. For each destination, try the applicable forms in order, subject to that request and each use’s namespace.
+
+1. Use the visible local name, or a legal qualification through its enclosing namespace, module or package. A function-local declaration cannot be reached from outside that function merely because it is unique.
+2. Reuse a compatible named import and its actual local alias.
+3. Reuse a compatible whole-module import and qualify the name through it.
+4. Ask the module adapter for a legal path and the language’s import form. Create the minimum required import and, where permitted, export. An explicit `local` selects the requested import alias when the language permits it. If the request conflicts, refuse it. Never invent a suffix.
+
+The adapter answers both how a destination can reach a target and what a printed import actually resolves to. A relative TypeScript import might spell `types.ts` as `./types.js`. Package roots, extensions, crate paths and equivalent configuration belong to the adapter. A caller’s path override must pass the same reverse check. Generated imports must preserve the binding of each pre-existing use. If access is uncertain, explain why.
+
+A generated top-level declaration whose visibility was left to the project may receive the least visibility required for the selected arrangement. Keep an explicit visibility choice, authored exports and existing public names. Refuse `outputs` requiring promotion of a private, inaccessible or unknown declaration. A parsed declaration without an export remains subject to its original visibility. A language that cannot express a split without changing the program’s permitted scope relationships must reject it.
+
+Combine compatible names in first-use order. A TypeScript runtime use requires a value-capable import. Track runtime requirements separately from lookup namespace. Add `import type` only when every use of the proposed import permits it. Never use a type-only alias in a runtime expression. Keep existing imports in place and extend a compatible import when possible. Otherwise insert after the last import, or after the opening license, directives, docstring, inner attributes and module comments when there is no import. Preserve each first statement’s own leading comments. Leave unrelated imports alone.
+
+## Edits, staged changes and saving
+
+The transaction belongs to the project. A transform can stage several changes before any output is selected. A project edit works on a private candidate. It may use TextRef’s synchronous `$update` on that private owner. A successful `$update` has no undo chain, so it must never be applied to a caller-owned root in anticipation of a later project check. A refused operation leaves previously accepted project facts intact. An invalid preview rejects that arrangement and leaves the staged program available for another. When a transform itself fails its checks, abort its transaction as the transforms design specifies. A failed save rolls back the write attempt and cannot acknowledge any of its changes as saved.
+
+- `project.print(outputs)` is a preview of the whole output. `staged(outputs)`, `diff(outputs)` and `files(outputs)` expose the changed paths, changes and changed text. They and `save(outputs)` use the same materialization and checks. Each accepts the default arrangement where fully specified. A previous preview never chooses a later call’s `outputs`.
+- `discard()` releases unsaved changes and restores the last accepted baseline and its names. Successful save advances the baseline. A preview alone does neither. A later change to a root, a dependency, output options or `outputs` invalidates any affected cached output. Recompute if validity cannot be proved.
+- Before writing, check the complete batch, promised declarations and disk baselines. Refuse a changed on-disk input or a new destination already occupied. Create new files exclusively. Do not infer deletion of old files from an alternate preview.
+- Run each file interceptor once per write attempt. A skip or refusal aborts the batch. On failure restore this attempt’s earlier writes in reverse order without invoking interceptors again. Remove only files this attempt created. Report any recovery failure with the affected paths. This is a rollback guarantee under ordinary I/O failures. There is no crash journal or guarantee of isolation from another process.
+
+## Scope and verification
+
+The first supported languages are TypeScript, Python and Rust as their vocabulary facts permit. Go and Java follow conformance. C#, regex and scm wait for bindings. A project uses one language. Cross-language lookup, inferred types, runtime import-cycle safety, automatic import cleanup, file watching and arbitrary source reorganization are outside this design. Resolving a cyclic graph does not prove its initialization order safe.
+
+- Verify pre-print resolution, then print together, apart and together again in both storages. Test mixed type and value uses, explicit aliases, capture, public and private declarations, a missing promise, mutual references and refused `outputs`. Compare printed targets against logical targets and the language server where available.
+- Validate programs with no `outputs` consisting of one parsed source, several disconnected scopes and several contributions to one scope. Test two projects per engine, independent disposal, removed and replaced declarations, abandoned builders and copied placements. Keep owner and read counts bounded on repeated failure.
+- Require atomic save tests for skips, write failures and disk changes. Compare a pinned emitter’s output byte for byte before and after adopting project printing.
+- Measure collection, lookup, construction, import planning, materialization, render, verification and temporary storage separately. Check ordinary engine costs against the same TextRef revision. The paired run covers parse, build and render. Measure queries locally on built packages.
 
 ## Phases
 
-Phase 1's plan is `docs/superpowers/plans/2026-12-22-project-context.md`.
+1. **Project and lexical resolution.** Census the vocabulary first. Open an in-memory project, admit concrete trees, collect and resolve names in logical scopes and expose the project’s questions.
+2. **Program construction and printing.** Add project builders, symbolic uses, hand registrations, the adapter operations required for supported generated outputs, checked materialization and all-or-none save. These first two phases share the [first implementation plan](../plans/2026-12-22-project-context.md).
+3. **[Existing projects](../plans/2026-12-22-project-modules.md).** Read sources and directories, update admitted inputs and follow configured module relationships. Disk reads require engine read support. Private in-place editing requires the TextRef owner protocol.
+4. **[Portable transforms](../plans/2026-12-22-portable-transforms.md).** Stage transformations on the same project. No additional resolver or file-level transaction is introduced.
 
-1. **The project, by hand.** `openProject`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust, and go and java too if their bindings are finished by then (the user scheduled that work on 2026-12-22, right after the first of the vocabulary's two pull requests).
-   - It needs the vocabulary's import rows, and the fact for what creates an instance.
-   - It is enough for the emitters, which build new files and import from modules they can name.
-2. **Names from files.** `parse`, `add` for files and directories, `update`, and the resolver's file tier, which replaces the stricter check. It needs `engine.read` and, for `update`, the TextRef design's `$update`.
-3. **Across files.** The module adapters follow imports, so names reached through another file no longer need registering, and the adapters read each language's configuration.
-4. **Transforms** stage into projects.
+## Decisions replaced and retained
 
-The register's tables are built once, in phase 1, in their final form.
+This revision retires the original file-scoped `ProjectFile` callback, `file.written`, `file.reference`, `file.call` and `file.construct`. It supersedes the earlier choice to determine spelling on request, registration only after parsing a finished output, and the interim check that rejected every homonym at any depth. The resolver’s former file and project tiers now describe increasing coverage inside a single project. No standalone resolution or semantic file is introduced.
 
-## What changes in the other specs
-
-- **The resolver:** its project tier is this project. It gains the reverse question, how a file writes a declaration, and its adapters gain the reverse answer, how one file names another.
-- **The transforms:** its account of today is corrected, since `Project` was never built. Its transaction is a project. Extract builds the new function's call, and any import the moved code needs, through `file`.
-
-## Calls
-
-The user approved these on 2026-12-22.
-
-1. **A project holds one language and sits in its engine.** The declared `Project.engine()` goes. `staged`, `diff`, `files`, `save` and `discard` stay.
-2. **The file is a second argument of the callback.** `file.reference`, `file.call` and `file.construct` sit apart from `build`, whose names are the grammar's kinds.
-3. **A taken name is refused,** unless the caller gives another. The project invents none.
-4. **`project.build` has no `reference`,** since the name depends on the file.
-5. **Adding a directory leaves out what git ignores.**
-6. **Names registered by hand are checked once their file is there,** and never for a module outside the project.
-7. **An added import appears only if it is used,** and the file's own imports are never removed.
-8. **Arguments are counted, not type-checked.**
-9. **`save` puts files back if a write fails, but a crash isn't covered.**
-10. **C#, regex and scm wait for bindings,** and go and java for their conformance work.
-
-## Left to the builder
-
-- The names of the public calls, offered to the user as API rows.
-- How the fact for what creates an instance is written on a path, with the resolver's other facts.
-- How a file's opening comment is told from its first statement's own.
-- The report's form for a refusal, shared with the transforms'.
-- Typescript's extensions: the language reads `.ts` files today; `.tsx`, `.mts` and `.cts` are not checked.
+The earlier decisions on one engine language per project, registration from both sources and builders, git ignores, explicit aliases, preservation of existing imports, argument checks, bindings availability and rollback remain. The read-only `$reference` field replaces the project method for requesting a reference. The fifth vocabulary slot parameter now names bare target kinds. The project projection wraps them and derives namespace per occurrence. The exact API rows, supported grammar forms, default path conventions and diagnostic shape still require review before implementation.

@@ -42,6 +42,7 @@ export interface ReadEntry {
 	readonly absent: readonly string[];
 	readonly present: readonly string[];
 	readonly children: readonly ChildTest[];
+	readonly guards?: ReadGuards;
 	readonly template: TemplateFact | undefined;
 	readonly slots: readonly SlotRoute[];
 	readonly value?: SlotRoute;
@@ -51,6 +52,17 @@ export interface ReadEntry {
 	readonly inherited?: true;
 	readonly splitCopy?: string;
 	readonly empty?: true;
+}
+
+export interface ReadGuards {
+	readonly predicates: readonly PredicateFact[];
+	readonly children: readonly ChildTest[];
+}
+
+export function guardedOf<E extends { readonly claim?: { readonly predicates: readonly PredicateFact[] }; readonly children: readonly ChildTest[]; readonly guards?: ReadGuards }>(entry: E): E {
+	const { guards, claim } = entry;
+	if (guards === undefined || claim === undefined) return entry;
+	return { ...entry, guards: undefined, claim: { ...claim, predicates: [...claim.predicates, ...guards.predicates] }, children: [...entry.children, ...guards.children] };
 }
 
 export type SlotRoute = (
@@ -211,12 +223,14 @@ export function slotFor(model: SlotModel, slots: readonly ModelSlot[], n: SlotSe
 	if (n.field !== null) return slotByField(slots, n.field);
 	if (n.kind !== null) return slotByKind(model, slots, n.kind);
 	const previous = n.after === null ? undefined : slotFor(model, slots, n.after);
+	if (previous?.multiple === true && n.after?.anchor === 'first') return previous;
 	return slots.slice(previous === undefined ? 0 : slots.indexOf(previous) + 1).find(holdsNodes);
 }
 
 export function slotAnchor(model: SlotModel, holder: string, selector: SlotSelector): Anchor | null {
 	const slots = shownSlots(model, holder);
 	const own = slotFor(model, slots, selector);
+	if (own?.multiple === true && selector.field === null && selector.kind === null && selector.after?.anchor === 'first' && slotFor(model, slots, selector.after) === own) return 'rest';
 	const crosses = (neighbour: SlotSelector | undefined): boolean => neighbour !== undefined && slotFor(model, slots, neighbour) !== own;
 	const first = selector.anchor === 'first' || selector.anchor === 'only' || crosses(selector.adjacent?.previous);
 	const last = selector.anchor === 'last' || selector.anchor === 'only' || crosses(selector.adjacent?.next);
@@ -336,7 +350,7 @@ export function layoutDefaultsOf(input: GrammarInput, readEntries: ReadonlyMap<s
 }
 
 const untested = (entry: ReadEntry): boolean =>
-	entry.pins.length === 0 && entry.present.length === 0 && entry.children.length === 0 && entry.claim.predicates.length === 0 && entry.separated !== true;
+	entry.pins.length === 0 && entry.present.length === 0 && entry.children.length === 0 && entry.claim.predicates.length === 0 && entry.separated !== true && entry.guards === undefined;
 
 function containerOf(input: GrammarInput, node: ModelNode): ContainerUnwrap | undefined {
 	const containers = declaredContainersOf(input, node);
@@ -591,6 +605,11 @@ function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: { 
 		const shared = placed.filter((p) => p.slot === slot);
 		if (shared.length < 2) continue;
 		if (!slot.multiple) never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
+		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') {
+			const { anchor } = shared[1]!.selector;
+			if (anchor === 'last' || anchor === 'only') never(`an item of ${holder}'s slot ${slot.name} follows a tested first item and must also be last, and no read test counts exactly two items`);
+			continue;
+		}
 		const held = concreteKinds(model, slot.kinds);
 		const guaranteed = ({ bare, selector: { kind } }: Sibling): boolean => bare && (kind === null || held.every((k) => matchedKinds(model, [kind]).includes(k)));
 		if (shared.length > 2 || !shared.every(guaranteed))
@@ -637,6 +656,7 @@ const inheritedClaims = (entry: { readonly vocab: string }, entries: readonly { 
 	new Set(entries.filter((other) => atOrUnder(entry.vocab, other.vocab)).map((other) => other.index));
 
 const unconditional = (entry: ReadEntry): boolean =>
+	entry.guards === undefined &&
 	entry.claim.toplevel &&
 	entry.claim.within.length === 0 &&
 	entry.claim.predicates.length === 0 &&
@@ -646,6 +666,42 @@ const unconditional = (entry: ReadEntry): boolean =>
 	entry.children.length === 0;
 
 const attaches = (slot: SlotFact, inherited: ReadonlySet<number>): boolean => slot.claims === undefined || slot.claims.some((index) => inherited.has(index));
+
+const afterFirst = (slot: SlotFact): slot is Extract<SlotFact, { readonly route: 'nested' }> => slot.route === 'nested' && slot.after?.anchor === 'first';
+
+function firstItemRoutesFor(facts: readonly SlotFact[], entries: readonly ReadEntry[], entry: ReadEntry): (slot: SlotFact) => boolean {
+	const inherited = inheritedClaims(entry, entries);
+	const rest = new Set(facts.flatMap((slot) => (afterFirst(slot) && attaches(slot, inherited) ? [slot.name] : [])));
+	const competes = (slot: SlotFact): boolean => slot.route !== 'dropped' && !afterFirst(slot) && rest.has(slot.name);
+	const ownHere = (slot: SlotFact): boolean =>
+		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.claim.flag === undefined && other.vocab !== entry.vocab && atOrUnder(entry.vocab, other.vocab))) === true;
+	const replaced = new Set(facts.flatMap((slot) => (competes(slot) && slot.route !== 'dropped' && ownHere(slot) ? [slot.name] : [])));
+	return (slot) => (afterFirst(slot) ? attaches(slot, inherited) && !replaced.has(slot.name) : !competes(slot) || ownHere(slot));
+}
+
+function guardedByBase(input: GrammarInput, kind: string, entries: readonly ReadEntry[]): ReadEntry[] {
+	return entries.map((entry) => {
+		const inherited = inheritedClaims(entry, entries);
+		const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
+		const captured = new Set(input.bindings.slots.flatMap((m) => (m.route !== 'dropped' && m.claims?.includes(entry.index) === true ? [m.name] : [])));
+		const bases = input.bindings.slots.flatMap((m) =>
+			afterFirst(m) && routed(m) && !captured.has(m.name) && m.claims !== undefined
+				? m.claims.flatMap((index) => (inherited.has(index) ? [{ name: m.name, index, depth: input.bindings.claims[index]!.vocab.length }] : []))
+				: []
+		);
+		const nearest = bases.filter((base) => bases.every((other) => other.name !== base.name || other.depth <= base.depth));
+		const guards = [...new Set(nearest.map(({ index }) => index))]
+			.flatMap((index) => input.bindings.claims[index]?.predicates ?? [])
+			.filter((predicate) => predicate.operator === 'eq' && predicate.capture?.startsWith('_') === true && predicate.subject?.down.at(-1)?.anchor === 'first');
+		const added = [...new Map(guards.map((predicate) => [JSON.stringify(predicate), predicate])).values()].filter(
+			(predicate) => !entry.claim.predicates.some((held) => JSON.stringify(held) === JSON.stringify(predicate))
+		);
+		if (added.length === 0) return entry;
+		const claim = { ...entry.claim, predicates: [...entry.claim.predicates, ...added] };
+		const held = new Set(entry.children.map((child) => JSON.stringify(child)));
+		return { ...entry, guards: { predicates: added, children: claimChildTests(input.model, kind, claim).filter((child) => !held.has(JSON.stringify(child))) } };
+	});
+}
 
 type Declares = (path: string, slot: string) => boolean;
 
@@ -660,12 +716,14 @@ const declaredBy =
 	(path, slot) =>
 		vocabulary.kinds.has(path) && vocabulary.slots(path).has(slot);
 
-const testCount = ({ claim }: ReadEntry): number =>
+const testCount = (entry: ReadEntry): number => claimTests(guardedOf(entry).claim);
+
+const claimTests = (claim: ClaimFact): number =>
 	Object.keys(claim.fieldLiterals).length + claim.tokens.length + claim.children.length + claim.predicates.length + claim.within.length;
 
 const specificity = (entry: ReadEntry): number => {
 	const placed = entry.claim.within.length > 0;
-	const predicated = entry.claim.predicates.length > 0;
+	const predicated = guardedOf(entry).claim.predicates.length > 0;
 	const literal = entry.pins.length > 0 || entry.claim.tokens.length > 0 || entry.children.length > 0;
 	return placed && predicated ? 0 : predicated ? 1 : placed ? 2 : literal ? 3 : 4;
 };
@@ -821,15 +879,17 @@ const pathKey = (path: readonly SlotStep[]): string => path.map((step) => `${ste
 
 export function guaranteedBy(
 	model: SlotModel,
-	entry: {
+	given: {
 		readonly kind: string;
 		readonly children: readonly ChildTest[];
 		readonly pins?: readonly Pin[];
 		readonly absent?: readonly string[];
 		readonly present?: readonly string[];
 		readonly claim?: { readonly predicates: readonly PredicateFact[] };
+		readonly guards?: ReadGuards;
 	}
 ): Guaranteed {
+	const entry = guardedOf(given);
 	const one = new Map<string, Set<string>>();
 	const many = new Set<string>();
 	const reach = (down: readonly SlotSelector[], holder: string, path: readonly SlotStep[], i: number, visit: (key: string, selector: SlotSelector, final: boolean) => void): void => {
@@ -994,7 +1054,8 @@ function slotsOf(
 	const identifier = entries.some((entry) => isIdentifierPath(entry.vocab));
 	const textual = !identifier && textValued(input.vocabulary, entry.vocab);
 	const scalarValued = input.vocabulary.kinds.has(entry.vocab) && input.vocabulary.slots(entry.vocab).get(VALUE)?.scalar !== undefined;
-	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped');
+	const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
+	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped' && routed(m));
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
@@ -1013,11 +1074,11 @@ function slotsOf(
 				(entered.get(`${step.slot} ${next.owner}`) ?? entered.set(`${step.slot} ${next.owner}`, new Set<string>()).get(`${step.slot} ${next.owner}`)!).add(route.name);
 		});
 	const captures: readonly Extract<SlotFact, { readonly route: 'rename' }>[] = input.bindings.slots.flatMap((m) =>
-		m.route === 'rename' && attaches(m, inherited) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
+		m.route === 'rename' && routed(m) && attaches(m, inherited) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
 	const declares = declaredBy(input.vocabulary);
 	const named = input.bindings.slots.flatMap((m) =>
-		m.route === 'rename' && m.flag !== true && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
+		m.route === 'rename' && m.flag !== true && routed(m) && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
 	const precedence = (m: SlotFact): number => (!attaches(m, inherited) ? 0 : m.claims === undefined ? 1 : m.claims.includes(entry.index) ? 3 : 2);
 	const byPrecedence = [...named].sort((a, b) => precedence(a) - precedence(b));
@@ -1167,7 +1228,20 @@ function slotsOf(
 			throw new Error(`bindings: ${kind}'s slot ${route.name} is routed both through ${pathText(route.path)} and deeper through ${pathText(deeper.path)}; one slot has one route through a grammar slot`);
 	}
 	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input.vocabulary, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
+	refuseUnwrittenFirst(kind, entry.vocab, built, guaranteed);
 	return inStatedOrder(kind, built, deep);
+}
+
+function refuseUnwrittenFirst(kind: string, vocab: string, routes: readonly SlotRoute[], guaranteed: Guaranteed): void {
+	for (const route of routes) {
+		if (!('path' in route) || route.path === undefined) continue;
+		const at = route.path.findIndex((step) => step.anchor === 'rest');
+		if (at < 0) continue;
+		const { owner, slot } = route.path[at]!;
+		const held = route.path.slice(0, at);
+		if (guaranteed.pinned([...held, { owner, slot, anchor: 'first' }]) === undefined && guaranteed.pinned([...held, { owner, slot }]) === undefined)
+			throw new Error(`bindings: ${kind}'s @${vocab} takes ${route.name} after a first item that no #eq? gives a text, so a build has nothing to write back ahead of them`);
+	}
 }
 
 function inStatedOrder(kind: string, routes: readonly SlotRoute[], facts: readonly SlotFact[]): SlotRoute[] {
@@ -1452,7 +1526,8 @@ export interface TestedFacts {
 
 const comparesCaptures = (entry: ReadEntry, predicate: PredicateFact): boolean => entry.claim.within.length > 0 && predicate.arguments.some((argument) => 'capture' in argument);
 
-export function testedFactsOf(entry: ReadEntry): TestedFacts {
+export function testedFactsOf(own: ReadEntry): TestedFacts {
+	const entry = guardedOf(own);
 	const decided = entry.decided === true;
 	return {
 		pins: entry.pins,
@@ -1839,6 +1914,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 					return entry;
 				})
 			);
+
+	for (const [kind, entries] of readEntries) readEntries.set(kind, guardedByBase(input, kind, entries));
 
 	const refined = refinedContainers(input.model, reads, input.bindings.containers);
 	const vocabOf = kindVocabs(input.model, reads, refined);

@@ -14,6 +14,7 @@ import { preference } from '../../dsl/primitives/preference.ts';
 import { hydrateSlotRefs } from '../assemble.ts';
 import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
+import { heldSlotOf } from '../model/wrapper-chain.ts';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
@@ -220,7 +221,7 @@ describe('a copy shown as its source', () => {
 	};
 	const assembledWith = async (holder: string, pair = PAIR): Promise<NodeMap> => (await assembledRowsWith(holder, pair)).nodeMap;
 	const NESTED_PAIR = "seq('(', field('left', choice($.word, $.other, $.pair)), optional(field('right', $.word)), ')')";
-	const nestedHolder = (inner: string) => `seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $._inner)))), _inner: ($) => seq('!', replace(copy($.pair), 'left:', ${inner}))`;
+	const nestedHolder = (inner: string) => `seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $._inner)))), _inner: ($) => replace(copy($.pair), 'left:', ${inner})`;
 
 	it('folds into its source when it narrows it: the copy is a kind under the source, and its holder holds the source by the copy', async () => {
 		const nodeMap = await assembledWith("seq('h', field('pair', replace(copy($.pair), 'left:', $.word)))");
@@ -239,11 +240,29 @@ describe('a copy shown as its source', () => {
 			/its shape is not the source shape: 'pair' has slot 'left' \(required, one\) where '_pair_holder' has slot 'extra' \(required, one\)/
 		],
 		['holds itself', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, replace(copy($.pair), 'left:', $.word)))))", /left admits _pair_holder, which the source slot does not/],
-		['holds a copy that widens its own source', nestedHolder('choice($.word, $.num)'), /left admits _pair_inner, which the source slot does not/]
+		['holds a copy that widens its own source', nestedHolder('choice($.word, $.num)'), /left admits _pair_inner, which the source slot does not/],
+		['writes a token in a slot that its source does not', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, seq('!', $.other)))))", /left is not written as the source writes it/]
 	])('is refused when it %s, so its author gives it a name of its own', async (_label, holder, reason) => {
 		const refusal = assembledWith(holder, NESTED_PAIR);
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: /);
 		await expect(refusal).rejects.toThrow(reason);
+	});
+
+	describe('where its source writes a token in the slot', () => {
+		const MARKED = "seq('(', field('left', choice($.word, seq('!', $.num))), optional(field('right', $.word)), ')')";
+		const leftHolding = (left: string) => assembledWith(`seq('h', field('pair', replace(copy($.pair), 'left:', ${left})))`, MARKED);
+
+		it('folds when it keeps the arm with the token', async () => {
+			const nodeMap = await leftHolding("seq('!', $.num)");
+			expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		});
+
+		it.each([
+			['may leave the token out', "choice($.word, seq(optional('!'), $.num))", /left may be left out, where the source slot may not/],
+			['writes another token', "choice($.word, seq('?', $.num))", /left admits .*, which the source slot does not/]
+		])('is refused when it %s', async (_label, left, reason) => {
+			await expect(leftHolding(left)).rejects.toThrow(reason);
+		});
 	});
 
 	it('is refused when it holds the whole of a kind its source slot holds only a copy of', async () => {
@@ -287,6 +306,36 @@ describe('a copy shown as its source', () => {
 			await expect(heldCopies(sourceHolds, copyHolds, inner)).rejects.toThrow(
 				/shown-copy-not-narrowing: _outer_user is shown as outer but does not narrow it: inner holds _inner_user, which is not within the _inner_outer the source slot holds/
 			);
+		});
+	});
+
+	describe('where the arms of its source slot hold different copies of one kind', () => {
+		const held = (copy: string) => `field('inner', alias($.${copy}, $.inner))`;
+		const listed = (copy: string) => `seq(${held(copy)}, repeat1(seq('+', ${held(copy)})))`;
+		const WORDS_OR_ONE_NUM = `choice(${listed('_words')}, ${held('_nums')})`;
+		const armsWith = async (copyHolds: string) => {
+			const upstream = {
+				extras: '/\\s/',
+				rules: `source: ($) => repeat(choice($.outer, $.user, $.other)), user: ($) => seq('u', $.outer), outer: ($) => seq('o', $.inner), other: ($) => seq('x', $.inner), inner: ($) => seq('(', field('item', choice($.word, $.num)), ')'), num: () => /[0-9]+/`
+			};
+			const copies = "_words: ($) => replace(copy($.inner, { name: '_words' }), 'item:', $.word), _nums: ($) => replace(copy($.inner, { name: '_nums' }), 'item:', $.num)";
+			const raw = await evaluateTempGrammar(upstream, `rules: { ${copies}, outer: ($) => seq('o', ${WORDS_OR_ONE_NUM}), user: ($) => seq('u', field('outer', replace(copy($.outer), '1', ${copyHolds}))) }`);
+			return assemblePredicted(raw).nodeMap;
+		};
+
+		it.each([
+			['the arm that holds one', held('_nums')],
+			['the arm that lists two or more', listed('_words')]
+		])('folds when it keeps %s', async (_label, copyHolds) => {
+			const nodeMap = await armsWith(copyHolds);
+			expect(nodeMap.nodes.get('_outer_user')!.foldedInto).toBe(nodeMap.nodes.get('outer'));
+		});
+
+		it.each([
+			['one of the copy its source only lists', held('_words')],
+			['each copy as many times as its source holds the other', `choice(${listed('_nums')}, ${held('_words')})`]
+		])('is refused when it holds %s', async (_label, copyHolds) => {
+			await expect(armsWith(copyHolds)).rejects.toThrow(/shown-copy-not-narrowing: _outer_user is shown as outer but does not narrow it: inner holds /);
 		});
 	});
 
@@ -411,6 +460,8 @@ describe('a copy shown as its source', () => {
 
 		describe('and the copy keeps one item of its list', () => {
 			const ONE_ITEM = "edit(copy('_items'), { 1: blank() })";
+			const LISTED = (kind: string) => `seq(field('item', ${kind}), repeat1(seq('+', field('item', ${kind}))))`;
+			const ANY = (kind: string) => `seq(field('item', ${kind}), repeat(seq('+', field('item', ${kind}))))`;
 			const readsOf = ({ nodeMap, kindEntries }: Awaited<ReturnType<typeof listsWith>>) => compoundStructureRow(nodeMap.nodes.get('items') as never, nodeMap, kindEntries)?.narrowings;
 
 			it('folds: its slot stays the list, held to one item where the copy stands', async () => {
@@ -449,7 +500,9 @@ describe('a copy shown as its source', () => {
 
 			it.each([
 				['the kind it keeps once is one the source also holds once', "choice(seq(field('item', $.word), repeat1(seq('+', field('item', $.word)))), field('item', $.word), field('item', $.num))", "replace(copy('_items'), '.', field('item', $.word))"],
-				['it keeps the list of two or more, with fewer kinds', "choice(seq(field('item', choice($.word, $.num)), repeat1(seq('+', field('item', choice($.word, $.num))))), field('item', $.num))", "edit(copy('_items'), { '.': (_, items) => items.members[0], 'item:': $.word })"]
+				['it keeps the list of two or more, with fewer kinds', "choice(seq(field('item', choice($.word, $.num)), repeat1(seq('+', field('item', choice($.word, $.num))))), field('item', $.num))", "edit(copy('_items'), { '.': (_, items) => items.members[0], 'item:': $.word })"],
+				['it keeps the list of any number, beside one of two or more', `choice(${LISTED('$.word')}, ${ANY('$.num')})`, `replace(copy('_items'), '.', ${ANY('$.num')})`],
+				['it keeps one arm, before a mark in the same slot', `seq(choice(field('item', $.word), ${LISTED('$.num')}), '-', field('item', $.other))`, `replace(copy('_items'), '0', ${LISTED('$.num')})`]
 			])('folds where %s', async (_label, body, copy) => {
 				const { nodeMap } = await listsWith(partHolding(copy), '', body);
 				expect(nodeMap.nodes.get('_items_part')!.foldedInto).toBe(nodeMap.nodes.get('items'));
@@ -458,7 +511,12 @@ describe('a copy shown as its source', () => {
 			it.each([
 				['once a kind the source lists only two or more of', "choice(seq(field('item', $.word), repeat1(seq('+', field('item', $.word)))), field('item', $.num))", "replace(copy('_items'), '.', field('item', $.word))", 'item holds one word, where the source slot holds two or more'],
 				['the same kinds with their counts exchanged', "choice(seq(field('item', $.word), repeat1(seq('+', field('item', $.word)))), field('item', $.num))", "replace(copy('_items'), '.', choice(seq(field('item', $.num), repeat1(seq('+', field('item', $.num)))), field('item', $.word)))", 'where the source slot holds'],
-				['any number of a kind the source holds only once', "choice(seq(field('item', $.word), repeat1(seq('+', field('item', $.word)))), field('item', $.num))", "replace(copy('_items'), '.', seq(field('item', $.num), repeat1(seq('+', field('item', $.num)))))", 'item holds two or more num, where the source slot holds one']
+				['any number of a kind the source holds only once', "choice(seq(field('item', $.word), repeat1(seq('+', field('item', $.word)))), field('item', $.num))", "replace(copy('_items'), '.', seq(field('item', $.num), repeat1(seq('+', field('item', $.num)))))", 'item holds two or more num, where the source slot holds one'],
+				['one of a kind the source lists two or more of, beside a list of any number', `choice(${LISTED('$.word')}, ${ANY('$.num')})`, "replace(copy('_items'), '.', field('item', $.word))", 'item holds one word, where the source slot holds two or more'],
+				['the same kinds, one list of any number and one of two or more, exchanged', `choice(${LISTED('$.word')}, ${ANY('$.num')})`, `replace(copy('_items'), '.', choice(${LISTED('$.num')}, ${ANY('$.word')}))`, 'item holds one or more word, where the source slot holds two or more'],
+				['in one list the kinds its source lists apart', `choice(${ANY('$.word')}, ${ANY('$.num')})`, `replace(copy('_items'), '.', ${ANY('choice($.word, $.num)')})`, 'item holds one or more num, word, which no one arm of the source slot does'],
+				['the same kinds with their counts exchanged, before a mark in the same slot', `seq(choice(field('item', $.word), ${LISTED('$.num')}), '-', field('item', $.other))`, `replace(copy('_items'), '.', seq(choice(field('item', $.num), ${LISTED('$.word')}), '-', field('item', $.other)))`, 'item holds one num, where the source slot holds two or more'],
+				['a kind its source holds in another place of the slot', "seq(field('item', $.word), '-', field('item', $.num))", "replace(copy('_items'), '.', seq(field('item', $.num), '-', field('item', $.word)))", 'item admits num, which the source slot does not']
 			])('is refused where it keeps %s', async (_label, body, copy, reason) => {
 				const refusal = await listsWith(partHolding(copy), '', body).then(() => 'folds', (error: Error) => error.message);
 				expect(refusal).toContain('shown-copy-not-narrowing: _items_part is shown as items but does not narrow it: ');
@@ -670,6 +728,22 @@ describe('a copy shown as its source', () => {
 			const { copies, held } = await foldOf("seq('(', field('left', choice($.word, $.other)), field('right', choice($.word, $.num)), ')')");
 			expect(copies).toHaveLength(2);
 			expect(held).toEqual(copies.map((copy) => ['pair', copy]));
+		});
+
+		it.each([
+			['the copy held to one item first', ['_one', '_any']],
+			['the copy that lists any number first', ['_any', '_one']]
+		])('reads the items of two copies of one list as any number, %s', async (_label, arms) => {
+			const upstream = {
+				extras: '/\\s/',
+				rules: `source: ($) => repeat(choice($.dyn, $.ref)), dyn: ($) => seq('dyn', field('list', $.items)), ref: ($) => seq('&', field('list', $.items)), items: ($) => seq(field('item', choice($.word, $.num)), repeat(seq('+', field('item', choice($.word, $.num))))), num: () => /[0-9]+/`
+			};
+			const copies = "_one: ($) => edit(copy($.items, { name: '_one' }), { 1: blank(), 'item:': $.word }), _any: ($) => edit(copy($.items, { name: '_any' }), { 'item:': $.word })";
+			const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { ${copies}, ref: ($) => seq('&', field('list', choice(${arms.map((arm) => `alias($.${arm}, $.items)`).join(', ')}))) }`));
+			hydrateSlotRefs(nodeMap);
+			const slotOf = (kind: string, name: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
+			const { values } = heldSlotOf(slotOf('ref', 'list'), slotOf('items', 'item'), nodeMap);
+			expect(values.map(({ multiplicity, minimum, maximum }) => [multiplicity, minimum, maximum])).toEqual([['nonEmptyArray', undefined, undefined]]);
 		});
 	});
 

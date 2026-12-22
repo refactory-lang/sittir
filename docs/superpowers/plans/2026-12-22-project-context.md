@@ -1,318 +1,162 @@
-# Projects, Phase 1: Building Files That Refer to Each Other
+# Projects · Resolve a program in memory, then print it
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+**Status · 2026-12-22.** Revised before implementation. This replaces the earlier plan to build a declaration register from finished files and add resolution later. The [project design](../specs/2026-12-22-project-context-design.md) owns the public contract and output rules. The [resolver design](../specs/2026-12-10-portable-resolver-design.md) owns name semantics. The [TextRef design](../specs/2026-12-16-textref-rendered-text-design.md) owns concrete storage and lifetimes.
 
-**Goal:** `engine.openProject()` builds a set of new files whose references are written from their declarations, with the imports they need, and saves them all or none.
+**Delivery.** This first plan has two independently testable milestones. Phase 1 ends with a useful in-memory project. Phase 2 ends with one program printed in two arrangements, checked and saved. The [roadmap](2026-12-22-project-roadmap.md) connects these milestones to [existing projects](2026-12-22-project-modules.md), [portable transforms](2026-12-22-portable-transforms.md), TextRef and emitter adoption. The task numbers below replace the old numbering.
 
-**Architecture:** A native register holds files, scopes and declarations. It is filled by hand and from the parse of each finished file, never from a built tree. In JavaScript, a project wraps the engine's builders, gives each file under construction a `ProjectFile` that picks names and notes imports, and stages the files it finished.
+> For implementation, use superpowers:subagent-driven-development or superpowers:executing-plans. Name the executor at handoff. Keep all boxes open until the named behavior is tested on the implementation revision.
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), Rust (`sittir-core`, napi), Vitest, Cargo.
+## Before implementation
 
-**Spec:** `docs/superpowers/specs/2026-12-22-project-context-design.md`, § Phases, phase 1. Phases 2 to 4 get their own plans.
+- Start from `master` with the vocabulary work that supplies the required paths. The census can start earlier. Verify each proposed path and test location at that base. Import rows and export visibility can arrive separately. Gate each form on its actual facts and builders. Report a missing prerequisite by grammar and form.
+- Cover TypeScript, Python and Rust first. Include Go and Java once their conformance work permits it. Refuse unbound grammars with a specific reason. Test object and arena storage, strict and coercing builders where applicable. No branch on language outside the module adapters. Generate facts from the vocabulary.
+- Begin each task with the specified failing test. Record the failure, implement the behavior, run the focused command and the applicable project checks, then commit the small verified change. Regenerate affected packages with `gen --all`. Review each changed output. Never edit generated files directly.
+- The names below are provisional. Send the public rows, before-and-after examples and refusal behavior for user review before committing any public API. New exports need glossary entries, and hand-written public declarations need JSDoc. The first census must expose differences requiring a vocabulary ruling before those facts are stamped.
+- The project owns the resolver. No freestanding resolution API, second name register, semantic file object or symbol fields on ordinary nodes. A project that is never opened adds no work to ordinary parse, build, query or render.
 
-**Status:** Written 2026-12-22, after the user approved the spec. Not started. Executor: named at handoff.
+## API rows for review
 
-**Base:** `master` after the first of the two vocabulary pull requests, whose rows give imports one shape (the bindings spec, § 3.6). Read each file named here again at that base: slot and path names move with it.
+| Phase | Proposed calls | Contract to exercise |
+| --- | --- | --- |
+| 1 | `engine.openProject({ directory? })` | One disposable project in the engine. The directory is optional. Keep `engine.project(node)` for projection. |
+| 1 | `project.parse(source, origin?)`, `project.add(rootOrRoots, { in?: scope })` | Admit in memory. Return the root occurrence, or one per input in order for a batch. Use those occurrences in `outputs`. Preserve parse diagnostics. No path is required. |
+| 1 | `project.find(name, { in?, namespace? })` | A read-only array of candidate bindings. Multiple declaration sites may contribute to one binding. |
+| 1 | `project.lookup(name, { at, namespace })`, `project.resolve(occurrence)` | An answer at a specific place with sites or an explicit unresolved reason. Resolve both declaration sites and uses. |
+| 1 | `project.references(binding)`, `project.freeNames(subtree)` | Ordered occurrences. Expose unresolved uses separately for callers moving code. |
+| 2 | `project.build.*` | Grammar-shaped constructions, with compatible symbolic inputs. Preserve aliases, variants, options, overloads and rejected spellings. |
+| 2 | `project.register(moduleOrScope, names)` | External exports for a module string, promises for a project scope handle. Propose read-only `types` and `values` binding lists in the supplied order within each namespace. |
+| 2 | `declaration.$reference`, `binding.$reference` | A read-only field of type [`RefTo<Kind>`](../specs/2026-12-22-project-context-design.md#typed-references) for a single target. Read it before placement. Infer namespace independently at each use. |
+| 2 | `project.call(target, args)`, `project.construct(target, args)` | Use the same `$reference` as the direct builder. Accept one binding or unambiguous project declaration. Check namespace, form, receiver and known arity. |
+| 2 | `project.print(outputs)` | Checked text by destination, no disk writes. `outputs` maps paths to ordered top-level occurrences, optionally with import aliases per destination. |
+| 2 | `project.staged(outputs)`, `project.files(outputs)`, `project.diff(outputs)`, `project.save(outputs)`, `project.discard()` | Preview changed outputs, commit one checked arrangement or discard staged changes. `outputs` can be omitted for a fully specified default. |
 
-## Global Constraints
+Keep the API typed by grammar and builder mode. Narrow occurrences, bindings, constructions and concrete syntax separately. Never admit a search result array via an `object` catch-all. Include the outer scope, enclosing and introduced scopes, slot and list navigation, scalar sites and repeated placements in the same review. Show a one-root project and the example from the project design that prints one program two ways. Supply an example on each supported engine surface. A portable runner must reach the same underlying project, with no duplicate registration.
 
-- Names of the public calls and types below are placeholders. Send them to the user as API rows before Task 3's commit, with the examples in Task 3.
-- No branch on a language outside the per-language `importPath` default (Task 5). A difference between languages is a fact on a vocabulary path.
-- `engine.parse`, `engine.build`, `engine.render`, `engine.create` and `engine.write` run no new code. The paired rows show it (Task 10).
-- A reference is an ordinary node. No field, stamp or mark on a node says it came from a project.
-- The project never invents a name, and never removes or sorts an import a file already had.
-- The register holds no node and no tree.
-- Both storages, arena and object, behave the same.
-- The hand-written API carries JSDoc in source. Everything else is explained in the glossary, not in comments.
-- No generated file is edited by hand. Regenerate with `gen --all`.
+## Phase 1 · Project and lexical resolution
 
-## Review Focus
+### Task 1 · Census and generated roles
 
-1. A file with a directive or an opening comment and no import (`'use strict'`, a licence header, a python docstring): the added import goes after it, and the comment stays the file's first thing.
-2. A name used both as a type and as a value: one import, not type-only.
-3. A callback that throws after asking for references: nothing is staged, and the next file sees none of its names.
-4. A local variable with the same name as an imported one, in a function that uses neither: phase 1 refuses it, and the message says which two places clash and offers `local`.
-5. The same file created twice in one project, or created where a file already exists on disk: refused, naming the path.
+**Work in** `packages/types/src/vocabulary/`, `packages/codegen/src/bindings/vocabulary.ts`, `packages/codegen/src/bindings/pinned-vocabulary.ts` and the engine and Rust kind emitters. Test in `packages/codegen/src/bindings/__tests__/vocabulary-names.test.ts` and `packages/types/tests/project.test-d.ts`. Add the latter to the explicit includes in `packages/types/tsconfig.json` and prove a deliberately wrong kind fails `pnpm -C packages/types run type-check` before relying on it.
 
----
+- [ ] Author declaration and slot facts only in the [vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots). Derive project reads, builder input alternatives, runtime admission and native resolver roles from the composed facts. Keep `@sittir/model` free of a duplicate declaration or reference schema.
+- [ ] Start with a failing type fixture over `Contract<F>` for a direct function use in `expression.call.callee`. Give `Slot` a fifth argument `Target = never` holding a bare declaration kind-set. Read it in the pinned vocabulary reader before the ordinary map drops it. Check the target refinement separately from syntax overrides and `Fits`. Narrow an expression slot to an identifier and assert its target set survives. Only the project projection adds `RefTo<Target>`.
+- [ ] Exercise the same contract over two grammar maps. Compose a macro feature and narrow its `callee` to a macro use. Verify the parent admits the refinement, the ordinary call form rejects a macro use, and a disabled slot or empty target set admits no reference. Preserve optional and repeated slots. A missing route follows the existing inventory policy and cannot materialize a use. No language switch or hand-written second target table.
+- [ ] Inventory every declaration and use route in the five languages with bindings. Include host and sub-grammar paths, refinements, aliases, anonymous or scalar names, lists, patterns, wrappers, imports and exports. For each row record scope entry, binding destination, use role, namespace, visibility start, merging or shadowing, access, and any form-specific discriminator. Also record callable shapes and instance forms used in Phase 2. Save the census and open differences with the glossary.
+- [ ] Write synthetic cases for inherited roles, a class in two namespaces, a block with no name, multiple declarators, one kind with different forms, a pattern and a kindless scalar slot. Invalid or contradictory routes must fail generation with both the path and the offending field. A valid unclaimed name remains explicitly unclassified.
+- [ ] Start the fixture and server harness described in the [roadmap](2026-12-22-project-roadmap.md#shared-evidence). Probe pinned server startup, coverage, memory and response shapes on each corpus project. Record which comparisons require module configuration. Keep rules and expectations independent of the server.
+- [ ] Generate native roles and the JavaScript information required for constructions from the same vocabulary facts. Use the model’s slot numbers, accessors and form discrimination. A kind’s declaration bits alone cannot describe a route, visibility or binding identity. Compare the generated roles to the census.
+- [ ] Run `pnpm exec vitest run packages/codegen/src/bindings/__tests__/vocabulary-names.test.ts`. Regenerate, check the binding inventory and review grammar-specific changes before committing.
 
-### Task 1: The facts a path states about names
+### Task 2 · Collect project contributions in the native resolver
 
-**Files:**
-- Modify: `packages/types/src/vocabulary/utils.ts` (the markers), the declaration paths under `packages/types/src/vocabulary/`
-- Modify: `packages/codegen/src/bindings/vocabulary.ts` (read them), `packages/codegen/src/emitters/engine.ts` (stamp them for JavaScript), `packages/codegen/src/emitters/kind-id-rust.ts` (stamp them for Rust)
-- Test: `packages/codegen/src/bindings/__tests__/vocabulary-names.test.ts`
+**Work in** `rust/crates/sittir-core/src/names.rs`, `lib.rs` and `napi_engine.rs`. Add native unit tests and `rust/crates/sittir-parity-tests/tests/names.rs`.
 
-**Interfaces:**
-- Produces, in `packages/types/src/engine-api.ts`:
+- [ ] Start with an anonymous root, two roots sharing a scope, nested functions, one source with nested modules and two occurrences of identical syntax. Assert the complete collected rows against annotated expectations. Require identical rows in both storages.
+- [ ] Walk the generated slots over `Nodes`. Record scope boundaries, ordered candidate sites, reads and writes, imports and exports. Retain a project contribution identity and the route of each occurrence, including list index and scalar slot. Retain no borrowed view, raw address, output path as identity or extra node stamp.
+- [ ] Use the [shared model slot decoder](../specs/2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration) for scalar and node sites. Compare with direct and paged `slot_hits`. A node-only `slot_into` walk cannot distinguish a scalar value from a missing slot. Its return flag controls traversal. Keep dense slot numbers distinct from render order. Check absent versus present-empty, `TextFlag`, active forms, skipped envelopes, opaque tokens and a filtered hit whose physical list index differs from its result index. Do not manufacture a node for a scalar.
+- [ ] Exercise a transparent wrapper, aliased kind, absent slot, opaque token and `ERROR`. Preserve diagnostics in order. A name under an error region must never appear as a usable declaration.
+- [ ] Collect the whole batch before publishing. On a bad second input preserve the old facts. On replacement drop removed sites and dependent answers. Verify lookup after donor release and forced address reuse. A new tree at the old location cannot revive a held occurrence.
+- [ ] Run `cargo test -p sittir-core names` with and without the arena feature and `cargo test -p sittir-parity-tests --features arena --test names`. Check that the parity harness actually ran the named tests.
 
-```ts
-export type NameSpace = 'value' | 'type';
+### Task 3 · Bind and resolve in the project
 
-/** What a kind states about names, by kind id. A kind with no entry declares nothing and opens no scope. */
-export interface NameFacts {
-	/** The namespaces the kind's `name` is declared in. */
-	readonly declares?: readonly NameSpace[];
-	/** The kind holds the declarations beneath it: every declaration, and a block. */
-	readonly scope?: true;
-	/** The path an instance of the declaration is built by. */
-	readonly instance?: string;
-	/** The declaration is reached through an object. */
-	readonly member?: true;
-}
-export type NameTable = Readonly<Record<number, NameFacts>>;
-// LanguageHooks gains: readonly names?: NameTable;
-```
+**Work in** the native names module, the generated vocabulary roles from Task 1 and the parity fixtures. Keep the first lookup path usable without imports or disk.
 
-- Produces, in each grammar's crate: `pub static NAME_ROLES: &[NameRole]`, by kind id, with `sittir_core::names::NameRole { declares_value: bool, declares_type: bool, scope: bool }`.
+- [ ] Pin exact results for `let x = 1; let x = x + 1; consume(x);`. The initializer’s read belongs only to the first Rust binding and the call’s read only to the second. In a Python function, repeated ordinary assignments belong to one binding. For overloads, assert one binding and the exact legal declaration sites.
+- [ ] Pin a JavaScript closure over a later `let`, function-scoped `var` inside a loop, a destructuring pattern, Python `global` and a three-function `nonlocal` case, class scope hiding, separate value/type uses and a Rust constant pattern. Include Go mixed redeclaration when supported. Test each redirection and shadow boundary at both sides.
+- [ ] Resolve a reference inside `outer` to its nested `helper`. Refuse the identical call outside `outer` despite a unique declaration. Test capture and reverse capture using point lookup. Assert inverse references and subtree free names independently of the forward answers.
+- [ ] Join scopes and bindings in declaration order according to the generated rules. Keep local import bindings distinct from ultimate targets. Give distinct reasons for dynamic, external, member, undeclared, unclassified, ambiguous and missing-context cases. Require a known target for any use a caller asks to certify.
+- [ ] Check changes in other roots, including a newly shadowing declaration and the removal of a binding followed by a same-spelled replacement. Recompute conservatively where needed. Rerun the native and parity tests and the supported lexical subset of the resolver oracle.
 
-- [ ] **Step 1: Census.** List every path under `declaration` in the five languages with bindings: does it hold `name`, which namespaces does it declare, is it a member, what builds an instance. Record it in the glossary entry of `NameFacts`. A path whose answer differs between languages goes to the user as a row before Step 3, with the two languages' forms side by side.
-- [ ] **Step 2: Write the failing tests** on a synthetic vocabulary:
-  - a path marked as declaring a type gives `declares: ['type']`, and a refinement of it inherits that
-  - typescript's class and enum give `['value', 'type']`
-  - `instance` on typescript's class is `'expression.call.construct'`, on python's `'expression.call'`, on rust's struct `'expression.collection.struct'`
-  - `statement.block` gives `{ scope: true }` and declares nothing
-  - a marker naming a path the vocabulary lacks is a diagnostic naming both paths
-- [ ] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings/__tests__/vocabulary-names.test.ts`. Expected: they fail, since the reader ignores the markers.
-- [ ] **Step 4: Implement.** The markers follow the form the vocabulary's modifiers use at the base (a type the path's interface extends), and add no slot. A member is a path under a `declaration.member`, so it needs no marker.
-- [ ] **Step 5: Regenerate and commit.** Only `api.ts`, the vocabulary's generated files and the crate table move. Any other moved file is a stop.
+### Task 4 · Expose the in-memory project
 
-### Task 2: The register, in `sittir-core`
+**Work in** `packages/types/src/engine-api.ts`, `packages/common/src/create-engine.ts` and `packages/common/src/project.ts`. Test in `packages/common/tests/project-register.test.ts`, `packages/types/tests/project.test-d.ts` and `packages/tools/src/__tests__/project-resolve.test.ts`.
 
-**Files:**
-- Create: `rust/crates/sittir-core/src/names.rs`
-- Modify: `rust/crates/sittir-core/src/napi_engine.rs`, `lib.rs`
-- Test: in `names.rs`, and `rust/crates/sittir-parity-tests/tests/names.rs`
+- [ ] Exercise the Phase 1 API rows with no directory or origin. Verify opening two projects on one engine, disposal in either order, engine disposal, foreign handles and named refusals for missing bindings. Compare concrete built and parsed inputs.
+- [ ] Admit a batch into the outer scope and one contribution into a nested scope. Navigate the returned roots by slot and list position, select enclosing and introduced scopes, and resolve both repeated Rust declaration sites directly. Verify each use points to the correct one. Verify `find` returns zero, one or several bindings and that `lookup` answers at a use. Reject an arbitrary detached syntax node as a semantic occurrence.
+- [ ] Run the same labeled fixtures directly through the native project, through the engine and through its portable projection. Compare site sets and unresolved reasons. Verify a single registration and invalidation across both JavaScript views. The [Rust consumer test](2026-12-22-project-roadmap.md#rust-consumer) follows the published Rust surface when available.
+- [ ] Replace the declared multi-engine project type. Wire the existing engine to an isolated project with a native resolver. Keep ordinary engine entry points unchanged. Copy or own input values under the concrete lifetime rules. Ensure discarded candidates and failed parses release temporary owners.
+- [ ] Review the Phase 1 public rows and examples before the API commit. Run `pnpm exec vitest run packages/common/tests/project-register.test.ts packages/tools/src/__tests__/project-resolve.test.ts` and the type checks. Run the same fixtures in both storages.
 
-**Interfaces:**
-- Consumes: `NAME_ROLES`, the `Nodes` trait (`nodes.rs`)
-- Produces:
+**Milestone 1 passes** when the project can answer forward and inverse queries on several contributions with no physical organization, and ordinary engine operations retain their baseline behavior. No render, output reparse or disk operation may be necessary to construct that analysis.
 
-```rust
-pub enum Space { Value, Type }
-pub struct Declared { pub name: Box<str>, pub space: Space, pub kind: KindId, pub span: Span, pub scope: ScopeId, pub file: FileId, pub level: Level }
-pub enum Level { Exported, Private, Unknown }
+## Phase 2 · Symbolic construction, printing and save
 
-impl Register {
-    pub fn read_file(&mut self, module: &str, nodes: &mut dyn Nodes<'_>, roles: &[NameRole]) -> FileId;
-    pub fn register(&mut self, module: &str, name: &str, space: Space, on_disk: bool);
-    pub fn find(&self, name: &str, module: Option<&str>, space: Option<Space>) -> Vec<Declared>;
-    pub fn declared_in(&self, module: &str) -> Vec<Declared>;      // every depth, in tree order
-    pub fn missing(&self, module: &str) -> Vec<Box<str>>;          // registered by hand, not declared by the file read since
-    pub fn drop_file(&mut self, module: &str);
-}
-```
+### Task 5 · Build before placement
 
-- [ ] **Step 1: Write the failing tests:**
-  - a function in a function: two declarations, the inner one's scope is the outer
-  - two declarations of one name in one scope (overloads) are both kept, in order
-  - `read_file` twice for one module leaves only the second's names
-  - names registered by hand, then `read_file` of that module: declared ones are confirmed, the others are `missing`
-  - a name under an `ERROR` is not registered
-  - `level` is `Unknown` where the declaration's path states no access level
-  - both backers of `Nodes` give the same declarations over every corpus fixture (parity test)
-- [ ] **Step 2: Run them.** `cargo test -p sittir-core names` and the parity test with `--features arena`. Expected: they don't compile.
-- [ ] **Step 3: Implement** in one walk of the tree. A scope is entered at a kind whose role has `scope` and left after its last descendant.
-- [ ] **Step 4: The napi surface.** One class, `NameRegister`, over the calls above. `read_file` takes a tree the engine parsed. It returns plain objects, never node handles.
-- [ ] **Step 5: Run and commit.** Clippy in the four configurations, `cargo test` for `sittir-core` with and without `arena`, and parity.
+**Work in** `packages/common/src/project.ts`, the engine’s builder namespace binding and the factory data constructors, with the construction types under `packages/types/src/`. Test in `packages/tools/src/__tests__/project-build.test.ts` and the project type suite.
 
-### Task 3: A project, and names registered by hand
+- [ ] Write the [two-class fixture](../specs/2026-12-22-project-context-design.md#one-program-two-outputs) using the actual grammar slots. Build `Service` with `extends: model.$reference` before any origin or output exists. Admit them together. Verify the use resolves to the model, and that the reverse lookup reaches exactly that use, before calling print. Disable the renderer and disk writer in this test.
+- [ ] First test the read-only `$reference` field on a project declaration construction, a parsed declaration occurrence and its selected binding. Repeated reads must identify the same target. Reading alone adds no occurrence, visible name, import or output obligation. Keep the field off ordinary engine nodes, drafts, grammar slots and serialized data. Test a declaration of two names. Select each declarator independently and reject the whole statement as a target. Require successful resolution before taking a binding from a parsed use.
+- [ ] Write compile-time and runtime fixtures for `expression.call.callee`. Read back a construction made with `callee: load.$reference` and require the inferred callee to satisfy `RefTo<V.Declaration.Function.Any<G>>`. Check that an ordinary `f()` parsed from source still exposes syntax and can remain unresolved. A call through a parameter must resolve to the parameter. Keep `obj.m()` and `getHandler()()` as expression cases. Reject a type-only import alias in a runtime call, a wrong target kind in a restricted role, a use in a declaring name and a reference passed to an ordinary engine builder. Compare target sets after feature composition and grammar narrowing. Confirm a foreign project and an expired handle fail at runtime.
+- [ ] Store `RefTo<Kind>` in the project construction’s slot with a project-local target key. Place the same `model.$reference` in a type annotation and a class base. Assert one target, two independently inferred namespaces, two inverse references and no copied declaration subtree. Classify `typeof Model` by its operand role while tracking runtime requirements independently. Reject a same-spelled replacement after the original binding disappears. Use a native replacement fixture until the update API is available. Reserve the binding-preserving rename check for the transform phase.
+- [ ] Make a provisional use before its declaration is admitted. Add the declaration later. Test a never-admitted target, duplicate placements, an ambiguous construction, an explicit occurrence, an unused builder result and a discarded reference. A previously obtained provisional reference must never choose the first of two distinct bindings. Verify the two admitted occurrences can supply their own `$reference` values. A pending use imposes no obligation after it is dropped. No abandoned declaration appears in `find`.
+- [ ] Reuse the grammar’s normalized constructor data, chosen forms and slot validation. Represent project constructions independently of concrete nodes. Give symbolic uses explicit target links. Expose their sites to the same native resolver through a value walk or collected facts using the generated roles. Test equivalent construction and concrete facts. No second implementation of name lookup is permitted.
+- [ ] Verify strict and loose surfaces, aliases, defaults, nested coercions, lists, implicit children and wrong-kind rejections. Cover a copied input whose original is then edited or released. Mutating the caller’s config after construction cannot change the project. A foreign construction, callback draft, expired view or symbolic value passed into ordinary rendering must be refused.
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-build.test.ts` and the type suite. Compare type-check time and union sizes for reference-bearing slots with and without the project types. Test dropping a project while keeping a builder, a binding handle and a provisional use. They must lose access to the disposed project. If shared generated data constructors are still in flight, integrate against their supported surface before claiming parity.
 
-**Files:**
-- Create: `packages/common/src/project.ts`
-- Modify: `packages/types/src/engine-api.ts` (`Project`, `Engine.openProject`), `packages/common/src/create-engine.ts`
-- Test: `packages/common/tests/project-register.test.ts`, `packages/types/tests/project.test-d.ts`
+### Task 6 · Registrations and use forms
 
-**Interfaces:**
-- Produces:
+**Work in** `packages/common/src/project.ts`, `packages/common/src/project-names.ts` and the native project tables. Test in `packages/common/tests/project-register.test.ts` and `packages/tools/src/__tests__/project-forms.test.ts`.
 
-```ts
-export interface Declaration {
-	readonly name: string;
-	readonly namespaces: readonly NameSpace[];
-	/** The project file's path from the project's directory, or a module's name as an import writes it. */
-	readonly module: string;
-	/** The vocabulary path it reads as; `undefined` for a name registered by hand. */
-	readonly path: string | undefined;
-}
-export type RegisteredNames = readonly string[] | { readonly types?: readonly string[]; readonly values?: readonly string[] };
-export interface ProjectOptions {
-	readonly directory?: string;
-	/** How `from` names `to` in an import, both from the project's directory. Defaults to the language's own form. */
-	readonly importPath?: (from: string, to: string) => string;
-}
-export interface Project<API extends LanguageAPI, M extends BuilderMode> extends Disposable {
-	readonly directory: string | undefined;
-	readonly build: BuildSurface<API, M>;
-	register(module: string, names: RegisteredNames): void;
-	find(name: string, options?: { readonly in?: string; readonly namespace?: NameSpace }): readonly Declaration[];
-	create(path: string, fn: (build: BuildSurface<API, M>, file: ProjectFile<API>) => RootInput<API>): void;   // Task 4
-	staged(): readonly string[]; diff(): readonly FileChange[]; files(): ReadonlyMap<string, string>;          // Task 4
-	save(): Promise<void>; discard(): void;                                                                   // Task 9
-}
-// Engine gains: openProject(options?: ProjectOptions): Project<API, M>
-```
+- [ ] Register `node:fs` with `readFileSync` as a value and `Stats` as a type. Read each selected binding’s `$reference` and reject incompatible placements. Test a binding contributing to two namespaces. Distinguish an external module from a promise in a logical project scope before either has a path. Resolve a pair of forward references independent of admission order when the language permits it.
+- [ ] Register modules A and B each exporting `load`, then reverse the registration order. Select handles from the [registration result](../specs/2026-12-22-project-context-design.md#identity-and-placement). Confirm each use reaches the chosen module in both orders. Also pass two values and a type of the same spelling as one value. Keep order within each list and never infer a shared binding from equal names. The short form returns an empty type list.
+- [ ] Confirm promises by scope, name and namespace. A private or nested homonym cannot satisfy a promised public export. Test the public name of an aliased export. Preserve unfulfilled promises through a refused batch. A missing project promise must block output.
+- [ ] Compare `project.call(load, args)` with a project call expression whose `callee` is `load.$reference`. Require identical checks for signature counts, target identity and placement. Ensure the registration of a value by name cannot manufacture a more precise target type.
+- [ ] Test one binding, a single declaration occurrence, a provisional target, an empty search and a group of overloads. Reject a candidate array as a target even when it has length one. Exercise a type-only use, a value use, a member with and without an explicit receiver, a foreign binding and a request for an unsupported instance form.
+- [ ] Pin positional defaults, rest parameters, overloads, missing and surplus arguments, unknown arity on an external name and required or unknown struct fields. Use the declaration path’s instance form for TypeScript `new Foo(1)`, Python `Foo(1)` and Rust `Foo { a: 1 }`. Assert form and target now, then rendered spelling after Task 8.
+- [ ] Run `pnpm exec vitest run packages/common/tests/project-register.test.ts packages/tools/src/__tests__/project-forms.test.ts`. Present the Phase 2 public rows and examples before exposing the construction and printing API.
 
-  The declared `Project` and its `engine()` are replaced.
+### Task 7 · Assign destinations and choose spellings
 
-- [ ] **Step 1: Write the failing tests:**
-  - `register('node:fs', ['readFileSync'])`, then `find('readFileSync')` gives one declaration, `{ name: 'readFileSync', namespaces: ['value'], module: 'node:fs', path: undefined }`
-  - `{ types: ['Stats'], values: ['Stats'] }` gives one declaration with both namespaces
-  - `find` with a module that lacks the name gives `[]`
-  - `openProject` on csharp, regex and scm throws `csharp has no bindings, so a project can't tell its declarations`
-  - a disposed project's calls throw, and disposing the engine disposes its projects
-  - two projects of one engine don't see each other's names
-  - types: `project.build` is the engine's builder surface in both modes, and a portable engine has no `openProject`
-- [ ] **Step 2: Run them** from the root: `pnpm exec vitest run packages/common/tests/project-register.test.ts`. Expected: `engine.openProject is not a function`.
-- [ ] **Step 3: Implement** `createProject(engine, hooks, options): Project` in `project.ts`. `create-engine.ts` gains only the `openProject` member and the disposal of open projects. The register is opened at the project's first use of it.
-- [ ] **Step 4: Send the API rows** (this block, Task 4's and Task 5's, and the spec's example) to the user, and wait for the answer before committing.
-- [ ] **Step 5: Run, then commit.**
+**Work in** `packages/common/src/project-names.ts`, `project-imports.ts` and the module adapters. Test in `packages/common/tests/project-names.test.ts` and `packages/tools/src/__tests__/project-imports.test.ts`.
 
-### Task 4: Building in a file
+- [ ] Index the requested destinations before visiting any use. Reject missing roots, ambiguous or duplicate placement, normalized path collisions and illegal module boundaries. Analyze a nested contribution added with `{ in: scope }`. Refuse printing without a concrete enclosing slot and position. Confirm it is neither dropped nor hoisted. Supply it in a legal enclosing construction and check the resulting scope. Do not change the logical scope graph. Confirm the same targets when the caller reverses the enumeration of destinations while preserving the order within each.
+- [ ] For each fixture assert the chosen segments, import form, export requirements and refusal sites against independent expectations. Exercise each case in the table. Read all authored imports first, including an alias contributed by a later piece of syntax.
 
-**Files:**
-- Modify: `packages/common/src/project.ts`
-- Create: `packages/common/src/project-file.ts`
-- Test: `packages/tools/src/__tests__/project-create.test.ts` (it needs real grammars)
-
-**Interfaces:**
-- Consumes: `scopedBuild`'s wrapper form (`create-engine.ts`), `Register.read_file`
-- Produces: `ProjectFile { readonly path: string }`, extended by Tasks 5 and 6; `declaredBy(node: object): string | undefined`, the file a declaring node was built in
-
-- [ ] **Step 1: Write the failing tests,** in both storages and all three languages:
-  - `create('a.ts', …)` stages `a.ts`; `files().get('a.ts')` is its text; nothing is on disk
-  - after it, `find('wrapItem', { in: 'a.ts' })` gives the built function, with its path
-  - a function built in the callback and not placed is not found afterwards
-  - a callback that throws stages nothing, leaves `find` as it was, and its error comes out unchanged
-  - a root whose text parses to another tree is refused, naming the first path that differs
-  - `create` inside a `create` callback throws, naming both files
-  - a path created twice, and a path that exists on disk, are refused, naming the path
-  - `diff()` gives `before: undefined` for a new file
-- [ ] **Step 2: Run them.** Expected: `create` is not implemented.
-- [ ] **Step 3: Implement.** The project's builders wrap the engine's. For a kind whose `NameFacts` has `declares`, the wrapper records the node's file in a `WeakMap`; for any other kind it does nothing. When the callback returns: place the noted imports (Task 7), render, parse, compare the built tree with the parsed one, read the names from the parse, check them (Task 8), stage the text. A refusal at any point undoes the register's change for that file.
-- [ ] **Step 4: Run, then commit.**
-
-### Task 5: The name a file writes
-
-**Files:**
-- Create: `packages/common/src/project-names.ts`
-- Modify: `packages/common/src/project-file.ts`
-- Test: `packages/common/tests/project-names.test.ts`, `packages/tools/src/__tests__/project-reference.test.ts`
-
-**Interfaces:**
-- Produces:
-
-```ts
-export interface WrittenName {
-	/** The segments the name is written with: `['FunctionItem']`, `['T', 'FunctionItem']`. */
-	readonly segments: readonly string[];
-	/** The import the file needs and doesn't have. */
-	readonly import?: { readonly module: string; readonly export: string; readonly local: string };
-}
-// ProjectFile gains:
-//   written(declaration: Declaration | object, options?: { local?: string }): WrittenName
-//   reference(declaration: Declaration | object, options?: { as?: NameSpace; local?: string; on?: object }): API['node']
-```
-
-- [ ] **Step 1: Write the failing tests,** one per rule of the spec's § How a reference is written, in this order, the first that applies deciding:
-
-| Case (typescript, `wrap.ts`) | `written` |
+| Case | Required outcome |
 | --- | --- |
-| declared in `wrap.ts` | `['wrapItem']`, no import |
-| declared in `namespace N` in `wrap.ts` | `['N', 'inner']` |
-| `wrap.ts` already asked for it | the same name, one import in all |
-| `wrap.ts` holds `import type * as T from './types.js'` | `['T', 'FunctionItem']` |
-| registered in `types.ts` | `['FunctionItem']`, `{ module: './types.js', export: 'FunctionItem', local: 'FunctionItem' }` |
-| the same, with `{ local: 'RustFunction' }` | `['RustFunction']`, `local: 'RustFunction'` |
+| Direct local, reachable namespace member, package sibling | A visible local or legal qualification without an invented import |
+| A nested function used outside its enclosing function | Refuse even if there is no same-spelled declaration |
+| Existing `import { A as B }` or compatible `import * as T` | Use `B` or `T.A` and preserve the original clause |
+| Two destinations using the same declaration under different aliases | Each use resolves to that declaration through its own legal spelling |
+| One `model.$reference` in `extends Model` and a type annotation | One value-capable import, never a type-only runtime use |
+| Dropped request followed by `obj.A` | No import for `A` |
+| Shadow on the actual route, an unrelated homonym elsewhere | Refuse capture, permit the unrelated local, honor a legal explicit `local` |
+| Generated declaration eligible for export, then an explicitly private or unknown target | Add only the needed export in the first case, refuse the forbidden split |
+| Two new modules referring to each other | Both destinations and public names are available before choosing either spelling |
 
-  Then python (`from .types import FunctionItem`) and rust (`use crate::types::FunctionItem;`), and the refusals:
-  - the name is taken: `wrap.ts already declares FunctionItem; give the import another name with local`
-  - the declaration's level is private: `helper is private to a.ts`
-  - its level is unknown and its file is another one: `a.ts doesn't say whether helper is exported`. Typescript's exports read their level only after the second vocabulary pull request, so until then its finished files are referred to from each other through `register`
-  - a member with no `on`: `area is a member of Shape; say on which object`
-- [ ] **Step 2: Run them.** Expected: `file.written` is not a function.
-- [ ] **Step 3: Implement** `writtenName(file, declaration, options)` in `project-names.ts`, pure over the register and the file's noted imports. The default `importPath` is the one per-language function: relative with `.js` for typescript, relative and dotted for python, from `crate` for rust. `reference` builds `identifier`, `identifier.qualified`, or `expression.member` when `on` is given, through the language's generated `portableBuild`, wrapped as `scopeBuilders` wraps it. In a type it builds the type level's form.
-- [ ] **Step 4: Run, then commit.**
+- [ ] Implement direct, qualified, existing named, existing namespace and added-import choices in the design’s order. Collect all surviving use requirements for each destination and binding. Test the `{ roots, aliases }` entry of `outputs` with `{ target: model.$reference, local: 'Base' }`. Treat `local` as a constraint per destination and binding. Ignore aliases with no surviving use. Refuse conflicting explicit aliases. Check that choosing an alias or supplying a receiver cannot change another use of the reference. Validate through the reverse module mapping. Before full configuration support, use explicit supported conventions for generated destinations and known external registrations.
+- [ ] Check relative TypeScript `.js` paths, Python relative imports with a known package context and Rust paths under a known crate root. Refuse a request outside supported module facts. Provide a test where a path override resolves to the wrong target. Never treat an unknown export as evidence of visibility.
+- [ ] Run `pnpm exec vitest run packages/common/tests/project-names.test.ts packages/tools/src/__tests__/project-imports.test.ts`. Keep tests of planning separate from render and reparse.
 
-### Task 6: Calls and instances
+### Task 8 · Materialize, verify and preview
 
-**Files:**
-- Modify: `packages/common/src/project-file.ts`
-- Test: `packages/tools/src/__tests__/project-forms.test.ts`
+**Work in** `packages/common/src/project.ts`, `project-imports.ts`, `project-print.ts` and `project-check.ts`. Test in `packages/tools/src/__tests__/project-print.test.ts` and `project-check.test.ts`.
 
-**Interfaces:**
-- Produces: `call(declaration, args: readonly object[]): API['node']`; `construct(declaration, args: readonly object[] | Readonly<Record<string, object>>): API['node']`
+- [ ] Print the two-class fixture together, apart and together again on the same project. Assert complete text for every output, including the value import and export. Both together prints must be byte-identical. Verify unchanged logical bindings and zero disk writes. Repeat with invalid `outputs` between valid requests.
+- [ ] Check names from one and several modules, first-use order, an unused request, explicit aliases and a type-only import beside a runtime use. Check complete outputs with a license, TypeScript directive, Python docstring, Rust inner attributes and module comments. Preserve the first declaration’s own comment. Extend only compatible import clauses. Never sort or remove existing imports.
+- [ ] Materialize different legal spellings of the same reference in two destinations without mutating the stored reference. Materialize project values through the grammar’s generated builders. Use ordinary concrete syntax for every emitted name, call, import and export. Check all form examples from Task 6. Do not splice source text or expose symbolic sentinels to the engine, native writer or TextRef codec.
+- [ ] Record how each intended site maps into the concrete tree. Reparse and compare the complete concrete structure, including retained opaque forms. Reanalyze the output set together with the required unchanged context in isolated project state. Assert binding correspondence through aliases. A same-spelled but different target, a stolen existing use, a missing parenthesis and a missing declaration must each fail independently.
+- [ ] Share one structural comparison with updates and transforms. In `project-check.ts` compare the intended and reparsed path, form, modifiers, slot presence, values and ordered children. For unprojectable children compare concrete kind and exact text. Return the first mismatching route and both values. Test equal structure at different addresses and a single changed opaque byte. Keep source-interval checks and binding correspondence separate from structural equality. Coordinate with [the structural comparison issue](https://github.com/refactory-lang/sittir/issues/644).
+- [ ] Compare caller-owned roots, live reads, positions, views and project facts before and after success, refusal and throw. Repeat large failed previews and successful previews in both storages. Temporary owners and reads must return to baseline after their disposal scopes close. Check that each placement owns its structure without retaining a draft or adding marks to nodes.
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-print.test.ts packages/tools/src/__tests__/project-check.test.ts packages/tools/src/__tests__/project-forms.test.ts`. Record any grammar lacking the facts or builders needed for a promised form.
 
-- [ ] **Step 1: Write the failing tests:**
-  - `call(bar, [one])` renders `bar(1)` in all three languages
-  - `construct(Foo, [one])` renders `new Foo(1)` in typescript and `Foo(1)` in python; `construct(Foo, { a: one })` renders `Foo { a: 1 }` in rust
-  - with `function bar(a, b = 1, ...rest)`: no argument is refused (`bar takes at least 1 argument, not 0`), one, two and five are taken
-  - an overloaded function takes what one of its signatures takes
-  - rust: an unknown field and a missing one are refused, naming the field and the struct
-  - a name registered by hand is not counted
-  - a type alias given to `construct` is refused: `Alias is not something an instance is made of`
-- [ ] **Step 2: Run them.** Expected: `file.call` is not a function.
-- [ ] **Step 3: Implement.** `call` builds `expression.call { callee, arguments }`. `construct` builds the path in `NameFacts.instance`. The counts are read from the declaration's `parameters`, or `fields`, in its node or its file's parse.
-- [ ] **Step 4: Run, then commit.**
+### Task 9 · Save a checked batch
 
-### Task 7: The imports a file gains
+**Work in** `packages/common/src/project.ts` and the engine writer. Touch `rust/crates/sittir-core/src/file_io.rs` only if required for safe create or recovery. Test in `packages/tools/src/__tests__/project-save.test.ts` using a temporary directory.
 
-**Files:**
-- Create: `packages/common/src/project-imports.ts`
-- Test: `packages/tools/src/__tests__/project-imports.test.ts`
+- [ ] Confirm `print`, `files`, `staged`, `diff` and `save` agree for a given arrangement. New files have no prior text. Test a changed dependency and different `outputs` after preview. An unsuccessful preview never selects older `outputs` for save. Discard drops staged facts and output, restoring the baseline.
+- [ ] Check all destinations and promises before writing. Test an unresolved promise, an occupied new destination and a file created between validation and exclusive creation. Preserve unrelated data and refuse stale baselines. Full disk discovery and source updates remain in Phase 3.
+- [ ] Inject a skip on the first or second write, a throwing interceptor, a failing second write and a failed restoration. Run each interceptor at most once per file in the attempt. A skipped write must leave no partial project. Restore in reverse order, remove only files created by this attempt and report any path that could not be recovered. Keep failures scoped to this transaction.
+- [ ] Save two new TypeScript outputs with mutual type references. Run `tsc --noEmit` in the fixture with the chosen module configuration. Confirm the intended target of each reference, the absence of duplicate imports and a second unchanged diff.
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-save.test.ts`. Verify ordinary engine write and interceptor tests remain unchanged.
 
-**Interfaces:**
-- Produces: `placeImports(root, needed: readonly WrittenName['import'][], used: UsedNames): root`
+### Task 10 · Evidence and adoption
 
-- [ ] **Step 1: Write the failing tests,** each comparing the whole file's text:
-  - two names from one module: one import, in the order they were asked for
-  - names from two modules: two imports, after the file's last import
-  - no import in the file: first, after a header comment, `'use strict'`, a python docstring, and rust's `#![…]` attributes and `//!` comments
-  - every use in a type: `import type { A } from …`; one use as a value: `import { A } from …`
-  - a name asked for and never placed: no import
-  - the file already imports `{ B }` from that module: `{ B, A }`, one statement
-- [ ] **Step 2: Run them.** Expected: they fail with the reference's name undeclared.
-- [ ] **Step 3: Implement** with the vocabulary's import paths (`statement.import`, `declaration.import.specifier`, `declaration.import.namespace`), through `portableBuild`. No text is assembled by hand. Whether a name is used, and in which namespace, is read from the built root's identifiers with that name.
-- [ ] **Step 4: Run, then commit.**
+- [ ] For each supported grammar, compare the annotated fixture sets exactly. In the corpus workflow check every reference within the measured resolver scope and sample 200 declarations per TypeScript, Python and Rust project for cross-output construction. Keep the sample reproducible. Report exclusions, partial server answers, unsupported module contexts, disagreements and no answer separately. Keep the rising floors. Do not claim project-wide module coverage until Phase 3.
+- [ ] Time collection and resolution separately from parse. Compare building the same program inside and outside a project. Measure name and import planning, materialization, rendering, reparse and verification, live register size and temporary storage. Use matched revisions of TextRef for ordinary parse, build and render comparisons. Run local query checks against built packages per the [route measurements](../specs/2026-12-16-textref-rendered-text-design.md#textref-rendering-and-exclusive-tree-ownership).
+- [ ] Prepare the spelling fixtures and hand the tested revision to the [pinned emitter adoption steps](2026-12-22-project-roadmap.md#pinned-emitter). Keep the adoption result open until a pin containing the project API regenerates identical bytes across all eight grammars.
+- [ ] For implementation changes follow the [working standards](../../../.claude/coding-standards.md), including the targeted read and render checks, validation history, full suites, relevant Cargo configurations, both ratchets, regeneration, type and glossary checks. Document the one-root example and both output arrangements as executable tests. Request adversarial review and present verified API rows, costs and oracle results with the implementation.
 
-### Task 8: The check when a file is finished
-
-**Files:**
-- Modify: `packages/common/src/project.ts`, `project-names.ts`
-- Test: `packages/tools/src/__tests__/project-check.test.ts`
-
-- [ ] **Step 1: Write the failing tests:**
-  - a parameter named as an imported name is refused: `wrap.ts: FunctionItem is imported from ./types.js and declared again at 3:15`
-  - the same name in the other namespace is allowed (a type `Item` and a value `Item`)
-  - a reference to a function built in this file and never placed is refused: `wrap.ts refers to helper, which it doesn't declare`
-  - a reference to a function renamed with `$with` before it was placed is refused the same way
-  - a refused file leaves the project as it was: `staged()`, `find` and the next `create` show it
-- [ ] **Step 2: Run them.** Expected: the files are staged.
-- [ ] **Step 3: Implement** over `declared_in(module)`: for each name the file wrote for a reference, no other declaration of that name and namespace at any depth, and the declaration itself present when it is the file's own.
-- [ ] **Step 4: Run, then commit.**
-
-### Task 9: Saving all or none
-
-**Files:**
-- Modify: `packages/common/src/project.ts`, `rust/crates/sittir-core/src/file_io.rs` only if a restore needs it
-- Test: `packages/tools/src/__tests__/project-save.test.ts`
-
-- [ ] **Step 1: Write the failing tests** in a temporary directory:
-  - two files that refer to each other, the second's names registered first: both are written, and `tsc --noEmit` passes over them
-  - a hand-registered name its file doesn't declare: refused at `save`, naming the file and the name, nothing written
-  - a name registered for a module outside the project is not checked
-  - a staged file that now exists on disk with other text: refused, nothing written
-  - the second write fails (its directory is read-only): the first file is removed again, and the error names the second
-  - a file interceptor sees each write once, and one that skips its write leaves the others written
-  - `discard()` drops the staged files and their names
-- [ ] **Step 2: Run them.** Expected: `save` is not implemented.
-- [ ] **Step 3: Implement.** Check every staged file first, then write each through the engine's writer. On a failure, put back what was there before, in reverse order. The text was checked when the file was finished, so `save` parses nothing again.
-- [ ] **Step 4: Run, then commit.**
-
-### Task 10: Proof, costs and a real user
-
-- [ ] **Step 1: Resolve by the language's own server.** Over 200 sampled declarations of each corpus project (typescript, python, rust), register the declaration, build a file that refers to it, and ask the server for the definition: it is that declaration. Report agreed, disagreed and no answer per language, with a floor that only rises, in the corpus workflow.
-- [ ] **Step 2: The paired rows.** Parse, build, render and query don't move. New rows time a file built in a project against the same file built in the engine and rendered. The added time is one parse, the names pass and the import placement; give each its share.
-- [ ] **Step 3: One pinned emitter.** `emitters/pinned/code.ts` drops its hand-built import clauses for a project's, once the pin carries this work. Its generated output is byte for byte the same in all eight grammars. If the pin isn't moved in this pull request, this step is its own, right after the pin moves.
-- [ ] **Step 4: The three-way verification** of the coding standards, `validate:native` at +0 −0, both ratchets, the glossary's entries, and the user-facing docs: a section on projects with the spec's example, run as a test.
-- [ ] **Step 5: Codex's adversarial review, then the pull request,** with the API rows, the costs and the server's numbers.
+**Milestone 2 passes** when the same in-memory program can be checked and saved together or split without changing its logical targets, leaking output choices into the next print, retaining caller trees or leaving partial writes after a recoverable failure. Report any blocked adoption or server checks explicitly. Do not count a blocked case as passing.

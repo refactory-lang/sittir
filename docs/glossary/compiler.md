@@ -7311,7 +7311,7 @@ A node as a compound, or undefined: a shown copy folds only where it and its sou
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
 
-Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. Where the source's slot holds only copies of a kind, each copy held in its place must be one of them or lie within one: the held copy is judged against that copy as a copy is against its source, and two copies already being judged against each other are refused. A slot also admits a kind only as many times as the source's slot does (`covers`): a source that lists two or more words or takes one number admits no lone word. A copy that holds its source's list to one item (`asListOfOne`) folds like any other, unless the list holds only fixed texts, which a slot stores as a count or a set of marks and not as a list. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. The copies that admit just what their source does are decided first (`wholeCopiesOf`): they fold whole, and each counts as its source wherever a slot holds it, itself included. Any other copy reached again while it is being decided holds itself and narrows its source; it counts as its own kind there, so it is refused, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and its rule admits nothing its source's rule doesn't (`copy-narrowing.ts::wideningOf`). The rules are compared and not the slots, because a slot joins what the places and the arms filling it hold, and gives every value the strongest arm's multiplicity. The check never accepts what it can't prove: a narrowing it can't show is refused by name, and a copy it accepted wrongly would be read as its source with no sign of it. Where the source holds only copies of a kind, each copy held in its place must be one of them or lie within one: the held copy is judged against that copy as a copy is against its source, and two copies already being judged against each other are refused. A copy that holds its source's list to one item (`asListOfOne`) folds like any other, unless the list holds only fixed texts, which a slot stores as a count or a set of marks and not as a list. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone, since comparing the rules compares those arms. A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. The copies that admit just what their source does are decided first (`wholeCopiesOf`): they fold whole, and each counts as its source wherever a slot holds it, itself included. Any other copy reached again while it is being decided holds itself and narrows its source; it counts as its own kind there, so it is refused, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
@@ -7339,17 +7339,13 @@ Whether a node's template is exactly the choice of its one content slot's arms: 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::wholeCopiesOf`
 
-The shown copies that fold whole: each has its source's shape exactly, a slot it requires that its source leaves optional included, and each of its slots admits the kinds the source's slot admits, each as many times (`sameKinds`). Only its words may differ, which are the parser's to refuse. Such a copy has no narrowing to write, so it may hold itself.
+The shown copies that fold whole: each has its source's shape exactly, a slot it requires that its source leaves optional included, and neither rule admits anything the other doesn't (`copy-narrowing.ts::wideningOf`, asked both ways). Only its words may differ, which are the parser's to refuse. Such a copy has no narrowing to write, so it may hold itself.
 
 Every shown copy starts in the set, and while it is there it counts as its source wherever a slot holds it. A copy that then differs leaves the set, which may make a copy holding it differ, so the check repeats until none leaves. A copy that holds itself, or two that hold each other, so stay together when none of them admits fewer kinds.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::admittedKinds`
-
-The concrete kinds a slot admits (`node-map.ts::concreteKindsOf`), each with the kinds the slot stores it as and the item counts it may have there (`countOf`). The counts are each arm's own where the slot is a choice's (`AssembledNonterminal::armValues`), since the slot's values all carry the strongest arm's. `wholeOf` names a copy that folds whole as its source, so the two are one kind on either side of a comparison; `foldOf` then names a copy that narrows its source as that source, and the stored kind stays the copy, which is how a slot holding only copies of a kind is told from one holding any of it.
-
 ### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
 
-The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since the slot check compares those arms.
+The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since comparing the two rules (`wideningBetween`) compares those arms.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::asListOfOne`
 
@@ -7375,13 +7371,60 @@ Rewrites the rule of each copy shown under its source's name so that an item its
 
 Each copy some reference shows under its source's name, with that source: the reference names the source (`copyOf`) and is shown as it, or as the display a `merge` folds it into. `shownCopiesOf` asks the same of the assembled nodes, which do not exist yet where this is read.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::covers`
+### `packages/codegen/src/compiler/alias-envelopes.ts::FoldInput`
 
-Whether a set of item counts, read together, includes every count of another: one item, and a list of two or more, together cover a list of any number.
+What `linkFolds` links: the assembled nodes, the normalized rules they were built from, the facts slot values are derived with (`node-map.ts::DeriveCtx`), the kinds each declared fold holds, and the kind ids the parser gives one symbol.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::countOf`
+### `packages/codegen/src/compiler/alias-envelopes.ts::wideningBetween`
 
-How many items a slot value may be: one for a value that is not a list, and otherwise the list's fewest and most. A list that may be empty counts from one, because whether the slot may be left out is compared by the slot's requiredness.
+What a copy's normalized rule admits that its source's doesn't (`copy-narrowing.ts::wideningOf`), or undefined where it admits nothing more. A content slot, which no field names, is named after the source's slot.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::KindOf`
+
+One kind read as another, such as a copy that folds whole read as its source.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::NarrowingCtx`
+
+What comparing a copy's rule with its source's needs to know of the grammar. `derive` and `heldKindOf` give the kind a rule stores, by the derivation the slots use (`node-map.ts::deriveValuesForRule`). `wholeOf` names a copy that folds whole as its source, so the two are one kind on either side. `foldOf` then names a copy that narrows its source as that source, and the stored kind stays the copy, which tells a place holding only copies of a kind from one holding any of it. `heldWithin` says whether a held copy lies within one of the copies the source holds.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::wideningOf`
+
+What a copy's rule admits at one place that its source's rule doesn't, in words, or undefined where every form the copy takes there is one the source takes. The two rules are read side by side:
+
+- A place the copy may leave out must be one its source may leave out.
+- Each arm of the copy (`armsOf`) must fit inside one arm of the source with the same slot (`fits`): it admits only kinds that arm admits, and only as many items as that arm takes, separated alike.
+- A sequence fits a sequence of the same length whose members fit one by one (`memberWidening`). This compares what a field's sequence writes too, which a slot's layout leaves out.
+- Any other pair fits only where the two rules are the same (`dsl/rule-attrs.ts::structuralKey`), such as a repeat of lists.
+
+So one word is no narrowing of a list of two or more words beside one number, though the slot holds both kinds; two lists of one kind each don't admit one list that mixes them; and a slot filled at two places is compared place by place. An arm that fits only two arms of the source taken together is refused, which is safe, since its author can give the copy a name of its own.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::armsOf`
+
+The arms a rule may take at a place, each with its slot, its item count (`countOf`) and the kinds it holds (`heldKindsOf`). A choice that takes one item is its members' arms, a list held to one item included; a repeated choice is one arm, since its items may mix its members. An arm that writes nothing is left out: `wideningOf` compares what may be left out by itself.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::heldKindsOf`
+
+The concrete kinds (`node-map.ts::concreteKindsOf`) an arm's one item may be, each with the kinds it is stored as. Undefined for a sequence, for a choice that lists or sequences inside a member, and for a pattern, none of which a set of kinds describes.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::countOf`
+
+How many items a rule takes: one where it doesn't repeat, and otherwise its fewest and most. A repeat that may be empty counts from one, because `wideningOf` compares what may be left out by itself.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::fits`
+
+Whether one arm of a copy lies inside one arm of its source: the two are written alike, or the copy's takes no fewer and no more items, separates them the same way, and holds only what the source's holds.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::memberWidening`
+
+What the members of a copy's sequence admit that the members in the same positions of its source's don't. Two arms that aren't sequences of one length are said to be written otherwise, since no member stands for another.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::armWidening`
+
+Why an arm of a copy fits no arm of its source, for the refusal: a held copy outside those the source holds, a count no arm holding those kinds takes, kinds that no one arm holds together, or a sequence written otherwise.
+
+### `packages/codegen/src/compiler/copy-narrowing.ts::outsideOf`
+
+The kind stored for one displayed kind that a source's place doesn't hold: the displayed kind itself where the source holds only copies of it, or a copy that lies within none of those.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 

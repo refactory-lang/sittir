@@ -166,7 +166,7 @@ export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterm
 	const held = [...kinds].flatMap((kind) => (kind === undefined ? [] : (storageNodeOf(kind).slots.find((slot) => slot.name === inner.name) ?? [])));
 	const [first, ...others] = held;
 	if (first === undefined || held.length < kinds.size || held.includes(inner)) return inner;
-	return others.length === 0 ? first : first.with({ values: dedupeValues(held.flatMap((slot) => slot.values)), armValues: undefined });
+	return others.length === 0 ? first : first.with({ values: dedupeValues(held.flatMap((slot) => slot.values)) });
 }
 
 export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {

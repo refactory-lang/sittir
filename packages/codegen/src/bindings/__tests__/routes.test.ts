@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
-import { guaranteedBy, writesText } from '../routes.ts';
+import { type ReadEntry, guardedOf, guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
+import { flagSegment } from '../vocabulary.ts';
 import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
@@ -687,6 +688,144 @@ describe('guaranteedBy', () => {
 		expect(pinned.slots.map((slot) => slot.name)).not.toContain('parameters');
 		expect(guaranteedBy(input.model, base).told(parameters)).toBe(false);
 		expect(base.slots.map((slot) => slot.name)).toContain('parameters');
+	});
+
+	it('reads the items after a tested first item through the list, and tells the first by its test', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar('(method) @declaration.function\n((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))')),
+			model
+		};
+		const entries = resolveRoutes(input).readEntries.get('method') ?? [];
+		const receiver = entries.find((entry) => entry.vocab === 'declaration.function.receiver')!;
+		expect(receiver.slots.find((slot) => slot.name === 'parameters')?.path).toEqual([
+			{ owner: 'method', slot: 'parameters' },
+			{ owner: 'mixed_list', slot: 'items', anchor: 'rest' }
+		]);
+		const base = entries.find((entry) => entry.vocab === 'declaration.function')!;
+		expect(base.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path ?? [])).toEqual([[{ owner: 'method', slot: 'parameters' }]]);
+	});
+
+	it.each([
+		['a regex', '(#match? @_self "^self$")'],
+		['a list of texts', '(#any-of? @_self "self" "cls")'],
+		['a negation', '(#not-eq? @_self "this")'],
+		['no test', '']
+	])('refuses the items after a first item told by %s, which gives the build no text to write back', async (_why, predicate) => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar(`((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver ${predicate})`)),
+			model
+		};
+		expect(() => resolveRoutes(input)).toThrow(/method's @declaration\.function\.receiver takes parameters after a first item that no #eq\? gives a text/);
+	});
+
+	const receiverEntries = async (refinement: string) => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar(`(method) @declaration.function\n((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))\n${refinement}`)),
+			model,
+			vocabulary: {
+				...EMPTY_VOCABULARY,
+				kinds: new Map(['', '.private', '.special', '.special.private'].map((suffix) => [`declaration.function.receiver${suffix}`, {} as never])),
+				flags: new Set(['bound']),
+				slots: () => new Map([['parameters', {} as never], ['bound', { optional: true, flag: true }]])
+			}
+		};
+		const claims = input.bindings.claims.map((claim) => {
+			const segment = flagSegment(input.vocabulary, claim.vocab);
+			return segment === undefined ? claim : { ...claim, vocab: segment.parent, flag: segment.flag };
+		});
+		return resolveRoutes({ ...input, bindings: { ...input.bindings, claims } }).readEntries.get('method') ?? [];
+	};
+	const selfTests = (entry: ReadEntry) => guardedOf(entry).claim.predicates.filter((predicate) => predicate.operator === 'eq' && predicate.capture === '_self').length;
+
+	it('gives a refinement that inherits the rest route the test that guards it', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))');
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.private')!;
+		expect(refined.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(selfTests(refined)).toBe(1);
+		expect(refined.claim.predicates.map((predicate) => predicate.operator)).toEqual(['match']);
+	});
+
+	it('gives a refinement that captures the slot itself its own route and no inherited test', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.special (#eq? @name "__new__"))');
+		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
+		expect(own.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path)).toEqual([[{ owner: 'method', slot: 'parameters' }]]);
+		expect(selfTests(own)).toBe(0);
+	});
+
+	it("keeps a refinement's own capture to itself, so a sibling that inherits reads the rest route alone", async () => {
+		const entries = await receiverEntries(
+			[
+				'((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.special (#eq? @name "__len__"))',
+				'((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.special (#eq? @name "__new__"))'
+			].join('\n')
+		);
+		const paths = (vocab: string) => entries.find((entry) => entry.vocab === vocab)!.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path?.at(-1)?.slot);
+		expect(paths('declaration.function.receiver.private')).toEqual(['items']);
+		expect(paths('declaration.function.receiver')).toEqual(['items']);
+		const specials = entries.filter((entry) => entry.vocab === 'declaration.function.receiver.special');
+		expect(specials.map((entry) => [selfTests(entry), entry.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path?.at(-1)?.slot)]).sort()).toEqual([
+			[0, ['parameters']],
+			[1, ['items']]
+		]);
+	});
+
+	it('gives a refinement that captures the rest after its own first item that test alone', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name parameters: (mixed_list . (identifier) @_cls . (_) @parameters)) @declaration.function.receiver.special (#eq? @_cls "cls"))');
+		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
+		expect(own.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(guardedOf(own).claim.predicates.map((predicate) => predicate.capture)).toEqual(['_cls']);
+	});
+
+	it('gives a refinement the test of the nearest claim whose route it inherits, not every ancestor test', async () => {
+		const entries = await receiverEntries(
+			[
+				'((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters)) @declaration.function.receiver.special (#eq? @_cls "cls"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.special.private (#match? @name "^__"))'
+			].join('\n')
+		);
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special.private')!;
+		expect(guardedOf(refined).claim.predicates.flatMap((predicate) => (predicate.operator === 'eq' ? [predicate.capture] : []))).toEqual(['_cls']);
+	});
+
+	it('refuses an item that follows a tested first item and must also be last, which no read test can count', async () => {
+		await expect(receiverEntries('((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters .)) @declaration.function.receiver.special (#eq? @_cls "cls"))')).rejects.toThrow(
+			/follows a tested first item and must also be last/
+		);
+	});
+
+	it("keeps a flag's own capture to the flag, so a refinement under the flag's path reads the rest route and its test", async () => {
+		const entries = await receiverEntries(
+			[
+				'((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.bound (#eq? @name "make"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))'
+			].join('\n')
+		);
+		const flagged = entries.find((entry) => entry.claim.flag === 'bound')!;
+		expect(flagged.slots.find((slot) => slot.name === 'parameters')?.path).toEqual([{ owner: 'method', slot: 'parameters' }]);
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.private')!;
+		expect(refined.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(selfTests(refined)).toBe(1);
+	});
+
+	it('still refuses the items after a tested item that no anchor puts first', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar('((method parameters: (mixed_list (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))')),
+			model
+		};
+		expect(() => resolveRoutes(input)).toThrow(/reaches no slot of its path/);
 	});
 
 	it('keeps the route of a list an entry pins only one item of, since an unanchored pin tells the item and not the whole list', async () => {
