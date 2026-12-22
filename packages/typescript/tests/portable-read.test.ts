@@ -234,7 +234,7 @@ describe('the portable read', () => {
 
 	it('carries the node a parser-inserted token sits in, so its rebuild writes no token the source lacks', () => {
 		for (const [source, rendered] of [
-			["let x: import('a')();", "let x: import('a') ();\n"],
+			["let x: import('a').b();", "let x: import('a').b ();\n"],
 			['export class A { set y() {} }\n', 'export class A {\n  set y() {}\n}\n'],
 			['export class A { set y(a = 1) {} }\n', 'export class A {\n  set y(a = 1) {}\n}\n']
 		] as const) {

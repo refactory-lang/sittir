@@ -164,7 +164,6 @@
 (ambient_declaration "declare" @ambient (_) @element)
 (ambient_declaration_global) @declaration.module.global
 (ambient_declaration_global body: (statement_block statements: (_) @statements))
-(ambient_declaration_module) @declaration.module_property
 (internal_module) @declaration.module
 (internal_module body: (statement_block statements: (_) @statements))
 (module) @declaration.module.external

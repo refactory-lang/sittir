@@ -225,8 +225,9 @@ them once each, in canonical flat order. The former per-arm kinds and their
 
 ```text
 				// ambient_declaration: split the heterogeneous declaration choice
-				// so each arm owns its own literal scaffold (`declare global …`,
-				// `declare module.<name>: <type>;`, or direct declaration).
+				// so each arm owns its own literal scaffold (`declare global …`
+				// or a direct declaration). Flow's `declare module.exports: T`
+				// arm goes: TypeScript's grammar has no such form.
 ```
 
 ### `array_type` (`packages/typescript/grammar.sittir.ts:524`)

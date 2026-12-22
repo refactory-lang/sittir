@@ -3167,7 +3167,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.specifier.name: literal.string is a path the slot's type admits that arm 416's seats don't place, though another arm of clause.import.specifier does"
+    "message": "clause.import.specifier.name: literal.string is a path the slot's type admits that arm 415's seats don't place, though another arm of clause.import.specifier does"
   },
   {
     "scope": "grammar",

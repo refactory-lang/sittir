@@ -2340,10 +2340,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Module.Public.Parent<G>
 				| V.Declaration.Module.Public.Restricted<G>;
 		}
-		interface ModuleProperty<
-			G extends GrammarMap,
-			K extends gate.Under<'declaration.module_property'> = 'declaration.module_property'
-		> extends ambientDeclarations.Declaration.ModuleProperty<G, K> {}
 		interface Parameter<G extends GrammarMap, K extends gate.Under<'declaration.parameter'> = 'declaration.parameter'> {
 			readonly attributes?: gate.In<
 				G,
@@ -3297,7 +3293,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Module.Public.Internal<G>
 			| V.Declaration.Module.Public.Parent<G>
 			| V.Declaration.Module.Public.Restricted<G>
-			| V.Declaration.ModuleProperty<G>
 			| V.Declaration.Parameter<G>
 			| V.Declaration.Parameter.Constant<G>
 			| V.Declaration.Parameter.Identifier<G>
@@ -6890,7 +6885,6 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Module.Public.Restricted<G>
 		>;
-		readonly 'declaration.module_property': gate.In<G, features.AmbientDeclarations, V.Declaration.ModuleProperty<G>>;
 		readonly 'declaration.parameter': V.Declaration.Parameter<G>;
 		readonly 'declaration.parameter.constant': gate.In<
 			G,
@@ -8985,7 +8979,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly reflective: features.OpenModules;
 		};
-		readonly 'declaration.module_property': { readonly ambient: object };
 		readonly 'declaration.parameter': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;

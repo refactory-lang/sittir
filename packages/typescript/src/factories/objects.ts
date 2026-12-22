@@ -8404,18 +8404,10 @@ export function objectImplementsClause$with$types(this: WithMembers, ...args: un
 }
 
 export function buildAmbientDeclaration<
-	V extends Admit<
-		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
-		| T.AmbientDeclarationGlobal
-		| T.AmbientDeclarationModule
-	>
+	V extends Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
 >(value: V & RefuseUndeclared<V>): T.AmbientDeclaration.Bound;
 export function buildAmbientDeclaration(
-	value: Admit<
-		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
-		| T.AmbientDeclarationGlobal
-		| T.AmbientDeclarationModule
-	>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
 ): T.AmbientDeclaration.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -8449,11 +8441,7 @@ function buildAmbientDeclaration$with(node: Held, setter: string, args: readonly
 			return applySetter(
 				args,
 				(
-					value: Admit<
-						| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
-						| T.AmbientDeclarationGlobal
-						| T.AmbientDeclarationModule
-					>
+					value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
 				) => rebuilt(node, handle, () => buildAmbientDeclaration(value))
 			);
 	}
@@ -15994,103 +15982,6 @@ export function objectAmbientDeclarationGlobal$body(this: Held & Readonly<Record
 }
 export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
-}
-
-export function buildAmbientDeclarationModule<
-	NameSlot extends T.AmbientDeclarationModule.Config['name'],
-	TypeSlot extends T.AmbientDeclarationModule.Config['type']
->(
-	config: RefusingConfig<
-		T.AmbientDeclarationModule.Config,
-		{ name: NameSlot; type: TypeSlot },
-		T.AmbientDeclarationModule
-	>,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound;
-export function buildAmbientDeclarationModule(
-	config: T.AmbientDeclarationModule.Config,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound {
-	currentHandle()?.admit?.(TSKindId.AmbientDeclarationModule, [config]);
-	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.AmbientDeclarationModule['_type']>>(config.type);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.AmbientDeclarationModule['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'ambient_declaration_module', { name: _name, type: _type, terminator: _terminator });
-	const node = {
-		$type: TSKindId.AmbientDeclarationModule as const,
-		_name,
-		_type,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		name: objectAmbientDeclarationModule$name,
-		type: objectAmbientDeclarationModule$type,
-		terminator: objectAmbientDeclarationModule$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildAmbientDeclarationModule$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: objectAmbientDeclarationModule$with$name,
-		type: objectAmbientDeclarationModule$with$type,
-		terminator: objectAmbientDeclarationModule$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationModule.Bound;
-}
-
-function buildAmbientDeclarationModule$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.AmbientDeclarationModule.Config;
-	const options = node[OPTIONS] as T.AmbientDeclarationModule.Options;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, name: value }, options))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.AmbientDeclarationModule.Config>['type']>) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, type: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`ambient_declaration_module has no $with.${setter}`);
-}
-export function objectAmbientDeclarationModule$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectAmbientDeclarationModule$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectAmbientDeclarationModule$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return blankArmRead(this._terminator);
-}
-export function objectAmbientDeclarationModule$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectAmbientDeclarationModule$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectAmbientDeclarationModule$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
 }
 
 export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
@@ -25028,7 +24919,6 @@ export type FluentKindMap = {
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
 	mapped_type: T.MappedType.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
-	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
 	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
@@ -25301,7 +25191,6 @@ export const _factoryMap = {
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	ambient_declaration_module: buildAmbientDeclarationModule,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,

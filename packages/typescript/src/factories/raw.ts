@@ -183,7 +183,6 @@ export const buildMappedTypeReadonlyToken = dispatched(() => backend().buildMapp
 export const buildMappedTypeQuestionToken = dispatched(() => backend().buildMappedTypeQuestionToken);
 export const buildMappedType = dispatched(() => backend().buildMappedType);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
-export const buildAmbientDeclarationModule = dispatched(() => backend().buildAmbientDeclarationModule);
 export const buildForBinding = dispatched(() => backend().buildForBinding);
 export const buildObjectTypeContent = dispatched(() => backend().buildObjectTypeContent);
 export const buildCommentLine = dispatched(() => backend().buildCommentLine);
@@ -469,7 +468,6 @@ export const _factoryMap = {
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	ambient_declaration_module: buildAmbientDeclarationModule,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,

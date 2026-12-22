@@ -283,6 +283,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildAbstractClassDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
+	readonly ambientDeclaration$module: Seat<
+		ArgsOf<Builders['buildModule']>,
+		ReturnType<typeof F.buildAmbientDeclaration>
+	>;
 	readonly ambientDeclaration$internalModule: Seat<
 		ArgsOf<Builders['buildInternalModule']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
@@ -315,13 +319,13 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly variable: Overlay.Routes<Builders>['ambientDeclaration$variable'];
 		readonly functionSignature: Overlay.Routes<Builders>['ambientDeclaration$functionSignature'];
 		readonly abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'];
+		readonly module: Overlay.Routes<Builders>['ambientDeclaration$module'];
 		readonly internalModule: Overlay.Routes<Builders>['ambientDeclaration$internalModule'];
 		readonly typeAlias: Overlay.Routes<Builders>['ambientDeclaration$typeAlias'];
 		readonly enum: Overlay.Routes<Builders>['ambientDeclaration$enum'];
 		readonly interface: Overlay.Routes<Builders>['ambientDeclaration$interface'];
 		readonly importAlias: Overlay.Routes<Builders>['ambientDeclaration$importAlias'];
 		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
-		readonly module: Builders['buildAmbientDeclarationModule'];
 	};
 	readonly asserts$typePredicate: Seat<ArgsOf<Builders['buildTypePredicate']>, ReturnType<typeof F.buildAsserts>>;
 	readonly asserts$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildAsserts>>;
@@ -843,6 +847,20 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration$ambient$module: <
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$module']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$module']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$internalModule: <
 		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
@@ -1087,6 +1105,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$variable'];
 			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$functionSignature'];
 			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$abstractClass'];
+			readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$module'];
 			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$internalModule'];
 			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$typeAlias'];
 			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$enum'];
@@ -1758,6 +1777,10 @@ export const ambientDeclaration$abstractClass =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const ambientDeclaration$module =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const ambientDeclaration$internalModule =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -2265,6 +2288,12 @@ export const exportStatementDefaultDeclaration$ambient$functionSignature =
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 export const exportStatementDefaultDeclaration$ambient$abstractClass =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+export const exportStatementDefaultDeclaration$ambient$module =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;

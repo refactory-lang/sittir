@@ -176,7 +176,6 @@ export {
 	coerceToMappedTypeQuestionToken as buildMappedTypeQuestionToken,
 	coerceToMappedType as buildMappedType,
 	coerceToAmbientDeclarationGlobal as buildAmbientDeclarationGlobal,
-	coerceToAmbientDeclarationModule as buildAmbientDeclarationModule,
 	coerceToForBinding as buildForBinding,
 	coerceToObjectTypeContent as buildObjectTypeContent,
 	coerceToCommentLine as buildCommentLine,

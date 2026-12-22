@@ -339,7 +339,6 @@ export const records = {
 		members: { word: 8 }
 	},
 	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
-	AmbientDeclarationModuleNode: { words: 5, name: { word: 2 }, type_: { word: 3 }, terminator: { word: 4 } },
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
 	CommentLineNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },

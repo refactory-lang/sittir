@@ -176,7 +176,6 @@ export {
 	buildMappedTypeQuestionToken,
 	buildMappedType,
 	buildAmbientDeclarationGlobal,
-	buildAmbientDeclarationModule,
 	buildForBinding,
 	buildObjectTypeContent,
 	buildCommentLine,

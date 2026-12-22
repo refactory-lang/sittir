@@ -2001,6 +2001,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.AbstractClassDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('module builds the parent', () => {
+			const node = ir.ambientDeclaration.module({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
+			expect((node as any).content()?.$type).toBe(TSKindId.Module);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 		it('internalModule builds the parent', () => {
 			const node = ir.ambientDeclaration.internalModule({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -2057,14 +2063,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ambientDeclaration.global({ $type: TSKindId.StatementBlock, statements: [] } as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclarationGlobal);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('module builds the ambient_declaration_module form', () => {
-			const node = ir.ambientDeclaration.module({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -3398,25 +3396,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('ambient_declaration_module', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('for_binding', () => {
 		it('factory produces correct type', () => {
 			const node = ir.forBinding({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -4466,6 +4445,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{ name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
 				]
+			});
+			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
+			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('ambient.module builds the parent', () => {
+			const node = ir.exportStatementDefaultDeclaration.ambient.module({
+				content: [{ name: { $type: TSKindId.Identifier, text: 'test' } as never }]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);

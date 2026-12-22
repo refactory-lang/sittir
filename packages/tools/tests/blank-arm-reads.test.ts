@@ -41,7 +41,6 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 		'OrPatternList.leading_vert': 'fn f() { match x { A | B => 1 } }\n'
 	},
 	typescript: {
-		'AmbientDeclarationModule.terminator': 'declare module.x: T x',
 		'ClassBodyMemberMethod.terminator': 'class C { m() {} n() {} }',
 		'ClassDeclaration.terminator': 'class C {} x',
 		'ClassStaticBlock.terminator': 'class C { static {} }',

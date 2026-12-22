@@ -1,4 +1,4 @@
-import type { GrammarMap, Slot } from '../../../map.ts';
+import type { GrammarMap } from '../../../map.ts';
 import type { Flag, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
@@ -19,13 +19,6 @@ export namespace Declaration {
 			// claimed by t
 			readonly $path: K;
 		}
-	}
-	export interface ModuleProperty<G extends GrammarMap, K extends Under<'declaration.module_property'> = 'declaration.module_property'> extends SubKindOf<V.Declaration<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly ambient?: Flag;
-		readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {

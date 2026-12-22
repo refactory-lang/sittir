@@ -74,7 +74,6 @@ export interface SubBuilderRowKind {
 	'abstractMethodSignature.getter': TSKindId.AbstractMethodSignatureGetter;
 	'abstractMethodSignature.plain': TSKindId.AbstractMethodSignaturePlain;
 	'abstractMethodSignature.setter': TSKindId.AbstractMethodSignatureSetter;
-	'ambientDeclaration.module': TSKindId.AmbientDeclarationModule;
 	binaryExpression: TSKindId.BinaryExpressionDefault;
 	'binaryExpression.in': TSKindId.BinaryExpressionIn;
 	'callExpression.call': TSKindId.CallExpressionCall;
@@ -90,7 +89,6 @@ export interface SubBuilderRowKind {
 	'comment.line': TSKindId.CommentLine;
 	'declaration.abstractClass': TSKindId.AbstractClassDeclaration;
 	'declaration.ambient': TSKindId.AmbientDeclaration;
-	'declaration.ambient.module': TSKindId.AmbientDeclarationModule;
 	'declaration.class': TSKindId.ClassDeclaration;
 	'declaration.enum': TSKindId.EnumDeclaration;
 	'declaration.function': TSKindId.FunctionDeclaration;
@@ -159,7 +157,6 @@ export interface SubBuilderRowKind {
 	'statement.debugger': TSKindId.DebuggerStatement;
 	'statement.declaration.abstractClass': TSKindId.AbstractClassDeclaration;
 	'statement.declaration.ambient': TSKindId.AmbientDeclaration;
-	'statement.declaration.ambient.module': TSKindId.AmbientDeclarationModule;
 	'statement.declaration.class': TSKindId.ClassDeclaration;
 	'statement.declaration.enum': TSKindId.EnumDeclaration;
 	'statement.declaration.function': TSKindId.FunctionDeclaration;

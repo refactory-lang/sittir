@@ -12540,82 +12540,6 @@ function wrapAmbientDeclarationGlobal$with(node: Held, setter: string, args: rea
 	throw new Error(`ambient_declaration_global has no $with.${setter}`);
 }
 
-export function wrapAmbientDeclarationModule(
-	data: T.AmbientDeclarationModule,
-	tree: TreeHandle
-): T.AmbientDeclarationModule.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.AmbientDeclarationModule as const,
-		$with: undefined as unknown as object,
-		name: O.objectAmbientDeclarationModule$name,
-		type: O.objectAmbientDeclarationModule$type,
-		terminator: O.objectAmbientDeclarationModule$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapAmbientDeclarationModule$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: O.objectAmbientDeclarationModule$with$name,
-		type: O.objectAmbientDeclarationModule$with$type,
-		terminator: O.objectAmbientDeclarationModule$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationModule.Parsed;
-}
-function wrapAmbientDeclarationModule$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.AmbientDeclarationModule;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.AmbientDeclarationModule['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapAmbientDeclarationModule(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.AmbientDeclarationModule, 'name', v) },
-						tree
-					)
-				)
-			);
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.AmbientDeclarationModule['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapAmbientDeclarationModule(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.AmbientDeclarationModule, 'type', v) },
-						tree
-					)
-				)
-			);
-		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.AmbientDeclarationModule['_terminator']> | null) =>
-				rebuilt(node, handle, () =>
-					wrapAmbientDeclarationModule(
-						{
-							...$edited(data),
-							_terminator: admitSlot(handle, TSKindId.AmbientDeclarationModule, 'terminator', blankArmStored(v))
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`ambient_declaration_module has no $with.${setter}`);
-}
-
 export function wrapForBinding(data: T.ForBinding, tree: TreeHandle): T.ForBinding.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -22727,11 +22651,10 @@ function viewImplementsClause(data: RecordPosition, tree: TreeHandle): T.Impleme
 }
 
 function viewAmbientDeclaration$content(this: RecordHandle) {
-	return viewSlot<
-		| Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration>
-		| T.AmbientDeclarationGlobal
-		| T.AmbientDeclarationModule
-	>(this, 2);
+	return viewSlot<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>(
+		this,
+		2
+	);
 }
 function viewAmbientDeclaration(data: RecordPosition, tree: TreeHandle): T.AmbientDeclaration.Parsed {
 	const node = {
@@ -25964,42 +25887,6 @@ function viewAmbientDeclarationGlobal(data: RecordPosition, tree: TreeHandle): T
 	node.$with = { body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
-}
-
-function viewAmbientDeclarationModule$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewAmbientDeclarationModule$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3);
-}
-function viewAmbientDeclarationModule$terminator(this: RecordHandle) {
-	return blankArmRead(childSlot(this, 4));
-}
-function viewAmbientDeclarationModule(data: RecordPosition, tree: TreeHandle): T.AmbientDeclarationModule.Parsed {
-	const node = {
-		$type: TSKindId.AmbientDeclarationModule as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		name: viewAmbientDeclarationModule$name,
-		type: viewAmbientDeclarationModule$type,
-		terminator: viewAmbientDeclarationModule$terminator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { name: $with$name, type: $with$type, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationModule.Parsed;
 }
 
 function viewForBinding$name(this: RecordHandle) {
@@ -29960,8 +29847,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.MappedType]: (d, t) => wrapMappedType(d as unknown as T.MappedType, t),
 	[TSKindId.AmbientDeclarationGlobal]: (d, t) =>
 		wrapAmbientDeclarationGlobal(d as unknown as T.AmbientDeclarationGlobal, t),
-	[TSKindId.AmbientDeclarationModule]: (d, t) =>
-		wrapAmbientDeclarationModule(d as unknown as T.AmbientDeclarationModule, t),
 	[TSKindId.ForBinding]: (d, t) => wrapForBinding(d as unknown as T.ForBinding, t),
 	[TSKindId.ObjectTypeContent]: (d, t) => wrapObjectTypeContent(d as unknown as T.ObjectTypeContent, t),
 	[TSKindId.CommentLine]: (d, t) => wrapCommentLine(d as unknown as T.CommentLine, t),
@@ -30249,7 +30134,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.MappedTypeQuestionToken]: viewMappedTypeQuestionToken,
 	[TSKindId.MappedType]: viewMappedType,
 	[TSKindId.AmbientDeclarationGlobal]: viewAmbientDeclarationGlobal,
-	[TSKindId.AmbientDeclarationModule]: viewAmbientDeclarationModule,
 	[TSKindId.ForBinding]: viewForBinding,
 	[TSKindId.ObjectTypeContent]: viewObjectTypeContent,
 	[TSKindId.CommentLine]: viewCommentLine,

@@ -1739,10 +1739,6 @@
         {
           "type": "ambient_declaration_global",
           "named": true
-        },
-        {
-          "type": "ambient_declaration_module",
-          "named": true
         }
       ]
     }
@@ -1757,46 +1753,6 @@
         "types": [
           {
             "type": "statement_block",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "ambient_declaration_module",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "terminator": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": ";",
-            "named": false
-          },
-          {
-            "type": "automatic_semicolon",
-            "named": true
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
             "named": true
           }
         ]

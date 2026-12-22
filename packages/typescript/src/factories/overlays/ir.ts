@@ -157,7 +157,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly mappedTypeQuestionToken: Builders['buildMappedTypeQuestionToken'];
 	readonly mappedType: Builders['buildMappedType'];
 	readonly ambientDeclarationGlobal: Builders['buildAmbientDeclarationGlobal'];
-	readonly ambientDeclarationModule: Builders['buildAmbientDeclarationModule'];
 	readonly forBinding: Builders['buildForBinding'];
 	readonly objectTypeContent: Builders['buildObjectTypeContent'];
 	readonly numberHex: Builders['buildNumberHex'];
@@ -478,6 +477,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.ambientDeclaration$functionSignature(F.buildAmbientDeclaration, $at('buildFunctionSignature'));
 	const ambientDeclaration$abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'] =
 		K.ambientDeclaration$abstractClass(F.buildAmbientDeclaration, $at('buildAbstractClassDeclaration'));
+	const ambientDeclaration$module: Overlay.Routes<Builders>['ambientDeclaration$module'] = K.ambientDeclaration$module(
+		F.buildAmbientDeclaration,
+		$at('buildModule')
+	);
 	const ambientDeclaration$internalModule: Overlay.Routes<Builders>['ambientDeclaration$internalModule'] =
 		K.ambientDeclaration$internalModule(F.buildAmbientDeclaration, $at('buildInternalModule'));
 	const ambientDeclaration$typeAlias: Overlay.Routes<Builders>['ambientDeclaration$typeAlias'] =
@@ -503,13 +506,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			variable: ambientDeclaration$variable,
 			functionSignature: ambientDeclaration$functionSignature,
 			abstractClass: ambientDeclaration$abstractClass,
+			module: ambientDeclaration$module,
 			internalModule: ambientDeclaration$internalModule,
 			typeAlias: ambientDeclaration$typeAlias,
 			enum: ambientDeclaration$enum,
 			interface: ambientDeclaration$interface,
 			importAlias: ambientDeclaration$importAlias,
-			global: ambientDeclaration$global,
-			module: $at('buildAmbientDeclarationModule')
+			global: ambientDeclaration$global
 		} as const)
 	);
 	const asserts$typePredicate: Overlay.Routes<Builders>['asserts$typePredicate'] = K.asserts$typePredicate(
@@ -807,6 +810,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildExportStatementDefaultDeclaration'),
 			ambientDeclaration.abstractClass
 		);
+	const exportStatementDefaultDeclaration$ambient$module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$module'] =
+		K.exportStatementDefaultDeclaration$ambient$module(
+			$at('buildExportStatementDefaultDeclaration'),
+			ambientDeclaration.module
+		);
 	const exportStatementDefaultDeclaration$ambient$internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$internalModule'] =
 		K.exportStatementDefaultDeclaration$ambient$internalModule(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -907,6 +915,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						variable: exportStatementDefaultDeclaration$ambient$variable,
 						functionSignature: exportStatementDefaultDeclaration$ambient$functionSignature,
 						abstractClass: exportStatementDefaultDeclaration$ambient$abstractClass,
+						module: exportStatementDefaultDeclaration$ambient$module,
 						internalModule: exportStatementDefaultDeclaration$ambient$internalModule,
 						typeAlias: exportStatementDefaultDeclaration$ambient$typeAlias,
 						enum: exportStatementDefaultDeclaration$ambient$enum,
@@ -1467,7 +1476,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		mappedTypeQuestionToken: $at('buildMappedTypeQuestionToken'),
 		mappedType: $at('buildMappedType'),
 		ambientDeclarationGlobal: $at('buildAmbientDeclarationGlobal'),
-		ambientDeclarationModule: $at('buildAmbientDeclarationModule'),
 		forBinding: $at('buildForBinding'),
 		objectTypeContent: $at('buildObjectTypeContent'),
 		numberHex: $at('buildNumberHex'),

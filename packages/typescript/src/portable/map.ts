@@ -413,7 +413,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -559,7 +558,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1013,7 +1011,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1359,7 +1356,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -1683,7 +1679,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -2007,7 +2002,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -2331,7 +2325,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -4124,7 +4117,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -4378,7 +4370,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -4632,7 +4623,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -4886,7 +4876,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -5942,7 +5931,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -6093,7 +6081,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -6244,7 +6231,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -6395,7 +6381,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -9366,7 +9351,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -9698,7 +9682,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -10030,7 +10013,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -10362,7 +10344,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -12986,7 +12967,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -13318,7 +13298,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -13650,7 +13629,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -13982,7 +13960,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -15868,7 +15845,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -16017,7 +15993,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -16167,7 +16142,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -16313,7 +16287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -16448,84 +16421,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-		};
-		readonly 'declaration.module_property': {
-			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'literal.boolean.false'>
-				| V.Read<TypeScriptMap, 'literal.boolean.true'>
-				| V.Read<TypeScriptMap, 'literal.null'>
-				| V.Read<TypeScriptMap, 'literal.null.undefined'>
-				| V.Read<TypeScriptMap, 'literal.number.float'>
-				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
-				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
-				| V.Read<TypeScriptMap, 'literal.number.integer'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
-				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
-				| V.Read<TypeScriptMap, 'literal.number.negative'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed
-				| T.NumberFloatLeadingPoint.Parsed
-				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -28532,7 +28427,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -29152,7 +29046,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -31391,7 +31284,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -31944,7 +31836,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -32098,7 +31989,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -32349,7 +32239,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -32492,7 +32381,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33101,7 +32989,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33248,7 +33135,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33498,7 +33384,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33762,7 +33647,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -33923,7 +33807,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34417,7 +34300,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -34560,7 +34442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
-				| V.Read<TypeScriptMap, 'declaration.module_property'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.enum'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>
@@ -37919,7 +37800,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'declaration.module': TSKindId.InternalModule;
 			readonly 'declaration.module.external': TSKindId.Module;
 			readonly 'declaration.module.global': TSKindId.AmbientDeclarationGlobal;
-			readonly 'declaration.module_property': TSKindId.AmbientDeclarationModule;
 			readonly 'declaration.parameter':
 				| TSKindId.OptionalParameter
 				| TSKindId.RequiredParameter
@@ -38457,7 +38337,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module': 'ambient';
 		readonly 'declaration.module.external': 'ambient';
 		readonly 'declaration.module.global': 'ambient';
-		readonly 'declaration.module_property': 'ambient';
 		readonly 'declaration.parameter': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.private': 'optional' | 'override' | 'readonly';
 		readonly 'declaration.parameter.protected': 'optional' | 'override' | 'readonly';
@@ -39215,7 +39094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -39343,7 +39221,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -39668,7 +39545,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -39958,7 +39834,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40238,7 +40113,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40518,7 +40392,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -40798,7 +40671,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -42308,7 +42180,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -42537,7 +42408,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -42766,7 +42636,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -42995,7 +42864,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -43947,7 +43815,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -44083,7 +43950,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -44219,7 +44085,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -44355,7 +44220,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -46916,7 +46780,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -47203,7 +47066,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -47490,7 +47352,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -47777,7 +47638,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -49984,7 +49844,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -50271,7 +50130,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -50558,7 +50416,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -50845,7 +50702,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -52449,7 +52305,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -52579,7 +52434,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -52709,7 +52563,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -52838,7 +52691,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -52959,64 +52811,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.switch': 'switch';
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
-			};
-		};
-		readonly 'declaration.module_property': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.null': 'null';
-				readonly 'literal.null.undefined': 'undefined';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.big': 'big';
-				readonly 'literal.number.integer.big.binary': 'big.binary';
-				readonly 'literal.number.integer.big.hex': 'big.hex';
-				readonly 'literal.number.integer.big.octal': 'big.octal';
-				readonly 'literal.number.integer.binary': 'integer.binary';
-				readonly 'literal.number.integer.hex': 'integer.hex';
-				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'primitive.string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
 			};
 		};
 		readonly 'declaration.parameter': {
@@ -63571,7 +63365,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -64108,7 +63901,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66022,7 +65814,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66419,7 +66210,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66550,7 +66340,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66766,7 +66555,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -66893,7 +66681,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -67439,7 +67226,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -67568,7 +67354,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -67792,7 +67577,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -68029,7 +67813,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -68171,7 +67954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -68610,7 +68392,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';
@@ -68737,7 +68518,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
-				readonly 'declaration.module_property': 'module_property';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.interface': 'interface';

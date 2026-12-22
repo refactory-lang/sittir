@@ -193,6 +193,10 @@ const EXPORTED_USING_WITNESSES = [
 const DOUBLED_DECLARE_WITNESSES = [{ text: 'declare declare const x: number;\n', form: ['declare', { symbol: 'ambient_declaration' }], kind: 'ambient_declaration', production: DOUBLED_DECLARE }] as const;
 const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
 const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
+const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
+const FLOW_MODULE_EXPORTS_WITNESSES = [
+	{ text: 'declare module.exports: number;\n', form: ['declare', 'module', '.', { symbol: 'identifier' }, ':', { symbol: 'predefined_type' }, { symbol: '_semicolon' }], kind: 'ambient_declaration', production: FLOW_MODULE_EXPORTS }
+] as const;
 const exportedDefault = (text: string, declared: string) => ({ text, form: ['export', 'default', { symbol: declared }], kind: 'export_statement', production: EXPORTED_DEFAULT_DECLARATION });
 const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
 	exportedDefault('export default const x = 1;\n', 'lexical_declaration'),
@@ -670,8 +674,7 @@ export default grammar(enrich(base), wire({
 		],
 
 		ambient_declaration: {
-			'1/1': variant('global'),
-			'1/2': variant('module')
+			'1/1': variant('global')
 		},
 
 		jsx_namespace_name: { 0: field('namespace'), 2: field('name') },
@@ -987,7 +990,9 @@ export default grammar(enrich(base), wire({
 		_case_clause_declaration: vocabulary(() =>
 			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
 		),
-		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES], ($, original) => edit(original, { '1/0': $._declaration_after_declare })),
+		ambient_declaration: reauthored('accepts-invalid-syntax', [...DOUBLED_DECLARE_WITNESSES, ...DECLARE_USING_WITNESSES, ...FLOW_MODULE_EXPORTS_WITNESSES], ($, original) =>
+			edit(original, { '1/0': $._declaration_after_declare, 1: narrow.except(match('ambient_declaration_arm')) })
+		),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
 		_declaration_after_default: vocabulary(() =>
@@ -1227,18 +1232,6 @@ export default grammar(enrich(base), wire({
 		),
 
 		ambient_declaration_global: vocabulary(($) => seq('global', field('body', $.statement_block))),
-		ambient_declaration_module: vocabulary(($) =>
-			prec.right(
-				seq(
-					'module',
-					'.',
-					field('name', $.identifier),
-					':',
-					field('type', $.type),
-					optional(field('terminator', $._semicolon))
-				)
-			)
-		),
 		object_type: reauthored('alias-shape', ($) =>
 			refine(
 				seq(

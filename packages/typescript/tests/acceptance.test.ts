@@ -93,6 +93,22 @@ describe('using, import and export in a case clause', () => {
 	});
 });
 
+describe('a declaration tsc refuses after declare', () => {
+	it.each([["Flow's declaration of a module's exports", 'declare module.exports: number;\n']])('rejects %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['an ambient module', "declare module 'm' {}\n"],
+		['an ambient global', 'declare global {}\n'],
+		['an assignment to module.exports', 'module.exports = x;\n'],
+		['an ambient constant named exports', 'declare const exports: { foo: string };\n'],
+		['an ambient variable named module', 'declare var module: { exports: number };\n']
+	])('accepts %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});
+
 describe('declarations in a one-statement body', () => {
 	it.each([
 		['const declaration as an if body', 'if (x) const y = 1;\n'],
