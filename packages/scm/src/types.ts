@@ -713,7 +713,7 @@ export interface Predicate {
 	};
 	readonly __inputHints__?: {
 		readonly prefix: KindEnum<'#' | '.', TSKindId.Pound | TSKindId.Dot>;
-		readonly type: KindEnum<'?' | '!', TSKindId.Qmark | TSKindId.Bang>;
+		readonly type: KindEnum<never, TSKindId.Qmark | TSKindId.Bang>;
 		readonly parameters?: readonly (Capture | String | Identifier)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
@@ -748,7 +748,7 @@ export interface ListElementQuantifier {
 		readonly _quantifier: 'quantifier';
 	};
 	readonly __inputHints__?: {
-		readonly quantifier: KindEnum<'*' | '+' | '?', TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>;
+		readonly quantifier: KindEnum<never, TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>;
 	};
 	readonly __slotHints__?: {
 		readonly quantifier: SlotHint<NonNullable<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>>;

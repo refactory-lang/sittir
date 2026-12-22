@@ -862,7 +862,7 @@ export function slotStorageCoercion(
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
 		case 'mixedEnum':
-			if (!textInput) return { helper: 'kindIdStorage', args: '', typed: true };
+			if (!textInput || !storageInfo.spelled) return { helper: 'kindIdStorage', args: '', typed: true };
 			return {
 				helper: storageInfo.kind === 'kindEnum' ? 'coerceKindEnumStorage' : 'coerceMixedEnumStorage',
 				args: `, ${kindEnumTextMapExpr(f, nodeMap, kindEntries)}`,
