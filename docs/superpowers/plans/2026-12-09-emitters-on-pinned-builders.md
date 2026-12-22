@@ -483,7 +483,7 @@ The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 
 **Shape (ruled):** the module's emit input is an ordered item list, written through the types-module emitter.
 - **Tables** (the interned kind lists and site maps, the leaf registry, the wrap tables, the bare-routing tables, the from-map, the slot keys) are structured constant items: a name, a type expression and a value expression. Arrow-function table values stay in a named text field, listed site by site in the none-remains test, unless they come from a few patterns, which become a small union.
-- **Coercers** carry a structured signature (name, type parameters, overload signatures, parameters, return type) and the body as a named text field. A type a shared text helper writes is a `verbatimType` leaf until Task 14 converts the helper; a type that is already plain is structured here. The none-remains test counts the leaves by helper, and the counts only fall.
+- **Coercer functions** stay named text in Task 13. Their signatures come from helpers that return whole declarations, so they move to Task 14 with those helpers.
 - **Fixed helpers** (identical in every grammar) are one named text field on the emitter's side; the helpers that differ per grammar (`_resolveOne` and `_resolveOneLeaf` in two versions, `_resolveScalar`, `_wrapWithChildren`) are in the input.
 - **Imports** are derived from the model, after the change that adds a name to `pruneUnusedImports`' list in `from.ts` is on master; its test (an import is present exactly when the grammar needs it) keeps passing against the derived imports.
 - Task 13 stays token-identical in every grammar.
@@ -502,7 +502,7 @@ The recipe, for:
 
 - **The fixed coercer helpers leave text.** Measure them as shared functions in `@sittir/common` that take each module's tables, against today's module-local functions, on the loose-build rows. If nothing slows down, move them; if something does, the numbers go to sittir-brainstorm.
 
-- **The coercer signature leaves.** The coercer functions' constraints, parameter types and return types that a shared text helper writes are `verbatimType` leaves in the coercer input, counted per helper in the none-remains test. They are part of this work list, next to the element-chain functions and call sites above, and Task 14 is done when the count is zero.
+- **The coercer signatures.** The shared signature helpers (`refusingParam`, `declaredOverload`, `withEmptyOverload`, `seatFunction`) return a structured signature (name, type parameters, overloads, parameters, return type) that every caller prints: 37 calls (`from.ts` 12, `factories.ts` 14, `polymorphs.ts` 5, `shared.ts` 6). Each constraint, parameter type and return type a text helper writes is a `verbatimType` leaf until that helper is converted; a type that is already plain is structured at once. The none-remains test lists the coercer functions as text until they are converted, and counts the leaves by helper; the counts only fall, and Task 14 is done when they reach zero. The shared-function measurement below waits for the structured signatures.
 
 May split into two PRs (objects and records, then raw) if the diff passes review size.
 
