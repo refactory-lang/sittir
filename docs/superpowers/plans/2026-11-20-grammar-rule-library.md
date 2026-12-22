@@ -430,7 +430,7 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   - A claim placed on the word at those holders, `(labeled_statement label: (identifier) @identifier.label)`, is refused (`placed-claim-on-word`), because it would split the word there and mint a display again. A bare `(identifier) @identifier.label` would claim every identifier.
   - `identifier.label` stays a path: rust's `(label) @identifier.label` claims a kind of its own (`'a`).
   - Not checked: whether go composes a feature for `identifier.label` alone. If it does, the feature guard reports it, and the feature leaves go's list in this commit.
-- **Go's 11 predeclared type names are not among these.** 114d0e569 dropped their claims on this branch (the user, 2026-12-03: go/ast reads them as identifiers, since they can be shadowed).
+- **Go's 11 predeclared type names are not among these.** 114d0e569 dropped their claims on this branch (the user, 2026-12-03). The user reversed that on 2026-12-22; the Go and Java conformance plan's G47 claims them.
 
 - [x] **Step 1:** Edit go's and java's `bindings.scm` as the table says.
 - [x] **Step 2:** Run the inventory, `gen` for go and java, then the inventory again, then `regen:all`. Expected:

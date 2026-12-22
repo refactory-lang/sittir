@@ -6,19 +6,30 @@ export interface VerbatimItem {
 	readonly text: string;
 }
 
+export interface TypeParameter {
+	readonly name: string;
+	readonly constraint?: TypeExpression;
+}
+
 export interface TypeAliasItem {
 	readonly kind: 'typeAlias';
 	readonly name: string;
 	readonly exported: boolean;
+	readonly typeParameters?: readonly TypeParameter[];
 	readonly type: TypeExpression;
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface InterfaceItem {
 	readonly kind: 'interface';
 	readonly name: string;
+	readonly exported: boolean;
+	readonly extends?: readonly TypeExpression[];
 	readonly members: readonly PropertySignature[];
+	readonly verbatimMembers?: readonly string[];
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface EnumMemberItem {
@@ -33,11 +44,15 @@ export interface EnumItem {
 	readonly comment?: readonly string[];
 }
 
+export type NamespaceMember = TypeAliasItem | InterfaceItem | NamespaceItem;
+
 export interface NamespaceItem {
 	readonly kind: 'namespace';
 	readonly name: string;
-	readonly members: readonly TypeAliasItem[];
+	readonly exported: boolean;
+	readonly members: readonly NamespaceMember[];
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface LookupTableItem {

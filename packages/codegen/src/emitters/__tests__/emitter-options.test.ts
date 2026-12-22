@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { deriveAddressTables, hintEmitterOf, hintText, optionArmOf, type ArmResolver } from '../options.ts';
+import { deriveAddressTables, hintEmitterOf, hintText, hintType, optionArmOf, optionArmsType, type ArmResolver } from '../options.ts';
+import { literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType } from '../type-expression.ts';
 import type { OptionArm } from '../inputs/consts-options.ts';
 import type { PreferenceArm, SitePreference } from '../../compiler/model/site-preferences.ts';
 import { parseSpacingAddress, siteKey, spacingLabelOf } from '../../dsl/primitives/spacing.ts';
@@ -37,8 +38,9 @@ describe('hintEmitterOf', () => {
 		{ kind: 'newline', member: 'newline' }
 	];
 
+	const whitespaceArms: OptionArm[] = ['tight', 'space', 'newline'].map((member) => ({ form: 'kind', member }));
+
 	it('derives Options from the kinds\' hint namespaces and the label roots; no address tables', () => {
-		const whitespaceType = 'TSKindId.tight | TSKindId.space | TSKindId.newline';
 		const delimiter: SitePreference = {
 			kind: 'formal_parameters',
 			slot: 'elements',
@@ -49,7 +51,7 @@ describe('hintEmitterOf', () => {
 			source: 'delimiter'
 		};
 		const sites = [terminator('return_statement'), spacing('formal_parameters', 'elements', { at: 'separator', token: 'comma', side: 'after' }), delimiter];
-		const aliases = { whitespaceType, layoutType: whitespaceType };
+		const aliases = { whitespace: whitespaceArms, layout: whitespaceArms };
 		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), armType, new Map());
 		const hints = hintEmitterOf(addresses, kindEntries, aliases, new Set(['formal_parameters']));
 		expect(hintText(hints.roots.find((r) => r.name === 'formal_parameters')!.body)).toBe('{ readonly elements?: { readonly delimiter?: Delimiter.Trailing; readonly separator?: { readonly comma?: { readonly after?: WhitespaceKindId } } } }');
@@ -67,12 +69,24 @@ describe('hintEmitterOf', () => {
 	});
 
 	it('types a site that admits indent and dedent by the wider union', () => {
-		const whitespaceType = 'TSKindId.tight | TSKindId.space | TSKindId.newline';
-		const layoutType = `${whitespaceType} | TSKindId.indent | TSKindId.dedent`;
+		const layoutArms: OptionArm[] = [...whitespaceArms, { form: 'kind', member: 'indent' }, { form: 'kind', member: 'dedent' }];
 		const WHITESPACE = ['tight', 'space', 'newline', 'indent', 'dedent'].map((k) => ({ value: k, kind: k }));
 		const edge: SitePreference = { kind: 'block', slot: 'block', address: 'block_before', label: 'block_before', arms: WHITESPACE, defaultArm: 'tight', source: 'spacing', spacing: { at: 'seam', token: 'block', side: 'before' } };
-		const hints = hintEmitterOf(deriveAddressTables([edge], kindEntries, makeSiteKindsNodeMap([edge]), armType, new Map()), kindEntries, { whitespaceType, layoutType }, new Set(['block']));
+		const hints = hintEmitterOf(deriveAddressTables([edge], kindEntries, makeSiteKindsNodeMap([edge]), armType, new Map()), kindEntries, { whitespace: whitespaceArms, layout: layoutArms }, new Set(['block']));
 		expect(hints.roots.map((r) => [r.key, hintText(r.body)])).toEqual([['block', '{ readonly before?: LayoutKindId }']]);
+	});
+});
+
+describe('hintType', () => {
+	it('is an object type of optional members, each an alias, a union of arms or a nested object', () => {
+		const arms: OptionArm[] = [{ form: 'kind', member: 'Comma' }, { form: 'nameless', id: 4 }, { form: 'blank' }, { form: 'delimiter', text: 'Delimiter.Trailing' }];
+		expect(optionArmsType(arms)).toEqual(unionType([qualifiedIdentifier('TSKindId', 'Comma'), literalType(4), literalType(null), qualifiedIdentifier('Delimiter', 'Trailing')]));
+		expect(hintType({ members: [{ key: 'after', hint: { alias: 'LayoutKindId' } }, { key: 'inner', hint: { members: [{ key: 'before', hint: { arms: [arms[0]!] } }] } }] })).toEqual(
+			objectType([
+				{ name: 'after', readonly: true, optional: true, type: typeIdentifier('LayoutKindId') },
+				{ name: 'inner', readonly: true, optional: true, type: objectType([{ name: 'before', readonly: true, optional: true, type: qualifiedIdentifier('TSKindId', 'Comma') }]) }
+			])
+		);
 	});
 });
 

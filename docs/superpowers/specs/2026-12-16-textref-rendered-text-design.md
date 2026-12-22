@@ -12,6 +12,14 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 - Added: callable `$with(callback)`, returning an independent result; `$update(callback)`, returning `void` and committing to the current owner; the bound draft builders as each callback's second argument; draft lists as ordinary arrays.
 - Changed: equality (a copy or repeated placement compares distinct; views of one live site agree); every borrowed view expires after a changed `$update`. A borrowed view also expires on its owner's explicit release, scope close or engine disposal. In arena storage a read through an expired view fails. In object storage reads and equality are unchecked and cost nothing: an expired view keeps reading the data it holds, which the collector keeps alive, and compares as a live view of its site would; an expired arena view equals only itself (the user, 2026-12-21, "Approve the row", then "Drop the check in object storage"). In both storages an expired view cannot commit: `$update` checks the owner token once per call. Positions and snapshots already returned keep their data.
 
+**Rows for routes in arena storage** (the user, 2026-12-22, "Approve rows and cost").
+
+- The native render, query, layout and error entries take the read their nodes came from. Public engine methods keep their signatures.
+- Two views of one node reached by different routes are unequal to a deep comparison such as `toEqual`. `$equals` compares the node and is unchanged.
+- A held `engine.render(data)` whose data names nodes of a released read is refused.
+- Accepted cost in arena storage: a deep read about 4 to 5% slower, a query 4 to 14% slower, and 5.5 to 9.5% more memory on a whole deep read. Measure first-hit queries again when object storage carries routes; if arena is still slower than object on a grammar, the user decides.
+- The paired run times no query (the user, 2026-12-22, "Don't add"). A step that touches queries measures them locally from built packages.
+
 ## Model slot API review
 
 The user's 2026-12-21 choice of option (c) covers `RecordShape.slots: &'static [BodySlot]` and `slot_into`. The user also decided, “Keep ordinary scalar fields on both paths.” The user approved the following changes on 2026-12-21, with the [TextRef plan](../plans/2026-12-18-textref-rendered-text.md#2-resolve-grammar-choices-at-hydration). They preserve the JavaScript node API, `SlotNode` and the query plan format.
