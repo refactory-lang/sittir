@@ -82,7 +82,7 @@ Tasks 6–23 each move one group of modules. Each follows these steps, with the 
   - **A small input:** the rendered text equals the literal text `<name>Text` gives for it.
   - **The empty input** (Review Focus 1): the same check on an input with nothing to say.
 - [ ] **Step 7: Wire it.**
-  - In `packages/codegen/src/generate.ts`, the module's text comes from `(await emitGenerated(grammar, { module: '<key>', file, input })).text`.
+  - In `packages/codegen/src/generate.ts`, the module's text comes from `(await emitGenerated(grammar, { module: '<key>', input })).text`.
   - Delete `<name>Text`, and the string-assertion tests that steps 3 and 6 now cover.
 - [ ] **Step 8: Gate.**
   - `pnpm run type-check:pinned-types` exits 0.
@@ -389,7 +389,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
 - Produces, in `packages/codegen/src/emitters/inputs/index.ts`:
   - `interface EmitInputs { 'src/portable/build.ts': PortableEmitInput<PortableBuildTable> }`. Module keys are paths relative to the grammar package or crate; each later task adds its keys.
   - `type EmitModule = keyof EmitInputs`
-  - `interface EmitRequest<M extends EmitModule = EmitModule> { readonly module: M; readonly file: string; readonly input: EmitInputs[M] }`, where `file` is the repo-relative output path.
+  - `interface EmitRequest<M extends EmitModule = EmitModule> { readonly module: M; readonly input: EmitInputs[M] }`; a request names no output file, so the memo keeps one entry per grammar and module whatever folder a run writes to.
   - `type EmitCode = PortableEmitCode` (with `'emit-pinned-gap'` in place of `'portable-emit-pinned-gap'`)
   - `interface EmitDiagnostic { readonly code: EmitCode; readonly module: EmitModule; readonly message: string; readonly path?: string; readonly slot?: string }`
   - `interface EmitOutput { readonly text?: string; readonly diagnostics: readonly EmitDiagnostic[] }`. `text` is absent when a gap stopped the module.
