@@ -41,7 +41,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '@sittir/model/annotations';
-import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireRegisterMintedRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -967,9 +967,7 @@ function renameEnrichLift(
 	ruleName: string,
 	nodeName: string
 ): RuntimeRule {
-	if (!wireHasAuthoredRule(ruleName)) {
-		wireRegisterSyntheticRule(ruleName, wireIsBaseSupertype(lift.liftName) ? lift.body : withHoistedAnnotation(lift.body));
-	}
+	if (!wireHasAuthoredRule(ruleName)) wireRegisterMintedRule(ruleName, wireIsBaseSupertype(lift.liftName) ? lift.body : withHoistedAnnotation(lift.body));
 	wireRenameLift(lift.liftName, ruleName);
 	if (ruleName === nodeName) return { ...lift.symbol, name: nodeName } as unknown as RuntimeRule;
 	if ((member as { type?: string }).type !== 'ALIAS') return ruleRef(ruleName, nodeName);
@@ -1555,9 +1553,7 @@ export function registerAliasedVariant(
 	const carved = factored ? withEmptyChoices(factored.nonEmpty, factored.erased) : originalMember;
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
-	if (!wireRegisterSyntheticRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)))) {
-		throw new Error(`registerSyntheticRule('${ruleName}'): no active wire() context`);
-	}
+	wireRegisterMintedRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)));
 	const aliasNode = ruleRef(ruleName, nodeName);
 	if (factored) {
 		const optional = (globalThis as { optional?: (c: unknown) => unknown }).optional;

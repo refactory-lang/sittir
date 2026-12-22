@@ -759,7 +759,7 @@ A lift deposited under the patch-chosen name is stamped `annotations.hoisted`
 on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertype`):
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
-the lift once the lift is pruned. An authored body of that name is left as authored.
+the lift once the lift is pruned. An authored body of that name is left as authored. The deposit goes through `wireRegisterMintedRule`, so a second `alias()` that mints the same `ruleName` from a different body is refused as `edit-site-conflict`.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::variantBranchIsUnmaterializable`
@@ -986,6 +986,8 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  * the hidden rule is guaranteed non-empty so tree-sitter accepts it.
  */
 ```
+
+A body it mints is registered through `wireRegisterMintedRule`, so a second `alias()` that mints the same `ruleName` from a different body is refused as `edit-site-conflict`.
 
 The carved core carries the empty choices the carve erases (`factorOutEmptiness`) as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), relative to the member it was carved from, so the empty-choice diagnostic names them under the minted rule though the final rules no longer hold them.
 

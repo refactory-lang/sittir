@@ -2471,6 +2471,26 @@ The config `wire()` takes over a base `B`: tree-sitter's grammar options with th
 
 A patch value that puts its map in path mode: a function, or a placeholder whose form is in `transform/transform.ts::PATH_MODE_PLACEHOLDERS`, the list `applyPatchSet` reads.
 
+### `packages/codegen/src/dsl/wire/wire.ts::wireRegisterMintedRule`
+
+Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It first checks the name against the rules this context has already minted (`WireContext::mintedRules`):
+
+- **A name not yet minted** is stamped with the site minting it (the rule being evaluated and the active entry path) and its body.
+- **A name minted again with an equal body** (`rulesEqual`) is shared: one name over one body is one kind, which is what an alias means.
+- **A name minted again with a different body** throws `edit-site-conflict` (`VerbRefusal`), naming both sites in its message and in `details.sites`. The entry machinery records that as a diagnostic and drops the second entry, so the first rule keeps its body.
+
+Without the check, a second `alias()` of one name would silently replace the first rule's body, so the first site would parse the second site's text.
+
+It is reached from `renameEnrichLift` (an arm enrich lifted) and `registerAliasedVariant` (any other arm). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for variants the check never fires.
+
+### `packages/codegen/src/dsl/wire/wire.ts::MintedRule`
+
+Where a rule a `variant()` or `alias()` entry mints was first minted, and with what body. `kind` is the rule being evaluated, `path` is the entry's path, and `body` is the deposited body. It is the stamp `wireRegisterMintedRule` compares a later mint of the same name against.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::mintedRules`
+
+The rules this context's `variant()` and `alias()` entries minted, each with the `MintedRule` that first minted it. `wireRegisterMintedRule` is its only writer. Its role is `undone`, like `deposits`: when an entry is refused, its stamps roll back with its deposits.
+
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 
 One run address an `options` block declares: its full path, the list's kind, the list slot and the item kind whose run it spaces, `_` for every kind with no run of its own.

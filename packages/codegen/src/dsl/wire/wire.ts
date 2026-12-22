@@ -94,12 +94,19 @@ export interface PatchSite {
 	readonly lifts?: readonly string[];
 }
 
+export interface MintedRule {
+	readonly kind: string;
+	readonly path: string;
+	readonly body: RuntimeRule;
+}
+
 export interface WireContext {
 	readonly deposits: Map<string, RuntimeRule>;
 	readonly ruleBodies: Map<string, { readonly text: string; readonly site: string }>;
 	readonly syntheticInline: Set<string>;
 	readonly keywordMints: Map<string, string>;
 	readonly depositOwners: Map<string, readonly string[]>;
+	readonly mintedRules: Map<string, MintedRule>;
 	readonly inlineRemovals: Set<string>;
 	readonly inlinedRules: Set<string>;
 	readonly liftNames: Map<string, LiftName>;
@@ -179,6 +186,7 @@ export const WIRE_ENTRY_ROLES = {
 	syntheticInline: 'undone',
 	keywordMints: 'undone',
 	depositOwners: 'undone',
+	mintedRules: 'undone',
 	inlineRemovals: 'outside',
 	inlinedRules: 'outside',
 	liftNames: 'undone',
@@ -296,6 +304,21 @@ export function wireMintKeyword(fieldName: string, text: string, body: RuntimeRu
 	context.keywordMints.set(name, fieldName);
 	if (!context.authoredRuleNames.has(name)) context.syntheticInline.add(name);
 	return name;
+}
+
+export function wireRegisterMintedRule(name: string, body: RuntimeRule): void {
+	const context = currentContext;
+	if (context === null) throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
+	const site = { kind: context.currentRuleKind ?? '', path: context.activeEntryPath ?? '' };
+	const earlier = context.mintedRules.get(name);
+	if (earlier !== undefined && !rulesEqual(earlier.body, body)) {
+		throw new VerbRefusal('edit-site-conflict', `'${earlier.kind}' at '${earlier.path}' and '${site.kind}' at '${site.path}' mint '${name}' two ways`, {
+			rule: name,
+			sites: [{ kind: earlier.kind, path: earlier.path }, site]
+		});
+	}
+	if (earlier === undefined) context.mintedRules.set(name, { ...site, body });
+	wireRegisterSyntheticRule(name, body);
 }
 
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {
@@ -951,6 +974,7 @@ export function withWireContext<T>(
 	const ctx: WireContext = {
 		deposits: new Map(),
 		depositOwners: new Map(),
+		mintedRules: new Map(),
 		ruleBodies: new Map(),
 		syntheticInline: new Set(),
 		keywordMints: new Map(),
@@ -1236,6 +1260,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	const context: WireContext = {
 		deposits: new Map(),
 		depositOwners: new Map(),
+		mintedRules: new Map(),
 		ruleBodies: new Map(),
 		syntheticInline: new Set(),
 		keywordMints: new Map(),
