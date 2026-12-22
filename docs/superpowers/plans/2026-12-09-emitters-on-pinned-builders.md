@@ -483,7 +483,7 @@ The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 
 **Shape (ruled):** the module's emit input is an ordered item list, written through the types-module emitter.
 - **Tables** (the interned kind lists and site maps, the leaf registry, the wrap tables, the bare-routing tables, the from-map, the slot keys) are structured constant items: a name, a type expression and a value expression. Arrow-function table values stay in a named text field, listed site by site in the none-remains test, unless they come from a few patterns, which become a small union.
-- **Coercers** carry a structured signature (name, type parameters, overload signatures, parameters, return type) and the body as a named text field.
+- **Coercers** carry a structured signature (name, type parameters, overload signatures, parameters, return type) and the body as a named text field. A type a shared text helper writes is a `verbatimType` leaf until Task 14 converts the helper; a type that is already plain is structured here. The none-remains test counts the leaves by helper, and the counts only fall.
 - **Fixed helpers** (identical in every grammar) are one named text field on the emitter's side; the helpers that differ per grammar (`_resolveOne` and `_resolveOneLeaf` in two versions, `_resolveScalar`, `_wrapWithChildren`) are in the input.
 - **Imports** are derived from the model, after the change that adds a name to `pruneUnusedImports`' list in `from.ts` is on master; its test (an import is present exactly when the grammar needs it) keeps passing against the derived imports.
 - Task 13 stays token-identical in every grammar.
@@ -501,6 +501,8 @@ The recipe, for:
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
 
 - **The fixed coercer helpers leave text.** Measure them as shared functions in `@sittir/common` that take each module's tables, against today's module-local functions, on the loose-build rows. If nothing slows down, move them; if something does, the numbers go to sittir-brainstorm.
+
+- **The coercer signature leaves.** The coercer functions' constraints, parameter types and return types that a shared text helper writes are `verbatimType` leaves in the coercer input, counted per helper in the none-remains test. They are part of this work list, next to the element-chain functions and call sites above, and Task 14 is done when the count is zero.
 
 May split into two PRs (objects and records, then raw) if the diff passes review size.
 
