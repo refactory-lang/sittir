@@ -12985,7 +12985,6 @@ export interface OptionsHintMap {
 	formalParametersElementsReceiver: FormalParametersElementsReceiver.Hints;
 	formalParametersElementsReceiverGroup: FormalParametersElementsReceiverGroup.Hints;
 	qualifiedIdentifier: QualifiedIdentifier.Hints;
-	regexPattern: RegexPattern.Hints;
 	predefinedType: PredefinedType.Hints;
 	metaPropertyNewTarget: MetaPropertyNewTarget.Hints;
 	metaPropertyImportMeta: MetaPropertyImportMeta.Hints;
@@ -15903,15 +15902,6 @@ export namespace QualifiedIdentifier {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace RegexPattern {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly lbrack?: { readonly after?: LayoutKindId };
-			readonly rbrack?: { readonly before?: LayoutKindId };
 		};
 	}
 }

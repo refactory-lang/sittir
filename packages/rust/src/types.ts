@@ -13117,7 +13117,6 @@ export interface OptionsHintMap {
 	unitExpression: UnitExpression.Hints;
 	tokenTreePunctuation: TokenTreePunctuation.Hints;
 	tokenKeywords: TokenKeywords.Hints;
-	charLiteralEmpty: CharLiteralEmpty.Hints;
 }
 
 export namespace SourceFile {
@@ -16196,12 +16195,6 @@ export namespace TokenKeywords {
 			readonly whereKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly whileKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
-	}
-}
-
-export namespace CharLiteralEmpty {
-	export interface Hints {
-		readonly __optionsHint__?: { readonly squote?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId } };
 	}
 }
 

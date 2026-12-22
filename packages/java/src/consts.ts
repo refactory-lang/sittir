@@ -3,7 +3,7 @@ import type { TokenInterior } from '@sittir/common/utils';
 /** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */
 export const TOKEN_INTERIORS = {
 	binary_integer_literal: {
-		regex: '^(?<prefix>0b|0B)(?<content>[01]+)(?<suffix>l|L)?$',
+		regex: '^(?<prefix>0b|0B)(?<content>(?:[01]+)(?:_(?:[01]+))*)(?<suffix>l|L)?$',
 		slots: [
 			{ name: 'prefix', propertyName: 'prefix' },
 			{ name: 'content', propertyName: 'content' },
@@ -19,18 +19,20 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	decimal_floating_point_literal_arm1: {
-		regex: '^(?<content>[0-9]+)\\.(?<content2>(?:[0-9]+)?(?:(?:[eE])(?:(?:-|\\+))?[0-9]+)?(?:(?:[fFdD]))?)$',
+		regex:
+			'^(?<content>(?:[0-9]+)(?:_(?:[0-9]+))*)\\.(?<content2>(?:(?:[0-9]+)(?:_(?:[0-9]+))*)?(?:(?:[eE])(?:(?:-|\\+))?(?:[0-9]+)(?:_(?:[0-9]+))*)?(?:(?:[fFdD]))?)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'content2', propertyName: 'content2' }
 		]
 	},
 	decimal_floating_point_literal_arm2: {
-		regex: '^\\.(?<content>[0-9]+(?:(?:[eE])(?:(?:-|\\+))?[0-9]+)?(?:(?:[fFdD]))?)$',
+		regex:
+			'^\\.(?<content>(?:[0-9]+)(?:_(?:[0-9]+))*(?:(?:[eE])(?:(?:-|\\+))?(?:[0-9]+)(?:_(?:[0-9]+))*)?(?:(?:[fFdD]))?)$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	decimal_floating_point_literal_arm3_arm1: {
-		regex: '^(?<content>0(?:[eE]))(?<suffix>-|\\+)?(?<content2>[0-9]+(?:(?:[fFdD]))?)$',
+		regex: '^(?<content>0(?:[eE]))(?<suffix>-|\\+)?(?<content2>(?:[0-9]+)(?:_(?:[0-9]+))*(?:(?:[fFdD]))?)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'suffix', propertyName: 'suffix' },
@@ -39,7 +41,7 @@ export const TOKEN_INTERIORS = {
 	},
 	decimal_floating_point_literal_arm3_arm2: {
 		regex:
-			'^(?<content>(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?(?:[eE]))(?<suffix>-|\\+)?(?<content2>[0-9]+(?:(?:[fFdD]))?)$',
+			'^(?<content>(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?(?:[eE]))(?<suffix>-|\\+)?(?<content2>(?:[0-9]+)(?:_(?:[0-9]+))*(?:(?:[fFdD]))?)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'suffix', propertyName: 'suffix' },
@@ -72,7 +74,7 @@ export const TOKEN_INTERIORS = {
 	},
 	hex_floating_point_literal_arm2: {
 		regex:
-			'^(?<prefix>0x|0X)(?<content>(?:[A-Fa-f0-9]+)?)\\.(?<content3>[A-Fa-f0-9]+(?:[pP])(?:(?:-|\\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$',
+			'^(?<prefix>0x|0X)(?<content>(?:(?:[A-Fa-f0-9]+)(?:_(?:[A-Fa-f0-9]+))*)?)\\.(?<content3>(?:[A-Fa-f0-9]+)(?:_(?:[A-Fa-f0-9]+))*(?:[pP])(?:(?:-|\\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$',
 		slots: [
 			{ name: 'prefix', propertyName: 'prefix' },
 			{ name: 'content', propertyName: 'content' },
@@ -81,7 +83,7 @@ export const TOKEN_INTERIORS = {
 	},
 	line_comment: { regex: '^//(?<content>(?:[^\\n]*))$', slots: [{ name: 'content', propertyName: 'content' }] },
 	octal_integer_literal: {
-		regex: '^(?<prefix>0o|0O|0)(?<content>[0-7]+)(?<suffix>l|L)?$',
+		regex: '^(?<prefix>0o|0O|0)(?<content>(?:[0-7]+)(?:_(?:[0-7]+))*)(?<suffix>l|L)?$',
 		slots: [
 			{ name: 'prefix', propertyName: 'prefix' },
 			{ name: 'content', propertyName: 'content' },

@@ -3164,7 +3164,10 @@ resolver's answer for the kind, falling back to the right member's
 Boundaries touching a whitespace choice (a separator's, a flank's) and
 flank wrappers are left alone; so are rules some other rule references
 with `inline: true`, since an inlined body prints into the referencing
-kind's node, which holds no field for it. Finishes by validating the
+kind's node, which holds no field for it. A kind the model holds as a
+text leaf (a pattern leaf or a lexed pattern, `isTextLeafKind`) is not walked
+at all: it renders as its own text, so a layout site inside it could not
+change a byte, though the boundaries around the kind do get theirs. Finishes by validating the
 declared defaults over every site of the result. Then every compound kind
 that owns its edges (`ownsKindEdges`) gets its kind edge seams
 (`withKindEdges`), except on a side `tightKindEdgesOf` finds tight; a

@@ -16731,13 +16731,10 @@ export interface OptionsHintMap {
 	recordBaseNames: RecordBaseNames.Hints;
 	recordBasePrimaryConstructor: RecordBasePrimaryConstructor.Hints;
 	usingDirectiveAlias: UsingDirectiveAlias.Hints;
-	attributeTargetSpecifier: AttributeTargetSpecifier.Hints;
 	constructorConstraint: ConstructorConstraint.Hints;
 	breakStatement: BreakStatement.Hints;
 	continueStatement: ContinueStatement.Hints;
-	interpolationFormatClause: InterpolationFormatClause.Hints;
 	refReadonly: RefReadonly.Hints;
-	typeParameterConstraintClass: TypeParameterConstraintClass.Hints;
 }
 
 export namespace CompilationUnit {
@@ -20155,22 +20152,6 @@ export namespace UsingDirectiveAlias {
 	}
 }
 
-export namespace AttributeTargetSpecifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly colon?: { readonly before?: LayoutKindId };
-			readonly eventKeyword?: { readonly after?: LayoutKindId };
-			readonly fieldKeyword?: { readonly after?: LayoutKindId };
-			readonly methodKeyword?: { readonly after?: LayoutKindId };
-			readonly paramKeyword?: { readonly after?: LayoutKindId };
-			readonly propertyKeyword?: { readonly after?: LayoutKindId };
-			readonly returnKeyword?: { readonly after?: LayoutKindId };
-			readonly typeKeyword?: { readonly after?: LayoutKindId };
-			readonly typevarKeyword?: { readonly after?: LayoutKindId };
-		};
-	}
-}
-
 export namespace ConstructorConstraint {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -20199,24 +20180,12 @@ export namespace ContinueStatement {
 	}
 }
 
-export namespace InterpolationFormatClause {
-	export interface Hints {
-		readonly __optionsHint__?: { readonly colon?: { readonly after?: LayoutKindId } };
-	}
-}
-
 export namespace RefReadonly {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly readonlyKeyword?: { readonly before?: LayoutKindId };
 			readonly refKeyword?: { readonly after?: LayoutKindId };
 		};
-	}
-}
-
-export namespace TypeParameterConstraintClass {
-	export interface Hints {
-		readonly __optionsHint__?: { readonly classKeyword?: { readonly after?: LayoutKindId } };
 	}
 }
 
