@@ -45,7 +45,7 @@ flowchart TD
 | --- | --- |
 | Inventory declaration and use sites, probes over `Contract<F>`, test fixtures | Use the [vocabulary names plan](2026-12-03-vocabulary-compiler-names.md) for actual paths. Verify the selected forms against generated bindings. Preserve the later macro `callee` ruling. |
 | Collect and bind concrete input | The shared slot decoder must supply every required node and scalar route. A grammar missing a required route gets a diagnostic. Keep unsupported forms out of the passing count. |
-| Construct symbolic programs | Use the data constructors shared with the draft builders. A project construction can survive ordinary calls. A callback draft expires on exit. Project values never enter the ordinary renderer. |
+| Construct symbolic programs | Use the data constructors shared with the draft builders. A project construction can survive ordinary calls. A callback draft expires on exit. Project values never enter the ordinary renderer. Portable paths such as `project.build.expression.call`, and any comparison with `engine.project(node)`, also need the [portable engine](2026-11-13-portable-generated-builders.md#task-6-the-portable-engine-and-the-removals), which isn't started. |
 | Check generated outputs | Require both import and export facts and builders for the split example. The first vocabulary changes supply imports. The [Go and Java conformance work](2026-12-03-go-java-conformance.md) sits between the two vocabulary changes. The second supplies the remaining export forms. Test a single combined file earlier if possible. |
 | Read directories and exercise individual adapters | Engine reads and batch admission unlock discovery. Start with synthetic module graphs. Verify a language’s reverse paths against the Phase 2 printer before claiming that language’s output support. |
 | Match and compare, then apply private edits | Matching can start after Phase 2. Multi-root write-back uses Phase 3’s private candidates and TextRef’s owner protocol. Run the long-list prerequisite before transforming lists. |
@@ -74,7 +74,7 @@ These tasks run alongside the numbered phase tasks. Each has a single owner in t
 
 ### Fixtures and oracle
 
-Start this work with the first plan’s census. Phase 3 extends these fixtures to modules and Phase 4 reuses them for edits.
+Start this work with the first plan’s census. Phase 3 extends these fixtures to modules and Phase 4 reuses them for edits. The first cases can come before the census if they identify each site by its label and byte interval alone. Add the slot route, list index, role and namespace once the census has settled them, because slot names are still changing.
 
 - [ ] Add `packages/tools/tests/fixtures/project/` with one subdirectory per grammar and case. Pair original sources or construction recipes with an expected result in JSON. Assign stable labels to roots, scopes, declarations, bindings and uses. For each occurrence record the slot route and physical list index where applicable, expected binding or refusal, and the original UTF-8 byte interval when present. Keep expectations independent of generated tables and server output.
 - [ ] In `packages/tools/src/__tests__/project-oracle.test.ts` start with Rust shadowing, a Python closure and a TypeScript overload. Deliberately add a wrong declaration with the same spelling, remove one inverse use and turn an unclassified site into a success. Run `pnpm exec vitest run packages/tools/src/__tests__/project-oracle.test.ts`. Require each mismatch to name the fixture and site.
@@ -122,6 +122,8 @@ The printer must be available in a completed earlier revision before the emitter
 | --- | --- | --- |
 | Public surface and result shapes | Review declaration selection, registration lists, the draft callback and refusal details on one-root and two-module examples. Preserve `engine.project(node)` for projection. | Public API commits for each phase |
 | Output and configuration defaults | Prove the reverse mapping for each supported form. Require explicit `outputs` or configuration when the project cannot choose safely. Decide how repeated disk admission works. | The affected adapter and disk overload |
+| Removing files after a failed save | A rollback removes the files the attempt created ([rule](../specs/2026-12-22-project-context-design.md)). A single failed create [removes nothing by path](2026-11-10-native-file-io-and-format-batch.md), because another process may have replaced the file. Decide which holds for a batch, or how it proves that a file is still its own. | The batch save |
+| Running language servers on the corpora | A server needs a project's configuration and dependencies. The corpus plan [installs and checks out nothing](2026-12-09-corpus-reference-per-grammar.md) that it fetches. Decide whether the oracle job may, and which server versions to pin. | The corpus comparison only. The labeled cases need no server. |
 | Parenthesization of ordinary builds | Transform assignment already wraps looser operands. Decide separately whether a direct builder should do so. | Only a change to ordinary builds |
 
 The user settled two on 2026-12-22: inline and extract refuse a move that could change what runs or what it reads, and renaming `x` to `y` writes `{x}` as `{x: y}` ([rules](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys)).
