@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { deserialize, serialize } from 'node:v8';
 import { generate } from '../../../../generate.ts';
@@ -13,7 +14,7 @@ export type SharedTyped = Omit<PortableTypedOutput, 'reads'>;
 
 const WAIT_MS = SHARED_HOOK_MS - 10_000;
 const POLL_MS = 200;
-const CHILD = new URL('./shared-typed-child.mts', import.meta.url).pathname;
+const CHILD = fileURLToPath(new URL('./shared-typed-child.mts', import.meta.url));
 
 export const generateTyped = async (grammar: string, root: string = tmpdir()): Promise<SharedTyped> => {
 	const generated = await generate({ grammar, outputDir: join(root, `typed-${grammar}`, 'src') });
