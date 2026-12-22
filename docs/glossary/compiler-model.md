@@ -4485,13 +4485,9 @@ and container is made by the reader from the node's grammar symbol.
 
 A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds.
 
-### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeOf`
+### `packages/codegen/src/compiler/model/node-map.ts::displayRefOf`
 
-```text
-The alias envelope an alias-site ref displays as, if any. Slot values and
-supertype members at such a site resolve to the envelope, not the storage
-kind, so types, nodes and factories agree with what the read delivers.
-```
+What a reference an alias shows records of the node it is shown as, or `undefined` when no such node exists and the reference resolves to its storage kind. Slot values and supertype members at such a site resolve to the display, so types, nodes and factories agree with what the read delivers. At an alias envelope the stored id is the alias's (`aliasedToId`). At a fold's display it is the reference's own kind id, the kind under the fold the site holds (`foldedKindOf` reads it back), and a copy's source goes with it (`copyOf`), so a copy shown as a merged kind is still found as that kind's copy.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::resolveSlotAliasPairs`
 
@@ -4984,7 +4980,7 @@ The context of a walk that finds the leftmost node: the normalized rules a symbo
 
 ### `packages/codegen/src/compiler/model/node-map.ts::ListSlotFactsCtx`
 
-The context in which a list slot's facts are read: its separator and that separator's kind id, whether its last element may be elided, and its minimum item count when its rule needs two.
+The context in which a list slot's facts are read: its separator and that separator's kind id, whether its last element may be elided, its minimum item count when its rule needs two, and its maximum when it is a copy's list held to fewer items than its source's.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::slotMinimum`
 
@@ -5489,11 +5485,7 @@ Whether a node is the display of a `merge`: it stands for its folded kinds and i
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
-The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
-
-### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
-
-The storage kind id an alias-site reference records. At a fold's display it is the reference's own kind id, the kind under the fold the site holds (`foldedKindOf` reads it back). Everywhere else it is the alias's id (`aliasedToId`).
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId` (`storedFoldKindOf`), or that kind's source when it is a copy that folds whole (`AssembledNodeBase::foldsWhole`). A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to; a copy that admits just what its source does narrows nothing, so its place holds the source. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateLayout`
 
@@ -6361,11 +6353,11 @@ The ids the read admits a kind's node by: an envelope's display id (`aliasTypeId
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isFoldedCopy`
 
-Whether a node is a copy folded into its own source: split from a kind (`splitFrom`) and stamped `foldedInto` that kind, as `compiler/alias-envelopes.ts::linkCopyFolds` stamps a copy shown under its source's name. Such a copy has no name of its own anywhere in the generated code: its narrowing is written inline at each position (`emitters/types.ts::foldMemberTypeText`), the structure table names it by what it holds (`emitters/factories.ts::narrowingNameOf`), and its kind row is left out of the kind names (`emitters/kind-discriminant.ts::isUncarriedCopyEntry`).
+Whether a node is a copy folded into its own source: stamped `foldedCopyOf`, as `compiler/alias-envelopes.ts::linkCopyFolds` stamps a copy shown under its source's name, or under the display a `merge` gives that source. Such a copy has no name of its own anywhere in the generated code: its narrowing is written inline at each position (`emitters/types.ts::foldMemberTypeText`), the structure table names it by what it holds (`emitters/factories.ts::narrowingNameOf`), and its kind row is left out of the kind names (`emitters/kind-discriminant.ts::isUncarriedCopyEntry`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storageKindOfValue`
 
-The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
+The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`storedFoldKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet), a copy that folds whole included, since its own rule is what the parser runs there; any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 
 
 ### `packages/codegen/src/compiler/model/delimited.ts::RenderTable`
@@ -6712,7 +6704,7 @@ One entry of the kind discriminant enum. `member` names it in `TSKindId` and in 
 
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::isHiddenCopyEntry`
 
-Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. No parse carries its id, so it is one of the rows `isUncarriedCopyEntry` names: its entry is `nameless`, and the lookup rows leave it out. A copy shown under its source's name or another visible name is not hidden: unless it folds into its source, nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
+Whether a kind row names a copy no node carries: a row stamped `copyOf` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. No parse carries its id, so it is one of the rows `isUncarriedCopyEntry` names: its entry is `nameless`, and the lookup rows leave it out. A copy shown under its source's name or another visible name is not hidden: unless it folds into its source, nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
 
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::isUncarriedCopyEntry`
 
@@ -7394,7 +7386,7 @@ The portable mount call a sub-factory makes.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::WrapperChain`
 
-One holder slot's wrapper chain: the holder kind, the slot, the accessor that reads it, the wrappers it passes through by display kind (`wrappers`) and by stored kind (`storage`), and each wrapper's one slot (`slots`). The single stamp every hoisted surface reads: types, getters, `$with` setters, factories, loose `from`, the validators' config reconstruction and the `is` guards.
+One holder slot's wrapper chain: the holder kind, the slot, the accessor that reads it, the wrappers it passes through by display kind (`wrappers`) and by stored kind (`storage`), and each wrapper's one slot (`slots`), as the kind held at that place has it: where a copy is held, the copy's slot, which narrows its source's (`chainHeldBy`). The single stamp every hoisted surface reads: types, getters, `$with` setters, factories, loose `from`, the validators' config reconstruction and the `is` guards.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::wrapperChainOf`
 
@@ -7439,6 +7431,22 @@ The wrapper's slot that `rule` writes: the slot its field names, else the slot i
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isTrailingSeparator`
 
 Whether `rule` is an optional trailing separator: an optional member that writes an option (a slot bound to a preference) whose every value is a fixed punctuation token (`compiler/model/node-map.ts::AssembledPunctuation`). An optional keyword option there (`async`) is no separator: a rebuild through the value would take the option's blank default and drop the keyword, so it stops the chain. The wrapper walk passes over one written right after the wrapper's one slot, as a list's optional trailing separator is passed over: the separator stays on the wrapper, a set through the wrapper keeps it, and a new build's options decide it. Typescript's `setter_parameters` holds its one parameter and an optional trailing comma this way, so the setters read their `SetterParameter` through it. An option anywhere else in the wrapper still stops the chain.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::chainHeldBy`
+
+A wrapper chain as a slot that holds copies reads through it: the same wrappers, each with the slot of the kind the place before it holds (`heldSlotOf`). A copy of a kind reads through its source's accessors, so its reads follow its source's chain and only the slots narrow. A place that holds a copy of a type whose own list is a copy held to one item reads one item there, through the accessor that reads any number elsewhere. A slot that holds no copy gives the chain back with the slots it has.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotOf`
+
+The slot named as `inner` is on the kind `holder` holds (`node-map.ts::foldedKindOf`): `inner` itself where any value holds the whole kind, a copy's own slot where every value holds that copy, and the values of all of them where they hold different copies. A slot's loose input reads the items of the list it holds from here too (`emitters/types.ts::wrapChildrenListHint`).
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
+
+The list a chain ends at and its item slot, where the chain's last slot holds one list kind that is no wrapper itself, or `undefined`. The slot then reads as that list's items.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::readThroughSlots`
+
+The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`). The read is present only when every one of them is required, and at most one of them is a list.
 
 ### `packages/codegen/src/compiler/model/surface.ts::SurfaceFacts`
 
@@ -8398,4 +8406,24 @@ Stamps how a slot derives its bare routes, once. A second stamp throws.
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
 
 The member texts a bare string at this slot reaches a wrapper kind with, each mapped to that kind. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldsWhole`
+
+Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::storedFoldKindOf`
+
+The kind under a fold whose rule the parser runs at a place: the fold's kind whose kind id is the reference's `storageKindId`. `foldedKindOf` reads what the place is narrowed to from it, and `storageKindOfValue` what the place is stored as.
+
+### `packages/codegen/src/compiler/model/node-map.ts::slotMaximum`
+
+The most items a list slot takes, or `undefined` when it takes any number: the counterpart of `slotMinimum`. Only a copy that holds its source's list to one item has one (`compiler/alias-envelopes.ts::asListOfOne`). A slot any of whose values has no maximum has none.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldedCopyOf`
+
+The source of a copy folded into the display that shows its source, stamped by `compiler/alias-envelopes.ts::linkCopyFolds`. It differs from `foldedInto` where a `merge` folds the source: the copy then folds into the merge's display beside its source, and still narrows that source and not the display.
+
+### `packages/codegen/src/compiler/model/node-map.ts::DisplayRef`
+
+The facts `displayRefOf` gives a reference that is shown as a display: the display's name, the kind id stored there, and the source of a copy held at a fold's display.
 

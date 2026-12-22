@@ -74,6 +74,8 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 
 			readonly minimum?: number;
 
+			readonly maximum?: number;
+
 			readonly coOptional?: { readonly required: boolean };
 
 			readonly tokenized?: boolean;

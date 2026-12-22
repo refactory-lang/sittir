@@ -1858,7 +1858,7 @@ test or tool run from any package reads the same tables.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::MergeSlotShape`
 
-One slot as a merge compares it: its name (empty where the caller does not know the final field names yet), whether it is required and whether it holds several values.
+One slot as a merge or a copy's fold compares it: its name (empty where the caller does not know the final field names yet), whether it is required and whether it holds several values. A copy's fold also gives the fewest and the most items a list slot holds (`minimum`, `maximum`), so a copy that holds more than its source's fewest is told from one that may hold fewer. A merge gives neither, since its display takes the widest of its kinds.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::MergeShape`
 
@@ -1866,11 +1866,11 @@ What `mergeDifference` compares of one kind: its slots, then its template's stru
 
 ### `packages/codegen/src/compiler/merge-shape.ts::mergeDifference`
 
-The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then templates by structure: the fixed tokens and slot multiplicities `layoutOf` records. Join stamps are not compared; the fold's one template takes every kind's together (`copyFoldBodies`). Kinds whose templates differ only where a kind's own template specializes by content, a slot holding one fixed token written as its text or a seam gated by the kinds a slot holds, agree, since the fold's one template makes those choices per content; a census test over every grammar holds equal structure to those two differences. The bindings derivation calls it with unnamed slots and the record's template layouts with their slot names erased, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots and template layouts.
+The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness, arity and, where the caller gives them, the fewest and most items of a list, then templates by structure: the fixed tokens and slot multiplicities `layoutOf` records. Join stamps are not compared; the fold's one template takes every kind's together (`copyFoldBodies`). Kinds whose templates differ only where a kind's own template specializes by content, a slot holding one fixed token written as its text or a seam gated by the kinds a slot holds, agree, since the fold's one template makes those choices per content; a census test over every grammar holds equal structure to those two differences. The bindings derivation calls it with unnamed slots and the record's template layouts with their slot names erased, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots and template layouts.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::layoutOf`
 
-A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type, its members or content (else its own value or name) and its multiplicity. A separator is laid out under its own key, beside the rule that holds it, so a separated list's element keeps its kind name and multiplicity: go's `var_spec_list` and `const_declaration_arm`, the same `( … )` list over different specs, have different structures. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
+A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type, its members or content (else its own value or name) and its multiplicity. A separator is laid out under its own key, beside the rule that holds it, so a separated list's element keeps its kind name and multiplicity: go's `var_spec_list` and `const_declaration_arm`, the same `( … )` list over different specs, have different structures. How the separator stands at the list's edges (`trailing`, `leading`, `terminated`) is laid out beside it, since it decides what a lone item is written with. A choice whose arms each write the same slot and nothing else is laid out as that slot (`oneSlotOf`). It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::withoutSlotNames`
 
@@ -1878,7 +1878,15 @@ A template layout with every slot's name erased, its multiplicity and the fixed 
 
 ### `packages/codegen/src/compiler/merge-shape.ts::asSourceHolds`
 
-A copy's merge shape read as its source holds it. A slot the copy requires and the source holds optional narrows the source, since requiring it keeps fewer forms, so it is read with the source's requiredness and with the source's slot multiplicity in the template (`layoutOf`). `alias-envelopes.ts::decideCopyFolds` compares that shape with the source's by `mergeDifference`, so a copy that differs only in what it requires folds. A copy that leaves a slot optional where its source requires it, or differs in arity or template, still differs.
+A copy's merge shape read as its source holds it. A slot the copy requires and the source holds optional narrows the source, since requiring it keeps fewer forms, so it is read with the source's requiredness and with the source's slot multiplicity in the template (`layoutOf`). A list the copy holds to fewer items narrows it too, so the copy's most items is left out and its fewest is read as the source's where the source takes fewer. `alias-envelopes.ts::decideCopyFolds` compares that shape with the source's by `mergeDifference`, so a copy that differs only in what it requires or in how many items it holds folds. A copy that leaves a slot optional where its source requires it, may hold fewer items than its source's fewest, or differs in arity or template, still differs.
+
+### `packages/codegen/src/compiler/merge-shape.ts::isSlotLayout`
+
+Whether a layout (`layoutOf`) is one slot and nothing else: a field, or a choice whose arms all write the same one.
+
+### `packages/codegen/src/compiler/merge-shape.ts::oneSlotOf`
+
+The one slot a choice writes when each of its arms is that slot alone, or `undefined` when an arm writes anything else. A choice of a list of two or more bounds and one lone bound, all in `item`, is such a slot. It is a list when any arm is one, and may be empty when any arm may; arms that are lists must be separated alike, or the choice stays a choice.
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
@@ -7295,7 +7303,7 @@ Each node reference a node holds, over every node but an alias, whose slots are 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
 
-The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot's values or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias. A hidden envelope has no node of its own, so no reference shows its copy: its holder splices the envelope's arms into a slot that names it (`inlinedFrom`). A copy a slot names so, split from its source, is shown as that source when both are envelopes.
+The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot's values or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy (`storedKindsOf`) names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, or, where a `merge` folds the source, shows the merge's display. The source is the kind the copy, or the copy it was made from, was first split from, so a copy of a copy is found too. The copy is visible and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias. A hidden envelope has no node of its own, so no reference shows its copy: its holder splices the envelope's arms into a slot that names it (`inlinedFrom`). A copy a slot names so, split from its source, is shown as that source when both are envelopes.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::compoundOf`
 
@@ -7303,11 +7311,11 @@ A node as a compound, or undefined: a shown copy folds only where it and its sou
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
 
-Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. A copy reached again while it is being decided holds itself; it counts as its own kind there too, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. A copy that holds its source's list to one item (`asListOfOne`) folds like any other, unless the list holds only fixed texts, which a slot stores as a count or a set of marks and not as a list. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. The copies that admit just what their source does are decided first (`wholeCopiesOf`): they fold whole, and each counts as its source wherever a slot holds it, itself included. Any other copy reached again while it is being decided holds itself and narrows its source; it counts as its own kind there, so it is refused, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
-Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), it loses the IR key `assemble.ts::resolveIrKeys` gave it, since it is read as its source wherever it is held, and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
+Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped with its source (`AssembledNodeBase::foldedCopyOf`) and with the display it folds into (`foldedInto`), it is not user-facing, and it loses the IR key `assemble.ts::resolveIrKeys` gave it, since it is read as its source wherever it is held. The display is the source itself, whose `foldedKinds` are then the source followed by its copies, so the source is both the fold's display and one of its kinds. Where a `merge` folds the source, the display is the merge's and the copy joins the merge's kinds. Each reference to the copy then names the display and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy, unless it folds whole (`AssembledNodeBase::foldsWhole`, stamped here from its decision) and its place holds the source, and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
 
@@ -7328,6 +7336,44 @@ The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the rea
 ### `packages/codegen/src/compiler/alias-envelopes.ts::choosesContentArms`
 
 Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::wholeCopiesOf`
+
+The shown copies that fold whole: each has its source's shape exactly, a slot it requires that its source leaves optional included, and each of its slots admits the kinds the source's slot admits (`sameKinds`). Only its words may differ, which are the parser's to refuse. Such a copy has no narrowing to write, so it may hold itself.
+
+Every shown copy starts in the set, and while it is there it counts as its source wherever a slot holds it. A copy that then differs leaves the set, which may make a copy holding it differ, so the check repeats until none leaves. A copy that holds itself, or two that hold each other, so stay together when none of them admits fewer kinds.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::admittedKinds`
+
+The concrete kinds a slot admits (`node-map.ts::concreteKindsOf`), each with the kinds the slot stores it as. `wholeOf` names a copy that folds whole as its source, so the two are one kind on either side of a comparison; `foldOf` then names a copy that narrows its source as that source, and the stored kind stays the copy, which is how a slot holding only copies of a kind is told from one holding any of it.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
+
+The shapes a copy and its source are compared by: each slot as `shapeOf` gives it, with the fewest and most items it holds (`node-map.ts::slotMinimum`, `slotMaximum`), and each template, left out where both are exactly the choice of their content slot's arms (`choosesContentArms`), since the slot check compares those arms.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::asListOfOne`
+
+A copy's rule with each single value its source holds in a list held as a list of at most one item (`maximum: 1`), separated as the source's list is. The two rules are walked side by side, and a value is taken as the source's list only where both write the same field in the same place, so the copy's one item reads `[A]`, as its source's items read `[A, B]`, and never as a bare `A`. The list's separator is taken without its edges: a source whose lone item is written with its separator, or may be, then differs from the copy in layout (`merge-shape.ts::layoutOf`), and the copy is refused. A copy that writes the field twice (`mostOfField`) is left as it is and refused by arity, since each list would claim to be the only one.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::listWrittenBy`
+
+The list a rule writes: the rule itself when it repeats, or the repeated arm of a choice that writes one slot whichever arm it takes (`merge-shape.ts::isSlotLayout`). `undefined` for any other rule.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::mostOfField`
+
+How many times one form of a rule can write a field: the sum over a sequence and the most over a choice.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::storedKindsOf`
+
+The kind each reference stores, asked before any copy is folded. It is the kind the reference names, except at a `merge`'s display, where the reference names the display and its `storageKindId` says which of the display's kinds, or which copy of one, the parser runs there.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::holdListsOfShownCopies`
+
+Rewrites the rule of each copy shown under its source's name so that an item its source holds in a list stays in a list, of one item (`asListOfOne`). It runs over the normalized rules, before they are simplified, so the copy's slot, its template and its storage all read the list from one place. A copy that is a kind of its own keeps its single value: no reference shows it as its source (`sourcesOfShownCopies`).
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::sourcesOfShownCopies`
+
+Each copy some reference shows under its source's name, with that source: the reference names the source (`copyOf`) and is shown as it, or as the display a `merge` folds it into. `shownCopiesOf` asks the same of the assembled nodes, which do not exist yet where this is read.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 
@@ -7402,6 +7448,10 @@ The literal that takes the place of the rules in `replaced`: wrapped in an immed
 ### `packages/codegen/src/compiler/link.ts::isAliasRow`
 
 The one test between an alias row and a stamped union member: only an alias row carries a `parseName`. A stamped member has a `parseId` (the public symbol it is folded onto) and no `parseName`. A reader that treats `parseId` as a storage id asks this: a member's storage is its own `id`, an alias row's is `parseId ?? id`. The ALIAS-rule site of the literal canonicalization is not such a reader, since an alias node's `kindId` is the alias's own shown id and its storage is the content symbol's.
+
+### `packages/codegen/src/compiler/link.ts::refuseCopiesOfBareRepeats`
+
+Stops generation on a copy shown under the name its source is shown under, where the source is a hidden rule that is one `repeat1` and nothing else. Tree-sitter reuses such a rule as its own repeat helper, so it has no symbol to carry the shown name: the parser gives that name to the copy, or to neither, and there is no source kind for the copy to fold into (`alias-envelopes.ts::linkCopyFolds`). It reads the aliases before `collapseRenamedRules` renames any rule, since the rename would give the source's name to the copy. The failure is `shown-copy-not-narrowing`, with the same fix as a copy the fold refuses: a visible name of its own.
 
 ### `packages/codegen/src/compiler/rule-catalog.ts::reownedRuleId`
 
@@ -7509,7 +7559,10 @@ The variants of `parentKind` in `rule`, in tree-walk order and listed once each.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::ownedVariants`
 
-`{variant kind -> owner}` for each variant kind whose owner is the only rule that references it, once, from the rule references. A kind several rules reference is shared and has no owner.
+`{variant kind -> owner}` for each variant kind that is a form of one owner.
+
+- A kind an authored label names (`definedBy: 'override'`) was minted for that label: `variant()` and enrich's token forms make a kind of the owner's own, and never label a kind the grammar already declares. The label is the fact, so the owner stays however many other rules name the kind. A kind two owners mint alike has no owner.
+- A kind only enrich's automatic labels name may be any kind the grammar declares, so it is a form of its owner only when that owner is the one rule that references it, once. A kind several rules reference is shared and has no owner.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::provenanceStamped`
 

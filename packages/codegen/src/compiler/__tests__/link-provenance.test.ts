@@ -45,8 +45,8 @@ describe('link carries each kind\'s provenance', () => {
 		expect(linked.provenance).toEqual({ renamedFrom: { binding: 'let_item' }, splitFrom: { method: 'function' } });
 	});
 
-	it('names a variant its owner only when the owner\'s arm is the variant\'s one reference', () => {
-		const arm = (name: string, variant: string): Rule<'evaluate'> => ({ type: SYMBOL, name, annotations: { variant, variantOf: 'pointer' } }) as Rule<'evaluate'>;
+	it('names an automatically labelled variant its owner only when the owner\'s arm is the variant\'s one reference', () => {
+		const arm = (name: string, variant: string): Rule<'evaluate'> => ({ type: SYMBOL, name, annotations: { variant, variantOf: 'pointer', definedBy: 'enrich' } }) as Rule<'evaluate'>;
 		const rules: Record<string, Rule<'evaluate'>> = {
 			root: { type: SEQ, members: [{ type: SYMBOL, name: 'pointer' }, { type: SYMBOL, name: 'mutable' }] },
 			pointer: { type: CHOICE, members: [arm('pointer_const', 'const'), arm('mutable', 'mutable')] },

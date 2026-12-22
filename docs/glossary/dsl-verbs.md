@@ -444,11 +444,11 @@ A queued `merge`: the display `name` and its `kinds`.
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerges`
 
-Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic.
+Applies each queued merge, a refusal of one leaving the grammar as it was and filing its diagnostic. `splitFrom` maps each copy to its source over the layers below and this one, so a copy the grammar layer declared follows its source when the bindings layer merges it.
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerge`
 
-Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
+Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is, unless the alias shows a copy as the listed kind it was split from (`splitFrom`), which then shows the display as its source does. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry`
 

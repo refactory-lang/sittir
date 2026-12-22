@@ -72,8 +72,7 @@ import {
 	AssembledLexedPattern,
 	isLexedRule,
 	branchClassFor,
-	aliasEnvelopeOf,
-	aliasEnvelopeStorageIdOf,
+	displayRefOf,
 	compoundModelTypeFor,
 	type ClassifyCompoundCtx,
 	type CompoundModelTypeCtx,
@@ -474,10 +473,10 @@ function resolveSupertypeSubtypes(
 ): SubtypeRef[] {
 	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
-		const display = aliasEnvelopeOf(s, compoundCtx);
+		const display = displayRefOf(s, compoundCtx);
 		const armFacts = armOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
 		return display !== undefined
-			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts }
+			? { ...display, ...armFacts }
 			: { name: s.name, storageKindId: s.kindId, ...parseFactsOf(s), ...relaxedFactsOf(s), ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
@@ -602,11 +601,11 @@ function resolveHiddenSubtypes(
 			const nestedParseNames = subtypeParseNamesOf(rule);
 			const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 			for (const subRef of rule.subtypes) {
-				const display = aliasEnvelopeOf(subRef, compoundCtx);
+				const display = displayRefOf(subRef, compoundCtx);
 				if (display !== undefined) {
-					if (!seen.has(display)) {
-						seen.add(display);
-						out.push({ name: display, storageKindId: aliasEnvelopeStorageIdOf(subRef, compoundCtx) });
+					if (!seen.has(display.name)) {
+						seen.add(display.name);
+						out.push(display);
 					}
 					continue;
 				}
