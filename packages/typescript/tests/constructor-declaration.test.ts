@@ -17,7 +17,7 @@ describe('a constructor declaration', () => {
 		const member = memberOf(`class A { ${text} }`);
 		expect(member.$type).toBe(ts.kinds.ConstructorDeclaration);
 		expect(member.$render().toString()).toBe(text);
-		const scoped = ts.build.constructorDeclaration({ accessibilityModifier: 'private', parameters: ts.build.formalParameters({}), body: ts.build.statementBlock({}) });
+		const scoped = ts.build.constructorDeclaration({ accessibilityModifier: typescript.kinds.PrivateKeyword, parameters: ts.build.formalParameters({}), body: ts.build.statementBlock({}) });
 		expect(scoped.$render().toString()).toBe('private constructor() {}');
 	});
 

@@ -178,7 +178,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.tokenBindingPattern({
 				name: { $type: TSKindId.Metavariable, name: 'test' } as never,
-				fragment: 'block'
+				fragment: TSKindId.BlockKeyword
 			});
 			expect(node.$type).toBe(TSKindId.TokenBindingPattern);
 			expectBuiltNode(node);
@@ -186,7 +186,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.tokenBindingPattern({
 				name: { $type: TSKindId.Metavariable, name: 'test' } as never,
-				fragment: 'block'
+				fragment: TSKindId.BlockKeyword
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

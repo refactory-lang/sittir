@@ -688,6 +688,10 @@ A builder's storage for a list slot: a new array of the input's items, each stor
 
 A strict builder's storage for one kind-enum or mixed value: absent stays absent and a kind id stays itself (a list slot maps its items through it with `listStorage`). It reads no text: a string passes through unchanged and the slot's refusal (`rejectBareText`, naming a kind id or the built node the slot holds) rejects it. The loose coercers keep `coerceKindEnumStorage` and `coerceMixedEnumStorage`, whose tables map text.
 
+### `packages/common/src/runtime.ts::memberStorage`
+
+A loose builder's storage for a slot that holds only enum members: `kindIdStorage`, after refusing a string. The refusal names the slot (`where`, the owner and property) and quotes the spelling, so a caller who wrote `fragment: 'expr'` is told the member is given by its kind id; the check runs before any build, so the object and arena storages refuse alike. A list slot maps its items through it with `listStorage`.
+
 ### `packages/common/src/utils.ts::storedElements`
 
 The elements a list stores: its array, or the one element it holds, or none. The reader stores a lone element as a single node, which counts as one.

@@ -186,7 +186,8 @@ export const _slotRe_buildEscapeSequenceNamed_content = /^(?:(?:N\{[^}]+\}))$/u;
 export const _slotRe_buildStringStart_prefix =
 	/^(?:rb|rB|Rb|RB|br|bR|Br|BR|rf|rF|Rf|RF|fr|fR|Fr|FR|rt|rT|Rt|RT|tr|tR|Tr|TR|ur|uR|Ur|UR|r|R|b|B|f|F|t|T|u|U)$/u;
 export const _slotRe_buildStringStart_quote = /^(?:"""|'''|"|'|`)$/u;
-export const _slotRe_buildStringEnd_content = /^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}])*))$/u;
+export const _slotRe_buildStringEnd_content =
+	/^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]\r?\n?)*))$/u;
 export const _slotRe_buildStringEnd_quote = _slotRe_buildStringStart_quote;
 
 export function buildModule(): T.EmptyModule;
