@@ -487,6 +487,7 @@ The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 - **Fixed helpers** (identical in every grammar) are one named text field on the emitter's side; the helpers that differ per grammar (`_resolveOne` and `_resolveOneLeaf` in two versions, `_resolveScalar`, `_wrapWithChildren`) are in the input.
 - **Imports** are derived from the model, after the change that adds a name to `pruneUnusedImports`' list in `from.ts` is on master; its test (an import is present exactly when the grammar needs it) keeps passing against the derived imports.
 - Task 13 stays token-identical in every grammar.
+- **Unverified at `c9dab5067`** (the render-module hash of a native build older than the merged sources): `nested-option-routes.test.ts` (object and arena storage), `factory-ergonomics.test.ts` (the `?? F.block()` fallback), `claim-outside-base-read.test.ts` (typescript require form, go address-of form). Rerun these by name on the first native build.
 
 ### Task 14: The factory modules
 
