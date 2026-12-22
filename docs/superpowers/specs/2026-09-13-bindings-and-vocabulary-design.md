@@ -380,6 +380,7 @@ The segment a bare binding declares is a fact of its holder's path, which the re
 | export namespace | `declaration.export.namespace` | `name` | `name`, among the module's exports | the source module |
 
 A statement that is itself one binding is a declaration by the same rule:
+- `declaration.import` is itself a kind, which each form refines, so `is.declaration.import` holds for every binding an import declares (the user, 2026-12-22). A wildcard declares no name, so it stays outside, at `clause.import.wildcard`. `declaration.export` becomes one the same way when the exports move. Each form's bound name keeps its `import` or `export` (`specifier_import_declaration`), approved with it;
 - `declaration.import.package` is rust's `extern crate` (an item in rustc; `crate` is rust's synonym of `package`), with `{module, name?}`;
 - `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`.
 
