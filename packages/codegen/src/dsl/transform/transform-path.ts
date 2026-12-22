@@ -226,25 +226,39 @@ function descendThroughGroupLiftSymbol(
 	return editGroupLift(rule, (body) => ({ rule: applyPath(body, segments, patch, enclosing), matched: true })).rule;
 }
 
-function editGroupLift(rule: RuntimeRule, edit: (body: RuntimeRule) => WalkResult): WalkResult {
-	const name = liftReferenceName(rule);
-	if (!name) {
-		throw new ApplyPathSkip('applyPath: enrich group-lift symbol has no name to resolve its body');
-	}
-	if (wireIsInsideCopy()) return editedLiftCopy(rule, name, edit);
-	const body = wireGetLiftBody(name);
-	if (body === undefined) throw liftBodyMissing(name);
-	const edited = wireWithLiftScope(name, () => edit(body));
-	if (edited.matched) wireSetLiftBody(name, edited.rule);
-	return { rule, matched: edited.matched };
+export interface GroupLift {
+	readonly name: string;
+	readonly scope: string;
+	readonly body: RuntimeRule | undefined;
+	readonly copy: WireCopyRequest | undefined;
 }
 
-function editedLiftCopy(rule: RuntimeRule, name: string, edit: (body: RuntimeRule) => WalkResult): WalkResult {
+export function groupLiftOf(rule: RuntimeRule, name: string | undefined = liftReferenceName(rule)): GroupLift | undefined {
+	if (!name) return undefined;
+	if (!wireIsInsideCopy()) return { name, scope: name, body: wireGetLiftBody(name), copy: undefined };
 	const reached = reachedRule(name);
-	const body = wireCopyBody(reached.request);
-	if (body === undefined) throw liftBodyMissing(name);
-	const edited = wireWithLiftScope(reached.kind, () => edit(body));
-	return edited.matched ? { rule: asLiftReference(rule, enteredCopy(rule, reached.request, () => edited.rule)), matched: true } : { rule, matched: false };
+	return { name, scope: reached.kind, body: wireCopyBody(reached.request), copy: reached.request };
+}
+
+export function readGroupLift(rule: RuntimeRule, read: (body: RuntimeRule) => void): boolean {
+	const lift = groupLiftOf(rule);
+	const body = lift?.body;
+	if (lift === undefined || body === undefined) return false;
+	wireWithLiftScope(lift.scope, () => read(body));
+	return true;
+}
+
+export function editGroupLift(rule: RuntimeRule, edit: (body: RuntimeRule) => WalkResult): WalkResult {
+	const lift = groupLiftOf(rule);
+	if (lift === undefined) throw new ApplyPathSkip('applyPath: enrich group-lift symbol has no name to resolve its body');
+	const body = lift.body;
+	if (body === undefined) throw liftBodyMissing(lift.name);
+	const edited = wireWithLiftScope(lift.scope, () => edit(body));
+	if (!edited.matched) return { rule, matched: false };
+	const copy = lift.copy;
+	if (copy !== undefined) return { rule: asLiftReference(rule, enteredCopy(rule, copy, () => edited.rule)), matched: true };
+	wireSetLiftBody(lift.name, edited.rule);
+	return { rule, matched: true };
 }
 
 function liftBodyMissing(name: string): ApplyPathSkip {

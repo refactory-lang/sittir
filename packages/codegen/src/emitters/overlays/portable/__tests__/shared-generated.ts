@@ -1,0 +1,3 @@
+export const SHARED_GENERATED_ENV = 'SITTIR_SHARED_GENERATED';
+
+export const SHARED_HOOK_MS = 120_000;

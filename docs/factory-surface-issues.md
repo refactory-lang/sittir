@@ -198,7 +198,10 @@ slot holding nothing else, where a member's spelling is unambiguous: the
 member is given by its kind id there too, and its spelling is refused at the
 type level and at run time. A slot holding keyword or punctuation tokens that
 are not enum members, an operator slot for instance, keeps taking the token's
-spelling (the user, 2026-12-22: "Enum members only"). Numbering below is kept
+spelling (the user, 2026-12-22: "Enum members only", and for operators "Keep both
+forms": the text or the kind id). In a slot that holds enum members beside a
+node, run time refuses the texts the slot's type refuses, naming the slot; it
+never turns one into an identifier. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
