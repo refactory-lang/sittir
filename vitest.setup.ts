@@ -13,8 +13,20 @@
 import { ensureParserWasm } from './packages/codegen/src/transpile/compile-parser.ts';
 import { allGrammars, grammarPackageDir } from './packages/codegen/src/grammars.ts';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import type { TestProject } from 'vitest/node';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SHARED_GENERATED_ENV } from './packages/codegen/src/emitters/overlays/portable/__tests__/shared-generated-env.ts';
 
-export async function setup() {
+let sharedGenerated: string | undefined;
+
+export async function setup(project: TestProject) {
+	if (!project.vitest.config.watch) {
+		sharedGenerated = mkdtempSync(join(tmpdir(), 'sittir-shared-generated-'));
+		process.env[SHARED_GENERATED_ENV] = sharedGenerated;
+	}
+
 	// Rebuild TS package dists so tests never run against stale compiled
 	// output. tsc's incremental mode makes this a near-no-op when sources
 	// haven't changed. Scoped to `packages/**` (`--filter`) — the napi/
@@ -64,4 +76,8 @@ export async function setup() {
 		const { wasmPath, built } = ensureParserWasm(grammarPackageDir(grammar));
 		if (built) console.log(`[vitest-setup] ${grammar}: built ${wasmPath} (${Date.now() - t0}ms)`);
 	}
+}
+
+export function teardown() {
+	if (sharedGenerated !== undefined) rmSync(sharedGenerated, { recursive: true, force: true });
 }
