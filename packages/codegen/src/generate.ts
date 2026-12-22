@@ -208,9 +208,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const portableModule =
 			portable === undefined
 				? undefined
-				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', file: relative(REPO_ROOT, join(cfg.outputDir, 'portable', 'build.ts')), input: portable.emit });
+				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
-			(await emitGenerated(cfg.grammar, { module, file: relative(REPO_ROOT, join(cfg.outputDir, path)), input })).text;
+			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, reparseHosts] = await Promise.all([
 			moduleText('src/descriptor.ts', 'descriptor.ts', descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
 			moduleText('src/index.ts', 'index.ts', indexEmitInput()),

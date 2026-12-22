@@ -91,7 +91,13 @@ export interface PatchSite {
 	readonly path: string;
 	readonly form: PatchForm;
 	readonly name?: string;
+	readonly renames?: readonly string[];
 	readonly lifts?: readonly string[];
+}
+
+export interface FieldRename {
+	readonly from: string;
+	readonly to: string;
 }
 
 export interface WireContext {
@@ -147,6 +153,7 @@ export interface WireContext {
 	readonly baseSupertypeNames: ReadonlySet<string>;
 	readonly liftBodies: Map<string, RuntimeRule>;
 	readonly liftClaims: Map<string, Set<string>>;
+	readonly renamedFields: Map<string, readonly FieldRename[]>;
 	readonly liftEditors: Map<string, Set<string>>;
 	readonly elementSupertypes: ReadonlyMap<string, string>;
 	activePatchSites: readonly string[];
@@ -226,6 +233,7 @@ export const WIRE_ENTRY_ROLES = {
 	baseSupertypeNames: 'outside',
 	liftBodies: 'undone',
 	liftClaims: 'undone',
+	renamedFields: 'undone',
 	liftEditors: 'undone',
 	elementSupertypes: 'outside',
 	activePatchSites: 'scoped',
@@ -803,6 +811,16 @@ function copyPartOf(body: RuntimeRule, request: WireCopyRequest, owner: string):
 	return part ?? refuse('edit-site-missing', 'the path names no part of the rule');
 }
 
+export function continuedRenames(earlier: readonly FieldRename[], from: string, to: string): readonly FieldRename[] {
+	const continued = earlier.filter((rename) => rename.to === from);
+	return [...earlier.filter((rename) => rename.to !== from), ...(continued.length === 0 ? [{ from, to }] : continued.map((rename) => ({ from: rename.from, to })))];
+}
+
+export function wireRecordRenamedField(from: string, to: string): void {
+	if (!currentContext) return;
+	for (const key of currentContext.activePatchSites) currentContext.renamedFields.set(key, continuedRenames(currentContext.renamedFields.get(key) ?? [], from, to));
+}
+
 function recordLiftClaim(liftName: string): void {
 	if (!currentContext) return;
 	for (const key of currentContext.activePatchSites) {
@@ -993,6 +1011,7 @@ export function withWireContext<T>(
 		baseSupertypeNames: baseSupertypeNamesOf(base as BaseArg | undefined),
 		liftBodies: new Map(),
 		liftClaims: new Map(),
+		renamedFields: new Map(),
 		liftEditors: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],
@@ -1282,6 +1301,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		baseSupertypeNames: baseSupertypeNamesOf(baseArg),
 		liftBodies: new Map(),
 		liftClaims: new Map(),
+		renamedFields: new Map(),
 		liftEditors: new Map(),
 		elementSupertypes: getEnrichElementSupertypes(base),
 		activePatchSites: [],

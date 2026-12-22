@@ -402,7 +402,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	if (result.portableTable !== undefined && result.portable !== undefined) {
 		const projection = await emitGenerated(grammar, {
 			module: 'src/portable/project.ts',
-			file: relative(REPO_ROOT, projectFile),
 			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'))
 		});
 		if (projection.diagnostics.length > 0) throw new Error(`${grammar}: the portable projection is not generated: ${projection.diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);
