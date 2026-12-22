@@ -715,6 +715,36 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
   - No grammar has a rule for the member kind-set: rust's trait and impl lists reuse the module's `_declaration_statement`, typescript's class body spells its members in place, and python's class body is a block. A grammar gains `_member_declaration` where its layer writes the rule, which is where rust's trait and impl lists are narrowed to what rustc accepts.
   - How a slot's own rule references its kind-set's rule is the rule library's.
 
+#### Declarations and reference-bearing slots
+
+**Project amendment · 2026-12-22.** The vocabulary owns the declaration and slot facts used for symbol resolution. A declaration path specifies where it introduces names, their namespaces, scope, visibility and repetition rules. The holding slot says whether a name there is a declaration, a use or something else. Follow its role through transparent wrappers and qualified names. The [resolver](2026-12-10-portable-resolver-design.md#the-facts) defines what these facts mean for lookup.
+
+**Use the existing vocabulary.** The base declares shared roles. The feature that introduces a form declares its differences. A refinement can narrow an inherited slot. As in §3.4, a parent admits the alternatives of its children. A portable author can use `Contract<F>` before choosing a language. The grammar map narrows the forms and syntax it realizes. Its bindings supply routes. Neither a second hierarchy of semantic kinds nor a per-language table of targets is required.
+
+**Give the slot two types.** Its syntax type describes what a reader can see and a printer can emit. Its reference type describes the bindings a project can name directly there. Extend §3.4's `Slot<G, P, M, D>` with a defaulted fifth argument `R = never`. The four-argument form keeps its meaning. This is the proposed authoring shape, with the ordinary call's syntax simplified.
+
+```ts
+type FunctionRef<G extends GrammarMap> =
+  RefTo<V.Declaration.Function.Any<G>>
+
+type Callee<G extends GrammarMap> = Slot<
+  G, 'expression.call', 'callee', V.Expression.Any<G>, CalleeRefs<G>
+>
+```
+
+Here `CalleeRefs<G>` stands for the composed reference alternatives on that slot. `FunctionRef<G>` is one of them. The two names abbreviate types in this example and introduce no paths. Use the vocabulary's existing kind-sets. Keep each target paired with its namespace in `RefTo<Kind, Space = 'value'>`. A declaration's own `name` and a noncomputed property key gain no reference alternative merely because they admit identifier syntax.
+
+| Position | What the type can say |
+| --- | --- |
+| `expression.call.callee` | A direct reference to a function preserves its function kind. A parameter or variable can also supply a value in a call. The expression arm still admits `obj.m` and `getFn()`. |
+| `expression.call.macro.callee` | The macro feature narrows the inherited slot to a name and the reference to a macro in the macro namespace. A value reference cannot fill this form. |
+| `argument.named.parameter` | The named argument feature restricts a direct target to a parameter. Establishing which parameter it denotes can require knowledge of the callee. |
+
+The [slot census](../plans/2026-12-03-vocabulary-compiler-names.md#d-a-slots-name-says-its-role-the-user-2026-12-10) supplies the examples. The December 14 ruling above supersedes D3's proposed spelling for the macro slot. A role name documents intent. The type carries the constraint.
+
+**Read both arguments before reducing the slot.** The vocabulary reader must distinguish target kinds in `R` from syntax in `D`. An ordinary map can erase `R`, so inferring it later from a concrete read loses the contract. Check syntax overrides with the existing `Fits` rules. Check reference refinements against the parent alternatives separately. For a chosen path and form, compose features and apply slot restrictions before projecting each element. A disabled slot stays disabled. An empty target set contributes no reference arm. Preserve requiredness and list shape. Keep the existing route-gap policy of §4.4. A missing route cannot authorize a project use.
+
+Ordinary reads and builds retain their syntax types. [Project constructions](2026-12-22-project-context-design.md#typed-references) expose the allowed `RefTo<Kind>` alternatives alongside syntax. Generate project input and read types, runtime checks and native resolver roles from the same declarations. Reject contradictory facts and malformed routes during generation. The project owns the particular binding and its lifetime. No concrete kind, serialized field or parallel schema in `@sittir/model` is added.
 ## 5. The map
 
 The map is what the generator makes of a grammar's bindings and its slot model. It is generated with the grammar package, like its factories, and never hand-edited.
