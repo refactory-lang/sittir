@@ -8,7 +8,7 @@ import { isRecord } from '@sittir/model/rule-patterns';
 import type { Effect, Provenance } from './verbs/effects.ts';
 import type { DerivationRecords } from './wire/derivation-records.ts';
 import type { LiftName } from './wire/lift-names.ts';
-import type { PatchSite } from './wire/wire.ts';
+import { continuedRenames, type FieldRename, type PatchSite } from './wire/wire.ts';
 
 export type LayerRecords = Pick<
 	EvaluatedGrammar,
@@ -101,9 +101,19 @@ function namesOf(inherited: readonly string[] | undefined, own: readonly string[
 	return [...new Set([...(inherited ?? []), ...(own ?? [])])];
 }
 
+function continuedSite(earlier: PatchSite | undefined, site: PatchSite): PatchSite {
+	const from = earlier?.name;
+	const to = site.name;
+	if (earlier?.renames === undefined || from === undefined || site.renames === undefined || to === undefined) return site;
+	const chain = site.renames.reduce<readonly FieldRename[]>((renames, renamed) => continuedRenames(renames, renamed, to), earlier.renames.map((original) => ({ from: original, to: from })));
+	return { ...site, renames: [...new Set(chain.filter((rename) => rename.to === to).map((rename) => rename.from))] };
+}
+
 function mergedPatchSites(inherited: readonly PatchSite[] | undefined, own: readonly PatchSite[] | undefined): readonly PatchSite[] | undefined {
 	if (inherited === undefined && own === undefined) return undefined;
-	return [...new Map([...(inherited ?? []), ...(own ?? [])].map((site) => [`${site.ownerKind}:${site.path}`, site])).values()];
+	const merged = new Map<string, PatchSite>();
+	for (const site of [...(inherited ?? []), ...(own ?? [])]) merged.set(`${site.ownerKind}:${site.path}`, continuedSite(merged.get(`${site.ownerKind}:${site.path}`), site));
+	return [...merged.values()];
 }
 
 const RECORD_MERGES: { readonly [K in keyof LayerRecords]-?: RecordMerge<K> } = {
