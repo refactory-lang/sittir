@@ -1170,7 +1170,20 @@ function slotsOf(
 			throw new Error(`bindings: ${kind}'s slot ${route.name} is routed both through ${pathText(route.path)} and deeper through ${pathText(deeper.path)}; one slot has one route through a grammar slot`);
 	}
 	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input.vocabulary, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
+	refuseUnwrittenFirst(kind, entry.vocab, built, guaranteed);
 	return inStatedOrder(kind, built, deep);
+}
+
+function refuseUnwrittenFirst(kind: string, vocab: string, routes: readonly SlotRoute[], guaranteed: Guaranteed): void {
+	for (const route of routes) {
+		if (!('path' in route) || route.path === undefined) continue;
+		const at = route.path.findIndex((step) => step.anchor === 'rest');
+		if (at < 0) continue;
+		const { owner, slot } = route.path[at]!;
+		const held = route.path.slice(0, at);
+		if (guaranteed.pinned([...held, { owner, slot, anchor: 'first' }]) === undefined && guaranteed.pinned([...held, { owner, slot }]) === undefined)
+			throw new Error(`bindings: ${kind}'s @${vocab} takes ${route.name} after a first item that no #eq? gives a text, so a build has nothing to write back ahead of them`);
+	}
 }
 
 function inStatedOrder(kind: string, routes: readonly SlotRoute[], facts: readonly SlotFact[]): SlotRoute[] {

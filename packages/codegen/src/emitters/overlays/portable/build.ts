@@ -706,7 +706,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				...(next !== undefined && isMultiple(slot) ? { many: true as const } : {}),
 				...(kinds === undefined ? {} : { kinds }),
 				...(empty === undefined ? {} : { empty }),
-				...(next !== undefined && isMultiple(slot) && step.anchor !== undefined ? { anchor: step.anchor } : {})
+				...(isMultiple(slot) && step.anchor !== undefined && (next !== undefined || step.anchor === 'rest') ? { anchor: step.anchor } : {})
 			});
 		}
 		return steps;

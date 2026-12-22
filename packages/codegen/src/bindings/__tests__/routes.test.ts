@@ -706,6 +706,22 @@ describe('guaranteedBy', () => {
 		expect(entries.find((entry) => entry.vocab === 'declaration.function')!.slots.map((slot) => slot.name)).not.toContain('parameters');
 	});
 
+	it.each([
+		['a regex', '(#match? @_self "^self$")'],
+		['a list of texts', '(#any-of? @_self "self" "cls")'],
+		['a negation', '(#not-eq? @_self "this")'],
+		['no test', '']
+	])('refuses the items after a first item told by %s, which gives the build no text to write back', async (_why, predicate) => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar(`((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver ${predicate})`)),
+			model
+		};
+		expect(() => resolveRoutes(input)).toThrow(/method's @declaration\.function\.receiver takes parameters after a first item that no #eq\? gives a text/);
+	});
+
 	it('still refuses the items after a tested item that no anchor puts first', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
