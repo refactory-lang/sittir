@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { portableRuntime } from '@sittir/common/engine';
 import python from '../src/index.ts';
+import { buildStringEnd } from '../src/factories/raw.ts';
 
 type End = { content(): string | undefined; quote(): string };
 type Read = { contents(): readonly unknown[]; stringEnd(): End };
@@ -62,5 +63,15 @@ describe.each([
 			}
 		}
 		expect(failures).toEqual([]);
+	});
+});
+
+describe('a built string end', () => {
+	it.each([['\n'], ['\n\n'], ['\r'], ['a\n'], ['\\\\\n\n']])('refuses the content %j, since the scanner only passes a line break straight after a backslash', (content) => {
+		expect(() => buildStringEnd({}, { content, quote: '"' })).toThrow('string_end.content: text does not match pattern');
+	});
+
+	it.each([['\\\n'], ['\\\r\n'], ['\\\r'], ['\\\\\n'], ['']])('builds the content %j', (content) => {
+		expect(() => buildStringEnd({}, { content, quote: '"' })).not.toThrow();
 	});
 });
