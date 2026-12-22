@@ -27,8 +27,8 @@ import { PairTally, floorOf, ratioOf, rechecked, rowSummaries, valueTable, value
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
-import { arenaReadings, arenaSection, type ArenaMeasurement, type ArenaReading } from './paired-memory.ts';
-import { KINDS, grammarsOf, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
+import { arenaReadings, arenaSection, rebuiltReadings, rebuiltSection, type ArenaMeasurement, type ArenaReading, type RebuiltMeasurement, type RebuiltReading } from './paired-memory.ts';
+import { KINDS, grammarsOf, minimumBatches, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
 import { TRAJECTORY_BATCHES, WARMUP_MS, type BatchReading, type WorkerRequest, type WorkerResult } from './paired-worker.ts';
 import { kindsOfRows } from './paired-workloads.ts';
 import { median } from './storage-common.ts';
@@ -78,6 +78,7 @@ export interface Receipt {
 	readonly aa: boolean;
 	readonly order: 0 | 1;
 	readonly count: number;
+	readonly minimum?: number;
 	readonly start: string;
 	readonly end: string;
 	readonly idleWaitMs: number;
@@ -150,6 +151,7 @@ export interface PairedSummary {
 	readonly trajectories: readonly TrajectorySummary[];
 	readonly calls: readonly CallsRun[];
 	readonly arena: readonly ArenaReading[];
+	readonly rebuilt?: readonly RebuiltReading[];
 	readonly moved: readonly string[];
 }
 
@@ -300,6 +302,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	let machine: Pick<WorkerResult, 'cpuModel' | 'node' | 'v8'> | undefined;
 	const keep = (kind: WorkerKind, row: string): boolean => named === undefined || named.includes(rowName(kind, row));
 	const arenaMeasured: ArenaMeasurement[] = [];
+	const rebuiltMeasured: RebuiltMeasurement[] = [];
 	const requestOf = (version: Version, kind: WorkerKind, grammar: string, count: number | null, at: string): WorkerRequest => ({
 		tree: version.tree,
 		kind,
@@ -327,13 +330,14 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		const after = await conditions();
 		last = after;
 		const reasons = [...new Set([...contamination(before), ...contamination(after)])];
-		receipts.push({ version: label, versus, kind, grammar, pair, aa, order, count: measured.count, start, end, idleWaitMs, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
+		receipts.push({ version: label, versus, kind, grammar, pair, aa, order, count: measured.count, minimum: minimumBatches(kind, grammar), start, end, idleWaitMs, before, after, contaminated: reasons, cpus: launch.cpus, peakRssBytes: measured.peakRssBytes, result });
 		const peak = `${kind} ${grammar} ${version.name}`;
 		peaks.set(peak, { kind, grammar, version: version.name, bytes: [...(peaks.get(peak)?.bytes ?? []), measured.peakRssBytes] });
 		writeFileSync(join(out, 'receipts.json'), JSON.stringify(receipts, null, 2) + '\n');
 		machine ??= measured;
 		runs.push({ version: version.name, kind, grammar, byEntry: measured.byEntry, facts: measured.facts, inputs: measured.inputs });
 		if (KINDS[kind].held !== undefined) arenaMeasured.push({ kind, grammar, version: version.name, rows: measured.rows, sourceBytes: Number(measured.facts['sourceBytes']) });
+		if (KINDS[kind].rebuilt !== undefined) rebuiltMeasured.push({ kind, grammar, version: version.name, storage: version.storage, rows: measured.rows });
 		return { measured, reasons };
 	};
 
@@ -363,11 +367,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			const key = `${version.name} ${kind} ${grammar} ${row}`;
 			const entry = controlRatios.get(key) ?? { version: version.name, kind, grammar, row, ratios: [], contaminatedRatios: [] };
 			(dirty ? entry.contaminatedRatios : entry.ratios).push(ratio);
-			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio });
+			if (!dirty) measuredNoise.push({ at: new Date().toISOString(), cpu: machine?.cpuModel ?? 'unknown', grammar, row, ratio, minimum: minimumBatches(kind, grammar) });
 			controlRatios.set(key, entry);
 		}
 	};
-	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], controls.find((entry) => entry.kind === kind)!.grammar, grammar, row);
+	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], controls.find((entry) => entry.kind === kind)!.grammar, grammar, row, (named) => minimumBatches(kind, named));
 	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
 		const tally = new PairTally();
 		const floors = floorFor(kind, grammar);
@@ -428,7 +432,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			for (const { kind, grammar } of planned)
 				if (KINDS[kind].calibrated) {
 					const { measured } = await work(calibrated, calibrated.name, { kind, grammar, count: null, pair: -1, aa: false, versus: null }, 0);
-					counts.set(`${calibrated.name} ${kind} ${grammar}`, measured.count);
+					counts.set(`${calibrated.name} ${kind} ${grammar}`, Math.max(measured.count, minimumBatches(kind, grammar)));
 					for (const row of Object.keys(measured.rows)) reported.add(rowName(kind, row));
 				}
 		for (const { kind } of planned) if (!KINDS[kind].calibrated) for (const row of KINDS[kind].rows ?? []) reported.add(row);
@@ -529,6 +533,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	if (!bases.some((version) => moved.includes(version.name))) appendNoiseHistory(historyPath, measuredNoise);
 	const { mismatches, ...verdict } = judgeIdentity(versions, identity, runs);
 	const arena = arenaReadings(arenaMeasured);
+	const rebuilt = rebuiltReadings(rebuiltMeasured);
 	const summary: PairedSummary = {
 		cpu: machine?.cpuModel ?? 'unknown',
 		node: machine?.node ?? process.version,
@@ -550,13 +555,16 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		trajectories,
 		calls: callsRuns,
 		arena,
+		rebuilt,
 		moved
 	};
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 	writeFileSync(join(out, 'summary.md'), summaryMarkdown(summary));
 	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
 	for (const over of arena.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: ${over.row} is over its ceiling\n`);
-	return mismatches.length || moved.length || arena.some((reading) => reading.overCeiling) ? 1 : 0;
+	for (const over of rebuilt.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: its arena chunk bytes are over their ceiling\n`);
+	for (const unread of rebuilt.filter((reading) => reading.unread)) process.stderr.write(`paired-refs: ${unread.kind} ${unread.grammar} of ${unread.version}: an arena worker read no finite arena chunk bytes\n`);
+	return mismatches.length || moved.length || arena.some((reading) => reading.overCeiling) || rebuilt.some((reading) => reading.overCeiling || reading.unread) ? 1 : 0;
 }
 
 const SHOWN_APART = 10;
@@ -638,7 +646,7 @@ export function summaryMarkdown(summary: PairedSummary): string {
 			);
 		lines.push('');
 	}
-	lines.push(...byGrammar(summary, 'ms'), ...byGrammar(summary, 'bytes'), ...arenaSection(summary.arena));
+	lines.push(...byGrammar(summary, 'ms'), ...byGrammar(summary, 'bytes'), ...arenaSection(summary.arena), ...rebuiltSection(summary.rebuilt ?? []));
 	if (summary.control.length) {
 		lines.push('## A/A control', '', '| version | grammar | row | clean pairs | contaminated pairs | noise floor |', '|---|---|---|---|---|---|');
 		for (const c of summary.control)

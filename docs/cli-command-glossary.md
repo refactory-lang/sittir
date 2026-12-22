@@ -795,7 +795,7 @@ Structured diagnostics for one parse → read → render cycle
 - `--trace` — Emit full multi-lane trace (both read paths, shallow + deep)
 - `--log-parse` — Log tree-sitter parse events to stderr
 - `--full` — Emit complete multi-lane trace (like --trace)
-- `--shipped` — Also parse with the grammar's shipped upstream wasm (tree-sitter-<lang> on npm) and include its cst/sexp/hasError for comparison against the override parser
+- `--shipped` — Also parse with the grammar's upstream parser (.sittir/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser
 
 **Example**
 

@@ -9,7 +9,7 @@ import type {
 	PortablePickTest,
 	PortableSeat,
 	PortableSpelledFact
-} from '../../../../types/src/portable-build.ts';
+} from '@sittir/types/portable-build';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, modifierContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
@@ -1510,10 +1510,14 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		];
 	};
 
+	const foldAlias = (fold: string): string => `Built$${fold}`;
+
 	const armReturnType = (arm: PortableBuildArm): TypeNode | undefined => {
 		if (arm.builder === undefined) return undefined;
 		const narrowed = input.narrowings[arm.kind];
-		return narrowed === undefined ? builtType(arm.builder) : typeRef(uses('SupertypeSurface'), uses(narrowed), uses('BoundByKindId'));
+		if (narrowed !== undefined) return typeRef(uses('SupertypeSurface'), uses(narrowed), uses('BoundByKindId'));
+		const fold = input.folds?.[arm.kind];
+		return fold === undefined ? builtType(arm.builder) : t.qualifiedIdentifier({ qualifier: uses(foldAlias(fold)), name: 'Bound' });
 	};
 
 	const armFunctionName = (path: string, arm: PortableBuildArm): string => {
@@ -1652,9 +1656,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const [first, ...rest] = names.map((name) => t.importSpecifier.name({ name }));
 		return t.importClause(first === undefined ? t.namedImports() : t.namedImports(first, ...rest));
 	};
+	const aliasedClause = (names: readonly string[]) => {
+		const [first, ...rest] = names.map((name) => t.importSpecifier.as({ name, alias: foldAlias(name) }));
+		return t.importClause(first === undefined ? t.namedImports() : t.namedImports(first, ...rest));
+	};
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
-	const buildsFoldAtRoot = Object.values(input.table.paths).some((row) => row.root && row.arms.some((arm) => input.folds?.includes(arm.kind) === true));
-	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 && !buildsFoldAtRoot ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
+	const foldNames = [...new Set(Object.values(input.folds ?? {}))].filter((name) => live.has(foldAlias(name))).sort();
+	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });
@@ -1669,6 +1677,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
 						...(Object.values(input.narrowings).some((name) => live.has(name)) ? [typeImport([...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort(), input.imports.internal)] : []),
+						...(foldNames.length === 0
+							? []
+							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
 						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
 							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
 							: []),

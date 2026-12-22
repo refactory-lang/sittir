@@ -2575,6 +2575,10 @@ The name of a grammar's language API type, `<Prefix>API` (`RustAPI`, `Typescript
 
 Where a grammar package keeps its portable build table, beside the generated build module: `portable/table.ts`. The build hook's loader, the tools' delimiter spellings and the grammar-internals module list read the table there.
 
+### `packages/model/src/grammars.ts::PORTABLE_PROJECT_FILE`
+
+Where a grammar package keeps its generated portable reader, beside the build module: `portable/project.ts`. It is written after the rows and the table, which its input is read from, and a grammar with no portable table has none.
+
 ### `packages/model/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
 
 The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).

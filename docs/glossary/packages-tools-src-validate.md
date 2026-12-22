@@ -262,9 +262,9 @@ never by stripping underscores, which can land on an unrelated kind (`_number` i
 
 The grammar's root kind reparses as written, with no wrapper: `opts.root` names it. A kind with no wrapper of its own and no supertype wrapper returns `null`.
 
-### `packages/tools/src/validate/common.ts::upstreamWasmPath`
+### `packages/tools/src/validate/common.ts::upstreamLanguageOf`
 
-The upstream judge: `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI. The upstream package's published wasm stands in only when that file is absent; a grammar with neither is an error naming the gen command. An unknown name yields `undefined`.
+The upstream judge for a grammar name: the parser in `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI. It loads through codegen's `compiler/generated-metadata.ts::upstreamLanguageOf`, so a file whose bytes its record does not name, or an absent one, is refused as `stale-parser`, naming the gen command; no other build stands in for it. An unknown name is refused (`assertGrammar`). `probe kind --shipped`, `loadLanguageForGrammar`'s base parser and the parse tests read upstream through it.
 
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`
@@ -1372,6 +1372,10 @@ One phrase counting diagnostics by severity, most severe first (`SEVERITY_ORDER`
 ### `packages/tools/src/validate/grammar-diagnostics-file.ts::SEVERITY_ORDER`
 
 Severities from most to least severe: `fail`, `error`, `warning`, `info`. The order `severitySummary` lists counts in.
+
+### `packages/tools/src/validate/grammar-diagnostics-file.ts::grammarDiagnosticsPath`
+
+The path of a grammar's `.sittir/grammar-diagnostics.json`, the one file `readGrammarDiagnostics` reads. A caller that must tell a grammar with nothing to report from one whose file was never written checks that the file exists here, since the reader returns no entries for both.
 
 ### `packages/tools/src/validate/display-families.ts::DisplayFamilies`
 

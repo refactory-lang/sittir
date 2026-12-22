@@ -3,7 +3,7 @@ import * as F from './raw.js';
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
-import type { EmptyForm, Seat } from '@sittir/types';
+import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import type * as T from '../types.js';
 
 export {
@@ -318,7 +318,12 @@ export const fieldDeclarationList$seated: EmptyForm<
 
 export const orderedFieldDeclarationListElements$seated: Seat<
 	T.OrderedFieldDeclarationListElements.LooseArgs,
-	ReturnType<typeof C.coerceToOrderedFieldDeclarationListElements>
+	ReturnType<typeof C.coerceToOrderedFieldDeclarationListElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.OrderedFieldDeclarationListElements, 'items'>
 > = K.orderedFieldDeclarationListElements$items(
 	C.coerceToOrderedFieldDeclarationListElements,
 	C.coerceToAttributedOrderedField
@@ -326,7 +331,15 @@ export const orderedFieldDeclarationListElements$seated: Seat<
 
 export const orderedFieldDeclarationList$seated: EmptyForm<
 	T.EmptyOrderedFieldDeclarationList,
-	Seat<T.OrderedFieldDeclarationList.LooseArgs, ReturnType<typeof C.coerceToOrderedFieldDeclarationList>>
+	Seat<
+		T.OrderedFieldDeclarationList.LooseArgs,
+		ReturnType<typeof C.coerceToOrderedFieldDeclarationList>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.OrderedFieldDeclarationList, 'elements'>
+	>
 > = withEmptyForm(
 	K.orderedFieldDeclarationList$items(C.coerceToOrderedFieldDeclarationList, C.coerceToAttributedOrderedField)
 );
@@ -348,22 +361,45 @@ export const useWildcard$seated: Seat<
 
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.LooseArgs,
-	ReturnType<typeof C.coerceToTypeArgumentsElements>
+	ReturnType<typeof C.coerceToTypeArgumentsElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.TypeArgumentsElements, 'items'>
 > = K.typeArgumentsElements$items(C.coerceToTypeArgumentsElements, C.coerceToTypeArgument);
 
 export const typeArguments$seated: Seat<
 	T.TypeArguments.LooseArgs,
-	ReturnType<typeof C.coerceToTypeArguments>
+	ReturnType<typeof C.coerceToTypeArguments>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.TypeArguments, 'elements'>
 > = K.typeArguments$items(C.coerceToTypeArguments, C.coerceToTypeArgument);
 
 export const argumentsElements$seated: Seat<
 	T.ArgumentsElements.LooseArgs,
-	ReturnType<typeof C.coerceToArgumentsElements>
+	ReturnType<typeof C.coerceToArgumentsElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.ArgumentsElements, 'items'>
 > = K.argumentsElements$items(C.coerceToArgumentsElements, C.coerceToArgument);
 
 export const arguments_$seated: EmptyForm<
 	T.EmptyArguments,
-	Seat<T.Arguments.LooseArgs, ReturnType<typeof C.coerceToArguments>>
+	Seat<
+		T.Arguments.LooseArgs,
+		ReturnType<typeof C.coerceToArguments>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Arguments, 'elements'>
+	>
 > = withEmptyForm(K.arguments_$items(C.coerceToArguments, C.coerceToArgument));
 
 export const lastMatchArm$seated: Seat<
@@ -383,7 +419,12 @@ export const structPattern$seated: Seat<
 
 export const parametersElements$seated: Seat<
 	T.ParametersElements.LooseArgs,
-	ReturnType<typeof C.coerceToParametersElements>
+	ReturnType<typeof C.coerceToParametersElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.ParametersElements, 'items'>
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
 
 export const dynamicTypeElements$seated: Seat<
@@ -428,7 +469,12 @@ export const macroDefinitionBrace$seated: Seat<
 
 export const parametersElementsReceiverGroup$seated: Seat<
 	T.ParametersElementsReceiverGroup.LooseArgs,
-	ReturnType<typeof C.coerceToParametersElementsReceiverGroup>
+	ReturnType<typeof C.coerceToParametersElementsReceiverGroup>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.ParametersElementsReceiverGroup, 'elements'>
 > = K.parametersElementsReceiverGroup$items(C.coerceToParametersElementsReceiverGroup, C.coerceToAttributedParameter);
 
 export const parametersElementsReceiver$seated: Seat<

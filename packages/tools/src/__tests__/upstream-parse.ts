@@ -1,23 +1,30 @@
 import { join } from 'node:path';
 import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import { languageAt, upstreamWasmPath, type ParserLanguage, type TSNode } from '../validate/common.ts';
-
-export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguage> {
-	const wasm = upstreamWasmPath(grammar);
-	if (wasm === undefined) throw new Error(`no upstream parser for ${grammar}`);
-	return languageAt(wasm);
-}
+import { languageAt, type ParserLanguage, type TSNode } from '../validate/common.ts';
 
 export function ourLanguageOf(grammar: string): Promise<ParserLanguage> {
 	return languageAt(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm'));
 }
 
-export function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()): Set<string> {
-	const spans = new Set<string>();
-	const pending = [root];
-	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
-		if (node.isNamed && !node.isError && !except.has(node.type) && !except.has(`${node.parent?.type}>${node.type}`)) spans.add(`${node.startIndex}-${node.endIndex}`);
-		for (const child of node.children) if (child !== null) pending.push(child);
+export interface NamedNode {
+	readonly span: string;
+	readonly type: string;
+	readonly grammarType: string;
+	readonly aliased: boolean;
+	readonly parent: string | undefined;
+}
+
+export function namedNodes(root: TSNode): NamedNode[] {
+	const nodes: NamedNode[] = [];
+	const pending: [TSNode, string | undefined][] = [[root, undefined]];
+	for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+		const [node, parent] = next;
+		if (node.isNamed && !node.isError) nodes.push({ span: `${node.startIndex}-${node.endIndex}`, type: node.type, grammarType: node.grammarType, aliased: node.grammarId !== node.typeId, parent });
+		for (const child of node.children) if (child !== null) pending.push([child, node.type]);
 	}
-	return spans;
+	return nodes;
+}
+
+export function namedSpans(root: TSNode, except: ReadonlySet<string> = new Set()): Set<string> {
+	return new Set(namedNodes(root).flatMap(({ span, type, parent }) => (except.has(type) || except.has(`${parent}>${type}`) ? [] : [span])));
 }

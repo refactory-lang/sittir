@@ -2,7 +2,7 @@
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
-import type { EmptyForm, Seat } from '@sittir/types';
+import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import type * as T from '../types.js';
 
 export {
@@ -308,7 +308,15 @@ export const forStatement$seated: Seat<
 
 export const yieldStatement$seated: EmptyForm<
 	T.EmptyYieldStatement,
-	Seat<T.YieldStatement.LooseArgs, ReturnType<typeof C.coerceToYieldStatement>>
+	Seat<
+		T.YieldStatement.LooseArgs,
+		ReturnType<typeof C.coerceToYieldStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldStatement, 'expression'>
+	>
 > = withEmptyForm(K.yieldStatement$branch(C.coerceToYieldStatement));
 
 export const localFunctionStatement$seated: Seat<
@@ -398,7 +406,12 @@ export const switchExpression$seated: Seat<
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.LooseArgs,
-	ReturnType<typeof C.coerceToAnonymousObjectMemberDeclarators>
+	ReturnType<typeof C.coerceToAnonymousObjectMemberDeclarators>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.AnonymousObjectMemberDeclarators, 'items'>
 > = K.anonymousObjectMemberDeclarators$items(
 	C.coerceToAnonymousObjectMemberDeclarators,
 	C.coerceToAnonymousObjectMemberDeclaratorArm
@@ -406,7 +419,15 @@ export const anonymousObjectMemberDeclarators$seated: Seat<
 
 export const anonymousObjectCreationExpression$seated: EmptyForm<
 	T.EmptyAnonymousObjectCreationExpression,
-	Seat<T.AnonymousObjectCreationExpression.LooseArgs, ReturnType<typeof C.coerceToAnonymousObjectCreationExpression>>
+	Seat<
+		T.AnonymousObjectCreationExpression.LooseArgs,
+		ReturnType<typeof C.coerceToAnonymousObjectCreationExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.AnonymousObjectCreationExpression, 'anonymousObjectMemberDeclarators'>
+	>
 > = withEmptyForm(
 	K.anonymousObjectCreationExpression$items(
 		C.coerceToAnonymousObjectCreationExpression,

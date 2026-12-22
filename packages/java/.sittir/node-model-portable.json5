@@ -14,17 +14,6 @@
       ],
       "slots": [
         {
-          "name": "annotations",
-          "route": "slot",
-          "slot": "annotations",
-          "path": [
-            {
-              "owner": "_unqualified_object_creation_expression",
-              "slot": "annotations"
-            }
-          ]
-        },
-        {
           "name": "typeArguments",
           "route": "slot",
           "slot": "type_arguments",
@@ -32,6 +21,17 @@
             {
               "owner": "_unqualified_object_creation_expression",
               "slot": "type_arguments"
+            }
+          ]
+        },
+        {
+          "name": "annotations",
+          "route": "slot",
+          "slot": "annotations",
+          "path": [
+            {
+              "owner": "_unqualified_object_creation_expression",
+              "slot": "annotations"
             }
           ]
         },

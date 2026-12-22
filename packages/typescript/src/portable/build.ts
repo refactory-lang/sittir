@@ -2,7 +2,11 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
-import type { NarrowingMember } from '@sittir/types';
+import type {
+	AndTypeExpression as Built$AndTypeExpression,
+	OrTypeExpression as Built$OrTypeExpression,
+	QualifiedIdentifier as Built$QualifiedIdentifier
+} from '../types.js';
 import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -129227,7 +129231,7 @@ const identifier$7 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 };
 const identifier_qualified$242 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.qualifiedIdentifier> => {
+): Built$QualifiedIdentifier.Bound => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({
@@ -129240,7 +129244,7 @@ const identifier_qualified$242 = (
 };
 const identifier_qualified$316 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.qualifiedIdentifier> => {
+): Built$QualifiedIdentifier.Bound => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({
@@ -129925,7 +129929,7 @@ const type_declaration_type_parameter$393 = (
 };
 const type_expression_binary_logical_and$452 = (
 	input: PathInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
-): ReturnType<typeof b.andTypeExpression> => {
+): Built$AndTypeExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.and', unroutedSlot);
 	return b.andTypeExpression(
@@ -129937,7 +129941,7 @@ const type_expression_binary_logical_and$452 = (
 };
 const type_expression_binary_logical_or$450 = (
 	input: PathInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>
-): ReturnType<typeof b.orTypeExpression> => {
+): Built$OrTypeExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
 	return b.orTypeExpression(

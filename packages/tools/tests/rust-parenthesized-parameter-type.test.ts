@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { languageAt, loadLanguageForGrammar, treeParser, upstreamWasmPath } from '../src/validate/common.ts';
+import { loadLanguageForGrammar, treeParser, upstreamLanguageOf } from '../src/validate/common.ts';
 
 async function parse(source: string): Promise<{ sittir: string; upstream: string }> {
 	using sittirParser = treeParser(await loadLanguageForGrammar('rust'));
-	using upstreamParser = treeParser(await languageAt(upstreamWasmPath('rust')!));
+	using upstreamParser = treeParser(await upstreamLanguageOf('rust'));
 	using sittir = sittirParser.parse(source);
 	using upstream = upstreamParser.parse(source);
 	return { sittir: sittir.root.toString(), upstream: upstream.root.toString() };

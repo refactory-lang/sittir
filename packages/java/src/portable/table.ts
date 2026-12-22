@@ -10492,23 +10492,6 @@ export const build: PortableBuildTable = {
 					builder: 'unqualifiedObjectCreationExpression',
 					slots: [
 						{
-							name: 'annotations',
-							steps: [
-								{
-									key: 'annotations',
-									optional: true
-								}
-							],
-							multiple: true,
-							seats: [
-								{
-									at: [188, 'annotations'],
-									kinds: [235, 236],
-									many: true
-								}
-							]
-						},
-						{
 							name: 'typeArguments',
 							steps: [
 								{
@@ -10550,6 +10533,23 @@ export const build: PortableBuildTable = {
 											optional: true
 										}
 									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [188, 'annotations'],
+									kinds: [235, 236],
 									many: true
 								}
 							]

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateGrammar, type ParserLanguage } from '../codegen-surface.ts';
 import { treeParser } from '../validate/common.ts';
-import { namedSpans, ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
+import { namedSpans, ourLanguageOf } from './upstream-parse.ts';
+import { upstreamLanguageOf } from '../validate/common.ts';
 
 const inFunction = (statement: string): string => `fn f() { ${statement} }\n`;
 const asItem = (item: string): string => `${item}\n`;

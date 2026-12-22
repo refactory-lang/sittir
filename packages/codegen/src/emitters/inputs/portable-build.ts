@@ -34,11 +34,11 @@ export interface PortableEmitInput<Table> {
 	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
 	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	readonly narrowings: Readonly<Record<number, string>>;
-	readonly folds?: readonly number[];
+	readonly folds?: Readonly<Record<number, string>>;
 	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>;
 }
 
-export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path';
+export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path' | 'portable-emit-ungenerated-read' | 'portable-emit-no-root-arm' | 'portable-emit-held-route';
 
 export interface PortableEmitDiagnostic {
 	readonly code: PortableEmitCode;

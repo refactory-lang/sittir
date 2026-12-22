@@ -6,7 +6,9 @@ import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
 	LeafLiteral,
+	ListItems,
 	ListOptions,
+	NonEmptyArgs,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
@@ -21,10 +23,10 @@ import {
 	checkDelimited,
 	hoistedWith,
 	wrapHoisted,
+	listSlotWith,
 	ownerView,
 	refuseParsedStub,
 	hydrateStored,
-	listSlotWith,
 	elementsWith,
 	rebuilt,
 	refuseJSON,
@@ -35,6 +37,7 @@ import {
 	leafLiteral,
 	describeValue,
 	restItems,
+	withOptions,
 	toElement,
 	kindIdStorage,
 	listStorage,
@@ -118,7 +121,11 @@ export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<(T.Statement | T.MethodDeclaration)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Program.Bound;
-export function buildProgram(...children: Admit<(T.Statement | T.MethodDeclaration)[]>): T.Program.Bound {
+export function buildProgram<V extends ListItems<Admit<(T.Statement | T.MethodDeclaration)[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.Program.Bound;
+export function buildProgram(...args: unknown[]): T.Program.Bound {
+	const children = restItems(args) as unknown as Admit<(T.Statement | T.MethodDeclaration)[]>;
 	currentHandle()?.admit?.(TSKindId.Program, children);
 	const _toplevel_statements = rejectBareText(
 		children,
@@ -137,10 +144,8 @@ export function buildProgram(...children: Admit<(T.Statement | T.MethodDeclarati
 	});
 }
 
-function buildProgram$patch(
-	source: object,
-	...children: Admit<(T.Statement | T.MethodDeclaration)[]>
-): T.Program.Bound {
+function buildProgram$patch(source: object, ...args: unknown[]): T.Program.Bound {
+	const children = restItems(args) as unknown as Admit<(T.Statement | T.MethodDeclaration)[]>;
 	currentHandle()?.admit?.(TSKindId.Program, children);
 	const _toplevel_statements = rejectBareText(
 		children,
@@ -163,7 +168,7 @@ function withProgram(node: object, setter: string, args: readonly unknown[]): un
 	switch (setter) {
 		case 'toplevelStatements':
 			return applySetter(args, (...vs: Admit<T.Statement | T.MethodDeclaration>[]) =>
-				rebuilt(node, handle, () => buildProgram$patch(node, ...restItems('toplevelStatements', vs)))
+				rebuilt(node, handle, () => buildProgram$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`program has no $with.${setter}`);
@@ -919,13 +924,9 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						restItems('types', values) === undefined
-							? buildCastExpression$patch(node, { ...config, types: restItems('types', values) })
-							: buildCastExpression$patch(node, {
-									...config,
-									castExpressionArm: undefined,
-									types: restItems('types', values)
-								})
+						restItems(values) === undefined
+							? buildCastExpression$patch(node, { ...config, types: restItems(values) })
+							: buildCastExpression$patch(node, { ...config, castExpressionArm: undefined, types: restItems(values) })
 					)
 			);
 		}
@@ -1396,10 +1397,14 @@ function withLambdaExpression(node: object, setter: string, args: readonly unkno
 	throw new Error(`lambda_expression has no $with.${setter}`);
 }
 
-export function buildInferredParameters<A extends NonEmptyArray<Admit<T.Identifier>>>(
+export function buildInferredParameters<A extends NonEmptyArgs<Admit<T.Identifier>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.InferredParameters, 'elements'>>
 ): T.InferredParameters.Bound;
-export function buildInferredParameters(...children: NonEmptyArray<Admit<T.Identifier>>): T.InferredParameters.Bound {
+export function buildInferredParameters<V extends ListItems<NonEmptyArgs<Admit<T.Identifier>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.InferredParameters, 'elements'>>
+): T.InferredParameters.Bound;
+export function buildInferredParameters(...args: unknown[]): T.InferredParameters.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.InferredParameters, children);
 	const _element = rejectBareText(children, 'InferredParameters.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
@@ -1414,10 +1419,8 @@ export function buildInferredParameters(...children: NonEmptyArray<Admit<T.Ident
 	});
 }
 
-function buildInferredParameters$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.Identifier>>
-): T.InferredParameters.Bound {
+function buildInferredParameters$patch(source: object, ...args: unknown[]): T.InferredParameters.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.InferredParameters, children);
 	const _element = rejectBareText(children, 'InferredParameters.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
@@ -1435,8 +1438,8 @@ function withInferredParameters(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Identifier>>) =>
-				rebuilt(node, handle, () => buildInferredParameters$patch(node, ...restItems('elements', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Identifier>>) =>
+				rebuilt(node, handle, () => buildInferredParameters$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`inferred_parameters has no $with.${setter}`);
@@ -1785,7 +1788,7 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildArrayCreationExpression$set(node, 'annotations', { annotations: restItems('annotations', values) })
+					buildArrayCreationExpression$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -1889,9 +1892,7 @@ function withDimensionsExpr(node: object, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildDimensionsExpr$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildDimensionsExpr$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.DimensionsExpr.Config>['expression']>) =>
@@ -2036,8 +2037,8 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 }
 
 export function buildUnqualifiedObjectCreationExpression<
-	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['typeArguments'],
+	AnnotationsSlot extends T.UnqualifiedObjectCreationExpression.Config['annotations'],
 	TypeSlot extends T.UnqualifiedObjectCreationExpression.Config['type'],
 	ArgumentsSlot extends T.UnqualifiedObjectCreationExpression.Config['arguments'],
 	ClassBodySlot extends T.UnqualifiedObjectCreationExpression.Config['classBody']
@@ -2045,8 +2046,8 @@ export function buildUnqualifiedObjectCreationExpression<
 	config: RefusingConfig<
 		T.UnqualifiedObjectCreationExpression.Config,
 		{
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -2058,34 +2059,34 @@ export function buildUnqualifiedObjectCreationExpression(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [config]);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_type']>>(config.type);
 	const _arguments = orDefault(config.arguments, () => buildArgumentList());
 	const _class_body = config.classBody;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, '_unqualified_object_creation_expression', {
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnqualifiedObjectCreationExpression as const, {
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnqualifiedObjectCreationExpression as const);
-		storeList(arena, record, 2, _annotations);
-		storeCell(arena, record, 3, _type_arguments);
+		storeCell(arena, record, 2, _type_arguments);
+		storeList(arena, record, 3, _annotations);
 		storeCell(arena, record, 4, _type);
 		storeCell(arena, record, 5, _arguments);
 		storeCell(arena, record, 6, _class_body);
@@ -2099,34 +2100,34 @@ function buildUnqualifiedObjectCreationExpression$patch(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnqualifiedObjectCreationExpression, [config]);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_type']>>(config.type);
 	const _arguments = orDefault(config.arguments, () => buildArgumentList());
 	const _class_body = config.classBody;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, '_unqualified_object_creation_expression', {
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.UnqualifiedObjectCreationExpression as const, {
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnqualifiedObjectCreationExpression as const);
-		patchList(arena, record, 2, _annotations);
-		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchList(arena, record, 3, _annotations);
 		patchCell(arena, record, 4, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 5, carriedSlot(source, 'arguments', _arguments));
 		patchCell(arena, record, 6, carriedSlot(source, 'classBody', _class_body));
@@ -2137,8 +2138,8 @@ function buildUnqualifiedObjectCreationExpression$patch(
 function buildUnqualifiedObjectCreationExpression$set(
 	source: object,
 	...[slot, input]:
-		| ['annotations', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['typeArguments', Partial<T.UnqualifiedObjectCreationExpression.Config>]
+		| ['annotations', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['type', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['arguments', Partial<T.UnqualifiedObjectCreationExpression.Config>]
 		| ['classBody', Partial<T.UnqualifiedObjectCreationExpression.Config>]
@@ -2146,8 +2147,8 @@ function buildUnqualifiedObjectCreationExpression$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'annotations':
 			case 'typeArguments':
+			case 'annotations':
 			case 'type':
 			case 'arguments':
 			case 'classBody':
@@ -2158,6 +2159,18 @@ function buildUnqualifiedObjectCreationExpression$set(
 		}
 	}
 	switch (slot) {
+		case 'typeArguments': {
+			const config = input;
+			const _type_arguments = config.typeArguments;
+			return setSlot(
+				source,
+				TSKindId.UnqualifiedObjectCreationExpression as const,
+				'_unqualified_object_creation_expression',
+				0,
+				'typeArguments',
+				_type_arguments
+			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
+		}
 		case 'annotations': {
 			const config = input;
 			const _annotations = listStorage<NonNullable<T.UnqualifiedObjectCreationExpression['_annotations']>>(
@@ -2167,21 +2180,9 @@ function buildUnqualifiedObjectCreationExpression$set(
 				source,
 				TSKindId.UnqualifiedObjectCreationExpression as const,
 				'_unqualified_object_creation_expression',
-				0,
+				1,
 				'annotations',
 				_annotations
-			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
-		}
-		case 'typeArguments': {
-			const config = input;
-			const _type_arguments = config.typeArguments;
-			return setSlot(
-				source,
-				TSKindId.UnqualifiedObjectCreationExpression as const,
-				'_unqualified_object_creation_expression',
-				1,
-				'typeArguments',
-				_type_arguments
 			) as unknown as T.UnqualifiedObjectCreationExpression.Bound;
 		}
 		case 'type': {
@@ -2225,18 +2226,21 @@ function buildUnqualifiedObjectCreationExpression$set(
 function withUnqualifiedObjectCreationExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'typeArguments':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildUnqualifiedObjectCreationExpression$set(node, 'typeArguments', { typeArguments: value })
+					)
+				)
+			);
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression$set(node, 'annotations', {
-						annotations: restItems('annotations', values)
-					})
-				)
-			);
-		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
-				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression$set(node, 'typeArguments', { typeArguments: value })
+					buildUnqualifiedObjectCreationExpression$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -2244,15 +2248,25 @@ function withUnqualifiedObjectCreationExpression(node: object, setter: string, a
 				rebuilt(node, handle, () => buildUnqualifiedObjectCreationExpression$set(node, 'type', { type: value }))
 			);
 		case 'arguments':
-			return applySetter(args, (value: Admit<T.ArgumentList>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression$set(node, 'arguments', { arguments: value })
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+						(value: Admit<T.ArgumentList>) =>
+							buildUnqualifiedObjectCreationExpression$set(node, 'arguments', { arguments: value })
+					)
 				)
 			);
 		case 'classBody':
-			return applySetter(args, (value?: Admit<T.ClassBody>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildUnqualifiedObjectCreationExpression$set(node, 'classBody', { classBody: value })
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ClassBody as const, optional: true, make: buildClassBody },
+						(value?: Admit<T.ClassBody>) =>
+							buildUnqualifiedObjectCreationExpression$set(node, 'classBody', { classBody: value })
+					)
 				)
 			);
 	}
@@ -2693,8 +2707,15 @@ function withMethodInvocation(node: object, setter: string, args: readonly unkno
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodInvocation.Config>['arguments']>) =>
-						rebuilt(node, handle, () => buildMethodInvocation$set(node, 'arguments', { arguments: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								(value: Admit<NonNullable<T.MethodInvocation.Config>['arguments']>) =>
+									buildMethodInvocation$set(node, 'arguments', { arguments: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -2713,7 +2734,11 @@ export function buildArgumentList(): T.EmptyArgumentList;
 export function buildArgumentList<A extends Admit<T.Expression[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentList, 'expressions'>>
 ): T.ArgumentList.Bound;
-export function buildArgumentList(...children: Admit<T.Expression[]>): T.ArgumentList.Bound {
+export function buildArgumentList<V extends ListItems<Admit<T.Expression[]>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentList, 'expressions'>>
+): T.ArgumentList.Bound;
+export function buildArgumentList(...args: unknown[]): T.ArgumentList.Bound {
+	const children = restItems(args) as unknown as Admit<T.Expression[]>;
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
 	const _expression = rejectBareText(children, 'ArgumentList.expressions', 'a built Expression');
 	const handle = currentHandle();
@@ -2728,7 +2753,8 @@ export function buildArgumentList(...children: Admit<T.Expression[]>): T.Argumen
 	});
 }
 
-function buildArgumentList$patch(source: object, ...children: Admit<T.Expression[]>): T.ArgumentList.Bound {
+function buildArgumentList$patch(source: object, ...args: unknown[]): T.ArgumentList.Bound {
+	const children = restItems(args) as unknown as Admit<T.Expression[]>;
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
 	const _expression = rejectBareText(children, 'ArgumentList.expressions', 'a built Expression');
 	const handle = currentHandle();
@@ -2747,7 +2773,7 @@ function withArgumentList(node: object, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'expressions':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
-				rebuilt(node, handle, () => buildArgumentList$patch(node, ...restItems('expressions', vs)))
+				rebuilt(node, handle, () => buildArgumentList$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`argument_list has no $with.${setter}`);
@@ -2866,8 +2892,15 @@ function withMethodReference(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildMethodReference$set(node, 'content', { content: value }))
 			);
 		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
-				rebuilt(node, handle, () => buildMethodReference$set(node, 'typeArguments', { typeArguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildMethodReference$set(node, 'typeArguments', { typeArguments: value })
+					)
+				)
 			);
 		case 'method':
 			return applySetter(args, (value: Admit<NonNullable<T.MethodReference.Config>['method']>) =>
@@ -2881,7 +2914,11 @@ export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments<A extends Admit<(T.Type | T.Wildcard)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArguments, 'elements'>>
 ): T.TypeArguments.Bound;
-export function buildTypeArguments(...children: Admit<(T.Type | T.Wildcard)[]>): T.TypeArguments.Bound {
+export function buildTypeArguments<V extends ListItems<Admit<(T.Type | T.Wildcard)[]>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArguments, 'elements'>>
+): T.TypeArguments.Bound;
+export function buildTypeArguments(...args: unknown[]): T.TypeArguments.Bound {
+	const children = restItems(args) as unknown as Admit<(T.Type | T.Wildcard)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
 	const _element = rejectBareText(children, 'TypeArguments.elements', 'a built Type / Wildcard');
 	const handle = currentHandle();
@@ -2896,7 +2933,8 @@ export function buildTypeArguments(...children: Admit<(T.Type | T.Wildcard)[]>):
 	});
 }
 
-function buildTypeArguments$patch(source: object, ...children: Admit<(T.Type | T.Wildcard)[]>): T.TypeArguments.Bound {
+function buildTypeArguments$patch(source: object, ...args: unknown[]): T.TypeArguments.Bound {
+	const children = restItems(args) as unknown as Admit<(T.Type | T.Wildcard)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArguments, children);
 	const _element = rejectBareText(children, 'TypeArguments.elements', 'a built Type / Wildcard');
 	const handle = currentHandle();
@@ -2915,7 +2953,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.Type | T.Wildcard>[]) =>
-				rebuilt(node, handle, () => buildTypeArguments$patch(node, ...restItems('elements', vs)))
+				rebuilt(node, handle, () => buildTypeArguments$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`type_arguments has no $with.${setter}`);
@@ -3021,9 +3059,7 @@ function withWildcard(node: object, setter: string, args: readonly unknown[]): u
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildWildcard$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildWildcard$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'wildcardBounds':
 			return hoistedWith(
@@ -3092,7 +3128,11 @@ function withWildcardBounds(node: object, setter: string, args: readonly unknown
 export function buildDimensions<A extends Admit<(T.MarkerAnnotation | T.Annotation)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.Dimensions.Bound;
-export function buildDimensions(...children: Admit<(T.MarkerAnnotation | T.Annotation)[]>): T.Dimensions.Bound {
+export function buildDimensions<V extends ListItems<Admit<(T.MarkerAnnotation | T.Annotation)[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.Dimensions.Bound;
+export function buildDimensions(...args: unknown[]): T.Dimensions.Bound {
+	const children = restItems(args) as unknown as Admit<(T.MarkerAnnotation | T.Annotation)[]>;
 	currentHandle()?.admit?.(TSKindId.Dimensions, children);
 	const _annotations = rejectBareText(children, 'Dimensions.annotations', 'a built MarkerAnnotation / Annotation');
 	const handle = currentHandle();
@@ -3107,10 +3147,8 @@ export function buildDimensions(...children: Admit<(T.MarkerAnnotation | T.Annot
 	});
 }
 
-function buildDimensions$patch(
-	source: object,
-	...children: Admit<(T.MarkerAnnotation | T.Annotation)[]>
-): T.Dimensions.Bound {
+function buildDimensions$patch(source: object, ...args: unknown[]): T.Dimensions.Bound {
+	const children = restItems(args) as unknown as Admit<(T.MarkerAnnotation | T.Annotation)[]>;
 	currentHandle()?.admit?.(TSKindId.Dimensions, children);
 	const _annotations = rejectBareText(children, 'Dimensions.annotations', 'a built MarkerAnnotation / Annotation');
 	const handle = currentHandle();
@@ -3129,7 +3167,7 @@ function withDimensions(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...vs: Admit<T.MarkerAnnotation | T.Annotation>[]) =>
-				rebuilt(node, handle, () => buildDimensions$patch(node, ...restItems('annotations', vs)))
+				rebuilt(node, handle, () => buildDimensions$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`dimensions has no $with.${setter}`);
@@ -3290,8 +3328,15 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.SwitchExpression.Config>['body']>) =>
-						rebuilt(node, handle, () => buildSwitchExpression$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.SwitchBlock as const, optional: false, make: buildSwitchBlock },
+								(value: Admit<NonNullable<T.SwitchExpression.Config>['body']>) =>
+									buildSwitchExpression$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -3309,9 +3354,11 @@ function withSwitchExpression(node: object, setter: string, args: readonly unkno
 export function buildSwitchBlock<A extends Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.SwitchBlock.Bound;
-export function buildSwitchBlock(
-	...children: Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>
-): T.SwitchBlock.Bound {
+export function buildSwitchBlock<V extends ListItems<Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.SwitchBlock.Bound;
+export function buildSwitchBlock(...args: unknown[]): T.SwitchBlock.Bound {
+	const children = restItems(args) as unknown as Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>;
 	currentHandle()?.admit?.(TSKindId.SwitchBlock, children);
 	const _content = rejectBareText(children, 'SwitchBlock.contents', 'a built SwitchBlockStatementGroup / SwitchRule');
 	const handle = currentHandle();
@@ -3326,10 +3373,8 @@ export function buildSwitchBlock(
 	});
 }
 
-function buildSwitchBlock$patch(
-	source: object,
-	...children: Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>
-): T.SwitchBlock.Bound {
+function buildSwitchBlock$patch(source: object, ...args: unknown[]): T.SwitchBlock.Bound {
+	const children = restItems(args) as unknown as Admit<(T.SwitchBlockStatementGroup | T.SwitchRule)[]>;
 	currentHandle()?.admit?.(TSKindId.SwitchBlock, children);
 	const _content = rejectBareText(children, 'SwitchBlock.contents', 'a built SwitchBlockStatementGroup / SwitchRule');
 	const handle = currentHandle();
@@ -3348,7 +3393,7 @@ function withSwitchBlock(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'contents':
 			return applySetter(args, (...vs: Admit<T.SwitchBlockStatementGroup | T.SwitchRule>[]) =>
-				rebuilt(node, handle, () => buildSwitchBlock$patch(node, ...restItems('contents', vs)))
+				rebuilt(node, handle, () => buildSwitchBlock$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`switch_block has no $with.${setter}`);
@@ -3462,7 +3507,7 @@ function withSwitchBlockStatementGroup(node: object, setter: string, args: reado
 		case 'switchLabels':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.SwitchLabel>>) =>
 				rebuilt(node, handle, () =>
-					buildSwitchBlockStatementGroup$set(node, 'switchLabels', { switchLabels: restItems('switchLabels', values) })
+					buildSwitchBlockStatementGroup$set(node, 'switchLabels', { switchLabels: restItems(values) })
 				)
 			);
 		case 'statements':
@@ -3477,7 +3522,7 @@ function withSwitchBlockStatementGroup(node: object, setter: string, args: reado
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildSwitchBlockStatementGroup$set(node, 'statements', { statements: restItems('statements', values) })
+						buildSwitchBlockStatementGroup$set(node, 'statements', { statements: restItems(values) })
 					)
 			);
 	}
@@ -3911,8 +3956,15 @@ function withRecordPattern(node: object, setter: string, args: readonly unknown[
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.RecordPattern.Config>['recordPatternBody']>) =>
-						rebuilt(node, handle, () => buildRecordPattern$set(node, 'recordPatternBody', { recordPatternBody: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.RecordPatternBody as const, optional: false, make: buildRecordPatternBody },
+								(value: Admit<NonNullable<T.RecordPattern.Config>['recordPatternBody']>) =>
+									buildRecordPattern$set(node, 'recordPatternBody', { recordPatternBody: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -3931,9 +3983,11 @@ export function buildRecordPatternBody(): T.EmptyRecordPatternBody;
 export function buildRecordPatternBody<A extends Admit<(T.RecordPatternComponent | T.RecordPattern)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.RecordPatternBody.Bound;
-export function buildRecordPatternBody(
-	...children: Admit<(T.RecordPatternComponent | T.RecordPattern)[]>
-): T.RecordPatternBody.Bound {
+export function buildRecordPatternBody<V extends ListItems<Admit<(T.RecordPatternComponent | T.RecordPattern)[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.RecordPatternBody.Bound;
+export function buildRecordPatternBody(...args: unknown[]): T.RecordPatternBody.Bound {
+	const children = restItems(args) as unknown as Admit<(T.RecordPatternComponent | T.RecordPattern)[]>;
 	currentHandle()?.admit?.(TSKindId.RecordPatternBody, children);
 	const _element = rejectBareText(
 		children,
@@ -3952,10 +4006,8 @@ export function buildRecordPatternBody(
 	});
 }
 
-function buildRecordPatternBody$patch(
-	source: object,
-	...children: Admit<(T.RecordPatternComponent | T.RecordPattern)[]>
-): T.RecordPatternBody.Bound {
+function buildRecordPatternBody$patch(source: object, ...args: unknown[]): T.RecordPatternBody.Bound {
+	const children = restItems(args) as unknown as Admit<(T.RecordPatternComponent | T.RecordPattern)[]>;
 	currentHandle()?.admit?.(TSKindId.RecordPatternBody, children);
 	const _element = rejectBareText(
 		children,
@@ -3978,7 +4030,7 @@ function withRecordPatternBody(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.RecordPatternComponent | T.RecordPattern>[]) =>
-				rebuilt(node, handle, () => buildRecordPatternBody$patch(node, ...restItems('elements', vs)))
+				rebuilt(node, handle, () => buildRecordPatternBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`record_pattern_body has no $with.${setter}`);
@@ -4075,7 +4127,9 @@ function withGuard(node: object, setter: string, args: readonly unknown[]): unkn
 
 export function buildBlock(): T.EmptyBlock;
 export function buildBlock<A extends Admit<T.Statement[]>>(...children: A & RefuseUndeclared<A>): T.Block.Bound;
-export function buildBlock(...children: Admit<T.Statement[]>): T.Block.Bound {
+export function buildBlock<V extends ListItems<Admit<T.Statement[]>>>(children: V & RefuseUndeclared<V>): T.Block.Bound;
+export function buildBlock(...args: unknown[]): T.Block.Bound {
+	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Block, children);
 	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
 	const handle = currentHandle();
@@ -4090,7 +4144,8 @@ export function buildBlock(...children: Admit<T.Statement[]>): T.Block.Bound {
 	});
 }
 
-function buildBlock$patch(source: object, ...children: Admit<T.Statement[]>): T.Block.Bound {
+function buildBlock$patch(source: object, ...args: unknown[]): T.Block.Bound {
+	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Block, children);
 	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
 	const handle = currentHandle();
@@ -4109,7 +4164,7 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 	switch (setter) {
 		case 'statements':
 			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildBlock$patch(node, ...restItems('statements', vs)))
+				rebuilt(node, handle, () => buildBlock$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`block has no $with.${setter}`);
@@ -4758,8 +4813,15 @@ function withSynchronizedStatement(node: object, setter: string, args: readonly 
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.SynchronizedStatement.Config>['body']>) =>
-						rebuilt(node, handle, () => buildSynchronizedStatement$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.SynchronizedStatement.Config>['body']>) =>
+									buildSynchronizedStatement$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -4937,8 +4999,15 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
-						rebuilt(node, handle, () => buildCatchClause$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.CatchClause.Config>['body']>) =>
+									buildCatchClause$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5109,8 +5178,14 @@ function withCatchFormalParameter(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildCatchFormalParameter$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildCatchFormalParameter$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'catchType':
 			return hoistedWith(
@@ -5123,8 +5198,15 @@ function withCatchFormalParameter(node: object, setter: string, args: readonly u
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.CatchFormalParameter.Config>['catchType']>) =>
-						rebuilt(node, handle, () => buildCatchFormalParameter$set(node, 'catchType', { catchType: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.CatchType as const, optional: false, make: buildCatchType },
+								(value: Admit<NonNullable<T.CatchFormalParameter.Config>['catchType']>) =>
+									buildCatchFormalParameter$set(node, 'catchType', { catchType: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5139,17 +5221,27 @@ function withCatchFormalParameter(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildCatchFormalParameter$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildCatchFormalParameter$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildCatchFormalParameter$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 	}
 	throw new Error(`catch_formal_parameter has no $with.${setter}`);
 }
 
-export function buildCatchType<A extends NonEmptyArray<Admit<T.UnannotatedType>>>(
+export function buildCatchType<A extends NonEmptyArgs<Admit<T.UnannotatedType>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.CatchType, 'unannotatedTypes'>>
 ): T.CatchType.Bound;
-export function buildCatchType(...children: NonEmptyArray<Admit<T.UnannotatedType>>): T.CatchType.Bound {
+export function buildCatchType<V extends ListItems<NonEmptyArgs<Admit<T.UnannotatedType>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.CatchType, 'unannotatedTypes'>>
+): T.CatchType.Bound;
+export function buildCatchType(...args: unknown[]): T.CatchType.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.UnannotatedType>>;
 	currentHandle()?.admit?.(TSKindId.CatchType, children);
 	const _unannotated_type = rejectBareText(children, 'CatchType.unannotatedTypes', 'a built UnannotatedType');
 	const handle = currentHandle();
@@ -5164,7 +5256,8 @@ export function buildCatchType(...children: NonEmptyArray<Admit<T.UnannotatedTyp
 	});
 }
 
-function buildCatchType$patch(source: object, ...children: NonEmptyArray<Admit<T.UnannotatedType>>): T.CatchType.Bound {
+function buildCatchType$patch(source: object, ...args: unknown[]): T.CatchType.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.UnannotatedType>>;
 	currentHandle()?.admit?.(TSKindId.CatchType, children);
 	const _unannotated_type = rejectBareText(children, 'CatchType.unannotatedTypes', 'a built UnannotatedType');
 	const handle = currentHandle();
@@ -5182,8 +5275,8 @@ function withCatchType(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'unannotatedTypes':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.UnannotatedType>>) =>
-				rebuilt(node, handle, () => buildCatchType$patch(node, ...restItems('unannotatedTypes', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.UnannotatedType>>) =>
+				rebuilt(node, handle, () => buildCatchType$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`catch_type has no $with.${setter}`);
@@ -5194,6 +5287,9 @@ export function buildFinallyClause<V extends Admit<T.Block>>(
 ): ReturnType<typeof _buildFinallyClause>;
 export function buildFinallyClause<A extends Admit<T.Statement[]>>(
 	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildFinallyClause>;
 export function buildFinallyClause(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
@@ -5267,8 +5363,14 @@ function withFinallyClause(node: object, setter: string, args: readonly unknown[
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Block>>) =>
-						rebuilt(node, handle, () => _buildFinallyClause$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.Block>>) => _buildFinallyClause$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5530,8 +5632,15 @@ function withTryWithResourcesStatement(node: object, setter: string, args: reado
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TryWithResourcesStatement.Config>['body']>) =>
-						rebuilt(node, handle, () => buildTryWithResourcesStatement$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.TryWithResourcesStatement.Config>['body']>) =>
+									buildTryWithResourcesStatement$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -5545,7 +5654,7 @@ function withTryWithResourcesStatement(node: object, setter: string, args: reado
 		case 'catchClauses':
 			return applySetter(args, (...values: Admit<T.CatchClause[]>) =>
 				rebuilt(node, handle, () =>
-					buildTryWithResourcesStatement$set(node, 'catchClauses', { catchClauses: restItems('catchClauses', values) })
+					buildTryWithResourcesStatement$set(node, 'catchClauses', { catchClauses: restItems(values) })
 				)
 			);
 		case 'finallyClause':
@@ -5559,12 +5668,19 @@ function withTryWithResourcesStatement(node: object, setter: string, args: reado
 export function buildResourceSpecification<V extends Admit<T.Resources>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildResourceSpecification>;
-export function buildResourceSpecification<A extends NonEmptyArray<Admit<T.Resource>>>(
+export function buildResourceSpecification<A extends NonEmptyArgs<Admit<T.Resource>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResourceSpecification>;
-export function buildResourceSpecification<A extends NonEmptyArray<Admit<T.Resource>>>(
+export function buildResourceSpecification<A extends NonEmptyArgs<Admit<T.Resource>>>(
 	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildResourceSpecification>;
+export function buildResourceSpecification<V extends ListItems<NonEmptyArgs<Admit<T.Resource>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildResourceSpecification>;
+export function buildResourceSpecification<V extends ListItems<NonEmptyArgs<Admit<T.Resource>>>>(
+	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildResourceSpecification>;
 export function buildResourceSpecification(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -6124,8 +6240,7 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 					...values: Admit<
 						Extract<NonNullable<NonNullable<T.ForStatement.Config>['updates']>, readonly unknown[]>[number][]
 					>
-				) =>
-					rebuilt(node, handle, () => buildForStatement$set(node, 'updates', { updates: restItems('updates', values) }))
+				) => rebuilt(node, handle, () => buildForStatement$set(node, 'updates', { updates: restItems(values) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['body']>) =>
@@ -6342,8 +6457,14 @@ function withEnhancedForStatement(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildEnhancedForStatement$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildEnhancedForStatement$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.EnhancedForStatement.Config>['type']>) =>
@@ -6354,8 +6475,14 @@ function withEnhancedForStatement(node: object, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildEnhancedForStatement$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildEnhancedForStatement$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildEnhancedForStatement$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.EnhancedForStatement.Config>['value']>) =>
@@ -6539,8 +6666,15 @@ function withAnnotation(node: object, setter: string, args: readonly unknown[]):
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Annotation.Config>['arguments']>) =>
-						rebuilt(node, handle, () => buildAnnotation$set(node, 'arguments', { arguments: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.AnnotationArgumentList as const, optional: false, make: buildAnnotationArgumentList },
+								(value: Admit<NonNullable<T.Annotation.Config>['arguments']>) =>
+									buildAnnotation$set(node, 'arguments', { arguments: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -6562,11 +6696,17 @@ export function buildAnnotationArgumentList<
 >(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AnnotationArgumentList, 'contents'>>
 ): T.AnnotationArgumentList.Bound;
-export function buildAnnotationArgumentList(
-	...children: Admit<
-		(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]
+export function buildAnnotationArgumentList<
+	V extends ListItems<
+		Admit<(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]>
 	>
-): T.AnnotationArgumentList.Bound {
+>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.AnnotationArgumentList, 'contents'>>
+): T.AnnotationArgumentList.Bound;
+export function buildAnnotationArgumentList(...args: unknown[]): T.AnnotationArgumentList.Bound {
+	const children = restItems(args) as unknown as Admit<
+		(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]
+	>;
 	currentHandle()?.admit?.(TSKindId.AnnotationArgumentList, children);
 	const _content = rejectBareText(
 		children,
@@ -6585,12 +6725,10 @@ export function buildAnnotationArgumentList(
 	});
 }
 
-function buildAnnotationArgumentList$patch(
-	source: object,
-	...children: Admit<
+function buildAnnotationArgumentList$patch(source: object, ...args: unknown[]): T.AnnotationArgumentList.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)[]
-	>
-): T.AnnotationArgumentList.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.AnnotationArgumentList, children);
 	const _content = rejectBareText(
 		children,
@@ -6618,7 +6756,7 @@ function withAnnotationArgumentList(node: object, setter: string, args: readonly
 					...vs: Admit<
 						T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair
 					>[]
-				) => rebuilt(node, handle, () => buildAnnotationArgumentList$patch(node, ...restItems('contents', vs)))
+				) => rebuilt(node, handle, () => buildAnnotationArgumentList$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`annotation_argument_list has no $with.${setter}`);
@@ -6722,15 +6860,30 @@ export function buildElementValueArrayInitializer<V extends Admit<T.ElementValue
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer<
-	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer<
-	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValueArrayInitializer>;
+export function buildElementValueArrayInitializer<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValueArrayInitializer>;
+export function buildElementValueArrayInitializer<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -7003,9 +7156,7 @@ function withModuleDeclaration(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildModuleDeclaration$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildModuleDeclaration$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'reflective':
 			return applySetter(args, (value?: Admit<NonNullable<T.ModuleDeclaration.Config>['reflective']>) =>
@@ -7026,8 +7177,15 @@ function withModuleDeclaration(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
-						rebuilt(node, handle, () => buildModuleDeclaration$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ModuleBody as const, optional: false, make: buildModuleBody },
+								(value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
+									buildModuleDeclaration$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -7046,7 +7204,11 @@ export function buildModuleBody(): T.EmptyModuleBody;
 export function buildModuleBody<A extends Admit<T.ModuleDirective[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.ModuleBody.Bound;
-export function buildModuleBody(...children: Admit<T.ModuleDirective[]>): T.ModuleBody.Bound {
+export function buildModuleBody<V extends ListItems<Admit<T.ModuleDirective[]>>>(
+	children: V & RefuseUndeclared<V>
+): T.ModuleBody.Bound;
+export function buildModuleBody(...args: unknown[]): T.ModuleBody.Bound {
+	const children = restItems(args) as unknown as Admit<T.ModuleDirective[]>;
 	currentHandle()?.admit?.(TSKindId.ModuleBody, children);
 	const _module_directives = rejectBareText(children, 'ModuleBody.moduleDirectives', 'a built ModuleDirective');
 	const handle = currentHandle();
@@ -7061,7 +7223,8 @@ export function buildModuleBody(...children: Admit<T.ModuleDirective[]>): T.Modu
 	});
 }
 
-function buildModuleBody$patch(source: object, ...children: Admit<T.ModuleDirective[]>): T.ModuleBody.Bound {
+function buildModuleBody$patch(source: object, ...args: unknown[]): T.ModuleBody.Bound {
+	const children = restItems(args) as unknown as Admit<T.ModuleDirective[]>;
 	currentHandle()?.admit?.(TSKindId.ModuleBody, children);
 	const _module_directives = rejectBareText(children, 'ModuleBody.moduleDirectives', 'a built ModuleDirective');
 	const handle = currentHandle();
@@ -7080,7 +7243,7 @@ function withModuleBody(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'moduleDirectives':
 			return applySetter(args, (...vs: Admit<T.ModuleDirective>[]) =>
-				rebuilt(node, handle, () => buildModuleBody$patch(node, ...restItems('moduleDirectives', vs)))
+				rebuilt(node, handle, () => buildModuleBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`module_body has no $with.${setter}`);
@@ -7197,7 +7360,7 @@ function withRequiresModuleDirective(node: object, setter: string, args: readonl
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildRequiresModuleDirective$set(node, 'modifiers', { modifiers: restItems('modifiers', values) })
+						buildRequiresModuleDirective$set(node, 'modifiers', { modifiers: restItems(values) })
 					)
 			);
 		case 'module':
@@ -7307,9 +7470,7 @@ function withExportsModuleDirective(node: object, setter: string, args: readonly
 			);
 		case 'modules':
 			return applySetter(args, (...values: Admit<(T.Identifier | T.ScopedIdentifier)[]>) =>
-				rebuilt(node, handle, () =>
-					buildExportsModuleDirective$set(node, 'modules', { modules: restItems('modules', values) })
-				)
+				rebuilt(node, handle, () => buildExportsModuleDirective$set(node, 'modules', { modules: restItems(values) }))
 			);
 	}
 	throw new Error(`exports_module_directive has no $with.${setter}`);
@@ -7414,9 +7575,7 @@ function withOpensModuleDirective(node: object, setter: string, args: readonly u
 			);
 		case 'modules':
 			return applySetter(args, (...values: Admit<(T.Identifier | T.ScopedIdentifier)[]>) =>
-				rebuilt(node, handle, () =>
-					buildOpensModuleDirective$set(node, 'modules', { modules: restItems('modules', values) })
-				)
+				rebuilt(node, handle, () => buildOpensModuleDirective$set(node, 'modules', { modules: restItems(values) }))
 			);
 	}
 	throw new Error(`opens_module_directive has no $with.${setter}`);
@@ -7570,7 +7729,7 @@ function withProvidesModuleDirective(node: object, setter: string, args: readonl
 		case 'providers':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier | T.ScopedIdentifier>>) =>
 				rebuilt(node, handle, () =>
-					buildProvidesModuleDirective$set(node, 'providers', { providers: restItems('providers', values) })
+					buildProvidesModuleDirective$set(node, 'providers', { providers: restItems(values) })
 				)
 			);
 	}
@@ -7670,7 +7829,7 @@ function withPackageDeclaration(node: object, setter: string, args: readonly unk
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildPackageDeclaration$set(node, 'annotations', { annotations: restItems('annotations', values) })
+					buildPackageDeclaration$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'name':
@@ -7971,8 +8130,14 @@ function withEnumDeclaration(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildEnumDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildEnumDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -7985,22 +8150,27 @@ function withEnumDeclaration(node: object, setter: string, args: readonly unknow
 				'_interfaces',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.EnumDeclaration.Config>['interfaces']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.EnumDeclaration.Config>['interfaces']>) =>
+								rebuilt(node, handle, () => buildEnumDeclaration$set(node, 'interfaces', { interfaces: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.EnumDeclaration.Config>['interfaces']>) =>
+										buildEnumDeclaration$set(node, 'interfaces', { interfaces: value }))(
+										(list === undefined ? undefined : buildSuperInterfaces(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.EnumDeclaration.Config>['interfaces']>) =>
 						rebuilt(node, handle, () => buildEnumDeclaration$set(node, 'interfaces', { interfaces: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
-				],
 				TSKindId.SuperInterfaces
 			);
 		case 'body':
@@ -8157,8 +8327,15 @@ function withEnumBody(node: object, setter: string, args: readonly unknown[]): u
 				TSKindId.EnumConstants
 			);
 		case 'enumBodyDeclarations':
-			return applySetter(args, (value?: Admit<T.EnumBodyDeclarations>) =>
-				rebuilt(node, handle, () => buildEnumBody$set(node, 'enumBodyDeclarations', { enumBodyDeclarations: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.EnumBodyDeclarations as const, optional: true, make: buildEnumBodyDeclarations },
+						(value?: Admit<T.EnumBodyDeclarations>) =>
+							buildEnumBody$set(node, 'enumBodyDeclarations', { enumBodyDeclarations: value })
+					)
+				)
 			);
 	}
 	throw new Error(`enum_body has no $with.${setter}`);
@@ -8182,8 +8359,28 @@ export function buildEnumBodyDeclarations<
 		)[]
 	>
 >(...children: A & RefuseUndeclared<A>): T.EnumBodyDeclarations.Bound;
-export function buildEnumBodyDeclarations(
-	...children: Admit<
+export function buildEnumBodyDeclarations<
+	V extends ListItems<
+		Admit<
+			(
+				| T.FieldDeclaration
+				| T.RecordDeclaration
+				| T.MethodDeclaration
+				| T.CompactConstructorDeclaration
+				| T.ClassDeclaration
+				| T.InterfaceDeclaration
+				| T.AnnotationTypeDeclaration
+				| T.EnumDeclaration
+				| T.Block
+				| T.StaticInitializer
+				| T.ConstructorDeclaration
+				| TSKindId.Semi
+			)[]
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.EnumBodyDeclarations.Bound;
+export function buildEnumBodyDeclarations(...args: unknown[]): T.EnumBodyDeclarations.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.FieldDeclaration
 			| T.RecordDeclaration
@@ -8198,8 +8395,7 @@ export function buildEnumBodyDeclarations(
 			| T.ConstructorDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.EnumBodyDeclarations.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.EnumBodyDeclarations, children);
 	const _class_body_declarations = rejectBareText(
 		children,
@@ -8219,9 +8415,8 @@ export function buildEnumBodyDeclarations(
 	});
 }
 
-function buildEnumBodyDeclarations$patch(
-	source: object,
-	...children: Admit<
+function buildEnumBodyDeclarations$patch(source: object, ...args: unknown[]): T.EnumBodyDeclarations.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.FieldDeclaration
 			| T.RecordDeclaration
@@ -8236,8 +8431,7 @@ function buildEnumBodyDeclarations$patch(
 			| T.ConstructorDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.EnumBodyDeclarations.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.EnumBodyDeclarations, children);
 	const _class_body_declarations = rejectBareText(
 		children,
@@ -8277,8 +8471,7 @@ function withEnumBodyDeclarations(node: object, setter: string, args: readonly u
 						| T.ConstructorDeclaration
 						| TSKindId.Semi
 					>[]
-				) =>
-					rebuilt(node, handle, () => buildEnumBodyDeclarations$patch(node, ...restItems('classBodyDeclarations', vs)))
+				) => rebuilt(node, handle, () => buildEnumBodyDeclarations$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`enum_body_declarations has no $with.${setter}`);
@@ -8412,20 +8605,38 @@ function withEnumConstant(node: object, setter: string, args: readonly unknown[]
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildEnumConstant$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildEnumConstant$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildEnumConstant$set(node, 'name', { name: value }))
 			);
 		case 'arguments':
-			return applySetter(args, (value?: Admit<T.ArgumentList>) =>
-				rebuilt(node, handle, () => buildEnumConstant$set(node, 'arguments', { arguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ArgumentList as const, optional: true, make: buildArgumentList },
+						(value?: Admit<T.ArgumentList>) => buildEnumConstant$set(node, 'arguments', { arguments: value })
+					)
+				)
 			);
 		case 'body':
-			return applySetter(args, (value?: Admit<T.ClassBody>) =>
-				rebuilt(node, handle, () => buildEnumConstant$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ClassBody as const, optional: true, make: buildClassBody },
+						(value?: Admit<T.ClassBody>) => buildEnumConstant$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`enum_constant has no $with.${setter}`);
@@ -8715,8 +8926,14 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildClassDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildClassDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -8733,8 +8950,15 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['typeParameters']>) =>
-						rebuilt(node, handle, () => buildClassDeclaration$set(node, 'typeParameters', { typeParameters: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParameters as const, optional: true, make: buildTypeParameters },
+								(value?: Admit<NonNullable<T.ClassDeclaration.Config>['typeParameters']>) =>
+									buildClassDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -8771,22 +8995,27 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				'_implements',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['implements']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['implements']>) =>
+								rebuilt(node, handle, () => buildClassDeclaration$set(node, 'implements', { implements: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.ClassDeclaration.Config>['implements']>) =>
+										buildClassDeclaration$set(node, 'implements', { implements: value }))(
+										(list === undefined ? undefined : buildSuperInterfaces(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.ClassDeclaration.Config>['implements']>) =>
 						rebuilt(node, handle, () => buildClassDeclaration$set(node, 'implements', { implements: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
-				],
 				TSKindId.SuperInterfaces
 			);
 		case 'permits':
@@ -8796,32 +9025,45 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				'_permits',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['permits']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.ClassDeclaration.Config>['permits']>) =>
+								rebuilt(node, handle, () => buildClassDeclaration$set(node, 'permits', { permits: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.ClassDeclaration.Config>['permits']>) =>
+										buildClassDeclaration$set(node, 'permits', { permits: value }))(
+										(list === undefined ? undefined : buildPermits(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.ClassDeclaration.Config>['permits']>) =>
 						rebuilt(node, handle, () => buildClassDeclaration$set(node, 'permits', { permits: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
 				TSKindId.Permits
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<T.ClassBody>) =>
-				rebuilt(node, handle, () => buildClassDeclaration$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ClassBody as const, optional: false, make: buildClassBody },
+						(value: Admit<T.ClassBody>) => buildClassDeclaration$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`class_declaration has no $with.${setter}`);
 }
 
 export function buildModifiers<
-	A extends NonEmptyArray<
+	A extends NonEmptyArgs<
 		Admit<
 			| T.MarkerAnnotation
 			| T.Annotation
@@ -8842,8 +9084,32 @@ export function buildModifiers<
 		>
 	>
 >(...children: A & RefuseUndeclared<A>): T.Modifiers.Bound;
-export function buildModifiers(
-	...children: NonEmptyArray<
+export function buildModifiers<
+	V extends ListItems<
+		NonEmptyArgs<
+			Admit<
+				| T.MarkerAnnotation
+				| T.Annotation
+				| TSKindId.PublicKeyword
+				| TSKindId.ProtectedKeyword
+				| TSKindId.PrivateKeyword
+				| TSKindId.AbstractKeyword
+				| TSKindId.StaticKeyword
+				| TSKindId.FinalKeyword
+				| TSKindId.StrictfpKeyword
+				| TSKindId.DefaultKeyword
+				| TSKindId.SynchronizedKeyword
+				| TSKindId.NativeKeyword
+				| TSKindId.TransientKeyword
+				| TSKindId.VolatileKeyword
+				| TSKindId.SealedKeyword
+				| TSKindId.NonDashsealed
+			>
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.Modifiers.Bound;
+export function buildModifiers(...args: unknown[]): T.Modifiers.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
 		Admit<
 			| T.MarkerAnnotation
 			| T.Annotation
@@ -8862,8 +9128,7 @@ export function buildModifiers(
 			| TSKindId.SealedKeyword
 			| TSKindId.NonDashsealed
 		>
-	>
-): T.Modifiers.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.Modifiers, children);
 	const _elements = rejectBareText(children, 'Modifiers.elements', 'a built MarkerAnnotation / Annotation');
 	const handle = currentHandle();
@@ -8878,9 +9143,8 @@ export function buildModifiers(
 	});
 }
 
-function buildModifiers$patch(
-	source: object,
-	...children: NonEmptyArray<
+function buildModifiers$patch(source: object, ...args: unknown[]): T.Modifiers.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
 		Admit<
 			| T.MarkerAnnotation
 			| T.Annotation
@@ -8899,8 +9163,7 @@ function buildModifiers$patch(
 			| TSKindId.SealedKeyword
 			| TSKindId.NonDashsealed
 		>
-	>
-): T.Modifiers.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.Modifiers, children);
 	const _elements = rejectBareText(children, 'Modifiers.elements', 'a built MarkerAnnotation / Annotation');
 	const handle = currentHandle();
@@ -8921,7 +9184,7 @@ function withModifiers(node: object, setter: string, args: readonly unknown[]): 
 			return applySetter(
 				args,
 				(
-					...vs: NonEmptyArray<
+					...vs: NonEmptyArgs<
 						Admit<
 							| T.MarkerAnnotation
 							| T.Annotation
@@ -8941,16 +9204,20 @@ function withModifiers(node: object, setter: string, args: readonly unknown[]): 
 							| TSKindId.NonDashsealed
 						>
 					>
-				) => rebuilt(node, handle, () => buildModifiers$patch(node, ...restItems('elements', vs)))
+				) => rebuilt(node, handle, () => buildModifiers$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`modifiers has no $with.${setter}`);
 }
 
-export function buildTypeParameters<A extends NonEmptyArray<Admit<T.TypeParameter>>>(
+export function buildTypeParameters<A extends NonEmptyArgs<Admit<T.TypeParameter>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TypeParameters.Bound;
-export function buildTypeParameters(...children: NonEmptyArray<Admit<T.TypeParameter>>): T.TypeParameters.Bound {
+export function buildTypeParameters<V extends ListItems<NonEmptyArgs<Admit<T.TypeParameter>>>>(
+	children: V & RefuseUndeclared<V>
+): T.TypeParameters.Bound;
+export function buildTypeParameters(...args: unknown[]): T.TypeParameters.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TypeParameter>>;
 	currentHandle()?.admit?.(TSKindId.TypeParameters, children);
 	const _type_parameter = rejectBareText(children, 'TypeParameters.typeParameters', 'a built TypeParameter');
 	const handle = currentHandle();
@@ -8965,10 +9232,8 @@ export function buildTypeParameters(...children: NonEmptyArray<Admit<T.TypeParam
 	});
 }
 
-function buildTypeParameters$patch(
-	source: object,
-	...children: NonEmptyArray<Admit<T.TypeParameter>>
-): T.TypeParameters.Bound {
+function buildTypeParameters$patch(source: object, ...args: unknown[]): T.TypeParameters.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TypeParameter>>;
 	currentHandle()?.admit?.(TSKindId.TypeParameters, children);
 	const _type_parameter = rejectBareText(children, 'TypeParameters.typeParameters', 'a built TypeParameter');
 	const handle = currentHandle();
@@ -8986,8 +9251,8 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeParameters':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.TypeParameter>>) =>
-				rebuilt(node, handle, () => buildTypeParameters$patch(node, ...restItems('typeParameters', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.TypeParameter>>) =>
+				rebuilt(node, handle, () => buildTypeParameters$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`type_parameters has no $with.${setter}`);
@@ -9118,9 +9383,7 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildTypeParameter$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildTypeParameter$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'identifier':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -9137,8 +9400,15 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['bounds']>) =>
-						rebuilt(node, handle, () => buildTypeParameter$set(node, 'bounds', { bounds: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeBound as const, optional: true, make: buildTypeBound },
+								(value?: Admit<NonNullable<T.TypeParameter.Config>['bounds']>) =>
+									buildTypeParameter$set(node, 'bounds', { bounds: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -9153,10 +9423,14 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 	throw new Error(`type_parameter has no $with.${setter}`);
 }
 
-export function buildTypeBound<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypeBound<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeBound, 'types'>>
 ): T.TypeBound.Bound;
-export function buildTypeBound(...children: NonEmptyArray<Admit<T.Type>>): T.TypeBound.Bound {
+export function buildTypeBound<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeBound, 'types'>>
+): T.TypeBound.Bound;
+export function buildTypeBound(...args: unknown[]): T.TypeBound.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeBound, children);
 	const _type = rejectBareText(children, 'TypeBound.types', 'a built Type');
 	const handle = currentHandle();
@@ -9171,7 +9445,8 @@ export function buildTypeBound(...children: NonEmptyArray<Admit<T.Type>>): T.Typ
 	});
 }
 
-function buildTypeBound$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeBound.Bound {
+function buildTypeBound$patch(source: object, ...args: unknown[]): T.TypeBound.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeBound, children);
 	const _type = rejectBareText(children, 'TypeBound.types', 'a built Type');
 	const handle = currentHandle();
@@ -9189,8 +9464,8 @@ function withTypeBound(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypeBound$patch(node, ...restItems('types', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildTypeBound$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`type_bound has no $with.${setter}`);
@@ -9240,8 +9515,11 @@ function withSuperclass(node: object, setter: string, args: readonly unknown[]):
 export function buildSuperInterfaces<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSuperInterfaces>;
-export function buildSuperInterfaces<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildSuperInterfaces<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
+): ReturnType<typeof _buildSuperInterfaces>;
+export function buildSuperInterfaces<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildSuperInterfaces>;
 export function buildSuperInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -9310,8 +9588,14 @@ function withSuperInterfaces(node: object, setter: string, args: readonly unknow
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TypeList>>) =>
-						rebuilt(node, handle, () => _buildSuperInterfaces$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeList as const, optional: false, make: buildTypeList },
+								(value: Admit<NonNullable<T.TypeList>>) => _buildSuperInterfaces$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -9323,10 +9607,14 @@ function withSuperInterfaces(node: object, setter: string, args: readonly unknow
 	throw new Error(`super_interfaces has no $with.${setter}`);
 }
 
-export function buildTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildTypeList<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
 ): T.TypeList.Bound;
-export function buildTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.TypeList.Bound {
+export function buildTypeList<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeList, 'types'>>
+): T.TypeList.Bound;
+export function buildTypeList(...args: unknown[]): T.TypeList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeList, children);
 	const _type = rejectBareText(children, 'TypeList.types', 'a built Type');
 	const handle = currentHandle();
@@ -9341,7 +9629,8 @@ export function buildTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.Type
 	});
 }
 
-function buildTypeList$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.TypeList.Bound {
+function buildTypeList$patch(source: object, ...args: unknown[]): T.TypeList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.TypeList, children);
 	const _type = rejectBareText(children, 'TypeList.types', 'a built Type');
 	const handle = currentHandle();
@@ -9359,8 +9648,8 @@ function withTypeList(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildTypeList$patch(node, ...restItems('types', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildTypeList$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`type_list has no $with.${setter}`);
@@ -9369,8 +9658,11 @@ function withTypeList(node: object, setter: string, args: readonly unknown[]): u
 export function buildPermits<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildPermits>;
-export function buildPermits<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildPermits<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
+): ReturnType<typeof _buildPermits>;
+export function buildPermits<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildPermits>;
 export function buildPermits(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -9437,8 +9729,14 @@ function withPermits(node: object, setter: string, args: readonly unknown[]): un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TypeList>>) =>
-						rebuilt(node, handle, () => _buildPermits$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeList as const, optional: false, make: buildTypeList },
+								(value: Admit<NonNullable<T.TypeList>>) => _buildPermits$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -9469,8 +9767,28 @@ export function buildClassBody<
 		)[]
 	>
 >(...children: A & RefuseUndeclared<A>): T.ClassBody.Bound;
-export function buildClassBody(
-	...children: Admit<
+export function buildClassBody<
+	V extends ListItems<
+		Admit<
+			(
+				| T.FieldDeclaration
+				| T.RecordDeclaration
+				| T.MethodDeclaration
+				| T.CompactConstructorDeclaration
+				| T.ClassDeclaration
+				| T.InterfaceDeclaration
+				| T.AnnotationTypeDeclaration
+				| T.EnumDeclaration
+				| T.Block
+				| T.StaticInitializer
+				| T.ConstructorDeclaration
+				| TSKindId.Semi
+			)[]
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.ClassBody.Bound;
+export function buildClassBody(...args: unknown[]): T.ClassBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.FieldDeclaration
 			| T.RecordDeclaration
@@ -9485,8 +9803,7 @@ export function buildClassBody(
 			| T.ConstructorDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.ClassBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.ClassBody, children);
 	const _class_body_declarations = rejectBareText(
 		children,
@@ -9505,9 +9822,8 @@ export function buildClassBody(
 	});
 }
 
-function buildClassBody$patch(
-	source: object,
-	...children: Admit<
+function buildClassBody$patch(source: object, ...args: unknown[]): T.ClassBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.FieldDeclaration
 			| T.RecordDeclaration
@@ -9522,8 +9838,7 @@ function buildClassBody$patch(
 			| T.ConstructorDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.ClassBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.ClassBody, children);
 	const _class_body_declarations = rejectBareText(
 		children,
@@ -9562,7 +9877,7 @@ function withClassBody(node: object, setter: string, args: readonly unknown[]): 
 						| T.ConstructorDeclaration
 						| TSKindId.Semi
 					>[]
-				) => rebuilt(node, handle, () => buildClassBody$patch(node, ...restItems('classBodyDeclarations', vs)))
+				) => rebuilt(node, handle, () => buildClassBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`class_body has no $with.${setter}`);
@@ -9573,6 +9888,9 @@ export function buildStaticInitializer<V extends Admit<T.Block>>(
 ): ReturnType<typeof _buildStaticInitializer>;
 export function buildStaticInitializer<A extends Admit<T.Statement[]>>(
 	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildStaticInitializer>;
+export function buildStaticInitializer<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildStaticInitializer>;
 export function buildStaticInitializer(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
@@ -9646,8 +9964,14 @@ function withStaticInitializer(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Block>>) =>
-						rebuilt(node, handle, () => _buildStaticInitializer$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.Block>>) => _buildStaticInitializer$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -9901,8 +10225,14 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildConstructorDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildConstructorDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'typeParameters':
 			return hoistedWith(
@@ -9915,9 +10245,14 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['typeParameters']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							buildConstructorDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParameters as const, optional: true, make: buildTypeParameters },
+								(value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['typeParameters']>) =>
+									buildConstructorDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
 						)
 					),
 				undefined,
@@ -9948,8 +10283,15 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['throws']>) =>
-						rebuilt(node, handle, () => buildConstructorDeclaration$set(node, 'throws', { throws: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Throws as const, optional: true, make: buildThrows },
+								(value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['throws']>) =>
+									buildConstructorDeclaration$set(node, 'throws', { throws: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -10089,9 +10431,7 @@ function withConstructorBody(node: object, setter: string, args: readonly unknow
 						Extract<NonNullable<NonNullable<T.ConstructorBody.Config>['statements']>, readonly unknown[]>[number][]
 					>
 				) =>
-					rebuilt(node, handle, () =>
-						buildConstructorBody$set(node, 'statements', { statements: restItems('statements', values) })
-					)
+					rebuilt(node, handle, () => buildConstructorBody$set(node, 'statements', { statements: restItems(values) }))
 			);
 	}
 	throw new Error(`constructor_body has no $with.${setter}`);
@@ -10237,8 +10577,15 @@ function withExplicitConstructorInvocation(node: object, setter: string, args: r
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ExplicitConstructorInvocation.Config>['arguments']>) =>
-						rebuilt(node, handle, () => buildExplicitConstructorInvocation$set(node, 'arguments', { arguments: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								(value: Admit<NonNullable<T.ExplicitConstructorInvocation.Config>['arguments']>) =>
+									buildExplicitConstructorInvocation$set(node, 'arguments', { arguments: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -10455,8 +10802,14 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildFieldDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildFieldDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldDeclaration.Config>['type']>) =>
@@ -10464,9 +10817,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () =>
-					buildFieldDeclaration$set(node, 'declarators', { declarators: restItems('declarators', values) })
-				)
+				rebuilt(node, handle, () => buildFieldDeclaration$set(node, 'declarators', { declarators: restItems(values) }))
 			);
 	}
 	throw new Error(`field_declaration has no $with.${setter}`);
@@ -10711,8 +11062,14 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildRecordDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -10729,8 +11086,15 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['typeParameters']>) =>
-						rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'typeParameters', { typeParameters: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParameters as const, optional: true, make: buildTypeParameters },
+								(value?: Admit<NonNullable<T.RecordDeclaration.Config>['typeParameters']>) =>
+									buildRecordDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -10752,27 +11116,38 @@ function withRecordDeclaration(node: object, setter: string, args: readonly unkn
 				'_implements',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
+								rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'implements', { implements: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
+										buildRecordDeclaration$set(node, 'implements', { implements: value }))(
+										(list === undefined ? undefined : buildSuperInterfaces(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.RecordDeclaration.Config>['implements']>) =>
 						rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'implements', { implements: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildSuperInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
-				],
 				TSKindId.SuperInterfaces
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<T.ClassBody>) =>
-				rebuilt(node, handle, () => buildRecordDeclaration$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ClassBody as const, optional: false, make: buildClassBody },
+						(value: Admit<T.ClassBody>) => buildRecordDeclaration$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`record_declaration has no $with.${setter}`);
@@ -10895,16 +11270,28 @@ function withAnnotationTypeDeclaration(node: object, setter: string, args: reado
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildAnnotationTypeDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildAnnotationTypeDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildAnnotationTypeDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<T.AnnotationTypeBody>) =>
-				rebuilt(node, handle, () => buildAnnotationTypeDeclaration$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.AnnotationTypeBody as const, optional: false, make: buildAnnotationTypeBody },
+						(value: Admit<T.AnnotationTypeBody>) => buildAnnotationTypeDeclaration$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`annotation_type_declaration has no $with.${setter}`);
@@ -10924,8 +11311,23 @@ export function buildAnnotationTypeBody<
 		)[]
 	>
 >(...children: A & RefuseUndeclared<A>): T.AnnotationTypeBody.Bound;
-export function buildAnnotationTypeBody(
-	...children: Admit<
+export function buildAnnotationTypeBody<
+	V extends ListItems<
+		Admit<
+			(
+				| T.AnnotationTypeElementDeclaration
+				| T.ConstantDeclaration
+				| T.ClassDeclaration
+				| T.InterfaceDeclaration
+				| T.EnumDeclaration
+				| T.AnnotationTypeDeclaration
+				| TSKindId.Semi
+			)[]
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.AnnotationTypeBody.Bound;
+export function buildAnnotationTypeBody(...args: unknown[]): T.AnnotationTypeBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.AnnotationTypeElementDeclaration
 			| T.ConstantDeclaration
@@ -10935,8 +11337,7 @@ export function buildAnnotationTypeBody(
 			| T.AnnotationTypeDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.AnnotationTypeBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeBody, children);
 	const _elements = rejectBareText(
 		children,
@@ -10955,9 +11356,8 @@ export function buildAnnotationTypeBody(
 	});
 }
 
-function buildAnnotationTypeBody$patch(
-	source: object,
-	...children: Admit<
+function buildAnnotationTypeBody$patch(source: object, ...args: unknown[]): T.AnnotationTypeBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.AnnotationTypeElementDeclaration
 			| T.ConstantDeclaration
@@ -10967,8 +11367,7 @@ function buildAnnotationTypeBody$patch(
 			| T.AnnotationTypeDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.AnnotationTypeBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeBody, children);
 	const _elements = rejectBareText(
 		children,
@@ -11002,7 +11401,7 @@ function withAnnotationTypeBody(node: object, setter: string, args: readonly unk
 						| T.AnnotationTypeDeclaration
 						| TSKindId.Semi
 					>[]
-				) => rebuilt(node, handle, () => buildAnnotationTypeBody$patch(node, ...restItems('elements', vs)))
+				) => rebuilt(node, handle, () => buildAnnotationTypeBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`annotation_type_body has no $with.${setter}`);
@@ -11187,8 +11586,15 @@ function withAnnotationTypeElementDeclaration(node: object, setter: string, args
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildAnnotationTypeElementDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) =>
+							buildAnnotationTypeElementDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.AnnotationTypeElementDeclaration.Config>['type']>) =>
@@ -11199,9 +11605,14 @@ function withAnnotationTypeElementDeclaration(node: object, setter: string, args
 				rebuilt(node, handle, () => buildAnnotationTypeElementDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildAnnotationTypeElementDeclaration$set(node, 'dimensions', { dimensions: value })
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) =>
+							buildAnnotationTypeElementDeclaration$set(node, 'dimensions', { dimensions: value })
+					)
 				)
 			);
 		case 'value':
@@ -11478,8 +11889,14 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildInterfaceDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -11496,9 +11913,14 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							buildInterfaceDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParameters as const, optional: true, make: buildTypeParameters },
+								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['typeParameters']>) =>
+									buildInterfaceDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
 						)
 					),
 				undefined,
@@ -11517,24 +11939,31 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				'_extends_interfaces',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces']>) =>
+								rebuilt(node, handle, () =>
+									buildInterfaceDeclaration$set(node, 'extendsInterfaces', { extendsInterfaces: value })
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces']>) =>
+										buildInterfaceDeclaration$set(node, 'extendsInterfaces', { extendsInterfaces: value }))(
+										(list === undefined ? undefined : buildExtendsInterfaces(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['extendsInterfaces']>) =>
 						rebuilt(node, handle, () =>
 							buildInterfaceDeclaration$set(node, 'extendsInterfaces', { extendsInterfaces: value })
 						)
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildExtendsInterfaces((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
-				],
 				TSKindId.ExtendsInterfaces
 			);
 		case 'permits':
@@ -11544,25 +11973,38 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				'_permits',
 				'typeList',
 				true,
-				undefined,
+				{ kind: TSKindId.TypeList as const, optional: true, make: buildTypeList },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['permits']>) =>
+					args.length === 0
+						? applySetter(args, (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['permits']>) =>
+								rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'permits', { permits: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['permits']>) =>
+										buildInterfaceDeclaration$set(node, 'permits', { permits: value }))(
+										(list === undefined ? undefined : buildPermits(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['permits']>) =>
 						rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'permits', { permits: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildPermits((buildTypeList as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
 				TSKindId.Permits
 			);
 		case 'body':
-			return applySetter(args, (value: Admit<T.InterfaceBody>) =>
-				rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.InterfaceBody as const, optional: false, make: buildInterfaceBody },
+						(value: Admit<T.InterfaceBody>) => buildInterfaceDeclaration$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`interface_declaration has no $with.${setter}`);
@@ -11571,8 +12013,11 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 export function buildExtendsInterfaces<V extends Admit<T.TypeList>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildExtendsInterfaces>;
-export function buildExtendsInterfaces<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildExtendsInterfaces<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeList, 'types'>>
+): ReturnType<typeof _buildExtendsInterfaces>;
+export function buildExtendsInterfaces<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeList, 'types'>>
 ): ReturnType<typeof _buildExtendsInterfaces>;
 export function buildExtendsInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -11641,8 +12086,14 @@ function withExtendsInterfaces(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TypeList>>) =>
-						rebuilt(node, handle, () => _buildExtendsInterfaces$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeList as const, optional: false, make: buildTypeList },
+								(value: Admit<NonNullable<T.TypeList>>) => _buildExtendsInterfaces$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -11669,8 +12120,24 @@ export function buildInterfaceBody<
 		)[]
 	>
 >(...children: A & RefuseUndeclared<A>): T.InterfaceBody.Bound;
-export function buildInterfaceBody(
-	...children: Admit<
+export function buildInterfaceBody<
+	V extends ListItems<
+		Admit<
+			(
+				| T.ConstantDeclaration
+				| T.EnumDeclaration
+				| T.MethodDeclaration
+				| T.ClassDeclaration
+				| T.InterfaceDeclaration
+				| T.RecordDeclaration
+				| T.AnnotationTypeDeclaration
+				| TSKindId.Semi
+			)[]
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.InterfaceBody.Bound;
+export function buildInterfaceBody(...args: unknown[]): T.InterfaceBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.ConstantDeclaration
 			| T.EnumDeclaration
@@ -11681,8 +12148,7 @@ export function buildInterfaceBody(
 			| T.AnnotationTypeDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.InterfaceBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.InterfaceBody, children);
 	const _elements = rejectBareText(
 		children,
@@ -11701,9 +12167,8 @@ export function buildInterfaceBody(
 	});
 }
 
-function buildInterfaceBody$patch(
-	source: object,
-	...children: Admit<
+function buildInterfaceBody$patch(source: object, ...args: unknown[]): T.InterfaceBody.Bound {
+	const children = restItems(args) as unknown as Admit<
 		(
 			| T.ConstantDeclaration
 			| T.EnumDeclaration
@@ -11714,8 +12179,7 @@ function buildInterfaceBody$patch(
 			| T.AnnotationTypeDeclaration
 			| TSKindId.Semi
 		)[]
-	>
-): T.InterfaceBody.Bound {
+	>;
 	currentHandle()?.admit?.(TSKindId.InterfaceBody, children);
 	const _elements = rejectBareText(
 		children,
@@ -11750,7 +12214,7 @@ function withInterfaceBody(node: object, setter: string, args: readonly unknown[
 						| T.AnnotationTypeDeclaration
 						| TSKindId.Semi
 					>[]
-				) => rebuilt(node, handle, () => buildInterfaceBody$patch(node, ...restItems('elements', vs)))
+				) => rebuilt(node, handle, () => buildInterfaceBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
@@ -11868,8 +12332,14 @@ function withConstantDeclaration(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildConstantDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildConstantDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.ConstantDeclaration.Config>['type']>) =>
@@ -11878,7 +12348,7 @@ function withConstantDeclaration(node: object, setter: string, args: readonly un
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildConstantDeclaration$set(node, 'declarators', { declarators: restItems('declarators', values) })
+					buildConstantDeclaration$set(node, 'declarators', { declarators: restItems(values) })
 				)
 			);
 	}
@@ -12001,8 +12471,14 @@ function withVariableDeclarator(node: object, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildVariableDeclarator$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildVariableDeclarator$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildVariableDeclarator$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.VariableDeclarator.Config>['value']>) =>
@@ -12016,12 +12492,19 @@ export function buildArrayInitializer(): T.EmptyArrayInitializer;
 export function buildArrayInitializer<V extends Admit<T.VariableInitializers>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildArrayInitializer>;
-export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
+export function buildArrayInitializer<A extends NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildArrayInitializer>;
-export function buildArrayInitializer<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
+export function buildArrayInitializer<A extends NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildArrayInitializer>;
+export function buildArrayInitializer<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildArrayInitializer>;
+export function buildArrayInitializer<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -12214,9 +12697,7 @@ function withAnnotatedType(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.MarkerAnnotation | T.Annotation>>) =>
-				rebuilt(node, handle, () =>
-					buildAnnotatedType$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildAnnotatedType$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'unannotatedType':
 			return applySetter(args, (value: Admit<NonNullable<T.AnnotatedType.Config>['unannotatedType']>) =>
@@ -12347,7 +12828,7 @@ function withScopedTypeIdentifier(node: object, setter: string, args: readonly u
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildScopedTypeIdentifier$set(node, 'annotations', { annotations: restItems('annotations', values) })
+					buildScopedTypeIdentifier$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'name':
@@ -12490,8 +12971,15 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.GenericType.Config>['typeArguments']>) =>
-						rebuilt(node, handle, () => buildGenericType$set(node, 'typeArguments', { typeArguments: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeArguments as const, optional: false, make: buildTypeArguments },
+								(value: Admit<NonNullable<T.GenericType.Config>['typeArguments']>) =>
+									buildGenericType$set(node, 'typeArguments', { typeArguments: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -12592,8 +13080,14 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				rebuilt(node, handle, () => buildArrayType$set(node, 'element', { element: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildArrayType$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: false, make: buildDimensions },
+						(value: Admit<T.Dimensions>) => buildArrayType$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
@@ -12741,8 +13235,14 @@ function withFormalParameter(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildFormalParameter$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildFormalParameter$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.FormalParameter.Config>['type']>) =>
@@ -12753,8 +13253,14 @@ function withFormalParameter(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildFormalParameter$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildFormalParameter$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildFormalParameter$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 	}
 	throw new Error(`formal_parameter has no $with.${setter}`);
@@ -12884,9 +13390,7 @@ function withReceiverParameter(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildReceiverParameter$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildReceiverParameter$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'unannotatedType':
 			return applySetter(args, (value: Admit<NonNullable<T.ReceiverParameter.Config>['unannotatedType']>) =>
@@ -12894,9 +13398,7 @@ function withReceiverParameter(node: object, setter: string, args: readonly unkn
 			);
 		case 'identifiers':
 			return applySetter(args, (...values: Admit<T.Identifier[]>) =>
-				rebuilt(node, handle, () =>
-					buildReceiverParameter$set(node, 'identifiers', { identifiers: restItems('identifiers', values) })
-				)
+				rebuilt(node, handle, () => buildReceiverParameter$set(node, 'identifiers', { identifiers: restItems(values) }))
 			);
 	}
 	throw new Error(`receiver_parameter has no $with.${setter}`);
@@ -13057,8 +13559,14 @@ function withSpreadParameter(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildSpreadParameter$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildSpreadParameter$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'unannotatedType':
 			return applySetter(args, (value: Admit<NonNullable<T.SpreadParameter.Config>['unannotatedType']>) =>
@@ -13066,9 +13574,7 @@ function withSpreadParameter(node: object, setter: string, args: readonly unknow
 			);
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildSpreadParameter$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildSpreadParameter$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'variableDeclarator':
 			return applySetter(args, (value: Admit<T.VariableDeclarator>) =>
@@ -13078,10 +13584,14 @@ function withSpreadParameter(node: object, setter: string, args: readonly unknow
 	throw new Error(`spread_parameter has no $with.${setter}`);
 }
 
-export function buildThrows<A extends NonEmptyArray<Admit<T.Type>>>(
+export function buildThrows<A extends NonEmptyArgs<Admit<T.Type>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.Throws, 'types'>>
 ): T.Throws.Bound;
-export function buildThrows(...children: NonEmptyArray<Admit<T.Type>>): T.Throws.Bound {
+export function buildThrows<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.Throws, 'types'>>
+): T.Throws.Bound;
+export function buildThrows(...args: unknown[]): T.Throws.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.Throws, children);
 	const _type = rejectBareText(children, 'Throws.types', 'a built Type');
 	const handle = currentHandle();
@@ -13096,7 +13606,8 @@ export function buildThrows(...children: NonEmptyArray<Admit<T.Type>>): T.Throws
 	});
 }
 
-function buildThrows$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.Throws.Bound {
+function buildThrows$patch(source: object, ...args: unknown[]): T.Throws.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	currentHandle()?.admit?.(TSKindId.Throws, children);
 	const _type = rejectBareText(children, 'Throws.types', 'a built Type');
 	const handle = currentHandle();
@@ -13114,8 +13625,8 @@ function withThrows(node: object, setter: string, args: readonly unknown[]): unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildThrows$patch(node, ...restItems('types', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildThrows$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`throws has no $with.${setter}`);
@@ -13246,8 +13757,14 @@ function withLocalVariableDeclaration(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildLocalVariableDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildLocalVariableDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.LocalVariableDeclaration.Config>['type']>) =>
@@ -13256,7 +13773,7 @@ function withLocalVariableDeclaration(node: object, setter: string, args: readon
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildLocalVariableDeclaration$set(node, 'declarators', { declarators: restItems('declarators', values) })
+					buildLocalVariableDeclaration$set(node, 'declarators', { declarators: restItems(values) })
 				)
 			);
 	}
@@ -13568,8 +14085,14 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildMethodDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'typeParameters':
 			return hoistedWith(
@@ -13582,8 +14105,15 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
-						rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeParameters as const, optional: true, make: buildTypeParameters },
+								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
+									buildMethodDeclaration$set(node, 'typeParameters', { typeParameters: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -13596,9 +14126,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 			);
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
-				rebuilt(node, handle, () =>
-					buildMethodDeclaration$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
+				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'annotations', { annotations: restItems(values) }))
 			);
 		case 'returnType':
 			return applySetter(args, (value: Admit<NonNullable<T.MethodDeclaration.Config>['returnType']>) =>
@@ -13613,8 +14141,14 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'parameters', { parameters: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildMethodDeclaration$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 		case 'throws':
 			return hoistedWith(
@@ -13627,8 +14161,15 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['throws']>) =>
-						rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'throws', { throws: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Throws as const, optional: true, make: buildThrows },
+								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['throws']>) =>
+									buildMethodDeclaration$set(node, 'throws', { throws: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -13640,8 +14181,14 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 				TSKindId.Throws
 			);
 		case 'body':
-			return applySetter(args, (value?: Admit<T.Block>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration$set(node, 'body', { body: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Block as const, optional: true, make: buildBlock },
+						(value?: Admit<T.Block>) => buildMethodDeclaration$set(node, 'body', { body: value })
+					)
+				)
 			);
 	}
 	throw new Error(`method_declaration has no $with.${setter}`);
@@ -13788,8 +14335,15 @@ function withCompactConstructorDeclaration(node: object, setter: string, args: r
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildCompactConstructorDeclaration$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) =>
+							buildCompactConstructorDeclaration$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -13806,8 +14360,15 @@ function withCompactConstructorDeclaration(node: object, setter: string, args: r
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.CompactConstructorDeclaration.Config>['body']>) =>
-						rebuilt(node, handle, () => buildCompactConstructorDeclaration$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.CompactConstructorDeclaration.Config>['body']>) =>
+									buildCompactConstructorDeclaration$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -15387,12 +15948,14 @@ function withEscapeSequenceArm5(node: object, setter: string, args: readonly unk
 	throw new Error(`escape_sequence_arm5 has no $with.${setter}`);
 }
 
-export function buildArrayCreationExpressionArm1<A extends NonEmptyArray<Admit<T.DimensionsExpr | T.Dimensions>>>(
+export function buildArrayCreationExpressionArm1<A extends NonEmptyArgs<Admit<T.DimensionsExpr | T.Dimensions>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.ArrayCreationExpressionArm1.Bound;
-export function buildArrayCreationExpressionArm1(
-	...children: NonEmptyArray<Admit<T.DimensionsExpr | T.Dimensions>>
-): T.ArrayCreationExpressionArm1.Bound {
+export function buildArrayCreationExpressionArm1<
+	V extends ListItems<NonEmptyArgs<Admit<T.DimensionsExpr | T.Dimensions>>>
+>(children: V & RefuseUndeclared<V>): T.ArrayCreationExpressionArm1.Bound;
+export function buildArrayCreationExpressionArm1(...args: unknown[]): T.ArrayCreationExpressionArm1.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.DimensionsExpr | T.Dimensions>>;
 	currentHandle()?.admit?.(TSKindId.ArrayCreationExpressionArm1, children);
 	const _dimensions = rejectBareText(
 		children,
@@ -15413,8 +15976,9 @@ export function buildArrayCreationExpressionArm1(
 
 function buildArrayCreationExpressionArm1$patch(
 	source: object,
-	...children: NonEmptyArray<Admit<T.DimensionsExpr | T.Dimensions>>
+	...args: unknown[]
 ): T.ArrayCreationExpressionArm1.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.DimensionsExpr | T.Dimensions>>;
 	currentHandle()?.admit?.(TSKindId.ArrayCreationExpressionArm1, children);
 	const _dimensions = rejectBareText(
 		children,
@@ -15436,8 +16000,8 @@ function withArrayCreationExpressionArm1(node: object, setter: string, args: rea
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'dimensions':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.DimensionsExpr | T.Dimensions>>) =>
-				rebuilt(node, handle, () => buildArrayCreationExpressionArm1$patch(node, ...restItems('dimensions', vs)))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.DimensionsExpr | T.Dimensions>>) =>
+				rebuilt(node, handle, () => buildArrayCreationExpressionArm1$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`array_creation_expression_arm1 has no $with.${setter}`);
@@ -15576,8 +16140,15 @@ function withArrayCreationExpressionArm2(node: object, setter: string, args: rea
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'dimensions':
-			return applySetter(args, (value: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildArrayCreationExpressionArm2$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: false, make: buildDimensions },
+						(value: Admit<T.Dimensions>) =>
+							buildArrayCreationExpressionArm2$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 		case 'value':
 			return hoistedWith(
@@ -15615,16 +16186,21 @@ function withArrayCreationExpressionArm2(node: object, setter: string, args: rea
 	throw new Error(`array_creation_expression_arm2 has no $with.${setter}`);
 }
 
-export function buildResources<A extends NonEmptyArray<Admit<T.Resource>>>(
+export function buildResources<A extends NonEmptyArgs<Admit<T.Resource>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResources>;
-export function buildResources<A extends NonEmptyArray<Admit<T.Resource>>>(
+export function buildResources<V extends ListItems<NonEmptyArgs<Admit<T.Resource>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildResources>;
+export function buildResources<A extends NonEmptyArgs<Admit<T.Resource>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildResources>;
-export function buildResources(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Resource>)[]
-) {
+export function buildResources<V extends ListItems<NonEmptyArgs<Admit<T.Resource>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildResources>;
+export function buildResources(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -15634,7 +16210,8 @@ export function buildResources(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Resource>>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Resource>>;
 	return _buildResources(elements, options);
 }
 function _buildResources(
@@ -15745,7 +16322,18 @@ function withResources(node: object, setter: string, args: readonly unknown[]): 
 				args,
 				(args) =>
 					applySetter(args, (...vs: NonEmptyArray<Admit<T.Resource>>) =>
-						rebuilt(node, handle, () => _buildResources$set(node, 'items', vs))
+						rebuilt(node, handle, () =>
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+								? withOptions(
+										_buildResources$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildResources$set(node, 'items', restItems(vs))
+						)
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildResource(v), TSKindId.Resource)),
@@ -15760,22 +16348,30 @@ function withResources(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildElementValues<
-	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValues>;
 export function buildElementValues<
-	A extends NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	>
+>(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>): ReturnType<typeof _buildElementValues>;
+export function buildElementValues<
+	A extends NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValues>;
-export function buildElementValues(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>
-	)[]
-) {
+export function buildElementValues<
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
+	>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValues>;
+export function buildElementValues(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -15785,7 +16381,8 @@ export function buildElementValues(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
 		Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>
 	>;
 	return _buildElementValues(elements, options);
@@ -15909,7 +16506,19 @@ function withElementValues(node: object, setter: string, args: readonly unknown[
 				args,
 				(
 					...vs: NonEmptyArray<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>>
-				) => rebuilt(node, handle, () => _buildElementValues$set(node, 'items', vs))
+				) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildElementValues$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildElementValues$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -15919,19 +16528,21 @@ function withElementValues(node: object, setter: string, args: readonly unknown[
 	throw new Error(`element_values has no $with.${setter}`);
 }
 
-export function buildEnumConstants<A extends NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>>(
+export function buildEnumConstants<A extends NonEmptyArgs<Admit<T.EnumConstant | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumConstants>;
-export function buildEnumConstants<A extends NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>>(
+export function buildEnumConstants<V extends ListItems<NonEmptyArgs<Admit<T.EnumConstant | T.Identifier>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildEnumConstants>;
+export function buildEnumConstants<A extends NonEmptyArgs<Admit<T.EnumConstant | T.Identifier>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumConstants>;
-export function buildEnumConstants(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.EnumConstant | T.Identifier>
-	)[]
-) {
+export function buildEnumConstants<V extends ListItems<NonEmptyArgs<Admit<T.EnumConstant | T.Identifier>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildEnumConstants>;
+export function buildEnumConstants(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -15941,9 +16552,8 @@ export function buildEnumConstants(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.EnumConstant | T.Identifier>
-	>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>;
 	return _buildEnumConstants(elements, options);
 }
 function _buildEnumConstants(
@@ -16073,7 +16683,17 @@ function withEnumConstants(node: object, setter: string, args: readonly unknown[
 					elementsWith(
 						args,
 						{ slot: 'items', make: buildEnumConstant, wrapper: { kind: TSKindId.EnumConstant, content: 'name' } },
-						(...vs: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>) => _buildEnumConstants$set(node, 'items', vs)
+						(...vs: NonEmptyArray<Admit<T.EnumConstant | T.Identifier>>) =>
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+								? withOptions(
+										_buildEnumConstants$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+										vs[0] as object
+									)
+								: _buildEnumConstants$set(node, 'items', restItems(vs))
 					)
 				)
 			);
@@ -16190,9 +16810,14 @@ function withExplicitConstructorInvocationArm1(node: object, setter: string, arg
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildExplicitConstructorInvocationArm1$set(node, 'typeArguments', { typeArguments: value })
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildExplicitConstructorInvocationArm1$set(node, 'typeArguments', { typeArguments: value })
+					)
 				)
 			);
 		case 'constructor_':
@@ -16309,28 +16934,35 @@ function withExplicitConstructorInvocationArm2(node: object, setter: string, arg
 				rebuilt(node, handle, () => buildExplicitConstructorInvocationArm2$set(node, 'object', { object: value }))
 			);
 		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					buildExplicitConstructorInvocationArm2$set(node, 'typeArguments', { typeArguments: value })
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildExplicitConstructorInvocationArm2$set(node, 'typeArguments', { typeArguments: value })
+					)
 				)
 			);
 	}
 	throw new Error(`explicit_constructor_invocation_arm2 has no $with.${setter}`);
 }
 
-export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
+export function buildVariableInitializers<A extends NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildVariableInitializers>;
-export function buildVariableInitializers<A extends NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>>(
+export function buildVariableInitializers<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildVariableInitializers>;
+export function buildVariableInitializers<A extends NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildVariableInitializers>;
-export function buildVariableInitializers(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-		| Admit<T.Expression | T.ArrayInitializer>
-	)[]
-) {
+export function buildVariableInitializers<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildVariableInitializers>;
+export function buildVariableInitializers(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -16340,9 +16972,8 @@ export function buildVariableInitializers(
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Expression | T.ArrayInitializer>
-	>;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>;
 	return _buildVariableInitializers(elements, options);
 }
 function _buildVariableInitializers(
@@ -16447,7 +17078,18 @@ function withVariableInitializers(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ArrayInitializer>>) =>
-				rebuilt(node, handle, () => _buildVariableInitializers$set(node, 'items', vs))
+				rebuilt(node, handle, () =>
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								_buildVariableInitializers$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+								vs[0] as object
+							)
+						: _buildVariableInitializers$set(node, 'items', restItems(vs))
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -16552,8 +17194,8 @@ function withCastExpressionArm(node: object, setter: string, args: readonly unkn
 
 export function buildObjectCreationExpressionArm<
 	PrimaryExpressionSlot extends T.ObjectCreationExpressionArm.Config['primaryExpression'],
-	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeArgumentsSlot extends T.ObjectCreationExpressionArm.Config['typeArguments'],
+	AnnotationsSlot extends T.ObjectCreationExpressionArm.Config['annotations'],
 	TypeSlot extends T.ObjectCreationExpressionArm.Config['type'],
 	ArgumentsSlot extends T.ObjectCreationExpressionArm.Config['arguments'],
 	ClassBodySlot extends T.ObjectCreationExpressionArm.Config['classBody']
@@ -16562,8 +17204,8 @@ export function buildObjectCreationExpressionArm<
 		T.ObjectCreationExpressionArm.Config,
 		{
 			primaryExpression: PrimaryExpressionSlot;
-			annotations: AnnotationsSlot;
 			typeArguments: TypeArgumentsSlot;
+			annotations: AnnotationsSlot;
 			type: TypeSlot;
 			arguments: ArgumentsSlot;
 			classBody: ClassBodySlot;
@@ -16578,10 +17220,10 @@ export function buildObjectCreationExpressionArm(
 	const _primary_expression = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_primary_expression']>>(
 		config.primaryExpression
 	);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_type']>>(config.type);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -16599,8 +17241,8 @@ export function buildObjectCreationExpressionArm(
 	if (handle !== undefined)
 		admitChildren(handle, 'object_creation_expression_arm', {
 			primaryExpression: _primary_expression,
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
@@ -16608,8 +17250,8 @@ export function buildObjectCreationExpressionArm(
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectCreationExpressionArm as const, {
 		_primary_expression,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
@@ -16617,8 +17259,8 @@ export function buildObjectCreationExpressionArm(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ObjectCreationExpressionArm as const);
 		storeCell(arena, record, 2, _primary_expression);
-		storeList(arena, record, 3, _annotations);
-		storeCell(arena, record, 4, _type_arguments);
+		storeCell(arena, record, 3, _type_arguments);
+		storeList(arena, record, 4, _annotations);
 		storeCell(arena, record, 5, _type);
 		storeCell(arena, record, 6, _arguments);
 		storeCell(arena, record, 7, _class_body);
@@ -16635,10 +17277,10 @@ function buildObjectCreationExpressionArm$patch(
 	const _primary_expression = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_primary_expression']>>(
 		config.primaryExpression
 	);
+	const _type_arguments = config.typeArguments;
 	const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
 		config.annotations ?? []
 	);
-	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.ObjectCreationExpressionArm['_type']>>(config.type);
 	const _arguments = orDefault(
 		wrapHoisted(
@@ -16656,8 +17298,8 @@ function buildObjectCreationExpressionArm$patch(
 	if (handle !== undefined)
 		admitChildren(handle, 'object_creation_expression_arm', {
 			primaryExpression: _primary_expression,
-			annotations: _annotations,
 			typeArguments: _type_arguments,
+			annotations: _annotations,
 			type: _type,
 			arguments: _arguments,
 			classBody: _class_body
@@ -16665,8 +17307,8 @@ function buildObjectCreationExpressionArm$patch(
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectCreationExpressionArm as const, {
 		_primary_expression,
-		_annotations,
 		_type_arguments,
+		_annotations,
 		_type,
 		_arguments,
 		_class_body
@@ -16674,8 +17316,8 @@ function buildObjectCreationExpressionArm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectCreationExpressionArm as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'primaryExpression', _primary_expression));
-		patchList(arena, record, 3, _annotations);
-		patchCell(arena, record, 4, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchList(arena, record, 4, _annotations);
 		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 6, carriedSlot(source, 'arguments', _arguments));
 		patchCell(arena, record, 7, carriedSlot(source, 'classBody', _class_body));
@@ -16687,8 +17329,8 @@ function buildObjectCreationExpressionArm$set(
 	source: object,
 	...[slot, input]:
 		| ['primaryExpression', Partial<T.ObjectCreationExpressionArm.Config>]
-		| ['annotations', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['typeArguments', Partial<T.ObjectCreationExpressionArm.Config>]
+		| ['annotations', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['type', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['arguments', Partial<T.ObjectCreationExpressionArm.Config>]
 		| ['classBody', Partial<T.ObjectCreationExpressionArm.Config>]
@@ -16697,8 +17339,8 @@ function buildObjectCreationExpressionArm$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'primaryExpression':
-			case 'annotations':
 			case 'typeArguments':
+			case 'annotations':
 			case 'type':
 			case 'arguments':
 			case 'classBody':
@@ -16723,6 +17365,18 @@ function buildObjectCreationExpressionArm$set(
 				_primary_expression
 			) as unknown as T.ObjectCreationExpressionArm.Bound;
 		}
+		case 'typeArguments': {
+			const config = input;
+			const _type_arguments = config.typeArguments;
+			return setSlot(
+				source,
+				TSKindId.ObjectCreationExpressionArm as const,
+				'object_creation_expression_arm',
+				1,
+				'typeArguments',
+				_type_arguments
+			) as unknown as T.ObjectCreationExpressionArm.Bound;
+		}
 		case 'annotations': {
 			const config = input;
 			const _annotations = listStorage<NonNullable<T.ObjectCreationExpressionArm['_annotations']>>(
@@ -16732,21 +17386,9 @@ function buildObjectCreationExpressionArm$set(
 				source,
 				TSKindId.ObjectCreationExpressionArm as const,
 				'object_creation_expression_arm',
-				1,
+				2,
 				'annotations',
 				_annotations
-			) as unknown as T.ObjectCreationExpressionArm.Bound;
-		}
-		case 'typeArguments': {
-			const config = input;
-			const _type_arguments = config.typeArguments;
-			return setSlot(
-				source,
-				TSKindId.ObjectCreationExpressionArm as const,
-				'object_creation_expression_arm',
-				2,
-				'typeArguments',
-				_type_arguments
 			) as unknown as T.ObjectCreationExpressionArm.Bound;
 		}
 		case 'type': {
@@ -16806,16 +17448,21 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 					buildObjectCreationExpressionArm$set(node, 'primaryExpression', { primaryExpression: value })
 				)
 			);
+		case 'typeArguments':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildObjectCreationExpressionArm$set(node, 'typeArguments', { typeArguments: value })
+					)
+				)
+			);
 		case 'annotations':
 			return applySetter(args, (...values: Admit<(T.MarkerAnnotation | T.Annotation)[]>) =>
 				rebuilt(node, handle, () =>
-					buildObjectCreationExpressionArm$set(node, 'annotations', { annotations: restItems('annotations', values) })
-				)
-			);
-		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
-				rebuilt(node, handle, () =>
-					buildObjectCreationExpressionArm$set(node, 'typeArguments', { typeArguments: value })
+					buildObjectCreationExpressionArm$set(node, 'annotations', { annotations: restItems(values) })
 				)
 			);
 		case 'type':
@@ -16833,8 +17480,15 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['arguments']>) =>
-						rebuilt(node, handle, () => buildObjectCreationExpressionArm$set(node, 'arguments', { arguments: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ArgumentList as const, optional: false, make: buildArgumentList },
+								(value: Admit<NonNullable<T.ObjectCreationExpressionArm.Config>['arguments']>) =>
+									buildObjectCreationExpressionArm$set(node, 'arguments', { arguments: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -16846,8 +17500,15 @@ function withObjectCreationExpressionArm(node: object, setter: string, args: rea
 				TSKindId.ArgumentList
 			);
 		case 'classBody':
-			return applySetter(args, (value?: Admit<T.ClassBody>) =>
-				rebuilt(node, handle, () => buildObjectCreationExpressionArm$set(node, 'classBody', { classBody: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ClassBody as const, optional: true, make: buildClassBody },
+						(value?: Admit<T.ClassBody>) =>
+							buildObjectCreationExpressionArm$set(node, 'classBody', { classBody: value })
+					)
+				)
 			);
 	}
 	throw new Error(`object_creation_expression_arm has no $with.${setter}`);
@@ -16977,8 +17638,15 @@ function withMethodInvocationArm(node: object, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildMethodInvocationArm$set(node, 'object', { object: value }))
 			);
 		case 'typeArguments':
-			return applySetter(args, (value?: Admit<T.TypeArguments>) =>
-				rebuilt(node, handle, () => buildMethodInvocationArm$set(node, 'typeArguments', { typeArguments: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+						(value?: Admit<T.TypeArguments>) =>
+							buildMethodInvocationArm$set(node, 'typeArguments', { typeArguments: value })
+					)
+				)
 			);
 		case 'property':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -17119,10 +17787,7 @@ function withSwitchLabelArm(node: object, setter: string, args: readonly unknown
 							Extract<NonNullable<NonNullable<T.SwitchLabelArm.Config>['contents']>, readonly unknown[]>[number]
 						>
 					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildSwitchLabelArm$set(node, 'contents', { contents: restItems('contents', values) })
-					)
+				) => rebuilt(node, handle, () => buildSwitchLabelArm$set(node, 'contents', { contents: restItems(values) }))
 			);
 		case 'guard':
 			return hoistedWith(
@@ -17530,8 +18195,14 @@ function withResourceArm(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'modifiers':
-			return applySetter(args, (value?: Admit<T.Modifiers>) =>
-				rebuilt(node, handle, () => buildResourceArm$set(node, 'modifiers', { modifiers: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Modifiers as const, optional: true, make: buildModifiers },
+						(value?: Admit<T.Modifiers>) => buildResourceArm$set(node, 'modifiers', { modifiers: value })
+					)
+				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.ResourceArm.Config>['type']>) =>
@@ -17542,8 +18213,14 @@ function withResourceArm(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildResourceArm$set(node, 'name', { name: value }))
 			);
 		case 'dimensions':
-			return applySetter(args, (value?: Admit<T.Dimensions>) =>
-				rebuilt(node, handle, () => buildResourceArm$set(node, 'dimensions', { dimensions: value }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.Dimensions as const, optional: true, make: buildDimensions },
+						(value?: Admit<T.Dimensions>) => buildResourceArm$set(node, 'dimensions', { dimensions: value })
+					)
+				)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.ResourceArm.Config>['value']>) =>
@@ -17556,7 +18233,11 @@ function withResourceArm(node: object, setter: string, args: readonly unknown[])
 export function buildForStatementArm<A extends Admit<T.Expression[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ForStatementArm, 'inits'>>
 ): T.ForStatementArm.Bound;
-export function buildForStatementArm(...children: Admit<T.Expression[]>): T.ForStatementArm.Bound {
+export function buildForStatementArm<V extends ListItems<Admit<T.Expression[]>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ForStatementArm, 'inits'>>
+): T.ForStatementArm.Bound;
+export function buildForStatementArm(...args: unknown[]): T.ForStatementArm.Bound {
+	const children = restItems(args) as unknown as Admit<T.Expression[]>;
 	currentHandle()?.admit?.(TSKindId.ForStatementArm, children);
 	const _init = rejectBareText(children, 'ForStatementArm.inits', 'a built Expression');
 	const handle = currentHandle();
@@ -17571,7 +18252,8 @@ export function buildForStatementArm(...children: Admit<T.Expression[]>): T.ForS
 	});
 }
 
-function buildForStatementArm$patch(source: object, ...children: Admit<T.Expression[]>): T.ForStatementArm.Bound {
+function buildForStatementArm$patch(source: object, ...args: unknown[]): T.ForStatementArm.Bound {
+	const children = restItems(args) as unknown as Admit<T.Expression[]>;
 	currentHandle()?.admit?.(TSKindId.ForStatementArm, children);
 	const _init = rejectBareText(children, 'ForStatementArm.inits', 'a built Expression');
 	const handle = currentHandle();
@@ -17590,7 +18272,7 @@ function withForStatementArm(node: object, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'inits':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
-				rebuilt(node, handle, () => buildForStatementArm$patch(node, ...restItems('inits', vs)))
+				rebuilt(node, handle, () => buildForStatementArm$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`for_statement_arm has no $with.${setter}`);
@@ -17917,9 +18599,7 @@ function withFormalParametersList(node: object, setter: string, args: readonly u
 			);
 		case 'elements':
 			return applySetter(args, (...values: Admit<(T.FormalParameter | T.SpreadParameter)[]>) =>
-				rebuilt(node, handle, () =>
-					buildFormalParametersList$set(node, 'elements', { elements: restItems('elements', values) })
-				)
+				rebuilt(node, handle, () => buildFormalParametersList$set(node, 'elements', { elements: restItems(values) }))
 			);
 	}
 	throw new Error(`formal_parameters_list has no $with.${setter}`);
@@ -17928,9 +18608,11 @@ function withFormalParametersList(node: object, setter: string, args: readonly u
 export function buildStringLiteralLine<
 	A extends Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>
 >(...children: A & RefuseUndeclared<A>): T.StringLiteralLine.Bound;
-export function buildStringLiteralLine(
-	...children: Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>
-): T.StringLiteralLine.Bound {
+export function buildStringLiteralLine<
+	V extends ListItems<Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>>
+>(children: V & RefuseUndeclared<V>): T.StringLiteralLine.Bound;
+export function buildStringLiteralLine(...args: unknown[]): T.StringLiteralLine.Bound {
+	const children = restItems(args) as unknown as Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>;
 	currentHandle()?.admit?.(TSKindId.StringLiteralLine, children);
 	const _elements = rejectBareText(children, 'StringLiteralLine.elements', 'buildStringFragment(\u2026)');
 	const handle = currentHandle();
@@ -17945,10 +18627,8 @@ export function buildStringLiteralLine(
 	});
 }
 
-function buildStringLiteralLine$patch(
-	source: object,
-	...children: Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>
-): T.StringLiteralLine.Bound {
+function buildStringLiteralLine$patch(source: object, ...args: unknown[]): T.StringLiteralLine.Bound {
+	const children = restItems(args) as unknown as Admit<(T.StringFragment | T.EscapeSequence | T.StringInterpolation)[]>;
 	currentHandle()?.admit?.(TSKindId.StringLiteralLine, children);
 	const _elements = rejectBareText(children, 'StringLiteralLine.elements', 'buildStringFragment(\u2026)');
 	const handle = currentHandle();
@@ -17967,7 +18647,7 @@ function withStringLiteralLine(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.StringFragment | T.EscapeSequence | T.StringInterpolation>[]) =>
-				rebuilt(node, handle, () => buildStringLiteralLine$patch(node, ...restItems('elements', vs)))
+				rebuilt(node, handle, () => buildStringLiteralLine$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`string_literal_line has no $with.${setter}`);
@@ -18041,7 +18721,7 @@ function withStringLiteralTextBlock(node: object, setter: string, args: readonly
 				args,
 				(...values: Admit<(T.MultilineStringFragment | T.MultilineStringLiteralArm1 | T.StringInterpolation)[]>) =>
 					rebuilt(node, handle, () =>
-						buildStringLiteralTextBlock$patch(node, { ...config, elements: restItems('elements', values) })
+						buildStringLiteralTextBlock$patch(node, { ...config, elements: restItems(values) })
 					)
 			);
 		}
@@ -18172,8 +18852,15 @@ function withTryStatementCatches(node: object, setter: string, args: readonly un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TryStatementCatches.Config>['body']>) =>
-						rebuilt(node, handle, () => buildTryStatementCatches$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.TryStatementCatches.Config>['body']>) =>
+									buildTryStatementCatches$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -18187,7 +18874,7 @@ function withTryStatementCatches(node: object, setter: string, args: readonly un
 		case 'catchClauses':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.CatchClause>>) =>
 				rebuilt(node, handle, () =>
-					buildTryStatementCatches$set(node, 'catchClauses', { catchClauses: restItems('catchClauses', values) })
+					buildTryStatementCatches$set(node, 'catchClauses', { catchClauses: restItems(values) })
 				)
 			);
 	}
@@ -18379,8 +19066,15 @@ function withTryStatementFinally(node: object, setter: string, args: readonly un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TryStatementFinally.Config>['body']>) =>
-						rebuilt(node, handle, () => buildTryStatementFinally$set(node, 'body', { body: value }))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
+								(value: Admit<NonNullable<T.TryStatementFinally.Config>['body']>) =>
+									buildTryStatementFinally$set(node, 'body', { body: value })
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
@@ -18394,7 +19088,7 @@ function withTryStatementFinally(node: object, setter: string, args: readonly un
 		case 'catchClauses':
 			return applySetter(args, (...values: Admit<T.CatchClause[]>) =>
 				rebuilt(node, handle, () =>
-					buildTryStatementFinally$set(node, 'catchClauses', { catchClauses: restItems('catchClauses', values) })
+					buildTryStatementFinally$set(node, 'catchClauses', { catchClauses: restItems(values) })
 				)
 			);
 		case 'finallyClause':
@@ -18404,20 +19098,29 @@ function withTryStatementFinally(node: object, setter: string, args: readonly un
 				'_finally_clause',
 				'block',
 				false,
-				undefined,
+				{ kind: TSKindId.Block as const, optional: false, make: buildBlock },
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.TryStatementFinally.Config>['finallyClause']>) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.TryStatementFinally.Config>['finallyClause']>) =>
+								rebuilt(node, handle, () =>
+									buildTryStatementFinally$set(node, 'finallyClause', { finallyClause: value })
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.TryStatementFinally.Config>['finallyClause']>) =>
+										buildTryStatementFinally$set(node, 'finallyClause', { finallyClause: value }))(
+										(list === undefined ? undefined : buildFinallyClause(list)) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.TryStatementFinally.Config>['finallyClause']>) =>
 						rebuilt(node, handle, () => buildTryStatementFinally$set(node, 'finallyClause', { finallyClause: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildFinallyClause(buildBlock())
-							: buildFinallyClause((buildBlock as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
 				TSKindId.FinallyClause
 			);
 	}
@@ -19592,8 +20295,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		186: [[2, false, '_content']],
 		187: [[2, false, '_content']],
 		188: [
-			[2, true, '_annotations'],
-			[3, false, '_type_arguments'],
+			[2, false, '_type_arguments'],
+			[3, true, '_annotations'],
 			[4, false, '_type'],
 			[5, false, '_arguments'],
 			[6, false, '_class_body']
@@ -19959,8 +20662,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		318: [
 			[2, false, '_primary_expression'],
-			[3, true, '_annotations'],
-			[4, false, '_type_arguments'],
+			[3, false, '_type_arguments'],
+			[4, true, '_annotations'],
 			[5, false, '_type'],
 			[6, false, '_arguments'],
 			[7, false, '_class_body']

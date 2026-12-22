@@ -15023,19 +15023,19 @@ fn prepare_object_creation_expression<N: ObjectCreationExpressionPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_UNQUALIFIED_OBJECT_CREATION_EXPRESSION, layout = [kind::NEW_KEYWORD], words = 7, order = [annotations, type_arguments, type_, arguments, class_body], edges = ([token(kind::NEW_KEYWORD)], [slot(class_body), slot(arguments)]), fields = UnqualifiedObjectCreationExpressionFields, prepare = UnqualifiedObjectCreationExpressionPrepare, view = UnqualifiedObjectCreationExpressionNodeRecord, prepare_fn = prepare_unqualified_object_creation_expression)]
+#[node(kind = kind::_UNQUALIFIED_OBJECT_CREATION_EXPRESSION, layout = [kind::NEW_KEYWORD], words = 7, order = [type_arguments, annotations, type_, arguments, class_body], edges = ([token(kind::NEW_KEYWORD)], [slot(class_body), slot(arguments)]), fields = UnqualifiedObjectCreationExpressionFields, prepare = UnqualifiedObjectCreationExpressionPrepare, view = UnqualifiedObjectCreationExpressionNodeRecord, prepare_fn = prepare_unqualified_object_creation_expression)]
 pub struct UnqualifiedObjectCreationExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_annotations")]
-    #[slot(field = field::ANNOTATIONS, word = 2, run, seated)]
-    pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
+    #[slot(field = field::TYPE_ARGUMENTS, word = 2)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
+    #[wire(key = "_annotations")]
+    #[slot(field = field::ANNOTATIONS, word = 3, run, seated)]
+    pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 4)]
     pub type_: ::sittir_core::SlotValue<SimpleTypeNode>,
@@ -15046,7 +15046,7 @@ pub struct UnqualifiedObjectCreationExpressionNode {
     #[slot(word = 6)]
     pub class_body: Option<::sittir_core::SlotValue<ClassBodyNode>>,
     #[wire(key = "_annotations_separator_space")]
-    #[space(slot = 2, side = after, site = options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_SEPARATOR_SPACE)]
+    #[space(slot = 3, side = after, site = options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_SEPARATOR_SPACE)]
     pub annotations_separator_space: Option<KindId>,
 }
 
@@ -15110,8 +15110,8 @@ fn prepare_unqualified_object_creation_expression<N: UnqualifiedObjectCreationEx
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(188), (None, None), ctx);
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_annotations"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.annotations, overlay, slot.as_deref()); }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.annotations, overlay, options::SEATS__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS, ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.annotations, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.annotations, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.class_body, overlay, ctx)?;
@@ -25654,7 +25654,7 @@ fn prepare_cast_expression_arm<N: CastExpressionArmPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::OBJECT_CREATION_EXPRESSION_ARM, layout = [kind::DOT, kind::NEW_KEYWORD], words = 8, order = [primary_expression, annotations, type_arguments, type_, arguments, class_body], edges = ([slot(primary_expression)], [slot(class_body), slot(arguments)]), fields = ObjectCreationExpressionArmFields, prepare = ObjectCreationExpressionArmPrepare, view = ObjectCreationExpressionArmNodeRecord, prepare_fn = prepare_object_creation_expression_arm)]
+#[node(kind = kind::OBJECT_CREATION_EXPRESSION_ARM, layout = [kind::DOT, kind::NEW_KEYWORD], words = 8, order = [primary_expression, type_arguments, annotations, type_, arguments, class_body], edges = ([slot(primary_expression)], [slot(class_body), slot(arguments)]), fields = ObjectCreationExpressionArmFields, prepare = ObjectCreationExpressionArmPrepare, view = ObjectCreationExpressionArmNodeRecord, prepare_fn = prepare_object_creation_expression_arm)]
 pub struct ObjectCreationExpressionArmNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25664,12 +25664,12 @@ pub struct ObjectCreationExpressionArmNode {
     #[wire(key = "_primary_expression")]
     #[slot(field = field::PRIMARY_EXPRESSION, word = 2)]
     pub primary_expression: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
-    #[wire(key = "_annotations")]
-    #[slot(field = field::ANNOTATIONS, word = 3, run, seated)]
-    pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 4)]
+    #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
+    #[wire(key = "_annotations")]
+    #[slot(field = field::ANNOTATIONS, word = 4, run, seated)]
+    pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 5)]
     pub type_: ::sittir_core::SlotValue<SimpleTypeNode>,
@@ -25680,7 +25680,7 @@ pub struct ObjectCreationExpressionArmNode {
     #[slot(word = 7)]
     pub class_body: Option<::sittir_core::SlotValue<ClassBodyNode>>,
     #[wire(key = "_annotations_separator_space")]
-    #[space(slot = 3, side = after, site = options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_SEPARATOR_SPACE)]
+    #[space(slot = 4, side = after, site = options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_SEPARATOR_SPACE)]
     pub annotations_separator_space: Option<KindId>,
 }
 
@@ -25745,8 +25745,8 @@ fn prepare_object_creation_expression_arm<N: ObjectCreationExpressionArmPrepare 
     { let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_annotations"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.annotations, overlay, slot.as_deref()); }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.annotations, overlay, options::SEATS_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS, ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.primary_expression, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.annotations, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.annotations, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.class_body, overlay, ctx)?;
@@ -33155,8 +33155,8 @@ fn render_unqualified_object_creation_expression<N: UnqualifiedObjectCreationExp
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: None,
-        tail: None,
+        head: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_START),
+        tail: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_annotations"),
         join: ::sittir_core::render::JoinArm::NONE,
     };
@@ -33167,8 +33167,8 @@ fn render_unqualified_object_creation_expression<N: UnqualifiedObjectCreationExp
     w.edge(::sittir_core::types::KindId(188), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("new")?;
     w.site_at(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_NEW_KEYWORD_AFTER);
-    annotations.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
+    annotations.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_class_body", ::sittir_core::types::ItemIndex(0), w, |w| class_body.render(w))?;
@@ -35351,8 +35351,8 @@ fn render_object_creation_expression_arm<N: ObjectCreationExpressionArmFields + 
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_SEPARATOR_SPACE) },
         leading: false,
         trailing: ::sittir_core::view::Trailing::No,
-        head: None,
-        tail: None,
+        head: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_START),
+        tail: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_annotations"),
         join: ::sittir_core::render::JoinArm::NONE,
     };
@@ -35369,8 +35369,8 @@ fn render_object_creation_expression_arm<N: ObjectCreationExpressionArmFields + 
     w.site_at(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_NEW_KEYWORD_BEFORE);
     w.text("new")?;
     w.site_at(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_NEW_KEYWORD_AFTER);
-    annotations.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
+    annotations.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_class_body", ::sittir_core::types::ItemIndex(0), w, |w| class_body.render(w))?;

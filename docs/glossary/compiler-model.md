@@ -6250,6 +6250,8 @@ One arm of an enum: its kind and its name. The name is absent for a layout kind,
 
 The arms of an enum.
 
+The enum member texts among its `texts` are its `memberTexts`, kept apart from the texts of keyword arms.
+
 ### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceStorage`
 
 The storage of a keyword-presence field, when it has one.
@@ -8271,3 +8273,122 @@ See `AssembledNonterminal.singleElementNeedsLeading`; `with` carries it to every
 ### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
 
 What marks a site preference as a run's: the seated item kind whose run it spaces, absent for the wildcard. A run site exists only where the `options` block declares its address. Its arms are the item kind's seat arms and `blank`, which sets nothing and leaves the gap to the seat.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::forwardsBareString`
+
+Whether a bare string reaches a leaf through a chain of single-kind bare slots. A slot admitting several kinds does not forward: which kind the string names is not decided by the text.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::stringConstructibleTexts`
+
+```text
+/**
+ * Texts that construct `kind` from a bare string via from(): a keyword's
+ * own text, a keyword-constructible branch's leading keyword, or — for a
+ * branch whose sole user slot is its content — the constructible texts of
+ * that content's arms, one level deep. Single derivation shared by the
+ * runtime resolver tables (from emitter) and the config-input literal
+ * widening (types emitter).
+ */
+```
+
+```text
+// One derivation shared by the runtime string routes and the
+// config-literal widening — see glossary.
+```
+
+### `packages/codegen/src/compiler/model/bare-text.ts::wordConstructibleText`
+
+```text
+/**
+ * `keywordConstructibleText` gated by the grammar's word shape — brace/
+ * paren-led list kinds also open with a fixed STRING, but only a WORD
+ * keyword may claim a bare-string construction route. The single filter
+ * both the runtime routing tables and the literal widening go through.
+ */
+```
+
+```text
+// Word-shape gate: brace/paren-led list kinds also open with a fixed
+// STRING — only a WORD keyword claims a bare-string route.
+```
+
+### `packages/codegen/src/compiler/model/bare-text.ts::keywordAliasContent`
+
+The keyword an alias envelope displays, as its content reference and text: the alias has exactly one slot, holding exactly one reference to a fixed-text keyword leaf. `wordConstructibleText` falls back to it, so a leaf alias over a keyword (rust's `crate_visibility_modifier` over `crate`) claims the keyword's bare-string route in `_KEYWORD_BRANCH_BY_TEXT` the way an authored compound that opens with the keyword does. `emitResolverHelpers` builds that alias from the keyword's kind id (`fixedTextEntryOf` on the content reference) and registers the same id in `_KEYWORD_BRANCH_BY_KIND_ID`, so a bare keyword kind id picks the alias arm that displays it directly over an arm that only reaches the keyword through nested structure (`pub(crate)`).
+
+### `packages/codegen/src/compiler/model/bare-text.ts::isLeafRegistryKind`
+
+Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::defaultArmKindOf`
+
+The storage kind of the slot value an author marked `arm.default`, or
+`undefined`. The fact rides the value bag next to `variant`/`variantOf`
+(`armOf`); this is its only reader. Two flagged arms on one slot is an
+authoring error and throws here rather than emitting an arbitrary winner.
+
+With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype
+declares one.
+
+A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
+lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
+rust's `use_clauses`) as well as a compound's. Where its resolver reaches a second one, listed beside it or by a
+supertype the slot holds, neither is taken, and an array is refused until an arm is declared the default. A list kind
+only a supertype lists is never taken.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::isAffixedLeaf`
+
+```text
+A lexed kind whose interior has a required fixed member (a quote, a sigil, a comment opener): its text differs
+from its content, so a bare string is never matched against it. An optional affix does not count, because the
+content may then equal the whole text (rust integer_literal). See "affixed leaves" under buildLeafRegistryEntries.
+```
+
+### `packages/codegen/src/compiler/model/bare-text.ts::listViewTarget`
+
+The separated list a node reads as: the node itself when it is an `AssembledList`, or, for a list owner, the list it forwards to together with its sole slot (`owner`). `undefined` when the node reads as neither.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::isListKind`
+
+Whether a kind is a list the engine reads as a list view: it has a raw factory and a list-view target.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::TextLeafForm`
+
+How a text leaf takes its text: `fixed` (a visible fixed-text leaf, accepted by exact text), `affixed` (a lexed leaf whose text differs from its content, never matched against a bare string), `interior` (a lexed leaf, accepted by its compiled interior) or `pattern` (a pattern leaf, accepted by its anchored regex, `undefined` when the leaf has none).
+
+### `packages/codegen/src/compiler/model/bare-text.ts::textLeafForm`
+
+The one classification of a kind as a text leaf: undefined for a layout kind, a kind whose factory is not emitted, a delimiter token and every kind that holds no text of its own. The registry rows of the from emitter and the text checks the router tries read this, so a row and its check cannot disagree about which kinds take text.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::textCheckOf`
+
+The `TextKindCheck` a text leaf is tried with: its fixed text for a `fixed` form, its compiled interior for an `interior` form, its anchored regex for a `pattern` form that has one. An `affixed` leaf has none.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::rankedTextChecks`
+
+Every text leaf's check in the grammar's lexical rank order, the order the run-time router tries them in. `_TEXT_KINDS_BY_RANK`, `leafTextChecks` and the stamp of a slot's bare routes all read it. A text kind with no rank sorts after every ranked one; the from emitter refuses it, because every factory-bearing text kind has a parser row and a missing rank means the catalog and the registry disagree. 
+
+### `packages/codegen/src/compiler/model/bare-text.ts::BareTextTables`
+
+The two tables the run-time router consults after the text checks: `keywordBranches`, the authored compounds a bare keyword text builds (one text builds one branch), and `stringCapable`, the branch kinds that take a bare string, either by a text of their own or by forwarding it to a single leaf.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::bareTextTables`
+
+Derives `BareTextTables` once per node map. It reads each kind's bare-accept closure, so it runs after the surface pass has stamped every node. Two kinds that a keyword text would both build are an error (`keyword-text-ambiguous`): a bare keyword must name one branch.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::bareContentSlot`
+
+The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
+
+Stamps every slot's bare routes once, at the end of the surface pass; each slot derives them on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
+
+Stamps how a slot derives its bare routes, once. A second stamp throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
+
+The member texts a bare string at this slot reaches a wrapper kind with, each mapped to that kind. Throws before the surface pass.
+

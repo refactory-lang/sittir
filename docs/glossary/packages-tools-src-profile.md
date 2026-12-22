@@ -340,7 +340,7 @@ What a test may stand in for: spawning a worker or a native calls run, the host'
 
 ### `packages/tools/src/profile/paired.ts::Receipt`
 
-One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, start and end, the milliseconds waited for idle before it (the pair's wait on the pair's first worker, else 0), the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
+One worker as run: version label, the comparison its pair belongs to (none for calibration and for an A/A run's pairs), kind, grammar, pair (−1 for calibration), whether it is an A/A pair, its order in the pair, batch count, the minimum batch count of its kind and grammar (absent on a receipt written before it existed, which counts as one), start and end, the milliseconds waited for idle before it (the pair's wait on the pair's first worker, else 0), the readings before and after, the contamination reasons, the CPUs it was pinned to, its largest resident set and its result file.
 
 ### `packages/tools/src/profile/paired.ts::RowSummary`
 
@@ -368,7 +368,7 @@ The other side over the base, or none when either value is zero or below.
 
 ### `packages/tools/src/profile/paired-rows.ts::floorOf`
 
-The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed.
+The floor of one row from the history: its own grammar's, else the same row's on the grammar the kind's A/A pairs measured, marked borrowed. Each is taken over the ratios measured under the minimum batch count `minimumOf` gives for that grammar: the policy's in a live run, the receipts' in a run decided again.
 
 ### `packages/tools/src/profile/paired-rows.ts::PairTally`
 
@@ -473,6 +473,14 @@ Which of `list-rebuild.mjs`'s shapes a rebuilt kind rebuilds.
 ### `packages/tools/src/profile/paired-kinds.ts::KindTraits`
 
 What the run loop needs to know of a kind: the one grammar it measures if it measures only one, whether it times a calibrated window of batches or takes one measurement, whether it forces collection (and so stays out of a run unless asked for), the unit of its rows, for a held-tree kind its mode, for a rebuilt kind its shape, whether it runs only when named, whether its rows are steps named `<kind>:<step>`, the fixed rows it reports, and, for a kind measured by each version's own sampler, the label its rows carry.
+
+### `packages/tools/src/profile/paired-kinds.ts::MINIMUM_BATCHES`
+
+The fewest batches a calibrated worker of a kind runs on a grammar, whatever the calibration gave: typescript's built workers run 18. In arena storage a collector pass that finalizes dead arena handles lands in every sixth batch of those rows, so a window of five to seven batches puts its median on whether the pass fell inside; eighteen batches hold three passes, which keeps the pass in every sample.
+
+### `packages/tools/src/profile/paired-kinds.ts::minimumBatches`
+
+The count a calibrated worker of a kind on a grammar is held to at least: its `MINIMUM_BATCHES` entry, or 1.
 
 ### `packages/tools/src/profile/paired-kinds.ts::KINDS`
 
@@ -664,7 +672,7 @@ The tool's state directory on macOS, `~/Library/Caches/sittir`: the peer hold's 
 
 ### `packages/tools/src/profile/paired-history.ts::NoiseEntry`
 
-One clean A/A ratio of a row: when it was measured, on which CPU, for which grammar and row.
+One clean A/A ratio of a row: when it was measured, on which CPU, for which grammar and row, and the minimum batch count of its kind and grammar (absent on a ratio written before the minimum existed, which counts as one).
 
 ### `packages/tools/src/profile/paired-history.ts::HISTORY_PAIRS`
 
@@ -684,7 +692,7 @@ Appends entries to a history file, creating its directory.
 
 ### `packages/tools/src/profile/paired-history.ts::rowFloor`
 
-A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null` when the history holds none.
+A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null` when the history holds none. Only ratios measured under the same minimum batch count pool, since a ratio over fewer batches is noisier than one over more.
 
 ### `packages/tools/src/profile/reference-summary.ts::ReferenceSummary`
 
@@ -737,3 +745,23 @@ One version's figure for one class, against its expectation and ceiling.
 ### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
 
 One worker's rows with the source bytes it parsed.
+
+### `packages/tools/src/profile/paired-memory.ts::REBUILT_CEILINGS`
+
+The absolute ceiling, in bytes, on the arena chunk bytes each rebuilt row adds: 1,048,576 for `rebuilt-flat` and 1,572,864 for `rebuilt-nested`. A rebuilt row has no corpus, so unlike a held row's multiple of the source bytes the figure is one amount. Each is the first measurement on a master build with the long-run rule (1,031,132 and 1,568,182 bytes, identical in every worker), rounded up to a whole `CHUNK_ALLOWANCE_BYTES`, and may only come down.
+
+### `packages/tools/src/profile/paired-memory.ts::RebuiltReading`
+
+One version's reading of a rebuilt row on a grammar: the largest arena chunk bytes any of its workers read, the row's ceiling, and whether the reading is over it. An arena worker that read no finite figure leaves `bytes` null and the reading `unread`, which fails the run as an over-ceiling reading does.
+
+### `packages/tools/src/profile/paired-memory.ts::RebuiltMeasurement`
+
+What a rebuilt worker reports for a reading: its kind, grammar, version, the storage it ran in, and its rows.
+
+### `packages/tools/src/profile/paired-memory.ts::rebuiltReadings`
+
+The readings of the rebuilt rows: each version's largest `arenaChunkBytes` per kind and grammar, against `REBUILT_CEILINGS`. A kind with no ceiling, or a worker in object storage (which has no arena), yields none; an arena worker that reported no figure, an empty one or one that is not a finite number yields an `unread` reading, so a missing counter cannot pass as a clean run.
+
+### `packages/tools/src/profile/paired-memory.ts::rebuiltSection`
+
+The summary's table of the rebuilt rows' arena chunk bytes against their ceilings. A reading over its ceiling is named, and fails the run as a held row does.

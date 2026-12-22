@@ -2,7 +2,7 @@
 //! moves, list delimiters and separators, line starts, placed sides, query
 //! results as (kind, span) sequences with their units, and each node's field
 //! and named flag, on every fixture of every grammar, malformed sources
-//! included.
+//! included, and on Java's creations (`JAVA_CREATIONS`).
 //!
 //! Each answer is read through the reader's own API and written as text
 //! naming kinds and fields, never words, so it survives a change of the
@@ -270,6 +270,7 @@ struct Grammar {
     name: &'static str,
     language: Language,
     answer: fn(&str, &Language, &str) -> (Answers, Vec<String>),
+    sources: fn() -> Vec<String>,
 }
 
 fn grammars() -> Vec<Grammar> {
@@ -288,12 +289,16 @@ fn grammars() -> Vec<Grammar> {
     fn scm(name: &str, language: &Language, source: &str) -> (Answers, Vec<String>) {
         answers_of::<_, sittir_scm::render::AnyNode>(name, sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, language, source)
     }
+    fn java(name: &str, language: &Language, source: &str) -> (Answers, Vec<String>) {
+        answers_of::<_, sittir_java::render::AnyNode>(name, sittir_java::JavaGrammar, sittir_java::render::options::defaults, language, source)
+    }
     vec![
-        Grammar { name: "python", language: sittir_python::language(), answer: python },
-        Grammar { name: "regex", language: sittir_regex::language(), answer: regex },
-        Grammar { name: "rust", language: sittir_rust::language(), answer: rust },
-        Grammar { name: "scm", language: sittir_scm::language(), answer: scm },
-        Grammar { name: "typescript", language: sittir_typescript::language(), answer: typescript },
+        Grammar { name: "java", language: sittir_java::language(), answer: java, sources: || sittir_parity_tests::JAVA_CREATIONS.map(str::to_owned).to_vec() },
+        Grammar { name: "python", language: sittir_python::language(), answer: python, sources: || sittir_parity_tests::edge_and_malformed_sources("python") },
+        Grammar { name: "regex", language: sittir_regex::language(), answer: regex, sources: || sittir_parity_tests::edge_and_malformed_sources("regex") },
+        Grammar { name: "rust", language: sittir_rust::language(), answer: rust, sources: || sittir_parity_tests::edge_and_malformed_sources("rust") },
+        Grammar { name: "scm", language: sittir_scm::language(), answer: scm, sources: || sittir_parity_tests::edge_and_malformed_sources("scm") },
+        Grammar { name: "typescript", language: sittir_typescript::language(), answer: typescript, sources: || sittir_parity_tests::edge_and_malformed_sources("typescript") },
     ]
 }
 
@@ -306,7 +311,7 @@ fn recorded() -> (String, Vec<String>, BTreeMap<String, String>) {
     let dump = std::env::var_os("NAVIGATION_PARITY_DUMP").map(PathBuf::from);
     for grammar in grammars() {
         let mut rolled = [0_u64; READERS.len()];
-        for source in sittir_parity_tests::edge_and_malformed_sources(grammar.name) {
+        for source in (grammar.sources)() {
             let (answers, found) = (grammar.answer)(grammar.name, &grammar.language, &source);
             let key = digest(&source);
             exceptions.extend(found.into_iter().enumerate().map(|(occurrence, line)| format!("{} {key:016x} #{occurrence}: {line}", grammar.name)));
@@ -351,7 +356,7 @@ fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
 #[test]
 fn the_edge_record_names_the_grammar_and_display_kinds_where_an_alias_parts_them() {
     for grammar in grammars().into_iter().filter(|grammar| ["python", "rust", "typescript"].contains(&grammar.name)) {
-        let parted = sittir_parity_tests::edge_and_malformed_sources(grammar.name).iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
+        let parted = (grammar.sources)().iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
         assert!(parted > 0, "{}: no fixture has an edge level whose grammar or display kind differs from its stamped kind, so the edge record cannot show a reader returning the stamped kind in all three", grammar.name);
     }
 }

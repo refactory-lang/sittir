@@ -159,7 +159,7 @@ function wrapAlternation$with(node: Held, setter: string, args: readonly unknown
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.Alternation['_terms']>[number]>) =>
 				rebuilt(node, handle, () =>
 					wrapAlternation(
-						{ ...$edited(data), _terms: admitSlot(handle, TSKindId.Alternation, 'terms', restItems('terms', v)) },
+						{ ...$edited(data), _terms: admitSlot(handle, TSKindId.Alternation, 'terms', restItems(v)) },
 						tree
 					)
 				)
@@ -208,10 +208,7 @@ function wrapTerm$with(node: Held, setter: string, args: readonly unknown[]): un
 						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: RAW.buildTermGroup },
 						(...v: NonEmptyArray<NonNullable<T.Term['_term_group']>[number]>) =>
 							wrapTerm(
-								{
-									...$edited(data),
-									_term_group: admitSlot(handle, TSKindId.Term, 'termGroups', restItems('termGroups', v))
-								},
+								{ ...$edited(data), _term_group: admitSlot(handle, TSKindId.Term, 'termGroups', restItems(v)) },
 								tree
 							)
 					)
@@ -487,10 +484,7 @@ function wrapCharacterClass$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonNullable<T.CharacterClass['_class_atoms']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapCharacterClass(
-						{
-							...$edited(data),
-							_class_atoms: admitSlot(handle, TSKindId.CharacterClass, 'classAtoms', restItems('classAtoms', v))
-						},
+						{ ...$edited(data), _class_atoms: admitSlot(handle, TSKindId.CharacterClass, 'classAtoms', restItems(v)) },
 						tree
 					)
 				)

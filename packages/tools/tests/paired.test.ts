@@ -820,6 +820,18 @@ describe('a finished run decided again', () => {
 		expect(again.summary.values).toEqual(h.summary().values);
 	});
 
+	it('reads the history under the minimum its receipts recorded, one written before the minimum counting as 1', async () => {
+		const h = await borrowedSlower();
+		const history = readFileSync(h.seams.history!, 'utf8').trim().split('\n').map((line) => ({ ...JSON.parse(line), minimum: 18 }));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map((entry) => JSON.stringify(entry)).join('\n') + '\n');
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().map((r) => ({ ...r, minimum: 18 }))));
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+		const legacy = h.receipts().map(({ minimum: _, ...r }) => r);
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(legacy));
+		writeFileSync(join(h.out, 'noise-history.jsonl'), history.map(({ minimum: _, ...entry }) => JSON.stringify(entry)).join('\n') + '\n');
+		expect(redecidedInto(h.out).summary.rows).toEqual(h.summary().rows);
+	});
+
 	it('takes no noise from a later run that appended to the same history', async () => {
 		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
 		expect(await run(options(h.out), h.seams)).toBe(0);
@@ -856,3 +868,50 @@ describe('a finished run decided again', () => {
 		expect(again.markdown).toContain('| rust | corpus.parseMs | feature/master | slower | 9 | inconclusive | 3 |');
 	});
 });
+
+describe("a paired run's batch counts", () => {
+	const countsOf = (h: ReturnType<typeof harness>, grammar: string) => [...new Set(h.receipts().filter((r) => r.kind === 'built' && r.grammar === grammar && r.pair >= 0).map((r) => r.count))];
+	const builtOptions = (out: string) => options(out, { kinds: ['built' as const], grammars: ['typescript', 'regex'] });
+
+	it('run a typescript built worker at least 18 batches, and leave every other grammar at its calibrated count', async () => {
+		const h = harness({ time: () => 100, count: () => 5 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([18]);
+		expect(countsOf(h, 'regex')).toEqual([5]);
+	});
+
+	it('keep a typescript built count the calibration gave above 18', async () => {
+		const h = harness({ time: () => 100, count: () => 30 });
+		expect(await run(builtOptions(h.out), h.seams)).toBe(0);
+		expect(countsOf(h, 'typescript')).toEqual([30]);
+	});
+});
+
+describe("a paired run's rebuilt rows", () => {
+	const rebuiltOptions = (out: string, storage: 'arena' | 'object') => options(out, { versions: [`master=/t/master@${storage}`, `feature=/t/feature@${storage}`], grammars: ['rust'], kinds: ['rebuilt-flat' as const] });
+	const exitOf = async (h: ReturnType<typeof harness>, storage: 'arena' | 'object') => {
+		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+		try {
+			return await run(rebuiltOptions(h.out, storage), h.seams);
+		} finally {
+			spy.mockRestore();
+		}
+	};
+
+	it('pass within the ceiling, and fail over it', async () => {
+		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		expect(await exitOf(within, 'arena')).toBe(0);
+		expect(within.summary().rebuilt).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
+		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? 1_048_577 : 1_031_132) });
+		expect(await exitOf(over, 'arena')).toBe(1);
+	});
+
+	it('fail an arena worker that reads no figure, and let an object worker omit it', async () => {
+		const none = { time: () => 100, rows: () => ['rebuilt-flat.heapUsedBytes'] };
+		const arena = harness(none);
+		expect(await exitOf(arena, 'arena')).toBe(1);
+		expect(arena.summary().rebuilt).toMatchObject([{ unread: true }, { unread: true }]);
+		expect(await exitOf(harness(none), 'object')).toBe(0);
+	});
+});
+

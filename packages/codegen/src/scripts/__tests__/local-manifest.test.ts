@@ -56,7 +56,7 @@ const regenerate = (editDuringGeneration?: () => void): void => {
 	write('packages/python/src/from-grammar.ts', `// ${read(GRAMMAR_SOURCE)}\n`);
 	write('packages/python/src/from-codegen.ts', `// ${read(CODEGEN_SOURCE)}\n`);
 	mkdirSync(join(repo, dirname(UPSTREAM_RECORD)), { recursive: true });
-	writeUpstreamRecord(join(repo, dirname(UPSTREAM_RECORD)), { key: 'upstream', toolchain: treeSitterToolchain() });
+	writeUpstreamRecord(join(repo, dirname(UPSTREAM_RECORD)), { key: 'upstream', toolchain: treeSitterToolchain(), wasm: 'upstream' });
 	editDuringGeneration?.();
 	writeManifestForGrammar(GRAMMAR, sources, src);
 };

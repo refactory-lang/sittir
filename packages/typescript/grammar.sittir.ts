@@ -929,7 +929,6 @@ export default grammar(enrich(base), wire({
 	expectDiagnostics: {
 		'unclassifiable-shape': ['public_field_definition_plain'],
 		'rule-reauthored-without-cause': ['object_type'],
-		'rule-cause-witness-derived': ['primary_expression', '_lhs_expression', 'member_expression'],
 		'portable-kind-unclaimed': ['extends_clause_single', 'type_query_subscript_expression']
 	},
 	rules: {

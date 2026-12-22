@@ -1,6 +1,6 @@
 # `$set`: in-place edits that keep the source
 
-**Status:** Proposed. The maintainer set the direction on 2026-11-26 and answered questions 1, 2, 3, 5 and 7 on 2026-12-10 (§ Decided). Questions 4 and 6 were answered the same day, on the arena owner's costed proposal, with a third question on aborts (§ Decided). A `$set` on a child that a `$with` copy shares reaches both trees (§ Decided, 9). Every question is answered. `$set` on slots is a prerequisite of the portable transforms (`2026-12-10-portable-transforms-design.md`, approved 2026-12-10).
+**Status:** Superseded by the [TextRef design](2026-12-16-textref-rendered-text-design.md#owner-edits), which the user adopted on 2026-12-20. A live tree changes only through `$update(callback)`, which commits a draft's changes to its owner; `$with` returns an independent result; the in-place trivia setters go; and no structure is shared between trees, so a change never reaches another tree. The record below was proposed. The maintainer set the direction on 2026-11-26 and answered questions 1, 2, 3, 5 and 7 on 2026-12-10 (§ Decided). Questions 4 and 6 were answered the same day, on the arena owner's costed proposal, with a third question on aborts (§ Decided). A `$set` on a child that a `$with` copy shares reaches both trees (§ Decided, 9). Every question is answered. `$set` on slots is a prerequisite of the portable transforms (`2026-12-10-portable-transforms-design.md`, approved 2026-12-10).
 
 ## Intent
 

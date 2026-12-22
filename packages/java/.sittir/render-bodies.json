@@ -16,20 +16,6 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "annotations",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "annotations"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
 					"test": "type_arguments",
 					"body": [
 						{
@@ -39,6 +25,10 @@
 					]
 				}
 			]
+		},
+		{
+			"kind": "slot",
+			"name": "annotations"
 		},
 		{
 			"kind": "slot",
@@ -3630,20 +3620,6 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "annotations",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "annotations"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
 					"test": "type_arguments",
 					"body": [
 						{
@@ -3655,32 +3631,16 @@
 			]
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "type",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "type"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "annotations"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "arguments",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "arguments"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "slot",
+			"name": "arguments"
 		},
 		{
 			"kind": "if",

@@ -20600,7 +20600,7 @@
     "wrappedText": "if (x) { }\n"
   },
   {
-    "expectedOutput": "\npublic class A { public B ( ) { return new @ BH < @ BG Inner > Inner < @ BI Inner > ( null ) ; } }\n",
+    "expectedOutput": "\npublic class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -20727,14 +20727,145 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression annotations: (marker_annotation path: (identifier)) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))))",
-    "expectedSourceOut": "\npublic class A { public B ( ) { return new @ BH < @ BG Inner > Inner < @ BI Inner > ( null ) ; } }\n",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))))",
+    "expectedSourceOut": "\npublic class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic class A { public B ( ) { return new @ BH < @ BG Inner > Inner < @ BI Inner > ( null ) ; } }\n"
+    "wrappedText": "\npublic class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }\n"
+  },
+  {
+    "expectedOutput": "public class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
+    "grammar": "java",
+    "input": {
+      "$type": 258,
+      "_body": {
+        "$type": 267,
+        "_class_body_declarations": [
+          {
+            "$type": 269,
+            "_body": {
+              "$type": 271,
+              "_statements": [
+                {
+                  "$type": 218,
+                  "_expression": {
+                    "$type": 187,
+                    "_content": {
+                      "$type": 188,
+                      "_annotations": [
+                        {
+                          "$type": 235,
+                          "_path": {
+                            "$text": "BH",
+                            "$type": 1
+                          }
+                        }
+                      ],
+                      "_arguments": {
+                        "$type": 193,
+                        "_expression": [
+                          16
+                        ]
+                      },
+                      "_type": {
+                        "$type": 292,
+                        "_content": {
+                          "$text": "Inner",
+                          "$type": 1
+                        },
+                        "_type_arguments": {
+                          "$type": 195,
+                          "_element": [
+                            {
+                              "$type": 290,
+                              "_annotations": [
+                                {
+                                  "$type": 235,
+                                  "_path": {
+                                    "$text": "BI",
+                                    "$type": 1
+                                  }
+                                }
+                              ],
+                              "_unannotated_type": {
+                                "$text": "Inner",
+                                "$type": 1
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "_type_arguments": {
+                        "$type": 195,
+                        "_element": [
+                          {
+                            "$type": 290,
+                            "_annotations": [
+                              {
+                                "$type": 235,
+                                "_path": {
+                                  "$text": "BG",
+                                  "$type": 1
+                                }
+                              }
+                            ],
+                            "_unannotated_type": {
+                              "$text": "Inner",
+                              "$type": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "_modifiers": {
+              "$type": 259,
+              "_elements": [
+                138
+              ]
+            },
+            "_name": {
+              "$text": "B",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 329,
+              "_element": []
+            }
+          }
+        ]
+      },
+      "_modifiers": {
+        "$type": 259,
+        "_elements": [
+          138
+        ]
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "class_declaration",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))))",
+    "expectedSourceOut": "public class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "class_declaration",
+    "sourceIn": "public class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "public class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }"
   },
   {
     "expectedOutput": "public",
@@ -20783,6 +20914,237 @@
     "sourceIn": "public",
     "wrappedOffset": 0,
     "wrappedText": "public class Point {\n}"
+  },
+  {
+    "expectedOutput": "{ public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
+    "grammar": "java",
+    "input": {
+      "$type": 267,
+      "_class_body_declarations": [
+        {
+          "$type": 269,
+          "_body": {
+            "$type": 271,
+            "_statements": [
+              {
+                "$type": 218,
+                "_expression": {
+                  "$type": 187,
+                  "_content": {
+                    "$type": 188,
+                    "_annotations": [
+                      {
+                        "$type": 235,
+                        "_path": {
+                          "$text": "BH",
+                          "$type": 1
+                        }
+                      }
+                    ],
+                    "_arguments": {
+                      "$type": 193,
+                      "_expression": [
+                        16
+                      ]
+                    },
+                    "_type": {
+                      "$type": 292,
+                      "_content": {
+                        "$text": "Inner",
+                        "$type": 1
+                      },
+                      "_type_arguments": {
+                        "$type": 195,
+                        "_element": [
+                          {
+                            "$type": 290,
+                            "_annotations": [
+                              {
+                                "$type": 235,
+                                "_path": {
+                                  "$text": "BI",
+                                  "$type": 1
+                                }
+                              }
+                            ],
+                            "_unannotated_type": {
+                              "$text": "Inner",
+                              "$type": 1
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_type_arguments": {
+                      "$type": 195,
+                      "_element": [
+                        {
+                          "$type": 290,
+                          "_annotations": [
+                            {
+                              "$type": 235,
+                              "_path": {
+                                "$text": "BG",
+                                "$type": 1
+                              }
+                            }
+                          ],
+                          "_unannotated_type": {
+                            "$text": "Inner",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_modifiers": {
+            "$type": 259,
+            "_elements": [
+              138
+            ]
+          },
+          "_name": {
+            "$text": "B",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 329,
+            "_element": []
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))))",
+    "expectedSourceOut": "{ public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}",
+    "wrappedOffset": 8,
+    "wrappedText": "class A { public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; } }"
+  },
+  {
+    "expectedOutput": "public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
+    "grammar": "java",
+    "input": {
+      "$type": 269,
+      "_body": {
+        "$type": 271,
+        "_statements": [
+          {
+            "$type": 218,
+            "_expression": {
+              "$type": 187,
+              "_content": {
+                "$type": 188,
+                "_annotations": [
+                  {
+                    "$type": 235,
+                    "_path": {
+                      "$text": "BH",
+                      "$type": 1
+                    }
+                  }
+                ],
+                "_arguments": {
+                  "$type": 193,
+                  "_expression": [
+                    16
+                  ]
+                },
+                "_type": {
+                  "$type": 292,
+                  "_content": {
+                    "$text": "Inner",
+                    "$type": 1
+                  },
+                  "_type_arguments": {
+                    "$type": 195,
+                    "_element": [
+                      {
+                        "$type": 290,
+                        "_annotations": [
+                          {
+                            "$type": 235,
+                            "_path": {
+                              "$text": "BI",
+                              "$type": 1
+                            }
+                          }
+                        ],
+                        "_unannotated_type": {
+                          "$text": "Inner",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "_type_arguments": {
+                  "$type": 195,
+                  "_element": [
+                    {
+                      "$type": 290,
+                      "_annotations": [
+                        {
+                          "$type": 235,
+                          "_path": {
+                            "$text": "BG",
+                            "$type": 1
+                          }
+                        }
+                      ],
+                      "_unannotated_type": {
+                        "$text": "Inner",
+                        "$type": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_modifiers": {
+        "$type": 259,
+        "_elements": [
+          138
+        ]
+      },
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 329,
+        "_element": []
+      }
+    },
+    "kind": "render",
+    "pattern": "constructor_declaration",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list) body: (constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))))",
+    "expectedSourceOut": "public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "constructor_declaration",
+    "sourceIn": "public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }",
+    "wrappedOffset": 12,
+    "wrappedText": "class A {\n  public B ( ) { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }\n}"
   },
   {
     "expectedOutput": "( )",
@@ -20807,79 +21169,364 @@
     "wrappedText": "class _H { Object _r = ( ) -> x + x; }"
   },
   {
-    "expectedOutput": "@ BH",
+    "expectedOutput": "{ return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
     "grammar": "java",
     "input": {
-      "$type": 235,
-      "_path": {
-        "$text": "BH",
-        "$type": 1
-      }
+      "$type": 271,
+      "_statements": [
+        {
+          "$type": 218,
+          "_expression": {
+            "$type": 187,
+            "_content": {
+              "$type": 188,
+              "_annotations": [
+                {
+                  "$type": 235,
+                  "_path": {
+                    "$text": "BH",
+                    "$type": 1
+                  }
+                }
+              ],
+              "_arguments": {
+                "$type": 193,
+                "_expression": [
+                  16
+                ]
+              },
+              "_type": {
+                "$type": 292,
+                "_content": {
+                  "$text": "Inner",
+                  "$type": 1
+                },
+                "_type_arguments": {
+                  "$type": 195,
+                  "_element": [
+                    {
+                      "$type": 290,
+                      "_annotations": [
+                        {
+                          "$type": 235,
+                          "_path": {
+                            "$text": "BI",
+                            "$type": 1
+                          }
+                        }
+                      ],
+                      "_unannotated_type": {
+                        "$text": "Inner",
+                        "$type": 1
+                      }
+                    }
+                  ]
+                }
+              },
+              "_type_arguments": {
+                "$type": 195,
+                "_element": [
+                  {
+                    "$type": 290,
+                    "_annotations": [
+                      {
+                        "$type": 235,
+                        "_path": {
+                          "$text": "BG",
+                          "$type": 1
+                        }
+                      }
+                    ],
+                    "_unannotated_type": {
+                      "$text": "Inner",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "kind": "render",
-    "pattern": "marker_annotation",
+    "pattern": "constructor_body",
     "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation path: (identifier))",
-    "expectedSourceOut": "@ BH",
+    "expectedReparseTree": "(constructor_body statements: (return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))))",
+    "expectedSourceOut": "{ return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }",
     "grammar": "java",
     "kind": "roundtrip",
-    "pattern": "marker_annotation",
-    "sourceIn": "@BH",
-    "wrappedOffset": 27,
-    "wrappedText": "class _H { Object _r = new @ BH String[5]; }"
+    "pattern": "constructor_body",
+    "sourceIn": "{\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }",
+    "wrappedOffset": 20,
+    "wrappedText": "class A {\n  Point() { return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ; }\n}"
   },
   {
-    "expectedOutput": "@ BG",
+    "expectedOutput": "return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ;",
     "grammar": "java",
     "input": {
-      "$type": 235,
-      "_path": {
-        "$text": "BG",
-        "$type": 1
+      "$type": 218,
+      "_expression": {
+        "$type": 187,
+        "_content": {
+          "$type": 188,
+          "_annotations": [
+            {
+              "$type": 235,
+              "_path": {
+                "$text": "BH",
+                "$type": 1
+              }
+            }
+          ],
+          "_arguments": {
+            "$type": 193,
+            "_expression": [
+              16
+            ]
+          },
+          "_type": {
+            "$type": 292,
+            "_content": {
+              "$text": "Inner",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 195,
+              "_element": [
+                {
+                  "$type": 290,
+                  "_annotations": [
+                    {
+                      "$type": 235,
+                      "_path": {
+                        "$text": "BI",
+                        "$type": 1
+                      }
+                    }
+                  ],
+                  "_unannotated_type": {
+                    "$text": "Inner",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_type_arguments": {
+            "$type": 195,
+            "_element": [
+              {
+                "$type": 290,
+                "_annotations": [
+                  {
+                    "$type": 235,
+                    "_path": {
+                      "$text": "BG",
+                      "$type": 1
+                    }
+                  }
+                ],
+                "_unannotated_type": {
+                  "$text": "Inner",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "kind": "render",
-    "pattern": "marker_annotation",
+    "pattern": "return_statement",
     "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation path: (identifier))",
-    "expectedSourceOut": "@ BG",
+    "expectedReparseTree": "(return_statement expression: (object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))))",
+    "expectedSourceOut": "return new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ;",
     "grammar": "java",
     "kind": "roundtrip",
-    "pattern": "marker_annotation",
-    "sourceIn": "@BG",
-    "wrappedOffset": 27,
-    "wrappedText": "class _H { Object _r = new @ BG String[5]; }"
+    "pattern": "return_statement",
+    "sourceIn": "return new <@BG Inner> @BH Inner<@BI Inner>(null);",
+    "wrappedOffset": 38,
+    "wrappedText": "return x;\nreturn x * y;\nreturn x + 2;\nreturn new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ) ;\n"
   },
   {
-    "expectedOutput": "@ BI",
+    "expectedOutput": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
     "grammar": "java",
     "input": {
-      "$type": 235,
-      "_path": {
-        "$text": "BI",
-        "$type": 1
+      "$type": 187,
+      "_content": {
+        "$type": 188,
+        "_annotations": [
+          {
+            "$type": 235,
+            "_path": {
+              "$text": "BH",
+              "$type": 1
+            }
+          }
+        ],
+        "_arguments": {
+          "$type": 193,
+          "_expression": [
+            16
+          ]
+        },
+        "_type": {
+          "$type": 292,
+          "_content": {
+            "$text": "Inner",
+            "$type": 1
+          },
+          "_type_arguments": {
+            "$type": 195,
+            "_element": [
+              {
+                "$type": 290,
+                "_annotations": [
+                  {
+                    "$type": 235,
+                    "_path": {
+                      "$text": "BI",
+                      "$type": 1
+                    }
+                  }
+                ],
+                "_unannotated_type": {
+                  "$text": "Inner",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        },
+        "_type_arguments": {
+          "$type": 195,
+          "_element": [
+            {
+              "$type": 290,
+              "_annotations": [
+                {
+                  "$type": 235,
+                  "_path": {
+                    "$text": "BG",
+                    "$type": 1
+                  }
+                }
+              ],
+              "_unannotated_type": {
+                "$text": "Inner",
+                "$type": 1
+              }
+            }
+          ]
+        }
       }
     },
     "kind": "render",
-    "pattern": "marker_annotation",
+    "pattern": "object_creation_expression",
     "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(marker_annotation path: (identifier))",
-    "expectedSourceOut": "@ BI",
+    "expectedReparseTree": "(object_creation_expression (unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal))))",
+    "expectedSourceOut": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
     "grammar": "java",
     "kind": "roundtrip",
-    "pattern": "marker_annotation",
-    "sourceIn": "@BI",
-    "wrappedOffset": 27,
-    "wrappedText": "class _H { Object _r = new @ BI String[5]; }"
+    "pattern": "object_creation_expression",
+    "sourceIn": "new <@BG Inner> @BH Inner<@BI Inner>(null)",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ); }"
+  },
+  {
+    "expectedOutput": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
+    "grammar": "java",
+    "input": {
+      "$type": 188,
+      "_annotations": [
+        {
+          "$type": 235,
+          "_path": {
+            "$text": "BH",
+            "$type": 1
+          }
+        }
+      ],
+      "_arguments": {
+        "$type": 193,
+        "_expression": [
+          16
+        ]
+      },
+      "_type": {
+        "$type": 292,
+        "_content": {
+          "$text": "Inner",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 195,
+          "_element": [
+            {
+              "$type": 290,
+              "_annotations": [
+                {
+                  "$type": 235,
+                  "_path": {
+                    "$text": "BI",
+                    "$type": 1
+                  }
+                }
+              ],
+              "_unannotated_type": {
+                "$text": "Inner",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_type_arguments": {
+        "$type": 195,
+        "_element": [
+          {
+            "$type": 290,
+            "_annotations": [
+              {
+                "$type": 235,
+                "_path": {
+                  "$text": "BG",
+                  "$type": 1
+                }
+              }
+            ],
+            "_unannotated_type": {
+              "$text": "Inner",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_unqualified_object_creation_expression",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(unqualified_object_creation_expression type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier))) annotations: (marker_annotation path: (identifier)) type: (generic_type (identifier) type_arguments: (type_arguments element: (annotated_type annotations: (marker_annotation path: (identifier)) unannotated_type: (identifier)))) arguments: (argument_list expression: (null_literal)))",
+    "expectedSourceOut": "new < @ BG Inner > @ BH Inner < @ BI Inner > ( null )",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "_unqualified_object_creation_expression",
+    "sourceIn": "new <@BG Inner> @BH Inner<@BI Inner>(null)",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = new < @ BG Inner > @ BH Inner < @ BI Inner > ( null ); }"
   },
   {
     "expectedOutput": "< @ BG Inner >",
@@ -21026,6 +21673,81 @@
     "sourceIn": "@BI Inner",
     "wrappedOffset": 27,
     "wrappedText": "class _H { Object _r = Box<@ BI Inner>::apply; }"
+  },
+  {
+    "expectedOutput": "@ BG",
+    "grammar": "java",
+    "input": {
+      "$type": 235,
+      "_path": {
+        "$text": "BG",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "marker_annotation",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
+    "expectedSourceOut": "@ BG",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "marker_annotation",
+    "sourceIn": "@BG",
+    "wrappedOffset": 27,
+    "wrappedText": "class _H { Object _r = new @ BG String[5]; }"
+  },
+  {
+    "expectedOutput": "@ BH",
+    "grammar": "java",
+    "input": {
+      "$type": 235,
+      "_path": {
+        "$text": "BH",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "marker_annotation",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
+    "expectedSourceOut": "@ BH",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "marker_annotation",
+    "sourceIn": "@BH",
+    "wrappedOffset": 27,
+    "wrappedText": "class _H { Object _r = new @ BH String[5]; }"
+  },
+  {
+    "expectedOutput": "@ BI",
+    "grammar": "java",
+    "input": {
+      "$type": 235,
+      "_path": {
+        "$text": "BI",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "marker_annotation",
+    "source": "\npublic class A {\n  public B() {\n    return new <@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(marker_annotation path: (identifier))",
+    "expectedSourceOut": "@ BI",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "marker_annotation",
+    "sourceIn": "@BI",
+    "wrappedOffset": 27,
+    "wrappedText": "class _H { Object _r = new @ BI String[5]; }"
   },
   {
     "expectedOutput": "Inner < @ BI Inner >",

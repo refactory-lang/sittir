@@ -1,31 +1,17 @@
-import type { ErrorRegion, NodeTrivia, PortableBuildArm, PortableBuildTable, PortableContainer, PortableDecimalParts, PortableSlotRoute, PortablePreset, PortableSeat, PortableSlotStep, StepAnchor, UnitSidesWire } from '@sittir/types';
-import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
-import { integerValue } from '../number.ts';
-import { isErrorNode } from '../utils.ts';
+import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableDecimalParts, PortableSlotRoute, PortablePreset, PortableSeat, PortableSlotStep, StepAnchor } from '@sittir/types';
+import { nodeText } from '../node-data.ts';
 import { spelledMember } from '../spelled.ts';
 import { hasKind, type ModifierHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
+import { decimalFrom, erred, floatFrom, integerFrom, joinedText, kept, type PortableCarried, type PortableCarry } from './project-values.ts';
 import { containerSlots, isNumberSlots, leafSeatOf, readableModifiers, seatHolds, spelledValueOf, textBuilt, tokenText } from './facts.ts';
 import { reachApart, setsOn } from '@sittir/model/portable-seats';
 import { anchored, slotItems } from '../query-holds.ts';
-import { TRIVIA_SIDES } from '../trivia.ts';
 import { slotReader } from '../record-view.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 
 type Node = { readonly $type: number };
 
-export type PortableCarry =
-	| { readonly reason: 'unclaimed' | 'scalar' | 'text' | 'preset' | 'opaque' | 'readOnly' }
-	/** A node a parse error sits on, or one whose read passes through such a node: carried whole, so the build keeps the source text the parse could not place. A fault of the input, not of the bindings. */
-	| { readonly reason: 'error' }
-	| { readonly reason: 'modifiers'; readonly modifiers: readonly string[] }
-	| { readonly reason: 'unread'; readonly slot: string };
-
-export type PortableCarried = (node: Node, carry: PortableCarry) => void;
-
-const kept = (node: Node, carry: PortableCarry, carried: PortableCarried | undefined): Node => {
-	carried?.(node, carry);
-	return node;
-};
+export type { PortableCarried, PortableCarry } from './project-values.ts';
 
 export interface PortableReadContext {
 	readonly language: string;
@@ -41,31 +27,6 @@ export interface PortableReadContext {
 	readonly otherTested: (node: Node, path: string) => ReadonlySet<string>;
 	readonly modifierHolders: (node: Node, flags: readonly string[]) => readonly ModifierHolder[];
 }
-
-const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
-
-const holderKey = (kind: number, span: { readonly start: number; readonly end: number }): string => `${kind}:${span.start}:${span.end}`;
-
-const holdersOf = (errors: readonly ErrorRegion[]): ReadonlySet<string> => {
-	const known = holders.get(errors);
-	if (known !== undefined) return known;
-	const found = new Set(errors.flatMap((region) => (region.kind === 'missing' ? [holderKey(region.holder.kind, region.holder.span)] : [])));
-	holders.set(errors, found);
-	return found;
-};
-
-const holdsMissing = (node: Node, errors: readonly ErrorRegion[]): boolean => {
-	const span = spanOf(node);
-	return span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
-};
-
-const erred = (node: Node): boolean => {
-	if (isErrorNode(node)) return true;
-	const errors = parseErrorsOf(node);
-	if (errors?.length === 0) return false;
-	const holdsError = (sides: NodeTrivia | UnitSidesWire): boolean => TRIVIA_SIDES.some((side) => sides[side]?.some(isErrorNode) === true);
-	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
-};
 
 const opaque = (item: unknown): boolean => hasKind(item) && typeof (item as { readonly $verbatim?: unknown }).$verbatim === 'string';
 
@@ -92,17 +53,7 @@ const fits = (seat: PortableSeat, value: unknown, folds: PortableBuildTable['fol
 	return kind !== undefined && (seatHolds(seat, kind, folds) || (seat.kinds.length === 0 && seat.leaf !== undefined && nodeText(value) !== undefined));
 };
 
-const integerOf = (arm: PortableBuildArm, text: string): number | bigint | undefined => {
-	const value = arm.digits === undefined ? undefined : integerValue(arm.digits.base, arm.digits.affix, text);
-	return value === undefined || arm.scalar === 'bigint' || value > BigInt(Number.MAX_SAFE_INTEGER) ? value : Number(value);
-};
-
-const floatOf = (text: string): number | undefined => {
-	const digits = text.replace(/(?<=\d)_(?=\d)/g, '');
-	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return undefined;
-	const value = Number(digits);
-	return Number.isFinite(value) ? value : undefined;
-};
+const integerOf = (arm: PortableBuildArm, text: string): number | bigint | undefined => (arm.digits === undefined ? undefined : integerFrom(text, arm.digits.base, arm.digits.affix, arm.scalar === 'bigint'));
 
 export function portableReader({ language, table, kindName, classify, factsOf, modifierHolds: flagHolds, modifiersOf: flagsOf, textOf, slotsOf, readSlots, otherTested, modifierHolders: flagHolders }: PortableReadContext): (value: unknown, carried?: PortableCarried) => unknown {
 	interface Read {
@@ -234,19 +185,15 @@ export function portableReader({ language, table, kindName, classify, factsOf, m
 	const slotText = (node: Node, key: string): string | undefined => textOf(accessed(node, key));
 	const decimalOf = (node: Node, parts: PortableDecimalParts): number | undefined => {
 		const part = (key: string | undefined): string | undefined => (key === undefined ? undefined : slotText(node, key));
-		const [integer, fraction, exponent, sign] = [part(parts.integer), part(parts.fraction), part(parts.exponent), part(parts.exponentSign)];
-		return floatOf(`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`);
+		return decimalFrom(part(parts.integer), part(parts.fraction), part(parts.exponent), part(parts.exponentSign));
 	};
-	const slotsText = (node: Node, keys: readonly string[]): string | undefined => {
-		const texts = keys.map((key) => slotText(node, key));
-		return texts.every((text) => text !== undefined) ? texts.join('') : undefined;
-	};
+	const slotsText = (node: Node, keys: readonly string[]): string | undefined => joinedText(keys.map((key) => slotText(node, key)));
 	const scalarOf = (node: Node, arm: PortableBuildArm): number | bigint | undefined => {
 		const { numeric } = arm;
 		if (numeric !== undefined && !isNumberSlots(numeric)) return decimalOf(node, numeric);
 		const text = numeric === undefined ? textOf(node) : slotsText(node, numeric);
 		if (text === undefined) return undefined;
-		return arm.scalar === 'float' ? floatOf(text) : integerOf(arm, text);
+		return arm.scalar === 'float' ? floatFrom(text) : integerOf(arm, text);
 	};
 	const armsAt = (path: string, kind: number, seats?: readonly PortableSeat[]): readonly PortableBuildArm[] => {
 		const arms = table.paths[path]?.arms ?? [];

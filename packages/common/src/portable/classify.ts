@@ -46,7 +46,7 @@ const readsItself = (plan: QueryPlan<QuerySubject>): boolean => {
 	}
 };
 
-const decidesKindId = (entry: PortableReadEntry): boolean =>
+export const decidesKindId = (entry: PortableReadEntry): boolean =>
 	entry.test.every((condition) => condition.via.length === 0 && readsItself(condition.plan));
 
 /** A fact a node's container spells that holds for the node: the fact, the index of its item among the container's items, and the item's spelling as read. */
@@ -135,6 +135,24 @@ export function readSlots(rows: PortableRows, node: Node, path: string, flags: r
 export function otherTested(rows: PortableRows, node: Node, path: string): ReadonlySet<string> {
 	return readerOf(rows).otherTested(node, path);
 }
+
+export interface PortableProjectionFacts {
+	readonly tested: (path: string, kind: number) => { readonly base: readonly string[]; readonly byModifier: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
+	readonly decidesKindId: (entry: PortableReadEntry) => boolean;
+}
+
+export const projectionFactsOf = (rows: PortableRows): PortableProjectionFacts => ({
+	tested: (path, kind) => {
+		const at = { $type: kind };
+		const base = [...readSlots(rows, at, path, [])];
+		return {
+			base,
+			byModifier: Object.fromEntries(Object.keys(rows.modifiers[kind] ?? {}).map((modifier) => [modifier, [...readSlots(rows, at, path, [modifier])].filter((slot) => !base.includes(slot))])),
+			others: [...otherTested(rows, at, path)]
+		};
+	},
+	decidesKindId
+});
 
 export function modifierHolders(rows: PortableRows, node: Node, flags: readonly string[]): readonly ModifierHolder[] {
 	return readerOf(rows).modifierHolders(node, flags);

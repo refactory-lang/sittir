@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { BoundOf, FoldRead, HoldsSource, HoldsTree, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
+import type { Admit, BoundOf, FoldRead, HoldsSource, HoldsTree, ListItems, ListOptions, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
 
 const enum K {
 	Fn = 1,
@@ -8,6 +8,10 @@ const enum K {
 	Kw = 4,
 	Items = 5
 }
+type ParamRow =
+	| [...items: Admit<Param>[]]
+	| [options: ListOptions<{ delimiter?: 0 | 2 }>, ...items: Admit<Param>[]]
+	| [items: ListItems<Admit<Param>[]>];
 interface Param {
 	readonly $type: K.Param;
 	readonly _name: string;
@@ -30,7 +34,7 @@ interface Params {
 	readonly __slotHints__?: {
 		items: SlotHint<Items, true>;
 		$listView: ListViewHint<Param, { delimiter?: 0 | 2 }>;
-		$listSlots: { items: ListSlotHint<Param, { delimiter?: 0 | 2 }> };
+		$listSlots: { items: ListSlotHint<ParamRow> };
 	};
 }
 interface Fn {
@@ -42,7 +46,7 @@ interface Fn {
 	readonly __slotHints__?: {
 		params: SlotHint<Params>;
 		kw: SlotHint<K.Kw, true>;
-		$listSlots: { params: ListSlotHint<Param, { delimiter?: 0 | 2 }> };
+		$listSlots: { params: ListSlotHint<ParamRow> };
 	};
 }
 declare namespace Param {
@@ -143,6 +147,14 @@ describe('BoundOf / ParsedOf', () => {
 		expectTypeOf(owner.$with.items()).toHaveProperty('items');
 		expectTypeOf(fn.$with.params(param, param).params()).toEqualTypeOf<Params.Bound>();
 		expectTypeOf(fn.$with.params(...fn.params())).toHaveProperty('params');
+	});
+	it('a slot that holds a list takes one array of its items, so a value read from it passes back', () => {
+		expectTypeOf(fn.$with.params([param, param]).params()).toEqualTypeOf<Params.Bound>();
+		expectTypeOf(fn.$with.params(fn.params())).toHaveProperty('params');
+		// @ts-expect-error a lone array is the item list, never one item whose own value is a list
+		fn.$with.params([[param]]);
+		// @ts-expect-error an array beside items is no item
+		fn.$with.params(param, [param]);
 	});
 	it('a list node of another kind is not taken as the options bag', () => {
 		// @ts-expect-error an Items node is not a Params node, and a node is never options

@@ -48,8 +48,8 @@ export const records = {
 	ObjectCreationExpressionNode: { words: 3, content: { word: 2 } },
 	UnqualifiedObjectCreationExpressionNode: {
 		words: 7,
-		annotations: { word: 2, run: true },
-		type_arguments: { word: 3 },
+		type_arguments: { word: 2 },
+		annotations: { word: 3, run: true },
 		type_: { word: 4 },
 		arguments: { word: 5 },
 		class_body: { word: 6 }
@@ -317,8 +317,8 @@ export const records = {
 	ObjectCreationExpressionArmNode: {
 		words: 8,
 		primary_expression: { word: 2 },
-		annotations: { word: 3, run: true },
-		type_arguments: { word: 4 },
+		type_arguments: { word: 3 },
+		annotations: { word: 4, run: true },
 		type_: { word: 5 },
 		arguments: { word: 6 },
 		class_body: { word: 7 }

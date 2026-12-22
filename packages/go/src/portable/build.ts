@@ -3,6 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
+import type { PointerType as Built$PointerType } from '../types.js';
 import { literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -2378,7 +2379,7 @@ const type_expression_parenthesized$155 = (
 };
 const type_expression_reference$159 = (
 	input: PathInput<GoMap, 'type.expression.reference', 'reference'>
-): ReturnType<typeof b.pointerType> => {
+): Built$PointerType.Bound => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.reference', unroutedSlot);
 	return b.pointerType(type_expression_reference$159_type(input.type));

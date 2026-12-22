@@ -12,6 +12,10 @@ import type {
 	SplatPatternDictionary,
 	SplatPatternList
 } from '../types-internal.js';
+import type {
+	LambdaExpression as Built$LambdaExpression,
+	MapSpreadPattern as Built$MapSpreadPattern
+} from '../types.js';
 import { decimalSpelling } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -90080,7 +90084,7 @@ const expression_lambda$218 = (
 };
 const expression_lambda$219 = (
 	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): ReturnType<typeof b.lambdaExpression> => {
+): Built$LambdaExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
@@ -90525,7 +90529,7 @@ const pattern_element_spread$302 = (
 };
 const pattern_element_spread_map$206 = (
 	input: PathInput<PythonMap, 'pattern.element.spread.map', 'map'>
-): ReturnType<typeof b.mapSpreadPattern> => {
+): Built$MapSpreadPattern.Bound => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.element.spread.map', unroutedSlot);
 	return b.mapSpreadPattern(pattern_element_spread_map$206_pattern(input.pattern));

@@ -15,7 +15,8 @@ import {
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
-	numberRefusal
+	numberRefusal,
+	restItems
 } from '@sittir/common/utils';
 
 const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
@@ -718,14 +719,7 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.Alternation, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('terms' in head)) return input;
-		const v = (head as Record<string, unknown>)['terms'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'terms');
 	return F.buildAlternation(
 		...(_resolveManyBranch<T.Term>(_elems, 'term') as unknown as Parameters<typeof F.buildAlternation>)
 	);
@@ -738,14 +732,7 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Term, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
-	const _elems: readonly unknown[] = (() => {
-		if (input.length !== 1) return input;
-		const head: unknown = input[0];
-		if (Array.isArray(head)) return head;
-		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('termGroups' in head)) return input;
-		const v = (head as Record<string, unknown>)['termGroups'];
-		return Array.isArray(v) ? v : [v];
-	})();
+	const _elems = restItems(input, 'termGroups');
 	return F.buildTerm(
 		...(_resolveManyBranch<T.TermGroup>(_elems, 'term_group') as unknown as Parameters<typeof F.buildTerm>)
 	);

@@ -82,6 +82,14 @@ Imports the pinned build's packages (`PinnedBuild`) from the bootstrap directory
 
 The one `@sittir` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program. A model file a file inside the pin imports is not admitted: the program names the workspace copy as the target of that import (a pinned copy at the same version redirected to it), so the pinned common would read the workspace model, not its own.
 
+### `packages/codegen/src/bootstrap/pinned-types.ts::EMITTER_INPUTS`
+
+The checkout's declaration files that the pinned type program reads from the checkout, not the pinned build: the emitters' input types, the files that hold them import nothing, and `pinnedTypeEscapes` admits one only while that stays true. Each is exported from its package under a subpath of its own, which `bootstrap.ts::pinnedTypePaths` maps to the checkout's file, so an emitter and its input producer see one declaration and a rename of a required member of an input needs no bump of the pin.
+
+### `packages/codegen/src/bootstrap/bootstrap.ts::pinnedTypePaths`
+
+The `paths` of the pinned type program: every `@sittir` export of the pinned build, by the declaration its types condition names, then the subpath of each `EMITTER_INPUTS` file the checkout's own manifests export, which replaces the pinned build's entry of the same specifier.
+
 ### `packages/codegen/src/bootstrap/pinned-types.ts::PINNED_TYPES_TSCONFIG`
 
 The tsconfig of the program that types codegen's pinned readers, the child that loads them and the pinned TypeScript module by the pinned build's declarations, not the workspace's, so a change to the workspace's generated types can't break code that runs on the pinned build.

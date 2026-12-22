@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateGrammar, invoke, type RawGrammar } from '../codegen-surface.ts';
-import { loadLanguageForGrammar, treeParser, type ParserLanguage, type TSNode } from '../validate/common.ts';
+import { errorNodesOf, loadLanguageForGrammar, treeParser, type ParserLanguage, type TSNode } from '../validate/common.ts';
 import type { MisreadWitness, RuleCause } from '../../../codegen/src/dsl/primitives/rule-cause.ts';
-import { ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
+import { ourLanguageOf } from './upstream-parse.ts';
+import { upstreamLanguageOf } from '../validate/common.ts';
 
 interface WitnessCase {
 	readonly grammar: string;
@@ -112,6 +113,22 @@ async function misreadFacts(grammar: string, text: string, kind: string, read: s
 	return { hasError: upstream.hasError, branchHasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
 
+const REJECTION_HOLDS = { sittirClean: true, claimed: true, onClaimed: true } as const;
+
+async function rejectionFacts(grammar: string, text: string, kind: string) {
+	const ours = await ourLanguageOf(grammar);
+	using upstreamParser = treeParser(await upstreamLanguageOf(grammar));
+	using upstreamTree = upstreamParser.parse(text);
+	using ourParser = treeParser(ours);
+	using ourTree = ourParser.parse(text);
+	const subtypes = subtypesOf(ours, kind);
+	const claimed = nodesOf(ourTree.root).filter(({ type }) => type === kind || subtypes.has(type));
+	const errors = errorNodesOf(upstreamTree.root);
+	const end = (node: TSNode): number => Math.max(node.endIndex, node.startIndex + 1);
+	const onClaimed = claimed.some((node) => errors.some((error) => error.startIndex < end(node) && node.startIndex < end(error)));
+	return { sittirClean: !ourTree.root.hasError, claimed: claimed.length > 0, onClaimed };
+}
+
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
 	const sentinels = SENTINELS[grammar];
 	if (sentinels === undefined) throw new Error(`no sentinel statements for ${grammar}: add a valid statement pair to SENTINELS`);
@@ -160,6 +177,10 @@ describe('reauthoring grammar witnesses', () => {
 		expect(await misreadFacts('python', 'x: tuple[int, *tuple[str, ...]]\ntype a.b = int\n', 'splat_type', 'subscript', [])).not.toEqual(MISREAD_HOLDS);
 	});
 
+	it("fails a rejected-syntax witness whose upstream error lies outside the claimed kind", async () => {
+		expect(await rejectionFacts('typescript', "const x = 1;\nexport type * from './x.ts';\n", 'lexical_declaration')).not.toEqual(REJECTION_HOLDS);
+	});
+
 	it('fails a misread witness whose two first nodes are unrelated', async () => {
 		expect(await misreadFacts('rust', 'fn f() { loop { break |x| x; } let y = -1; }\n', 'unary_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
 	});
@@ -169,14 +190,13 @@ describe('reauthoring grammar witnesses', () => {
 			expect(await misreadFacts(grammar, text, kind, read!, symbols)).toEqual(MISREAD_HOLDS);
 			return;
 		}
-		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
-			expect(hasError).toBe(true);
-			using parser = treeParser(await ourLanguageOf(grammar));
-			using tree = parser.parse(text);
-			expect(tree.root.hasError).toBe(false);
+			const facts = await rejectionFacts(grammar, text, kind);
+			expect(facts.claimed, `sittir's tree holds no '${kind}': a hidden kind must be named by a visible one`).toBe(true);
+			expect(facts).toEqual(REJECTION_HOLDS);
 			return;
 		}
+		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		expect(hasError).toBe(false);
 		expect(holds(kind)).toBe(true);
 		if (cause === 'accepts-other-kind') expect(kinds.has(rule)).toBe(false);

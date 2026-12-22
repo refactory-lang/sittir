@@ -143,8 +143,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	186: [['content', 0, undefined, '_content']],
 	187: [['content', 0, undefined, '_content']],
 	188: [
-		['annotations', 0, undefined, '_annotations'],
-		['typeArguments', 1, undefined, '_type_arguments'],
+		['typeArguments', 0, undefined, '_type_arguments'],
+		['annotations', 1, undefined, '_annotations'],
 		['type', 2, undefined, '_type'],
 		['arguments', 3, undefined, '_arguments'],
 		['classBody', 4, undefined, '_class_body']
@@ -498,8 +498,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	318: [
 		['primaryExpression', 0, undefined, '_primary_expression'],
-		['annotations', 1, undefined, '_annotations'],
-		['typeArguments', 2, undefined, '_type_arguments'],
+		['typeArguments', 1, undefined, '_type_arguments'],
+		['annotations', 2, undefined, '_annotations'],
 		['type', 3, undefined, '_type'],
 		['arguments', 4, undefined, '_arguments'],
 		['classBody', 5, undefined, '_class_body']
@@ -937,13 +937,13 @@ export const structure: StructureTable = Object.freeze({
 			['_class_body', 'UnqualifiedObjectCreationExpression.classBody']
 		],
 		nodeOnly: [
+			['_type_arguments', 'UnqualifiedObjectCreationExpression.typeArguments', 'a built TypeArguments', [195]],
 			[
 				'_annotations',
 				'UnqualifiedObjectCreationExpression.annotations',
 				'a built MarkerAnnotation / Annotation',
 				[235, 236]
 			],
-			['_type_arguments', 'UnqualifiedObjectCreationExpression.typeArguments', 'a built TypeArguments', [195]],
 			[
 				'_type',
 				'UnqualifiedObjectCreationExpression.type',
@@ -953,18 +953,8 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'UnqualifiedObjectCreationExpression.arguments', 'a built ArgumentList', [193]],
 			['_class_body', 'UnqualifiedObjectCreationExpression.classBody', 'a built ClassBody', [267]]
 		],
-		config: ['annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		lists: [['annotations', false, 'key']],
-		arms: [
-			[
-				[
-					['_annotations', 'annotations'],
-					['_type_arguments', 'typeArguments']
-				],
-				['_type_arguments']
-			],
-			[[['_annotations', 'annotations']], []]
-		]
+		config: ['typeArguments', 'annotations', 'type', 'arguments', 'classBody'],
+		lists: [['annotations', false, 'key']]
 	},
 	189: {
 		kind: 'field_access',
@@ -2444,8 +2434,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_primary_expression', 'ObjectCreationExpressionArm.primaryExpression', 'a built PrimaryExpression', [182]],
-			['_annotations', 'ObjectCreationExpressionArm.annotations', 'a built MarkerAnnotation / Annotation', [235, 236]],
 			['_type_arguments', 'ObjectCreationExpressionArm.typeArguments', 'a built TypeArguments', [195]],
+			['_annotations', 'ObjectCreationExpressionArm.annotations', 'a built MarkerAnnotation / Annotation', [235, 236]],
 			[
 				'_type',
 				'ObjectCreationExpressionArm.type',
@@ -2456,29 +2446,8 @@ export const structure: StructureTable = Object.freeze({
 			['_class_body', 'ObjectCreationExpressionArm.classBody', 'a built ClassBody', [267]]
 		],
 		hoisted: [['arguments', 'ObjectCreationExpressionArm.arguments', 'a built ArgumentList', [172, 193]]],
-		config: ['primaryExpression', 'annotations', 'typeArguments', 'type', 'arguments', 'classBody'],
-		lists: [['annotations', false, 'key']],
-		arms: [
-			[
-				[
-					['_annotations', 'annotations'],
-					['_type_arguments', 'typeArguments'],
-					['_type', 'type'],
-					['_arguments', 'arguments'],
-					['_class_body', 'classBody']
-				],
-				['_type_arguments', '_type', '_arguments']
-			],
-			[
-				[
-					['_annotations', 'annotations'],
-					['_type', 'type'],
-					['_arguments', 'arguments'],
-					['_class_body', 'classBody']
-				],
-				['_type', '_arguments']
-			]
-		]
+		config: ['primaryExpression', 'typeArguments', 'annotations', 'type', 'arguments', 'classBody'],
+		lists: [['annotations', false, 'key']]
 	},
 	319: {
 		kind: 'method_invocation_arm',

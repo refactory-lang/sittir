@@ -46,6 +46,64 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('unbuilt');
 	}, 60_000);
 
+	it("types a fold's build function as the kind's named built type, not the overloaded builder's last return", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { andType: 'spread' },
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {},
+			folds: { 9: 'AndType' }
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('Built$AndType.Bound');
+		expect(text).toContain("import type { AndType as Built$AndType } from '../types.js';");
+		expect(text).not.toContain('ReturnType<typeof b.andType>');
+	}, 60_000);
+
+	it("types every arm of a fold, one named like a vocabulary type, without a duplicate import", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { andType: 'spread' },
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] }, 'type.member': { root: true, arms: [{ kind: 10, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {},
+			folds: { 9: 'Text', 10: 'Text' }
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text.split('Built$Text.Bound').length - 1).toBeGreaterThanOrEqual(2);
+		expect(text).toContain("import type { Text as Built$Text } from '../types.js';");
+		expect(text).not.toContain('ReturnType<typeof b.andType>');
+	}, 60_000);
+
 	it('writes only the functions a generated path reaches', async () => {
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
@@ -789,7 +847,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const unspelled = (owner: string, value: number | bigint): never => {');
 	}, 60_000);
 
-	const emitted = (narrowings: Readonly<Record<number, string>>, folds?: readonly number[]) =>
+	const emitted = (narrowings: Readonly<Record<number, string>>) =>
 		emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
@@ -806,16 +864,8 @@ describe('the pinned child emits a portable build module', () => {
 			facts: {},
 			holes: [],
 			decided: {},
-			narrowings,
-			...(folds === undefined ? {} : { folds })
+			narrowings
 		});
-
-	it('imports the key a fold builder surface carries where a root path builds the fold, so the root function inferred type can name it', async () => {
-		const folded = await emitted({}, [1]);
-		expect(folded.diagnostics).toEqual([]);
-		expect(folded.text).toContain("import type { NarrowingMember } from '@sittir/types';");
-		expect((await emitted({}, [2])).text).not.toContain('NarrowingMember');
-	}, 60_000);
 
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
 		const narrowed = await emitted({ 1: 'PassNarrowing' });

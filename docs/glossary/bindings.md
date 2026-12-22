@@ -2349,6 +2349,10 @@ The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`)
 
 The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
 
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::folds`
+
+The type name of each fold, by kind id. A fold's builder is overloaded, so a build function declares the fold's named built type rather than the builder's return type.
+
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::ownTextClaims`
 
 The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
@@ -2360,10 +2364,6 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.
-
-### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::folds`
-
-The kind ids of the grammar's folds, the kinds whose builders return a fold's surface (`foldBuiltType`). A root path whose arm builds one has an inferred type that holds `NarrowingMember`, so the emitter imports that key for it, as it does for a grammar with fold narrowings: typescript's `type.expression.binary.logical.or` builds `or_type_expression`.
 
 ### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
 

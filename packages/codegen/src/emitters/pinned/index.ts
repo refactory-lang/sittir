@@ -5,9 +5,11 @@ import { PinnedGap } from './code.ts';
 import type { PinnedBuilders, PinnedKinds, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitConsts } from './consts.ts';
+import { emitKinds } from './kinds.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
+import { emitPortableProjection } from './portable-project.ts';
 
 export interface EmitBuilt {
 	readonly root: object;
@@ -18,6 +20,7 @@ export type PinnedEmitter<M extends EmitModule> = (build: M extends `${string}.r
 
 export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/portable/build.ts': emitPortableBuild,
+	'src/portable/project.ts': emitPortableProjection,
 	'vitest.config.ts': emitConfig,
 	'src/index.ts': emitIndex,
 	'src/descriptor.ts': emitDescriptor,
@@ -26,7 +29,8 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/backend.ts': emitBackend,
 	'src/api.ts': emitApi,
 	'src/consts.ts': emitConsts,
-	'src/options.ts': emitOptions
+	'src/options.ts': emitOptions,
+	'src/kinds.ts': emitKinds
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

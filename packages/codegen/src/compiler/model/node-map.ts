@@ -1598,6 +1598,20 @@ export class AssembledNonterminal implements SlotShape {
 		return this.factoryFacted().registered;
 	}
 
+	private bareRoutesDerive: (() => ReadonlyMap<string, string>) | undefined;
+	private bareRoutesFact: ReadonlyMap<string, string> | undefined;
+
+	stampBareRoutes(derive: () => ReadonlyMap<string, string>): void {
+		if (this.bareRoutesDerive !== undefined) throw new Error(`surface: slot '${this.name}' already has its bare routes; the surface is derived once`);
+		this.bareRoutesDerive = derive;
+	}
+
+	get bareRoutes(): ReadonlyMap<string, string> {
+		if (this.bareRoutesDerive === undefined) throw new Error(`surface: slot '${this.name}' has no bare routes yet (compile derives them last)`);
+		this.bareRoutesFact ??= this.bareRoutesDerive();
+		return this.bareRoutesFact;
+	}
+
 	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
 
 	stampChain(chain: SlotChain | undefined): void {

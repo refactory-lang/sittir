@@ -3,7 +3,7 @@ import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixt
 import { AssembledLexedPattern } from '../../compiler/model/node-map.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import { PATTERN, SEQ, STRING } from '@sittir/model/rule-types';
-import { isAffixedLeaf } from '../shared.ts';
+import { isAffixedLeaf } from '../../compiler/model/bare-text.ts';
 
 const bracketed = (extra: { readonly fieldName?: string }): RenderRule => ({
 	type: SEQ,

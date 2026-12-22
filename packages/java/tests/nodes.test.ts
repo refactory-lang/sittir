@@ -438,8 +438,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.objectCreationExpression({
 				$type: TSKindId.UnqualifiedObjectCreationExpression,
-				annotations: [],
 				typeArguments: { $type: TSKindId.TypeArguments, elements: [] } as never,
+				annotations: [],
 				type: TSKindId.BooleanType as never,
 				arguments: { $type: TSKindId.ArgumentList, expressions: [] } as never,
 				classBody: { $type: TSKindId.ClassBody, classBodyDeclarations: [] } as never
@@ -450,8 +450,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.objectCreationExpression({
 				$type: TSKindId.UnqualifiedObjectCreationExpression,
-				annotations: [],
 				typeArguments: { $type: TSKindId.TypeArguments, elements: [] } as never,
+				annotations: [],
 				type: TSKindId.BooleanType as never,
 				arguments: { $type: TSKindId.ArgumentList, expressions: [] } as never,
 				classBody: { $type: TSKindId.ClassBody, classBodyDeclarations: [] } as never

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TYPE_TESTS, upstreamPackage } from '@sittir/model/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TYPE_TESTS, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
 
 export interface GrammarPackage {
 	readonly name: GrammarName;
@@ -70,6 +70,10 @@ export function grammarPackage(name: GrammarName, dir: string = grammarPackageDi
 
 export function sittirDirOf(pkg: Pick<GrammarPackage, 'dir'>): string {
 	return join(pkg.dir, '.sittir');
+}
+
+export function upstreamWasmOf(pkg: Pick<GrammarPackage, 'dir'>): string {
+	return join(sittirDirOf(pkg), UPSTREAM_WASM);
 }
 
 export function nodeModelPath(grammar: GrammarName, file: NodeModelFile): string {
