@@ -8253,9 +8253,6 @@ export interface OptionsHintMap {
 	tryStatementFinally: TryStatementFinally.Hints;
 	updateExpressionPostfix: UpdateExpressionPostfix.Hints;
 	updateExpressionPrefix: UpdateExpressionPrefix.Hints;
-	decimalFloatingPointLiteralArm4Arm1: DecimalFloatingPointLiteralArm4Arm1.Hints;
-	decimalFloatingPointLiteralArm4Arm2: DecimalFloatingPointLiteralArm4Arm2.Hints;
-	hexFloatingPointLiteralArm1: HexFloatingPointLiteralArm1.Hints;
 }
 
 export namespace Program {
@@ -12068,51 +12065,6 @@ export namespace UpdateExpressionPrefix {
 			readonly before?: LayoutKindId;
 			readonly operator?: {
 				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace DecimalFloatingPointLiteralArm4Arm1 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace DecimalFloatingPointLiteralArm4Arm2 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace HexFloatingPointLiteralArm1 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
 			};
 		};
 	}

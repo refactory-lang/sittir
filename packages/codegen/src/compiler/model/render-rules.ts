@@ -10,7 +10,7 @@ import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; /
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
-import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
+import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, isPatternLeaf, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
 import { resolveFieldStorageInfo } from './field-storage.ts';
 
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
@@ -958,6 +958,11 @@ function isLexedKind(kind: string, nodeMap: NodeMap): boolean {
 	return storageNodeOf(nodeMap.nodes.get(kind)) instanceof AssembledLexedPattern;
 }
 
+function isTextLeafKind(kind: string, nodeMap: NodeMap): boolean {
+	const node = nodeMap.nodes.get(kind);
+	return node !== undefined && (isLexedKind(kind, nodeMap) || isPatternLeaf(node));
+}
+
 function ownsKindEdges(kind: string, nodeMap: NodeMap): boolean {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || layoutNodeOf(node) !== node || !(node instanceof AbstractAssembledCompound) || isLexedKind(kind, nodeMap)) return false;
@@ -1153,7 +1158,7 @@ export function seamRenderRules(
 			const kindConfig: RenderRulesConfig = { ...immediateConfig, choiceArmNodes: choiceArmNodesOf(rule) };
 			const leftEdge = leftEdgeSeqIdsOf(rule);
 			const visit = (r: RenderRule): RenderRule => withTokenSeams(r, kind, kindConfig, resolver, seams, leftEdge);
-			const seamed = isLexedKind(kind, config.nodeMap) || tokenInterior(kind) ? rule : visit(walker.map(rule, visit));
+			const seamed = isTextLeafKind(kind, config.nodeMap) || tokenInterior(kind) ? rule : visit(walker.map(rule, visit));
 			const insideTrivia = tokenInterior(kind) && !triviaKinds(config.nodeMap).has(kind);
 			const grammarRoot = config.nodeMap.nodes.get(kind)?.grammarRoot === true;
 			const sides = tightEdgeSides(seamed, kind, immediateConfig, tightEdges);
