@@ -16,7 +16,6 @@ export interface PortableIds {
 	'clause.case': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
 	'clause.case.switch': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
 	'clause.import': TSKindId.ImportSpec;
-	'clause.import.alias': TSKindId.ImportSpec;
 	'clause.import.wildcard': TSKindId.ImportSpec;
 	comment: TSKindId.CommentArm1 | TSKindId.CommentArm2;
 	'comment.block': TSKindId.CommentArm2;
@@ -26,6 +25,7 @@ export interface PortableIds {
 		| TSKindId.FieldDeclaration
 		| TSKindId.FuncLiteral
 		| TSKindId.FunctionDeclaration
+		| TSKindId.ImportSpec
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
 		| TSKindId.ParameterDeclaration
@@ -43,6 +43,8 @@ export interface PortableIds {
 	'declaration.function.public': TSKindId.FunctionDeclaration;
 	'declaration.function.signature': TSKindId.FunctionDeclaration;
 	'declaration.function_expression': TSKindId.FuncLiteral;
+	'declaration.import': TSKindId.ImportSpec;
+	'declaration.import.namespace': TSKindId.ImportSpec;
 	'declaration.member':
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
@@ -498,6 +500,7 @@ export interface PortableIds {
 		| TSKindId.ImaginaryLiteralArm9Arm2
 		| TSKindId.ImaginaryLiteralArm9Arm3
 		| TSKindId.ImportDeclaration
+		| TSKindId.ImportSpec
 		| TSKindId.IncStatement
 		| TSKindId.IndexExpression
 		| TSKindId.IntLiteralArm1
@@ -545,6 +548,7 @@ export interface PortableIds {
 		| TSKindId.FieldDeclaration
 		| TSKindId.FuncLiteral
 		| TSKindId.FunctionDeclaration
+		| TSKindId.ImportSpec
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
 		| TSKindId.ParameterDeclaration
@@ -745,7 +749,6 @@ export interface PortableTexts {
 	'clause.case': never;
 	'clause.case.switch': never;
 	'clause.import': never;
-	'clause.import.alias': never;
 	'clause.import.wildcard': never;
 	comment: never;
 	'comment.block': never;
@@ -759,6 +762,8 @@ export interface PortableTexts {
 	'declaration.function.public': never;
 	'declaration.function.signature': never;
 	'declaration.function_expression': never;
+	'declaration.import': never;
+	'declaration.import.namespace': never;
 	'declaration.member': never;
 	'declaration.member.constant': never;
 	'declaration.member.field': never;
@@ -912,12 +917,7 @@ export interface PortableKindsAt {
 	'clause.bounds': { readonly $path: 'clause.bounds' };
 	'clause.case': { readonly $path: 'clause.case'; readonly switch: PortableKindsAt['clause.case.switch'] };
 	'clause.case.switch': { readonly $path: 'clause.case.switch' };
-	'clause.import': {
-		readonly $path: 'clause.import';
-		readonly alias: PortableKindsAt['clause.import.alias'];
-		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
-	};
-	'clause.import.alias': { readonly $path: 'clause.import.alias' };
+	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	comment: {
 		readonly $path: 'comment';
@@ -931,6 +931,7 @@ export interface PortableKindsAt {
 		readonly constant: PortableKindsAt['declaration.constant'];
 		readonly function: PortableKindsAt['declaration.function'];
 		readonly function_expression: PortableKindsAt['declaration.function_expression'];
+		readonly import: PortableKindsAt['declaration.import'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly parameter: PortableKindsAt['declaration.parameter'];
 		readonly type: PortableKindsAt['declaration.type'];
@@ -954,6 +955,11 @@ export interface PortableKindsAt {
 	'declaration.function.public': { readonly $path: 'declaration.function.public' };
 	'declaration.function.signature': { readonly $path: 'declaration.function.signature' };
 	'declaration.function_expression': { readonly $namespace: 'declaration.function_expression' };
+	'declaration.import': {
+		readonly $path: 'declaration.import';
+		readonly namespace: PortableKindsAt['declaration.import.namespace'];
+	};
+	'declaration.import.namespace': { readonly $path: 'declaration.import.namespace' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly constant: PortableKindsAt['declaration.member.constant'];
@@ -1308,15 +1314,8 @@ export interface PortableIsAt {
 		PortableTexts['clause.case.switch']
 	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], GoNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly alias: PortableIsAt['clause.import.alias'];
 		readonly wildcard: PortableIsAt['clause.import.wildcard'];
 	};
-	'clause.import.alias': PortableGuard<
-		PortableIds['clause.import.alias'],
-		GoNode,
-		TSKindId,
-		PortableTexts['clause.import.alias']
-	> & {};
 	'clause.import.wildcard': PortableGuard<
 		PortableIds['clause.import.wildcard'],
 		GoNode,
@@ -1333,6 +1332,7 @@ export interface PortableIsAt {
 		readonly constant: PortableIsAt['declaration.constant'];
 		readonly function: PortableIsAt['declaration.function'];
 		readonly function_expression: PortableIsAt['declaration.function_expression'];
+		readonly import: PortableIsAt['declaration.import'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly parameter: PortableIsAt['declaration.parameter'];
 		readonly type: PortableIsAt['declaration.type'];
@@ -1393,6 +1393,18 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.function_expression']
+	> & {};
+	'declaration.import': PortableGuard<
+		PortableIds['declaration.import'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.import']
+	> & { readonly namespace: PortableIsAt['declaration.import.namespace'] };
+	'declaration.import.namespace': PortableGuard<
+		PortableIds['declaration.import.namespace'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.import.namespace']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -2356,13 +2368,12 @@ const table: PortableTable = {
 				TSKindId.TypeCase,
 				TSKindId.TypeConstraint
 			],
-			exact: true
+			exact: false
 		},
 		'clause.bounds': { ids: [TSKindId.TypeConstraint], exact: true },
 		'clause.case': { ids: [TSKindId.DefaultCase, TSKindId.ExpressionCase, TSKindId.TypeCase], exact: true },
 		'clause.case.switch': { ids: [TSKindId.DefaultCase, TSKindId.ExpressionCase, TSKindId.TypeCase], exact: true },
-		'clause.import': { ids: [TSKindId.ImportSpec], exact: true },
-		'clause.import.alias': { ids: [TSKindId.ImportSpec], exact: false },
+		'clause.import': { ids: [TSKindId.ImportSpec], exact: false },
 		'clause.import.wildcard': { ids: [TSKindId.ImportSpec], exact: false },
 		comment: { ids: [TSKindId.CommentArm1, TSKindId.CommentArm2], exact: true },
 		'comment.block': { ids: [TSKindId.CommentArm2], exact: true },
@@ -2373,6 +2384,7 @@ const table: PortableTable = {
 				TSKindId.FieldDeclaration,
 				TSKindId.FuncLiteral,
 				TSKindId.FunctionDeclaration,
+				TSKindId.ImportSpec,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
 				TSKindId.ParameterDeclaration,
@@ -2383,7 +2395,7 @@ const table: PortableTable = {
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
-			exact: true,
+			exact: false,
 			targets: ['declaration.constant', 'expression.function']
 		},
 		'declaration.constant': { ids: [TSKindId.ConstSpec], exact: true },
@@ -2394,6 +2406,8 @@ const table: PortableTable = {
 		'declaration.function.public': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.function.signature': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.function_expression': { ids: [TSKindId.FuncLiteral], exact: true, targets: ['expression.function'] },
+		'declaration.import': { ids: [TSKindId.ImportSpec], exact: false },
+		'declaration.import.namespace': { ids: [TSKindId.ImportSpec], exact: false },
 		'declaration.member': {
 			ids: [TSKindId.ConstSpec, TSKindId.FieldDeclaration, TSKindId.MethodDeclaration, TSKindId.MethodElem],
 			exact: true,
@@ -2912,6 +2926,7 @@ const table: PortableTable = {
 				TSKindId.ImaginaryLiteralArm9Arm2,
 				TSKindId.ImaginaryLiteralArm9Arm3,
 				TSKindId.ImportDeclaration,
+				TSKindId.ImportSpec,
 				TSKindId.IncStatement,
 				TSKindId.IndexExpression,
 				TSKindId.IntLiteralArm1,
@@ -2964,6 +2979,7 @@ const table: PortableTable = {
 				TSKindId.FieldDeclaration,
 				TSKindId.FuncLiteral,
 				TSKindId.FunctionDeclaration,
+				TSKindId.ImportSpec,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
 				TSKindId.ParameterDeclaration,
@@ -2974,7 +2990,7 @@ const table: PortableTable = {
 				TSKindId.VarSpec,
 				TSKindId.VariadicParameterDeclaration
 			],
-			exact: true,
+			exact: false,
 			targets: ['declaration', 'declaration.constant', 'expression.function']
 		},
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
@@ -3528,18 +3544,12 @@ const table: PortableTable = {
 		[TSKindId.ImportDeclaration]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.ImportSpec]: [
 			{
-				path: 'clause.import.alias',
-				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '135': 0 } } }],
-				refines: ['clause.import']
-			},
-			{
 				path: 'clause.import.wildcard',
 				within: [],
 				test: [{ up: 0, via: [], plan: { op: 'is', types: [136], slots: { '135': 0 } } }],
-				refines: ['clause.import']
+				refines: ['declaration.import.namespace']
 			},
-			{ path: 'clause.import', within: [], test: [] }
+			{ path: 'declaration.import.namespace', within: [], test: [] }
 		],
 		[TSKindId.IncStatement]: [{ path: 'expression.update.increment', within: [], test: [] }],
 		[TSKindId.IndexExpression]: [{ path: 'expression.subscript', within: [], test: [] }],

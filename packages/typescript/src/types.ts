@@ -9769,29 +9769,29 @@ export interface ImportSpecifierName {
 export interface ImportSpecifierAs {
 	readonly $type: TSKindId.ImportSpecifierAs;
 	readonly _type_only: boolean;
-	readonly _name: Identifier | String | TSKindId.DefaultKeyword;
-	readonly _alias: Identifier;
+	readonly _export: Identifier | String | TSKindId.DefaultKeyword;
+	readonly _name: Identifier;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
+		readonly _export: 'export';
 		readonly _name: 'name';
-		readonly _alias: 'alias';
 	};
 	readonly __inputHints__?: {
 		readonly type_only?: BaseBooleanKeyword<'type'>;
-		readonly name: KindEnum<'default', TSKindId.DefaultKeyword> | Identifier | String;
+		readonly export: KindEnum<'default', TSKindId.DefaultKeyword> | Identifier | String;
 	};
 	readonly __refusedWords__?: {
+		readonly export: _W0;
 		readonly name: _W0;
-		readonly alias: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ImportSpecifierAs.Config>['typeOnly'], true>;
-		readonly name: SlotHint<NonNullable<T.ImportSpecifierAs.Config>['name']>;
-		readonly alias: SlotHint<T.Identifier>;
+		readonly export: SlotHint<NonNullable<T.ImportSpecifierAs.Config>['export']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly typeOnly: () => boolean;
-	readonly name: () => Identifier | String | TSKindId.DefaultKeyword;
-	readonly alias: () => Identifier;
+	readonly export: () => Identifier | String | TSKindId.DefaultKeyword;
+	readonly name: () => Identifier;
 }
 
 export interface ParenthesizedExpressionTyped {

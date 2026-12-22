@@ -4366,7 +4366,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "export"
 		},
 		{
 			"kind": "seam",
@@ -4382,7 +4382,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "alias"
+			"name": "name"
 		},
 		{
 			"kind": "seam",

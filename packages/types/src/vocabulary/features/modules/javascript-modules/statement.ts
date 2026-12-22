@@ -12,13 +12,6 @@ export namespace Statement {
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
 		readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
 	}
-	export namespace Import {
-		export interface Alias<G extends GrammarMap, K extends Under<'statement.import.alias'> = 'statement.import.alias'> extends SubKindOf<V.Statement.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		}
-	}
 	export namespace Export {
 		export interface All<G extends GrammarMap, K extends Under<'statement.export.all'> = 'statement.export.all'> extends SubKindOf<V.Statement.Export<G, K>> {
 			// claimed by t

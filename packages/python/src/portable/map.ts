@@ -894,11 +894,6 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
-		readonly 'clause.import.alias': {
-			readonly name: V.Read<PythonMap, 'identifier.qualified'>;
-			readonly rename: V.Read<PythonMap, 'identifier'>;
-			readonly $forms: V.Form<'name' | 'rename'>;
-		};
 		readonly 'clause.import.relative': {
 			readonly module: V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'level'>;
@@ -1457,6 +1452,16 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
+		};
+		readonly 'declaration.import.namespace': {
+			readonly module: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly $forms: V.Form<'module' | 'name'>;
+		};
+		readonly 'declaration.import.specifier': {
+			readonly export: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly $forms: V.Form<'export' | 'name'>;
 		};
 		readonly 'declaration.member.accessor.getter': {
 			readonly doc:
@@ -16705,20 +16710,20 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.import': {
-			readonly names: V.Read<PythonMap, 'clause.import.alias'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly names: V.Read<PythonMap, 'declaration.import.namespace'> | V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.import.from': {
 			readonly module: V.Read<PythonMap, 'clause.import.relative'> | V.Read<PythonMap, 'identifier.qualified'>;
 			readonly names:
-				| V.Read<PythonMap, 'clause.import.alias'>
 				| V.Text<PythonMap, 'clause.import.wildcard'>
+				| V.Read<PythonMap, 'declaration.import.specifier'>
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| '*';
 			readonly $forms: V.Form<'module', never, {}, 'names'>;
 		};
 		readonly 'statement.import.future': {
-			readonly names: V.Read<PythonMap, 'clause.import.alias'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly names: V.Read<PythonMap, 'declaration.import.specifier'> | V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.loop.for_each': {
@@ -19061,12 +19066,13 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'clause.catch': TSKindId.ExceptClause;
 			readonly 'clause.comprehension.for': TSKindId.ForInClause;
 			readonly 'clause.comprehension.if': TSKindId.IfClause;
-			readonly 'clause.import.alias': TSKindId.AliasedImport;
 			readonly 'clause.import.relative': TSKindId.RelativeImport;
 			readonly 'clause.import.wildcard': TSKindId.WildcardImport;
 			readonly 'comment.line': TSKindId.Comment;
 			readonly 'declaration.constant': TSKindId.AssignmentEq | TSKindId.AssignmentType | TSKindId.AssignmentTyped;
 			readonly 'declaration.function': TSKindId.FunctionDefinition;
+			readonly 'declaration.import.namespace': TSKindId.NamespaceImportDeclaration;
+			readonly 'declaration.import.specifier': TSKindId.AliasedImport;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.special': TSKindId.MethodDeclaration;
@@ -19271,12 +19277,13 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'clause.catch': 'group';
 		readonly 'clause.comprehension.for': 'async' | 'trailingComma';
 		readonly 'clause.comprehension.if': never;
-		readonly 'clause.import.alias': never;
 		readonly 'clause.import.relative': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'comment.line': never;
 		readonly 'declaration.constant': never;
 		readonly 'declaration.function': 'async';
+		readonly 'declaration.import.namespace': never;
+		readonly 'declaration.import.specifier': never;
 		readonly 'declaration.member.accessor.getter': 'async' | 'override';
 		readonly 'declaration.member.constructor': 'async';
 		readonly 'declaration.member.method': 'async' | 'override' | 'privateName';
@@ -19474,8 +19481,9 @@ export interface PythonMap extends V.GrammarMap {
 		};
 	};
 	readonly decided: {
-		readonly 'clause.import.alias': { readonly name: 'identifier.qualified' };
 		readonly 'clause.import.relative': { readonly module: 'identifier.qualified' };
+		readonly 'declaration.import.namespace': { readonly module: 'identifier.qualified' };
+		readonly 'declaration.import.specifier': { readonly export: 'identifier.qualified' };
 		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.comprehension.map': { readonly body: 'element.pair' };
 		readonly 'expression.interpolation': { readonly formatSpec: 'expression.interpolation.format' };
@@ -36530,18 +36538,24 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.import': {
-			readonly names: { readonly 'clause.import.alias': 'alias'; readonly 'identifier.qualified': 'qualified' };
+			readonly names: {
+				readonly 'declaration.import.namespace': 'namespace';
+				readonly 'identifier.qualified': 'qualified';
+			};
 		};
 		readonly 'statement.import.from': {
 			readonly module: { readonly 'clause.import.relative': 'relative'; readonly 'identifier.qualified': 'qualified' };
 			readonly names: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.future': {
-			readonly names: { readonly 'clause.import.alias': 'alias'; readonly 'identifier.qualified': 'qualified' };
+			readonly names: {
+				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'identifier.qualified': 'qualified';
+			};
 		};
 		readonly 'statement.loop.for_each': {
 			readonly alternative: {

@@ -2437,7 +2437,7 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "alias",
+					"test": "name",
 					"body": [
 						{
 							"kind": "seam",
@@ -2455,11 +2455,11 @@
 							"kind": "if",
 							"arms": [
 								{
-									"test": "alias",
+									"test": "name",
 									"body": [
 										{
 											"kind": "slot",
-											"name": "alias"
+											"name": "name"
 										}
 									]
 								}
@@ -9026,7 +9026,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "seam",
@@ -9042,7 +9042,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "rename"
+			"name": "name"
 		},
 		{
 			"kind": "seam",

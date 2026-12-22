@@ -70,8 +70,8 @@ describe('an unnamed slot reads under the name of what it holds', () => {
 		['python', 'from __future__ import annotations\n', 'statement.import.future', 'names'],
 		['python', 'from a import *\n', 'statement.import.from', 'names'],
 		['python', 'def g():\n    yield 1\n', 'expression.yield', 'expression'],
-		['typescript', 'import a, { b } from "m";\n', 'clause.import.names', 'specifiers'],
-		['typescript', 'import { b } from "m";\n', 'clause.import.names', 'specifiers'],
+		['typescript', 'import a, { b } from "m";\n', 'declaration.import.clause', 'specifiers'],
+		['typescript', 'import { b } from "m";\n', 'declaration.import.clause', 'specifiers'],
 		['typescript', 'declare const x: number;\n', 'declaration.ambient', 'body'],
 		['rust', 'fn f() {\n    g::<T>();\n}\n', 'element.type_argument', 'argument'],
 		['rust', 'fn f() {\n    S { a: 1 };\n}\n', 'element.struct.field', 'name']

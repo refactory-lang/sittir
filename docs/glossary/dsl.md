@@ -7486,9 +7486,21 @@ A name through a rename record: the mapped name where the record has one of its 
 
 The rules in the owner's transparent reach that use a field: where a rename of that field has to happen.
 
+### `packages/codegen/src/dsl/bind.ts::FieldRequest`
+
+A field the bindings ask for on an owner: an existing field under a new name (`FieldRename`), or a name for a child or token that has no field (`FieldWrap`). Requests are judged as one batch, since one can depend on another.
+
+### `packages/codegen/src/dsl/bind.ts::renamedField`
+
+A field's name after a batch of renames, looked up once by the name the grammar gives it. Two fields of one rule can trade names or move along a chain (`name` to `export`, `alias` to `name`), so a result is never looked up again: that would put both fields under one name, depending on the order of the batch.
+
+### `packages/codegen/src/dsl/bind.ts::fieldTaken`
+
+Whether an owner still has a field of this name once the batch has run: it reaches one, and no rename of its own in the batch moves it to another name.
+
 ### `packages/codegen/src/dsl/bind.ts::fieldRenameIssue`
 
-Why a field rename cannot apply, or nothing. The owner must be a rule, and the field one it reaches. A hidden host that another kind shares must be renamed the same way for every sharer in the same batch. The new name must not already be a field of the owner.
+Why a field rename cannot apply, or nothing. The owner must be a rule, and the field one it reaches. A hidden host that another kind shares must be renamed the same way for every sharer in the same batch. The new name must not already be a field of the owner, unless the batch renames that field of the owner away. A caller that refuses a rename must judge the rest of the batch again without it, since the refused rename may be the one that freed a name.
 
 ### `packages/codegen/src/dsl/bind.ts::isWrapTarget`
 
@@ -7504,7 +7516,7 @@ The rules in the owner's transparent reach that hold the wrap's target.
 
 ### `packages/codegen/src/dsl/bind.ts::fieldWrapIssue`
 
-Why a field wrap cannot apply, or nothing: the owner must be a rule that reaches an unfielded target. A child the grammar inlines whose body already fields its parts is refused, since the parser would tag those parts with both fields. Shared hidden hosts must agree across the batch, as for a rename. The field name must not already be the owner's.
+Why a field wrap cannot apply, or nothing: the owner must be a rule that reaches an unfielded target. A child the grammar inlines whose body already fields its parts is refused, since the parser would tag those parts with both fields. Shared hidden hosts must agree across the batch, as for a rename. The field name must not already be the owner's, unless a rename in the batch frees it.
 
 ### `packages/codegen/src/dsl/bind.ts::ChildFields`
 

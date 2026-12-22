@@ -1,8 +1,8 @@
-export type * from './clause.ts';
+export type * from './declaration.ts';
 
 import type { Modules } from '../index.ts';
 
-/** Import aliases: an import bound to another name. */
+/** Import aliases: one export or one item, imported under its own name or another. */
 export interface ImportAliases extends Modules {
 	readonly 'import-aliases': true;
 }

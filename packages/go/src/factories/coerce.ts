@@ -1528,7 +1528,7 @@ export function resolveImportSpec_name(value: T.ImportSpec.LooseConfig['name']):
 	);
 }
 
-export function resolveImportSpec_path(value: T.ImportSpec.LooseConfig['path']): Admit<T.ImportSpec['_path']> {
+export function resolveImportSpec_module(value: T.ImportSpec.LooseConfig['module']): Admit<T.ImportSpec['_module']> {
 	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K5);
 }
 
@@ -1540,7 +1540,7 @@ export function coerceToImportSpec(input: T.ImportSpec.Loose): ReturnType<typeof
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [input]);
 	return F.buildImportSpec({
 		name: resolveImportSpec_name(input.name),
-		path: resolveImportSpec_path(input.path)
+		module: resolveImportSpec_module(input.module)
 	});
 }
 
@@ -6776,7 +6776,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		source_file: ['elements', 'topLevelDeclaration'],
 		package_clause: ['identifier'],
 		import_declaration: ['content'],
-		import_spec: ['name', 'path'],
+		import_spec: ['name', 'module'],
 		import_spec_list: ['importSpecListGroup'],
 		const_declaration: ['content'],
 		const_spec: ['names', 'constSpecGroup'],

@@ -3042,16 +3042,6 @@
     "type": "extern_crate_declaration",
     "named": true,
     "fields": {
-      "alias": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
       "crate": {
         "multiple": false,
         "required": true,
@@ -3072,6 +3062,16 @@
           },
           {
             "type": "self",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -7943,6 +7943,16 @@
         "required": true,
         "types": [
           {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
             "type": "crate",
             "named": true
           },
@@ -7960,16 +7970,6 @@
           },
           {
             "type": "super",
-            "named": true
-          }
-        ]
-      },
-      "rename": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
             "named": true
           }
         ]

@@ -502,6 +502,10 @@ export default grammar(enrich(base), wire({
 			0: field('name')
 		},
 
+		import_statement: {
+			'(names)/name:/(aliased_import)': ($) => alias(copy('aliased_import', { name: '_namespace_import_declaration' }), $.namespace_import_declaration)
+		},
+		_namespace_import_declaration: { 0: field('module'), 2: field('name') },
 		// See docs/python-grammar-sittir-glossary.md::import_from_statement
 		import_from_statement: [
 			{ '3/2': alias('parenthesized_import_list') }

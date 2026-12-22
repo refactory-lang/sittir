@@ -18,7 +18,6 @@ export interface PortableIds {
 		| TSKindId.MatchArmWithComma
 		| TSKindId.RemovedTraitBound
 		| TSKindId.ScopedUseList
-		| TSKindId.UseAsClause
 		| TSKindId.UseBounds
 		| TSKindId.UseList
 		| TSKindId.UseWildcard;
@@ -28,8 +27,7 @@ export interface PortableIds {
 	'clause.bounds.use': TSKindId.UseBounds;
 	'clause.case': TSKindId.LastMatchArm | TSKindId.MatchArmBlockEnding | TSKindId.MatchArmWithComma;
 	'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlockEnding | TSKindId.MatchArmWithComma;
-	'clause.import': TSKindId.ScopedUseList | TSKindId.UseAsClause | TSKindId.UseList | TSKindId.UseWildcard;
-	'clause.import.alias': TSKindId.UseAsClause;
+	'clause.import': TSKindId.ScopedUseList | TSKindId.UseList | TSKindId.UseWildcard;
 	'clause.import.list': TSKindId.ScopedUseList | TSKindId.UseList;
 	'clause.import.list.scoped': TSKindId.ScopedUseList;
 	'clause.import.wildcard': TSKindId.UseWildcard;
@@ -94,6 +92,7 @@ export interface PortableIds {
 		| TSKindId.TypeItem
 		| TSKindId.TypeParameter
 		| TSKindId.UnionItem
+		| TSKindId.UseAsClause
 		| TSKindId.VariadicParameter;
 	'declaration.constant': TSKindId.ConstItem;
 	'declaration.constant.private': TSKindId.ConstItem;
@@ -114,13 +113,14 @@ export interface PortableIds {
 	'declaration.function.signature.public.internal': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.parent': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.restricted': TSKindId.FunctionSignatureItem;
-	'declaration.import': TSKindId.ExternCrateDeclaration;
+	'declaration.import': TSKindId.ExternCrateDeclaration | TSKindId.UseAsClause;
 	'declaration.import.package': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.private': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public.parent': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
+	'declaration.import.specifier': TSKindId.UseAsClause;
 	'declaration.macro': TSKindId.MacroDefinitionBrace | TSKindId.MacroDefinitionBracket | TSKindId.MacroDefinitionParen;
 	'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 	'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
@@ -961,6 +961,7 @@ export interface PortableIds {
 		| TSKindId.UnionItem
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
+		| TSKindId.UseAsClause
 		| TSKindId.UseDeclaration
 		| TSKindId.VariadicParameter
 		| TSKindId.WhileExpression
@@ -1017,6 +1018,7 @@ export interface PortableIds {
 		| TSKindId.TypeItem
 		| TSKindId.TypeParameter
 		| TSKindId.UnionItem
+		| TSKindId.UseAsClause
 		| TSKindId.VariadicParameter;
 	'statement.empty': TSKindId.EmptyStatement;
 	'statement.expression':
@@ -1303,7 +1305,6 @@ export interface PortableTexts {
 	'clause.case': never;
 	'clause.case.match': never;
 	'clause.import': never;
-	'clause.import.alias': never;
 	'clause.import.list': never;
 	'clause.import.list.scoped': never;
 	'clause.import.wildcard': never;
@@ -1346,6 +1347,7 @@ export interface PortableTexts {
 	'declaration.import.package.public.internal': never;
 	'declaration.import.package.public.parent': never;
 	'declaration.import.package.public.restricted': never;
+	'declaration.import.specifier': never;
 	'declaration.macro': never;
 	'declaration.macro.brace': never;
 	'declaration.macro.bracket': never;
@@ -1818,11 +1820,9 @@ export interface PortableKindsAt {
 	'clause.case.match': { readonly $path: 'clause.case.match' };
 	'clause.import': {
 		readonly $path: 'clause.import';
-		readonly alias: PortableKindsAt['clause.import.alias'];
 		readonly list: PortableKindsAt['clause.import.list'];
 		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
 	};
-	'clause.import.alias': { readonly $path: 'clause.import.alias' };
 	'clause.import.list': {
 		readonly $path: 'clause.import.list';
 		readonly scoped: PortableKindsAt['clause.import.list.scoped'];
@@ -1915,8 +1915,9 @@ export interface PortableKindsAt {
 		readonly $path: 'declaration.function.signature.public.restricted';
 	};
 	'declaration.import': {
-		readonly $namespace: 'declaration.import';
+		readonly $path: 'declaration.import';
 		readonly package: PortableKindsAt['declaration.import.package'];
+		readonly specifier: PortableKindsAt['declaration.import.specifier'];
 	};
 	'declaration.import.package': {
 		readonly $path: 'declaration.import.package';
@@ -1933,6 +1934,7 @@ export interface PortableKindsAt {
 	'declaration.import.package.public.internal': { readonly $path: 'declaration.import.package.public.internal' };
 	'declaration.import.package.public.parent': { readonly $path: 'declaration.import.package.public.parent' };
 	'declaration.import.package.public.restricted': { readonly $path: 'declaration.import.package.public.restricted' };
+	'declaration.import.specifier': { readonly $path: 'declaration.import.specifier' };
 	'declaration.macro': {
 		readonly $path: 'declaration.macro';
 		readonly brace: PortableKindsAt['declaration.macro.brace'];
@@ -2908,16 +2910,9 @@ export interface PortableIsAt {
 		PortableTexts['clause.case.match']
 	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], RustNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly alias: PortableIsAt['clause.import.alias'];
 		readonly list: PortableIsAt['clause.import.list'];
 		readonly wildcard: PortableIsAt['clause.import.wildcard'];
 	};
-	'clause.import.alias': PortableGuard<
-		PortableIds['clause.import.alias'],
-		RustNode,
-		TSKindId,
-		PortableTexts['clause.import.alias']
-	> & {};
 	'clause.import.list': PortableGuard<
 		PortableIds['clause.import.list'],
 		RustNode,
@@ -3144,7 +3139,10 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.import']
-	> & { readonly package: PortableIsAt['declaration.import.package'] };
+	> & {
+		readonly package: PortableIsAt['declaration.import.package'];
+		readonly specifier: PortableIsAt['declaration.import.specifier'];
+	};
 	'declaration.import.package': PortableGuard<
 		PortableIds['declaration.import.package'],
 		RustNode,
@@ -3187,6 +3185,12 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.import.package.public.restricted']
+	> & {};
+	'declaration.import.specifier': PortableGuard<
+		PortableIds['declaration.import.specifier'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.specifier']
 	> & {};
 	'declaration.macro': PortableGuard<
 		PortableIds['declaration.macro'],
@@ -5644,7 +5648,6 @@ const table: PortableTable = {
 				TSKindId.MatchArmWithComma,
 				TSKindId.RemovedTraitBound,
 				TSKindId.ScopedUseList,
-				TSKindId.UseAsClause,
 				TSKindId.UseBounds,
 				TSKindId.UseList,
 				TSKindId.UseWildcard
@@ -5666,11 +5669,7 @@ const table: PortableTable = {
 			ids: [TSKindId.LastMatchArm, TSKindId.MatchArmBlockEnding, TSKindId.MatchArmWithComma],
 			exact: true
 		},
-		'clause.import': {
-			ids: [TSKindId.ScopedUseList, TSKindId.UseAsClause, TSKindId.UseList, TSKindId.UseWildcard],
-			exact: true
-		},
-		'clause.import.alias': { ids: [TSKindId.UseAsClause], exact: true },
+		'clause.import': { ids: [TSKindId.ScopedUseList, TSKindId.UseList, TSKindId.UseWildcard], exact: true },
 		'clause.import.list': { ids: [TSKindId.ScopedUseList, TSKindId.UseList], exact: true },
 		'clause.import.list.scoped': { ids: [TSKindId.ScopedUseList], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.UseWildcard], exact: true },
@@ -5744,6 +5743,7 @@ const table: PortableTable = {
 				TSKindId.TypeItem,
 				TSKindId.TypeParameter,
 				TSKindId.UnionItem,
+				TSKindId.UseAsClause,
 				TSKindId.VariadicParameter
 			],
 			exact: true,
@@ -5777,13 +5777,14 @@ const table: PortableTable = {
 		'declaration.function.signature.public.internal': { ids: [TSKindId.FunctionSignatureItem], exact: false },
 		'declaration.function.signature.public.parent': { ids: [TSKindId.FunctionSignatureItem], exact: false },
 		'declaration.function.signature.public.restricted': { ids: [TSKindId.FunctionSignatureItem], exact: false },
-		'declaration.import': { ids: [TSKindId.ExternCrateDeclaration], exact: true },
+		'declaration.import': { ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseAsClause], exact: true },
 		'declaration.import.package': { ids: [TSKindId.ExternCrateDeclaration], exact: true },
 		'declaration.import.package.private': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
 		'declaration.import.package.public': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
 		'declaration.import.package.public.internal': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
 		'declaration.import.package.public.parent': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
 		'declaration.import.package.public.restricted': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
+		'declaration.import.specifier': { ids: [TSKindId.UseAsClause], exact: true },
 		'declaration.macro': {
 			ids: [TSKindId.MacroDefinitionBrace, TSKindId.MacroDefinitionBracket, TSKindId.MacroDefinitionParen],
 			exact: true
@@ -6861,6 +6862,7 @@ const table: PortableTable = {
 				TSKindId.UnionItem,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
+				TSKindId.UseAsClause,
 				TSKindId.UseDeclaration,
 				TSKindId.VariadicParameter,
 				TSKindId.WhileExpression,
@@ -6942,6 +6944,7 @@ const table: PortableTable = {
 				TSKindId.TypeItem,
 				TSKindId.TypeParameter,
 				TSKindId.UnionItem,
+				TSKindId.UseAsClause,
 				TSKindId.VariadicParameter
 			],
 			exact: true,
@@ -10436,7 +10439,7 @@ const table: PortableTable = {
 		[TSKindId.UnitExpression]: [{ path: 'expression.unit', within: [], test: [] }],
 		[TSKindId.UnitType]: [{ path: 'type.expression.unit', within: [], test: [] }],
 		[TSKindId.UnsafeBlock]: [{ path: 'statement.block.unsafe', within: [], test: [] }],
-		[TSKindId.UseAsClause]: [{ path: 'clause.import.alias', within: [], test: [] }],
+		[TSKindId.UseAsClause]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
 		[TSKindId.UseBounds]: [{ path: 'clause.bounds.use', within: [], test: [] }],
 		[TSKindId.UseDeclaration]: [
 			{

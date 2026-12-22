@@ -3196,13 +3196,10 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "path",
           "content": {
             "type": "SYMBOL",
             "name": "_path"
-          },
-          "annotations": {
-            "fieldSource": "override"
           }
         },
         {
@@ -3211,7 +3208,7 @@
         },
         {
           "type": "FIELD",
-          "name": "rename",
+          "name": "name",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
@@ -9245,10 +9242,13 @@
         },
         {
           "type": "FIELD",
-          "name": "alias",
+          "name": "name",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ],

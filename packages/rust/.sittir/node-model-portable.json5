@@ -7310,11 +7310,11 @@
         {
           "name": "name",
           "route": "slot",
-          "slot": "alias",
+          "slot": "name",
           "path": [
             {
               "owner": "extern_crate_declaration",
-              "slot": "alias"
+              "slot": "name"
             }
           ]
         },
@@ -23618,10 +23618,10 @@
       }
     },
     "use_as_clause": {
-      "vocab": "clause.import.alias",
+      "vocab": "declaration.import.specifier",
       "read": [
         {
-          "vocab": "clause.import.alias",
+          "vocab": "declaration.import.specifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -23630,6 +23630,17 @@
       ],
       "slots": [
         {
+          "name": "path",
+          "route": "slot",
+          "slot": "path",
+          "path": [
+            {
+              "owner": "use_as_clause",
+              "slot": "path"
+            }
+          ]
+        },
+        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -23637,17 +23648,6 @@
             {
               "owner": "use_as_clause",
               "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "rename",
-          "route": "slot",
-          "slot": "rename",
-          "path": [
-            {
-              "owner": "use_as_clause",
-              "slot": "rename"
             }
           ]
         }

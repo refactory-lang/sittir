@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "019ddbbea36d5addc8d4a3ff00b7cfcb0593638b330279b39357113c4ae9faa7";
+export const hash = "af96b4d53ff601aa8314aeef85f169498e5fbdf4d86257f7c3645a4e86351eaa";
 
 export const renames = {
 	program: "file",
@@ -39,11 +39,11 @@ export const renames = {
 	with_statement: "scope_statement",
 	switch_case: "switch_case_clause",
 	extends_type_clause: "type_extends_clause",
-	import_clause: "names_import_clause",
-	namespace_import: "namespace_import_clause",
-	import_specifier: "specifier_import_clause",
+	import_clause: "clause_import_declaration",
+	namespace_import: "namespace_import_declaration",
+	import_specifier: "specifier_import_declaration",
 	import_attribute: "attributes_import_clause",
-	import_alias: "alias_declaration",
+	import_alias: "alias_import_declaration",
 	namespace_export: "namespace_export_clause",
 	export_specifier: "specifier_export_clause",
 	pair: "pair_element",
@@ -148,7 +148,7 @@ export default grammar(
 			generator_function_declaration: { "2": field("generator") },
 			generic_type: { "0": field("type") },
 			import_alias: { "3": field("path") },
-			import_specifier_as: { "0/0": field("type_only") },
+			import_specifier_as: { "0/0": field("type_only"), "1/0": field("export"), "1/2": field("name") },
 			import_specifier_name: { "0/0": field("type_only") },
 			import_statement: { "1": field("type_only"), "3/0": field("attributes") },
 			infer_type: { "2/0/1": field("bounds") },

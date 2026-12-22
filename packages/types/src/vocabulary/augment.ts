@@ -153,6 +153,7 @@ import type * as multilineStrings from './features/multiline-strings/index.ts';
 import type * as multipleInheritance from './features/methods/classes/multiple-inheritance/index.ts';
 import type * as multiwayBranch from './features/multiway-branch/index.ts';
 import type * as namedArguments from './features/named-arguments/index.ts';
+import type * as namespaceImports from './features/modules/namespace-imports/index.ts';
 import type * as nonNullAssertions from './features/type-annotations/non-null-assertions/index.ts';
 import type * as nullableTypes from './features/type-annotations/nullable-types/index.ts';
 import type * as objectPatterns from './features/destructuring/object-patterns/index.ts';
@@ -397,10 +398,6 @@ declare module './clause.ts' {
 		interface Import<G extends GrammarMap, K extends gate.Under<'clause.import'> = 'clause.import'> extends modules
 			.Clause.Import<G, K> {}
 		namespace Import {
-			interface Alias<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.alias'> = 'clause.import.alias'
-			> extends importAliases.Clause.Import.Alias<G, K> {}
 			interface Attributes<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.attributes'> = 'clause.import.attributes'
@@ -423,43 +420,21 @@ declare module './clause.ts' {
 				> extends importTrees.Clause.Import.List.Scoped<G, K> {}
 				type Any<G extends GrammarMap> = V.Clause.Import.List<G> | V.Clause.Import.List.Scoped<G>;
 			}
-			interface Names<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.names'> = 'clause.import.names'
-			> extends javascriptModules.Clause.Import.Names<G, K> {}
-			interface Namespace<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.namespace'> = 'clause.import.namespace'
-			> extends javascriptModules.Clause.Import.Namespace<G, K> {}
 			interface Relative<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.relative'> = 'clause.import.relative'
 			> extends fromImports.Clause.Import.Relative<G, K> {}
-			interface Specifier<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.specifier'> = 'clause.import.specifier'
-			> extends javascriptModules.Clause.Import.Specifier<G, K> {
-				readonly typeOnly?: gate.In<
-					G,
-					features.TypeOnlyImports,
-					typeOnlyImports.Clause.Import.Specifier<G, K>['typeOnly']
-				>;
-			}
 			interface Wildcard<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.wildcard'> = 'clause.import.wildcard'
 			> extends wildcardImports.Clause.Import.Wildcard<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Clause.Import<G>
-				| V.Clause.Import.Alias<G>
 				| V.Clause.Import.Attributes<G>
 				| V.Clause.Import.Attributes.Legacy<G>
 				| V.Clause.Import.List<G>
 				| V.Clause.Import.List.Scoped<G>
-				| V.Clause.Import.Names<G>
-				| V.Clause.Import.Namespace<G>
 				| V.Clause.Import.Relative<G>
-				| V.Clause.Import.Specifier<G>
 				| V.Clause.Import.Wildcard<G>
 				| Text<G, 'clause.import.wildcard'>;
 		}
@@ -534,15 +509,11 @@ declare module './clause.ts' {
 			| V.Clause.Extends.Type<G>
 			| V.Clause.Implements<G>
 			| V.Clause.Import<G>
-			| V.Clause.Import.Alias<G>
 			| V.Clause.Import.Attributes<G>
 			| V.Clause.Import.Attributes.Legacy<G>
 			| V.Clause.Import.List<G>
 			| V.Clause.Import.List.Scoped<G>
-			| V.Clause.Import.Names<G>
-			| V.Clause.Import.Namespace<G>
 			| V.Clause.Import.Relative<G>
-			| V.Clause.Import.Specifier<G>
 			| V.Clause.Import.Wildcard<G>
 			| V.Clause.Let<G>
 			| V.Clause.Let.Chain<G>
@@ -841,6 +812,10 @@ declare module './declaration.ts' {
 			features.JavaScriptExpressions,
 			V.Expression.Function<G>
 		>;
+		interface Import<
+			G extends GrammarMap,
+			K extends gate.Under<'declaration.import'> = 'declaration.import'
+		> extends modules.Declaration.Import<G, K> {}
 		namespace Import {
 			interface Alias<
 				G extends GrammarMap,
@@ -852,6 +827,14 @@ declare module './declaration.ts' {
 					ambientDeclarations.Declaration.Import.Alias<G, K>['ambient']
 				>;
 			}
+			interface Clause<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.clause'> = 'declaration.import.clause'
+			> extends javascriptModules.Declaration.Import.Clause<G, K> {}
+			interface Namespace<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.namespace'> = 'declaration.import.namespace'
+			> extends namespaceImports.Declaration.Import.Namespace<G, K> {}
 			interface Package<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.package'> = 'declaration.import.package'
@@ -895,14 +878,28 @@ declare module './declaration.ts' {
 					| V.Declaration.Import.Package.Public.Parent<G>
 					| V.Declaration.Import.Package.Public.Restricted<G>;
 			}
+			interface Specifier<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.specifier'> = 'declaration.import.specifier'
+			> extends importAliases.Declaration.Import.Specifier<G, K> {
+				readonly typeOnly?: gate.In<
+					G,
+					features.TypeOnlyImports,
+					typeOnlyImports.Declaration.Import.Specifier<G, K>['typeOnly']
+				>;
+			}
 			type Any<G extends GrammarMap> =
+				| V.Declaration.Import<G>
 				| V.Declaration.Import.Alias<G>
+				| V.Declaration.Import.Clause<G>
+				| V.Declaration.Import.Namespace<G>
 				| V.Declaration.Import.Package<G>
 				| V.Declaration.Import.Package.Private<G>
 				| V.Declaration.Import.Package.Public<G>
 				| V.Declaration.Import.Package.Public.Internal<G>
 				| V.Declaration.Import.Package.Public.Parent<G>
-				| V.Declaration.Import.Package.Public.Restricted<G>;
+				| V.Declaration.Import.Package.Public.Restricted<G>
+				| V.Declaration.Import.Specifier<G>;
 		}
 		interface Macro<
 			G extends GrammarMap,
@@ -3164,13 +3161,17 @@ declare module './declaration.ts' {
 			| V.Declaration.Function.Signature.Public.Parent<G>
 			| V.Declaration.Function.Signature.Public.Restricted<G>
 			| V.Declaration.FunctionExpression<G>
+			| V.Declaration.Import<G>
 			| V.Declaration.Import.Alias<G>
+			| V.Declaration.Import.Clause<G>
+			| V.Declaration.Import.Namespace<G>
 			| V.Declaration.Import.Package<G>
 			| V.Declaration.Import.Package.Private<G>
 			| V.Declaration.Import.Package.Public<G>
 			| V.Declaration.Import.Package.Public.Internal<G>
 			| V.Declaration.Import.Package.Public.Parent<G>
 			| V.Declaration.Import.Package.Public.Restricted<G>
+			| V.Declaration.Import.Specifier<G>
 			| V.Declaration.Macro<G>
 			| V.Declaration.Macro.Brace<G>
 			| V.Declaration.Macro.Bracket<G>
@@ -5469,10 +5470,6 @@ declare module './statement.ts' {
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Import<G, K>['typeOnly']>;
 		}
 		namespace Import {
-			interface Alias<
-				G extends GrammarMap,
-				K extends gate.Under<'statement.import.alias'> = 'statement.import.alias'
-			> extends javascriptModules.Statement.Import.Alias<G, K> {}
 			interface From<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.from'> = 'statement.import.from'
@@ -5510,7 +5507,6 @@ declare module './statement.ts' {
 			}
 			type Any<G extends GrammarMap> =
 				| V.Statement.Import<G>
-				| V.Statement.Import.Alias<G>
 				| V.Statement.Import.From<G>
 				| V.Statement.Import.Future<G>
 				| V.Statement.Import.Private<G>
@@ -5683,7 +5679,6 @@ declare module './statement.ts' {
 			| V.Statement.Goto<G>
 			| V.Statement.If<G>
 			| V.Statement.Import<G>
-			| V.Statement.Import.Alias<G>
 			| V.Statement.Import.From<G>
 			| V.Statement.Import.Future<G>
 			| V.Statement.Import.Private<G>
@@ -6245,7 +6240,6 @@ declare module './map.ts' {
 		readonly 'clause.extends.type': gate.In<G, features.InterfaceExtends, V.Clause.Extends.Type<G>>;
 		readonly 'clause.implements': gate.In<G, features.InterfaceConformance, V.Clause.Implements<G>>;
 		readonly 'clause.import': gate.In<G, features.Modules, V.Clause.Import<G>>;
-		readonly 'clause.import.alias': gate.In<G, features.ImportAliases, V.Clause.Import.Alias<G>>;
 		readonly 'clause.import.attributes': gate.In<G, features.JavaScriptModules, V.Clause.Import.Attributes<G>>;
 		readonly 'clause.import.attributes.legacy': gate.In<
 			G,
@@ -6254,10 +6248,7 @@ declare module './map.ts' {
 		>;
 		readonly 'clause.import.list': gate.In<G, features.ImportTrees, V.Clause.Import.List<G>>;
 		readonly 'clause.import.list.scoped': gate.In<G, features.ImportTrees, V.Clause.Import.List.Scoped<G>>;
-		readonly 'clause.import.names': gate.In<G, features.JavaScriptModules, V.Clause.Import.Names<G>>;
-		readonly 'clause.import.namespace': gate.In<G, features.JavaScriptModules, V.Clause.Import.Namespace<G>>;
 		readonly 'clause.import.relative': gate.In<G, features.FromImports, V.Clause.Import.Relative<G>>;
-		readonly 'clause.import.specifier': gate.In<G, features.JavaScriptModules, V.Clause.Import.Specifier<G>>;
 		readonly 'clause.import.wildcard': gate.In<G, features.WildcardImports, V.Clause.Import.Wildcard<G>>;
 		readonly 'clause.let': gate.In<G, features.LetPatterns, V.Clause.Let<G>>;
 		readonly 'clause.let.chain': gate.In<G, features.LetPatterns, V.Clause.Let.Chain<G>>;
@@ -6345,7 +6336,10 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Function.Signature.Public.Restricted<G>
 		>;
+		readonly 'declaration.import': gate.In<G, features.Modules, V.Declaration.Import<G>>;
 		readonly 'declaration.import.alias': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Alias<G>>;
+		readonly 'declaration.import.clause': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Clause<G>>;
+		readonly 'declaration.import.namespace': gate.In<G, features.NamespaceImports, V.Declaration.Import.Namespace<G>>;
 		readonly 'declaration.import.package': gate.In<G, features.ImportTrees, V.Declaration.Import.Package<G>>;
 		readonly 'declaration.import.package.private': gate.In<
 			G,
@@ -6372,6 +6366,7 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Import.Package.Public.Restricted<G>
 		>;
+		readonly 'declaration.import.specifier': gate.In<G, features.ImportAliases, V.Declaration.Import.Specifier<G>>;
 		readonly 'declaration.macro': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro<G>>;
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
@@ -7819,7 +7814,6 @@ declare module './map.ts' {
 		readonly 'statement.goto': gate.In<G, features.GotoStatements, V.Statement.Goto<G>>;
 		readonly 'statement.if': V.Statement.If<G>;
 		readonly 'statement.import': gate.In<G, features.Modules, V.Statement.Import<G>>;
-		readonly 'statement.import.alias': gate.In<G, features.JavaScriptModules, V.Statement.Import.Alias<G>>;
 		readonly 'statement.import.from': gate.In<G, features.FromImports, V.Statement.Import.From<G>>;
 		readonly 'statement.import.future': gate.In<G, features.FromImports, V.Statement.Import.Future<G>>;
 		readonly 'statement.import.private': gate.In<G, features.ModuleVisibility, V.Statement.Import.Private<G>>;
@@ -8013,7 +8007,6 @@ declare module './utils.ts' {
 		readonly 'clause.catch': { readonly group: object };
 		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts; readonly trailingComma: object };
 		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'clause.import.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'clause.module.requires': { readonly static: object; readonly transitive: object };
 		readonly 'declaration.extension': { readonly negative: features.Typeclasses; readonly unsafe: features.UnsafeCode };
 		readonly 'declaration.function': {
@@ -8113,6 +8106,7 @@ declare module './utils.ts' {
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.import.alias': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.import.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'declaration.member.accessor.getter': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
@@ -9266,10 +9260,6 @@ declare module './utils.ts' {
 		readonly 'statement.export.all': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.export.default': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.import': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.alias': {
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};

@@ -457,10 +457,6 @@ The bound name of a vocabulary path: its segments reversed, subkind first, keepi
 
 A vocabulary member's field name: its camelCase name in snake case, so every slot a member reaches is named by the member.
 
-### `packages/codegen/src/bindings/grammar-bindings.ts::FieldRequest`
-
-A field edit the derivation asks bind for: a rename of an existing field or a wrap of an unfielded child.
-
 ### `packages/codegen/src/bindings/grammar-bindings.ts::SINGLE`
 
 The rule types with one `content` child, which the patch walk descends at path index `0`.

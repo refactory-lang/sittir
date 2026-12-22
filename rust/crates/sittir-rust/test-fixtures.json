@@ -3123,12 +3123,12 @@
         },
         {
           "$type": 204,
-          "_alias": {
-            "$text": "ruststd",
-            "$type": 1
-          },
           "_module": {
             "$text": "std",
+            "$type": 1
+          },
+          "_name": {
+            "$text": "ruststd",
             "$type": 1
           }
         },
@@ -3153,7 +3153,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (extern_crate_declaration crate: (crate) module: (identifier)) statements: (extern_crate_declaration crate: (crate) module: (identifier) alias: (identifier)) statements: (extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) module: (identifier)))",
+    "expectedReparseTree": "(source_file statements: (extern_crate_declaration crate: (crate) module: (identifier)) statements: (extern_crate_declaration crate: (crate) module: (identifier) name: (identifier)) statements: (extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) module: (identifier)))",
     "expectedSourceOut": "\nextern crate std;\nextern crate std as ruststd;\npub extern crate futures;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -3192,12 +3192,12 @@
     "grammar": "rust",
     "input": {
       "$type": 204,
-      "_alias": {
-        "$text": "ruststd",
-        "$type": 1
-      },
       "_module": {
         "$text": "std",
+        "$type": 1
+      },
+      "_name": {
+        "$text": "ruststd",
         "$type": 1
       }
     },
@@ -3207,7 +3207,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extern_crate_declaration crate: (crate) module: (identifier) alias: (identifier))",
+    "expectedReparseTree": "(extern_crate_declaration crate: (crate) module: (identifier) name: (identifier))",
     "expectedSourceOut": "extern crate std as ruststd;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -14509,6 +14509,10 @@
           "_argument": {
             "$type": 227,
             "_name": {
+              "$text": "en_greetings",
+              "$type": 1
+            },
+            "_path": {
               "$type": 260,
               "_name": {
                 "$text": "greetings",
@@ -14525,10 +14529,6 @@
                   "$type": 1
                 }
               }
-            },
-            "_rename": {
-              "$text": "en_greetings",
-              "$type": 1
             }
           }
         },
@@ -14631,22 +14631,22 @@
                   {
                     "$type": 227,
                     "_name": {
-                      "$text": "greetings",
+                      "$text": "en_greetings",
                       "$type": 1
                     },
-                    "_rename": {
-                      "$text": "en_greetings",
+                    "_path": {
+                      "$text": "greetings",
                       "$type": 1
                     }
                   },
                   {
                     "$type": 227,
                     "_name": {
-                      "$text": "farewells",
+                      "$text": "en_farewells",
                       "$type": 1
                     },
-                    "_rename": {
-                      "$text": "en_farewells",
+                    "_path": {
+                      "$text": "farewells",
                       "$type": 1
                     }
                   }
@@ -14777,7 +14777,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (use_declaration argument: (identifier)) statements: (use_declaration argument: (qualified_identifier qualifier: (identifier) name: (identifier))) statements: (use_declaration argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (identifier) item: (identifier))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))) statements: (use_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (self_module) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (identifier) item: (identifier)))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (use_wildcard))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group))))",
+    "expectedReparseTree": "(source_file statements: (use_declaration argument: (identifier)) statements: (use_declaration argument: (qualified_identifier qualifier: (identifier) name: (identifier))) statements: (use_declaration argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (use_as_clause path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (identifier) item: (identifier))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier))))) statements: (use_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) argument: (qualified_identifier qualifier: (qualified_identifier qualifier: (self_module) name: (identifier)) name: (identifier))) statements: (use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause path: (identifier) name: (identifier)) item: (use_as_clause path: (identifier) name: (identifier)))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (identifier) item: (identifier)))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (use_wildcard (use_wildcard_group path: (identifier))))))) statements: (use_declaration argument: (scoped_use_list path: (identifier) list: (use_list (use_clauses item: (use_wildcard))))) statements: (use_declaration argument: (use_wildcard (use_wildcard_group))))",
     "expectedSourceOut": "\nuse abc;\nuse phrases::japanese;\nuse sayings::english::greetings;\nuse sayings::english::greetings as en_greetings;\nuse phrases::english::{greetings, farewells};\nuse sayings::japanese::farewells::*;\npub use self::greetings::hello;\nuse sayings::english::{self, greetings as en_greetings, farewells as en_farewells};\nuse three::{dot::{one, four}};\nuse my::{some::*};\nuse my::{*};\nuse ::*;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -14890,6 +14890,10 @@
       "_argument": {
         "$type": 227,
         "_name": {
+          "$text": "en_greetings",
+          "$type": 1
+        },
+        "_path": {
           "$type": 260,
           "_name": {
             "$text": "greetings",
@@ -14906,10 +14910,6 @@
               "$type": 1
             }
           }
-        },
-        "_rename": {
-          "$text": "en_greetings",
-          "$type": 1
         }
       }
     },
@@ -14919,7 +14919,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_declaration argument: (use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier)))",
+    "expectedReparseTree": "(use_declaration argument: (use_as_clause path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) name: (identifier)))",
     "expectedSourceOut": "use sayings::english::greetings as en_greetings;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15084,22 +15084,22 @@
               {
                 "$type": 227,
                 "_name": {
-                  "$text": "greetings",
+                  "$text": "en_greetings",
                   "$type": 1
                 },
-                "_rename": {
-                  "$text": "en_greetings",
+                "_path": {
+                  "$text": "greetings",
                   "$type": 1
                 }
               },
               {
                 "$type": 227,
                 "_name": {
-                  "$text": "farewells",
+                  "$text": "en_farewells",
                   "$type": 1
                 },
-                "_rename": {
-                  "$text": "en_farewells",
+                "_path": {
+                  "$text": "farewells",
                   "$type": 1
                 }
               }
@@ -15125,7 +15125,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier))))))",
+    "expectedReparseTree": "(use_declaration argument: (scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause path: (identifier) name: (identifier)) item: (use_as_clause path: (identifier) name: (identifier))))))",
     "expectedSourceOut": "use sayings::english::{self, greetings as en_greetings, farewells as en_farewells};",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15656,6 +15656,10 @@
     "input": {
       "$type": 227,
       "_name": {
+        "$text": "en_greetings",
+        "$type": 1
+      },
+      "_path": {
         "$type": 260,
         "_name": {
           "$text": "greetings",
@@ -15672,10 +15676,6 @@
             "$type": 1
           }
         }
-      },
-      "_rename": {
-        "$text": "en_greetings",
-        "$type": 1
       }
     },
     "kind": "render",
@@ -15684,7 +15684,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_as_clause name: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) rename: (identifier))",
+    "expectedReparseTree": "(use_as_clause path: (qualified_identifier qualifier: (qualified_identifier qualifier: (identifier) name: (identifier)) name: (identifier)) name: (identifier))",
     "expectedSourceOut": "sayings::english::greetings as en_greetings",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15699,11 +15699,11 @@
     "input": {
       "$type": 227,
       "_name": {
-        "$text": "greetings",
+        "$text": "en_greetings",
         "$type": 1
       },
-      "_rename": {
-        "$text": "en_greetings",
+      "_path": {
+        "$text": "greetings",
         "$type": 1
       }
     },
@@ -15713,7 +15713,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_as_clause name: (identifier) rename: (identifier))",
+    "expectedReparseTree": "(use_as_clause path: (identifier) name: (identifier))",
     "expectedSourceOut": "greetings as en_greetings",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15728,11 +15728,11 @@
     "input": {
       "$type": 227,
       "_name": {
-        "$text": "farewells",
+        "$text": "en_farewells",
         "$type": 1
       },
-      "_rename": {
-        "$text": "en_farewells",
+      "_path": {
+        "$text": "farewells",
         "$type": 1
       }
     },
@@ -15742,7 +15742,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_as_clause name: (identifier) rename: (identifier))",
+    "expectedReparseTree": "(use_as_clause path: (identifier) name: (identifier))",
     "expectedSourceOut": "farewells as en_farewells",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -15815,22 +15815,22 @@
             {
               "$type": 227,
               "_name": {
-                "$text": "greetings",
+                "$text": "en_greetings",
                 "$type": 1
               },
-              "_rename": {
-                "$text": "en_greetings",
+              "_path": {
+                "$text": "greetings",
                 "$type": 1
               }
             },
             {
               "$type": 227,
               "_name": {
-                "$text": "farewells",
+                "$text": "en_farewells",
                 "$type": 1
               },
-              "_rename": {
-                "$text": "en_farewells",
+              "_path": {
+                "$text": "farewells",
                 "$type": 1
               }
             }
@@ -15855,7 +15855,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))))",
+    "expectedReparseTree": "(scoped_use_list path: (qualified_identifier qualifier: (identifier) name: (identifier)) list: (use_list (use_clauses item: (self_module) item: (use_as_clause path: (identifier) name: (identifier)) item: (use_as_clause path: (identifier) name: (identifier)))))",
     "expectedSourceOut": "sayings::english::{self, greetings as en_greetings, farewells as en_farewells}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -16093,22 +16093,22 @@
           {
             "$type": 227,
             "_name": {
-              "$text": "greetings",
+              "$text": "en_greetings",
               "$type": 1
             },
-            "_rename": {
-              "$text": "en_greetings",
+            "_path": {
+              "$text": "greetings",
               "$type": 1
             }
           },
           {
             "$type": 227,
             "_name": {
-              "$text": "farewells",
+              "$text": "en_farewells",
               "$type": 1
             },
-            "_rename": {
-              "$text": "en_farewells",
+            "_path": {
+              "$text": "farewells",
               "$type": 1
             }
           }
@@ -16121,7 +16121,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_list (use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier))))",
+    "expectedReparseTree": "(use_list (use_clauses item: (self_module) item: (use_as_clause path: (identifier) name: (identifier)) item: (use_as_clause path: (identifier) name: (identifier))))",
     "expectedSourceOut": "{self, greetings as en_greetings, farewells as en_farewells}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -16326,22 +16326,22 @@
         {
           "$type": 227,
           "_name": {
-            "$text": "greetings",
+            "$text": "en_greetings",
             "$type": 1
           },
-          "_rename": {
-            "$text": "en_greetings",
+          "_path": {
+            "$text": "greetings",
             "$type": 1
           }
         },
         {
           "$type": 227,
           "_name": {
-            "$text": "farewells",
+            "$text": "en_farewells",
             "$type": 1
           },
-          "_rename": {
-            "$text": "en_farewells",
+          "_path": {
+            "$text": "farewells",
             "$type": 1
           }
         }
@@ -16353,7 +16353,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(use_clauses item: (self_module) item: (use_as_clause name: (identifier) rename: (identifier)) item: (use_as_clause name: (identifier) rename: (identifier)))",
+    "expectedReparseTree": "(use_clauses item: (self_module) item: (use_as_clause path: (identifier) name: (identifier)) item: (use_as_clause path: (identifier) name: (identifier)))",
     "expectedSourceOut": "self, greetings as en_greetings, farewells as en_farewells",
     "grammar": "rust",
     "kind": "roundtrip",

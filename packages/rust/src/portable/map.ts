@@ -690,23 +690,12 @@ export interface RustMap extends V.GrammarMap {
 						}
 				  >;
 		};
-		readonly 'clause.import.alias': {
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
-			readonly rename: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly $forms: V.Form<'name' | 'rename'>;
-		};
 		readonly 'clause.import.list': {
 			readonly items:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -5423,6 +5412,17 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly $forms: V.Form<'module' | 'path'>;
+		};
+		readonly 'declaration.import.specifier': {
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
+			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'declaration.macro': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -34294,10 +34294,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34308,10 +34308,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.private': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34322,10 +34322,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34336,10 +34336,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public.internal': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34350,10 +34350,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public.parent': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -34364,10 +34364,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public.restricted': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.alias'>
 				| V.Read<RustMap, 'clause.import.list'>
 				| V.Read<RustMap, 'clause.import.list.scoped'>
 				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
@@ -36570,7 +36570,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'clause.bounds.removed': TSKindId.RemovedTraitBound;
 			readonly 'clause.bounds.use': TSKindId.UseBounds;
 			readonly 'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlockEnding | TSKindId.MatchArmWithComma;
-			readonly 'clause.import.alias': TSKindId.UseAsClause;
 			readonly 'clause.import.list': TSKindId.UseList;
 			readonly 'clause.import.list.scoped': TSKindId.ScopedUseList;
 			readonly 'clause.import.wildcard': TSKindId.UseWildcard;
@@ -36614,6 +36613,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.public.parent': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.specifier': TSKindId.UseAsClause;
 			readonly 'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 			readonly 'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
 			readonly 'declaration.macro.paren': TSKindId.MacroDefinitionParen;
@@ -36950,7 +36950,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.bounds.removed': never;
 		readonly 'clause.bounds.use': never;
 		readonly 'clause.case.match': never;
-		readonly 'clause.import.alias': never;
 		readonly 'clause.import.list': never;
 		readonly 'clause.import.list.scoped': never;
 		readonly 'clause.import.wildcard': never;
@@ -36989,6 +36988,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.import.package.public.internal': never;
 		readonly 'declaration.import.package.public.parent': never;
 		readonly 'declaration.import.package.public.restricted': never;
+		readonly 'declaration.import.specifier': never;
 		readonly 'declaration.macro': never;
 		readonly 'declaration.macro.brace': never;
 		readonly 'declaration.macro.bracket': never;
@@ -37288,7 +37288,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly attribute: { readonly path: 'identifier.qualified' };
 		readonly 'clause.bounds.use': { readonly bounds: 'identifier.lifetime' };
 		readonly 'clause.case.match': { readonly attributes: 'attribute' };
-		readonly 'clause.import.alias': { readonly name: 'identifier.qualified' };
 		readonly 'clause.import.list.scoped': {
 			readonly list: 'clause.import.list';
 			readonly path: 'identifier.qualified';
@@ -37346,6 +37345,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 		};
 		readonly 'declaration.import.package.public.restricted': { readonly path: 'identifier.qualified' };
+		readonly 'declaration.import.specifier': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.macro': { readonly rules: 'clause.macro.rule' };
 		readonly 'declaration.macro.brace': { readonly rules: 'clause.macro.rule' };
 		readonly 'declaration.macro.bracket': { readonly rules: 'clause.macro.rule' };
@@ -37597,14 +37597,6 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 			readonly pattern: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'clause.import.alias': {
-			readonly name: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -38020,6 +38012,14 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.import.package.public.restricted': {
+			readonly path: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.import.specifier': {
 			readonly path: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
@@ -40869,13 +40869,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.wildcard': 'wildcard';
 			};
 		};
-		readonly 'clause.import.alias': { readonly name: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'clause.import.list': {
 			readonly items: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
@@ -44377,6 +44376,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly module: { readonly 'identifier.receiver': 'receiver' };
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 		};
+		readonly 'declaration.import.specifier': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'declaration.member.enum_member': {
 			readonly fields: {
 				readonly 'declaration.member.field': 'field';
@@ -66120,55 +66120,55 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.private': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.public': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.public.internal': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.public.parent': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
 		readonly 'statement.import.public.restricted': {
 			readonly argument: {
-				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.list': 'list';
 				readonly 'clause.import.list.scoped': 'scoped';
 				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };

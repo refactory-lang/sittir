@@ -80,23 +80,23 @@ const untexted = (owner: string, value: string): never => {
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
 };
-type clause_import_wildcard$135_path$Item =
+type clause_import_wildcard$135_module$Item =
 	| PathInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
 	| GoMap['nodes']['literal.string']
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
 	| GoMap['nodes']['literal.string.raw'];
-const clause_import_wildcard$135_path = (value: clause_import_wildcard$135_path$Item) => {
+const clause_import_wildcard$135_module = (value: clause_import_wildcard$135_module$Item) => {
 	if (typeof value === 'string') {
-		return untexted('clause.import.wildcard.path', value);
+		return untexted('clause.import.wildcard.module', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.import.wildcard.module', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [226, 227])) return value;
-		return unseated('clause.import.wildcard.path', value);
+		return unseated('clause.import.wildcard.module', value);
 	}
 	switch (value.$path) {
 		case undefined:
@@ -107,7 +107,67 @@ const clause_import_wildcard$135_path = (value: clause_import_wildcard$135_path$
 		case 'literal.string.raw':
 			return literal_string_raw$226(value);
 		default:
-			return unbuilt('clause.import.wildcard.path', value);
+			return unbuilt('clause.import.wildcard.module', value);
+	}
+};
+type declaration_import_namespace$135_module$Item =
+	| PathInput<GoMap, 'literal.string'>
+	| TailInput<GoMap, 'literal.string', 'string'>
+	| GoMap['nodes']['literal.string']
+	| BuildInput<GoMap, 'literal.string.raw'>
+	| TailInput<GoMap, 'literal.string.raw', 'raw'>
+	| GoMap['nodes']['literal.string.raw'];
+const declaration_import_namespace$135_module = (value: declaration_import_namespace$135_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.namespace.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [226, 227])) return value;
+		return unseated('declaration.import.namespace.module', value);
+	}
+	switch (value.$path) {
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			return literal_string$227(value);
+		case 'raw':
+		case 'literal.string.raw':
+			return literal_string_raw$226(value);
+		default:
+			return unbuilt('declaration.import.namespace.module', value);
+	}
+};
+type declaration_import_namespace$135_name$Item =
+	| '_'
+	| Text<GoMap, 'identifier'>
+	| Text<GoMap, 'pattern.wildcard'>
+	| BuildInput<GoMap, 'identifier'>
+	| GoMap['nodes']['identifier'];
+const declaration_import_namespace$135_name = (value: declaration_import_namespace$135_name$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '_':
+				return 6;
+			default:
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 6])) return value;
+		return unseated('declaration.import.namespace.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.namespace.name', value);
 	}
 };
 type declaration_parameter$149_names$Item =
@@ -2064,11 +2124,13 @@ const type_expression_reference$159_type = (value: type_expression_reference$159
 const clause_import_wildcard$135 = (
 	input: PathInput<GoMap, 'clause.import.wildcard'>
 ): ReturnType<typeof b.importSpec> => {
-	const unroutedSlot = unroutedIn(input, ['path']);
+	const unroutedSlot = unroutedIn(input, ['module']);
 	if (unroutedSlot !== undefined) return unrouted('clause.import.wildcard', unroutedSlot);
 	return b.importSpec({
-		path:
-			input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$135_path(input.path),
+		module:
+			input.module === undefined
+				? missing('clause.import.wildcard.module')
+				: clause_import_wildcard$135_module(input.module),
 		name: 136
 	});
 };
@@ -2083,6 +2145,19 @@ const comment_line$103 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<t
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.commentArm1(text);
+};
+const declaration_import_namespace$135 = (
+	input: PathInput<GoMap, 'declaration.import.namespace'>
+): ReturnType<typeof b.importSpec> => {
+	const unroutedSlot = unroutedIn(input, ['module', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.namespace', unroutedSlot);
+	return b.importSpec({
+		name: input.name === undefined ? undefined : declaration_import_namespace$135_name(input.name),
+		module:
+			input.module === undefined
+				? missing('declaration.import.namespace.module')
+				: declaration_import_namespace$135_module(input.module)
+	});
 };
 const declaration_parameter$149 = (
 	input: PathInput<GoMap, 'declaration.parameter', 'parameter'>
@@ -2313,7 +2388,7 @@ const literal_string_text$75 = (
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
-const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+const pattern_wildcard$6 = (input: PathInput<GoMap, 'pattern.wildcard', 'wildcard'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
 	return 6;
@@ -2389,6 +2464,9 @@ const comment_block = (input: PathInput<GoMap, 'comment.block'>) => {
 };
 const comment_line = (input: PathInput<GoMap, 'comment.line'>) => {
 	return comment_line$103(input);
+};
+const declaration_import_namespace = (input: PathInput<GoMap, 'declaration.import.namespace'>) => {
+	return declaration_import_namespace$135(input);
 };
 const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>) => {
 	return declaration_parameter$149(input);
@@ -2514,6 +2592,7 @@ export const portableBuild = {
 	clause: { import: { wildcard: clause_import_wildcard } },
 	comment: { block: comment_block, line: comment_line },
 	declaration: {
+		import: { namespace: declaration_import_namespace },
 		parameter: Object.assign(declaration_parameter, { variadic: declaration_parameter_variadic }),
 		type_parameter: declaration_type_parameter
 	},

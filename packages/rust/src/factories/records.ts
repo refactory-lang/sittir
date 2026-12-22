@@ -2941,11 +2941,11 @@ function withOrderedFieldDeclarationList(node: object, setter: string, args: rea
 export function buildExternCrateDeclaration<
 	VisibilityModifierSlot extends T.ExternCrateDeclaration.Config['visibilityModifier'],
 	ModuleSlot extends T.ExternCrateDeclaration.Config['module'],
-	AliasSlot extends T.ExternCrateDeclaration.Config['alias']
+	NameSlot extends T.ExternCrateDeclaration.Config['name']
 >(
 	config: RefusingConfig<
 		T.ExternCrateDeclaration.Config,
-		{ visibilityModifier: VisibilityModifierSlot; module: ModuleSlot; alias: AliasSlot },
+		{ visibilityModifier: VisibilityModifierSlot; module: ModuleSlot; name: NameSlot },
 		T.ExternCrateDeclaration
 	>
 ): T.ExternCrateDeclaration.Bound;
@@ -2957,21 +2957,21 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 		TSKindId.VisibilityModifier
 	);
 	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
-	const _alias = config.alias;
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'extern_crate_declaration', {
 			visibilityModifier: _visibility_modifier,
 			module: _module,
-			alias: _alias
+			name: _name
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _alias });
+	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternCrateDeclaration as const);
 		storeCell(arena, record, 2, _visibility_modifier);
 		storeCell(arena, record, 3, _module);
-		storeCell(arena, record, 4, _alias);
+		storeCell(arena, record, 4, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -2988,21 +2988,21 @@ function buildExternCrateDeclaration$patch(
 		TSKindId.VisibilityModifier
 	);
 	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
-	const _alias = config.alias;
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'extern_crate_declaration', {
 			visibilityModifier: _visibility_modifier,
 			module: _module,
-			alias: _alias
+			name: _name
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _alias });
+	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExternCrateDeclaration as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
 		patchCell(arena, record, 3, carriedSlot(source, 'module', _module));
-		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -3012,14 +3012,14 @@ function buildExternCrateDeclaration$set(
 	...[slot, input]:
 		| ['visibilityModifier', Partial<T.ExternCrateDeclaration.Config>]
 		| ['module', Partial<T.ExternCrateDeclaration.Config>]
-		| ['alias', Partial<T.ExternCrateDeclaration.Config>]
+		| ['name', Partial<T.ExternCrateDeclaration.Config>]
 ): T.ExternCrateDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'visibilityModifier':
 			case 'module':
-			case 'alias':
+			case 'name':
 				return buildExternCrateDeclaration$patch(source, {
 					...(inputs.config as T.ExternCrateDeclaration.Config),
 					...input
@@ -3055,16 +3055,16 @@ function buildExternCrateDeclaration$set(
 				_module
 			) as unknown as T.ExternCrateDeclaration.Bound;
 		}
-		case 'alias': {
+		case 'name': {
 			const config = input;
-			const _alias = config.alias;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.ExternCrateDeclaration as const,
 				'extern_crate_declaration',
 				2,
-				'alias',
-				_alias
+				'name',
+				_name
 			) as unknown as T.ExternCrateDeclaration.Bound;
 		}
 	}
@@ -3097,9 +3097,9 @@ function withExternCrateDeclaration(node: object, setter: string, args: readonly
 			return applySetter(args, (value: Admit<NonNullable<T.ExternCrateDeclaration.Config>['module']>) =>
 				rebuilt(node, handle, () => buildExternCrateDeclaration$set(node, 'module', { module: value }))
 			);
-		case 'alias':
+		case 'name':
 			return applySetter(args, (value?: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildExternCrateDeclaration$set(node, 'alias', { alias: value }))
+				rebuilt(node, handle, () => buildExternCrateDeclaration$set(node, 'name', { name: value }))
 			);
 	}
 	throw new Error(`extern_crate_declaration has no $with.${setter}`);
@@ -7557,23 +7557,21 @@ function withUseList(node: object, setter: string, args: readonly unknown[]): un
 }
 
 export function buildUseAsClause<
-	NameSlot extends T.UseAsClause.Config['name'],
-	RenameSlot extends T.UseAsClause.Config['rename']
->(
-	config: RefusingConfig<T.UseAsClause.Config, { name: NameSlot; rename: RenameSlot }, T.UseAsClause>
-): T.UseAsClause.Bound;
+	PathSlot extends T.UseAsClause.Config['path'],
+	NameSlot extends T.UseAsClause.Config['name']
+>(config: RefusingConfig<T.UseAsClause.Config, { path: PathSlot; name: NameSlot }, T.UseAsClause>): T.UseAsClause.Bound;
 export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.UseAsClause, [config]);
-	const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
-	const _rename = config.rename;
+	const _path = kindIdStorage<NonNullable<T.UseAsClause['_path']>>(config.path);
+	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'use_as_clause', { name: _name, rename: _rename });
+	if (handle !== undefined) admitChildren(handle, 'use_as_clause', { path: _path, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _name, _rename });
+	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _path, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseAsClause as const);
-		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _rename);
+		storeCell(arena, record, 2, _path);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
@@ -7581,55 +7579,55 @@ export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bo
 
 function buildUseAsClause$patch(source: object, config: T.UseAsClause.Config): T.UseAsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.UseAsClause, [config]);
-	const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
-	const _rename = config.rename;
+	const _path = kindIdStorage<NonNullable<T.UseAsClause['_path']>>(config.path);
+	const _name = config.name;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'use_as_clause', { name: _name, rename: _rename });
+	if (handle !== undefined) admitChildren(handle, 'use_as_clause', { path: _path, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _name, _rename });
+	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _path, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UseAsClause as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, carriedSlot(source, 'rename', _rename));
+		patchCell(arena, record, 2, carriedSlot(source, 'path', _path));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
 }
 function buildUseAsClause$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.UseAsClause.Config>] | ['rename', Partial<T.UseAsClause.Config>]
+	...[slot, input]: ['path', Partial<T.UseAsClause.Config>] | ['name', Partial<T.UseAsClause.Config>]
 ): T.UseAsClause.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'path':
 			case 'name':
-			case 'rename':
 				return buildUseAsClause$patch(source, { ...(inputs.config as T.UseAsClause.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'path': {
 			const config = input;
-			const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
+			const _path = kindIdStorage<NonNullable<T.UseAsClause['_path']>>(config.path);
 			return setSlot(
 				source,
 				TSKindId.UseAsClause as const,
 				'use_as_clause',
 				0,
-				'name',
-				_name
+				'path',
+				_path
 			) as unknown as T.UseAsClause.Bound;
 		}
-		case 'rename': {
+		case 'name': {
 			const config = input;
-			const _rename = config.rename;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.UseAsClause as const,
 				'use_as_clause',
 				1,
-				'rename',
-				_rename
+				'name',
+				_name
 			) as unknown as T.UseAsClause.Bound;
 		}
 	}
@@ -7637,13 +7635,13 @@ function buildUseAsClause$set(
 function withUseAsClause(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.UseAsClause.Config>['name']>) =>
-				rebuilt(node, handle, () => buildUseAsClause$set(node, 'name', { name: value }))
+		case 'path':
+			return applySetter(args, (value: Admit<NonNullable<T.UseAsClause.Config>['path']>) =>
+				rebuilt(node, handle, () => buildUseAsClause$set(node, 'path', { path: value }))
 			);
-		case 'rename':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildUseAsClause$set(node, 'rename', { rename: value }))
+				rebuilt(node, handle, () => buildUseAsClause$set(node, 'name', { name: value }))
 			);
 	}
 	throw new Error(`use_as_clause has no $with.${setter}`);
@@ -32736,7 +32734,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		204: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_module'],
-			[4, false, '_alias']
+			[4, false, '_name']
 		],
 		205: [
 			[2, false, '_visibility_modifier'],
@@ -32849,8 +32847,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		226: [[2, false, '_use_clauses']],
 		227: [
-			[2, false, '_name'],
-			[3, false, '_rename']
+			[2, false, '_path'],
+			[3, false, '_name']
 		],
 		228: [[2, false, '_use_wildcard_group']],
 		229: [[2, false, '_elements']],

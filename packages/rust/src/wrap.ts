@@ -1701,7 +1701,7 @@ export function wrapExternCrateDeclaration(
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectExternCrateDeclaration$visibilityModifier,
 		module: O.objectExternCrateDeclaration$module,
-		alias: O.objectExternCrateDeclaration$alias,
+		name: O.objectExternCrateDeclaration$name,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1721,7 +1721,7 @@ export function wrapExternCrateDeclaration(
 	node.$with = {
 		visibilityModifier: O.objectExternCrateDeclaration$with$visibilityModifier,
 		module: O.objectExternCrateDeclaration$with$module,
-		alias: O.objectExternCrateDeclaration$with$alias,
+		name: O.objectExternCrateDeclaration$with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1768,11 +1768,11 @@ function wrapExternCrateDeclaration$with(node: Held, setter: string, args: reado
 					)
 				)
 			);
-		case 'alias':
-			return applySetter(args, (v: NonNullable<T.ExternCrateDeclaration['_alias']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ExternCrateDeclaration['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapExternCrateDeclaration(
-						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ExternCrateDeclaration, 'alias', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ExternCrateDeclaration, 'name', v) },
 						tree
 					)
 				)
@@ -4341,8 +4341,8 @@ export function wrapUseAsClause(data: T.UseAsClause, tree: TreeHandle): T.UseAsC
 		...data,
 		$type: TSKindId.UseAsClause as const,
 		$with: undefined as unknown as object,
+		path: O.objectUseAsClause$path,
 		name: O.objectUseAsClause$name,
-		rename: O.objectUseAsClause$rename,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4359,7 +4359,7 @@ export function wrapUseAsClause(data: T.UseAsClause, tree: TreeHandle): T.UseAsC
 		[WITH]: wrapUseAsClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectUseAsClause$with$name, rename: O.objectUseAsClause$with$rename, [RECEIVER]: node };
+	node.$with = { path: O.objectUseAsClause$with$path, name: O.objectUseAsClause$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UseAsClause.Parsed;
 }
@@ -4368,16 +4368,16 @@ function wrapUseAsClause$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.UseAsClause;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.UseAsClause['_path']>) =>
+				rebuilt(node, handle, () =>
+					wrapUseAsClause({ ...$edited(data), _path: admitSlot(handle, TSKindId.UseAsClause, 'path', v) }, tree)
+				)
+			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.UseAsClause['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapUseAsClause({ ...$edited(data), _name: admitSlot(handle, TSKindId.UseAsClause, 'name', v) }, tree)
-				)
-			);
-		case 'rename':
-			return applySetter(args, (v: NonNullable<T.UseAsClause['_rename']>) =>
-				rebuilt(node, handle, () =>
-					wrapUseAsClause({ ...$edited(data), _rename: admitSlot(handle, TSKindId.UseAsClause, 'rename', v) }, tree)
 				)
 			);
 	}
@@ -20751,7 +20751,7 @@ function viewExternCrateDeclaration$visibilityModifier(this: RecordHandle) {
 function viewExternCrateDeclaration$module(this: RecordHandle) {
 	return viewSlot<T.Identifier | TSKindId.Self>(this, 3);
 }
-function viewExternCrateDeclaration$alias(this: RecordHandle) {
+function viewExternCrateDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | undefined>(this, 4);
 }
 function viewExternCrateDeclaration$visibilityModifier$native(this: RecordHandle) {
@@ -20767,7 +20767,7 @@ function viewExternCrateDeclaration(data: RecordPosition, tree: TreeHandle): T.E
 		$_layout: data.$_layout,
 		visibilityModifier: viewExternCrateDeclaration$visibilityModifier,
 		module: viewExternCrateDeclaration$module,
-		alias: viewExternCrateDeclaration$alias,
+		name: viewExternCrateDeclaration$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20782,7 +20782,7 @@ function viewExternCrateDeclaration(data: RecordPosition, tree: TreeHandle): T.E
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
 		module: $with$module,
-		alias: $with$alias,
+		name: $with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -22026,10 +22026,10 @@ function viewUseList(data: RecordPosition, tree: TreeHandle): T.UseList.Parsed {
 	return node as unknown as T.UseList.Parsed;
 }
 
-function viewUseAsClause$name(this: RecordHandle) {
+function viewUseAsClause$path(this: RecordHandle) {
 	return viewSlot<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>(this, 2);
 }
-function viewUseAsClause$rename(this: RecordHandle) {
+function viewUseAsClause$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
 function viewUseAsClause(data: RecordPosition, tree: TreeHandle): T.UseAsClause.Parsed {
@@ -22040,8 +22040,8 @@ function viewUseAsClause(data: RecordPosition, tree: TreeHandle): T.UseAsClause.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		path: viewUseAsClause$path,
 		name: viewUseAsClause$name,
-		rename: viewUseAsClause$rename,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -22053,7 +22053,7 @@ function viewUseAsClause(data: RecordPosition, tree: TreeHandle): T.UseAsClause.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, rename: $with$rename, [RECEIVER]: node };
+	node.$with = { path: $with$path, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UseAsClause.Parsed;
 }
@@ -30459,9 +30459,6 @@ function $trivia$inner(this: Received<RecordPosition>, ...items: unknown[]): unk
 function $with$abi(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.abi'), _wrap, 'abi', args);
 }
-function $with$alias(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.alias'), _wrap, 'alias', args);
-}
 function $with$alternative(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.alternative'), _wrap, 'alternative', args);
 }
@@ -30682,9 +30679,6 @@ function $with$receiver(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$reference(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.reference'), _wrap, 'reference', args);
-}
-function $with$rename(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.rename'), _wrap, 'rename', args);
 }
 function $with$returnType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.returnType'), _wrap, 'returnType', args);

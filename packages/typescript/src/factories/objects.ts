@@ -18148,29 +18148,29 @@ export function objectImportSpecifierName$with$name(this: WithMembers, ...args: 
 }
 
 export function buildImportSpecifierAs<
-	NameSlot extends T.ImportSpecifierAs.Config['name'],
-	AliasSlot extends T.ImportSpecifierAs.Config['alias']
+	ExportSlot extends T.ImportSpecifierAs.Config['export'],
+	NameSlot extends T.ImportSpecifierAs.Config['name']
 >(
-	config: RefusingConfig<T.ImportSpecifierAs.Config, { name: NameSlot; alias: AliasSlot }, T.ImportSpecifierAs>
+	config: RefusingConfig<T.ImportSpecifierAs.Config, { export: ExportSlot; name: NameSlot }, T.ImportSpecifierAs>
 ): T.ImportSpecifierAs.Bound;
 export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _name = kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name);
-	const _alias = config.alias;
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, export: _export, name: _name });
 	const node = {
 		$type: TSKindId.ImportSpecifierAs as const,
 		_type_only,
+		_export,
 		_name,
-		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		typeOnly: objectImportSpecifierAs$typeOnly,
+		export: objectImportSpecifierAs$export,
 		name: objectImportSpecifierAs$name,
-		alias: objectImportSpecifierAs$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -18185,8 +18185,8 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 	};
 	node.$with = {
 		typeOnly: objectImportSpecifierAs$with$typeOnly,
+		export: objectImportSpecifierAs$with$export,
 		name: objectImportSpecifierAs$with$name,
-		alias: objectImportSpecifierAs$with$alias,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -18201,13 +18201,13 @@ function buildImportSpecifierAs$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeOnly']>) =>
 				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, typeOnly: value }))
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['name']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, name: value }))
+		case 'export':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['export']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, export: value }))
 			);
-		case 'alias':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, alias: value }))
+				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, name: value }))
 			);
 	}
 	throw new Error(`import_specifier_as has no $with.${setter}`);
@@ -18215,20 +18215,20 @@ function buildImportSpecifierAs$with(node: Held, setter: string, args: readonly 
 export function objectImportSpecifierAs$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._type_only;
 }
+export function objectImportSpecifierAs$export(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_export');
+}
 export function objectImportSpecifierAs$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
-}
-export function objectImportSpecifierAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
 }
 export function objectImportSpecifierAs$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeOnly', args);
 }
+export function objectImportSpecifierAs$with$export(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'export', args);
+}
 export function objectImportSpecifierAs$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
-}
-export function objectImportSpecifierAs$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
 }
 
 export function buildParenthesizedExpressionTyped<

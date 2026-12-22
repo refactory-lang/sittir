@@ -42977,7 +42977,7 @@
             "$type": 134,
             "_content": {
               "$type": 135,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -42999,8 +42999,7 @@
             "$type": 134,
             "_content": {
               "$type": 135,
-              "_name": 136,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -43008,7 +43007,8 @@
                     "$type": 75
                   }
                 ]
-              }
+              },
+              "_name": 136
             }
           }
         },
@@ -43022,8 +43022,7 @@
             "$type": 134,
             "_content": {
               "$type": 135,
-              "_name": 6,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -43031,7 +43030,8 @@
                     "$type": 75
                   }
                 ]
-              }
+              },
+              "_name": 6
             }
           }
         },
@@ -43045,11 +43045,7 @@
             "$type": 134,
             "_content": {
               "$type": 135,
-              "_name": {
-                "$text": "alias",
-                "$type": 1
-              },
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -43057,6 +43053,10 @@
                     "$type": 75
                   }
                 ]
+              },
+              "_name": {
+                "$text": "alias",
+                "$type": 1
               }
             }
           }
@@ -43069,7 +43069,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage a\n\nimport \"net/http\"\nimport . \"some/dsl\"\nimport _ \"os\"\nimport alias \"some/package\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43123,7 +43123,7 @@
         "$type": 134,
         "_content": {
           "$type": 135,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -43141,7 +43141,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
     "expectedSourceOut": "import \"net/http\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43163,8 +43163,7 @@
         "$type": 134,
         "_content": {
           "$type": 135,
-          "_name": 136,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -43172,7 +43171,8 @@
                 "$type": 75
               }
             ]
-          }
+          },
+          "_name": 136
         }
       }
     },
@@ -43182,7 +43182,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
     "expectedSourceOut": "import . \"some/dsl\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43204,8 +43204,7 @@
         "$type": 134,
         "_content": {
           "$type": 135,
-          "_name": 6,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -43213,7 +43212,8 @@
                 "$type": 75
               }
             ]
-          }
+          },
+          "_name": 6
         }
       }
     },
@@ -43223,7 +43223,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
     "expectedSourceOut": "import _ \"os\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43245,11 +43245,7 @@
         "$type": 134,
         "_content": {
           "$type": 135,
-          "_name": {
-            "$text": "alias",
-            "$type": 1
-          },
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -43257,6 +43253,10 @@
                 "$type": 75
               }
             ]
+          },
+          "_name": {
+            "$text": "alias",
+            "$type": 1
           }
         }
       }
@@ -43267,7 +43267,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) terminator: (source_file_text))",
     "expectedSourceOut": "import alias \"some/package\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43308,7 +43308,7 @@
       "$type": 134,
       "_content": {
         "$type": 135,
-        "_path": {
+        "_module": {
           "$type": 227,
           "_elements": [
             {
@@ -43325,7 +43325,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_declaration (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "import \"net/http\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43341,8 +43341,7 @@
       "$type": 134,
       "_content": {
         "$type": 135,
-        "_name": 136,
-        "_path": {
+        "_module": {
           "$type": 227,
           "_elements": [
             {
@@ -43350,7 +43349,8 @@
               "$type": 75
             }
           ]
-        }
+        },
+        "_name": 136
       }
     },
     "kind": "render",
@@ -43359,7 +43359,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_declaration (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "import . \"some/dsl\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43375,8 +43375,7 @@
       "$type": 134,
       "_content": {
         "$type": 135,
-        "_name": 6,
-        "_path": {
+        "_module": {
           "$type": 227,
           "_elements": [
             {
@@ -43384,7 +43383,8 @@
               "$type": 75
             }
           ]
-        }
+        },
+        "_name": 6
       }
     },
     "kind": "render",
@@ -43393,7 +43393,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_declaration (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "import _ \"os\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43409,11 +43409,7 @@
       "$type": 134,
       "_content": {
         "$type": 135,
-        "_name": {
-          "$text": "alias",
-          "$type": 1
-        },
-        "_path": {
+        "_module": {
           "$type": 227,
           "_elements": [
             {
@@ -43421,6 +43417,10 @@
               "$type": 75
             }
           ]
+        },
+        "_name": {
+          "$text": "alias",
+          "$type": 1
         }
       }
     },
@@ -43430,7 +43430,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_declaration (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "import alias \"some/package\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43444,7 +43444,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -43460,7 +43460,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "\"net/http\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43474,8 +43474,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": 136,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -43483,7 +43482,8 @@
             "$type": 75
           }
         ]
-      }
+      },
+      "_name": 136
     },
     "kind": "render",
     "pattern": "import_spec",
@@ -43491,7 +43491,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": ". \"some/dsl\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43505,8 +43505,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": 6,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -43514,7 +43513,8 @@
             "$type": 75
           }
         ]
-      }
+      },
+      "_name": 6
     },
     "kind": "render",
     "pattern": "import_spec",
@@ -43522,7 +43522,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "_ \"os\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43536,11 +43536,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": {
-        "$text": "alias",
-        "$type": 1
-      },
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -43548,6 +43544,10 @@
             "$type": 75
           }
         ]
+      },
+      "_name": {
+        "$text": "alias",
+        "$type": 1
       }
     },
     "kind": "render",
@@ -43556,7 +43556,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "alias \"some/package\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43675,7 +43675,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))))))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list)) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))))))) terminator: (source_file_text)) elements: (source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage a\n\nimport ()\nimport ( \"fmt\" )\nimport ( \"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"\n)\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43747,7 +43747,7 @@
               "_item": [
                 {
                   "$type": 135,
-                  "_path": {
+                  "_module": {
                     "$type": 227,
                     "_elements": [
                       {
@@ -43769,7 +43769,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))))))) terminator: (source_file_text))",
     "expectedSourceOut": "import ( \"fmt\" )\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43802,7 +43802,7 @@
               "_item": [
                 {
                   "$type": 135,
-                  "_path": {
+                  "_module": {
                     "$type": 227,
                     "_elements": [
                       {
@@ -43814,8 +43814,7 @@
                 },
                 {
                   "$type": 135,
-                  "_name": 136,
-                  "_path": {
+                  "_module": {
                     "$type": 227,
                     "_elements": [
                       {
@@ -43823,12 +43822,12 @@
                         "$type": 75
                       }
                     ]
-                  }
+                  },
+                  "_name": 136
                 },
                 {
                   "$type": 135,
-                  "_name": 6,
-                  "_path": {
+                  "_module": {
                     "$type": 227,
                     "_elements": [
                       {
@@ -43836,15 +43835,12 @@
                         "$type": 75
                       }
                     ]
-                  }
+                  },
+                  "_name": 6
                 },
                 {
                   "$type": 135,
-                  "_name": {
-                    "$text": "alias",
-                    "$type": 1
-                  },
-                  "_path": {
+                  "_module": {
                     "$type": 227,
                     "_elements": [
                       {
@@ -43852,6 +43848,10 @@
                         "$type": 75
                       }
                     ]
+                  },
+                  "_name": {
+                    "$text": "alias",
+                    "$type": 1
                   }
                 }
               ]
@@ -43866,7 +43866,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text))",
     "expectedSourceOut": "import ( \"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"\n)\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43925,7 +43925,7 @@
             "_item": [
               {
                 "$type": 135,
-                "_path": {
+                "_module": {
                   "$type": 227,
                   "_elements": [
                     {
@@ -43946,7 +43946,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))",
+    "expectedReparseTree": "(import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))",
     "expectedSourceOut": "import ( \"fmt\" )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -43973,7 +43973,7 @@
             "_item": [
               {
                 "$type": 135,
-                "_path": {
+                "_module": {
                   "$type": 227,
                   "_elements": [
                     {
@@ -43985,8 +43985,7 @@
               },
               {
                 "$type": 135,
-                "_name": 136,
-                "_path": {
+                "_module": {
                   "$type": 227,
                   "_elements": [
                     {
@@ -43994,12 +43993,12 @@
                       "$type": 75
                     }
                   ]
-                }
+                },
+                "_name": 136
               },
               {
                 "$type": 135,
-                "_name": 6,
-                "_path": {
+                "_module": {
                   "$type": 227,
                   "_elements": [
                     {
@@ -44007,15 +44006,12 @@
                       "$type": 75
                     }
                   ]
-                }
+                },
+                "_name": 6
               },
               {
                 "$type": 135,
-                "_name": {
-                  "$text": "alias",
-                  "$type": 1
-                },
-                "_path": {
+                "_module": {
                   "$type": 227,
                   "_elements": [
                     {
@@ -44023,6 +44019,10 @@
                       "$type": 75
                     }
                   ]
+                },
+                "_name": {
+                  "$text": "alias",
+                  "$type": 1
                 }
               }
             ]
@@ -44036,7 +44036,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text)))))",
+    "expectedReparseTree": "(import_declaration (import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text)))))",
     "expectedSourceOut": "import ( \"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"\n)",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44068,7 +44068,7 @@
           "_item": [
             {
               "$type": 135,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -44088,7 +44088,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))))))",
+    "expectedReparseTree": "(import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))))))",
     "expectedSourceOut": "( \"fmt\" )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44113,7 +44113,7 @@
           "_item": [
             {
               "$type": 135,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -44125,8 +44125,7 @@
             },
             {
               "$type": 135,
-              "_name": 136,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -44134,12 +44133,12 @@
                     "$type": 75
                   }
                 ]
-              }
+              },
+              "_name": 136
             },
             {
               "$type": 135,
-              "_name": 6,
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -44147,15 +44146,12 @@
                     "$type": 75
                   }
                 ]
-              }
+              },
+              "_name": 6
             },
             {
               "$type": 135,
-              "_name": {
-                "$text": "alias",
-                "$type": 1
-              },
-              "_path": {
+              "_module": {
                 "$type": 227,
                 "_elements": [
                   {
@@ -44163,6 +44159,10 @@
                     "$type": 75
                   }
                 ]
+              },
+              "_name": {
+                "$text": "alias",
+                "$type": 1
               }
             }
           ]
@@ -44175,7 +44175,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec_list (import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))",
+    "expectedReparseTree": "(import_spec_list (import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text))))",
     "expectedSourceOut": "( \"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"\n)",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44194,7 +44194,7 @@
         "_item": [
           {
             "$type": 135,
-            "_path": {
+            "_module": {
               "$type": 227,
               "_elements": [
                 {
@@ -44213,7 +44213,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))))",
+    "expectedReparseTree": "(import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))))",
     "expectedSourceOut": "\"fmt\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44236,7 +44236,7 @@
         "_item": [
           {
             "$type": 135,
-            "_path": {
+            "_module": {
               "$type": 227,
               "_elements": [
                 {
@@ -44248,8 +44248,7 @@
           },
           {
             "$type": 135,
-            "_name": 136,
-            "_path": {
+            "_module": {
               "$type": 227,
               "_elements": [
                 {
@@ -44257,12 +44256,12 @@
                   "$type": 75
                 }
               ]
-            }
+            },
+            "_name": 136
           },
           {
             "$type": 135,
-            "_name": 6,
-            "_path": {
+            "_module": {
               "$type": 227,
               "_elements": [
                 {
@@ -44270,15 +44269,12 @@
                   "$type": 75
                 }
               ]
-            }
+            },
+            "_name": 6
           },
           {
             "$type": 135,
-            "_name": {
-              "$text": "alias",
-              "$type": 1
-            },
-            "_path": {
+            "_module": {
               "$type": 227,
               "_elements": [
                 {
@@ -44286,6 +44282,10 @@
                   "$type": 75
                 }
               ]
+            },
+            "_name": {
+              "$text": "alias",
+              "$type": 1
             }
           }
         ]
@@ -44297,7 +44297,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec_list_group (import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text)))",
+    "expectedReparseTree": "(import_spec_list_group (import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))) (import_spec_list_arm (source_file_text)))",
     "expectedSourceOut": "\"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44314,7 +44314,7 @@
       "_item": [
         {
           "$type": 135,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -44332,7 +44332,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "\"fmt\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44349,7 +44349,7 @@
       "_item": [
         {
           "$type": 135,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -44361,8 +44361,7 @@
         },
         {
           "$type": 135,
-          "_name": 136,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -44370,12 +44369,12 @@
                 "$type": 75
               }
             ]
-          }
+          },
+          "_name": 136
         },
         {
           "$type": 135,
-          "_name": 6,
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -44383,15 +44382,12 @@
                 "$type": 75
               }
             ]
-          }
+          },
+          "_name": 6
         },
         {
           "$type": 135,
-          "_name": {
-            "$text": "alias",
-            "$type": 1
-          },
-          "_path": {
+          "_module": {
             "$type": 227,
             "_elements": [
               {
@@ -44399,6 +44395,10 @@
                 "$type": 75
               }
             ]
+          },
+          "_name": {
+            "$text": "alias",
+            "$type": 1
           }
         }
       ]
@@ -44409,7 +44409,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specs item: (import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
+    "expectedReparseTree": "(import_specs item: (import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))) (source_file_text) item: (import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content))))",
     "expectedSourceOut": "\"net/http\"\n. \"some/dsl\"\n_ \"os\"\nalias \"some/package\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44423,7 +44423,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -44439,7 +44439,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "\"fmt\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44453,7 +44453,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -44469,7 +44469,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "\"net/http\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44483,8 +44483,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": 136,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -44492,7 +44491,8 @@
             "$type": 75
           }
         ]
-      }
+      },
+      "_name": 136
     },
     "kind": "render",
     "pattern": "import_spec",
@@ -44500,7 +44500,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (dot) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (dot) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": ". \"some/dsl\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44514,8 +44514,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": 6,
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -44523,7 +44522,8 @@
             "$type": 75
           }
         ]
-      }
+      },
+      "_name": 6
     },
     "kind": "render",
     "pattern": "import_spec",
@@ -44531,7 +44531,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (blank_identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (blank_identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "_ \"os\"",
     "grammar": "go",
     "kind": "roundtrip",
@@ -44545,11 +44545,7 @@
     "grammar": "go",
     "input": {
       "$type": 135,
-      "_name": {
-        "$text": "alias",
-        "$type": 1
-      },
-      "_path": {
+      "_module": {
         "$type": 227,
         "_elements": [
           {
@@ -44557,6 +44553,10 @@
             "$type": 75
           }
         ]
+      },
+      "_name": {
+        "$text": "alias",
+        "$type": 1
       }
     },
     "kind": "render",
@@ -44565,7 +44565,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_spec name: (identifier) path: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
+    "expectedReparseTree": "(import_spec name: (identifier) module: (interpreted_string_literal elements: (interpreted_string_literal_content)))",
     "expectedSourceOut": "alias \"some/package\"",
     "grammar": "go",
     "kind": "roundtrip",

@@ -49,7 +49,6 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C6', 'type M = {\n  [K in keyof T]: T[K];\n};\n', 'type.mapped', { typeParameter: mappedK, type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', 'members', '$flags']],
 	['C6', 'type M = {\n  -readonly [K in keyof T as N]-?: T[K];\n};\n', 'type.mapped.mutable.required', { typeParameter: mappedK, nameType: 'N', type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', 'sign', '$flags']],
 	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.mapped.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', '$flags']],
-	['C8', 'import x = require("y");\n', 'statement.import.alias', { name: 'x', module: { $path: 'literal.string' } }, ['moduleSpecifier', 'value', 'source']],
 	['C8', 'import "y";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['moduleSpecifier', 'source']],
 	['C9', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: 'type' }] }, ['object']],
 	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags', 'name']],
@@ -111,7 +110,14 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D7', 'let m: Map<K, V>;\n', 'type.expression.instantiation', { type: 'Map', typeArguments: ['K', 'V'] }, ['name']],
 	['D16', 'import { a } from "m";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['source']],
 	['D16', 'export { a } from "m";\n', 'statement.export', { module: { $path: 'literal.string' } }, ['source']],
-	['D17', 'import x = A.B;\n', 'declaration.import.alias', { name: 'x', path: { $path: 'identifier.qualified' } }, ['value']]
+	['D17', 'import x = A.B;\n', 'declaration.import.alias', { name: 'x', path: { $path: 'identifier.qualified' } }, ['value', 'module']],
+	['D25', 'import x = require("y");\n', 'declaration.import.alias', { name: 'x', module: { $path: 'literal.string' } }, ['moduleSpecifier', 'value', 'source', 'path']],
+	['D25', 'import * as ns from "m";\n', 'declaration.import.namespace', { name: 'ns' }, ['module', 'export']],
+	['D25', 'import * as ns from "m";\n', 'declaration.import.clause', { specifiers: [{ $path: 'declaration.import.namespace', name: 'ns' }] }, ['default', 'name']],
+	['D26', 'import x from "m";\n', 'declaration.import.clause', { name: 'x' }, ['default']],
+	['D14', 'import { a as b } from "m";\n', 'declaration.import.specifier', { export: 'a', name: 'b' }, ['alias', 'path']],
+	['D14', 'import { a } from "m";\n', 'declaration.import.specifier', { name: 'a' }, ['alias', 'export']],
+	['D14', 'import x, { a as b } from "m";\n', 'declaration.import.clause', { name: 'x', specifiers: [{ $path: 'declaration.import.specifier', export: 'a', name: 'b' }] }, ['default']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

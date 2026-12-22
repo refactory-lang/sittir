@@ -89,7 +89,10 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D4', 'f(key=1)\n', 'argument.named', { parameter: 'key' }, ['name']],
 	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.element.struct.field', { member: 'x' }, ['name', 'field']],
 	['D16', 'from a.b import c\n', 'statement.import.from', { module: { $path: 'identifier.qualified' } }, ['moduleName']],
-	['D16', 'from .. import x\n', 'clause.import.relative', { level: 2 }, ['name', 'module']]
+	['D16', 'from .. import x\n', 'clause.import.relative', { level: 2 }, ['name', 'module']],
+	['D15', 'import a.b as c\n', 'declaration.import.namespace', { module: { $path: 'identifier.qualified' }, name: 'c' }, ['rename', 'alias', 'export']],
+	['D15', 'import a, b as c\n', 'declaration.import.namespace', { module: { $path: 'identifier.qualified', name: 'b' }, name: 'c' }, ['rename', 'alias', 'export']],
+	['D15', 'from m import x as y\n', 'declaration.import.specifier', { export: { $path: 'identifier.qualified', name: 'x' }, name: 'y' }, ['rename', 'alias', 'module']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -107,7 +110,8 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
-	['Y20', 'with (a as b, c as d):\n    pass\n', 'statement.resource', { resources: [{ value: 'a', target: 'b' }, { value: 'c', target: 'd' }] }, 'with a as b, c as d:\n    pass\n']
+	['Y20', 'with (a as b, c as d):\n    pass\n', 'statement.resource', { resources: [{ value: 'a', target: 'b' }, { value: 'c', target: 'd' }] }, 'with a as b, c as d:\n    pass\n'],
+	['D15', 'from m import (x as y, z)\n', 'declaration.import.specifier', { export: { $path: 'identifier.qualified', name: 'x' }, name: 'y' }, 'from m import x as y, z\n']
 ];
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {

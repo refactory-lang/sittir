@@ -11,7 +11,7 @@ export namespace Clause {
 				K,
 				'items',
 				| V.Identifier.Any<G>
-				| V.Clause.Import.Alias<G>
+				| V.Declaration.Import.Specifier<G>
 				| V.Clause.Import.List.Any<G>
 				| V.Clause.Import.Wildcard<G>
 			>[];

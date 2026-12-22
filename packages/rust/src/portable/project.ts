@@ -1494,67 +1494,67 @@ const route8 = (node: any): any => {
 	return bounds_seated;
 };
 const route9 = (node: any): any => {
-	const node_name = node.name();
-	const name0_0 = node_name;
-	const name_value = presentValue(name0_0);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat17, false, false, false);
-	return name_seated;
-};
-const route10 = (node: any): any => {
-	const node_rename = node.rename();
-	const rename0_0 = node_rename;
-	const rename_value = presentValue(rename0_0);
-	const rename_seated = rename_value === undefined ? undefined : slotValue(rename_value, seat18, false, false, false);
-	return rename_seated;
-};
-const route11 = (node: any): any => {
 	const node_useClauses = storedRead(node, nativeSlots[226]!.useClauses!, 'useClauses', '_use_clauses');
 	const items0_0 = node_useClauses;
 	const items0_1 = read_items(items0_0);
 	const items_value = presentValue(items0_1);
-	const items_seated = items_value === undefined ? undefined : slotValue(items_value, seat19, true, true, true);
+	const items_seated = items_value === undefined ? undefined : slotValue(items_value, seat17, true, true, true);
 	if (erredIn([items0_0])) return markErred(items_seated);
 	return items_seated;
 };
-const route12 = (node: any): any => {
+const route10 = (node: any): any => {
 	const node_path = node.path();
 	const path0_0 = node_path;
 	const path_value = presentValue(path0_0);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat20, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat18, false, false, false);
 	return path_seated;
 };
-const route13 = (node: any): any => {
+const route11 = (node: any): any => {
 	const node_list = storedRead(node, nativeSlots[225]!.list!, 'list', '_list');
 	const list0_0 = node_list;
 	const list_value = presentValue(list0_0);
-	const list_seated = list_value === undefined ? undefined : slotValue(list_value, seat21, false, false, false);
+	const list_seated = list_value === undefined ? undefined : slotValue(list_value, seat19, false, false, false);
 	return list_seated;
 };
-const route14 = (node: any): any => {
+const route12 = (node: any): any => {
 	const node_useWildcardGroup = node.useWildcardGroup();
 	const path0_0 = node_useWildcardGroup;
 	const path0_1 = read_path(path0_0);
 	const path_value = presentValue(path0_1);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat22, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat20, false, false, false);
 	if (erredIn([path0_0])) return markErred(path_seated);
 	return path_seated;
 };
-const route15 = (node: any): any => {
+const route13 = (node: any): any => {
 	const node_pattern = node.pattern();
 	const pattern0_0 = node_pattern;
 	const pattern_value = presentValue(pattern0_0);
 	const pattern_seated =
-		pattern_value === undefined ? undefined : slotValue(pattern_value, seat23, false, false, false);
+		pattern_value === undefined ? undefined : slotValue(pattern_value, seat21, false, false, false);
 	if (erredIn([asList(pattern0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 441))]))
 		return markErred(pattern_seated);
 	return pattern_seated;
 };
-const route16 = (node: any): any => {
+const route14 = (node: any): any => {
 	const node_value = node.value();
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
-	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat24, false, false, false);
+	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat22, false, false, false);
 	return value_seated;
+};
+const route15 = (node: any): any => {
+	const node_left = node.left();
+	const left0_0 = node_left;
+	const left_value = presentValue(left0_0);
+	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat23, false, false, false);
+	return left_seated;
+};
+const route16 = (node: any): any => {
+	const node_rights = node.rights();
+	const rights0_0 = node_rights;
+	const rights_value = presentValue(rights0_0);
+	const rights_seated = rights_value === undefined ? undefined : slotValue(rights_value, seat24, true, true, true);
+	return rights_seated;
 };
 const route17 = (node: any): any => {
 	const node_left = node.left();
@@ -1564,48 +1564,34 @@ const route17 = (node: any): any => {
 	return left_seated;
 };
 const route18 = (node: any): any => {
-	const node_rights = node.rights();
-	const rights0_0 = node_rights;
-	const rights_value = presentValue(rights0_0);
-	const rights_seated = rights_value === undefined ? undefined : slotValue(rights_value, seat26, true, true, true);
-	return rights_seated;
-};
-const route19 = (node: any): any => {
-	const node_left = node.left();
-	const left0_0 = node_left;
-	const left_value = presentValue(left0_0);
-	const left_seated = left_value === undefined ? undefined : slotValue(left_value, seat27, false, false, false);
-	return left_seated;
-};
-const route20 = (node: any): any => {
 	const node_right = node.right();
 	const right0_0 = node_right;
 	const right_value = presentValue(right0_0);
-	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat28, false, false, false);
+	const right_seated = right_value === undefined ? undefined : slotValue(right_value, seat26, false, false, false);
 	return right_seated;
 };
-const route21 = (node: any): any => {
+const route19 = (node: any): any => {
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat29, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat27, false, false, false);
 	return name_seated;
 };
-const route22 = (node: any): any => {
+const route20 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat30, false, false, false);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat28, false, false, false);
 	return type_seated;
 };
-const route23 = (node: any): any => {
+const route21 = (node: any): any => {
 	const node_value = node.value();
 	const value0_0 = node_value;
 	const value_value = presentValue(value0_0);
-	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat31, false, false, false);
+	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat29, false, false, false);
 	return value_seated;
 };
-const route24 = (node: any): any => {
+const route22 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[205]!.visibilityModifier!,
@@ -1627,16 +1613,16 @@ const route24 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
-const route25 = (node: any): any => {
+const route23 = (node: any): any => {
 	const node_typeParameters = storedRead(node, nativeSlots[212]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat33, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat31, true, true, false);
 	if (
 		erredIn([
 			asList(typeParameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind))),
@@ -1648,23 +1634,23 @@ const route25 = (node: any): any => {
 		return markErred(typeParameters_seated);
 	return typeParameters_seated;
 };
-const route26 = (node: any): any => {
+const route24 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
-	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat34, false, false, false);
+	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat32, false, false, false);
 	return type_seated;
 };
-const route27 = (node: any): any => {
+const route25 = (node: any): any => {
 	const node_body = storedRead(node, nativeSlots[212]!.body!, 'body', '_body');
 	const members0_0 = node_body;
 	const members_value = presentValue(members0_0);
-	const members_seated = members_value === undefined ? undefined : slotValue(members_value, seat35, true, true, false);
+	const members_seated = members_value === undefined ? undefined : slotValue(members_value, seat33, true, true, false);
 	if (erredIn([asList(members0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds2(kind)))]))
 		return markErred(members_seated);
 	return members_seated;
 };
-const route28 = (node: any): any => {
+const route26 = (node: any): any => {
 	const node_trait = node.trait();
 	const implements0_0_read = node_trait;
 	const implements0_0 = valueKinds(implements0_0_read).some((kind: number) => kind === 380)
@@ -1700,40 +1686,40 @@ const route28 = (node: any): any => {
 		implements_at === 0
 			? implements_c0 === undefined
 				? undefined
-				: slotValue(implements_c0, seat37, false, false, false)
+				: slotValue(implements_c0, seat35, false, false, false)
 			: implements_at === 1
 				? implements_c1 === undefined
 					? undefined
-					: slotValue(implements_c1, seat36, false, false, false)
+					: slotValue(implements_c1, seat34, false, false, false)
 				: undefined;
 	if (erredIn([implements0_0, implements1_0])) return markErred(implements_seated);
 	return implements_seated;
 };
-const route29 = (node: any): any => {
+const route27 = (node: any): any => {
 	const node_whereClause = node.whereClause();
 	const bounds0_0 = node_whereClause;
 	const bounds0_1 = read_wherePredicates(bounds0_0);
 	const bounds0_2 = read_items(bounds0_1);
 	const bounds_value = presentValue(bounds0_2);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	if (erredIn([bounds0_0, bounds0_1])) return markErred(bounds_seated);
 	return bounds_seated;
 };
-const route30 = (node: any): any => {
+const route28 = (node: any): any => {
 	const node_module = node.module();
 	const module0_0 = node_module;
 	const module_value = presentValue(module0_0);
-	const module_seated = module_value === undefined ? undefined : slotValue(module_value, seat51, false, false, false);
+	const module_seated = module_value === undefined ? undefined : slotValue(module_value, seat49, false, false, false);
 	return module_seated;
 };
-const route31 = (node: any): any => {
-	const node_alias = node.alias();
-	const name0_0 = node_alias;
+const route29 = (node: any): any => {
+	const node_name = node.name();
+	const name0_0 = node_name;
 	const name_value = presentValue(name0_0);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat52, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat50, false, false, false);
 	return name_seated;
 };
-const route32 = (node: any): any => {
+const route30 = (node: any): any => {
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[204]!.visibilityModifier!,
@@ -1755,9 +1741,23 @@ const route32 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
+};
+const route31 = (node: any): any => {
+	const node_path = node.path();
+	const path0_0 = node_path;
+	const path_value = presentValue(path0_0);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat51, false, false, false);
+	return path_seated;
+};
+const route32 = (node: any): any => {
+	const node_name = node.name();
+	const name0_0 = node_name;
+	const name_value = presentValue(name0_0);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat52, false, false, false);
+	return name_seated;
 };
 const route33 = (node: any): any => {
 	const node_name = node.name();
@@ -1843,7 +1843,7 @@ const route41 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -1938,7 +1938,7 @@ const route48 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -1964,7 +1964,7 @@ const route49 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2015,7 +2015,7 @@ const route54 = (node: any): any => {
 	const receiver0_2 = isNode(receiver0_1) ? receiver0_1.receiver() : undefined;
 	const receiver_value = presentValue(receiver0_2);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	if (
 		erredIn([
 			receiver0_0,
@@ -2086,11 +2086,11 @@ const route55 = (node: any): any => {
 		parameters_at === 0
 			? parameters_c0 === undefined
 				? undefined
-				: slotValue(parameters_c0, seat43, true, true, true)
+				: slotValue(parameters_c0, seat41, true, true, true)
 			: parameters_at === 1
 				? parameters_c1 === undefined
 					? undefined
-					: slotValue(parameters_c1, seat43, true, true, true)
+					: slotValue(parameters_c1, seat41, true, true, true)
 				: undefined;
 	if (
 		erredIn([
@@ -2117,7 +2117,7 @@ const route56 = (node: any): any => {
 	const statements0_1 = read_statements(statements0_0);
 	const statements_value = presentValue(statements0_1);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	if (
 		erredIn([
 			statements0_0,
@@ -2135,7 +2135,7 @@ const route57 = (node: any): any => {
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
 	if (erredIn([trailingExpression0_0])) return markErred(trailingExpression_seated);
 	return trailingExpression_seated;
 };
@@ -2209,7 +2209,7 @@ const route64 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2235,7 +2235,7 @@ const route65 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2347,7 +2347,7 @@ const route75 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2424,7 +2424,7 @@ const route81 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2547,7 +2547,7 @@ const route90 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2573,7 +2573,7 @@ const route91 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2599,7 +2599,7 @@ const route92 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2665,7 +2665,7 @@ const route96 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -2805,7 +2805,7 @@ const route112 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -3327,7 +3327,7 @@ const route171 = (node: any): any => {
 			? undefined
 			: Array.isArray(statements_value) && statements_value.length === 0
 				? statements_value
-				: slotValue(statements_value, seat45, true, true, true);
+				: slotValue(statements_value, seat43, true, true, true);
 	if (
 		erredIn([
 			statements0_0,
@@ -3348,7 +3348,7 @@ const route172 = (node: any): any => {
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
 	if (erredIn([trailingExpression0_0])) return markErred(trailingExpression_seated);
 	return trailingExpression_seated;
 };
@@ -3629,7 +3629,7 @@ const route207 = (node: any): any => {
 	const path0_1 = valueKinds(path0_1_read).some((kind: number) => kind === 382) ? path0_1_read : undefined;
 	const path0_2 = isNode(path0_1) ? path0_1.path() : undefined;
 	const path_value = presentValue(path0_2);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1])) return markErred(path_seated);
 	return path_seated;
 };
@@ -3849,7 +3849,7 @@ const route234 = (node: any): any => {
 	const statements0_1 = read_statements(statements0_0);
 	const statements_value = presentValue(statements0_1);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	if (
 		erredIn([
 			statements0_0,
@@ -3867,7 +3867,7 @@ const route235 = (node: any): any => {
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
 	if (erredIn([trailingExpression0_0])) return markErred(trailingExpression_seated);
 	return trailingExpression_seated;
 };
@@ -3883,7 +3883,7 @@ const route237 = (node: any): any => {
 	const statements0_0 = node_statements;
 	const statements_value = presentValue(statements0_0);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	if (erredIn([asList(statements0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds6(kind)))]))
 		return markErred(statements_seated);
 	return statements_seated;
@@ -3895,7 +3895,7 @@ const route238 = (node: any): any => {
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
 	return trailingExpression_seated;
 };
 const route239 = (node: any): any => {
@@ -3934,7 +3934,7 @@ const route243 = (node: any): any => {
 	const statements0_1 = read_statements(statements0_0);
 	const statements_value = presentValue(statements0_1);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	if (
 		erredIn([
 			statements0_0,
@@ -3952,7 +3952,7 @@ const route244 = (node: any): any => {
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
 	if (erredIn([trailingExpression0_0])) return markErred(trailingExpression_seated);
 	return trailingExpression_seated;
 };
@@ -3996,7 +3996,7 @@ const route247 = (node: any): any => {
 	const path0_3 = valueKinds(path0_3_read).some((kind: number) => kind === 382) ? path0_3_read : undefined;
 	const path0_4 = isNode(path0_3) ? path0_3.path() : undefined;
 	const path_value = presentValue(path0_4);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
 	if (erredIn([path0_0, path0_1, path0_2, path0_3])) return markErred(path_seated);
 	return path_seated;
 };
@@ -4172,7 +4172,7 @@ const route268 = (node: any): any => {
 	const parameters0_2 = isNode(parameters0_1) ? parameters0_1.items() : undefined;
 	const parameters_value = presentValue(parameters0_2);
 	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat43, true, true, true);
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat41, true, true, true);
 	if (
 		erredIn([
 			parameters0_0,
@@ -4227,7 +4227,7 @@ const route272 = (node: any): any => {
 	const parameters0_2 = isNode(parameters0_1) ? parameters0_1.items() : undefined;
 	const parameters_value = presentValue(parameters0_2);
 	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat43, true, true, true);
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat41, true, true, true);
 	if (
 		erredIn([
 			parameters0_0,
@@ -4481,6 +4481,8 @@ const read_path = (node: any): any => {
 		case 192:
 			return node.path();
 		case 225:
+			return node.path();
+		case 227:
 			return node.path();
 		case 353:
 			return node.path();
@@ -6459,32 +6461,27 @@ const seat17 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
 	);
-const seat18 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat19 = (item: any) =>
+const seat18 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
 	);
+const seat19 = (item: any) => item;
 const seat20 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
 	);
-const seat21 = (item: any) => item;
-const seat22 = (item: any) =>
-	mapped(item, (held: any) =>
-		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
-	);
-const seat23 = (item: any) =>
+const seat21 = (item: any) =>
 	mapped(open4(item), (held: any) => leafText(spelledToken(spelledToken(held, 318, '..'), 438, '_'), [1]));
+const seat22 = (item: any) =>
+	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
+const seat23 = (item: any) =>
+	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
 const seat24 = (item: any) =>
 	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
-const seat25 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
-const seat26 = (item: any) =>
-	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
-const seat27 = (item: any) => item;
-const seat28 = (item: any) => item;
-const seat29 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat30 = (item: any) =>
+const seat25 = (item: any) => item;
+const seat26 = (item: any) => item;
+const seat27 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat28 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -6555,14 +6552,14 @@ const seat30 = (item: any) =>
 			[1]
 		)
 	);
-const seat31 = (item: any) =>
+const seat29 = (item: any) =>
 	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
-const seat32 = (item: any) =>
+const seat30 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
 	);
-const seat33 = (item: any) => open1(item);
-const seat34 = (item: any) =>
+const seat31 = (item: any) => open1(item);
+const seat32 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -6633,14 +6630,14 @@ const seat34 = (item: any) =>
 			[1]
 		)
 	);
-const seat35 = (item: any) => mapped(open5(item), (held: any) => spelledToken(held, 178, ';'));
-const seat36 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat37 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat38 = (item: any) => item;
-const seat39 = (item: any) => item;
-const seat40 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat41 = (item: any) => open1(item);
-const seat42 = (item: any) =>
+const seat33 = (item: any) => mapped(open5(item), (held: any) => spelledToken(held, 178, ';'));
+const seat34 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat35 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat36 = (item: any) => item;
+const seat37 = (item: any) => item;
+const seat38 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat39 = (item: any) => open1(item);
+const seat40 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -6711,7 +6708,7 @@ const seat42 = (item: any) =>
 			[1]
 		)
 	);
-const seat43 = (item: any) =>
+const seat41 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -6786,8 +6783,8 @@ const seat43 = (item: any) =>
 			[1]
 		)
 	);
-const seat44 = (item: any) => item;
-const seat45 = (item: any) =>
+const seat42 = (item: any) => item;
+const seat43 = (item: any) =>
 	carry(
 		mapped(open6(item), (held: any) =>
 			leafText(spelledToken(spelledToken(spelledToken(held, 178, ';'), 278, '()'), 128, 'self'), [1])
@@ -6795,12 +6792,12 @@ const seat45 = (item: any) =>
 		item,
 		sets0
 	);
-const seat46 = (item: any) =>
+const seat44 = (item: any) =>
 	mapped(item, (held: any) => leafText(spelledToken(spelledToken(held, 278, '()'), 128, 'self'), [1]));
-const seat47 = (item: any) => item;
-const seat48 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat49 = (item: any) => open1(item);
-const seat50 = (item: any) =>
+const seat45 = (item: any) => item;
+const seat46 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat47 = (item: any) => open1(item);
+const seat48 = (item: any) =>
 	mapped(item, (held: any) =>
 		leafText(
 			spelledToken(
@@ -6871,7 +6868,12 @@ const seat50 = (item: any) =>
 			[1]
 		)
 	);
-const seat51 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 128, 'self'), [1]));
+const seat49 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 128, 'self'), [1]));
+const seat50 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
+const seat51 = (item: any) =>
+	mapped(item, (held: any) =>
+		leafText(spelledToken(spelledToken(spelledToken(held, 130, 'crate'), 494, 'self'), 129, 'super'), [1])
+	);
 const seat52 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat53 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat54 = (item: any) => open7(item);
@@ -15988,7 +15990,7 @@ const pathOf226 = (_node: any): any => {
 	return 'clause.import.list';
 };
 const pathOf227 = (_node: any): any => {
-	return 'clause.import.alias';
+	return 'declaration.import.specifier';
 };
 const pathOf228 = (_node: any): any => {
 	return 'clause.import.wildcard';
@@ -18778,27 +18780,6 @@ const clause_case_match$292 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const clause_import_alias$227 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.alias', carried);
-	const name_seated = route9(node);
-	const rename_seated = route10(node);
-	const erredHere = takeErred();
-	const structure0 = {
-		$path: 'clause.import.alias',
-		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(rename_seated === undefined ? {} : { rename: read(rename_seated, carried, 1) })
-	};
-	if (erredHere) return kept(node, { reason: 'error' }, carried);
-	return structure0;
-};
 const clause_import_list$226 = (
 	node: any,
 	_held: any,
@@ -18809,7 +18790,7 @@ const clause_import_list$226 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.list', carried);
-	const items_seated = route11(node);
+	const items_seated = route9(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.list',
@@ -18828,8 +18809,8 @@ const clause_import_list_scoped$225 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.list.scoped', carried);
-	const path_seated = route12(node);
-	const list_seated = route13(node);
+	const path_seated = route10(node);
+	const list_seated = route11(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.list.scoped',
@@ -18849,7 +18830,7 @@ const clause_import_wildcard$228 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.import.wildcard', carried);
-	const path_seated = route14(node);
+	const path_seated = route12(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.wildcard',
@@ -18868,8 +18849,8 @@ const clause_let$285 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.let', carried);
-	const pattern_seated = route15(node);
-	const value_seated = route16(node);
+	const pattern_seated = route13(node);
+	const value_seated = route14(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.let',
@@ -18889,8 +18870,8 @@ const clause_let_chain$286 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.let.chain', carried);
-	const left_seated = route17(node);
-	const rights_seated = route18(node);
+	const left_seated = route15(node);
+	const rights_seated = route16(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.let.chain',
@@ -18910,8 +18891,8 @@ const clause_macro_rule$181 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'clause.macro.rule', carried);
-	const left_seated = route19(node);
-	const right_seated = route20(node);
+	const left_seated = route17(node);
+	const right_seated = route18(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.macro.rule',
@@ -19099,9 +19080,9 @@ const declaration_constant$205 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant',
@@ -19150,9 +19131,9 @@ const declaration_constant_private$205 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.private', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.private',
@@ -19173,9 +19154,9 @@ const declaration_constant_public$205 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.public',
@@ -19216,9 +19197,9 @@ const declaration_constant_public_internal$205 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public.internal', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.public.internal',
@@ -19259,9 +19240,9 @@ const declaration_constant_public_parent$205 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public.parent', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.public.parent',
@@ -19282,10 +19263,10 @@ const declaration_constant_public_restricted$205 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.constant.public.restricted', carried);
-	const name_seated = route21(node);
-	const type_seated = route22(node);
-	const value_seated = route23(node);
-	const path_seated = route24(node);
+	const name_seated = route19(node);
+	const type_seated = route20(node);
+	const value_seated = route21(node);
+	const path_seated = route22(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.constant.public.restricted',
@@ -19307,11 +19288,11 @@ const declaration_extension$212 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.extension', carried);
-	const typeParameters_seated = route25(node);
-	const type_seated = route26(node);
-	const members_seated = route27(node);
-	const implements_seated = route28(node);
-	const bounds_seated = route29(node);
+	const typeParameters_seated = route23(node);
+	const type_seated = route24(node);
+	const members_seated = route25(node);
+	const implements_seated = route26(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const node_trait = node.trait();
@@ -19428,14 +19409,14 @@ const declaration_function$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -19447,14 +19428,14 @@ const declaration_function$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -19650,14 +19631,14 @@ const declaration_function_private$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -19669,14 +19650,14 @@ const declaration_function_private$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -19845,14 +19826,14 @@ const declaration_function_public$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -19864,14 +19845,14 @@ const declaration_function_public$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -20060,14 +20041,14 @@ const declaration_function_public_internal$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -20079,14 +20060,14 @@ const declaration_function_public_internal$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -20275,14 +20256,14 @@ const declaration_function_public_parent$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -20294,14 +20275,14 @@ const declaration_function_public_parent$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -20492,15 +20473,15 @@ const declaration_function_public_restricted$208 = (
 	const statements_value = statements_c0 !== undefined ? statements_c0 : undefined;
 	const trailingExpression_value = trailingExpression_c0 !== undefined ? trailingExpression_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat39, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat40, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat37, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat38, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat41, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat39, false, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat42, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat40, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -20512,14 +20493,14 @@ const declaration_function_public_restricted$208 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -20684,14 +20665,14 @@ const declaration_function_signature$209 = (
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -20703,8 +20684,8 @@ const declaration_function_signature$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -20884,14 +20865,14 @@ const declaration_function_signature_private$209 = (
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -20903,8 +20884,8 @@ const declaration_function_signature_private$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -21057,14 +21038,14 @@ const declaration_function_signature_public$209 = (
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -21076,8 +21057,8 @@ const declaration_function_signature_public$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -21251,14 +21232,14 @@ const declaration_function_signature_public_internal$209 = (
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -21270,8 +21251,8 @@ const declaration_function_signature_public_internal$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -21445,14 +21426,14 @@ const declaration_function_signature_public_parent$209 = (
 	const returnType_value = returnType_c0 !== undefined ? returnType_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -21464,8 +21445,8 @@ const declaration_function_signature_public_parent$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -21641,15 +21622,15 @@ const declaration_function_signature_public_restricted$209 = (
 	const path_value = path_c0 !== undefined ? path_c0 : undefined;
 	const receiver_value = receiver_c0 !== undefined ? receiver_c0 : undefined;
 	const bounds_value = bounds_c0 !== undefined ? bounds_c0 : undefined;
-	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat47, false, false, false);
-	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat48, false, false, false);
+	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat45, false, false, false);
+	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat46, false, false, false);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat47, true, true, false);
 	const returnType_seated =
-		returnType_value === undefined ? undefined : slotValue(returnType_value, seat50, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		returnType_value === undefined ? undefined : slotValue(returnType_value, seat48, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -21661,8 +21642,8 @@ const declaration_function_signature_public_restricted$209 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -21748,8 +21729,8 @@ const declaration_import_package$204 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.package', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package',
@@ -21797,8 +21778,8 @@ const declaration_import_package_private$204 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.package.private', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package.private',
@@ -21818,8 +21799,8 @@ const declaration_import_package_public$204 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.package.public', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package.public',
@@ -21860,8 +21841,8 @@ const declaration_import_package_public_internal$204 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.import.package.public.internal', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package.public.internal',
@@ -21902,8 +21883,8 @@ const declaration_import_package_public_parent$204 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.import.package.public.parent', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package.public.parent',
@@ -21924,15 +21905,36 @@ const declaration_import_package_public_restricted$204 = (
 	const own = nodeText(node);
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.import.package.public.restricted', carried);
-	const module_seated = route30(node);
-	const name_seated = route31(node);
-	const path_seated = route32(node);
+	const module_seated = route28(node);
+	const name_seated = route29(node);
+	const path_seated = route30(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.import.package.public.restricted',
 		...(module_seated === undefined ? {} : { module: read(module_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(path_seated === undefined ? {} : { path: read(path_seated, carried, 1) })
+	};
+	if (erredHere) return kept(node, { reason: 'error' }, carried);
+	return structure0;
+};
+const declaration_import_specifier$227 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.import.specifier', carried);
+	const path_seated = route31(node);
+	const name_seated = route32(node);
+	const erredHere = takeErred();
+	const structure0 = {
+		$path: 'declaration.import.specifier',
+		...(path_seated === undefined ? {} : { path: read(path_seated, carried, 1) }),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
 	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
@@ -23170,7 +23172,7 @@ const declaration_member_method$493 = (
 	const parameters_seated = route55(node);
 	const statements_seated = route56(node);
 	const trailingExpression_seated = route57(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
@@ -23344,9 +23346,9 @@ const declaration_member_method_private$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -23358,12 +23360,12 @@ const declaration_member_method_private$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -23539,9 +23541,9 @@ const declaration_member_method_public$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -23553,12 +23555,12 @@ const declaration_member_method_public$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -23755,9 +23757,9 @@ const declaration_member_method_public_internal$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -23769,12 +23771,12 @@ const declaration_member_method_public_internal$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -23970,9 +23972,9 @@ const declaration_member_method_public_parent$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -23984,12 +23986,12 @@ const declaration_member_method_public_parent$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -24188,10 +24190,10 @@ const declaration_member_method_public_restricted$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -24203,12 +24205,12 @@ const declaration_member_method_public_restricted$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -24379,8 +24381,8 @@ const declaration_member_method_signature$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -24392,8 +24394,8 @@ const declaration_member_method_signature$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -24580,8 +24582,8 @@ const declaration_member_method_signature_private$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -24593,8 +24595,8 @@ const declaration_member_method_signature_private$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -24754,8 +24756,8 @@ const declaration_member_method_signature_public$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -24767,8 +24769,8 @@ const declaration_member_method_signature_public$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -24948,8 +24950,8 @@ const declaration_member_method_signature_public_internal$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -24961,8 +24963,8 @@ const declaration_member_method_signature_public_internal$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -25142,8 +25144,8 @@ const declaration_member_method_signature_public_parent$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -25155,8 +25157,8 @@ const declaration_member_method_signature_public_parent$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -25338,9 +25340,9 @@ const declaration_member_method_signature_public_restricted$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -25352,8 +25354,8 @@ const declaration_member_method_signature_public_restricted$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -25518,8 +25520,8 @@ const declaration_member_method_signature_static$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -25531,8 +25533,8 @@ const declaration_member_method_signature_static$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -25719,8 +25721,8 @@ const declaration_member_method_signature_static_private$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -25732,8 +25734,8 @@ const declaration_member_method_signature_static_private$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -25893,8 +25895,8 @@ const declaration_member_method_signature_static_public$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -25906,8 +25908,8 @@ const declaration_member_method_signature_static_public$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -26087,8 +26089,8 @@ const declaration_member_method_signature_static_public_internal$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -26100,8 +26102,8 @@ const declaration_member_method_signature_static_public_internal$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -26281,8 +26283,8 @@ const declaration_member_method_signature_static_public_parent$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -26294,8 +26296,8 @@ const declaration_member_method_signature_static_public_parent$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -26477,9 +26479,9 @@ const declaration_member_method_signature_static_public_restricted$495 = (
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat73, true, true, false);
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat74, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -26491,8 +26493,8 @@ const declaration_member_method_signature_static_public_restricted$495 = (
 						? parameters_s0
 						: undefined;
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -26666,9 +26668,9 @@ const declaration_member_method_static$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -26680,12 +26682,12 @@ const declaration_member_method_static$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -26889,9 +26891,9 @@ const declaration_member_method_static_private$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -26903,12 +26905,12 @@ const declaration_member_method_static_private$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -27084,9 +27086,9 @@ const declaration_member_method_static_public$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -27098,12 +27100,12 @@ const declaration_member_method_static_public$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -27300,9 +27302,9 @@ const declaration_member_method_static_public_internal$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -27314,12 +27316,12 @@ const declaration_member_method_static_public_internal$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -27516,9 +27518,9 @@ const declaration_member_method_static_public_parent$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -27530,12 +27532,12 @@ const declaration_member_method_static_public_parent$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -27734,10 +27736,10 @@ const declaration_member_method_static_public_restricted$493 = (
 	const returnType_seated =
 		returnType_value === undefined ? undefined : slotValue(returnType_value, seat70, false, false, false);
 	const receiver_seated =
-		receiver_value === undefined ? undefined : slotValue(receiver_value, seat44, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat43, true, true, true);
-	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat43, true, true, true);
+		receiver_value === undefined ? undefined : slotValue(receiver_value, seat42, false, false, false);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const parameters_s0 = parameters_c0 === undefined ? undefined : slotValue(parameters_c0, seat41, true, true, true);
+	const parameters_s1 = parameters_c1 === undefined ? undefined : slotValue(parameters_c1, seat41, true, true, true);
 	const parameters_seated =
 		parameters_c0 !== undefined && parameters_f0 && receiver_has0
 			? parameters_s0
@@ -27749,12 +27751,12 @@ const declaration_member_method_static_public_restricted$493 = (
 						? parameters_s0
 						: undefined;
 	const statements_seated =
-		statements_value === undefined ? undefined : slotValue(statements_value, seat45, true, true, true);
+		statements_value === undefined ? undefined : slotValue(statements_value, seat43, true, true, true);
 	const trailingExpression_seated =
 		trailingExpression_value === undefined
 			? undefined
-			: slotValue(trailingExpression_value, seat46, false, false, false);
-	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat38, true, true, true);
+			: slotValue(trailingExpression_value, seat44, false, false, false);
+	const bounds_seated = bounds_value === undefined ? undefined : slotValue(bounds_value, seat36, true, true, true);
 	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
@@ -28463,7 +28465,7 @@ const declaration_type_enum$198 = (
 	const name_seated = route72(node);
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum',
@@ -28516,7 +28518,7 @@ const declaration_type_enum_private$198 = (
 	const name_seated = route72(node);
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum.private',
@@ -28541,7 +28543,7 @@ const declaration_type_enum_public$198 = (
 	const name_seated = route72(node);
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum.public',
@@ -28586,7 +28588,7 @@ const declaration_type_enum_public_internal$198 = (
 	const name_seated = route72(node);
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum.public.internal',
@@ -28631,7 +28633,7 @@ const declaration_type_enum_public_parent$198 = (
 	const name_seated = route72(node);
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum.public.parent',
@@ -28657,7 +28659,7 @@ const declaration_type_enum_public_restricted$198 = (
 	const typeParameters_seated = route73(node);
 	const members_seated = route74(node);
 	const path_seated = route75(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.enum.public.restricted',
@@ -28684,7 +28686,7 @@ const declaration_type_interface_trait$213 = (
 	const typeParameters_seated = route77(node);
 	const extends_seated = route78(node);
 	const members_seated = route79(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28749,7 +28751,7 @@ const declaration_type_interface_trait_private$213 = (
 	const typeParameters_seated = route77(node);
 	const extends_seated = route80(node);
 	const members_seated = route79(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28783,7 +28785,7 @@ const declaration_type_interface_trait_public$213 = (
 	const typeParameters_seated = route77(node);
 	const extends_seated = route80(node);
 	const members_seated = route79(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28838,7 +28840,7 @@ const declaration_type_interface_trait_public_internal$213 = (
 	const typeParameters_seated = route77(node);
 	const extends_seated = route80(node);
 	const members_seated = route79(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28893,7 +28895,7 @@ const declaration_type_interface_trait_public_parent$213 = (
 	const typeParameters_seated = route77(node);
 	const extends_seated = route80(node);
 	const members_seated = route79(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28929,7 +28931,7 @@ const declaration_type_interface_trait_public_restricted$213 = (
 	const extends_seated = route80(node);
 	const members_seated = route79(node);
 	const path_seated = route81(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 113).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -28992,7 +28994,7 @@ const declaration_type_struct$425 = (
 	const name_seated = route84(node);
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct',
@@ -29025,7 +29027,7 @@ const declaration_type_struct$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct',
@@ -29078,7 +29080,7 @@ const declaration_type_struct_private$425 = (
 	const name_seated = route84(node);
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.private',
@@ -29103,7 +29105,7 @@ const declaration_type_struct_public$425 = (
 	const name_seated = route84(node);
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.public',
@@ -29148,7 +29150,7 @@ const declaration_type_struct_public_internal$425 = (
 	const name_seated = route84(node);
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.public.internal',
@@ -29193,7 +29195,7 @@ const declaration_type_struct_public_parent$425 = (
 	const name_seated = route84(node);
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.public.parent',
@@ -29220,7 +29222,7 @@ const declaration_type_struct_public_restricted$425 = (
 	const typeParameters_seated = route85(node);
 	const fields_seated = route86(node);
 	const path_seated = route90(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.public.restricted',
@@ -29246,7 +29248,7 @@ const declaration_type_struct_tuple$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple',
@@ -29299,7 +29301,7 @@ const declaration_type_struct_tuple_private$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple.private',
@@ -29324,7 +29326,7 @@ const declaration_type_struct_tuple_public$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple.public',
@@ -29370,7 +29372,7 @@ const declaration_type_struct_tuple_public_internal$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple.public.internal',
@@ -29416,7 +29418,7 @@ const declaration_type_struct_tuple_public_parent$426 = (
 	const name_seated = route87(node);
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple.public.parent',
@@ -29443,7 +29445,7 @@ const declaration_type_struct_tuple_public_restricted$426 = (
 	const typeParameters_seated = route88(node);
 	const fields_seated = route89(node);
 	const path_seated = route91(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.struct.tuple.public.restricted',
@@ -29703,8 +29705,8 @@ const declaration_type_type_alias$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -29827,7 +29829,7 @@ const declaration_type_type_alias_associated$214 = (
 	const name_seated = name_value === undefined ? undefined : slotValue(name_value, seat105, false, false, false);
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat106, true, true, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
 	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat107, true, true, false);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
@@ -29958,8 +29960,8 @@ const declaration_type_type_alias_private$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -30076,8 +30078,8 @@ const declaration_type_type_alias_public$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -30215,8 +30217,8 @@ const declaration_type_type_alias_public_internal$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -30354,8 +30356,8 @@ const declaration_type_type_alias_public_parent$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -30495,9 +30497,9 @@ const declaration_type_type_alias_public_restricted$207 = (
 	const typeParameters_seated =
 		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat103, true, true, false);
 	const value_seated = value_value === undefined ? undefined : slotValue(value_value, seat104, false, false, false);
-	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat32, false, false, false);
-	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat38, true, true, true);
-	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat38, true, true, true);
+	const path_seated = path_value === undefined ? undefined : slotValue(path_value, seat30, false, false, false);
+	const bounds_s0 = bounds_c0 === undefined ? undefined : slotValue(bounds_c0, seat36, true, true, true);
+	const bounds_s1 = bounds_c1 === undefined ? undefined : slotValue(bounds_c1, seat36, true, true, true);
 	const bounds_seated =
 		bounds_c0 !== undefined && bounds_f0
 			? bounds_s0
@@ -30584,7 +30586,7 @@ const declaration_type_union$197 = (
 	const name_seated = route93(node);
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union',
@@ -30637,7 +30639,7 @@ const declaration_type_union_private$197 = (
 	const name_seated = route93(node);
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union.private',
@@ -30662,7 +30664,7 @@ const declaration_type_union_public$197 = (
 	const name_seated = route93(node);
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union.public',
@@ -30707,7 +30709,7 @@ const declaration_type_union_public_internal$197 = (
 	const name_seated = route93(node);
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union.public.internal',
@@ -30752,7 +30754,7 @@ const declaration_type_union_public_parent$197 = (
 	const name_seated = route93(node);
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union.public.parent',
@@ -30779,7 +30781,7 @@ const declaration_type_union_public_restricted$197 = (
 	const typeParameters_seated = route94(node);
 	const fields_seated = route95(node);
 	const path_seated = route96(node);
-	const bounds_seated = route29(node);
+	const bounds_seated = route27(node);
 	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.union.public.restricted',
@@ -39306,8 +39308,8 @@ const read227 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf227(node)) {
-		case 'clause.import.alias':
-			return clause_import_alias$227(node, held, placed, carried, mode, extra);
+		case 'declaration.import.specifier':
+			return declaration_import_specifier$227(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}

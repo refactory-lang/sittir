@@ -7587,10 +7587,10 @@
       }
     },
     "import_clause": {
-      "vocab": "clause.import.names",
+      "vocab": "declaration.import.clause",
       "read": [
         {
-          "vocab": "clause.import.names",
+          "vocab": "declaration.import.clause",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7613,7 +7613,7 @@
           ]
         },
         {
-          "name": "default",
+          "name": "name",
           "route": "nested",
           "via": [
             {
@@ -7696,10 +7696,10 @@
       }
     },
     "import_specifier_as": {
-      "vocab": "clause.import.specifier",
+      "vocab": "declaration.import.specifier",
       "read": [
         {
-          "vocab": "clause.import.specifier",
+          "vocab": "declaration.import.specifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7708,6 +7708,17 @@
       ],
       "slots": [
         {
+          "name": "export",
+          "route": "slot",
+          "slot": "export",
+          "path": [
+            {
+              "owner": "import_specifier_as",
+              "slot": "export"
+            }
+          ]
+        },
+        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -7715,17 +7726,6 @@
             {
               "owner": "import_specifier_as",
               "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "alias",
-          "route": "slot",
-          "slot": "alias",
-          "path": [
-            {
-              "owner": "import_specifier_as",
-              "slot": "alias"
             }
           ]
         },
@@ -7745,10 +7745,10 @@
       ]
     },
     "import_specifier_name": {
-      "vocab": "clause.import.specifier",
+      "vocab": "declaration.import.specifier",
       "read": [
         {
-          "vocab": "clause.import.specifier",
+          "vocab": "declaration.import.specifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7803,7 +7803,7 @@
           "test": []
         },
         {
-          "vocab": "statement.import.alias",
+          "vocab": "declaration.import.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7839,6 +7839,30 @@
               "slot": "module_specifier"
             }
           ]
+        },
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "import_statement",
+              "slot": "attributes"
+            }
+          ]
+        },
+        {
+          "name": "typeOnly",
+          "route": "presence",
+          "via": [],
+          "token": "type",
+          "path": [
+            {
+              "owner": "import_statement",
+              "slot": "type_only"
+            }
+          ],
+          "modifier": true
         },
         {
           "name": "attributes",
@@ -7961,6 +7985,31 @@
             {
               "owner": "import_require_clause",
               "slot": "source"
+            }
+          ]
+        },
+        {
+          "name": "importClause",
+          "route": "nested",
+          "via": [
+            {
+              "field": "module_specifier",
+              "kind": "import_statement_clause_from",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_statement_clause_from",
+          "slot": "import_clause",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "import_statement",
+              "slot": "module_specifier"
+            },
+            {
+              "owner": "import_statement_clause_from",
+              "slot": "import_clause"
             }
           ]
         }
@@ -11442,10 +11491,10 @@
       }
     },
     "namespace_import": {
-      "vocab": "clause.import.namespace",
+      "vocab": "declaration.import.namespace",
       "read": [
         {
-          "vocab": "clause.import.namespace",
+          "vocab": "declaration.import.namespace",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -16375,9 +16424,9 @@
       },
       {
         "depth": 3,
-        "paths": 110,
+        "paths": 109,
         "kinds": 97,
-        "refinements": 64
+        "refinements": 63
       },
       {
         "depth": 4,

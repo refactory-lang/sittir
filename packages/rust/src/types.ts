@@ -4036,11 +4036,11 @@ export interface ExternCrateDeclaration {
 	readonly $type: TSKindId.ExternCrateDeclaration;
 	readonly _visibility_modifier?: VisibilityModifier;
 	readonly _module: Identifier | TSKindId.Self;
-	readonly _alias?: Identifier;
+	readonly _name?: Identifier;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
 		readonly _module: 'module';
-		readonly _alias: 'alias';
+		readonly _name: 'name';
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
@@ -4054,16 +4054,16 @@ export interface ExternCrateDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly module: _W2;
-		readonly alias: _W2;
+		readonly name: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['visibilityModifier'], true>;
 		readonly module: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['module']>;
-		readonly alias: SlotHint<T.Identifier, true>;
+		readonly name: SlotHint<T.Identifier, true>;
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
 	readonly module: () => Identifier | TSKindId.Self;
-	readonly alias: () => Identifier | undefined;
+	readonly name: () => Identifier | undefined;
 }
 
 export interface ConstItem {
@@ -5634,28 +5634,28 @@ export interface UseList {
 
 export interface UseAsClause {
 	readonly $type: TSKindId.UseAsClause;
-	readonly _name: TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
-	readonly _rename: Identifier;
+	readonly _path: TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly _name: Identifier;
 	readonly __slotNames__?: {
+		readonly _path: 'path';
 		readonly _name: 'name';
-		readonly _rename: 'rename';
 	};
 	readonly __inputHints__?: {
-		readonly name:
+		readonly path:
 			| KindEnum<'self' | 'super' | 'crate', TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | TSKindId.Self>
 			| Identifier
 			| ScopedIdentifier;
 	};
 	readonly __refusedWords__?: {
+		readonly path: _W2;
 		readonly name: _W2;
-		readonly rename: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.UseAsClause.Config>['name']>;
-		readonly rename: SlotHint<T.Identifier>;
+		readonly path: SlotHint<NonNullable<T.UseAsClause.Config>['path']>;
+		readonly name: SlotHint<T.Identifier>;
 	};
-	readonly name: () => TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
-	readonly rename: () => Identifier;
+	readonly path: () => TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | Identifier | ScopedIdentifier;
+	readonly name: () => Identifier;
 }
 
 export interface UseWildcard {

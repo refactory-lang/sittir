@@ -21,7 +21,7 @@ export const classAttributes: V.BuildInput<TypeScriptMap, 'declaration.type.clas
 // @ts-expect-error a decorator reads as an attribute, so no path names the decorator
 export const decoratorPath: V.Read<TypeScriptMap, 'attribute.decorator'> = { $path: 'attribute.decorator' };
 // @ts-expect-error an import clause holds its specifiers as its names, never as content
-export const clauseContent: V.BuildInput<TypeScriptMap, 'clause.import.names'>['content'] = [];
+export const clauseContent: V.BuildInput<TypeScriptMap, 'declaration.import.clause'>['content'] = [];
 // @ts-expect-error an ambient declaration holds its declaration as its body, never as content
 export const ambientContent: V.BuildInput<TypeScriptMap, 'declaration.ambient'>['content'] = 'x';
 export const comment: V.BuildInput<TypeScriptMap, 'comment.line'> = { $path: 'comment.line', $value: ' x' };

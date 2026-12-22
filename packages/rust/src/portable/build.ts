@@ -99,9 +99,6 @@ const unnumbered = (owner: string, scalar: string): never => {
 type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
 };
-type clause_import_alias$Slots = {
-	readonly name: clause_import_alias$227_name$Item;
-};
 type clause_import_list$Slots = {
 	readonly items: clause_import_list$226_items$item$Item;
 };
@@ -120,6 +117,9 @@ type clause_let_chain$Slots = {
 type declaration_constant$Slots = {
 	readonly type: declaration_constant$205_type$Item;
 	readonly value: declaration_constant$205_value$Item;
+};
+type declaration_import_specifier$Slots = {
+	readonly path: declaration_import_specifier$227_path$Item;
 };
 type declaration_member_enum_member$Slots = {
 	readonly value: declaration_member_enum_member$200_value$Item;
@@ -754,82 +754,11 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 			return unbuilt('clause.bounds.use.bounds', value);
 	}
 };
-type clause_import_alias$227_name$Item =
-	| 'crate'
-	| 'self'
-	| 'super'
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
-	| RustMap['narrowings']['clause.import.alias']['name']['identifier.qualified'];
-const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 130;
-			case 'self':
-				return 494;
-			case 'super':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 260, 494])) return value;
-		return unseated('clause.import.alias.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			if (value.$value === 'super') return identifier$129(value);
-			if (value.$value === 'crate') return identifier$130(value);
-			if (value.$value === 'self') return identifier$494(value);
-			return identifier$1(value);
-		case undefined:
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		default:
-			return unbuilt('clause.import.alias.name', value);
-	}
-};
-type clause_import_alias$227_rename$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const clause_import_alias$227_rename = (value: clause_import_alias$227_rename$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.alias.rename', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('clause.import.alias.rename', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('clause.import.alias.rename', value);
-	}
-};
 type clause_import_list$226_items$item$Item =
 	| 'crate'
 	| 'self'
 	| 'super'
 	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'clause.import.alias'>, clause_import_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.import.alias', 'alias'>, clause_import_alias$Slots>
-	| RustMap['nodes']['clause.import.alias']
 	| ArmInput<BuildInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
 	| RustMap['nodes']['clause.import.list']
@@ -839,6 +768,9 @@ type clause_import_list$226_items$item$Item =
 	| BuildInput<RustMap, 'clause.import.wildcard'>
 	| TailInput<RustMap, 'clause.import.wildcard', 'wildcard'>
 	| RustMap['nodes']['clause.import.wildcard']
+	| ArmInput<BuildInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+	| RustMap['nodes']['declaration.import.specifier']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
@@ -866,9 +798,6 @@ const clause_import_list$226_items$item = (value: clause_import_list$Slots['item
 		return unseated('clause.import.list.items', value);
 	}
 	switch (value.$path) {
-		case 'alias':
-		case 'clause.import.alias':
-			return clause_import_alias$227(value);
 		case 'list':
 		case 'clause.import.list':
 			return clause_import_list$226(value);
@@ -878,6 +807,9 @@ const clause_import_list$226_items$item = (value: clause_import_list$Slots['item
 		case 'wildcard':
 		case 'clause.import.wildcard':
 			return unbuilt('clause.import.list.items', value);
+		case 'specifier':
+		case 'declaration.import.specifier':
+			return declaration_import_specifier$227(value);
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
@@ -4454,6 +4386,74 @@ const declaration_import_package$204_name = (value: declaration_import_package$2
 			return identifier$1(value);
 		default:
 			return unbuilt('declaration.import.package.name', value);
+	}
+};
+type declaration_import_specifier$227_name$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const declaration_import_specifier$227_name = (value: declaration_import_specifier$227_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.import.specifier.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.specifier.name', value);
+	}
+};
+type declaration_import_specifier$227_path$Item =
+	| 'crate'
+	| 'self'
+	| 'super'
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
+	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
+	| RustMap['narrowings']['declaration.import.specifier']['path']['identifier.qualified'];
+const declaration_import_specifier$227_path = (value: declaration_import_specifier$Slots['path']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 130;
+			case 'self':
+				return 494;
+			case 'super':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.specifier.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 129, 130, 260, 494])) return value;
+		return unseated('declaration.import.specifier.path', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return identifier$129(value);
+			if (value.$value === 'crate') return identifier$130(value);
+			if (value.$value === 'self') return identifier$494(value);
+			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		default:
+			return unbuilt('declaration.import.specifier.path', value);
 	}
 };
 type declaration_macro$419_name$Item =
@@ -112806,9 +112806,6 @@ type statement_import$223_argument$Item =
 	| 'self'
 	| 'super'
 	| Text<RustMap, 'identifier'>
-	| ArmInput<BuildInput<RustMap, 'clause.import.alias'>, clause_import_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.import.alias', 'alias'>, clause_import_alias$Slots>
-	| RustMap['nodes']['clause.import.alias']
 	| ArmInput<BuildInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
 	| RustMap['nodes']['clause.import.list']
@@ -112818,6 +112815,9 @@ type statement_import$223_argument$Item =
 	| BuildInput<RustMap, 'clause.import.wildcard'>
 	| TailInput<RustMap, 'clause.import.wildcard', 'wildcard'>
 	| RustMap['nodes']['clause.import.wildcard']
+	| ArmInput<BuildInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+	| RustMap['nodes']['declaration.import.specifier']
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
@@ -112845,9 +112845,6 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 		return unseated('statement.import.argument', value);
 	}
 	switch (value.$path) {
-		case 'alias':
-		case 'clause.import.alias':
-			return clause_import_alias$227(value);
 		case 'list':
 		case 'clause.import.list':
 			return clause_import_list$226(value);
@@ -112857,6 +112854,9 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 		case 'wildcard':
 		case 'clause.import.wildcard':
 			return unbuilt('statement.import.argument', value);
+		case 'specifier':
+		case 'declaration.import.specifier':
+			return declaration_import_specifier$227(value);
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
@@ -124347,16 +124347,6 @@ const clause_bounds_use$246 = (
 				)
 	);
 };
-const clause_import_alias$227 = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.alias', 'alias'>, clause_import_alias$Slots>
-): ReturnType<typeof b.useAsClause> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'rename']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.alias', unroutedSlot);
-	return b.useAsClause({
-		name: clause_import_alias$227_name(input.name),
-		rename: clause_import_alias$227_rename(input.rename)
-	});
-};
 const clause_import_list$226 = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
 ): ReturnType<typeof b.useList> => {
@@ -124432,7 +124422,20 @@ const declaration_import_package$204 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.import.package', unroutedSlot);
 	return b.externCrateDeclaration({
 		module: declaration_import_package$204_module(input.module),
-		alias: input.name === undefined ? undefined : declaration_import_package$204_name(input.name)
+		name: input.name === undefined ? undefined : declaration_import_package$204_name(input.name)
+	});
+};
+const declaration_import_specifier$227 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+): ReturnType<typeof b.useAsClause> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'path']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.specifier', unroutedSlot);
+	return b.useAsClause({
+		path:
+			input.path === undefined
+				? missing('declaration.import.specifier.path')
+				: declaration_import_specifier$227_path(input.path),
+		name: declaration_import_specifier$227_name(input.name)
 	});
 };
 const declaration_macro$419 = (
@@ -127230,9 +127233,6 @@ const clause_bounds_removed = (
 const clause_bounds_use = (input: PathInput<RustMap, 'clause.bounds.use'>) => {
 	return clause_bounds_use$246(input);
 };
-const clause_import_alias = (input: ArmInput<PathInput<RustMap, 'clause.import.alias'>, clause_import_alias$Slots>) => {
-	return clause_import_alias$227(input);
-};
 const clause_import_list = (input: ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>) => {
 	return clause_import_list$226(input);
 };
@@ -127260,6 +127260,11 @@ const declaration_constant = (
 };
 const declaration_import_package = (input: PathInput<RustMap, 'declaration.import.package'>) => {
 	return declaration_import_package$204(input);
+};
+const declaration_import_specifier = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
+) => {
+	return declaration_import_specifier$227(input);
 };
 const declaration_macro = (input: PathInput<RustMap, 'declaration.macro'>) => {
 	if (
@@ -128690,17 +128695,14 @@ const type_qualified = (input: ArmInput<PathInput<RustMap, 'type.qualified'>, ty
 export const portableBuild = {
 	clause: {
 		bounds: { removed: clause_bounds_removed, use: clause_bounds_use },
-		import: {
-			alias: clause_import_alias,
-			list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped })
-		},
+		import: { list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped }) },
 		let: Object.assign(clause_let, { chain: clause_let_chain }),
 		macro: { rule: clause_macro_rule }
 	},
 	comment: { block: comment_block },
 	declaration: {
 		constant: declaration_constant,
-		import: { package: declaration_import_package },
+		import: { package: declaration_import_package, specifier: declaration_import_specifier },
 		macro: Object.assign(declaration_macro, {
 			brace: declaration_macro_brace,
 			bracket: declaration_macro_bracket,

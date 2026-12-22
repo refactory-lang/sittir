@@ -3,7 +3,7 @@ import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Import {
-		export interface Package<G extends GrammarMap, K extends Under<'declaration.import.package'> = 'declaration.import.package'> extends SubKindOf<V.Declaration<G, K>> {
+		export interface Package<G extends GrammarMap, K extends Under<'declaration.import.package'> = 'declaration.import.package'> extends SubKindOf<V.Declaration.Import<G, K>> {
 			// claimed by r
 			readonly $path: K;
 			readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;

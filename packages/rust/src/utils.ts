@@ -180,7 +180,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	204: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
 		['module', 1, undefined, '_module'],
-		['alias', 2, undefined, '_alias']
+		['name', 2, undefined, '_name']
 	],
 	205: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
@@ -293,8 +293,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	226: [['useClauses', 0, undefined, '_use_clauses']],
 	227: [
-		['name', 0, undefined, '_name'],
-		['rename', 1, undefined, '_rename']
+		['path', 0, undefined, '_path'],
+		['name', 1, undefined, '_name']
 	],
 	228: [['useWildcardGroup', 0, undefined, '_use_wildcard_group']],
 	229: [['elements', 0, undefined, '_elements']],
@@ -1210,17 +1210,17 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_visibility_modifier', 'ExternCrateDeclaration.visibilityModifier'],
 			['_module', 'ExternCrateDeclaration.module'],
-			['_alias', 'ExternCrateDeclaration.alias']
+			['_name', 'ExternCrateDeclaration.name']
 		],
 		nodeOnly: [
 			['_visibility_modifier', 'ExternCrateDeclaration.visibilityModifier', 'a built VisibilityModifier', [234]],
 			['_module', 'ExternCrateDeclaration.module', 'buildIdentifier(\u2026)', [1, 128]],
-			['_alias', 'ExternCrateDeclaration.alias', 'buildIdentifier(\u2026)', [1]]
+			['_name', 'ExternCrateDeclaration.name', 'buildIdentifier(\u2026)', [1]]
 		],
 		hoisted: [
 			['visibilityModifier', 'ExternCrateDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 384]]
 		],
-		config: ['visibilityModifier', 'module', 'alias']
+		config: ['visibilityModifier', 'module', 'name']
 	},
 	205: {
 		kind: 'const_item',
@@ -1689,19 +1689,19 @@ export const structure: StructureTable = Object.freeze({
 	227: {
 		kind: 'use_as_clause',
 		required: [
-			['_name', 'name'],
-			['_rename', 'rename']
+			['_path', 'path'],
+			['_name', 'name']
 		],
 		single: [
-			['_name', 'UseAsClause.name'],
-			['_rename', 'UseAsClause.rename']
+			['_path', 'UseAsClause.path'],
+			['_name', 'UseAsClause.name']
 		],
 		nodeOnly: [
-			['_name', 'UseAsClause.name', 'buildIdentifier(\u2026)', [1, 129, 130, 260, 494]],
-			['_rename', 'UseAsClause.rename', 'buildIdentifier(\u2026)', [1]]
+			['_path', 'UseAsClause.path', 'buildIdentifier(\u2026)', [1, 129, 130, 260, 494]],
+			['_name', 'UseAsClause.name', 'buildIdentifier(\u2026)', [1]]
 		],
-		folds: [['_name', 'use_as_clause.name', 260, ['scoped_identifier']]],
-		config: ['name', 'rename']
+		folds: [['_path', 'use_as_clause.path', 260, ['scoped_identifier']]],
+		config: ['path', 'name']
 	},
 	228: {
 		kind: 'use_wildcard',

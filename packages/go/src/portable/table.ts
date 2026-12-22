@@ -6537,115 +6537,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.import': {
-			root: true,
-			arms: [
-				{
-					kind: 135,
-					builder: 'importSpec',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'name'],
-									kinds: [6],
-									tokens: {
-										_: 6
-									}
-								}
-							]
-						},
-						{
-							name: 'path',
-							steps: [
-								{
-									key: 'path'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'path'],
-									kinds: [226, 227]
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['path']
-						}
-					]
-				}
-			]
-		},
-		'clause.import.alias': {
-			root: true,
-			arms: [
-				{
-					kind: 135,
-					builder: 'importSpec',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [135, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'path',
-							steps: [
-								{
-									key: 'path'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'path'],
-									kinds: [226, 227]
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'path']
-						}
-					]
-				}
-			]
-		},
 		'clause.import.wildcard': {
 			root: true,
 			arms: [
@@ -6654,17 +6545,17 @@ export const build: PortableBuildTable = {
 					builder: 'importSpec',
 					slots: [
 						{
-							name: 'path',
+							name: 'module',
 							steps: [
 								{
-									key: 'path'
+									key: 'module'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [135, 'path'],
+									at: [135, 'module'],
 									kinds: [226, 227]
 								}
 							]
@@ -6685,7 +6576,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['path']
+							required: ['module']
 						}
 					]
 				}
@@ -22904,6 +22795,67 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['name', 'parameters']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.namespace': {
+			root: true,
+			arms: [
+				{
+					kind: 135,
+					builder: 'importSpec',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [135, 'name'],
+									kinds: [1, 6],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										_: 6
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [135, 'module'],
+									kinds: [226, 227]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
 						}
 					]
 				}
@@ -123741,7 +123693,6 @@ export const build: PortableBuildTable = {
 		'GoTypes',
 		'GotoStatements',
 		'IfAlternative',
-		'ImportAliases',
 		'ImportTrees',
 		'Interfaces',
 		'JavaScriptExpressions',
@@ -123759,6 +123710,7 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultilineStrings',
 		'MultiwayBranch',
+		'NamespaceImports',
 		'PackageClauses',
 		'ParametricPolymorphism',
 		'RawStrings',

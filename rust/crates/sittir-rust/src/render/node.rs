@@ -19132,7 +19132,7 @@ fn prepare_ordered_field_declaration_list<N: OrderedFieldDeclarationListPrepare 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::EXTERN_CRATE_DECLARATION, layout = [kind::EXTERN_KEYWORD, kind::CRATE, kind::AS_KEYWORD, kind::SEMI], words = 5, order = [visibility_modifier, module, alias], edges = ([slot(visibility_modifier), token(kind::EXTERN_KEYWORD)], [token(kind::SEMI)]), fields = ExternCrateDeclarationFields, prepare = ExternCrateDeclarationPrepare, view = ExternCrateDeclarationNodeRecord, prepare_fn = prepare_extern_crate_declaration)]
+#[node(kind = kind::EXTERN_CRATE_DECLARATION, layout = [kind::EXTERN_KEYWORD, kind::CRATE, kind::AS_KEYWORD, kind::SEMI], words = 5, order = [visibility_modifier, module, name], edges = ([slot(visibility_modifier), token(kind::EXTERN_KEYWORD)], [token(kind::SEMI)]), fields = ExternCrateDeclarationFields, prepare = ExternCrateDeclarationPrepare, view = ExternCrateDeclarationNodeRecord, prepare_fn = prepare_extern_crate_declaration)]
 pub struct ExternCrateDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19145,9 +19145,9 @@ pub struct ExternCrateDeclarationNode {
     #[wire(key = "_module")]
     #[slot(field = field::MODULE, word = 3)]
     pub module: ::sittir_core::SlotValue<ExternCrateDeclarationModuleNodeSlot>,
-    #[wire(key = "_alias")]
-    #[slot(field = field::ALIAS, word = 4)]
-    pub alias: Option<::sittir_core::SlotValue<IdentifierNode>>,
+    #[wire(key = "_name")]
+    #[slot(field = field::NAME, word = 4)]
+    pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
 impl ::sittir_core::view::KindOf for ExternCrateDeclarationNode {
@@ -19210,7 +19210,7 @@ fn prepare_extern_crate_declaration<N: ExternCrateDeclarationPrepare + ?Sized>(n
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(204), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.visibility_modifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.module, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.alias, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     Ok(())
 }
 
@@ -20954,19 +20954,19 @@ fn prepare_use_list<N: UseListPrepare + ?Sized>(node: &mut N, overlay: &mut N::O
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::USE_AS_CLAUSE, layout = [kind::AS_KEYWORD], words = 4, order = [name, rename], edges = ([slot(name)], [slot(rename)]), fields = UseAsClauseFields, prepare = UseAsClausePrepare, view = UseAsClauseNodeRecord, prepare_fn = prepare_use_as_clause)]
+#[node(kind = kind::USE_AS_CLAUSE, layout = [kind::AS_KEYWORD], words = 4, order = [path, name], edges = ([slot(path)], [slot(name)]), fields = UseAsClauseFields, prepare = UseAsClausePrepare, view = UseAsClauseNodeRecord, prepare_fn = prepare_use_as_clause)]
 pub struct UseAsClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2)]
+    pub path: ::sittir_core::SlotValue<AttributePathNodeSlot>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
-    pub name: ::sittir_core::SlotValue<AttributePathNodeSlot>,
-    #[wire(key = "_rename")]
-    #[slot(field = field::RENAME, word = 3)]
-    pub rename: ::sittir_core::SlotValue<IdentifierNode>,
+    #[slot(field = field::NAME, word = 3)]
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
 impl ::sittir_core::view::KindOf for UseAsClauseNode {
@@ -21027,8 +21027,8 @@ fn prepare_use_as_clause<N: UseAsClausePrepare + ?Sized>(node: &mut N, overlay: 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(227), (None, None), ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.rename, overlay, ctx)?;
     Ok(())
 }
 
@@ -45868,8 +45868,8 @@ fn render_ordered_field_declaration_list<N: OrderedFieldDeclarationListFields + 
 }
 
 fn render_extern_crate_declaration<N: ExternCrateDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let alias = View::new(node.alias(), "{}");
     let module = node.module();
+    let name = View::new(node.name(), "{}");
     let visibility_modifier = View::new(node.visibility_modifier(), "{}");
     w.edge(::sittir_core::types::KindId(204), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_visibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| visibility_modifier.render(w))?;
@@ -45880,11 +45880,11 @@ fn render_extern_crate_declaration<N: ExternCrateDeclarationFields + ?Sized>(nod
     w.text("crate")?;
     w.site_at(options::SITE_EXTERN_CRATE_DECLARATION_CRATE_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_module", ::sittir_core::types::ItemIndex(0), w, |w| module.render(w))?;
-    if alias.is_present() {
+    if name.is_present() {
         w.site_at(options::SITE_EXTERN_CRATE_DECLARATION_AS_KEYWORD_BEFORE);
         w.text("as")?;
         w.site_at(options::SITE_EXTERN_CRATE_DECLARATION_AS_KEYWORD_AFTER);
-        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alias", ::sittir_core::types::ItemIndex(0), w, |w| alias.render(w))?;
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     }
     w.site_at(options::SITE_EXTERN_CRATE_DECLARATION_SEMI_BEFORE);
     w.text(";")?;
@@ -46367,13 +46367,13 @@ fn render_use_list<N: UseListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_cor
 
 fn render_use_as_clause<N: UseAsClauseFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let name = node.name();
-    let rename = node.rename();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(227), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     w.site_at(options::SITE_USE_AS_CLAUSE_AS_KEYWORD_BEFORE);
     w.text("as")?;
     w.site_at(options::SITE_USE_AS_CLAUSE_AS_KEYWORD_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_rename", ::sittir_core::types::ItemIndex(0), w, |w| rename.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.edge(::sittir_core::types::KindId(227), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }

@@ -151,6 +151,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly suiteInline: Builders['buildSuiteInline'];
 	readonly suiteBlock: Builders['buildSuiteBlock'];
 	readonly suiteEmpty: Builders['buildSuiteEmpty'];
+	readonly namespaceImportDeclaration: Builders['buildNamespaceImportDeclaration'];
 	readonly caseListPattern: Builders['buildCaseListPattern'];
 	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
 	readonly caseParenthesizedPattern: Builders['buildCaseParenthesizedPattern'];
@@ -158,11 +159,11 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
 	readonly typeParamParamSpec: Builders['buildTypeParamParamSpec'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
+	readonly names: Builders['buildNames'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly blockClassDeclaration: Builders['buildBlockClassDeclaration'];
 	readonly suiteBlockClassDeclaration: Builders['buildSuiteBlockClassDeclaration'];
 	readonly decoratedDefinitionClassDeclaration: Builders['buildDecoratedDefinitionClassDeclaration'];
-	readonly names: Builders['buildNames'];
 	readonly bareTuplePattern: Builders['buildBareTuplePattern'];
 	readonly spreadPattern: Builders['buildSpreadPattern'];
 	readonly mapSpreadPattern: Builders['buildMapSpreadPattern'];
@@ -2495,6 +2496,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		suiteInline: $at('buildSuiteInline'),
 		suiteBlock: $at('buildSuiteBlock'),
 		suiteEmpty: $at('buildSuiteEmpty'),
+		namespaceImportDeclaration: $at('buildNamespaceImportDeclaration'),
 		caseListPattern: $at('buildCaseListPattern'),
 		caseTuplePattern: $at('buildCaseTuplePattern'),
 		caseParenthesizedPattern: $at('buildCaseParenthesizedPattern'),
@@ -2502,11 +2504,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParamTypeVarTuple: $at('buildTypeParamTypeVarTuple'),
 		typeParamParamSpec: $at('buildTypeParamParamSpec'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
+		names: $at('buildNames'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		blockClassDeclaration: $at('buildBlockClassDeclaration'),
 		suiteBlockClassDeclaration: $at('buildSuiteBlockClassDeclaration'),
 		decoratedDefinitionClassDeclaration: $at('buildDecoratedDefinitionClassDeclaration'),
-		names: $at('buildNames'),
 		bareTuplePattern: $at('buildBareTuplePattern'),
 		spreadPattern: $at('buildSpreadPattern'),
 		mapSpreadPattern: $at('buildMapSpreadPattern'),

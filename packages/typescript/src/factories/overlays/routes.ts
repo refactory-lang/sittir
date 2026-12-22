@@ -438,8 +438,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly getter: Overlay.Routes<Builders>['classBodyMemberMethodSig$getter'];
 		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethodSig$setter'];
 	};
-	readonly importSpecifierAs$default: <const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>,
+	readonly importSpecifierAs$default: <
+		const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'export'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'export'>>,
 		options?: OptionsArg<Builders['buildImportSpecifierAs']>
 	) => ReturnType<Builders['buildImportSpecifierAs']>;
 	readonly importSpecifierAs: Builders['buildImportSpecifierAs'] & {
@@ -1950,8 +1952,8 @@ export const classBodyMemberMethodSig$setter =
 
 export const importSpecifierAs$default =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'name'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, name: value } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'export'>, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...config, export: value } as never, options as never);
 
 export const parenthesizedExpressionSequence$sequenceExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

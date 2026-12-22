@@ -4102,10 +4102,10 @@ export function resolveExternCrateDeclaration_module(
 	);
 }
 
-export function resolveExternCrateDeclaration_alias(
-	value: T.ExternCrateDeclaration.LooseConfig['alias']
-): Admit<T.ExternCrateDeclaration['_alias']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S2, 'ExternCrateDeclaration.alias');
+export function resolveExternCrateDeclaration_name(
+	value: T.ExternCrateDeclaration.LooseConfig['name']
+): Admit<T.ExternCrateDeclaration['_name']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S2, 'ExternCrateDeclaration.name');
 }
 
 export function coerceToExternCrateDeclaration<const I extends T.ExternCrateDeclaration.Loose>(
@@ -4120,7 +4120,7 @@ export function coerceToExternCrateDeclaration(
 	return F.buildExternCrateDeclaration({
 		visibilityModifier: resolveExternCrateDeclaration_visibilityModifier(input.visibilityModifier),
 		module: resolveExternCrateDeclaration_module(input.module),
-		alias: resolveExternCrateDeclaration_alias(input.alias)
+		name: resolveExternCrateDeclaration_name(input.name)
 	});
 }
 
@@ -5204,7 +5204,7 @@ export function coerceToUseList(...args: unknown[]): ReturnType<typeof F.buildUs
 	);
 }
 
-export function resolveUseAsClause_name(value: T.UseAsClause.LooseConfig['name']): Admit<T.UseAsClause['_name']> {
+export function resolveUseAsClause_path(value: T.UseAsClause.LooseConfig['path']): Admit<T.UseAsClause['_path']> {
 	return _keywordOr(
 		value,
 		[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const],
@@ -5217,7 +5217,7 @@ export function resolveUseAsClause_name(value: T.UseAsClause.LooseConfig['name']
 						_K9,
 						undefined,
 						_S1,
-						'UseAsClause.name'
+						'UseAsClause.path'
 					)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -5225,8 +5225,8 @@ export function resolveUseAsClause_name(value: T.UseAsClause.LooseConfig['name']
 	);
 }
 
-export function resolveUseAsClause_rename(value: T.UseAsClause.LooseConfig['rename']): Admit<T.UseAsClause['_rename']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S2, 'UseAsClause.rename');
+export function resolveUseAsClause_name(value: T.UseAsClause.LooseConfig['name']): Admit<T.UseAsClause['_name']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S2, 'UseAsClause.name');
 }
 
 export function coerceToUseAsClause<const I extends T.UseAsClause.Loose>(
@@ -5237,8 +5237,8 @@ export function coerceToUseAsClause(input: T.UseAsClause.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildUseAsClause>;
 	currentHandle()?.admit?.(TSKindId.UseAsClause, [input]);
 	return F.buildUseAsClause({
-		name: resolveUseAsClause_name(input.name),
-		rename: resolveUseAsClause_rename(input.rename)
+		path: resolveUseAsClause_path(input.path),
+		name: resolveUseAsClause_name(input.name)
 	});
 }
 
@@ -14096,7 +14096,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		field_declaration_list: ['elements'],
 		field_declaration: ['visibilityModifier', 'name', 'type'],
 		ordered_field_declaration_list: ['elements'],
-		extern_crate_declaration: ['visibilityModifier', 'module', 'alias'],
+		extern_crate_declaration: ['visibilityModifier', 'module', 'name'],
 		const_item: ['visibilityModifier', 'name', 'type', 'value'],
 		static_item: ['visibilityModifier', 'byReference', 'mutable', 'name', 'type', 'value'],
 		type_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'value', 'trailingWhereClause'],
@@ -14142,7 +14142,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		use_declaration: ['visibilityModifier', 'argument'],
 		scoped_use_list: ['path', 'list'],
 		use_list: ['useClauses'],
-		use_as_clause: ['name', 'rename'],
+		use_as_clause: ['path', 'name'],
 		use_wildcard: ['useWildcardGroup'],
 		parameters: ['elements'],
 		self_parameter: ['reference', 'lifetime', 'mutable'],

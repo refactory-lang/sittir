@@ -3874,16 +3874,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_specifier_as', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importSpecifierAs({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				alias: { $type: TSKindId.Identifier, text: 'test' } as never
+				export: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ImportSpecifierAs);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.importSpecifierAs({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				alias: { $type: TSKindId.Identifier, text: 'test' } as never
+				export: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -3892,9 +3892,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_specifier_as sub-factories', () => {
 		it('default builds the parent', () => {
-			const node = ir.importSpecifierAs.default({ alias: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.importSpecifierAs.default({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.ImportSpecifierAs);
-			const seated = (node as any).name();
+			const seated = (node as any).export();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});

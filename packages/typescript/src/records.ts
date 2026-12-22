@@ -391,7 +391,7 @@ export const records = {
 	ImportStatementClauseFromNode: { words: 4, import_clause: { word: 2 }, source: { word: 3 } },
 	YieldExpressionDelegateNode: { words: 3, expression: { word: 2 } },
 	ImportSpecifierNameNode: { words: 4, type_only: { word: 2, bit: 0 }, name: { word: 3 } },
-	ImportSpecifierAsNode: { words: 5, type_only: { word: 2, bit: 0 }, name: { word: 3 }, alias: { word: 4 } },
+	ImportSpecifierAsNode: { words: 5, type_only: { word: 2, bit: 0 }, export: { word: 3 }, name: { word: 4 } },
 	ParenthesizedExpressionTypedNode: { words: 4, expression: { word: 2 }, type_: { word: 3 } },
 	ParenthesizedExpressionSequenceNode: { words: 3, sequence_expression: { word: 2 } },
 	ExportStatementEqualsExportNode: { words: 4, value: { word: 2 }, terminator: { word: 3 } },

@@ -10510,9 +10510,9 @@ export function resolveImportSpecifierAs_typeOnly(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveImportSpecifierAs_name(
-	value: T.ImportSpecifierAs.LooseConfig['name']
-): Admit<T.ImportSpecifierAs['_name']> {
+export function resolveImportSpecifierAs_export(
+	value: T.ImportSpecifierAs.LooseConfig['export']
+): Admit<T.ImportSpecifierAs['_export']> {
 	return _keywordOr(value, [['default', TSKindId.DefaultKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.DefaultKeyword], () =>
@@ -10522,7 +10522,7 @@ export function resolveImportSpecifierAs_name(
 					_super_string,
 					'string_double',
 					_S0,
-					'ImportSpecifierAs.name'
+					'ImportSpecifierAs.export'
 				)
 			),
 			[['default', TSKindId.DefaultKeyword] as const]
@@ -10530,10 +10530,10 @@ export function resolveImportSpecifierAs_name(
 	);
 }
 
-export function resolveImportSpecifierAs_alias(
-	value: T.ImportSpecifierAs.LooseConfig['alias']
-): Admit<T.ImportSpecifierAs['_alias']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S1, 'ImportSpecifierAs.alias');
+export function resolveImportSpecifierAs_name(
+	value: T.ImportSpecifierAs.LooseConfig['name']
+): Admit<T.ImportSpecifierAs['_name']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S1, 'ImportSpecifierAs.name');
 }
 
 export function coerceToImportSpecifierAs<const I extends T.ImportSpecifierAs.Loose>(
@@ -10547,8 +10547,8 @@ export function coerceToImportSpecifierAs(
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [input]);
 	return F.buildImportSpecifierAs({
 		typeOnly: resolveImportSpecifierAs_typeOnly(input.typeOnly),
-		name: resolveImportSpecifierAs_name(input.name),
-		alias: resolveImportSpecifierAs_alias(input.alias)
+		export: resolveImportSpecifierAs_export(input.export),
+		name: resolveImportSpecifierAs_name(input.name)
 	});
 }
 
@@ -13980,7 +13980,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		import_statement_clause_from: ['importClause', 'source'],
 		yield_expression_delegate: ['expression'],
 		import_specifier_name: ['typeOnly', 'name'],
-		import_specifier_as: ['typeOnly', 'name', 'alias'],
+		import_specifier_as: ['typeOnly', 'export', 'name'],
 		parenthesized_expression_typed: ['expression', 'type'],
 		parenthesized_expression_sequence: ['sequenceExpression'],
 		export_statement_equals_export: ['value', 'terminator'],

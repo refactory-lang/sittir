@@ -177,7 +177,7 @@ describe('the portable build table', () => {
 	});
 
 	it("builds a form through its holder's mount, the step saying how the mount takes its input and which of its slot's forms it enters", () => {
-		const [given] = armOf('typescript', 'clause.import.names', typescript.kinds.ImportClause).slots.filter((slot) => slot.name === 'default' && slot.steps.length > 1);
+		const [given] = armOf('typescript', 'declaration.import.clause', typescript.kinds.ImportClause).slots.filter((slot) => slot.name === 'name' && slot.steps.length > 1);
 		expect(given!.steps[0]).toEqual({
 			key: 'content',
 			builder: 'importClause.defaultImport',

@@ -81,6 +81,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D11', 'fn f() {\n    match x {\n        None::<u8> => {}\n    }\n}\n', 'pattern.expression.instantiation', { type: 'None' }, ['name']],
 	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { path: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope', 'module']],
 	['D13', 'extern crate serde as s;\n', 'declaration.import.package', { module: 'serde', name: 's' }, ['alias']],
+	['D15', 'use a::b as c;\n', 'declaration.import.specifier', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, name: 'c' }, ['rename', 'alias', 'export']],
+	['D15', 'use a::{b as c, d};\n', 'declaration.import.specifier', { path: 'b', name: 'c' }, ['rename', 'alias', 'export']],
 	['D13', 'pub extern crate serde;\n', 'declaration.import.package.public', { module: 'serde' }, ['alias', 'name']],
 	['W1', 'fn f<T>() where T: Copy {}\n', 'declaration.function', { bounds: [{ $path: 'element.predicate', bounded: 'T', bounds: ['Copy'] }] }, ['whereClause']],
 	['W1', 'fn f<T>() where T: Copy {}\n', 'element.predicate', { bounded: 'T', bounds: ['Copy'] }, ['left', 'type']],

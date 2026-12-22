@@ -22882,26 +22882,26 @@ function withImportSpecifierName(node: object, setter: string, args: readonly un
 }
 
 export function buildImportSpecifierAs<
-	NameSlot extends T.ImportSpecifierAs.Config['name'],
-	AliasSlot extends T.ImportSpecifierAs.Config['alias']
+	ExportSlot extends T.ImportSpecifierAs.Config['export'],
+	NameSlot extends T.ImportSpecifierAs.Config['name']
 >(
-	config: RefusingConfig<T.ImportSpecifierAs.Config, { name: NameSlot; alias: AliasSlot }, T.ImportSpecifierAs>
+	config: RefusingConfig<T.ImportSpecifierAs.Config, { export: ExportSlot; name: NameSlot }, T.ImportSpecifierAs>
 ): T.ImportSpecifierAs.Bound;
 export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _name = kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name);
-	const _alias = config.alias;
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, export: _export, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _export, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportSpecifierAs as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _name);
-		storeCell(arena, record, 4, _alias);
+		storeCell(arena, record, 3, _export);
+		storeCell(arena, record, 4, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierAs.Bound;
 	});
@@ -22910,18 +22910,18 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _name = kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name);
-	const _alias = config.alias;
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, export: _export, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _export, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifierAs as const);
 		patchFlag(record, 2, 1, _type_only);
-		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, carriedSlot(source, 'export', _export));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierAs.Bound;
 	});
@@ -22930,15 +22930,15 @@ function buildImportSpecifierAs$set(
 	source: object,
 	...[slot, input]:
 		| ['typeOnly', Partial<T.ImportSpecifierAs.Config>]
+		| ['export', Partial<T.ImportSpecifierAs.Config>]
 		| ['name', Partial<T.ImportSpecifierAs.Config>]
-		| ['alias', Partial<T.ImportSpecifierAs.Config>]
 ): T.ImportSpecifierAs.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'typeOnly':
+			case 'export':
 			case 'name':
-			case 'alias':
 				return buildImportSpecifierAs$patch(source, { ...(inputs.config as T.ImportSpecifierAs.Config), ...input });
 		}
 	}
@@ -22955,28 +22955,28 @@ function buildImportSpecifierAs$set(
 				_type_only
 			) as unknown as T.ImportSpecifierAs.Bound;
 		}
-		case 'name': {
+		case 'export': {
 			const config = input;
-			const _name = kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name);
+			const _export = kindIdStorage<NonNullable<T.ImportSpecifierAs['_export']>>(config.export);
 			return setSlot(
 				source,
 				TSKindId.ImportSpecifierAs as const,
 				'import_specifier_as',
 				1,
-				'name',
-				_name
+				'export',
+				_export
 			) as unknown as T.ImportSpecifierAs.Bound;
 		}
-		case 'alias': {
+		case 'name': {
 			const config = input;
-			const _alias = config.alias;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.ImportSpecifierAs as const,
 				'import_specifier_as',
 				2,
-				'alias',
-				_alias
+				'name',
+				_name
 			) as unknown as T.ImportSpecifierAs.Bound;
 		}
 	}
@@ -22988,13 +22988,13 @@ function withImportSpecifierAs(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeOnly']>) =>
 				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'typeOnly', { typeOnly: value }))
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['name']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'name', { name: value }))
+		case 'export':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['export']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'export', { export: value }))
 			);
-		case 'alias':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'alias', { alias: value }))
+				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'name', { name: value }))
 			);
 	}
 	throw new Error(`import_specifier_as has no $with.${setter}`);
@@ -33741,8 +33741,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		416: [
 			[2, 0, '_type_only'],
-			[3, false, '_name'],
-			[4, false, '_alias']
+			[3, false, '_export'],
+			[4, false, '_name']
 		],
 		417: [
 			[2, false, '_expression'],

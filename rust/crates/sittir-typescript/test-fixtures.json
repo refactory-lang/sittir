@@ -107998,12 +107998,12 @@
                   "_item": [
                     {
                       "$type": 416,
-                      "_alias": {
-                        "$text": "GuitarT",
+                      "_export": {
+                        "$text": "jimiguitar",
                         "$type": 1
                       },
                       "_name": {
-                        "$text": "jimiguitar",
+                        "$text": "GuitarT",
                         "$type": 1
                       },
                       "_type_only": false
@@ -108212,12 +108212,12 @@
                   "_item": [
                     {
                       "$type": 416,
-                      "_alias": {
-                        "$text": "type",
+                      "_export": {
+                        "$text": "addUser",
                         "$type": 1
                       },
                       "_name": {
-                        "$text": "addUser",
+                        "$text": "type",
                         "$type": 1
                       },
                       "_type_only": false
@@ -108253,12 +108253,12 @@
                   "_item": [
                     {
                       "$type": 416,
-                      "_alias": {
-                        "$text": "addUser",
+                      "_export": {
+                        "$text": "type",
                         "$type": 1
                       },
                       "_name": {
-                        "$text": "type",
+                        "$text": "addUser",
                         "$type": 1
                       },
                       "_type_only": false
@@ -108433,7 +108433,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(program statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))) source: (string_single elements: (string_fragment)))) statements: (import_statement module_specifier: (import_statement_clause_from (import_clause (import_clause_default_import (identifier) (import_clause_group (named_imports (import_specifiers item: (import_specifier_name name: (identifier)) item: (import_specifier_name name: (identifier))))))) source: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "\nimport type { UserID, User } from \"./User.js\";\nimport { type UserID, type User } from \"./User.js\";\nimport type { jimiguitar as GuitarT } from \"./User.js\";\nimport type UserID, { addUser, removeUser } from './User.js';\n\nimport type from './User.js';\nimport type, { addUser } from './User.js';\nimport { type } from './User.js';\nimport { addUser as type } from './User.js';\nimport { type as addUser } from './User.js';\nimport { type, addUser } from './User.js';\nimport { addUser, type } from './User.js';\nimport type, { addUser, type User } from './User.js';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -108585,12 +108585,12 @@
               "_item": [
                 {
                   "$type": 416,
-                  "_alias": {
-                    "$text": "GuitarT",
+                  "_export": {
+                    "$text": "jimiguitar",
                     "$type": 1
                   },
                   "_name": {
-                    "$text": "jimiguitar",
+                    "$text": "GuitarT",
                     "$type": 1
                   },
                   "_type_only": false
@@ -108618,7 +108618,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "import type { jimiguitar as GuitarT } from \"./User.js\";",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -108882,12 +108882,12 @@
               "_item": [
                 {
                   "$type": 416,
-                  "_alias": {
-                    "$text": "type",
+                  "_export": {
+                    "$text": "addUser",
                     "$type": 1
                   },
                   "_name": {
-                    "$text": "addUser",
+                    "$text": "type",
                     "$type": 1
                   },
                   "_type_only": false
@@ -108915,7 +108915,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "import { addUser as type } from './User.js';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -108941,12 +108941,12 @@
               "_item": [
                 {
                   "$type": 416,
-                  "_alias": {
-                    "$text": "addUser",
+                  "_export": {
+                    "$text": "type",
                     "$type": 1
                   },
                   "_name": {
-                    "$text": "type",
+                    "$text": "addUser",
                     "$type": 1
                   },
                   "_type_only": false
@@ -108974,7 +108974,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(import_statement module_specifier: (import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "import { type as addUser } from './User.js';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109313,12 +109313,12 @@
             "_item": [
               {
                 "$type": 416,
-                "_alias": {
-                  "$text": "GuitarT",
+                "_export": {
+                  "$text": "jimiguitar",
                   "$type": 1
                 },
                 "_name": {
-                  "$text": "jimiguitar",
+                  "$text": "GuitarT",
                   "$type": 1
                 },
                 "_type_only": false
@@ -109343,7 +109343,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_double elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_double elements: (string_fragment)))",
     "expectedSourceOut": "{ jimiguitar as GuitarT } from \"./User.js\"",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109585,12 +109585,12 @@
             "_item": [
               {
                 "$type": 416,
-                "_alias": {
-                  "$text": "type",
+                "_export": {
+                  "$text": "addUser",
                   "$type": 1
                 },
                 "_name": {
-                  "$text": "addUser",
+                  "$text": "type",
                   "$type": 1
                 },
                 "_type_only": false
@@ -109615,7 +109615,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ addUser as type } from './User.js'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109639,12 +109639,12 @@
             "_item": [
               {
                 "$type": 416,
-                "_alias": {
-                  "$text": "addUser",
+                "_export": {
+                  "$text": "type",
                   "$type": 1
                 },
                 "_name": {
-                  "$text": "type",
+                  "$text": "addUser",
                   "$type": 1
                 },
                 "_type_only": false
@@ -109669,7 +109669,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_statement_clause_from (import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "{ type as addUser } from './User.js'",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -109967,12 +109967,12 @@
           "_item": [
             {
               "$type": 416,
-              "_alias": {
-                "$text": "GuitarT",
+              "_export": {
+                "$text": "jimiguitar",
                 "$type": 1
               },
               "_name": {
-                "$text": "jimiguitar",
+                "$text": "GuitarT",
                 "$type": 1
               },
               "_type_only": false
@@ -109987,7 +109987,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ jimiguitar as GuitarT }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110179,12 +110179,12 @@
           "_item": [
             {
               "$type": 416,
-              "_alias": {
-                "$text": "type",
+              "_export": {
+                "$text": "addUser",
                 "$type": 1
               },
               "_name": {
-                "$text": "addUser",
+                "$text": "type",
                 "$type": 1
               },
               "_type_only": false
@@ -110199,7 +110199,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ addUser as type }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110221,12 +110221,12 @@
           "_item": [
             {
               "$type": 416,
-              "_alias": {
-                "$text": "addUser",
+              "_export": {
+                "$text": "type",
                 "$type": 1
               },
               "_name": {
-                "$text": "type",
+                "$text": "addUser",
                 "$type": 1
               },
               "_type_only": false
@@ -110241,7 +110241,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))))",
+    "expectedReparseTree": "(import_clause (named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))))",
     "expectedSourceOut": "{ type as addUser }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110495,12 +110495,12 @@
         "_item": [
           {
             "$type": 416,
-            "_alias": {
-              "$text": "GuitarT",
+            "_export": {
+              "$text": "jimiguitar",
               "$type": 1
             },
             "_name": {
-              "$text": "jimiguitar",
+              "$text": "GuitarT",
               "$type": 1
             },
             "_type_only": false
@@ -110514,7 +110514,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ jimiguitar as GuitarT }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110647,12 +110647,12 @@
         "_item": [
           {
             "$type": 416,
-            "_alias": {
-              "$text": "type",
+            "_export": {
+              "$text": "addUser",
               "$type": 1
             },
             "_name": {
-              "$text": "addUser",
+              "$text": "type",
               "$type": 1
             },
             "_type_only": false
@@ -110666,7 +110666,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ addUser as type }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110686,12 +110686,12 @@
         "_item": [
           {
             "$type": 416,
-            "_alias": {
-              "$text": "addUser",
+            "_export": {
+              "$text": "type",
               "$type": 1
             },
             "_name": {
-              "$text": "type",
+              "$text": "addUser",
               "$type": 1
             },
             "_type_only": false
@@ -110705,7 +110705,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier))))",
+    "expectedReparseTree": "(named_imports (import_specifiers item: (import_specifier_as export: (identifier) name: (identifier))))",
     "expectedSourceOut": "{ type as addUser }",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -110932,12 +110932,12 @@
       "_item": [
         {
           "$type": 416,
-          "_alias": {
-            "$text": "GuitarT",
+          "_export": {
+            "$text": "jimiguitar",
             "$type": 1
           },
           "_name": {
-            "$text": "jimiguitar",
+            "$text": "GuitarT",
             "$type": 1
           },
           "_type_only": false
@@ -110950,7 +110950,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
     "expectedSourceOut": "jimiguitar as GuitarT",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111072,12 +111072,12 @@
       "_item": [
         {
           "$type": 416,
-          "_alias": {
-            "$text": "type",
+          "_export": {
+            "$text": "addUser",
             "$type": 1
           },
           "_name": {
-            "$text": "addUser",
+            "$text": "type",
             "$type": 1
           },
           "_type_only": false
@@ -111090,7 +111090,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
     "expectedSourceOut": "addUser as type",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111108,12 +111108,12 @@
       "_item": [
         {
           "$type": 416,
-          "_alias": {
-            "$text": "addUser",
+          "_export": {
+            "$text": "type",
             "$type": 1
           },
           "_name": {
-            "$text": "type",
+            "$text": "addUser",
             "$type": 1
           },
           "_type_only": false
@@ -111126,7 +111126,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifiers item: (import_specifier_as name: (identifier) alias: (identifier)))",
+    "expectedReparseTree": "(import_specifiers item: (import_specifier_as export: (identifier) name: (identifier)))",
     "expectedSourceOut": "type as addUser",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111705,12 +111705,12 @@
     "grammar": "typescript",
     "input": {
       "$type": 416,
-      "_alias": {
-        "$text": "GuitarT",
+      "_export": {
+        "$text": "jimiguitar",
         "$type": 1
       },
       "_name": {
-        "$text": "jimiguitar",
+        "$text": "GuitarT",
         "$type": 1
       },
       "_type_only": false
@@ -111721,7 +111721,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as name: (identifier) alias: (identifier))",
+    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
     "expectedSourceOut": "jimiguitar as GuitarT",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111735,12 +111735,12 @@
     "grammar": "typescript",
     "input": {
       "$type": 416,
-      "_alias": {
-        "$text": "type",
+      "_export": {
+        "$text": "addUser",
         "$type": 1
       },
       "_name": {
-        "$text": "addUser",
+        "$text": "type",
         "$type": 1
       },
       "_type_only": false
@@ -111751,7 +111751,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as name: (identifier) alias: (identifier))",
+    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
     "expectedSourceOut": "addUser as type",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -111765,12 +111765,12 @@
     "grammar": "typescript",
     "input": {
       "$type": 416,
-      "_alias": {
-        "$text": "addUser",
+      "_export": {
+        "$text": "type",
         "$type": 1
       },
       "_name": {
-        "$text": "type",
+        "$text": "addUser",
         "$type": 1
       },
       "_type_only": false
@@ -111781,7 +111781,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_specifier_as name: (identifier) alias: (identifier))",
+    "expectedReparseTree": "(import_specifier_as export: (identifier) name: (identifier))",
     "expectedSourceOut": "type as addUser",
     "grammar": "typescript",
     "kind": "roundtrip",

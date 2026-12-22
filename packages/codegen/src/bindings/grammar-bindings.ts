@@ -6,8 +6,10 @@ import {
 	fieldRenameIssue,
 	fieldWrapIssue,
 	isWrapSite,
+	renamedField,
 	wrapHosts,
 	type FieldRename,
+	type FieldRequest,
 	type FieldWrap,
 	type FieldWrapTarget,
 	type LiteralSplit,
@@ -137,8 +139,6 @@ function relaxSitesOf(rules: Readonly<Record<string, unknown>>, word: string, fa
 	}
 	return sites;
 }
-
-type FieldRequest = FieldRename | FieldWrap;
 
 const SEVERAL_FIELDS = 'placement reaches a kind through several fields';
 const SINGLE = new Set(['OPTIONAL', 'REPEAT', 'REPEAT1', 'FIELD', 'TOKEN', 'IMMEDIATE_TOKEN', 'ALIAS']);
@@ -513,12 +513,11 @@ function fieldRequestsOf(
 	const issues = new Map<(typeof candidates)[number], string>();
 	for (let changed = true; changed; ) {
 		changed = false;
-		const renameBatch = accepted.flatMap((c) => ('from' in c.request ? [c.request] : []));
-		const wrapBatch = accepted.flatMap((c) => ('from' in c.request ? [] : [c.request]));
+		const batch = accepted.map((c) => c.request);
 		for (const candidate of accepted.slice()) {
 			if (!accepted.includes(candidate)) continue;
 			const { request } = candidate;
-			const issue = 'from' in request ? fieldRenameIssue(checks, request, renameBatch) : fieldWrapIssue(checks, request, wrapBatch);
+			const issue = 'from' in request ? fieldRenameIssue(checks, request, batch) : fieldWrapIssue(checks, request, batch);
 			if (issue === undefined) continue;
 			issues.set(candidate, issue);
 			accepted = accepted.filter(together(candidate));
@@ -849,7 +848,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	});
 	residue.push(...fieldResidue);
 
-	const layerField = (owner: string, field: string): string => fieldRenames.find((r) => r.owner === owner && r.from === field)?.to ?? field;
+	const layerField = (owner: string, field: string): string => renamedField(fieldRenames.filter((rename) => rename.owner === owner), field);
 	const layerSplits = splits.map((split): Split => {
 		if (split.literal === undefined) return split;
 		const source = split.path[split.path.length - 1]!.kind;
@@ -913,7 +912,7 @@ export function grammarBindingsPatches(
 	const stop = supertypesOf(grammar);
 	const renamesAt = byHost(renames, (rename) => fieldHosts(rules, rename.owner, rename.from, stop));
 	const wrapsAt = byHost(wraps, (wrap) => wrapHosts(rules, wrap, stop));
-	const fieldNameAt = (host: string, name: string): string => (renamesAt.get(host) ?? []).reduce((current, r) => (current === r.from ? r.to : current), name);
+	const fieldNameAt = (host: string, name: string): string => renamedField(renamesAt.get(host) ?? [], name);
 	const wrapAt = (host: string, rule: GrammarRecord): FieldWrap | undefined => wrapsAt.get(host)?.find((wrap) => isWrapSite(rule, wrap.target));
 	const fieldEditAt = (host: string, rule: GrammarRecord, wrappable: boolean): GrammarBindingsEdit | undefined => {
 		const wrap = wrappable ? wrapAt(host, rule) : undefined;

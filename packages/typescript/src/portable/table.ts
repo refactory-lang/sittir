@@ -1578,318 +1578,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.import.names': {
-			root: true,
-			arms: [
-				{
-					kind: 197,
-					builder: 'importClause',
-					slots: [
-						{
-							name: 'specifiers',
-							steps: [
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [197, 'content'],
-									kinds: [199, 431]
-								},
-								{
-									at: [373, 'items'],
-									kinds: [201, 415, 416],
-									within: [
-										{
-											builder: 'namedImports',
-											key: 'importSpecifiers',
-											optional: true,
-											kind: 200
-										},
-										{
-											builder: 'importSpecifiers',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							],
-							reads: [199, 200]
-						},
-						{
-							name: 'default',
-							steps: [
-								{
-									key: 'content',
-									builder: 'importClause.defaultImport',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [431]
-								},
-								{
-									key: 'identifier'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [431, 'identifier'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'specifiers',
-							steps: [
-								{
-									key: 'content',
-									builder: 'importClause.defaultImport',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [431]
-								},
-								{
-									key: 'importClauseGroup',
-									stored: '_import_clause_group',
-									builder: 'importClause.defaultImport.importClauseGroup',
-									optional: true,
-									mounted: {
-										call: 'keyed',
-										key: 'importClauseGroup',
-										seats: 'direct'
-									}
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [382, 'content'],
-									kinds: [199]
-								},
-								{
-									at: [373, 'items'],
-									kinds: [201, 415, 416],
-									within: [
-										{
-											builder: 'namedImports',
-											key: 'importSpecifiers',
-											optional: true
-										},
-										{
-											builder: 'importSpecifiers',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							],
-							requires: [['default']]
-						}
-					],
-					owners: [[0], [1, 2]],
-					presets: [],
-					modifiers: {},
-					when: []
-				}
-			]
-		},
-		'clause.import.namespace': {
-			root: true,
-			arms: [
-				{
-					kind: 199,
-					builder: 'namespaceImport',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [199, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'clause.import.specifier': {
-			root: true,
-			arms: [
-				{
-					kind: 415,
-					builder: 'importSpecifierName',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [415, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {
-						typeOnly: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'typeOnly',
-											optional: true
-										}
-									],
-									kind: 31,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: ['alias'],
-							required: ['name']
-						}
-					]
-				},
-				{
-					kind: 416,
-					builder: 'importSpecifierAs',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [416, 'name'],
-									kinds: [1, 7, 271, 425, 426],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										default: 7
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [416, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {
-						typeOnly: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'typeOnly',
-											optional: true
-										}
-									],
-									kind: 31,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: [],
-							required: ['alias', 'name']
-						}
-					]
-				}
-			],
-			modifiers: ['typeOnly']
-		},
 		'comment.block': {
 			root: true,
 			arms: [
@@ -3164,14 +2852,457 @@ export const build: PortableBuildTable = {
 					modifiers: {},
 					when: [
 						{
-							absent: [],
+							absent: ['attributes', 'module'],
 							required: ['name', 'path']
 						}
+					],
+					options: ['terminator']
+				},
+				{
+					kind: 196,
+					builder: 'importStatement',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'moduleSpecifier'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [196, 'moduleSpecifier'],
+									kinds: [306]
+								}
+							],
+							reads: [425, 426]
+						},
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [196, 'attributes'],
+									kinds: [202]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'moduleSpecifier',
+									builder: 'importRequireClause',
+									kinds: [306]
+								},
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [306, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							requires: [['module']]
+						},
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'moduleSpecifier',
+									builder: 'importRequireClause',
+									kinds: [306]
+								},
+								{
+									key: 'source'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [306, 'source'],
+									kinds: [271, 425, 426]
+								}
+							],
+							requires: [['name']]
+						}
+					],
+					owners: [
+						[0, 1],
+						[1, 2, 3]
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'moduleSpecifier'
+								}
+							],
+							builder: 'importRequireClause'
+						}
+					],
+					modifiers: {
+						typeOnly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'typeOnly',
+											optional: true
+										}
+									],
+									kind: 31,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: ['path'],
+							required: ['module']
+						}
+					],
+					holders: [
+						[188, 'statements'],
+						[209, 'statements']
 					],
 					options: ['terminator']
 				}
 			],
 			modifiers: ['ambient']
+		},
+		'declaration.import.clause': {
+			root: true,
+			arms: [
+				{
+					kind: 197,
+					builder: 'importClause',
+					slots: [
+						{
+							name: 'specifiers',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [197, 'content'],
+									kinds: [199, 431]
+								},
+								{
+									at: [373, 'items'],
+									kinds: [201, 415, 416],
+									within: [
+										{
+											builder: 'namedImports',
+											key: 'importSpecifiers',
+											optional: true,
+											kind: 200
+										},
+										{
+											builder: 'importSpecifiers',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							],
+							reads: [199, 200]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'content',
+									builder: 'importClause.defaultImport',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [431]
+								},
+								{
+									key: 'identifier'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [431, 'identifier'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'specifiers',
+							steps: [
+								{
+									key: 'content',
+									builder: 'importClause.defaultImport',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [431]
+								},
+								{
+									key: 'importClauseGroup',
+									stored: '_import_clause_group',
+									builder: 'importClause.defaultImport.importClauseGroup',
+									optional: true,
+									mounted: {
+										call: 'keyed',
+										key: 'importClauseGroup',
+										seats: 'direct'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [382, 'content'],
+									kinds: [199]
+								},
+								{
+									at: [373, 'items'],
+									kinds: [201, 415, 416],
+									within: [
+										{
+											builder: 'namedImports',
+											key: 'importSpecifiers',
+											optional: true
+										},
+										{
+											builder: 'importSpecifiers',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							],
+							requires: [['name']]
+						}
+					],
+					owners: [[0], [1, 2]],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'declaration.import.namespace': {
+			root: true,
+			arms: [
+				{
+					kind: 199,
+					builder: 'namespaceImport',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [199, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.specifier': {
+			root: true,
+			arms: [
+				{
+					kind: 415,
+					builder: 'importSpecifierName',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [415, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {
+						typeOnly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'typeOnly',
+											optional: true
+										}
+									],
+									kind: 31,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: ['export'],
+							required: ['name']
+						}
+					]
+				},
+				{
+					kind: 416,
+					builder: 'importSpecifierAs',
+					slots: [
+						{
+							name: 'export',
+							steps: [
+								{
+									key: 'export'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [416, 'export'],
+									kinds: [1, 7, 271, 425, 426],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										default: 7
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [416, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {
+						typeOnly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'typeOnly',
+											optional: true
+										}
+									],
+									kind: 31,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['export', 'name']
+						}
+					]
+				}
+			],
+			modifiers: ['typeOnly']
 		},
 		'declaration.member.accessor.getter': {
 			root: true,
@@ -40137,7 +40268,7 @@ export const build: PortableBuildTable = {
 						[190, 'moduleExportName'],
 						[192, 'name'],
 						[192, 'alias'],
-						[416, 'name']
+						[416, 'export']
 					]
 				},
 				{
@@ -43320,140 +43451,6 @@ export const build: PortableBuildTable = {
 						[1, 2, 3]
 					],
 					presets: [],
-					modifiers: {
-						typeOnly: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'typeOnly',
-											optional: true
-										}
-									],
-									kind: 31,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: [],
-							required: ['module']
-						}
-					],
-					options: ['terminator']
-				}
-			],
-			modifiers: ['typeOnly']
-		},
-		'statement.import.alias': {
-			root: true,
-			arms: [
-				{
-					kind: 196,
-					builder: 'importStatement',
-					slots: [
-						{
-							name: 'module',
-							steps: [
-								{
-									key: 'moduleSpecifier'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [196, 'moduleSpecifier'],
-									kinds: [306]
-								}
-							],
-							reads: [425, 426]
-						},
-						{
-							name: 'attributes',
-							steps: [
-								{
-									key: 'attributes',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [196, 'attributes'],
-									kinds: [202]
-								}
-							]
-						},
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'moduleSpecifier',
-									builder: 'importRequireClause',
-									kinds: [306]
-								},
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [306, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							],
-							requires: [['module']]
-						},
-						{
-							name: 'module',
-							steps: [
-								{
-									key: 'moduleSpecifier',
-									builder: 'importRequireClause',
-									kinds: [306]
-								},
-								{
-									key: 'source'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [306, 'source'],
-									kinds: [271, 425, 426]
-								}
-							],
-							requires: [['name']]
-						}
-					],
-					owners: [
-						[0, 1],
-						[1, 2, 3]
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'moduleSpecifier'
-								}
-							],
-							builder: 'importRequireClause'
-						}
-					],
 					modifiers: {
 						typeOnly: {
 							presets: [
@@ -50151,6 +50148,7 @@ export const build: PortableBuildTable = {
 		'GenericSignatures',
 		'HtmlComments',
 		'IfAlternative',
+		'ImportAliases',
 		'InterfaceConformance',
 		'InterfaceExtends',
 		'Interfaces',
@@ -50171,6 +50169,7 @@ export const build: PortableBuildTable = {
 		'ModuleDeclarations',
 		'Modules',
 		'MultiwayBranch',
+		'NamespaceImports',
 		'NonNullAssertions',
 		'ObjectOriented',
 		'ObjectPatterns',

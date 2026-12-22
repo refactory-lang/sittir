@@ -58,7 +58,9 @@ export const functionName: Function['name'] = 'f';
 // @ts-expect-error a function's name reads only as an identifier, never a dotted name
 export const dottedFunctionName: Function['name'] = dottedRead;
 
-declare const aliasRead: V.Read<PythonMap, 'clause.import.alias'>;
+declare const aliasRead: V.Read<PythonMap, 'declaration.import.specifier'>;
+declare const namespaceRead: V.Read<PythonMap, 'declaration.import.namespace'>;
+export const importNames: V.BuildInput<PythonMap, 'statement.import'>['names'] = [namespaceRead, 'a'];
 export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['names'] = [aliasRead, '*'];
 // @ts-expect-error a from-import holds what it imports as its names, never as content
 export const fromImportContent: V.BuildInput<PythonMap, 'statement.import.from'>['content'] = [aliasRead];

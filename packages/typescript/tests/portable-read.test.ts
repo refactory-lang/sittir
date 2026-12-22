@@ -30,7 +30,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads the slots a binding captures from its grammar slot, and builds an import back', () => {
-		const clause = { $path: 'clause.import.names', specifiers: [{ $path: 'clause.import.specifier', name: 'a' }, { $path: 'clause.import.specifier', name: 'b', alias: 'c' }] };
+		const clause = { $path: 'declaration.import.clause', specifiers: [{ $path: 'declaration.import.specifier', name: 'a' }, { $path: 'declaration.import.specifier', export: 'b', name: 'c' }] };
 		expect(firstOf('import {a, b as c} from "x";')).toMatchObject({ importClause: clause });
 		expect(roundTrip('import {a, b as c} from "x";')).toBe('import { a, b as c } from "x";\n');
 	});
@@ -183,7 +183,7 @@ describe('the portable read', () => {
 		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).specifiers;
 		expect(exported('export { x as default };')).toEqual([{ $path: 'clause.export.specifier', name: 'x', alias: 'default' }]);
 		expect(exported('export { default } from "y";')).toEqual([{ $path: 'clause.export.specifier', name: 'default' }]);
-		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'clause.import.specifier', name: 'default', alias: 'z' }]);
+		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'declaration.import.specifier', export: 'default', name: 'z' }]);
 		for (const source of ['export { x as default };', 'export { default } from "y";', 'import { default as z } from "y";']) expect(roundTrip(source)).toBe(`${source}\n`);
 		expect(typescript.is.portable.identifier('default')).toBe(true);
 	});

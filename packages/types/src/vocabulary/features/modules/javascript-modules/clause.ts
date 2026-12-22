@@ -32,28 +32,5 @@ export namespace Clause {
 				readonly $path: K;
 			}
 		}
-		export interface Names<G extends GrammarMap, K extends Under<'clause.import.names'> = 'clause.import.names'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly specifiers?: Slot<
-				G,
-				K,
-				'specifiers',
-				| V.Clause.Import.Namespace<G>
-				| V.Clause.Import.Specifier<G>
-			>[];
-			readonly default?: Slot<G, K, 'default', V.Identifier.Any<G>>;
-		}
-		export interface Namespace<G extends GrammarMap, K extends Under<'clause.import.namespace'> = 'clause.import.namespace'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		}
-		export interface Specifier<G extends GrammarMap, K extends Under<'clause.import.specifier'> = 'clause.import.specifier'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G> | string>;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G> | string>;
-		}
 	}
 }

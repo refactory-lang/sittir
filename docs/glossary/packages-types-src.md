@@ -3420,7 +3420,31 @@ The `clause.import.attributes.legacy` node: an import attribute clause written w
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Alias`
 
-Typescript's `import x = A.B`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file, and `path` holds what `A.B` reaches, a namespace, a class, an enum or a value, so its kind varies. The require form, `import x = require('m')`, is the import statement's refinement `statement.import.alias{name, module}`.
+Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file. `import x = A.B` holds what `A.B` reaches in `path`, a namespace, a class, an enum or a value, so its kind varies. `import x = require('m')` holds the module it loads in `module`.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Clause`
+
+The `declaration.import.clause` node: what a typescript import statement declares, tsc's `ImportClause`. `name` is the default import's, as in `import x from 'm'`, and `specifiers` holds the named imports or the one namespace import beside it.
+
+### `packages/types/src/vocabulary/features/modules/declaration.ts::Declaration::Import`
+
+The `declaration.import` kind: a name an import declares in its file. Every form refines it (a specifier, a namespace, typescript's clause and alias, rust's `extern crate`), so one guard tells an imported name from any other declaration. It holds nothing of its own. A wildcard declares no name, so it is `clause.import.wildcard`, outside this kind.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts::Declaration::Import::Specifier`
+
+The `declaration.import.specifier` node: one export or one item, imported under `name`. The other side is absent where the source writes no rename, so `name` is then the name as written. It is named for what it reaches: `export` is another module's export, as in typescript's `{ a as b }` and python's `from m import a as b`, and `path` is an item a qualified path reaches, as in rust's `use a::b as c`.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts::Declaration::Import::Namespace`
+
+The `declaration.import.namespace` node: a whole module bound to one name, as in typescript's `* as ns`, python's `import a.b as c` and go's `import f "fmt"`. `module` is the module where the binding itself names it; typescript's sits on the statement. `name` is absent where go writes none, since the package then declares its own name.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/index.ts::NamespaceImports`
+
+The feature of a grammar that binds a whole module to one name, after tsc's `NamespaceImport`. Go, python and typescript compose it.
+
+### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Specifier`
+
+The `typeOnly` mark on an import specifier, typescript's `import { type A }`: the name is used only as a type, and is erased at run time.
 
 ### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Import::Alias`
 

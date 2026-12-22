@@ -5125,17 +5125,7 @@
     "type": "import_specifier_as",
     "named": true,
     "fields": {
-      "alias": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "name": {
+      "export": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5149,6 +5139,16 @@
           },
           {
             "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]

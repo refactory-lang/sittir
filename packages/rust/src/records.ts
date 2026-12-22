@@ -50,7 +50,7 @@ export const records = {
 	FieldDeclarationListNode: { words: 3, elements: { word: 2 } },
 	FieldDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, type_: { word: 4 } },
 	OrderedFieldDeclarationListNode: { words: 3, elements: { word: 2 } },
-	ExternCrateDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, module: { word: 3 }, alias: { word: 4 } },
+	ExternCrateDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, module: { word: 3 }, name: { word: 4 } },
 	ConstItemNode: {
 		words: 6,
 		visibility_modifier: { word: 2 },
@@ -150,7 +150,7 @@ export const records = {
 	UseDeclarationNode: { words: 4, visibility_modifier: { word: 2 }, argument: { word: 3 } },
 	ScopedUseListNode: { words: 4, path: { word: 2 }, list: { word: 3 } },
 	UseListNode: { words: 3, use_clauses: { word: 2 } },
-	UseAsClauseNode: { words: 4, name: { word: 2 }, rename: { word: 3 } },
+	UseAsClauseNode: { words: 4, path: { word: 2 }, name: { word: 3 } },
 	UseWildcardNode: { words: 3, use_wildcard_group: { word: 2 } },
 	ParametersNode: { words: 3, elements: { word: 2 } },
 	SelfParameterNode: { words: 4, reference: { word: 2, bit: 0 }, lifetime: { word: 3 }, mutable: { word: 2, bit: 1 } },

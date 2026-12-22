@@ -154,8 +154,10 @@
 (relative_import) @clause.import.relative
 (relative_import name: (_) @module)
 (relative_import level: (import_prefix "." @level))
-(aliased_import) @clause.import.alias
-(aliased_import alias: (_) @rename)
+(aliased_import) @declaration.import.specifier
+(aliased_import name: (_) @export)
+(aliased_import alias: (_) @name)
+(namespace_import_declaration) @declaration.import.namespace
 (wildcard_import) @clause.import.wildcard
 (comprehension_clauses content: (_) @element)
 (lambda_within_for_in_clause) @expression.lambda

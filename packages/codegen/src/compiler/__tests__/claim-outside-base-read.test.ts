@@ -13,7 +13,7 @@ import { rows as goRows } from '../../../../go/src/portable/index.ts';
 import typescript from '../../../../typescript/src/index.ts';
 import { rows as typescriptRows } from '../../../../typescript/src/portable/index.ts';
 
-const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause_from)) @clause.import.names';
+const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause_from)) @declaration.import.clause';
 
 vi.mock('../../bindings/input.ts', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('../../bindings/input.ts')>();
@@ -60,10 +60,10 @@ async function readsOf(language: Language, rows: PortableRows, grammar: string, 
 }
 
 describe('a claim outside its kind\'s base path reads where its test holds', () => {
-	it('typescript: the form that imports names, claimed on import_statement as clause.import.names, reads so, and an import of a module alone as the base', async () => {
+	it('typescript: the form that imports names, claimed on import_statement as declaration.import.clause, reads so, and an import of a module alone as the base', async () => {
 		expect(await readsOf(typescript, typescriptRows, 'typescript', 'ImportStatement', 'import_statement', ["import x from 'm';", "import { y } from 'm';", "import 'm';"])).toEqual([
-			'clause.import.names',
-			'clause.import.names',
+			'declaration.import.clause',
+			'declaration.import.clause',
 			'statement.import'
 		]);
 	}, FULL_PIPELINE_TIMEOUT);

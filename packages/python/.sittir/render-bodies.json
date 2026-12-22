@@ -30,7 +30,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "export"
 		},
 		{
 			"kind": "seam",
@@ -46,7 +46,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "rename"
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -3709,6 +3709,36 @@
 		{
 			"kind": "slot",
 			"name": "name"
+		}
+	],
+	"namespace_import_declaration": [
+		{
+			"kind": "seam",
+			"field": "namespace_import_declaration_before"
+		},
+		{
+			"kind": "slot",
+			"name": "module"
+		},
+		{
+			"kind": "seam",
+			"field": "as_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "as"
+		},
+		{
+			"kind": "seam",
+			"field": "as_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "namespace_import_declaration_after"
 		}
 	],
 	"nonlocal_statement": [

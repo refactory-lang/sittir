@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "30a0affc52c2b4ff322e23c07a5a3e879c764928645328fb692870b9d4806128";
+export const hash = "8ba61e7030cb41aa980525c07fd77df1cbb5c566f891b588030f99f89c32c9bd";
 
 export const renames = {
 	source_file: "file",
@@ -33,7 +33,7 @@ export const renames = {
 	type_parameter: "type_parameter_declaration",
 	const_parameter: "value_type_parameter_declaration",
 	lifetime_parameter: "lifetime_type_parameter_declaration",
-	extern_crate_declaration: "package_declaration",
+	extern_crate_declaration: "package_import_declaration",
 	block: "block_statement",
 	if_expression: "if_statement",
 	loop_expression: "loop_statement",
@@ -48,7 +48,7 @@ export const renames = {
 	where_predicate_lifetime: "lifetime_predicate_element",
 	let_condition: "let_clause",
 	match_arm: "match_case_clause",
-	use_as_clause: "alias_import_clause",
+	use_as_clause: "specifier_import_declaration",
 	use_list: "list_import_clause",
 	scoped_use_list: "scoped_list_import_clause",
 	use_wildcard: "wildcard_import_clause",
@@ -132,7 +132,7 @@ export default grammar(
 		edits: {
 			attributed_element: { "0": field("attributes") },
 			const_parameter: { "4/0/1": field("default") },
-			extern_crate_declaration: { "3": field("module") },
+			extern_crate_declaration: { "3": field("module"), "4/0/1": field("name") },
 			field_expression: { "0": field("object"), "2": field("property") },
 			field_initializer: { "0": field("attributes"), "1": field("name") },
 			field_pattern_named: { "0/0": field("by_reference"), "2/0": field("member") },
@@ -167,7 +167,7 @@ export default grammar(
 			type_item: { "6": field("value") },
 			type_parameter: { "2/0/1": field("default") },
 			unary_expression: { "1": field("argument") },
-			use_as_clause: { "0": field("name"), "2": field("rename") },
+			use_as_clause: { "2": field("name") },
 			where_predicate_lifetime: { "0": field("bounded") },
 			where_predicate_type_bound: { "1": field("bounded") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },

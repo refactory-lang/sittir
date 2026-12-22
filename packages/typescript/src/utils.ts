@@ -653,8 +653,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	416: [
 		['typeOnly', 0, 'type', '_type_only', 31],
-		['name', 1, undefined, '_name'],
-		['alias', 2, undefined, '_alias']
+		['export', 1, undefined, '_export'],
+		['name', 2, undefined, '_name']
 	],
 	417: [
 		['expression', 0, undefined, '_expression'],
@@ -3321,19 +3321,19 @@ export const structure: StructureTable = Object.freeze({
 	416: {
 		kind: 'import_specifier_as',
 		required: [
-			['_name', 'name'],
-			['_alias', 'alias']
+			['_export', 'export'],
+			['_name', 'name']
 		],
 		single: [
-			['_name', 'ImportSpecifierAs.name'],
-			['_alias', 'ImportSpecifierAs.alias']
+			['_export', 'ImportSpecifierAs.export'],
+			['_name', 'ImportSpecifierAs.name']
 		],
 		nodeOnly: [
-			['_name', 'ImportSpecifierAs.name', 'buildIdentifier(\u2026)', [1, 271]],
-			['_alias', 'ImportSpecifierAs.alias', 'buildIdentifier(\u2026)', [1]]
+			['_export', 'ImportSpecifierAs.export', 'buildIdentifier(\u2026)', [1, 271]],
+			['_name', 'ImportSpecifierAs.name', 'buildIdentifier(\u2026)', [1]]
 		],
 		booleans: [['_type_only', 'ImportSpecifierAs.typeOnly']],
-		config: ['typeOnly', 'name', 'alias']
+		config: ['typeOnly', 'export', 'name']
 	},
 	417: {
 		kind: 'parenthesized_expression_typed',

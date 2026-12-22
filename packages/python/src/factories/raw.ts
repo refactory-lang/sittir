@@ -185,6 +185,7 @@ export const buildWithClauseParen = dispatched(() => backend().buildWithClausePa
 export const buildSuiteInline = dispatched(() => backend().buildSuiteInline);
 export const buildSuiteBlock = dispatched(() => backend().buildSuiteBlock);
 export const buildSuiteEmpty = dispatched(() => backend().buildSuiteEmpty);
+export const buildNamespaceImportDeclaration = dispatched(() => backend().buildNamespaceImportDeclaration);
 export const buildComparisonOperatorComparator = dispatched(() => backend().buildComparisonOperatorComparator);
 export const buildYieldFromClause = dispatched(() => backend().buildYieldFromClause);
 export const buildCaseListPattern = dispatched(() => backend().buildCaseListPattern);
@@ -194,6 +195,7 @@ export const buildTypeParamTypeVar = dispatched(() => backend().buildTypeParamTy
 export const buildTypeParamTypeVarTuple = dispatched(() => backend().buildTypeParamTypeVarTuple);
 export const buildTypeParamParamSpec = dispatched(() => backend().buildTypeParamParamSpec);
 export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
+export const buildNames = dispatched(() => backend().buildNames);
 export const buildStringStart = dispatched(() => backend().buildStringStart);
 export const buildStringFragment = dispatched(() => backend().buildStringFragment);
 export const buildEscapeInterpolation = dispatched(() => backend().buildEscapeInterpolation);
@@ -212,7 +214,6 @@ export const buildSuiteBlockClassDeclaration = dispatched(() => backend().buildS
 export const buildDecoratedDefinitionClassDeclaration = dispatched(
 	() => backend().buildDecoratedDefinitionClassDeclaration
 );
-export const buildNames = dispatched(() => backend().buildNames);
 export const buildBareTuplePattern = dispatched(() => backend().buildBareTuplePattern);
 export const buildSpreadPattern = dispatched(() => backend().buildSpreadPattern);
 export const buildMapSpreadPattern = dispatched(() => backend().buildMapSpreadPattern);
@@ -399,6 +400,7 @@ export const _factoryMap = {
 	suite_inline: buildSuiteInline,
 	suite_block: buildSuiteBlock,
 	suite_empty: buildSuiteEmpty,
+	namespace_import_declaration: buildNamespaceImportDeclaration,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
 	case_list_pattern: buildCaseListPattern,
@@ -408,6 +410,7 @@ export const _factoryMap = {
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
 	parenthesized_pattern: buildParenthesizedPattern,
+	names: buildNames,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,
@@ -424,7 +427,6 @@ export const _factoryMap = {
 	block_class_declaration: buildBlockClassDeclaration,
 	suite_block_class_declaration: buildSuiteBlockClassDeclaration,
 	decorated_definition_class_declaration: buildDecoratedDefinitionClassDeclaration,
-	names: buildNames,
 	bare_tuple_pattern: buildBareTuplePattern,
 	spread_pattern: buildSpreadPattern,
 	map_spread_pattern: buildMapSpreadPattern,

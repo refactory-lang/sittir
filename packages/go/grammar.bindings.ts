@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "2bb360519235ab29cdd5acee08733d2a3d29e98e329cc5304ac3233e449cef60";
+export const hash = "d309528919cbe497269f95876a46c092340c7c2531065a615d0f5655f68ed7e9";
 
 export const renames = {
 	source_file: "file",
@@ -12,7 +12,7 @@ export const renames = {
 	const_spec: "constant_declaration",
 	type_spec: "declaration",
 	type_alias: "type_alias_declaration",
-	import_spec: "import_clause",
+	import_spec: "namespace_import_declaration",
 	expression_case: "switch_case_clause",
 	import_declaration: "import_statement",
 	block: "block_statement",
@@ -63,6 +63,7 @@ export default grammar(
 			continue_statement: { "1/0": field("label") },
 			func_literal: { "2": field("return_type") },
 			function_declaration: { "4": field("return_type") },
+			import_spec: { "1": field("module") },
 			method_declaration: { "4": field("return_type") },
 			method_elem: { "2": field("return_type") },
 			type_parameter_declaration: { "1": field("bounds") }

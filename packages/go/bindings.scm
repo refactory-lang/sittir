@@ -49,8 +49,8 @@
 ((field_declaration name: (identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(import_spec) @clause.import
-(import_spec name: (identifier)) @clause.import.alias
+(import_spec) @declaration.import.namespace
+(import_spec path: (_) @module)
 (import_spec name: (dot)) @clause.import.wildcard
 (expression_case) @clause.case.switch
 (type_case) @clause.case.switch

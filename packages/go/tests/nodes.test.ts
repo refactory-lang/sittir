@@ -78,7 +78,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.sourceFile.importDeclaration({
 				topLevelDeclaration: {
 					$type: TSKindId.ImportSpec,
-					path: {
+					module: {
 						$type: TSKindId.RawStringLiteral,
 						rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 					} as never
@@ -91,7 +91,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.sourceFile.importDeclaration.importSpec({
 				topLevelDeclaration: [
 					{
-						path: {
+						module: {
 							$type: TSKindId.RawStringLiteral,
 							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 						} as never
@@ -109,7 +109,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						importSpecs: [
 							{
 								$type: TSKindId.ImportSpec,
-								path: {
+								module: {
 									$type: TSKindId.RawStringLiteral,
 									rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 								} as never
@@ -151,7 +151,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importDeclaration({
 				$type: TSKindId.ImportSpec,
 				name: TSKindId.Dot as never,
-				path: {
+				module: {
 					$type: TSKindId.RawStringLiteral,
 					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 				} as never
@@ -163,7 +163,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importDeclaration({
 				$type: TSKindId.ImportSpec,
 				name: TSKindId.Dot as never,
-				path: {
+				module: {
 					$type: TSKindId.RawStringLiteral,
 					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 				} as never
@@ -178,7 +178,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_declaration sub-factories', () => {
 		it('importSpec builds the parent', () => {
 			const node = ir.importDeclaration.importSpec({
-				path: {
+				module: {
 					$type: TSKindId.RawStringLiteral,
 					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 				} as never
@@ -193,7 +193,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				importSpecs: [
 					{
 						$type: TSKindId.ImportSpec,
-						path: {
+						module: {
 							$type: TSKindId.RawStringLiteral,
 							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 						} as never
@@ -209,7 +209,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_spec', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importSpec({
-				path: {
+				module: {
 					$type: TSKindId.RawStringLiteral,
 					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 				} as never
@@ -219,7 +219,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.importSpec({
-				path: {
+				module: {
 					$type: TSKindId.RawStringLiteral,
 					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 				} as never
@@ -2415,7 +2415,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.ImportSpec,
-						path: {
+						module: {
 							$type: TSKindId.RawStringLiteral,
 							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 						} as never
@@ -2430,7 +2430,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.ImportSpec,
-						path: {
+						module: {
 							$type: TSKindId.RawStringLiteral,
 							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
 						} as never

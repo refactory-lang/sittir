@@ -48,10 +48,10 @@
       }
     },
     "aliased_import": {
-      "vocab": "clause.import.alias",
+      "vocab": "declaration.import.specifier",
       "read": [
         {
-          "vocab": "clause.import.alias",
+          "vocab": "declaration.import.specifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -60,6 +60,17 @@
       ],
       "slots": [
         {
+          "name": "export",
+          "route": "slot",
+          "slot": "export",
+          "path": [
+            {
+              "owner": "aliased_import",
+              "slot": "export"
+            }
+          ]
+        },
+        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -67,17 +78,6 @@
             {
               "owner": "aliased_import",
               "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "rename",
-          "route": "slot",
-          "slot": "rename",
-          "path": [
-            {
-              "owner": "aliased_import",
-              "slot": "rename"
             }
           ]
         }
@@ -2124,7 +2124,7 @@
                 "op": "eq",
                 "text": "==",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2150,7 +2150,7 @@
                 "op": "eq",
                 "text": "!=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2176,7 +2176,7 @@
                 "op": "eq",
                 "text": "<>",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2202,7 +2202,7 @@
                 "op": "eq",
                 "text": "<",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2228,7 +2228,7 @@
                 "op": "eq",
                 "text": ">",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2254,7 +2254,7 @@
                 "op": "eq",
                 "text": "<=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2280,7 +2280,7 @@
                 "op": "eq",
                 "text": ">=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2306,7 +2306,7 @@
                 "op": "eq",
                 "text": "in",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2332,7 +2332,7 @@
                 "op": "eq",
                 "text": "not in",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2358,7 +2358,7 @@
                 "op": "eq",
                 "text": "is",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2384,7 +2384,7 @@
                 "op": "eq",
                 "text": "is not",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2411,7 +2411,7 @@
                 "of": {
                   "op": "is",
                   "types": [
-                    312
+                    313
                   ],
                   "self": true
                 }
@@ -2528,7 +2528,7 @@
                 "op": "eq",
                 "text": "==",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2553,7 +2553,7 @@
                 "op": "eq",
                 "text": "!=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2578,7 +2578,7 @@
                 "op": "eq",
                 "text": "<>",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2603,7 +2603,7 @@
                 "op": "eq",
                 "text": "<",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2628,7 +2628,7 @@
                 "op": "eq",
                 "text": ">",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2653,7 +2653,7 @@
                 "op": "eq",
                 "text": "<=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2678,7 +2678,7 @@
                 "op": "eq",
                 "text": ">=",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2703,7 +2703,7 @@
                 "op": "eq",
                 "text": "in",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2728,7 +2728,7 @@
                 "op": "eq",
                 "text": "not in",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2753,7 +2753,7 @@
                 "op": "eq",
                 "text": "is",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -2778,7 +2778,7 @@
                 "op": "eq",
                 "text": "is not",
                 "slots": {
-                  "312": 0
+                  "313": 0
                 }
               }
             }
@@ -6149,7 +6149,7 @@
               "via": [
                 {
                   "slots": {
-                    "327": 0
+                    "329": 0
                   }
                 },
                 {
@@ -6171,7 +6171,7 @@
               "via": [
                 {
                   "slots": {
-                    "327": 0
+                    "329": 0
                   }
                 },
                 {
@@ -6203,7 +6203,7 @@
               "via": [
                 {
                   "slots": {
-                    "327": 0
+                    "329": 0
                   }
                 }
               ],
@@ -6230,7 +6230,7 @@
               "via": [
                 {
                   "slots": {
-                    "327": 0
+                    "329": 0
                   }
                 }
               ],
@@ -6247,7 +6247,7 @@
               "via": [
                 {
                   "slots": {
-                    "368": 3
+                    "371": 3
                   }
                 },
                 {
@@ -6273,7 +6273,7 @@
               "via": [
                 {
                   "slots": {
-                    "368": 3
+                    "371": 3
                   }
                 }
               ],
@@ -6292,7 +6292,7 @@
               "via": [
                 {
                   "slots": {
-                    "368": 3
+                    "371": 3
                   }
                 },
                 {
@@ -6330,7 +6330,7 @@
               "via": [
                 {
                   "slots": {
-                    "327": 0
+                    "329": 0
                   }
                 }
               ],
@@ -6357,7 +6357,7 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "368": 1
+                  "371": 1
                 }
               }
             }
@@ -6383,7 +6383,7 @@
                 "op": "eq",
                 "text": "__init__",
                 "slots": {
-                  "368": 1
+                  "371": 1
                 }
               }
             }
@@ -6402,7 +6402,7 @@
                 "op": "match",
                 "pattern": "^__.*__$",
                 "slots": {
-                  "368": 1
+                  "371": 1
                 }
               }
             }
@@ -6710,11 +6710,47 @@
         "slot": "name",
         "kinds": [
           "dotted_name",
-          "aliased_import"
+          "namespace_import_declaration"
         ],
         "terminals": [],
         "list": true
       }
+    },
+    "namespace_import_declaration": {
+      "vocab": "declaration.import.namespace",
+      "read": [
+        {
+          "vocab": "declaration.import.namespace",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "module",
+          "route": "slot",
+          "slot": "module",
+          "path": [
+            {
+              "owner": "namespace_import_declaration",
+              "slot": "module"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "namespace_import_declaration",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
     },
     "none": {
       "vocab": "literal.null",
@@ -9492,7 +9528,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  313
+                  314
                 ],
                 "slots": {
                   "224": 0
@@ -9570,14 +9606,14 @@
       },
       {
         "depth": 2,
-        "paths": 63,
+        "paths": 64,
         "kinds": 61,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 70,
-        "kinds": 58,
+        "paths": 71,
+        "kinds": 59,
         "refinements": 34
       },
       {

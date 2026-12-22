@@ -2624,29 +2624,8 @@
       }
     },
     "import_spec": {
-      "vocab": "clause.import",
+      "vocab": "declaration.import.namespace",
       "read": [
-        {
-          "vocab": "clause.import.alias",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "135": 0
-                }
-              }
-            }
-          ]
-        },
         {
           "vocab": "clause.import.wildcard",
           "toplevel": true,
@@ -2669,7 +2648,7 @@
           ]
         },
         {
-          "vocab": "clause.import",
+          "vocab": "declaration.import.namespace",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2689,35 +2668,13 @@
           ]
         },
         {
-          "name": "path",
+          "name": "module",
           "route": "slot",
-          "slot": "path",
+          "slot": "module",
           "path": [
             {
               "owner": "import_spec",
-              "slot": "path"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "path",
-          "route": "slot",
-          "slot": "path",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "path"
+              "slot": "module"
             }
           ]
         }
@@ -4968,15 +4925,15 @@
       },
       {
         "depth": 2,
-        "paths": 46,
-        "kinds": 44,
-        "refinements": 8
+        "paths": 47,
+        "kinds": 43,
+        "refinements": 9
       },
       {
         "depth": 3,
         "paths": 49,
         "kinds": 45,
-        "refinements": 29
+        "refinements": 27
       },
       {
         "depth": 4,

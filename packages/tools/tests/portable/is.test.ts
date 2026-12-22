@@ -200,9 +200,15 @@ describe('portable is: python', async () => {
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 
-	it('reads a renamed import as the import alias', () => {
-		const alias = find('import a.b as c\n', 'aliased_import');
-		expect(at('clause.import.alias')(alias)).toBe(true);
+	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, which a wildcard is not', () => {
+		const SOURCE = 'import a.b as c\nfrom m import x as y\nfrom n import *\n';
+		const namespace = find(SOURCE, 'namespace_import_declaration');
+		const specifier = find(SOURCE, 'aliased_import');
+		expect(at('declaration.import.namespace')(namespace)).toBe(true);
+		expect(at('declaration.import.specifier')(namespace)).toBe(false);
+		expect(at('declaration.import.specifier')(specifier)).toBe(true);
+		expect([namespace, specifier].map((node) => at('declaration.import')(node))).toEqual([true, true]);
+		expect(at('declaration.import')(find(SOURCE, 'wildcard_import'))).toBe(false);
 	});
 
 	it('reads a case as-pattern as the as-pattern, and a with item\'s as as no pattern', () => {
@@ -268,12 +274,14 @@ describe('portable is: rust', async () => {
 		expect(at('pattern.expression.collection.list')(slice)).toBe(true);
 	});
 
-	it('reads a numeric cast as the conversion, a renamed use as the import alias and an extern crate as the package import', () => {
+	it('reads a numeric cast as the conversion, a renamed use as the import specifier and an extern crate as the package import', () => {
 		const SOURCE = 'extern crate serde as s;\nuse a::b as c;\nfn f() -> u8 { 1 as u8 }\n';
 		const alias = find(SOURCE, 'use_as_clause');
 		const cast = find(SOURCE, 'type_cast_expression');
-		expect(at('clause.import.alias')(alias)).toBe(true);
+		expect(at('declaration.import.specifier')(alias)).toBe(true);
 		expect(at('declaration.import.package')(find(SOURCE, 'extern_crate_declaration'))).toBe(true);
+		expect(at('declaration.import')(alias)).toBe(true);
+		expect(at('declaration.import')(find(SOURCE, 'extern_crate_declaration'))).toBe(true);
 		expect(at('expression.cast.conversion')(cast)).toBe(true);
 	});
 
@@ -516,7 +524,7 @@ describe('portable is: typescript', async () => {
 		expect(at('expression.cast.assertion.angle_bracket')(angle)).toBe(true);
 		expect(at('expression.cast.satisfies')(satisfies)).toBe(true);
 		expect(at('declaration.import.alias')(alias)).toBe(true);
-		expect(at('statement.import.alias')(alias)).toBe(false);
+		expect(at('statement.import')(alias)).toBe(false);
 	});
 
 	it('reads a type parameter\'s constraint through the parameter, with no bounds clause of its own', () => {
@@ -637,8 +645,8 @@ describe('portable is: typescript', async () => {
 		for (const form of ['import_specifier_name', 'import_specifier_as']) {
 			const type = find(SOURCE, form);
 			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('clause.import.specifier')(type), form).toBe(true);
-			expect(at('clause.import.specifier')(plain), form).toBe(true);
+			expect(at('declaration.import.specifier')(type), form).toBe(true);
+			expect(at('declaration.import.specifier')(plain), form).toBe(true);
 		}
 		const typeExport = find(SOURCE, 'export_specifier');
 		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
@@ -651,8 +659,8 @@ describe('portable is: typescript', async () => {
 		for (const form of ['import_specifier_name', 'import_specifier_as']) {
 			const type = find(SOURCE, form);
 			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('clause.import.specifier.typeOnly')(type), form).toBe(true);
-			expect(at('clause.import.specifier.typeOnly')(plain), form).toBe(false);
+			expect(at('declaration.import.specifier.typeOnly')(type), form).toBe(true);
+			expect(at('declaration.import.specifier.typeOnly')(plain), form).toBe(false);
 		}
 		const typeExport = find(SOURCE, 'export_specifier');
 		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);

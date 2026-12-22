@@ -302,9 +302,8 @@
 ((match_arm match: _ @dropped) (#set! reason "the arm's pattern and guard are read through its match pattern"))
 ((last_match_arm match: _ @dropped) (#set! reason "the arm's pattern and guard are read through its match pattern"))
 ((last_match_arm trailing_comma: _ @dropped) (#set! reason "the last arm's optional comma is a position, not a fact"))
-(use_as_clause) @clause.import.alias
-(use_as_clause alias: (_) @rename)
-(use_as_clause path: (_) @name)
+(use_as_clause) @declaration.import.specifier
+(use_as_clause alias: (_) @name)
 (use_list) @clause.import.list
 (use_list (use_clauses item: (_) @items))
 (scoped_use_list) @clause.import.list.scoped

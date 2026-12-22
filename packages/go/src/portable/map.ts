@@ -14,16 +14,9 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'clause.case.switch': {
 			readonly $forms: V.Form<never, 'types' | 'value'> | V.Form<'value', 'types'> | V.Form<'types', 'value'>;
 		};
-		readonly 'clause.import': {
-			readonly $forms: V.Form<'path'>;
-		};
-		readonly 'clause.import.alias': {
-			readonly name: V.Read<GoMap, 'identifier'>;
-			readonly $forms: V.Form<'name' | 'path'>;
-		};
 		readonly 'clause.import.wildcard': {
-			readonly path: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
-			readonly $forms: V.Form<'path'>;
+			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -128,6 +121,11 @@ export interface GoMap extends V.GrammarMap {
 				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
+		};
+		readonly 'declaration.import.namespace': {
+			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
+			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'pattern.wildcard'> | '_';
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'declaration.member.field': {
 			readonly name: never;
@@ -5539,8 +5537,6 @@ export interface GoMap extends V.GrammarMap {
 		{
 			readonly 'clause.bounds': TSKindId.TypeConstraint;
 			readonly 'clause.case.switch': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
-			readonly 'clause.import': TSKindId.ImportSpec;
-			readonly 'clause.import.alias': TSKindId.ImportSpec;
 			readonly 'clause.import.wildcard': TSKindId.ImportSpec;
 			readonly 'comment.block': TSKindId.CommentArm2;
 			readonly 'comment.line': TSKindId.CommentArm1;
@@ -5552,6 +5548,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'declaration.function.private': TSKindId.FunctionDeclaration;
 			readonly 'declaration.function.public': TSKindId.FunctionDeclaration;
 			readonly 'declaration.function.signature': TSKindId.FunctionDeclaration;
+			readonly 'declaration.import.namespace': TSKindId.ImportSpec;
 			readonly 'declaration.member.field': TSKindId.FieldDeclaration;
 			readonly 'declaration.member.field.private': TSKindId.FieldDeclaration;
 			readonly 'declaration.member.field.public': TSKindId.FieldDeclaration;
@@ -5698,8 +5695,6 @@ export interface GoMap extends V.GrammarMap {
 	readonly modifiers: {
 		readonly 'clause.bounds': never;
 		readonly 'clause.case.switch': never;
-		readonly 'clause.import': never;
-		readonly 'clause.import.alias': never;
 		readonly 'clause.import.wildcard': never;
 		readonly 'comment.block': never;
 		readonly 'comment.line': never;
@@ -5711,6 +5706,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function.private': never;
 		readonly 'declaration.function.public': never;
 		readonly 'declaration.function.signature': never;
+		readonly 'declaration.import.namespace': never;
 		readonly 'declaration.member.field': never;
 		readonly 'declaration.member.field.private': never;
 		readonly 'declaration.member.field.public': never;
@@ -5826,11 +5822,12 @@ export interface GoMap extends V.GrammarMap {
 	};
 	readonly facts: {};
 	readonly decided: {
-		readonly 'clause.import.wildcard': { readonly path: 'literal.string' };
+		readonly 'clause.import.wildcard': { readonly module: 'literal.string' };
 		readonly 'declaration.function': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.private': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.public': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.function.signature': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'declaration.import.namespace': { readonly module: 'literal.string' };
 		readonly 'declaration.member.field': { readonly tag: 'literal.string' };
 		readonly 'declaration.member.field.private': { readonly tag: 'literal.string' };
 		readonly 'declaration.member.field.public': { readonly tag: 'literal.string' };
@@ -5848,7 +5845,7 @@ export interface GoMap extends V.GrammarMap {
 	readonly narrowings: {};
 	readonly tails: {
 		readonly 'clause.import.wildcard': {
-			readonly path: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
+			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 		};
 		readonly 'declaration.function': {
 			readonly parameters: {
@@ -5921,6 +5918,10 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 			};
+		};
+		readonly 'declaration.import.namespace': {
+			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
+			readonly name: { readonly 'pattern.wildcard': 'wildcard' };
 		};
 		readonly 'declaration.member.field': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };

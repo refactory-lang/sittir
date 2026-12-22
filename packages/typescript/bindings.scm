@@ -265,7 +265,7 @@
 (import_statement import_attribute: (_) @attributes)
 (import_statement module_specifier: (import_statement_clause_from source: (_) @module))
 (import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
-(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @module)) @statement.import.alias
+(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @module)) @declaration.import.alias
 (import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
@@ -310,12 +310,14 @@
 (implements_clause) @clause.implements
 (export_clause) @clause.export
 (export_clause (export_specifiers item: (_) @specifiers))
-(import_clause) @clause.import.names
+(import_clause) @declaration.import.clause
 (import_clause [(namespace_import) (named_imports)] @specifiers)
-(import_clause (import_clause_default_import (identifier) @default))
+(import_clause (import_clause_default_import (identifier) @name))
 (import_clause (import_clause_default_import (import_clause_group (_) @specifiers)))
-(namespace_import) @clause.import.namespace
-(import_specifier) @clause.import.specifier
+(namespace_import) @declaration.import.namespace
+(import_specifier) @declaration.import.specifier
+(import_specifier_as name: (_) @export)
+(import_specifier_as alias: (_) @name)
 (import_specifier_name type_keyword: "type" @typeOnly)
 (import_specifier_as type_keyword: "type" @typeOnly)
 (import_attribute) @clause.import.attributes

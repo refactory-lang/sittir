@@ -104,7 +104,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	134: [['content', 0, undefined, '_content']],
 	135: [
 		['name', 0, undefined, '_name'],
-		['path', 1, undefined, '_path']
+		['module', 1, undefined, '_module']
 	],
 	137: [['importSpecListGroup', 0, undefined, '_import_spec_list_group']],
 	139: [['content', 0, undefined, '_content']],
@@ -637,16 +637,16 @@ export const structure: StructureTable = Object.freeze({
 	},
 	135: {
 		kind: 'import_spec',
-		required: [['_path', 'path']],
+		required: [['_module', 'module']],
 		single: [
 			['_name', 'ImportSpec.name'],
-			['_path', 'ImportSpec.path']
+			['_module', 'ImportSpec.module']
 		],
 		nodeOnly: [
 			['_name', 'ImportSpec.name', 'buildIdentifier(\u2026)', [1, 6, 136]],
-			['_path', 'ImportSpec.path', 'a built RawStringLiteral / InterpretedStringLiteral', [226, 227]]
+			['_module', 'ImportSpec.module', 'a built RawStringLiteral / InterpretedStringLiteral', [226, 227]]
 		],
-		config: ['name', 'path']
+		config: ['name', 'module']
 	},
 	137: {
 		kind: 'import_spec_list',

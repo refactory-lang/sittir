@@ -14121,8 +14121,8 @@ export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandl
 		$type: TSKindId.ImportSpecifierAs as const,
 		$with: undefined as unknown as object,
 		typeOnly: O.objectImportSpecifierAs$typeOnly,
+		export: O.objectImportSpecifierAs$export,
 		name: O.objectImportSpecifierAs$name,
-		alias: O.objectImportSpecifierAs$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14141,8 +14141,8 @@ export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandl
 	};
 	node.$with = {
 		typeOnly: O.objectImportSpecifierAs$with$typeOnly,
+		export: O.objectImportSpecifierAs$with$export,
 		name: O.objectImportSpecifierAs$with$name,
-		alias: O.objectImportSpecifierAs$with$alias,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -14162,20 +14162,20 @@ function wrapImportSpecifierAs$with(node: Held, setter: string, args: readonly u
 					)
 				)
 			);
+		case 'export':
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_export']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportSpecifierAs(
+						{ ...$edited(data), _export: admitSlot(handle, TSKindId.ImportSpecifierAs, 'export', v) },
+						tree
+					)
+				)
+			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportSpecifierAs(
 						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportSpecifierAs, 'name', v) },
-						tree
-					)
-				)
-			);
-		case 'alias':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_alias']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportSpecifierAs(
-						{ ...$edited(data), _alias: admitSlot(handle, TSKindId.ImportSpecifierAs, 'alias', v) },
 						tree
 					)
 				)
@@ -26770,10 +26770,10 @@ function viewImportSpecifierName(data: RecordPosition, tree: TreeHandle): T.Impo
 function viewImportSpecifierAs$typeOnly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewImportSpecifierAs$name(this: RecordHandle) {
+function viewImportSpecifierAs$export(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.String | TSKindId.DefaultKeyword>(this, 3);
 }
-function viewImportSpecifierAs$alias(this: RecordHandle) {
+function viewImportSpecifierAs$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
 }
 function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.ImportSpecifierAs.Parsed {
@@ -26785,8 +26785,8 @@ function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.Import
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		typeOnly: viewImportSpecifierAs$typeOnly,
+		export: viewImportSpecifierAs$export,
 		name: viewImportSpecifierAs$name,
-		alias: viewImportSpecifierAs$alias,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -26798,7 +26798,7 @@ function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.Import
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeOnly: $with$typeOnly, name: $with$name, alias: $with$alias, [RECEIVER]: node };
+	node.$with = { typeOnly: $with$typeOnly, export: $with$export, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpecifierAs.Parsed;
 }
@@ -29352,6 +29352,9 @@ function $with$exponent(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$exponentSign(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.exponentSign'), _wrap, 'exponentSign', args);
+}
+function $with$export(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.export'), _wrap, 'export', args);
 }
 function $with$exportClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.exportClause'), _wrap, 'exportClause', args);

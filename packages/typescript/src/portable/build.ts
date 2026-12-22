@@ -6606,142 +6606,6 @@ const clause_import_attributes_legacy$202_elements$item = (
 	}
 	return unbuilt('clause.import.attributes.legacy.elements', value);
 };
-type clause_import_namespace$199_name$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier'];
-const clause_import_namespace$199_name = (value: clause_import_namespace$199_name$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('clause.import.namespace.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('clause.import.namespace.name', value);
-	}
-};
-type clause_import_specifier$415_name$Item =
-	| 'default'
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| PathInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string'];
-const clause_import_specifier$415_name = (value: clause_import_specifier$415_name$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('clause.import.specifier.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		case undefined:
-		case 'string':
-		case 'literal.string':
-			return unbuilt('clause.import.specifier.name', value);
-		default:
-			return unbuilt('clause.import.specifier.name', value);
-	}
-};
-type clause_import_specifier$416_alias$Item =
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier'];
-const clause_import_specifier$416_alias = (value: clause_import_specifier$416_alias$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.specifier.alias', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('clause.import.specifier.alias', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('clause.import.specifier.alias', value);
-	}
-};
-type clause_import_specifier$416_name$Item =
-	| 'default'
-	| Text<TypeScriptMap, 'identifier'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| PathInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string'];
-const clause_import_specifier$416_name = (value: clause_import_specifier$416_name$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'default':
-				return 7;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 7, 271, 425, 426])) return value;
-		return unseated('clause.import.specifier.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			if (value.$value === 'default') return identifier$7(value);
-			return identifier$1(value);
-		case undefined:
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$425(value);
-			return literal_string$426(value);
-		default:
-			return unbuilt('clause.import.specifier.name', value);
-	}
-};
 type declaration_import_alias$315_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
@@ -6803,6 +6667,134 @@ const declaration_import_alias$315_path = (value: declaration_import_alias$315_p
 			return identifier_qualified$242(value);
 		default:
 			return unbuilt('declaration.import.alias.path', value);
+	}
+};
+type declaration_import_namespace$199_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const declaration_import_namespace$199_name = (value: declaration_import_namespace$199_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.namespace.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.import.namespace.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.namespace.name', value);
+	}
+};
+type declaration_import_specifier$415_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const declaration_import_specifier$415_name = (value: declaration_import_specifier$415_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.import.specifier.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.specifier.name', value);
+	}
+};
+type declaration_import_specifier$416_export$Item =
+	| 'default'
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| PathInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string'];
+const declaration_import_specifier$416_export = (value: declaration_import_specifier$416_export$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'default':
+				return 7;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.specifier.export', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 7, 271, 425, 426])) return value;
+		return unseated('declaration.import.specifier.export', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'default') return identifier$7(value);
+			return identifier$1(value);
+		case undefined:
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$425(value);
+			return literal_string$426(value);
+		default:
+			return unbuilt('declaration.import.specifier.export', value);
+	}
+};
+type declaration_import_specifier$416_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const declaration_import_specifier$416_name = (value: declaration_import_specifier$416_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.specifier.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.import.specifier.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
 type declaration_member_constructor$483_parameters$item$Item =
@@ -6914,6 +6906,7 @@ type declaration_member_constructor$483_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -7442,8 +7435,6 @@ type declaration_member_constructor$483_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -7555,12 +7546,15 @@ const declaration_member_constructor$483_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.member.constructor.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -7978,8 +7972,6 @@ const declaration_member_constructor$483_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.member.constructor.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -8181,6 +8173,7 @@ type declaration_member_constructor_private$483_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -8709,8 +8702,6 @@ type declaration_member_constructor_private$483_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -8822,12 +8813,15 @@ const declaration_member_constructor_private$483_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.private.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -9245,8 +9239,6 @@ const declaration_member_constructor_private$483_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.member.constructor.private.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -9448,6 +9440,7 @@ type declaration_member_constructor_protected$483_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -9976,8 +9969,6 @@ type declaration_member_constructor_protected$483_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -10089,12 +10080,15 @@ const declaration_member_constructor_protected$483_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -10512,8 +10506,6 @@ const declaration_member_constructor_protected$483_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.member.constructor.protected.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -10715,6 +10707,7 @@ type declaration_member_constructor_public$483_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -11243,8 +11236,6 @@ type declaration_member_constructor_public$483_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -11356,12 +11347,15 @@ const declaration_member_constructor_public$483_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.constructor.public.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -11779,8 +11773,6 @@ const declaration_member_constructor_public$483_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.member.constructor.public.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -14933,6 +14925,7 @@ type declaration_member_static_block$287_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -15461,8 +15454,6 @@ type declaration_member_static_block$287_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -15574,12 +15565,15 @@ const declaration_member_static_block$287_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.member.static_block.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.member.static_block.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -15997,8 +15991,6 @@ const declaration_member_static_block$287_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.member.static_block.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -16152,6 +16144,7 @@ type declaration_module$313_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -16680,8 +16673,6 @@ type declaration_module$313_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -16791,12 +16782,15 @@ const declaration_module$313_statements$item = (value: declaration_module$Slots[
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.module.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -17214,8 +17208,6 @@ const declaration_module$313_statements$item = (value: declaration_module$Slots[
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.module.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.module.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -17369,6 +17361,7 @@ type declaration_module_external$312_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -17897,8 +17890,6 @@ type declaration_module_external$312_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -18008,12 +17999,15 @@ const declaration_module_external$312_statements$item = (value: declaration_modu
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.external.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.module.external.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -18431,8 +18425,6 @@ const declaration_module_external$312_statements$item = (value: declaration_modu
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.module.external.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.module.external.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -18544,6 +18536,7 @@ type declaration_module_global$399_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -19072,8 +19065,6 @@ type declaration_module_global$399_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -19183,12 +19174,15 @@ const declaration_module_global$399_statements$item = (value: declaration_module
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('declaration.module.global.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('declaration.module.global.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -19606,8 +19600,6 @@ const declaration_module_global$399_statements$item = (value: declaration_module
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('declaration.module.global.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('declaration.module.global.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -130271,6 +130263,7 @@ type statement_block$209_statements$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -130799,8 +130792,6 @@ type statement_block$209_statements$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -130910,12 +130901,15 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.block.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.block.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -131333,8 +131327,6 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.block.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.block.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -132520,6 +132512,7 @@ type statement_if$211_alternative$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -133048,8 +133041,6 @@ type statement_if$211_alternative$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -133159,12 +133150,15 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.if.alternative', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of alternative's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.if.alternative', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -133583,8 +133577,6 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 		case 'import':
 		case 'statement.import':
 			return unbuilt('statement.if.alternative', value);
-		case 'statement.import.alias':
-			return unbuilt('statement.if.alternative', value);
 		case 'labeled':
 		case 'statement.labeled':
 			return statement_labeled$226(value);
@@ -133736,6 +133728,7 @@ type statement_if$211_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -134264,8 +134257,6 @@ type statement_if$211_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -134375,12 +134366,15 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.if.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.if.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -134798,8 +134792,6 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.if.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.if.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -138506,6 +138498,7 @@ type statement_loop_counted$213_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -139034,8 +139027,6 @@ type statement_loop_counted$213_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -139145,12 +139136,15 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.counted.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.loop.counted.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -139568,8 +139562,6 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.loop.counted.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -139732,6 +139724,7 @@ type statement_loop_do_while$217_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -140260,8 +140253,6 @@ type statement_loop_do_while$217_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -140371,12 +140362,15 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.do_while.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.loop.do_while.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -140794,8 +140788,6 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.loop.do_while.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -141770,6 +141762,7 @@ type statement_loop_for_each$214_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -142298,8 +142291,6 @@ type statement_loop_for_each$214_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -142409,12 +142400,15 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.for_each.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.loop.for_each.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -142832,8 +142826,6 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -143934,6 +143926,7 @@ type statement_loop_for_each_enumerate$214_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -144462,8 +144455,6 @@ type statement_loop_for_each_enumerate$214_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -144575,12 +144566,15 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -144998,8 +144992,6 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.loop.for_each.enumerate.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -145288,6 +145280,7 @@ type statement_loop_while$216_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -145816,8 +145809,6 @@ type statement_loop_while$216_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -145927,12 +145918,15 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.loop.while.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.loop.while.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -146350,8 +146344,6 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -149221,6 +149213,7 @@ type statement_try$218_finalizer$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -149749,8 +149742,6 @@ type statement_try$218_finalizer$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -149860,12 +149851,15 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.try.finalizer', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of finalizer's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.try.finalizer', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -150284,8 +150278,6 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 		case 'import':
 		case 'statement.import':
 			return unbuilt('statement.try.finalizer', value);
-		case 'statement.import.alias':
-			return unbuilt('statement.try.finalizer', value);
 		case 'labeled':
 		case 'statement.labeled':
 			return statement_labeled$226(value);
@@ -150420,6 +150412,7 @@ type statement_try$218_statements$item$Item =
 	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -150948,8 +150941,6 @@ type statement_try$218_statements$item$Item =
 	| BuildInput<TypeScriptMap, 'statement.import'>
 	| TailInput<TypeScriptMap, 'statement.import', 'import'>
 	| TypeScriptMap['nodes']['statement.import']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -151059,12 +151050,15 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 		case 'signature':
 		case 'declaration.function.signature':
 			return unbuilt('statement.try.statements', value);
-		case 'declaration.import.alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
-		}
+		case 'alias':
+		case 'declaration.import.alias':
+			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
+				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$315(value);
+				if ((value.$modifiers ?? []).includes('ambient'))
+					return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(value, ['ambient'])));
+				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+			}
+			return unbuilt('statement.try.statements', value);
 		case 'module':
 		case 'declaration.module': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_module$313(value);
@@ -151482,8 +151476,6 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 			return statement_if$211(value);
 		case 'import':
 		case 'statement.import':
-			return unbuilt('statement.try.statements', value);
-		case 'statement.import.alias':
 			return unbuilt('statement.try.statements', value);
 		case 'labeled':
 		case 'statement.labeled':
@@ -163530,37 +163522,6 @@ const clause_import_attributes_legacy$202 = (
 		operator: 11
 	});
 };
-const clause_import_namespace$199 = (
-	input: PathInput<TypeScriptMap, 'clause.import.namespace', 'namespace'>
-): ReturnType<typeof b.namespaceImport> => {
-	const unroutedSlot = unroutedIn(input, ['name']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.namespace', unroutedSlot);
-	return b.namespaceImport(clause_import_namespace$199_name(input.name));
-};
-const clause_import_specifier$415 = (
-	input: PathInput<TypeScriptMap, 'clause.import.specifier', 'specifier'>
-): ReturnType<typeof b.importSpecifierName> => {
-	const unroutedSlot = unroutedIn(input, ['name']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.specifier', unroutedSlot);
-	return b.importSpecifierName({
-		name: clause_import_specifier$415_name(input.name),
-		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
-	});
-};
-const clause_import_specifier$416 = (
-	input: PathInput<TypeScriptMap, 'clause.import.specifier', 'specifier'>
-): ReturnType<typeof b.importSpecifierAs> => {
-	const unroutedSlot = unroutedIn(input, ['alias', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('clause.import.specifier', unroutedSlot);
-	return b.importSpecifierAs({
-		name: clause_import_specifier$416_name(input.name),
-		alias:
-			input.alias === undefined
-				? missing('clause.import.specifier.alias')
-				: clause_import_specifier$416_alias(input.alias),
-		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
-	});
-};
 const comment_block$131 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
@@ -163594,12 +163555,48 @@ const declaration_import_alias$315 = (
 	const unroutedSlot = unroutedIn(input, ['name', 'path']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.import.alias', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.import.alias', 'ambient');
+	if ((input.$modifiers ?? []).includes('typeOnly')) return unflagged('declaration.import.alias', 'typeOnly');
 	return b.importAlias({
 		name: declaration_import_alias$315_name(input.name),
 		path:
 			input.path === undefined
 				? missing('declaration.import.alias.path')
 				: declaration_import_alias$315_path(input.path)
+	});
+};
+const declaration_import_namespace$199 = (
+	input: PathInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
+): ReturnType<typeof b.namespaceImport> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.namespace', unroutedSlot);
+	return b.namespaceImport(
+		input.name === undefined
+			? missing('declaration.import.namespace.name')
+			: declaration_import_namespace$199_name(input.name)
+	);
+};
+const declaration_import_specifier$415 = (
+	input: PathInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
+): ReturnType<typeof b.importSpecifierName> => {
+	const unroutedSlot = unroutedIn(input, ['name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.specifier', unroutedSlot);
+	return b.importSpecifierName({
+		name: declaration_import_specifier$415_name(input.name),
+		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
+	});
+};
+const declaration_import_specifier$416 = (
+	input: PathInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
+): ReturnType<typeof b.importSpecifierAs> => {
+	const unroutedSlot = unroutedIn(input, ['export', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.specifier', unroutedSlot);
+	return b.importSpecifierAs({
+		export:
+			input.export === undefined
+				? missing('declaration.import.specifier.export')
+				: declaration_import_specifier$416_export(input.export),
+		name: declaration_import_specifier$416_name(input.name),
+		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const declaration_member_constructor$483 = (
@@ -166674,13 +166671,6 @@ const clause_implements = (input: ArmInput<PathInput<TypeScriptMap, 'clause.impl
 const clause_import_attributes_legacy = (input: PathInput<TypeScriptMap, 'clause.import.attributes.legacy'>) => {
 	return clause_import_attributes_legacy$202(input);
 };
-const clause_import_namespace = (input: PathInput<TypeScriptMap, 'clause.import.namespace'>) => {
-	return clause_import_namespace$199(input);
-};
-const clause_import_specifier = (input: PathInput<TypeScriptMap, 'clause.import.specifier'>) => {
-	if (input.name !== undefined && input.alias === undefined) return clause_import_specifier$415(input);
-	return clause_import_specifier$416(input);
-};
 const comment_block = (input: PathInput<TypeScriptMap, 'comment.block'>) => {
 	return comment_block$131(input);
 };
@@ -166700,6 +166690,13 @@ const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.i
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$315(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
+};
+const declaration_import_namespace = (input: PathInput<TypeScriptMap, 'declaration.import.namespace'>) => {
+	return declaration_import_namespace$199(input);
+};
+const declaration_import_specifier = (input: PathInput<TypeScriptMap, 'declaration.import.specifier'>) => {
+	if (input.name !== undefined && input.export === undefined) return declaration_import_specifier$415(input);
+	return declaration_import_specifier$416(input);
 };
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
@@ -167682,15 +167679,15 @@ export const portableBuild = {
 		export: Object.assign(clause_export, { namespace: clause_export_namespace, specifier: clause_export_specifier }),
 		extends: Object.assign(clause_extends, { type: clause_extends_type }),
 		implements: clause_implements,
-		import: {
-			attributes: { legacy: clause_import_attributes_legacy },
-			namespace: clause_import_namespace,
-			specifier: clause_import_specifier
-		}
+		import: { attributes: { legacy: clause_import_attributes_legacy } }
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
 	declaration: {
-		import: { alias: declaration_import_alias },
+		import: {
+			alias: declaration_import_alias,
+			namespace: declaration_import_namespace,
+			specifier: declaration_import_specifier
+		},
 		member: {
 			constructor: Object.assign(declaration_member_constructor, {
 				private: declaration_member_constructor_private,

@@ -1305,74 +1305,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'clause.import.alias': {
-			root: true,
-			arms: [
-				{
-					kind: 227,
-					builder: 'useAsClause',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [227, 'name'],
-									kinds: [1, 129, 130, 260, 494],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										crate: 130,
-										self: 494,
-										super: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'rename',
-							steps: [
-								{
-									key: 'rename'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [227, 'rename'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'rename']
-						}
-					]
-				}
-			]
-		},
 		'clause.import.list': {
 			root: true,
 			arms: [
@@ -11462,7 +11394,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11470,7 +11402,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -11529,7 +11461,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11537,7 +11469,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -11630,7 +11562,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11638,7 +11570,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -11716,7 +11648,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11724,7 +11656,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -11817,7 +11749,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11825,7 +11757,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -11918,7 +11850,7 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'alias',
+									key: 'name',
 									optional: true
 								}
 							],
@@ -11926,7 +11858,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'alias'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -12041,6 +11973,74 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['module', 'path']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.specifier': {
+			root: true,
+			arms: [
+				{
+					kind: 227,
+					builder: 'useAsClause',
+					slots: [
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [227, 'path'],
+									kinds: [1, 129, 130, 260, 494],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 130,
+										self: 494,
+										super: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [227, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -57548,7 +57548,7 @@ export const build: PortableBuildTable = {
 						[192, 'path'],
 						[223, 'argument'],
 						[225, 'path'],
-						[227, 'name'],
+						[227, 'path'],
 						[260, 'qualifier'],
 						[260, 'name'],
 						[261, 'qualifier'],
@@ -57578,7 +57578,7 @@ export const build: PortableBuildTable = {
 						[192, 'path'],
 						[223, 'argument'],
 						[225, 'path'],
-						[227, 'name'],
+						[227, 'path'],
 						[260, 'qualifier'],
 						[261, 'qualifier'],
 						[262, 'qualifier'],
@@ -57606,7 +57606,7 @@ export const build: PortableBuildTable = {
 						[192, 'path'],
 						[223, 'argument'],
 						[225, 'path'],
-						[227, 'name'],
+						[227, 'path'],
 						[260, 'qualifier'],
 						[261, 'qualifier'],
 						[262, 'qualifier'],
@@ -57829,7 +57829,7 @@ export const build: PortableBuildTable = {
 						[222, 'value'],
 						[223, 'argument'],
 						[225, 'path'],
-						[227, 'name'],
+						[227, 'path'],
 						[231, 'pattern'],
 						[232, 'name'],
 						[242, 'function'],

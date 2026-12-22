@@ -929,16 +929,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('use_as_clause', () => {
 		it('factory produces correct type', () => {
 			const node = ir.useAsClause({
-				name: TSKindId.SelfModule as never,
-				rename: { $type: TSKindId.Identifier, text: 'test' } as never
+				path: TSKindId.SelfModule as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.UseAsClause);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.useAsClause({
-				name: TSKindId.SelfModule as never,
-				rename: { $type: TSKindId.Identifier, text: 'test' } as never
+				path: TSKindId.SelfModule as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
