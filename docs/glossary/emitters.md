@@ -8384,26 +8384,24 @@ The union of the grammar's trivia kind types, `AnyUntypedNode` when it has none:
 
 ### `packages/codegen/src/emitters/client-utils.ts::module`
 
-Emits the grammar's `utils.ts`: its trivia facts (`triviaFacts`) and the runtime bound to its type map (`bindRuntime`), destructured as `isNode`. Every other runtime helper is grammar-free and generated code imports it from `@sittir/common/utils`. The binding stays in its own module rather than `api.ts`: the factories index calls `hoist` while it loads, and `api.ts` reads `ir` while it loads, so a factory importing the runtime from `api.ts` would reach `ir` before it is initialised.
+Builds the input of the grammar's `utils.ts`: its trivia facts (`triviaFacts`) and the runtime bound to its type map (`bindRuntime`), destructured as `isNode`. Every other runtime helper is grammar-free and generated code imports it from `@sittir/common/utils`. The binding stays in its own module rather than `api.ts`: the factories index calls `hoist` while it loads, and `api.ts` reads `ir` while it loads, so a factory importing the runtime from `api.ts` would reach `ir` before it is initialised.
 
-### `packages/codegen/src/emitters/client-utils.ts::emitTriviaFacts`
+### `packages/codegen/src/emitters/inputs/utils.ts::TriviaFactsInput`
 
-Emits `triviaFacts`, the grammar's `TriviaFacts<TSKindId>` (checked with `satisfies`, so its `kindName` takes only the grammar's kind ids), which the language hooks carry to the engine, and which a node's `$trivia` reads through its engine:
-- `kindName`, from `KIND_NAMES`;
+The facts behind `triviaFacts`, the grammar's `TriviaFacts<TSKindId>` (checked with `satisfies`, so its `kindName`, which the emitter spells from `KIND_NAMES`, takes only the grammar's kind ids), which the language hooks carry to the engine and a node's `$trivia` reads through its engine:
 - `kinds`, the trivia kind names (`triviaKinds`); the runtime refuses a node or kind id of any other kind, saying it is not an extra;
-- `innerKinds` (`INNER_SITES`), the kinds with an inner side;
-- `whitespace` (`whitespaceTrivia`), when the grammar has lexical extras: loose text the extras run accepts becomes the kind id of the whitespace kind spelled exactly so, and any other such text is refused;
+- `whitespace` (`whitespaceTrivia`; the run's source and flags, and each text's kind id), when the grammar has lexical extras: loose text the extras run accepts becomes the kind id of the whitespace kind spelled exactly so, and any other such text is refused;
 - `rebuildWrappers` (`rebuildWrapperKindIds`), engine plumbing: the kind ids of what a rebuild constructs around an existing node;
 - `listKinds` (`listKindIds`), engine plumbing: the kind ids of the grammar's list kinds, whose rebuilt nodes keep the source identity of the list they replace;
 - `layout` (`layoutTriviaKindIds`): the kind ids of the trivia members that spell layout rather than content, which a consumer that prints content without format leaves out (`seatTableSides`);
-- `innerRegions` (`innerRegions`), engine plumbing: for each kind with an inner side, the storage keys inside its inner gap, over which a built node's emptiness is judged;
+- `innerRegions` (`innerRegions`), engine plumbing, as pairs of kind id and regions: for each kind with an inner side, the storage keys inside its inner gap, over which a built node's emptiness is judged;
 - `namedUnits` (`namedUnitKindIds`), engine plumbing: the unit kind ids the parser names, the only stored units that own sides inside that gap.
 
 The render engine passes both sets to `createNativeEngine` (`emitRenderEngine`), so the engine's trivia view and a tool's view built from the engine's facts answer from one emitted set.
 
 The facts carry no `comment` builder and no render or edit: a node renders and edits through the engine it belongs to. A grammar with a default trivia form passes its comment builder in the language hooks' `trivia` (`emitApi`), where `api.ts` imports the coercer.
 
-`triviaFacts` is frozen, with its whitespace run table.
+The emitter adds `innerKinds` (`INNER_SITES`), the kinds with an inner side, and freezes `triviaFacts` with its whitespace run table.
 
 ### `packages/codegen/src/emitters/client-utils.ts::queryRoutesOf`
 
@@ -8411,19 +8409,35 @@ How the parser delivers a slot's children, read from its values: a value with a 
 
 ### `packages/codegen/src/emitters/client-utils.ts::querySlotRows`
 
-Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`, `undefined` otherwise), and last the key the node stores the slot under (`storageKeyOf`). Every row has all four places, so no reader's index moves when a keyword is absent. The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
+Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`), and the key the node stores the slot under (`storageKeyOf`). The emitter writes each slot with all four places, so no reader's index moves when a keyword is absent. The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
 
 ### `packages/codegen/src/emitters/client-utils.ts::RECORDER_FLAG_KEY`
 
 The member a `where` recorder tests a flag by (`common/src/query.ts::flagRef`), which no slot may be read as.
 
-### `packages/codegen/src/emitters/client-utils.ts::emitQuerySlots`
+### `packages/codegen/src/emitters/inputs/utils.ts::QuerySlotInput`
 
-Emits `querySlots`, the `querySlotRows` table as a frozen object keyed by kind id, each row written in full with an absent keyword as `undefined` (JSON would turn it into `null`). The language hooks carry it to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
+One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, and the spellings of a slot whose grammar spells a member more than one way. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
 
-### `packages/codegen/src/emitters/client-utils.ts::emitStructure`
+### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
-Emits `structure`, the factories emitter's structure table as a frozen object keyed by kind id. The language hooks carry it to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+
+### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
+
+The whitespace facts of a grammar with lexical extras: the run's source and flags, and the kind id of the whitespace kind spelled by each text.
+
+### `packages/codegen/src/emitters/inputs/utils.ts::UtilsEmitInput`
+
+What `src/utils.ts` says: the name of the grammar's type map, the trivia facts, each kind's query slots and its structure row, all as data a child process can receive (pairs, not maps).
+
+### `packages/codegen/src/emitters/client-utils.ts::utilsEmitInput`
+
+The input of `utils.ts`, from the node map: the type map's name, the trivia facts as the node map states them with the trivia kind names sorted, the query slot rows and the factories emitter's structure table by kind id.
+
+### `packages/codegen/src/emitters/client-utils.ts::EmitClientUtilsConfig`
+
+What `utilsEmitInput` reads: the grammar, its node map and inner-side context, the trivia kind names and the structure table.
 
 ### `packages/codegen/src/emitters/emit.ts::module`
 

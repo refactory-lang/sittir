@@ -273,7 +273,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is] = await Promise.all([
+		const [renderEngine, api, backend, consts, options, kinds, types, typesInternal, is, utils] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -294,7 +294,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/kinds.ts', 'kinds.ts', emitted.kinds),
 			moduleText('src/types.ts', 'types.ts', emitted.types),
 			moduleText('src/types-internal.ts', 'types-internal.ts', emitted.typesInternal),
-			moduleText('src/is.ts', 'is.ts', emitted.is)
+			moduleText('src/is.ts', 'is.ts', emitted.is),
+			moduleText('src/utils.ts', 'utils.ts', emitted.utils)
 		]);
 
 		const result: GeneratedFiles = {
@@ -311,7 +312,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
-			utils: emitted.utils,
+			utils,
 			reparseHosts,
 			from: emitted.from,
 			consts,

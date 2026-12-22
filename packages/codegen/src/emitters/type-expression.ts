@@ -118,7 +118,7 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 
 const WORD = /(?<![.\w$])[A-Za-z_$][\w$]*/g;
 
-export const wordsOf = (text: string): string[] => text.match(WORD) ?? [];
+export const wordsOf = (text: string): string[] => text.replaceAll('...', ' ').match(WORD) ?? [];
 
 export function referencedTypeNames(type: TypeExpression): string[] {
 	const own = ((): string[] => {
