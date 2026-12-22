@@ -15,16 +15,17 @@ const ITEM_CLAIMS = ['(word) @element.word', '(word (name) @name)', '(digit) @el
 
 interface Around {
 	readonly source: string;
-	readonly rules: readonly string[];
+	readonly rules: (union: string) => readonly string[];
 	readonly claims: readonly string[];
 }
 
 async function unionBuild(forms: readonly (readonly [variant: string, body: string])[], items: readonly string[], itemClaims: readonly string[] = [], folded = forms.map(([variant]) => variant), around?: Around) {
 	const kinds = forms.map(([variant]) => `union_${variant}`);
 	const merged = folded.map((variant) => `union_${variant}`);
+	const union = `choice(${kinds.map((kind) => `$.${kind}`).join(', ')})`;
 	const raw = await evaluateTempGrammar(
-		{ extras: '/\\s/', rules: [around?.source ?? 'source: ($) => repeat($.union)', `union: ($) => choice(${forms.map(([, body]) => body).join(', ')})`, ...(around?.rules ?? []), ...items].join(', ') },
-		`edits: { union: { ${forms.map(([variant], at) => `${at}: variant('${variant}'${at === 0 ? ', { default: true }' : ''})`).join(', ')} } }`,
+		{ extras: '/\\s/', rules: [around?.source ?? `source: ($) => repeat(${union})`, ...forms.map(([variant, body]) => `union_${variant}: ($) => ${body}`), ...(around?.rules(union) ?? []), ...items].join(', ') },
+		'',
 		{ bindings: `edits: { ${merged[0]}: { '.': merge('or_union', [${merged.map((kind) => `'${kind}'`).join(', ')}]) } }` }
 	);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
@@ -140,7 +141,7 @@ describe('the arms of a fold', () => {
 			['list', 'prefix'],
 			{
 				source: 'source: ($) => repeat(choice($.ha, $.hc))',
-				rules: ["ha: ($) => seq('a', field('child', $.union))", "hc: ($) => seq('c', field('child', $.bracket))", `bracket: ($) => seq('[', ${listOf('$.digit')}, ']')`],
+				rules: (union) => [`ha: ($) => seq('a', field('child', ${union}))`, "hc: ($) => seq('c', field('child', $.bracket))", `bracket: ($) => seq('[', ${listOf('$.digit')}, ']')`],
 				claims: [`(bracket) @${UNION}`, '(bracket item: (_) @items)']
 			}
 		);
