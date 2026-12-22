@@ -5293,14 +5293,6 @@ in the namespace it costs nothing until `Options` is read. Kinds that share
 a display share a root; the one that owns its display (`ownsItsDisplay`) is
 kept, and any other pair fails at codegen.
 
-### `packages/codegen/src/emitters/types.ts::leafTextType`
-
-```text
-/** The text a text-constructible leaf's factory takes and its `Terminal`
- *  carries: an enum's literal union, else `string` (a pattern). One
- *  derivation for the alias, the `LeafNs` row and the namespace. */
-```
-
 ### `packages/codegen/src/emitters/types.ts::collectAndEmitTokenTypeAliases`
 
 ```text
@@ -7083,7 +7075,7 @@ The text of a property name: an identifier as written, a string name in quotes, 
 
 ### `packages/codegen/src/emitters/inputs/types.ts::InterfaceItem`
 
-An interface declaration of a types module, exported or not: its name, the types it extends, its member signatures, the line comments that open it and an optional doc comment.
+An interface declaration of a types module, exported or not: its name, the types it extends, its member signatures, the line comments that open it and an optional doc comment. `verbatimMembers` are member lines the factory emitter's construction surface writes as text; the pinned renderer reads them as an interface body and places the member nodes after the typed members. They are a named exception that goes when the surface's members become signatures.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
 

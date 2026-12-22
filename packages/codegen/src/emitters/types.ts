@@ -20,7 +20,7 @@ import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem } from './type-items.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
-import type { EnumMemberItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
+import type { EnumMemberItem, InterfaceItem, KindNameCaseItem, TypeAliasItem } from './inputs/types.ts';
 import { arrayType, computedPropertyName, functionType, genericType, lookupType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
 import { buildTriviaNodeType, resolveTriviaTypeNames } from './client-utils.ts';
 export { collectCatalogKinds, kindDiscriminantExpr } from './kind-discriminant.ts';
@@ -35,8 +35,12 @@ function stampedDiscriminantType(
 	return kindDiscriminantType(kind, nodeMap, kindEntries);
 }
 
+function kindIdOrNeverType(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	return hasKindId(kind, kindEntries) ? kindDiscriminantType(kind, nodeMap, kindEntries) : predefinedType('never');
+}
+
 function kindIdOrNever(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	return hasKindId(kind, kindEntries) ? kindDiscriminantExpr(kind, nodeMap, kindEntries) : 'never';
+	return printTypeExpression(kindIdOrNeverType(kind, nodeMap, kindEntries));
 }
 
 function kindDiscriminantTypeOrLiteral(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
@@ -250,12 +254,10 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const layoutKinds = nodeMap.layout;
 	for (const kind of keywordNamespaceKinds) {
 		const node = nodeMap.nodes.get(kind)!;
-		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
-		lines.push(
-			layoutKinds.has(kind)
-				? `export interface ${node.typeName}Ns extends LayoutNs<${id}, ${id}> {}`
-				: `export interface ${node.typeName}Ns extends KeywordNs<${id}, ${asciiJson(fixedTextOfKind(node))}, ${id}> {}`
-		);
+		const id = kindDiscriminantType(kind, nodeMap, kindEntries);
+		const text = fixedTextOfKind(node);
+		if (!layoutKinds.has(kind) && text === undefined) throw new Error(`types emitter: keyword kind '${kind}' has no fixed text`);
+		lines.item(namespaceInterface(node.typeName, layoutKinds.has(kind) || text === undefined ? genericType('LayoutNs', id, id) : genericType('KeywordNs', id, literalType(text), id), []));
 	}
 	const leafNamespaceKinds = leafKinds.filter((kind) => {
 		const node = nodeMap.nodes.get(kind)!;
@@ -267,8 +269,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	});
 	for (const kind of leafNamespaceKinds) {
 		const node = nodeMap.nodes.get(kind)!;
-		lines.push(
-			`export interface ${node.typeName}Ns extends LeafNs<${node.typeName}, ${leafConstructionTextType(node)}, ${node.typeName}.Bound, ${kindIdOrNever(kind, nodeMap, kindEntries)}> {}`
+		lines.item(
+			namespaceInterface(
+				node.typeName,
+				genericType('LeafNs', typeIdentifier(node.typeName), leafConstructionType(node), qualifiedIdentifier(node.typeName, 'Bound'), kindIdOrNeverType(kind, nodeMap, kindEntries)),
+				[]
+			)
 		);
 	}
 	lines.push('');
@@ -278,36 +284,26 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		...keywordNamespaceKinds,
 		...leafNamespaceKinds.filter((kind) => hasKindId(kind, kindEntries))
 	];
-	lines.push('export interface NamespaceMap {');
-	for (const kind of namespaceMapKinds) {
-		const node = nodeMap.nodes.get(kind)!;
-		lines.push(`  [${kindDiscriminantOrLiteral(kind, nodeMap, kindEntries)}]: ${node.typeName}Ns;`);
-	}
-	lines.push('}');
+	const keyedBy = (kinds: readonly string[], valueOf: (node: AssembledNode, kind: string) => TypeExpression | undefined): PropertySignature[] =>
+		kinds.flatMap((kind) => {
+			const value = valueOf(nodeMap.nodes.get(kind)!, kind);
+			return value === undefined ? [] : [{ name: computedPropertyName(kindDiscriminantTypeOrLiteral(kind, nodeMap, kindEntries)), type: value }];
+		});
+	lines.item({ kind: 'interface', name: 'NamespaceMap', exported: true, members: keyedBy(namespaceMapKinds, (node) => typeIdentifier(`${node.typeName}Ns`)) });
 	lines.push('');
 	const surfaceKinds = [...namespaceKinds, ...leafNamespaceKinds.filter((kind) => hasKindId(kind, kindEntries))];
 	for (const surfaceName of ['Bound', 'Parsed']) {
-		lines.push(`export interface ${surfaceName}ByKindId {`);
-		for (const kind of surfaceKinds) {
-			const node = nodeMap.nodes.get(kind)!;
-			lines.push(`  [${kindDiscriminantOrLiteral(kind, nodeMap, kindEntries)}]: ${node.typeName}.${surfaceName};`);
-		}
-		lines.push('}');
+		lines.item({ kind: 'interface', name: `${surfaceName}ByKindId`, exported: true, members: keyedBy(surfaceKinds, (node) => qualifiedIdentifier(node.typeName, surfaceName)) });
 		lines.push('');
 	}
-	lines.push('export interface PortableReads {}', '');
-
-	const fixedTextKindIds = new Set(fixedTextKinds(nodeMap, kindEntries).map(([kind]) => kindDiscriminantExpr(kind, nodeMap, kindEntries)));
-	lines.push(`export type FixedTextKindId = ${fixedTextKindIds.size > 0 ? [...fixedTextKindIds].join(' | ') : 'never'};`);
+	lines.item({ kind: 'interface', name: 'PortableReads', exported: true, members: [] });
 	lines.push('');
 
-	lines.push('export interface TypeKeyOf {');
-	for (const kind of namespaceMapKinds) {
-		const node = nodeMap.nodes.get(kind)!;
-		if (node.typeKey === undefined || !hasKindId(kind, kindEntries)) continue;
-		lines.push(`  [${kindDiscriminantOrLiteral(kind, nodeMap, kindEntries)}]: ${asciiJson(node.typeKey)};`);
-	}
-	lines.push('}');
+	const fixedTextKindIds = uniqueTypes(fixedTextKinds(nodeMap, kindEntries).map(([kind]) => kindDiscriminantType(kind, nodeMap, kindEntries)));
+	lines.item({ kind: 'typeAlias', name: 'FixedTextKindId', exported: true, type: unionType(fixedTextKindIds) });
+	lines.push('');
+
+	lines.item({ kind: 'interface', name: 'TypeKeyOf', exported: true, members: keyedBy(namespaceMapKinds, (node, kind) => (node.typeKey === undefined || !hasKindId(kind, kindEntries) ? undefined : literalType(node.typeKey))) });
 	lines.push('');
 
 	lines.push("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K]['Config'];");
@@ -678,13 +674,9 @@ function leafTextTypeOf(node: AssembledNode): TypeExpression {
 	return storage.modelType === 'enum' ? stringUnionType(storage.values) : predefinedType('string');
 }
 
-function leafTextType(node: AssembledNode): string {
-	return printTypeExpression(leafTextTypeOf(node));
-}
-
-function leafConstructionTextType(node: AssembledNode): string {
+function leafConstructionType(node: AssembledNode): TypeExpression {
 	const shape = numericLeafShape(node.kind, node);
-	return shape === undefined ? leafTextType(node) : `string | ${numberInputType(shape)}`;
+	return shape === undefined ? leafTextTypeOf(node) : unionType([predefinedType('string'), ...(shape.base === 'float' ? [predefinedType('number')] : [predefinedType('number'), predefinedType('bigint')])]);
 }
 
 interface EmittedSupertype {
@@ -855,8 +847,8 @@ function assertNoCamelCaseCollisions(nodeKinds: string[]): void {
 }
 
 interface CoercerRowArgs {
-	readonly bare: string | undefined;
-	readonly kind: string;
+	readonly bare: TypeExpression | undefined;
+	readonly kind: TypeExpression;
 	readonly heldBare: boolean;
 }
 
@@ -870,15 +862,19 @@ function coercerRowArgs(
 	const bare = (() => {
 		switch (fromBareInput(node, nodeMap)) {
 			case 'value':
-				return asciiJson(bareValueSlot(node, nodeMap)!.storageName);
+				return literalType(bareValueSlot(node, nodeMap)!.storageName);
 			case 'elements':
-				return asciiJson(canonicalSeparatedListField(storageNodeOf(node) as AssembledList).storageName);
+				return literalType(canonicalSeparatedListField(storageNodeOf(node) as AssembledList).storageName);
 			case null:
 				return undefined;
 		}
 	})();
 	const heldBare = !(storageNodeOf(node) instanceof AbstractAssembledCompound && storageNodeOf(node).foldsFixedWord) && !isAffixedLeaf(node);
-	return { bare, kind: kindIdOrNever(kind, nodeMap, kindEntries), heldBare };
+	return { bare, kind: kindIdOrNeverType(kind, nodeMap, kindEntries), heldBare };
+}
+
+function namespaceInterface(typeName: string, base: TypeExpression, members: readonly PropertySignature[]): InterfaceItem {
+	return { kind: 'interface', name: `${typeName}Ns`, exported: true, extends: [base], members };
 }
 
 function emitNamespaceInterfaceLine(
@@ -892,26 +888,32 @@ function emitNamespaceInterfaceLine(
 		if (coercer !== undefined) {
 			throw new Error(`types emitter: '${typeName}' has a coercer but no construction surface`);
 		}
-		lines.push(
-			`export interface ${typeName}Ns extends NodeNs<${typeName}, LeafScalarMap, LeafStringMap, NamespaceMap> {}`
-		);
+		lines.item(namespaceInterface(typeName, genericType('NodeNs', typeIdentifier(typeName), typeIdentifier('LeafScalarMap'), typeIdentifier('LeafStringMap'), typeIdentifier('NamespaceMap')), []));
 		return;
 	}
-	lines.push(
-		`export interface ${typeName}Ns extends NodeNs<`,
-		`  ${typeName},`,
-		'  LeafScalarMap,',
-		'  LeafStringMap,',
-		'  NamespaceMap,',
-		`  ${typeName}.Bound,`,
-		`  ${coercer?.bare ?? 'never'},`,
-		`  ${coercer?.kind ?? 'never'},`,
-		`  ${typeName}.Parsed,`,
-		...(coercer?.bare !== undefined && !coercer.heldBare ? [`  ${emptyTypeName ?? 'never'},`, '  never'] : [`  ${emptyTypeName ?? 'never'}`]),
-		'> {',
-		`  readonly BuildArgs: ${typeName}.BuildArgs;`,
-		`  readonly LooseArgs: ${typeName}.LooseArgs;`,
-		'}'
+	const never = predefinedType('never');
+	const empty = emptyTypeName === undefined ? never : typeIdentifier(emptyTypeName);
+	lines.item(
+		namespaceInterface(
+			typeName,
+			genericType(
+				'NodeNs',
+				typeIdentifier(typeName),
+				typeIdentifier('LeafScalarMap'),
+				typeIdentifier('LeafStringMap'),
+				typeIdentifier('NamespaceMap'),
+				qualifiedIdentifier(typeName, 'Bound'),
+				coercer?.bare ?? never,
+				coercer?.kind ?? never,
+				qualifiedIdentifier(typeName, 'Parsed'),
+				empty,
+				...(coercer?.bare !== undefined && !coercer.heldBare ? [never] : [])
+			),
+			[
+				{ name: 'BuildArgs', readonly: true, type: qualifiedIdentifier(typeName, 'BuildArgs') },
+				{ name: 'LooseArgs', readonly: true, type: qualifiedIdentifier(typeName, 'LooseArgs') }
+			]
+		)
 	);
 }
 

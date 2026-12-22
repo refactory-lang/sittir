@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
-import type { TypesEmitInput } from '../../inputs/types.ts';
+import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
 import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType } from '../../type-expression.ts';
-import { TypesLines } from '../../type-items.ts';
+import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
 const written = async (module: 'src/types.ts' | 'src/types-internal.ts', input: TypesEmitInput): Promise<string> => {
@@ -151,6 +151,21 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(text).toContain('\tinterface Surface {}');
 		expect(text).toContain('\ttype Hidden = Y;');
 		expect(text).toContain('\texport namespace Curly {\n\t\texport type Config = Z;\n\t}');
+	});
+
+	it('writes the member text of a surface after the typed members, in the interface and in a namespace', async () => {
+		const surface = (exported: boolean): InterfaceItem => ({
+			kind: 'interface',
+			name: 'Bound',
+			exported,
+			extends: [typeIdentifier('Base')],
+			members: [{ name: '$type', readonly: true, type: qualifiedIdentifier('K', 'A') }],
+			verbatimMembers: ['readonly a: X;', 'readonly b?: (y: Z) => W;']
+		});
+		const text = await written('src/types.ts', { items: [surface(true), { kind: 'namespace', name: 'Foo', exported: true, members: [surface(true)] }] });
+		expect(text).toContain('export interface Bound extends Base {\n\treadonly $type: K.A;\n\treadonly a: X;\n\treadonly b?: (y: Z) => W;\n}');
+		expect(text).toContain('\texport interface Bound extends Base {\n\t\treadonly $type: K.A;\n\t\treadonly a: X;\n\t\treadonly b?: (y: Z) => W;\n\t}');
+		expect(printItem(surface(true))).toBe('export interface Bound extends Base {\n  readonly $type: K.A;\n  readonly a: X;\n  readonly b?: (y: Z) => W;\n}');
 	});
 
 	it('prints the verbatim type text as written', () => {

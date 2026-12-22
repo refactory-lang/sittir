@@ -21,6 +21,7 @@ export interface InterfaceItem {
 	readonly exported: boolean;
 	readonly extends?: readonly TypeExpression[];
 	readonly members: readonly PropertySignature[];
+	readonly verbatimMembers?: readonly string[];
 	readonly comment?: readonly string[];
 	readonly doc?: string;
 }

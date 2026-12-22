@@ -24,6 +24,13 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return [];
 		}
 	};
+	const interfacesOf = (item: TypesItem | NamespaceMember): readonly InterfaceItem[] => (item.kind === 'interface' ? [item] : item.kind === 'namespace' ? item.members.flatMap(interfacesOf) : []);
+	const surfaces = new Map<InterfaceItem, readonly unknown[]>();
+	for (const item of input.items.flatMap(interfacesOf)) {
+		if (item.verbatimMembers === undefined || item.verbatimMembers.length === 0) continue;
+		const [declaration] = read(`interface _ {\n${item.verbatimMembers.join('\n')}\n}`) as readonly { body(): { members(): Iterable<unknown> } }[];
+		surfaces.set(item, [...declaration!.body().members()]);
+	}
 	const texts = input.items.flatMap((item) => typesOf(item).flatMap(verbatimTypeTexts));
 	if (texts.length > 0) {
 		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
@@ -43,7 +50,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
 	const alias = (item: TypeAliasItem) => exportedWhen(item.exported, t.typeAliasDeclaration({ name: item.name, value: typeNodeOf(t, item.type, verbatim) }));
 	const declaredInterface = (item: InterfaceItem) => {
-		const body = t.interfaceBody.curly({ members: item.members.map((member) => signatureOf(t, member, verbatim)) });
+		const body = t.interfaceBody.curly({ members: [...item.members.map((member) => signatureOf(t, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
 		const heritage = item.extends === undefined || item.extends.length === 0 ? undefined : t.extendsTypeClause(...(item.extends.map((type) => typeNodeOf(t, type, verbatim)) as [never, ...never[]]));
 		return exportedWhen(item.exported, t.interfaceDeclaration({ name: item.name, ...(heritage === undefined ? {} : { extendsTypeClause: heritage }), body }));
 	};

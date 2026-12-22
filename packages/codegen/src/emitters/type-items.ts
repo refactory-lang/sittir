@@ -25,7 +25,8 @@ function printMembers(members: readonly PropertySignature[], depth: number): str
 
 function printInterface(item: InterfaceItem): string {
 	const heritage = item.extends === undefined || item.extends.length === 0 ? '' : ` extends ${item.extends.map(printTypeExpression).join(', ')}`;
-	return `${item.exported ? 'export ' : ''}interface ${item.name}${heritage} {\n${printMembers(item.members, 1)}}`;
+	const verbatim = (item.verbatimMembers ?? []).map((text) => `  ${text}\n`).join('');
+	return `${item.exported ? 'export ' : ''}interface ${item.name}${heritage} ${item.members.length === 0 && verbatim === '' ? '{}' : `{\n${printMembers(item.members, 1)}${verbatim}}`}`;
 }
 
 const docOf = (item: { readonly doc?: string }): string => (item.doc === undefined ? '' : `/** ${item.doc} */\n`);
