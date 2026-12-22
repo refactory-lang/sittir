@@ -226,10 +226,6 @@ The grammar's `api.ts`: the implementation a language descriptor loads. It decla
 The trivia hook: the `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither. The factory imports are those builders, one line per module.
 
 
-### `packages/codegen/src/emitters/inputs/types.ts::VerbatimItem`
-
-A run of statements the generator has not yet turned into declarations, given as source text. The pinned emitter reads it into nodes through the pinned engine and places them in order, so the module stays one tree from one emitter. It exists while the sections of the types modules move to structured declarations one at a time, and a test pins that none remains once the last section has moved.
-
 ### `packages/codegen/src/emitters/inputs/types.ts::TypesItem`
 
 One part of a types module's emit input, in output order.
@@ -237,6 +233,26 @@ One part of a types module's emit input, in output order.
 ### `packages/codegen/src/emitters/inputs/types.ts::TypesEmitInput`
 
 What `src/types.ts` and `src/types-internal.ts` say: their items in output order. Both modules take the same input shape and the same emitter.
+
+### `packages/codegen/src/emitters/inputs/types.ts::ImportSpecifierInput`
+
+One name an import takes from a module: its `name` there and, when it differs, the `local` name it is bound to.
+
+### `packages/codegen/src/emitters/inputs/types.ts::ImportItem`
+
+A named import of a types module. A type-only import names `typeOnly`; `reexport` also exports the same names from the same source, which no pruning drops.
+
+### `packages/codegen/src/emitters/inputs/types.ts::NamespaceImportItem`
+
+A type-only import of a whole module under one name.
+
+### `packages/codegen/src/emitters/inputs/types.ts::ExportStarItem`
+
+A type-only export of everything a module exports.
+
+### `packages/codegen/src/emitters/inputs/types.ts::ModuleImport`
+
+An item that brings names into a types module or passes them on: a named import, a namespace import or an export star. The module's imports open its item list, in the order the module lists them.
 
 ### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
 
@@ -1239,7 +1255,7 @@ The name an import specifier binds in the module: `Y` for `X as Y`, otherwise `X
 
 ### `packages/codegen/src/emitters/types.ts::VOCABULARY_IMPORTS`
 
-The `@sittir/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `pruneUnusedImports` keeps only those the module's body uses, so there is no per-name usage flag to keep in step with the list. The keyword-presence brand is imported as `BaseBooleanKeyword`, with the same `Base` prefix as the other vocabulary imports, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
+The `@sittir/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `usedImports` keeps only those the module's declarations refer to, so there is no per-name usage flag to keep in step with the list. The keyword-presence brand is imported as `BaseBooleanKeyword`, with the same `Base` prefix as the other vocabulary imports, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
 
 ### `packages/codegen/src/emitters/types.ts::surfacedEmptyForms`
 
@@ -4948,25 +4964,6 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
  */
 ```
 
-### `packages/codegen/src/emitters/types.ts::kindDiscriminantOrLiteral`
-
-```text
-/**
- * Return the discriminant expression for a kind, falling back to a JSON
- * string literal when `kindEntries` is absent (legacy callers / tests
- * that don't supply `generatedIdTables`). The primary path always uses
- * `TSKindId.X` so generated grammar packages carry numeric discriminants.
- */
-```
-
-#### body
-
-```text
-// TSGrammar-only kinds (inlined by the parser, never in kindEntries) fall
-// back to string literal — they can't carry a runtime $type so the type
-// annotation stays as a string literal instead of a TSKindId reference.
-```
-
 ### `packages/codegen/src/emitters/types.ts::collectNodesByCategory`
 
 ```text
@@ -7087,6 +7084,18 @@ The name of a property signature for a key: the key itself when it is an identif
 
 The source text of every verbatim type inside a type expression, in the order the pinned builder consumes them.
 
+### `packages/codegen/src/emitters/type-expression.ts::childTypes`
+
+The type expressions directly inside one: the arguments, elements, operands, members' types and the computed keys of an object type's members. Every walk over a type expression takes its children here, so a new kind is added to one switch.
+
+### `packages/codegen/src/emitters/type-expression.ts::wordsOf`
+
+The identifier-shaped words of a type text, those not following a `.`. It reads the type text still held by a verbatim type, the one place a name can be seen only in text.
+
+### `packages/codegen/src/emitters/type-expression.ts::referencedTypeNames`
+
+The names a type expression refers to: a type identifier or a generic type's own name, the first segment of a qualified identifier, and the words of a verbatim type, over the whole expression.
+
 ### `packages/codegen/src/emitters/type-expression.ts::printPropertyName`
 
 The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
@@ -7145,27 +7154,27 @@ The source text of one types item.
 
 ### `packages/codegen/src/emitters/type-items.ts::TypesLines`
 
-What a types module's generator writes into, in output order: lines of text and declarations. A heading waits for the next thing written and becomes the line comments that open it, so a comment never ends a run of text with nothing to attach to. `text` gives the module's source for the scans that still read text, and `items` groups consecutive lines into verbatim items.
+What a types module's generator writes into, in output order: declarations. A heading waits for the next declaration written and becomes the line comments that open it.
 
 ### `packages/codegen/src/emitters/type-items.ts::TypesLines::heading`
 
-Holds a section heading for the next thing written.
-
-### `packages/codegen/src/emitters/type-items.ts::TypesLines::push`
-
-Writes lines of text, opened by any heading waiting.
+Holds a section heading for the next declaration written.
 
 ### `packages/codegen/src/emitters/type-items.ts::TypesLines::item`
 
 Writes a declaration, its line comments being any heading waiting and then its own.
 
-### `packages/codegen/src/emitters/type-items.ts::TypesLines::text`
-
-The module's source so far, with each declaration printed.
-
 ### `packages/codegen/src/emitters/type-items.ts::TypesLines::items`
 
-The module as items: consecutive lines of text grouped into verbatim items, declarations as they are.
+The declarations written so far, in output order.
+
+### `packages/codegen/src/emitters/type-references.ts::referencedNames`
+
+The names a types module's declarations refer to: the type names of every member, heritage clause, constraint and alias, the words of the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from this set, so a name is imported exactly when a declaration names it.
+
+### `packages/codegen/src/emitters/type-references.ts::usedImports`
+
+The candidate imports of a types module cut to the names it uses: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes when its name is unused, and a re-export or an export star stays.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
 

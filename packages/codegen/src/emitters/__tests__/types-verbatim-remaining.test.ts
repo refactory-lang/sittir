@@ -87,6 +87,8 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 	});
 }
 
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader']);
+
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
 	const emitted = await Promise.all(
@@ -109,12 +111,11 @@ describe('the types module input', async () => {
 		expect([...all].sort()).toEqual([...FACTORY_TEXT_SITES].sort());
 	});
 
-	it('carries every interface and supertype union as an item of its own', () => {
+	it('carries every module as items that each name a declaration, an import or an export', () => {
 		for (const { modules } of emitted) {
 			expect(modules[0]!.items.filter((item) => item.kind === 'interface').length).toBeGreaterThan(0);
-			const texts = modules.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'verbatim' ? [item.text] : [])));
-			expect(texts.filter((text) => /^export interface \w+ \{\s*readonly \$type: TSKindId\./m.test(text))).toEqual([]);
-			expect(texts.filter((text) => /^export type \w+ =\s*\n\s*\|/m.test(text))).toEqual([]);
+			expect(modules.flatMap(({ items }) => items.filter((item) => !ITEM_KINDS.has(item.kind)))).toEqual([]);
+			expect(modules.map(({ items }) => items[0]!.kind)).toEqual(['import', 'import']);
 		}
 	});
 }, FULL_PIPELINE_TIMEOUT);
