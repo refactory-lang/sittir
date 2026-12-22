@@ -615,6 +615,50 @@ Tallies a cargo test log. Each binary's totals come from its `test result:` line
 
 Tallies the cargo test log and prints the per-binary and total passed, failed and ignored counts, labelled with the storage, as text or JSON. Returns 0 when the log was tallied. Returns 1, printing the reason to stderr, when the log cannot be read, has no result line, or its totals do not match its per-test lines.
 
+### `packages/tools/src/scripts/project-oracle.ts::projectCases`
+
+Reads every labeled case under a directory, by grammar and then by case. A case is a folder with its sources and an `expected.json`, which lists the case's roots. A root has a label, its file and its sites. A site is one name in the source: a label no other site in the case has, the text it spells, its interval in UTF-8 bytes (`at`), and one expectation. `declares` and `uses` name the binding it belongs to, so a binding's declarations and uses are read off its sites and written nowhere else. `unresolved` gives the reason the name has no binding. The expectations come from the language's rules, checked with its compiler, never from a resolver or a language server.
+
+### `packages/tools/src/scripts/project-oracle.ts::projectCase`
+
+Checks one case and returns it. Throws when an interval doesn't spell the site's text, when two sites share a label or a place, when two roots share a label, when a site has no expectation or more than one, when a reason isn't one of the resolver's, and when a use's binding has no declaration.
+
+### `packages/tools/src/scripts/project-oracle.ts::ProjectCase`
+
+A checked case: its name (`<grammar>/<case>`), the text of each root by label, and its sites in the order they are written.
+
+### `packages/tools/src/scripts/project-oracle.ts::Site`
+
+A place a name stands: its root's label and its byte span there. Two sites are the same when both match.
+
+### `packages/tools/src/scripts/project-oracle.ts::LabeledSite`
+
+A site of a case, with its label and its one expectation.
+
+### `packages/tools/src/scripts/project-oracle.ts::AnsweredSite`
+
+What a resolver or a language server said about one site. An answer is the binding's declaration sites with its uses, or the reason there is no binding. `uses` is `undefined` for a server, which only gives definitions; a resolver gives them, so they are always compared. An answer of `undefined` means the site was asked about and nothing came back.
+
+### `packages/tools/src/scripts/project-oracle.ts::compareAnswers`
+
+Compares answers with a case, and names the case and the site in every difference. A declaration or use too many counts as much as one too few, because a matching location alone doesn't show that the others are right.
+
+- **`agreements`** counts the bound sites answered with exactly their declarations, and exactly their uses where uses are given.
+- **`unresolved`** counts, by reason, the sites the case leaves unresolved and the answers didn't bind. A server can't give a reason, so its silence counts here. `member` is the count of names outside the resolver's scope.
+- **`disagreements`** holds every wrong answer, every site that got no answer or several, and every answer at a place the case doesn't label.
+- **`partial`** holds the answers that name some of a binding's declarations and nothing else, with no uses. TypeScript's server gives one for each call of an overload: the signature that call matches.
+- **`unanswered`** holds the bound sites a server was silent about.
+
+A resolver passes only when the last three are empty. For a server, `partial` and `unanswered` are reported and aren't failures.
+
+### `packages/tools/src/scripts/project-oracle.ts::PositionEncoding`
+
+The unit a language server counts a character's position in, as the client and the server agree at startup. rust-analyzer can use UTF-8; TypeScript's server names none, which means UTF-16.
+
+### `packages/tools/src/scripts/project-oracle.ts::serverSpans`
+
+Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, and for a position inside a character, since either shows that the server read another text or another encoding.
+
 ### `packages/tools/src/built.ts::runsBuilt`
 
 Whether this module runs from built output (`dist`), not its TypeScript source.
