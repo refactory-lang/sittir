@@ -1,6 +1,10 @@
 # Portable transforms: the foundation and the everyday codemods
 
-**Status:** approved, 2026-12-10 (the user: "Approve (Recommended)"). A fork of sittir-brainstorm wrote it at the user's request ("can we parallelize and fork another agent to start on the other specs?"), and brainstorm reviewed it. The user ruled its calls the same day, and the four more that design's review of what touches the portable API raised (§ Calls). It's the second spec of the shipped portable transforms (the user, 2026-12-09: "shipped portable api transforms/codemods/lowerings"). It depends on the first, the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`), which is in review.
+**Status.** The original transform decisions were approved on 2026-12-10 (see [Calls](#calls)). This revision follows the 2026-12-22 [project design](2026-12-22-project-context-design.md) and its [resolver](2026-12-10-portable-resolver-design.md). It supersedes standalone tree resolution, choosing imports while rewriting a file and the requirement to reparse unplaced symbolic constructions between passes. Exact source edits, checked output and all-or-none saving still apply. The API examples use provisional names.
+
+The [implementation plan](../plans/2026-12-22-portable-transforms.md) covers the runner, editor output and the first three codemods. See the [roadmap](../plans/2026-12-22-project-roadmap.md) for their dependencies.
+
+A transform runs in a project, including for one in-memory root. It changes logical declarations and references. Printing decides how to express them in the chosen outputs. A rename can therefore be staged before the caller chooses any output paths.
 
 ## Why
 
@@ -29,14 +33,8 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
   - `$with` builds a new node. A rebuilt holder's gaps come from the render options (ruled 2026-11-15), and its untouched children keep their source bytes.
   - A list is edited as an ordinary array on the draft of `$with(callback)` or `$update(callback)` (the TextRef design (`2026-12-16-textref-rendered-text-design.md`)); there is no `$edit` namespace.
   - `$update(callback)` commits a draft's changes to the live tree, and a rebuilt holder reuses its base slice through a replacement table (the TextRef design (`2026-12-16-textref-rendered-text-design.md`), which supersedes the set-in-place spec's `$set`).
-- **Write.** `engine.write` and `engine.create` return a `Pending` write. A `Project` is declared in the engine's types and was never built. The project design (`2026-12-22-project-context-design.md`) builds it, inside an engine: it holds its files' names, stages changes, shows them (`staged`, `diff`, `files`), and writes all or none (`save`).
-- **Names.** The resolver answers, for one tree:
-  - a reference's declarations, or why it has none;
-  - a declaration's references;
-  - what a name written at a point would resolve to;
-  - a subtree's free names.
-
-  It doesn't update after an edit.
+- **Write.** `engine.write` and `engine.create` return a `Pending` write. The engine's types declare a project interface. Project transactions and deferred printing are planned.
+- **Names.** The engine currently exposes syntax. The project returned by `engine.openProject()` will own the scopes, bindings and references used by transforms. The name `engine.project(node)` is reserved for portable projection.
 - **Rust.** The published Rust API ("Rust tool authors", the user, 2026-12-10) edits by replacing slots of a data value whose untouched children stay references into the tree. Queries and the portable layer stay JavaScript's for now (that spec's non-goal).
 
 ## Goals
@@ -46,25 +44,21 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
   - it reads and writes slots by their portable names;
   - it builds new content as portable structures.
 
-  It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one (the bindings spec §8).
-- **Only what changed is written.** Every byte outside the slots a transform changes is written as it was read, comments and spacing included.
-- **Names only through the resolver.** A transform never finds, compares or chooses a name by its spelling.
-- **Every written file is checked.** It reparses to the tree the transform built, or it isn't written.
-- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never calls `$update` or touches the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. The project of the project design (`staged`, `diff`, `save`) is it.
-- **Rename, inline and extract ship on the foundation,** in every grammar the resolver covers.
-- **Nothing when unused.** Parse, render and query pay nothing for transforms. A transform pays for:
-  - one resolution;
-  - a projection of each match;
-  - its sets;
-  - one render and one reparse per changed file.
+  It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)).
+- **Only what changed is written.** Preserve source bytes outside the permitted edits, including comments and spacing. An edited list has the exception described in [A transform](#a-transform).
+- **Names come from the project.** Compare bindings at their occurrences. Spelling alone cannot establish identity.
+- **Check every output.** Each concrete output must reparse to the intended tree and keep the intended bindings.
+- **Writes go through a transaction.** The transform returns edits. The project stages and checks the edits before saving. The caller may scope a transaction to a run, a selected input or a package, or chain several transforms in one. All affected references must be accounted for even when the caller limits the write set.
+- **Rename, inline and extract ship on the foundation** in each supported project language with the required paths.
+- **Nothing when unused.** Ordinary parse, render and query pay nothing for transforms. Each pass pays for project analysis, projecting matches and staging edits. Printing pays for placement, materialization, rendering, reparsing and checking the resulting bindings.
 
 ## Non-goals
 
-- **Members.** Renaming a method or a field, or anything reached through a type, is out, by the user's reach ruling ("File, then project", 2026-12-10). A member access's property is never rewritten. Its object is a name like any other.
-- **Types.** No type is inferred. Extract copies the types written on the declarations it reads (§ Extract).
+- **Members.** Renaming a method or a field, or anything reached through a type, remains out of scope. A member access's property is never rewritten. Its object is a name like any other.
+- **Types.** No type is inferred. Extract copies the types written on the declarations it reads ([Extract](#extract)).
 - **Formatting.** Built content takes the render options' layout. A transform doesn't re-lay what it didn't change.
-- **Updating a resolution after an edit.** As in the resolver spec, a resolution answers for the tree it was made from.
-- **Edits inside a macro call's tokens.** Rust's token trees aren't parsed into names (§ Rename, and call 8).
+- **Incremental resolution.** Between passes the project can recompute all affected facts, including links to other roots.
+- **Edits inside a macro call's tokens.** Rust's token trees aren't parsed into names ([Rename](#rename), and call 8).
 - **Edits that span languages.**
 
 ## Anti-goals
@@ -88,14 +82,11 @@ fn area(w:u32, h:u32)->u32 { w*h } // area
 | | |
 |---|---|
 | source | `fn area(w:u32, h:u32)->u32 { w*h } // area` |
-| the portable match | the resolver's declaration of `w`, a `declaration.parameter`, and its one reference, the `left` of an `expression.binary.arithmetic.multiply` |
+| the portable match | the parameter binding of `w`, its declaration at `declaration.parameter` and its one reference, the `left` of an `expression.binary.arithmetic.multiply` |
 | the rewrite | the transform is given each match's structure and returns it with `name`, or `left`, set to `{ $path: 'identifier', $value: 'width' }`. Every other value is returned as it was given |
 | the text written back | `fn area(width:u32, h:u32)->u32 { width*h } // area`. Two identifiers change and nothing else |
 
-The foundation compares each returned structure with the one it gave.
-- A value returned as given is its parsed node, written as its source bytes.
-- A slot whose value changed is written through `$update`, at the grammar slot its route reaches.
-- The render then copies the source's compatible bytes with only those ranges replaced, through the base slice and replacement table of the TextRef design.
+The runner compares each returned structure with the one it gave. For this source edit it records both identifier sites and their original spans. It applies the changes together on a private root. The native writer can copy compatible bytes from a base slice, and the project verifies the exact edit when it prints.
 
 ### B. Rebuild with `$with` up to the root (today's way)
 
@@ -119,79 +110,89 @@ B works today, but it writes changes the transform didn't make. It also needs ea
 
 C matches A on a leaf rename. It parts from A in three cases:
 - A multi-line replacement needs its indentation computed by the caller. A's in-place render computes it (the arena-trees spec's rule for a replaced range).
-- Nested edits need their offsets composed by hand. A's sets compose, because a node is a reference.
+- Nested text edits require offset composition by hand. A composes edits at occurrences before writing bytes.
 - Until a reparse, the edited text has no tree. That breaks the anti-goal "no text outside the tree".
 
-**Recommendation: A.** It's the only one that meets "only what changed is written" by construction, for slots and tokens (§ A transform). It finishes a mechanism the user already chose for every edit, of which the side writes are built. A's replaced ranges also give C's output for free: each range is an original offset, a length and new text, which a tool can hand to an editor.
+**Decision.** A keeps syntax authoritative. The project verifies the byte guarantee against the permitted edits, even when the writer has to regenerate a larger region.
 
 ## The end state
 
 ```mermaid
-flowchart LR
-  src["source files"] -->|"parse"| trees["parsed trees"]
-  trees -->|"resolve"| res["resolution: declarations, references, free names"]
-  trees -->|"match by path: ofType, where"| matches["matches, in tree order"]
-  matches -->|"project"| given["each match's structure; its values remember their parsed nodes"]
-  given -->|"the transform"| returned["the structure it returns"]
-  res -.->|"names only through it"| returned
-  returned -->|"compare with what was given"| sets["sets in place, at the changed slots only"]
-  sets -->|"render: the source is the template"| text["new text"]
-  text -->|"reparse and compare"| check{"same tree?"}
-  check -->|"yes"| staged["staged in the transaction: diff, then save all or none"]
-  check -->|"no"| refused["nothing written; the first difference reported"]
+flowchart TD
+  project["Project scopes and trees"] --> matches["Match and project occurrences"]
+  project --> names["Look up bindings"]
+  matches --> stage["Stage logical edits"]
+  names --> stage
+  stage -->|"Next pass"| refresh["Refresh affected scopes"]
+  refresh --> matches
+  refresh --> names
+  stage -->|"Print"| place["Place declarations and spell references"]
+  place --> write["Materialize, render and reparse"]
+  write --> check{"Trees, bindings and bytes agree?"}
+  check -->|"Yes"| show["Preview or save together"]
+  check -->|"No"| abort["Reject the output attempt"]
 ```
 
 ### A transform
 
-- **A transform is a path to match and a rewrite.** The rewrite takes one match's structure, and the run's resolution. It returns a structure, the same one to leave the match alone, or nothing to skip it.
-- **A match's structure is its projection.** Every object the runner projects remembers its parsed node, in a weak map the runner fills when it projects a match. A parse's own projection is unchanged, so parse, render and query pay nothing, and a match pays one entry per object of its projection. A primitive leaf keeps its node through its holder: a transform asks the runner for it by holder and slot and returns that node, so a moved literal keeps its spelling (the user, 2026-12-10: "Runner lookup"). A primitive moved without it is rebuilt from its value (`0x1F` becomes `31`). A value returned as given is that parsed node, written as its source bytes. A new structure is built through the language's `portableBuild`.
+The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic use exposes its target and the role and form of its occurrence. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
+
+- **A transform is a path to match and a rewrite.** The rewrite receives a match's portable structure and uses the project's questions at that occurrence. Return a structure, the same one for no change, or nothing to skip it.
+- **A match retains its place for the pass.** The runner associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a runner lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the runner preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
-  - A new object of the same `$path` is compared slot by slot, recursively.
+  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic targets by project and binding or provisional key. Compare form and receiver on the enclosing construction.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
-  - A changed list is edited as the draft's array on the list's holder, per slot, inside `$update`, which writes the list's run once and transfers each surviving item. A kept item is written as its source bytes and keeps the comments on its sides, a removed item takes its own with it, and every gap renders from the options, where an item followed by a blank line in the source keeps it. "Only what changed is written" holds for slots and tokens and stops at an edited list (the user, 2026-12-10: "Keep the rebuild", then "Yes, withdraw call 10"). The draft lists and `$update` are this work's prerequisite.
+  - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
-- **A set lands at the grammar slot the portable slot's route reaches.** Where the route passes through a container the source lacks (a python function gaining a return type), the set builds the container through its seat, as a build does.
-- **Matches are found before any write, in tree order.** A match inside another match's subtree is rewritten first. Since a node is a reference, an outer rewrite that returns the inner node as given carries the inner edit with it. One that drops the inner node drops its edit.
+- **A set follows the portable slot's route.** If the route needs a container missing in the source, build it through the same seat a build uses. A Python function gaining a return type is one example.
+- **Find all matches in tree order before applying any edit.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence whose visibility the project checks again.
 
 ### Names
 
-- A transform reads names only through the resolver:
-  - a declaration's references;
-  - a reference's declarations;
-  - what a name written at a point would resolve to;
-  - a subtree's free names.
-- **A new name is checked where it will be written and where it will be seen.** A rename's target, an extracted function's name and a lowering's temporary must each resolve to nothing at the point they're declared, and must capture no reference that resolves elsewhere today.
-- **A reference a transform adds is built from its declaration,** through the file it goes in (the project design, § How a reference is written): the file gives the name, the form and any import. Extract builds the call to its new function this way, and the imports its moved code needs.
-- **A refusal names its reason:** the resolver's `external`, `dynamic`, `member`, `undeclared` or `unclassified`, or a capture with both declarations.
+Every selection is interpreted in a project. Register roots with `project.add(rootOrRoots, { in: scope })` or parse into the project. A path on a parsed input supplies origin and module information under the language's rules. Logical scopes can span several roots or nest within one. A detached node alone has no binding.
+
+| Question | Proposed call |
+| --- | --- |
+| Which binding does this declaration site introduce or this use denote? | `project.resolve(occurrence)` |
+| Where is that binding used? | `project.references(binding)` |
+| What would this name mean here? | `project.lookup(name, { at, namespace })` |
+| Which names come from outside this subtree? | `project.freeNames(subtree)` |
+
+`project.find(name, { in: scope, namespace })` gives candidates. A transform must establish a unique target before acting. A binding may have several declaration sites. Check each new name at its declaration and wherever it will be visible. Refuse capture in either direction and report both sites. Propagate the project's reason when it cannot settle a required use.
+
+Put `target.$reference` in the appropriate project construction slot for a use the transform introduces. Select a declaration site or binding that identifies one target. `project.call` and `project.construct` use that same field. A [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) preserves target identity through staging. Recompute namespace and access at each new placement from its holding slot and active form. Refuse a move that would violate the original use’s meaning. Preserve an explicit receiver as part of its member access. Distinguish a direct function reference from a reference to a parameter used as a callee. Extract can stage a call to a new function while both are still unplaced. Only surviving uses require spelling. An unrelated identifier or property of the same name cannot trigger an import.
 
 ### Writing back
 
-- **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform in the same transaction runs on the first's result, after a reparse and a new resolution, and the two save together.
-- **The render writes the source as the base slice,** with only the changed ranges filled by their new values (the TextRef design's replacement table).
-- **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A node a projection keeps as itself (an error node, an unclaimed kind) compares by `$type` and source text. The written bytes outside the replaced ranges must equal the source, which catches a lost or doubled comment that no projection shows. An edited list's replaced range is its owner's whole range, the file for a top-level statement, so the comments inside each replaced range are compared too: in order, they must equal those of the tree the transform built (the user, 2026-12-10: "Compare comments too"). It costs one pass over the comments in the replaced ranges of both trees, paid on write only. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
-- **The transaction.** Each changed file is a staged change in its transaction: `diff()` shows it, and `save()` writes every file of the transaction or none. A refused edit or a failed check aborts its own transaction only.
-- **Text edits for editors.** A run can also return each file's replaced ranges as text edits (an original offset, a length and the new text), read from the same list. They aren't a second source. An edited list's text edit spans its owner.
+1. **Plan against one project state per pass.** Ask every semantic question against that state. Stage each changed root privately. Combine nested edits by route and carry symbolic uses with their occurrences. The project retains construction data between passes. Allow no symbolic object through the concrete builder or native render boundary. No borrowed view, TextRef descriptor, callback-scoped builder or draft token serves as the identity of a binding.
+2. **Apply concrete edits in one private root draft per affected root.** Use the [TextRef editor](2026-12-16-textref-rendered-text-design.md#owner-edits) when the replacements are ordinary syntax. Keep symbolic replacements in the project until materialization. The runner uses `$update` only on a private working owner. A successful change invalidates prior child views. Reacquire them before further work and discard temporary views and maps at pass end. Caller-owned trees and other transactions remain usable on failure.
+3. **Chain on the staged result.** Reparse and check concrete source edits between passes where the original placement is available. For symbolic results refresh the affected logical scopes, bindings and references directly. The next pass sees these changes without committing to any `outputs`. A stale or missing binding cannot be silently rebound by spelling.
+4. **Print the affected outputs together.** `project.print(outputs)` assigns top-level contributions to destinations. Existing inputs default to their origins. The project computes legal qualifications, aliases, imports and exports, and materializes ordinary syntax through the generated builders. A move that would change meaning or violate visibility is refused. Keep the logical input intact so a second print can use it. The native writer sees only concrete syntax.
+5. **Check structure and bindings.** Compare every changed output's reparsed projection to its intended concrete projection. Compare a kept node by `$type` and exact text. Check the resulting uses against the intended bindings across the whole output set, including any existing uses affected by new names or imports. A renamed binding or new parameter has the explicit correspondence established by the rewrite. Report the first mismatch with its destination and site.
+6. **Check source bytes.** Record permitted input intervals before changing the source, including explicit import and export edits when materializing into existing inputs. A list edit allows its owner's range, potentially the root for top-level statements. Compare the ordered comments there against the intended tree. Outside the permitted edits require identical bytes. A widened render or a structural fallback never expands permission. Refuse a change that cannot be verified. Newly generated outputs have no original bytes to compare.
+7. **Publish together.** Preview, diff and save use the same checks. Saving applies the project's all-or-none rule. Rejecting proposed `outputs` preserves the staged logical program for another arrangement. A failed transform check aborts that transform transaction. A refused or skipped write aborts the entire save attempt. Close temporary scopes on every exit and release private working trees and verification reads.
+
+**Text edits for editors.** For an existing input, record the original and emitted intervals by value during printing. Return the original offset, old byte length and replacement text. Compose chained changes back to the original input, including an edit within previously inserted text. Replaying the edits must reproduce the checked output. A writer's replacement table can be absent, widened or retired during publication. The editor result must survive its release.
 
 ### Where it runs
 
-The foundation runs in JavaScript, on the portable engine, in both storages. The in-place render is native. The resolver is native, so Rust tool authors have it now. They get transforms when the portable layer comes to Rust (call 12).
+The JavaScript runner uses portable paths in both storages through the project's engine. The project owns native resolution and the native writer renders concrete syntax. The runner shares that project with callers using the portable API. Rust tool authors gain transforms when the portable layer reaches Rust (call 14).
 
 ## The codemods
 
 ### Rename
 
-**Input:** a declaration, or a reference to one, and a new name.
+**Input.** A binding, declaration or reference in the project and a new name.
 
-**What it does:**
-1. It takes every declaration of the name the resolver finds in that scope, such as Python's repeated assignments, and their references. In the project tier, an exported name's references are reached through the module adapters.
+1. Select the binding and take its contributing declaration sites and references. Repeated Python assignments can contribute to one binding. A later Rust `let` with the same spelling creates another. Follow module links for exported names, distinguishing an imported target from its local alias.
 2. It refuses when any of these hold:
    - a declaration is `external` or a member;
    - a reference in the declaration's scope is `dynamic`;
    - the new name already resolves to a declaration in the same scope;
    - at any reference, the new name would resolve to a nearer declaration (capture);
    - a reference that today resolves outside the scope to a declaration of the new name would resolve to the renamed one (reverse capture).
-3. It sets each declaration's `name` and each reference's identifier to the new name. Only identifiers' text changes.
+3. Set the selected declarations' names and their concrete lexical uses. Follow any import link through its imported name while preserving a separately named local alias. Keep symbolic references directed to the renamed binding. An ordinary rename changes only identifier bytes. A form requiring an explicit alias uses the import rule below. A shorthand key `{x}` renamed to `y` becomes `{x: y}` ([rule](#evaluation-order-and-shorthand-keys)).
 
 **Rust.** Rename the `let w` to `scaled`:
 
@@ -233,7 +234,7 @@ def add(n):
 
 **Rust's macro calls.** A name inside `println!("{}", w)` is a token, not a reference, so the resolver doesn't see it, and a rename that leaves it unchanged breaks the program. Call 8 decides what happens.
 
-**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` (the bindings spec §3.6, rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
+**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` ([imports and exports](2026-09-13-bindings-and-vocabulary-design.md#36-imports-and-exports), rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
 - python's `import a.b`, which declares `a`: `import a.b as c` declares `c` as `a.b` itself, a different binding;
 - java's single-type import, which has no rename.
 
@@ -244,10 +245,10 @@ The refusal's word is left to the plan, with the report's format.
 **Input:** a variable's declaration, with its value.
 
 **What it does:**
-1. It refuses unless the name has one declaration and no reference that writes it: an assignment's target, a compound assignment or an update.
-2. Each of the value's free names must resolve, at every reference, to the declaration it resolves to at the declaration. Otherwise it refuses as a capture.
+1. It requires one declaration site for the selected binding and no reference that writes it through assignment, compound assignment or update.
+2. Each free name of the value must resolve to the same binding at every destination as at its declaration. Otherwise it refuses the move as a capture.
 3. It refuses a value whose evaluation the move could change (call 9).
-4. It sets each reference's slot to the value, given as its parsed node, so the value keeps its source spelling. An operand that binds looser than its new holder is parenthesized (call 11).
+4. It sets each reference's slot to the value. Carry the original occurrence for source spelling and keep symbolic targets on constructed values. Parenthesize an operand that binds looser than its new holder (call 11).
 5. It removes the declaration from its list with the draft list's `splice`, which rewrites the list's run. The declaration takes the comments on its sides with it.
 
 **Typescript:**
@@ -280,9 +281,9 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
 
 **Input:** one expression, or a run of a list slot's items: statements in a block. There's no existing word for extract's input (call 13). The input also carries a new name.
 
-**Extract a variable:** the expression becomes a declaration before the statement that holds it, and the expression becomes the new name. The new name must resolve to nothing at both points. It builds `declaration.variable.constant`, and a language without that path builds the path above it (the bindings spec §8). Not checked: which path each language builds.
+**Extract a variable:** the expression becomes a declaration before the statement that holds it, and the expression becomes the new name. The new name must resolve to nothing at both points. It builds `declaration.variable.constant`, and a language without that path builds the path above it ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)). Not checked: which path each language builds.
 
-**Extract a function:** the items become a new function, placed after the top-level declaration that holds them, with the gap the render options give (python's `double_blankline`).
+**Extract a function.** The items become a new function in the same logical scope as their enclosing top-level declaration, immediately after it in declaration order. In a common output the render options supply the gap (Python's `double_blankline`).
 - Its parameters are the items' free names whose declarations sit inside the enclosing function, in order of first use. A parameter takes its declaration's written `type`, where there is one.
 - A name the items declare and the rest of the function reads is returned. Two or more are refused in this version (call 12).
 - It refuses items that:
@@ -291,7 +292,7 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
   - read the receiver.
 
   It also refuses where the language needs a type that no declaration writes (call 12).
-- The items are moved as their parsed nodes, so they keep their bytes. The call replaces them, declaring the returned name with the path its declaration had.
+- Retain compatible source bytes for the moved items. Stage the replacement with the new declaration’s `$reference` as callee, or use `project.call` on the declaration. Declare any returned name with its original path. Check free uses in the new scope. Keep any required reference to an outside binding symbolic until printing.
 
 **Python.** Extract the loop and its total into `sum_prices`:
 
@@ -345,37 +346,38 @@ function sumPrices(items: Item[]) {
 }
 ```
 
-`items` takes its written type, `Item[]`, and the return type is left to tsc. `console` is predeclared, so it's external and not a free name of the run. In Rust the same extraction is refused unless `total` is declared with a type, since a Rust function's return type must be written.
+`items` takes its written type, `Item[]`, and the return type is left to tsc. The predeclared `console` remains external and requires no extracted parameter. In Rust the same extraction is refused unless `total` is declared with a type, since a Rust function's return type must be written.
 
 ## What lowerings and translation will need
 
 Scope notes only. Each gets its own spec, in the order the queue gives: lowerings, then translation.
 
 **Lowerings** rewrite a construct a target lacks, keyed by the feature table.
-- Every path has one owner feature (the bindings spec §4.1). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
+- Every path has one owner feature ([feature ownership](2026-09-13-bindings-and-vocabulary-design.md#41-features)). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
 - It sets a match's slot to a structure of another path, which the comparison already handles.
-- A temporary needs a name that resolves to nothing at its point: the resolver's question about a point.
+- A temporary needs a name that resolves to nothing at its point. Ask `project.lookup` there.
 - Evaluating once needs a declaration inserted before the statement holding the match: the draft list's `splice`, which rewrites the statement list's run.
 
 **Translation** reads one language and builds another.
-- A whole file's projection is its input. Today a projection drops comments, so translation needs comments carried in projections first.
-- It lowers what the target lacks, then builds in the target through its `portableBuild`, over a contract (the bindings spec §8).
-- Scope rules that differ (a JavaScript `var` against a Rust `let`) are resolver work: renames and moved declarations.
-- There's no source to keep in the target. Its whole text is built and laid out by its options, so only the check applies, not "only what changed".
-- Modules go through the resolver's module adapters and the import/export standard (not checked).
+- A source root's projection supplies the input. Translation needs comments carried in projections first.
+- Lower the paths the target lacks under its contract ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)). Build in a separate target project and map source bindings explicitly to target declarations.
+- Resolve moved names in their target scopes, including differences such as JavaScript's `var` and Rust's `let`.
+- Print the target project using its module adapters. A generated output has no pre-existing source bytes to preserve.
 
 ## Verification
 
-- **Fixtures.** Each codemod has before-and-after pairs in each language the resolver covers, and a refusal fixture for each reason, the captures included.
-- **Bytes.** Over each corpus project, a rename of sampled resolved declarations writes a diff that touches only identifier bytes. Outside the replaced ranges, the written text equals the source.
-- **The check.** Every write is reparsed and compared. A fixture with a missing parenthesis shows the refusal, and one whose rebuilt list drops a comment shows the comment comparison's.
-- **The oracle.** After a corpus rename, the language server's references for the new name are the old name's references. This runs in the corpus workflow, beside the resolver's, with a floor per grammar that only rises. Not checked: the run time.
-- **Cost.** A paired benchmark row times a rename over a corpus file: resolution, projection, sets, render and reparse. The parse, render and query rows don't move.
+- **Fixtures.** Include before-and-after pairs per codemod and language, and a refusal for each reason. In `let x = 1; let x = x + 1; consume(x);`, renaming only the second Rust binding must leave both the first declaration and the second initializer's read untouched.
+- **Deferred placement.** Stage a call using `load.$reference` before placement, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required each way. A discarded use must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first way again gives identical bytes.
+- **Ownership.** Edit only the second of two identical nested occurrences. Then move, copy or discard it in the outer rewrite. Check both storages. Fail a later output and verify unchanged caller views, registrations and disk contents.
+- **Bytes.** An ordinary corpus rename touches identifier bytes only. Check explicit alias expansions separately. Exercise a lexical join that widens a render, non-ASCII text, CRLF, a dropped list comment, missing parentheses and a chained edit within inserted text. Verify editor replay after releasing temporary owners.
+- **Oracle.** Compare the language server's reference sets before and after a sampled rename, accounting for changed coordinates. Run in the corpus workflow with a floor per grammar that only rises. Measure the run time first.
+- **Cost.** Time a project rename with analysis, projection, staging, materialization, rendering and verification broken out. Compare ordinary parse, build and render on the same TextRef revision. Measure queries locally on built packages.
 
 ## Calls
 
-The user ruled every call on 2026-12-10:
-- call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction (§ Writing back), which the user confirmed ("Yes, that");
+The decisions below retain the original 2026-12-10 rulings except where the project revision above changes how the runner stages, resolves and prints. The original record follows.
+
+- call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction ([Writing back](#writing-back)), which the user confirmed ("Yes, that");
 - calls 5 and 7, by the same answer: the check and the all-or-none apply per transaction;
 - call 8, "Refuse, list sites (Recommended)";
 - calls 2–4, 6 and 9–14, "Approve as drafted (Recommended)".
@@ -386,24 +388,24 @@ Design's review the same day raised four more, which the user ruled:
 - a transform's list edit rewrites the list ("Keep the rebuild"), so call 10 is withdrawn ("Yes, withdraw call 10 (Recommended)");
 - `$with` returns a new node and leaves the original as it was, and `$update` changes the live tree (the user, 2026-12-20, adopting the TextRef design over the earlier "Keep both (Recommended)" for `$set`). Layout stays as the 2026-11-15 ruling has it (the user: "i'm not worried about layout").
 
-Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (§ Writing back), and then approved the spec ("Approve (Recommended)").
+Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" ([Writing back](#writing-back)), and then approved the spec ("Approve (Recommended)").
 
 From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
 
 The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list's memory settling near the square of its length when its items are rebuilt one per step, while many short lists settle as the arena spec found. The fix is the record-deduplication plan's Task 15: a long run takes a chunk of its own (the user, 2026-12-10: "Long runs, own chunks", replacing "Go with 1 as is", under which an inner list's run would still pin the root's). It lands as its own PR ahead of this spec's list tasks.
 
+### Current decisions
 
-
-1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.
+1. **The foundation is approach A.** Compare returned structures with their inputs and write changed slots in place on private trees. Source bytes supply the template where available.
 2. **`$update` and the draft lists are this work's prerequisite,** built from the TextRef design's plan.
-3. **A transform sees a match as its projection,** with each value remembering its parsed node, so returning a value as given keeps its bytes. The alternative: transforms call `$update` on low-level nodes themselves.
-4. **Replacing a whole match needs its holder's slot.** Either an in-place set can be keyed by the node itself, since each parsed node has one holder, or a match yields its holder and slot.
-5. **Every written file is reparsed and compared,** and a file that differs isn't written. That costs one reparse per changed file.
-6. **One resolution per run.** Edits are planned before any is applied, and a chained transform reparses and resolves first.
-7. **No partial write.** A refused edit stops its transaction: nothing of it is written, as `Project.save` writes all or none.
+3. **Project each match.** A temporary route preserves its occurrence and any available spelling for this pass.
+4. **Replacing a whole match needs its holder's slot.** Capture the original route and carry the staged occurrence through list edits.
+5. **Verify every concrete output.** Reparse, compare, check bindings and verify the permitted source edits before publication.
+6. **Use one project analysis for planning each pass.** Recheck the staged program before chaining. For unplaced constructions this replaces the former unconditional intermediate reparse. Printing still requires reparsing every changed output.
+7. **No partial write.** A refused edit stops its transaction. The project saves all outputs or none.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
-9. **Inline's values.** Literals and names inline at every reference. Any other value inlines only into a single reference in the same block, with no statement between the two, and is refused otherwise.
-10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` (§ A transform).
+9. **Inline's values.** A literal inlines at every reference, and so does a name whose value can't have changed since the declaration. Any other value inlines only into a single reference in the same block, with no statement between the two, that is sure to run. Everything else is refused ([evaluation order](#evaluation-order-and-shorthand-keys)).
+10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` ([A transform](#a-transform)).
 11. **Parentheses.** A set into an operand slot wraps a value that binds looser, by the grammar's precedences stamped at generation. The alternative: the transform writes `expression.parenthesized`, and the check refuses a mismatch. It's new work: the portable build parenthesizes nothing by precedence today, so each operand slot's precedence is stamped at generation, and a set pays one comparison (design's review). The grammar's own builders and the native render add no parentheses either (checked in typescript, 2026-12-14): `binaryExpression({ left: <a + b>, operator: '*', right: <c> })` renders `a + b * c`, which parses as another expression, and a call whose callee is an arrow function renders `() => { f(); }()`, which the parser accepts and JavaScript refuses. Open, for the user: whether a portable build given a looser operand wraps it as a set does. This call covers sets only.
 12. **Extract's limits in this version:**
     - one returned name;
@@ -411,13 +413,27 @@ The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one 
     - no writes to free names;
     - no receiver;
     - types only as written;
-    - the new function placed after the top-level declaration holding the run.
+    - the new function follows the top-level declaration holding the run in logical declaration order.
 13. **Words.** The spec uses the user's words, transform, codemod and lowering (2026-12-09), and translation, brainstorm's word for the third goal, which the user accepted ("I guess all three are goals"). Two things have no existing word: extract's input (here "a run of a list slot's items, or one expression") and the comparison of a returned structure with the given one (described, not named). The plan proposes words for both to you before using any.
-14. **Where it runs.** Transforms ship in JavaScript first. Rust tool authors get the resolver natively now, and transforms when the portable layer comes to Rust.
+14. **Where it runs.** Transforms ship in JavaScript first. Native project resolution is shared. Rust transforms depend on the portable layer.
+
+## Evaluation order and shorthand keys
+
+The user settled both on 2026-12-22. Rechecking syntax and bindings alone can't decide these cases, so each has its own fixtures.
+
+**Evaluation order.** Inline and extract refuse a move that could change whether an expression runs, how often, in what order, or what it reads. When the project can't show that a move is safe, it refuses and gives the reason.
+
+| Move | Why it's refused |
+| --- | --- |
+| Inline `v` in `const v = tick(); const y = flag && v;` | the call would be skipped when `flag` is false |
+| Extract `tick()` from `flag && tick()` into a variable before the statement | the call would always run |
+| Inline `x` in `let n = 1; const x = n; n = 2; return x;` | `n` has changed by the time it's read |
+
+**Shorthand keys.** Renaming `x` to `y` writes `{x}` as `{x: y}`. The key keeps its name, so what reads the object is unaffected.
 
 ## Left to the builder
 
-- How a projected value remembers its parsed node.
+- How to represent temporary routes for the projection and the before-and-after correspondence of bindings.
 - The names of the public calls, offered to the user as API rows.
 - The report's format for a refusal and for a failed check.
 - The fixture format, shared with the resolver's where it fits.
