@@ -46,6 +46,64 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('unbuilt');
 	}, 60_000);
 
+	it("types a fold's build function as the kind's named built type, not the overloaded builder's last return", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { andType: 'spread' },
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] } }
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {},
+			folds: { 9: 'AndType' }
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('Built$AndType.Bound');
+		expect(text).toContain("import type { AndType as Built$AndType } from '../types.js';");
+		expect(text).not.toContain('ReturnType<typeof b.andType>');
+	}, 60_000);
+
+	it("types every arm of a fold, one named like a vocabulary type, without a duplicate import", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { andType: 'spread' },
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] }, 'type.member': { root: true, arms: [{ kind: 10, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] } }
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {},
+			folds: { 9: 'Text', 10: 'Text' }
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text.split('Built$Text.Bound').length - 1).toBeGreaterThanOrEqual(2);
+		expect(text).toContain("import type { Text as Built$Text } from '../types.js';");
+		expect(text).not.toContain('ReturnType<typeof b.andType>');
+	}, 60_000);
+
 	it('writes only the functions a generated path reaches', async () => {
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
@@ -1115,6 +1173,102 @@ describe('the pinned child emits a portable build module', () => {
 		writeFileSync(join(dir, 'build.ts'), module);
 		return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
 	};
+
+	const heldBuild = (owner: PortableBuildArm, held: readonly PortableBuildArm[], ownerSlots: readonly string[]) => {
+		const set = (paths: readonly string[]) => ({ paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
+		const leaf = (kind: number, builder: string): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], flags: {} });
+		return emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { owner: 'config', heldOne: 'config', heldTwo: 'config', one: 'nullary', two: 'nullary' },
+				paths: {
+					'declaration.owner': { root: true, arms: [owner] },
+					'expression.held': { root: false, arms: [...held] },
+					'literal.one': { root: false, arms: [leaf(20, 'one')] },
+					'literal.two': { root: false, arms: [leaf(21, 'two')] }
+				}
+			},
+			slots: { 'declaration.owner': Object.fromEntries(ownerSlots.map((slot) => [slot, set(['expression.held'])])), 'expression.held': { item: set(['literal.one', 'literal.two']) } },
+			viewed: ['expression.held', 'literal.one', 'literal.two'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			narrowings: {},
+			decided: { 'declaration.owner': Object.fromEntries(ownerSlots.map((slot) => [slot, 'expression.held'])) }
+		});
+	};
+	const heldArm = (kind: number, holder: string, builder: string, item: number, when: PortableBuildArm['when'] = []): PortableBuildArm => ({
+		kind,
+		builder,
+		when,
+		holders: [[1, holder]],
+		slots: [{ name: 'item', steps: [{ key: 'item' }], multiple: false, seats: [{ at: [kind, 'item'], kinds: [item] }] }],
+		presets: [],
+		flags: {}
+	});
+	const ownerArm = (slots: readonly (readonly [name: string, kinds: readonly number[]])[]): PortableBuildArm => ({
+		kind: 1,
+		builder: 'owner',
+		when: [],
+		slots: slots.map(([name, kinds]) => ({ name, steps: [{ key: name }], multiple: false, seats: [{ at: [1, name], kinds: [...kinds] }] })),
+		presets: [],
+		flags: {}
+	});
+	const aliasIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} =[^;]*;`))?.[0] ?? '';
+	const ownerOf = async (text: string) => ((await imported(text)) as { readonly declaration: { readonly owner: (input: object) => unknown } }).declaration.owner;
+	const [one, two] = [{ $path: 'literal.one' }, { $path: 'literal.two' }];
+
+	it('cases a holder arm only on the paths its seats place, and narrows each holder slot to its own family of the held path', async () => {
+		const { text, diagnostics } = await heldBuild(
+			ownerArm([
+				['left', [10]],
+				['right', [11]]
+			]),
+			[heldArm(10, 'left', 'heldOne', 20), heldArm(11, 'right', 'heldTwo', 21)],
+			['left', 'right']
+		);
+		expect(diagnostics).toEqual([]);
+		for (const [kind, placed, dropped] of [
+			[10, 'literal.one', 'literal.two'],
+			[11, 'literal.two', 'literal.one']
+		] as const) {
+			expect(aliasIn(text, `expression_held$${kind}_item$Item`)).toContain(`'${placed}'`);
+			expect(aliasIn(text, `expression_held$${kind}_item$Item`)).not.toContain(`'${dropped}'`);
+			expect(aliasIn(text, `expression_held$${kind}$Slots`)).toContain(`item: expression_held$${kind}_item$Item`);
+			expect(text).toContain(`const expression_held$${kind} = (input: ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$${kind}$Slots>)`);
+		}
+		expect(aliasIn(text, 'declaration_owner$1_left$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$10$Slots>");
+		expect(aliasIn(text, 'declaration_owner$1_right$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$11$Slots>");
+		expect(text).toContain("const declaration_owner = (input: ArmInput<PathInput<PythonMap, 'declaration.owner'>, declaration_owner$Slots>)");
+		const owner = await ownerOf(text);
+		expect(owner({ $path: 'declaration.owner', left: { $path: 'expression.held', item: one }, right: { $path: 'expression.held', item: two } })).toEqual({
+			owner: { left: { heldOne: { item: { one: [] } } }, right: { heldTwo: { item: { two: [] } } } }
+		});
+		expect(() => owner({ $path: 'declaration.owner', left: { $path: 'expression.held', item: two }, right: { $path: 'expression.held', item: two } })).toThrow('expression.held.item');
+	}, 60_000);
+
+	it('gives the arms one seat picks between a shared parameter, the union of their narrowings, and keeps the seat\'s own item the union of those arms alone', async () => {
+		const { text, diagnostics } = await heldBuild(
+			ownerArm([['left', [10, 11]]]),
+			[heldArm(10, 'left', 'heldOne', 20, [{ slot: 'item', kinds: [20] }]), heldArm(11, 'left', 'heldTwo', 21, [{ slot: 'item', kinds: [21] }])],
+			['left']
+		);
+		expect(diagnostics).toEqual([]);
+		for (const kind of [10, 11]) expect(text).toContain(`const expression_held$${kind} = (input: ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$10_11$Slots>)`);
+		for (const kind of [10, 11]) expect(aliasIn(text, 'expression_held$10_11$Slots')).toContain(`expression_held$${kind}_item$Item`);
+		expect(aliasIn(text, 'declaration_owner$1_left$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$10$Slots>");
+		expect(aliasIn(text, 'declaration_owner$1_left$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$11$Slots>");
+		const owner = await ownerOf(text);
+		expect(owner({ $path: 'declaration.owner', left: { $path: 'expression.held', item: one } })).toEqual({ owner: { left: { heldOne: { item: { one: [] } } } } });
+		expect(owner({ $path: 'declaration.owner', left: { $path: 'expression.held', item: two } })).toEqual({ owner: { left: { heldTwo: { item: { two: [] } } } } });
+	}, 60_000);
 
 	it('calls a builder whose config holds an optional branch with the branch present as a whole or absent as a whole, and refuses a branch slot stated without the slot the branch needs', async () => {
 		const set = (optional: boolean) => ({ paths: [], texts: [], unmapped: [], string: true, scalars: [], optional, narrowed: [] });

@@ -3348,7 +3348,7 @@ function listSlotSpecs(
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, wrappers, forms }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${forms === undefined || forms.length === 0 ? '' : `, forms: [${forms.map((form) => kindDiscriminantExpr(form.kind, nodeMap, kindEntries)).join(', ')}]`}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${forms === undefined || forms.length === 0 ? '' : `, forms: [${membershipKindsOf(forms.map((form) => form.kind), nodeMap).map((held) => kindDiscriminantExpr(held, nodeMap, kindEntries)).join(', ')}]`}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }

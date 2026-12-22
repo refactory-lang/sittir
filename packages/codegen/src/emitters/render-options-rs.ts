@@ -7,7 +7,7 @@ import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-tab
 import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, admittedIdsOf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isOwnText } from '../compiler/model/interior.ts';
-import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
+import { depthDeclarationsOf, LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
@@ -290,9 +290,24 @@ export function planRenderOptions(
 	delimiters.sort((a, b) => byTuple([a.display, a.slot], [b.display, b.slot]));
 	const depthSites = new Map<string, number[]>();
 	for (const s of depthCapable) depthSites.set(s.display, [...(depthSites.get(s.display) ?? []), spacing.indexOf(s)]);
-	const idOfText = (text: string): number => {
-		const kind = [...whitespaceText].find(([, t]) => t === text)?.[0];
-		return kind === undefined ? 0 : idOf(kindEntries, kind, 'renderAs');
+	const depth = depthDeclarationsOf(nodeMap);
+	const depthId = (text: string, members: readonly string[]): number => {
+		const marker = [...whitespaceText].find(([, t]) => t === text)?.[0];
+		const declared = new Map<number, string>();
+		for (const kind of [...(marker === undefined ? [] : [marker]), ...members]) {
+			const id = idOf(kindEntries, kind, 'renderAs');
+			if (!declared.has(id)) declared.set(id, kind);
+		}
+		if (declared.size > 1) {
+			const named = [...declared].map(([id, kind]) => `${kind} (kind ${id})`);
+			throw emitShapeFailure({
+				code: 'depth-move-declared-twice',
+				ownerKind: [...declared.values()][0],
+				message: `options.rs: ${named.join(', ')} each declare the depth move ${JSON.stringify(text)}, and the whitespace table holds one kind for it`,
+				proposal: `Declare the depth move once: as one whitespace marker or as one depth member, among ${named.join(', ')}.`
+			});
+		}
+		return [...declared.keys()][0] ?? 0;
 	};
 	return {
 		displayUnions: nodeMap.displayUnions,
@@ -305,8 +320,8 @@ export function planRenderOptions(
 			.map(({ path, site, index }) => ({ path: formatPreferencePath(path), segments: path, site, index })),
 		delimiterSites: delimiters,
 		depthSites: [...depthSites].map(([kind, sites]) => ({ kind, sites })).sort((a, b) => byTuple([a.kind], [b.kind])),
-		indentId: idOfText(INDENT_TEXT),
-		dedentId: idOfText(DEDENT_TEXT),
+		indentId: depthId(INDENT_TEXT, depth.indent),
+		dedentId: depthId(DEDENT_TEXT, depth.dedent),
 		whitespaceText: [...whitespaceText]
 			.map(([kind, text]) => ({ id: idOf(kindEntries, kind, 'renderAs'), text }))
 			.sort((a, b) => a.id - b.id),
