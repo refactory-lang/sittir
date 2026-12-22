@@ -131,7 +131,7 @@ export const TOKEN_INTERIORS = {
 	},
 	string_end: {
 		regex:
-			'^(?<content>(?:(?:\\\\[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}])*))(?<quote>"""|\'\'\'|"|\'|`)$',
+			'^(?<content>(?:(?:\\\\[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]|[\\r\\n])*))(?<quote>"""|\'\'\'|"|\'|`)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'quote', propertyName: 'quote' }
