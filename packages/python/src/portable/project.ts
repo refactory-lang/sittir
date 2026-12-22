@@ -8850,14 +8850,6 @@ const declaration_member_method_special$359 = (
 	const statements_seated = route23(node);
 	const doc_seated = route24(node);
 	const erredHere = takeErred();
-	const node_name = node.name();
-	const unreadable = presentItems(node_name).some((item0: any): any => {
-		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
-	})
-		? ['privateName']
-		: [];
-	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_async = node.async();
 	const flags = [
 		...(keywordItems(node_async, 'async', 73).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -8916,16 +8908,7 @@ const declaration_member_property_getter$359 = (
 	const statements_seated = route23(node);
 	const doc_seated = route24(node);
 	const erredHere = takeErred();
-	const node_name = node.name();
-	const unreadable = [
-		...(presentItems(node_name).some((item0: any): any => {
-			const text0 = valueText(item0, fixedText);
-			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
-		})
-			? ['privateName']
-			: []),
-		...((placed === undefined ? [] : placed.flags).includes('static') ? ['static'] : [])
-	];
+	const unreadable = (placed === undefined ? [] : placed.flags).includes('static') ? ['static'] : [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_async = node.async();
 	const flags = [
@@ -8977,16 +8960,7 @@ const declaration_member_property_setter$359 = (
 	const statements_seated = route23(node);
 	const doc_seated = route24(node);
 	const erredHere = takeErred();
-	const node_name = node.name();
-	const unreadable = [
-		...(presentItems(node_name).some((item0: any): any => {
-			const text0 = valueText(item0, fixedText);
-			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
-		})
-			? ['privateName']
-			: []),
-		...((placed === undefined ? [] : placed.flags).includes('static') ? ['static'] : [])
-	];
+	const unreadable = (placed === undefined ? [] : placed.flags).includes('static') ? ['static'] : [];
 	if (unreadable.length > 0) return kept(node, { reason: 'flags', flags: unreadable }, carried);
 	const node_async = node.async();
 	const flags = [

@@ -354,6 +354,8 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	};
 	const claims = routes.claims;
 	const placed = (c: RefinedClaim): boolean => c.within.length > 0;
+	const placesByTest = (c: RefinedClaim): boolean =>
+		placed(c) && c.refines === null && c.refinement === 'predicate' && !claims.some((other) => other.kind === c.kind && other.refinement === null && other.within.join('/') === c.within.join('/'));
 	const naming = new Map<string, RefinedClaim>();
 	for (const c of claims)
 		if (
@@ -470,7 +472,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			});
 			continue;
 		}
-		if (c.refinement !== null) {
+		if (c.refinement !== null && !placesByTest(c)) {
 			left(`${c.refinement} refinement`, row);
 			continue;
 		}
@@ -497,7 +499,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				left('placement container has no slot name', row);
 				continue;
 			}
-			placedSplits.push({ kind: c.kind, within: c.within, as: to, steps });
+			if (!placedSplits.some((split) => split.kind === c.kind && split.as === to && split.within.join('/') === c.within.join('/'))) placedSplits.push({ kind: c.kind, within: c.within, as: to, steps });
 			realizedKinds.push(row);
 			continue;
 		}

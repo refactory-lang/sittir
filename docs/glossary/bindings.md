@@ -2212,6 +2212,14 @@ The walk down a capture site's selectors from `holder`: for each selector the st
 
 What `heldStepsDown` gives for a site it holds: `held`, one list of held steps per selector (two steps where the holder is an envelope), and `kind`, the kind the last selector names, absent when it names none.
 
+### `packages/codegen/src/bindings/routes.ts::ReadGuards`
+
+The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, which flag planning reads without them.
+
+### `packages/codegen/src/bindings/routes.ts::guardedOf`
+
+The entry with its guards merged into its claim's predicates and child tests, which is what a test of the entry has to hold.
+
 ### `packages/codegen/src/bindings/routes.ts::testedFactsOf`
 
 The facts a read entry's test is lowered from, selected once for every reader (`TestedFacts`): its pins, absent slots and separated mark as they are; its claim's predicates, less a comparison of the node's own text an enum member's fixed text already decided (`ReadEntry.spelled`, `comparesOwnText`) and less a predicate comparing captures in a contained claim; and its child tests. A decided entry (`ReadEntry.decided`) keeps no predicates and no child tests, since the parser already chose it. The captures a contained claim compares are kept apart (`compared`): they become the entry's container fact, not its test. `read-tests.ts::readTestOf` lowers the test from these facts and `read-tests.ts::portableFactOf` the comparison, and `read-tests.ts::distinctReadEntries` keys the entries an emitter writes by them.
