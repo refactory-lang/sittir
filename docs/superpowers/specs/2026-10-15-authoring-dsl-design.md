@@ -419,7 +419,11 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
   - Over a completed grammar, such an alias is a merge or a hiddenness change.
   - A merge the layer declares is a display family, not an overload. Enrich splits a display that a grammar overloads by accident; its detector (`unaliasOverloadedDisplays`) never matches a display family a layer declared. This narrows what the detector matches; it is not a skip set or a decline.
   - The declared families, read from the layer's alias effects, are an input to enrich and to the completion check (§1.3), so a declared merge passes the fixpoint check.
-  - Layer 1 is exempt, because it writes tree-sitter's own aliases.
+  - Layer 1 is exempt, because it writes tree-sitter's own aliases. The exemption covers showing a member under a name the base has. It never covers replacing that name's rule.
+  - **A minted name.** An `alias` over structure and a `variant` each mint a rule, and a mint never replaces another rule:
+    - two entries of one layer that mint one name share the rule when their bodies are equal, and are `edit-site-conflict` when they differ;
+    - a name that a copy in the layer holds, or that the base has with another body, is `rule-name-taken`, in layer 1 too;
+    - above layer 1, an `alias` that would mint a rule the base already has is `alias-target-invalid`, whatever the body, as the check above says.
   - Today this is `checkBindingPatches`, run on the bindings layer only.
 - **`variant`.**
   - The entry form is unchanged. A variant at a hoisted site only names enrich's mint; elsewhere, transform mints it as an aliased variant.

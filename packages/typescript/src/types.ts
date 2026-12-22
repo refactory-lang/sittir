@@ -2969,7 +2969,9 @@ export interface ExportClause {
 		>;
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly exportSpecifiers: ListSlotHint<T.ExportSpecifiers.BuildArgs>;
@@ -3084,7 +3086,9 @@ export interface NamedImports {
 		>;
 		readonly $listView: ListViewHint<
 			T.ImportSpecifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly importSpecifiers: ListSlotHint<T.ImportSpecifiers.BuildArgs>;
@@ -4110,7 +4114,10 @@ export interface CatchClause {
 		readonly $flat: FlatHint<
 			'catchClauseGroup',
 			T.CatchClauseGroup,
-			{ readonly parameter: 'parameter'; readonly type: 'type' },
+			{
+				readonly parameter: 'parameter';
+				readonly type: 'type';
+			},
 			true
 		>;
 		readonly $listSlots: {
@@ -6396,7 +6403,9 @@ export interface EnumBody {
 		>;
 		readonly $listView: ListViewHint<
 			T.EnumBodyElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.EnumBodyElements.BuildArgs>;
@@ -8313,7 +8322,9 @@ export interface TypeArguments {
 		readonly types: SlotHint<NonNullable<T.Types>>;
 		readonly $listView: ListViewHint<
 			T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly types: ListSlotHint<T.Types.BuildArgs>;
@@ -8494,7 +8505,9 @@ export interface TypeParameters {
 		readonly elements: SlotHint<NonNullable<T.TypeParametersElements>>;
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.TypeParametersElements.BuildArgs>;
@@ -8780,7 +8793,9 @@ export interface TupleType {
 		>;
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly tupleTypeMembers: ListSlotHint<T.TupleTypeMembers.BuildArgs>;
@@ -9110,7 +9125,9 @@ export interface ExportSpecifiers {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<ExportSpecifier>;
@@ -9128,7 +9145,9 @@ export interface ImportSpecifiers {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.ImportSpecifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<ImportSpecifier>;
@@ -9146,7 +9165,9 @@ export interface FormalParametersElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<RequiredParameter | OptionalParameter>;
@@ -9176,7 +9197,9 @@ export interface EnumBodyElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.EnumBodyElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<EnumBodyElement>;
@@ -9200,7 +9223,9 @@ export interface Types {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Type>;
@@ -9221,7 +9246,9 @@ export interface TypeParametersElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<TypeParameter>;
@@ -9249,7 +9276,9 @@ export interface TupleTypeMembers {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type>;
@@ -12044,7 +12073,9 @@ export interface FormalParametersElementsReceiverGroup {
 		>;
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.FormalParametersElements.BuildArgs>;

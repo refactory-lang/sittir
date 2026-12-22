@@ -1,14 +1,30 @@
 import { asciiJson } from '../util/generated-source.ts';
-import type { KindNameReaderItem, LookupTableItem, TypeAliasItem, TypesItem } from './inputs/types.ts';
+import type { PropertySignature } from './inputs/type-expression.ts';
+import type { InterfaceItem, KindNameReaderItem, LookupTableItem, TypeAliasItem, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
-import { printTypeExpression } from './type-expression.ts';
+import { printPropertyName, printTypeExpression } from './type-expression.ts';
 
 export type DeclaredItem = Exclude<TypesItem, { readonly kind: 'verbatim' }>;
 
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
 function printAlias(item: TypeAliasItem): string {
-	return `${item.exported ? 'export ' : ''}type ${item.name} = ${printTypeExpression(item.type)};`;
+	const value = item.type.kind === 'objectType' && item.type.members.length > 0 ? `{\n${printMembers(item.type.members, 1)}}` : printTypeExpression(item.type);
+	return `${item.exported ? 'export ' : ''}type ${item.name} = ${value};`;
+}
+
+function printMembers(members: readonly PropertySignature[], depth: number): string {
+	const pad = '  '.repeat(depth);
+	return members
+		.map((member) => {
+			const head = `${pad}${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: `;
+			return member.type.kind === 'objectType' && member.type.members.length > 0 ? `${head}{\n${printMembers(member.type.members, depth + 1)}${pad}};\n` : `${head}${printTypeExpression(member.type)};\n`;
+		})
+		.join('');
+}
+
+function printInterface(item: InterfaceItem): string {
+	return `export interface ${item.name} {\n${printMembers(item.members, 1)}}`;
 }
 
 function printLookupTable(item: LookupTableItem): string {
@@ -28,6 +44,8 @@ export function printItem(item: TypesItem): string {
 			return item.text;
 		case 'typeAlias':
 			return `${commentOf(item)}${printAlias(item)}`;
+		case 'interface':
+			return `${commentOf(item)}${printInterface(item)}`;
 		case 'enum':
 			return `${commentOf(item)}export enum ${item.name} {\n${item.members.map((member) => `  ${member.name} = ${asciiJson(member.value)},\n`).join('')}}`;
 		case 'lookupTable':
