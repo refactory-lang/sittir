@@ -103,6 +103,10 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 The public engine a validator reads and renders through, typed for any grammar: `Engine<LanguageAPI>`. One engine per grammar per process, because a coordinate names the tree by the tag its engine minted.
 
+### `packages/tools/src/validate/common.ts::parseHoldsError`
+
+Whether an engine's parse of a source holds an error, a missing token included. A corpus entry that does is upstream syntax the grammar refuses on purpose, and `local.txt` holds its corrected twin. So the counts and censuses that tests keep over the corpus leave its structures to the twin, as the validators skip it.
+
 ### `packages/tools/src/validate/common.ts::kindViewOf`
 
 The kind view a validator crosses data through (`KindView`), built from the engine it loaded: the engine's `rebuildWrappers` for `isWrapper`. It is the view the engine's own render uses, so the detached input `selfContainedRenderInput` builds carries the edges the validated render printed.

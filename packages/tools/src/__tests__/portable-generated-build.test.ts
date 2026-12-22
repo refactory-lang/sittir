@@ -5,7 +5,7 @@ import { recordOf } from '@sittir/common/utils';
 import type { PortableSlotRoute, PortableStructure } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
-import { loadCorpusEntries } from '../validate/common.ts';
+import { loadCorpusEntries, parseHoldsError } from '../validate/common.ts';
 
 const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
@@ -810,7 +810,9 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 		const rows: string[] = [];
 		const ungenerated = new Map<string, number>();
 		for (const { name, source } of loadCorpusEntries(grammar)) {
-			for (const structure of structuresIn(runtime.read(engine.parse(source)))) {
+			const root = engine.parse(source);
+			const counts = !parseHoldsError(root);
+			for (const structure of structuresIn(runtime.read(root))) {
 				const path = structure.$path;
 				const run = functionOf(path);
 				const interpreted = outcomeOf(() => render(runtime.build(structure)));
@@ -818,8 +820,9 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 				if ('text' in interpreted && 'text' in built && interpreted.text === built.text) continue;
 				if ('error' in interpreted && 'error' in built) continue;
 				const missing = 'error' in built ? NOT_GENERATED.exec(built.error)?.[1] : undefined;
-				if ('text' in interpreted && missing !== undefined) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
-				else if ('error' in interpreted && (INTERPRETER_REFUSES[grammar] ?? []).includes(path)) rows.push(`${name}: ${path}`);
+				if ('text' in interpreted && missing !== undefined) {
+					if (counts) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
+				} else if ('error' in interpreted && (INTERPRETER_REFUSES[grammar] ?? []).includes(path)) rows.push(`${name}: ${path}`);
 				else differences.push(`${name}: ${path}: interpreter ${JSON.stringify(interpreted)}, generated ${JSON.stringify(built)}`);
 			}
 		}
