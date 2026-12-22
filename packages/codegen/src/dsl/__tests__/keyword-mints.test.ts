@@ -122,6 +122,14 @@ describe('a keyword rule keeps the name the grammar gives it', () => {
 		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'post' });
 	}, 60_000);
 
+	it('under the bare name, where a copy holds it, though it copies the same text', async () => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: `${BASE}, _seed: () => 'get'` }, "rules: { k1: ($) => seq(field('k', 'get'), $.word), _kw_k: () => copy('_seed', { name: '_kw_k' }), use: ($) => seq('u', $._kw_k) }", { bindings: "edits: { _kw_k: { '.': 'post' } }" });
+		const rules = raw.rules as Rules;
+		expect(siteName(rules, 'k1')).toBe('_kw_k_get');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'get' });
+		expect(rules._kw_k).toMatchObject({ type: 'STRING', value: 'post' });
+	}, 60_000);
+
 	it('under the bare name, where the layer authors a blank there', async () => {
 		const rules = (await own("_kw_k: () => blank(), use: ($) => seq('u', optional($._kw_k))")).rules as Rules;
 		expect(siteName(rules, 'k1')).toBe('_kw_k_get');

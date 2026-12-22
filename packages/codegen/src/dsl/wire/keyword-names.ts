@@ -6,6 +6,7 @@ import { renameRule } from './symbol-renames.ts';
 export interface KeywordMintHolder {
 	readonly keywordMints: ReadonlyMap<string, string>;
 	readonly authoredRuleNames: ReadonlySet<string>;
+	readonly copies: ReadonlyMap<string, unknown>;
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly deposits: Map<string, RuntimeRule>;
 	readonly syntheticInline: Set<string>;
@@ -59,8 +60,8 @@ function keywordRenames(bodies: ReadonlyMap<string, unknown>, holder: KeywordMin
 	const named = (name: string): boolean => holder.authoredRuleNames.has(name) || Object.hasOwn(holder.baseRuleBodies, name);
 	const renames = new Map<string, string>();
 	for (const [fieldName, [mint, ...others]] of mintsByField) {
-		if (mint === undefined || others.length > 0 || named(mint)) continue;
 		const bare = keywordRuleName(fieldName);
+		if (mint === undefined || others.length > 0 || named(mint) || holder.copies.has(bare)) continue;
 		const held = (bodies.get(bare) ?? holder.baseRuleBodies[bare]) as RuntimeRule | undefined;
 		const vacant = held === undefined || (isBlank(held) && !holder.authoredRuleNames.has(bare));
 		if (vacant || rulesEqual(held, bodies.get(mint) as RuntimeRule)) renames.set(mint, bare);

@@ -76,6 +76,49 @@ describe("a groups: entry whose rule '_<key>' the grammar already names", () => 
 	});
 });
 
+describe('groups: entries beside authored rules that mint each other', () => {
+	const PAREN = "($) => seq('(', $.a, ')')";
+	const BASE = "src: ($) => $.a, _seed: ($) => seq('~', $.b), source: ($) => repeat($.src), a: () => 'a', b: () => 'b'";
+	const HOLDER = "_g: ($) => edit(seq('<', choice(seq('(', $.a, ')'), $.b), '>'), { '1/0': alias('h') }), src: ($) => $._g";
+	const run = async (groups: string, rules: string, bindings?: string) => {
+		const raw = await evaluateTempGrammar({ extras: '', rules: BASE }, `groups: { ${groups} }, rules: { ${rules} }`, bindings === undefined ? {} : { bindings });
+		return { raw, rules: raw.rules as Record<string, unknown>, all: raw.layerDiagnostics ?? [] };
+	};
+	const G = "g: ($) => seq('[', $.b, ']')";
+	const H = `h: ${PAREN}`;
+
+	it.each([
+		['g first', `${G}, ${H}`],
+		['h first', `${H}, ${G}`]
+	])('compare a mint with the authored rule, whichever entry is settled first, with %s', async (_order, groups) => {
+		const { rules, all } = await run(groups, `${HOLDER}, _h: ($) => seq('~', $.b), use: ($) => $._h`);
+		expect(all.filter((diagnostic) => diagnostic.code === 'rule-name-taken').map((diagnostic) => diagnostic.ownerKind).sort()).toEqual(['_g', 'g', 'h']);
+		expect(JSON.stringify(rules._g)).not.toContain('"_h"');
+	});
+
+	it.each([
+		['g first', `${G}, ${H}`],
+		['h first', `${H}, ${G}`]
+	])('leave an authored copy under its own name whole, whichever entry is settled first, with %s', async (_order, groups) => {
+		const { rules, all } = await run(groups, `${HOLDER}, _h: () => copy('_seed', { name: '_h' }), use: ($) => seq('u', $._h)`);
+		expect(all.filter((diagnostic) => diagnostic.details !== undefined && 'copy' in diagnostic.details)).toEqual([]);
+		expect(rules._h).toMatchObject({ type: 'SEQ', members: [{ value: '~' }, { name: 'b' }] });
+	});
+
+	it('are reported as matching nothing only where they were not refused', async () => {
+		const { raw, all } = await run(`${G}, ${H}`, "_g: ($) => seq('+', $.b), _wrap: ($) => seq('{', $._g, '}'), src: ($) => $._wrap");
+		expect(all.filter((diagnostic) => diagnostic.code === 'rule-name-taken').map((diagnostic) => diagnostic.ownerKind)).toEqual(['g']);
+		expect(raw.bodyPatternZeroMatches).toEqual(['_h']);
+	});
+
+	it('keep the structure of an authored rule they share, for the layer above to address', async () => {
+		const { rules, all } = await run(H, "_h: ($) => seq(seq('(', $.a), ')'), src: ($) => seq('[', seq('(', $.a, ')'), $._h, ']')", "edits: { _h: { '0/0': '{' } }");
+		expect(all.filter((diagnostic) => ['edit-site-missing', 'rule-name-taken'].includes(diagnostic.code))).toEqual([]);
+		expect(JSON.stringify(rules._h)).toContain('"{"');
+		expect(JSON.stringify(rules.src)).toContain('"value":"h"');
+	});
+});
+
 describe("a mint of a name '_<key>' that a groups: entry declares", () => {
 	const SITE = "src: ($) => seq('[', seq('(', $.a, ')'), ']'), src2: ($) => seq('<', choice(seq('~', $.b), $.a), '>'), _seed: ($) => seq('~', $.b), a: () => 'a', b: () => 'b'";
 	const PAREN = "($) => seq('(', $.a, ')')";

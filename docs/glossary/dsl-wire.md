@@ -631,7 +631,7 @@ only when a replacement happens.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::unmatchedGroupPatterns`
 
-The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
+The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. A refused entry has its own report and is not listed (`WireContext::groupRules`). An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::withStringGlobalShim`
 
@@ -2167,7 +2167,7 @@ Which candidates fold is decided once, on the first call of any wrapper, over th
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::KeywordMintHolder`
 
-The parts of the wire context keyword naming reads and renames: the mints with their fields, the names `rules:` authors, the base bodies, the deposits and the synthetic inline list.
+The parts of the wire context keyword naming reads and renames: the mints with their fields, the names `rules:` authors, the layer's copies, the base bodies, the deposits and the synthetic inline list.
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::keywordRuleName`
 
@@ -2179,7 +2179,7 @@ The name a keyword rule is minted under: `_kw_<field>_<spelled text>`, with the 
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::resolveKeywordNames`
 
-Names the layer's keyword rules once every rule has run, as one of wire's whole-grammar operations (`wire.ts::evaluatingExternals`). A field whose mints in the layer hold one text takes the bare name (`keywordRuleName`) when the bare name is free: held by no body, by a base blank, or by the same body. A field minted over more than one text, or whose bare name holds another body (an author's rule, a blank one included, or a base rule over another text), keeps its spelled names. So does a field whose text shares a rule that `rules:` authors or the base has under the spelled name: that name is the grammar's, and the layers above address the rule by it. The renamed rule takes the bare name's place when the bare name is already a key (a field placeholder's pre-registered rule) and the spelled name's place otherwise, in the bodies, the deposits and the synthetic inline list alike (`renameEntry`, `renameMember`), so the rule order stays as the mints made it; every reference to the rule is renamed with it (`renameRule`).
+Names the layer's keyword rules once every rule has run, as one of wire's whole-grammar operations (`wire.ts::evaluatingExternals`). A field whose mints in the layer hold one text takes the bare name (`keywordRuleName`) when the bare name is free: held by no body, by a base blank, or by the same body. A field minted over more than one text, or whose bare name holds another body (an author's rule, a blank one included, or a base rule over another text) or a copy, whatever its body, keeps its spelled names. So does a field whose text shares a rule that `rules:` authors or the base has under the spelled name: that name is the grammar's, and the layers above address the rule by it. The renamed rule takes the bare name's place when the bare name is already a key (a field placeholder's pre-registered rule) and the spelled name's place otherwise, in the bodies, the deposits and the synthetic inline list alike (`renameEntry`, `renameMember`), so the rule order stays as the mints made it; every reference to the rule is renamed with it (`renameRule`).
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::keywordRenames`
 
@@ -2480,7 +2480,7 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It is the one place that decides whether such a name may be registered. A mint is an alias's when its `shown` name differs from the rule's name. The steps run in this order:
 
 1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs first, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
-2. **A rule that already has the name** (`namedRuleOf`): one a `groups:` entry declares, one this layer's `rules:` authors, or one the base has. Every mint of the name is compared with it (`holdsBody`), and nothing is ever deposited over it. A rule that is a copy under its own name is never shared. An equal body is shared: the site references the rule, which takes on no records from the mint. A different body is refused as `rule-name-taken`. Were the mint deposited, every other rule that refers to the name would parse the arm's text; were that rule kept without a refusal, the arm would parse its text.
+2. **A rule that already has the name** (`namedRuleOf`): one this layer's `rules:` authors, one the base has, or one a `groups:` entry declares. Every mint of the name is compared with it (`holdsBody`), and nothing is ever deposited over it. A rule that is a copy under its own name is never shared. An equal body is shared: the site references the rule, which takes on no records from the mint. A different body is refused as `rule-name-taken`. Were the mint deposited, every other rule that refers to the name would parse the arm's text; were that rule kept without a refusal, the arm would parse its text.
 3. **A deposit no entry minted.** A name the layer holds as a deposit without a stamp in `WireContext::mintedRules`, such as a named copy, is refused as `rule-name-taken`, for an alias and a variant alike, whatever the body.
 4. **The first mint of the name** is stamped with its site (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and its body is deposited.
 5. **A name minted again in the layer** is compared with the first mint:
@@ -2517,7 +2517,7 @@ A site's relabels after one more relabels field `from` as `to`. A relabel whose 
 
 ### `packages/codegen/src/dsl/wire/wire.ts::namedRuleOf`
 
-The rule a name already has before an `alias`, a `variant` or a field's text mints it: the one a `groups:` entry declares (`WireContext::groupRules`), or else the grammar's own (`grammarRuleOf`). Nothing for a name neither has.
+The rule a name already has before an `alias`, a `variant` or a field's text mints it: the grammar's own (`grammarRuleOf`), or else the one a `groups:` entry declares (`WireContext::groupRules`). Nothing for a name neither has. The grammar's rule comes first because it is what the name keeps, whether a `groups:` entry of that name shares it or is refused: a mint compared while the entries are still being settled then gets the same answer in any order.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::holdsBody`
 
@@ -2533,13 +2533,9 @@ The rule this layer's `rules:` authors or the base has under a name, with the bo
 
 ### `packages/codegen/src/dsl/wire/wire.ts::settleGroups`
 
-Decides, once and before any rule of the layer runs, which `groups:` entries mint their rule. An entry whose rule `_<key>` the grammar already has with a different body (`grammarRuleOf`, `holdsBody`) is refused as `rule-name-taken`, with the key as its `ownerKind`, and leaves `WireContext::groupRules`: it is then neither minted (`groupRuleFn`) nor matched against any body, and the grammar's rule stays. An equal body is shared.
+Compares each `groups:` entry with the rule the grammar already has under its `_<key>` (`grammarRuleOf`, `holdsBody`), once and before the layer's own pass over its rules. An entry whose body differs is refused as `rule-name-taken`, with the key as its `ownerKind`, and leaves `WireContext::groupRules`, so no rule of the layer is matched against it. An equal body is shared. Either way the name keeps the grammar's rule, with the structure it was written in: an entry's own body is installed only where the grammar has no rule (`applyWirePatternReplacement`).
 
-It runs first because every later mint is compared with the entries that remain (`namedRuleOf`), and because the pattern pass must not fold a site onto a refused entry. An entry is out of the record while its own name is settled, so an authored rule that is a copy under that name is not also refused as a copy.
-
-### `packages/codegen/src/dsl/wire/wire.ts::groupRuleFn`
-
-The rule function installed under a `groups:` entry's `_<key>`: the entry's own body, or, once `settleGroups` has refused the entry, the function that name had before. The choice is made when the rule is asked for, since the function is installed before the entries are settled.
+It runs before the pass because the pass must not fold a site onto a refused entry. Enrich has run by then and has left the shape of every declared entry alone, a refused one included; the refusal stops the run, so nothing is built from that.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::discardRuleDiagnostics`
 
@@ -2547,11 +2543,15 @@ Takes back what the rules a refused entry evaluated had reported (`WireContext::
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::groupRules`
 
-The layer's `groups:` entries by the rule each mints, `_<key>`. The pattern pass fills it when it installs the entries, and `settleGroups` removes the refused ones before any rule runs. What remains is what the pattern pass matches, what `namedRuleOf` compares a mint with, and a name no copy may take (`freshCopyBody`). Under a refused entry it is `'outside'`: no edits entry changes it.
+The layer's `groups:` entries by the rule each mints, `_<key>`. The pattern pass fills it when it installs the entries, and `settleGroups` removes the refused ones. What remains is what the pattern pass matches, what a mint of the name is compared with where the grammar has no rule of its own (`namedRuleOf`), a name no copy may take (`freshCopyBody`), and what is reported when it matched nothing (`unmatchedGroupPatterns`). Under a refused entry it is `'outside'`: no edits entry changes it.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::ruleDiagnostics`
 
 The diagnostics recorded while each rule's own layer function ran (`evaluateLayerRule`), by rule. Under a refused entry it is `'kept'`, because the undo reads it to take back the reports of the rules it makes pending again (`discardRuleDiagnostics`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::grammarNames`
+
+Whether the grammar itself has a rule under a name: this layer's `rules:` authors it, or the base has it. A rule that only a mint, a copy or a `groups:` entry of this layer makes does not count.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 
