@@ -564,6 +564,7 @@ The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-sour
 - Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
 - Modify: the tools generators' writes, all but the vocabulary generator's, which stays as it is (Task 22)
 - Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
+- Modify: `packages/tools/src/probe/stages.ts`, which reads a kind's interface out of `emitTypes`'s text with a regex; it reads the declaration from the types module's emit input and `emitTypes` and the text printer of the type items are then deleted.
 - Test: `packages/codegen/src/__tests__/emitted-text.test-d.ts`
 
 **Interfaces:**
