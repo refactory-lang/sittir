@@ -158,6 +158,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		);
 	});
 
+	it('writes a constant with its type and value, an export from a module, and a type-only import specifier', async () => {
+		const text = await written('src/ir.ts', {
+			items: [
+				{ kind: 'import', source: './overlays/ir.js', typeOnly: false, specifiers: [{ name: 'make' }, { name: 'Ir', typeOnly: true }] },
+				{ kind: 'namespaceImport', source: './loose.js', name: 'builders', typeOnly: false },
+				{ kind: 'exportFrom', source: './coerce.js', specifiers: [{ name: 'coerceToA', local: 'buildA' }, { name: 'buildB' }] },
+				{ kind: 'constant', name: 'ir', exported: true, type: genericType('Ir', typeofType('builders')), value: callValue(nameValue('make'), nameValue('builders')), comment: ['the namespace'] }
+			]
+		});
+		expect(text).toBe(
+			"import { make, type Ir } from './overlays/ir.js';\nimport * as builders from './loose.js';\nexport { coerceToA as buildA, buildB } from './coerce.js';\n// the namespace\nexport const ir: Ir<typeof builders> = make(builders);\n"
+		);
+	});
+
 	it('writes a generic type named by a dotted path', async () => {
 		const text = await written('src/types.ts', { items: [{ kind: 'typeAlias', name: 'R', exported: true, type: lookupType(genericType('Overlay.Routes', typeIdentifier('Builders')), literalType('k')) }] });
 		expect(text).toBe("export type R = Overlay.Routes<Builders>['k'];\n");

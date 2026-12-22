@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
-import type { BuilderNamespaceItem, ImportItem, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
+import type { BuilderNamespaceItem, ImportItem, ImportSpecifierInput, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
 import { printValueExpression } from './value-expression.ts';
@@ -73,8 +73,10 @@ function printBuilderNamespace(item: BuilderNamespaceItem): string {
 	return [`export function ${item.name}${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${item.interface}<${BUILDERS_TYPE}> {`, access, ...decls, `\treturn ${printValueExpression(item.returns)};`, '}'].join('\n');
 }
 
+const printSpecifier = (spec: ImportSpecifierInput): string => `${spec.typeOnly === true ? 'type ' : ''}${spec.local === undefined ? spec.name : `${spec.name} as ${spec.local}`}`;
+
 const printImport = (item: ImportItem): string => {
-	const names = item.specifiers.map((spec) => (spec.local === undefined ? spec.name : `${spec.name} as ${spec.local}`)).join(', ');
+	const names = item.specifiers.map(printSpecifier).join(', ');
 	const specifierList = `{ ${names} } from ${asciiJson(item.source)};`;
 	return `import ${item.typeOnly ? 'type ' : ''}${specifierList}${item.reexport === true ? `\nexport ${specifierList}` : ''}`;
 };
@@ -87,6 +89,10 @@ export function printItem(item: TypesItem): string {
 			return `import ${item.typeOnly ? 'type ' : ''}* as ${item.name} from ${asciiJson(item.source)};`;
 		case 'builderNamespace':
 			return `${commentOf(item)}${printBuilderNamespace(item)}`;
+		case 'exportFrom':
+			return `export { ${item.specifiers.map(printSpecifier).join(', ')} } from ${asciiJson(item.source)};`;
+		case 'constant':
+			return `${commentOf(item)}${item.exported ? 'export ' : ''}const ${item.name}: ${printTypeExpression(item.type)} = ${printValueExpression(item.value)};`;
 		case 'exportStar':
 			return `export type * from ${asciiJson(item.source)};`;
 		case 'exportTypes':

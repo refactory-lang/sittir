@@ -5,6 +5,7 @@ import type { ValueExpression } from './value-expression.ts';
 export interface ImportSpecifierInput {
 	readonly name: string;
 	readonly local?: string;
+	readonly typeOnly?: boolean;
 }
 
 export interface ImportItem {
@@ -103,7 +104,22 @@ export interface ExportTypesItem {
 	readonly names: readonly [string, ...string[]];
 }
 
-export type ModuleImport = ImportItem | NamespaceImportItem | ExportStarItem | ExportTypesItem;
+export interface ExportFromItem {
+	readonly kind: 'exportFrom';
+	readonly source: string;
+	readonly specifiers: readonly [ImportSpecifierInput, ...ImportSpecifierInput[]];
+}
+
+export type ModuleImport = ImportItem | NamespaceImportItem | ExportStarItem | ExportTypesItem | ExportFromItem;
+
+export interface ConstantItem {
+	readonly kind: 'constant';
+	readonly name: string;
+	readonly exported: boolean;
+	readonly type: TypeExpression;
+	readonly value: ValueExpression;
+	readonly comment?: readonly string[];
+}
 
 export interface BuilderNamespaceDecl {
 	readonly name: string;
@@ -120,7 +136,7 @@ export interface BuilderNamespaceItem {
 	readonly comment?: readonly string[];
 }
 
-export type TypesItem = ModuleImport | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem;
+export type TypesItem = ModuleImport | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];

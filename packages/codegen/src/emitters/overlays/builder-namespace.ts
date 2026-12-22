@@ -1,8 +1,7 @@
-import { GENERATED_HEADER } from '../../util/generated-source.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { flattenedVariantParents, type IrMember } from '../../compiler/model/ir-surface.ts';
-import { irModulePath, emitIrModule, builderNamespaceOf } from '../ir.ts';
+import { irModulePath, irEntryModule, builderNamespaceOf } from '../ir.ts';
 import {
 	ANY_BUILDERS_TYPE,
 	BUILDER_SURFACES,
@@ -14,13 +13,12 @@ import {
 	OVERLAY_NAMESPACE,
 	ROUTES_TYPE,
 	BUILDERS_TYPE,
-	usedImports,
 	withMembers,
 	type BuilderSurface,
 	type Ref
 } from './module.ts';
 import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { genericType, keyofType, lookupType, propertyName, typeIdentifier, typeofType, unionType } from '../type-expression.ts';
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
@@ -35,7 +33,7 @@ interface BuilderNamespaceConfig {
 	readonly refined: ReadonlyMap<string, RefinedEntry>;
 }
 
-export type OverlayModulePath = 'factories/overlays/routes.ts' | 'factories/overlays/groups.ts' | 'factories/overlays/ir.ts';
+export type OverlayModulePath = 'factories/overlays/routes.ts' | 'factories/overlays/groups.ts' | 'factories/overlays/ir.ts' | 'factories/loose.ts' | 'factories/strict.ts' | 'ir.ts' | 'ir-strict.ts';
 
 export interface BuilderNamespaceFiles {
 	readonly files: Readonly<Record<string, string>>;
@@ -170,35 +168,23 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	);
 
 	const keyed = [...nodeMap.nodes.values()].filter((node) => node.rawFactoryName !== undefined && wires.coerceEmitted(node));
-	const builderModuleSource = (surface: BuilderSurface): string => {
+	const builderModule = (surface: BuilderSurface): TypesEmitInput => {
 		const seated = inModules.flatMap((chunk) => (chunk.seated[surface].length === 0 ? [] : [...chunk.seated[surface], '']));
-		const builders =
+		const exported: ModuleImport =
 			surface === 'loose'
-				? `export { ${keyed.map((node) => `${node.fromFunctionName} as ${builderKeyOf(node)}`).join(', ')} } from './coerce.js';`
-				: `export { ${keyed.map((node) => builderKeyOf(node)).join(', ')} } from './raw.js';`;
-		return [
-			GENERATED_HEADER,
-			...usedImports(
-				[
-					"import * as F from './raw.js';",
-					"import * as C from './coerce.js';",
-					"import * as K from './overlays/routes.js';",
-					"import { withEmptyForm } from '@sittir/common/utils';",
-					...sittirTypesImport(seated),
-					"import type * as T from '../types.js';"
-				],
-				seated
-			),
-			'',
-			builders,
-			'',
-			...seated
-		].join('\n');
+				? { kind: 'exportFrom', source: './coerce.js', specifiers: keyed.map((node) => ({ name: node.fromFunctionName, local: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }
+				: { kind: 'exportFrom', source: './raw.js', specifiers: keyed.map((node) => ({ name: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
+		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namespaceOf('T', '../types.js'), exported], [], seated);
 	};
 
 	return {
-		files: Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [[`factories/${surface}.ts`, builderModuleSource(surface)], [irModulePath(surface), emitIrModule(surface)]])),
-		modules: { 'factories/overlays/routes.ts': routes, 'factories/overlays/groups.ts': groupsFile, 'factories/overlays/ir.ts': irFile }
+		files: {},
+		modules: {
+			'factories/overlays/routes.ts': routes,
+			'factories/overlays/groups.ts': groupsFile,
+			'factories/overlays/ir.ts': irFile,
+			...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [[`factories/${surface}.ts`, builderModule(surface)], [irModulePath(surface), irEntryModule(surface)]]))
+		} as Record<OverlayModulePath, TypesEmitInput>
 	};
 }
 

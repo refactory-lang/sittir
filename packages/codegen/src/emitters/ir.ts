@@ -1,12 +1,19 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { irPlanOf, type IrMember } from '../compiler/model/ir-surface.ts';
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import type { TypesEmitInput } from './inputs/types.ts';
+import { genericType, typeofType } from './type-expression.ts';
+import { callValue, nameValue } from './value-expression.ts';
 import { groupTypeOf, IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
-	loose: "// The default engine's builder namespace: an entry takes loose input and coerces it.",
-	strict: "// The strict engine's builder namespace: an entry takes built nodes, never text to coerce."
+	loose: "The default engine's builder namespace: an entry takes loose input and coerces it.",
+	strict: "The strict engine's builder namespace: an entry takes built nodes, never text to coerce."
 };
+
+const IR_NOTE = [
+	'`ir.*`: flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.',
+	'`ir.<supertype>.*`: grouped namespaces: each member re-keyed by its supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).'
+];
 
 export interface BuilderNamespace {
 	readonly ref: Ref;
@@ -32,22 +39,21 @@ export function builderNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) =
 	return { ref, groups };
 }
 
-export function emitIrModule(surface: BuilderSurface): string {
-	return [
-		GENERATED_HEADER,
-		'//',
-		'// `ir.*`: flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.',
-		'// `ir.<supertype>.*`: grouped namespaces: each member re-keyed by its',
-		'//   supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).',
-		'//',
-		SURFACE_NOTE[surface],
-		'',
-		`import { builderNamespace, type ${IR_TYPE} } from './factories/overlays/ir.js';`,
-		`import * as builders from './factories/${surface}.js';`,
-		'',
-		`export const ir: ${IR_TYPE}<typeof builders> = builderNamespace(builders);`,
-		''
-	].join('\n');
+export function irEntryModule(surface: BuilderSurface): TypesEmitInput {
+	return {
+		items: [
+			{ kind: 'import', source: './factories/overlays/ir.js', typeOnly: false, specifiers: [{ name: 'builderNamespace' }, { name: IR_TYPE, typeOnly: true }] },
+			{ kind: 'namespaceImport', source: `./factories/${surface}.js`, name: 'builders', typeOnly: false },
+			{
+				kind: 'constant',
+				name: 'ir',
+				exported: true,
+				type: genericType(IR_TYPE, typeofType('builders')),
+				value: callValue(nameValue('builderNamespace'), nameValue('builders')),
+				comment: [...IR_NOTE, SURFACE_NOTE[surface]]
+			}
+		]
+	};
 }
 
 export function irModulePath(surface: BuilderSurface): string {

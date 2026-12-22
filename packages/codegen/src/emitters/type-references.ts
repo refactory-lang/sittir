@@ -35,6 +35,10 @@ export function referencedNames(items: readonly Declared[], text: readonly strin
 				}
 				referencedValueNames(item.returns).forEach((name) => names.add(name));
 				return;
+			case 'constant':
+				referencedTypeNames(item.type).forEach((name) => names.add(name));
+				referencedValueNames(item.value).forEach((name) => names.add(name));
+				return;
 			case 'enum':
 			case 'lookupTable':
 				return;
@@ -48,7 +52,7 @@ export function referencedNames(items: readonly Declared[], text: readonly strin
 export function usedImports(candidates: readonly ModuleImport[], referenced: ReadonlySet<string>): ModuleImport[] {
 	const used = new Set([...referenced, ...candidates.flatMap((candidate) => (candidate.kind === 'exportTypes' ? candidate.names : []))]);
 	return candidates.flatMap((candidate): ModuleImport[] => {
-		if (candidate.kind === 'exportStar' || candidate.kind === 'exportTypes' || (candidate.kind === 'import' && candidate.reexport === true)) return [candidate];
+		if (candidate.kind === 'exportStar' || candidate.kind === 'exportTypes' || candidate.kind === 'exportFrom' || (candidate.kind === 'import' && candidate.reexport === true)) return [candidate];
 		if (candidate.kind === 'namespaceImport') return used.has(candidate.name) ? [candidate] : [];
 		const [first, ...rest] = candidate.specifiers.filter((spec) => used.has(spec.local ?? spec.name));
 		return first === undefined ? [] : [{ ...candidate, specifiers: [first, ...rest] as const }];

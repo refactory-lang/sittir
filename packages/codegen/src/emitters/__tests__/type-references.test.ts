@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { referencedNames, usedImports } from '../type-references.ts';
-import { genericType, typeIdentifier, wordsOf } from '../type-expression.ts';
+import { genericType, typeIdentifier, typeofType, wordsOf } from '../type-expression.ts';
 import type { ModuleImport } from '../inputs/types.ts';
+import { callValue, nameValue } from '../value-expression.ts';
 
 describe('the names a types module refers to', () => {
 	it('reads a name after a rest operator and not a member after a dot', () => {
@@ -43,5 +44,12 @@ describe('the names a types module refers to', () => {
 			candidates[3],
 			candidates[5]
 		]);
+	});
+
+	it('reads the names a constant types and computes, and keeps every export from a module', () => {
+		const names = referencedNames([{ kind: 'constant', name: 'ir', exported: true, type: genericType('Ir', typeofType('builders')), value: callValue(nameValue('make'), nameValue('builders')) }]);
+		expect([...names].sort()).toEqual(['Ir', 'builders', 'make']);
+		const exportFrom: ModuleImport = { kind: 'exportFrom', source: './coerce.js', specifiers: [{ name: 'a', local: 'b' }] };
+		expect(usedImports([exportFrom], new Set())).toEqual([exportFrom]);
 	});
 });

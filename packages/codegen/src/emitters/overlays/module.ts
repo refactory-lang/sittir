@@ -16,29 +16,6 @@ export function irModuleOf(surface: BuilderSurface): string {
 	return surface === 'loose' ? 'ir' : 'ir-strict';
 }
 
-const IMPORT_BINDERS = /^import\s+(?:type\s+)?(?:\*\s+as\s+(\w+)|\{([^}]*)\})\s+from/;
-
-function importIsUsed(importLine: string, body: string): boolean {
-	const m = IMPORT_BINDERS.exec(importLine);
-	if (m === null) return true;
-	const namespaceBinder = m[1];
-	if (namespaceBinder !== undefined) return new RegExp(`\\b${namespaceBinder}\\.`).test(body);
-	const named = (m[2] ?? '').split(',').map(
-		(n) =>
-			n
-				.trim()
-				.split(/\s+as\s+/)
-				.pop()
-				?.trim() ?? ''
-	);
-	return named.some((n) => n.length > 0 && new RegExp(`\\b${n}\\b`).test(body));
-}
-
-export function usedImports(imports: readonly string[], body: readonly string[]): string[] {
-	const source = body.join('\n');
-	return imports.filter((line) => importIsUsed(line, source));
-}
-
 export interface Ref {
 	readonly value: ValueExpression;
 	readonly type: TypeExpression;

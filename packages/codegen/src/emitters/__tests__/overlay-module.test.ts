@@ -1,17 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { localRef, memberAt, moduleRef, objectOf, keyedRef, usedImports, withMembers, type Ref } from '../overlays/module.ts';
+import { localRef, memberAt, moduleRef, objectOf, keyedRef, withMembers, type Ref } from '../overlays/module.ts';
 import { printTypeExpression } from '../type-expression.ts';
 import { printValueExpression } from '../value-expression.ts';
 
 const shown = (ref: Ref): { value: string; type: string } => ({ value: printValueExpression(ref.value), type: printTypeExpression(ref.type) });
 
 describe('builder namespace wiring helpers', () => {
-	it('keeps only the imports the body names', () => {
-		const imports = ["import * as F from './raw.js';", "import { TSKindId } from '../types.js';"];
-		expect(usedImports(imports, ['const x = { id: TSKindId.X };'])).toEqual(["import { TSKindId } from '../types.js';"]);
-		expect(usedImports(imports, ['const x = F.buildX;'])).toEqual(["import * as F from './raw.js';"]);
-	});
-
 	it('spells a builder module entry, a module builder and a wiring local with their types', () => {
 		expect(shown(keyedRef('buildX'))).toEqual({ value: "$at('buildX')", type: 'Builders["buildX"]' });
 		expect(shown(moduleRef('F', 'buildX'))).toEqual({ value: 'F.buildX', type: 'typeof F.buildX' });

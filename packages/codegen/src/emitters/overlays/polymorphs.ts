@@ -950,12 +950,6 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 
 export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
 
-export function sittirTypesImport(body: readonly string[]): string[] {
-	const text = body.join('\n');
-	const names = SITTIR_TYPES.filter((name) => new RegExp(`\\b${name}<`).test(text));
-	return names.length === 0 ? [] : [`import type { ${names.join(', ')} } from '@sittir/types';`];
-}
-
 function entryRowsByIrPath(
 	rowKindByPath: ReadonlyMap<string, string>,
 	sharedSetByPath: ReadonlyMap<string, string>,

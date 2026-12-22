@@ -94,7 +94,7 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 	});
 }
 
-const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes']);
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes', 'exportFrom', 'constant']);
 
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
@@ -165,11 +165,11 @@ describe('the verbatim type walker', () => {
 	});
 });
 
-const OVERLAY_TEXT_SITES = ['routes Routes/member', 'ir builderNamespace/value', 'routes combinators'];
+const OVERLAY_TEXT_SITES = ['routes Routes/member', 'ir builderNamespace/value', 'routes combinators', 'loose combinators', 'strict combinators'];
 
 function overlayTextSites(modules: Readonly<Record<string, TypesEmitInput>>): string[] {
 	return Object.entries(modules).flatMap(([path, input]) => {
-		const module = path.replace('factories/overlays/', '').replace('.ts', '');
+		const module = path.replace('factories/overlays/', '').replace('factories/', '').replace('.ts', '');
 		return [
 			...input.items.flatMap((item) => {
 				if (item.kind === 'interface') return item.members.some((member) => verbatimTypeTexts(member.type).length > 0) ? [`${module} ${item.name}/member`] : [];

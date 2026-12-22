@@ -1,4 +1,4 @@
-import type { BuilderNamespaceItem, EnumItem, ExportStarItem, ExportTypesItem, ImportItem, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { BuilderNamespaceItem, EnumItem, ConstantItem, ExportFromItem, ExportStarItem, ExportTypesItem, ImportItem, ImportSpecifierInput, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
@@ -25,6 +25,8 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return item.members.flatMap(typesOf);
 			case 'builderNamespace':
 				return item.decls.map((decl) => decl.type);
+			case 'constant':
+				return [item.type];
 			default:
 				return [];
 		}
@@ -43,7 +45,9 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
 		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
 	}
-	const valueTexts = input.items.flatMap((item) => (item.kind === 'builderNamespace' ? [...item.decls.flatMap((decl) => verbatimValueTexts(decl.value)), ...verbatimValueTexts(item.returns)] : []));
+	const valueTextsOf = (item: TypesItem): readonly string[] =>
+		item.kind === 'builderNamespace' ? [...item.decls.flatMap((decl) => verbatimValueTexts(decl.value)), ...verbatimValueTexts(item.returns)] : item.kind === 'constant' ? verbatimValueTexts(item.value) : [];
+	const valueTexts = input.items.flatMap(valueTextsOf);
 	const pendingValues = new Map<string, unknown[]>();
 	if (valueTexts.length > 0) {
 		const declared = read(valueTexts.map((text, index) => `const _${index} = ${text};`).join('\n')) as readonly { declarators(): readonly { value(): unknown }[] }[];
@@ -85,7 +89,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
 		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });
 	};
-	const { id, dot, num, str, ret, doc, typeRef, header, imported, typeImported, specifier, renamed } = codeKit(t);
+	const { id, dot, num, str, ret, doc, typeRef, header, imported, typeImported, specifier, typeSpecifier, renamed } = codeKit(t);
 	type Trivia = { readonly $trivia: { leading(...comments: (ReturnType<B['comment']['line']> | ReturnType<typeof doc>)[]): unknown } };
 	const leading = (node: Trivia, lines: readonly string[] | undefined, text: string | undefined, preface: readonly ReturnType<B['comment']['line']>[] = []): unknown => {
 		const comments = [...preface, ...(lines ?? []).map((line) => t.comment.line(` ${line}`)), ...(text === undefined ? [] : [doc(text)])];
@@ -114,8 +118,18 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const kindValue = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const member = (item: NamespaceMember): unknown => leading((item.kind === 'typeAlias' ? alias(item) : item.kind === 'interface' ? declaredInterface(item) : namespace(item)) as never, undefined, item.doc);
 	const namespace = (item: NamespaceItem): unknown => exportedWhen(item.exported, t.internalModule({ name: item.name, body: t.statementBlock(...(item.members.map(member) as never[])) }));
+	const importSpecifierOf = (spec: ImportSpecifierInput) => (spec.local === undefined ? (spec.typeOnly === true ? typeSpecifier : specifier)(spec.name) : renamed(spec.name, spec.local));
+	const exportFromOf = (item: ExportFromItem) => {
+		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier(spec.local === undefined ? { name: spec.name } : { name: spec.name, alias: spec.local }));
+		return t.exportStatementDefaultFrom.clauseFrom({ exportClause: t.exportClause(head!, ...others), source: str(item.source) });
+	};
+	const constantOf = (item: ConstantItem) => {
+		const values = { read: (text: string) => pendingValues.get(text)!.shift() as never };
+		const declaration = t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: item.name, type: t.typeAnnotation(typeNodeOf(t, item.type, verbatim) as never), value: valueNodeOf(t, item.value, values) as never })] });
+		return exportedWhen(item.exported, declaration);
+	};
 	const importOf = (item: ImportItem, preface: readonly ReturnType<B['comment']['line']>[]) => {
-		const [first, ...rest] = item.specifiers.map((spec) => (spec.local === undefined ? specifier(spec.name) : renamed(spec.name, spec.local)));
+		const [first, ...rest] = item.specifiers.map(importSpecifierOf);
 		const statement = (item.typeOnly ? typeImported : imported)(item.source, first!, ...rest);
 		if (item.reexport !== true) return [leading(statement as never, undefined, undefined, preface)];
 		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier({ name: spec.name }));
@@ -163,6 +177,10 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return [leading(exportStarOf(item) as never, undefined, undefined, preface)];
 			case 'exportTypes':
 				return [leading(exportTypesOf(item) as never, undefined, undefined, preface)];
+			case 'exportFrom':
+				return [leading(exportFromOf(item) as never, undefined, undefined, preface)];
+			case 'constant':
+				return [leading(constantOf(item) as never, item.comment, undefined, preface)];
 			case 'typeAlias':
 				return [leading(alias(item) as never, item.comment, item.doc, preface)];
 			case 'interface':

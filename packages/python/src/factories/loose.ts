@@ -4,7 +4,6 @@ import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	coerceToModule as buildModule,
 	coerceToSimpleStatements as buildSimpleStatements,
@@ -210,7 +209,6 @@ export {
 	coerceToFormatExpression as buildFormatExpression,
 	coerceToMethodDeclaration as buildMethodDeclaration
 } from './coerce.js';
-
 export const string$seated: Seat<T.String.LooseArgs, ReturnType<typeof C.coerceToString>> = K.string$flatten$stringEnd(
 	K.string$flatten$stringStart(C.coerceToString, F.buildStringStart),
 	F.buildStringEnd
