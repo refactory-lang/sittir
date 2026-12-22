@@ -401,10 +401,6 @@
                 }
               },
               {
-                "type": "SYMBOL",
-                "name": "import_require_clause"
-              },
-              {
                 "type": "FIELD",
                 "name": "module_specifier",
                 "content": {
@@ -8574,13 +8570,13 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "identifier",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
           },
           "annotations": {
-            "fieldSource": "override"
+            "fieldSource": "enriched"
           }
         },
         {
@@ -8946,61 +8942,22 @@
       }
     },
     "import_alias": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": "import"
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
-          },
+          "type": "SYMBOL",
+          "name": "import_alias_entity_name",
           "annotations": {
-            "fieldSource": "override"
+            "variant": "entity_name",
+            "variantOf": "import_alias"
           }
         },
         {
-          "type": "STRING",
-          "value": "="
-        },
-        {
-          "type": "FIELD",
-          "name": "path",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "nested_identifier"
-                },
-                "named": true,
-                "value": "qualified_identifier"
-              }
-            ]
-          },
+          "type": "SYMBOL",
+          "name": "import_alias_external_module_reference",
           "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "terminator",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_semicolon"
-          },
-          "annotations": {
-            "fieldSource": "override"
+            "variant": "external_module_reference",
+            "variantOf": "import_alias"
           }
         }
       ]
@@ -19740,6 +19697,149 @@
         "hoisted": true
       }
     },
+    "import_alias_entity_name": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "import"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "FIELD",
+          "name": "path",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "nested_identifier"
+                },
+                "named": true,
+                "value": "qualified_identifier"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "import_alias_external_module_reference": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "import"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "STRING",
+          "value": "require"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "module",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "abstract_method_signature_plain": {
       "type": "SEQ",
       "members": [
@@ -22893,6 +22993,7 @@
     "intersection_type",
     "method_definition",
     "method_signature",
+    "import_alias",
     "import_specifier",
     "abstract_method_signature",
     "public_field_definition",

@@ -1221,7 +1221,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'name' | 'path', 'attributes' | 'module'> | V.Form<'module', 'path'>;
+			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 		};
 		readonly 'declaration.import.clause': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -37677,7 +37677,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'comment.line': TSKindId.CommentLine;
 			readonly 'declaration.function': TSKindId.FunctionDeclaration | TSKindId.GeneratorFunctionDeclaration;
 			readonly 'declaration.function.signature': TSKindId.FunctionSignature;
-			readonly 'declaration.import.alias': TSKindId.ImportAlias | TSKindId.ImportStatement;
+			readonly 'declaration.import.alias': TSKindId.ImportAliasEntityName | TSKindId.ImportAliasExternalModuleReference;
 			readonly 'declaration.import.clause': TSKindId.ImportClause;
 			readonly 'declaration.import.namespace': TSKindId.NamespaceImport;
 			readonly 'declaration.import.specifier': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;

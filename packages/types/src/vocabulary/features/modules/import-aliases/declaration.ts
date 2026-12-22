@@ -7,10 +7,6 @@ export namespace Declaration {
 			// claimed by prt
 			readonly $path: K;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G> | string>;
-			readonly export?: Slot<G, K, 'export', V.Identifier.Any<G> | V.Literal.String<G> | string>;
-			// pt only
-			readonly path?: Slot<G, K, 'path', V.Identifier.Any<G>>;
-			// r only
 		}
 	}
 }

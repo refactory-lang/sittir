@@ -745,7 +745,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'moduleSpecifier':
-			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>) =>
+			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.String>) =>
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'moduleSpecifier', { moduleSpecifier: value }))
 			);
 		case 'attributes':
@@ -10392,102 +10392,6 @@ function withInstantiationExpression(node: object, setter: string, args: readonl
 	throw new Error(`instantiation_expression has no $with.${setter}`);
 }
 
-export function buildImportRequireClause<
-	NameSlot extends T.ImportRequireClause.Config['name'],
-	SourceSlot extends T.ImportRequireClause.Config['source']
->(
-	config: RefusingConfig<T.ImportRequireClause.Config, { name: NameSlot; source: SourceSlot }, T.ImportRequireClause>
-): T.ImportRequireClause.Bound;
-export function buildImportRequireClause(config: T.ImportRequireClause.Config): T.ImportRequireClause.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportRequireClause, [config]);
-	const _name = config.name;
-	const _source = config.source;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_require_clause', { name: _name, source: _source });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportRequireClause as const, { _name, _source });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImportRequireClause as const);
-		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _source);
-		const node = arena.view(record);
-		return node as unknown as T.ImportRequireClause.Bound;
-	});
-}
-
-function buildImportRequireClause$patch(
-	source: object,
-	config: T.ImportRequireClause.Config
-): T.ImportRequireClause.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportRequireClause, [config]);
-	const _name = config.name;
-	const _source = config.source;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_require_clause', { name: _name, source: _source });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportRequireClause as const, { _name, _source });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImportRequireClause as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
-		const node = arena.view(record);
-		return node as unknown as T.ImportRequireClause.Bound;
-	});
-}
-function buildImportRequireClause$set(
-	source: object,
-	...[slot, input]: ['name', Partial<T.ImportRequireClause.Config>] | ['source', Partial<T.ImportRequireClause.Config>]
-): T.ImportRequireClause.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'name':
-			case 'source':
-				return buildImportRequireClause$patch(source, { ...(inputs.config as T.ImportRequireClause.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'name': {
-			const config = input;
-			const _name = config.name;
-			return setSlot(
-				source,
-				TSKindId.ImportRequireClause as const,
-				'import_require_clause',
-				0,
-				'name',
-				_name
-			) as unknown as T.ImportRequireClause.Bound;
-		}
-		case 'source': {
-			const config = input;
-			const _source = config.source;
-			return setSlot(
-				source,
-				TSKindId.ImportRequireClause as const,
-				'import_require_clause',
-				1,
-				'source',
-				_source
-			) as unknown as T.ImportRequireClause.Bound;
-		}
-	}
-}
-function withImportRequireClause(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportRequireClause$set(node, 'name', { name: value }))
-			);
-		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportRequireClause$set(node, 'source', { source: value }))
-			);
-	}
-	throw new Error(`import_require_clause has no $with.${setter}`);
-}
-
 export function buildExtendsClause<A extends NonEmptyArgs<Admit<T.ExtendsClauseSingle>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.ExtendsClause.Bound;
@@ -11350,147 +11254,6 @@ function withInternalModule(node: object, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`internal_module has no $with.${setter}`);
-}
-
-export function buildImportAlias<
-	NameSlot extends T.ImportAlias.Config['name'],
-	PathSlot extends T.ImportAlias.Config['path']
->(
-	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; path: PathSlot }, T.ImportAlias>,
-	options?: T.ImportAlias.Options
-): T.ImportAlias.Bound;
-export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
-	const _name = config.name;
-	const _path = config.path;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _path, _terminator });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ImportAlias as const);
-		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _path);
-		storeCell(arena, record, 4, _terminator);
-		const node = arena.view(record);
-		return node as unknown as T.ImportAlias.Bound;
-	});
-}
-
-function buildImportAlias$patch(
-	source: object,
-	config: T.ImportAlias.Config,
-	options?: T.ImportAlias.Options
-): T.ImportAlias.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
-	const _name = config.name;
-	const _path = config.path;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _path, _terminator });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ImportAlias as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, carriedSlot(source, 'path', _path));
-		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
-		const node = arena.view(record);
-		return node as unknown as T.ImportAlias.Bound;
-	});
-}
-function buildImportAlias$set(
-	source: object,
-	...[slot, input]:
-		| ['name', Partial<T.ImportAlias.Config>]
-		| ['path', Partial<T.ImportAlias.Config>]
-		| ['terminator', T.ImportAlias.Options]
-): T.ImportAlias.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'name':
-			case 'path':
-				return buildImportAlias$patch(
-					source,
-					{ ...(inputs.config as T.ImportAlias.Config), ...input },
-					inputs.options as T.ImportAlias.Options
-				);
-			case 'terminator':
-				return buildImportAlias$patch(source, inputs.config as T.ImportAlias.Config, {
-					...(inputs.options as T.ImportAlias.Options),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'name': {
-			const config = input;
-			const _name = config.name;
-			return setSlot(
-				source,
-				TSKindId.ImportAlias as const,
-				'import_alias',
-				0,
-				'name',
-				_name
-			) as unknown as T.ImportAlias.Bound;
-		}
-		case 'path': {
-			const config = input;
-			const _path = config.path;
-			return setSlot(
-				source,
-				TSKindId.ImportAlias as const,
-				'import_alias',
-				1,
-				'path',
-				_path
-			) as unknown as T.ImportAlias.Bound;
-		}
-		case 'terminator': {
-			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
-				['\n', TSKindId.AutomaticSemicolon] as const,
-				[';', TSKindId.Semi] as const
-			]);
-			return setSlot(
-				source,
-				TSKindId.ImportAlias as const,
-				'import_alias',
-				2,
-				'terminator',
-				_terminator
-			) as unknown as T.ImportAlias.Bound;
-		}
-	}
-}
-function withImportAlias(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportAlias$set(node, 'name', { name: value }))
-			);
-		case 'path':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportAlias$set(node, 'path', { path: value }))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildImportAlias$set(node, 'terminator', { terminator: spelling }))
-			);
-	}
-	throw new Error(`import_alias has no $with.${setter}`);
 }
 
 export function buildInterfaceDeclaration<
@@ -28872,6 +28635,343 @@ function withMethodSignatureSetter(node: object, setter: string, args: readonly 
 	throw new Error(`method_signature_setter has no $with.${setter}`);
 }
 
+export function buildImportAliasEntityName<
+	NameSlot extends T.ImportAliasEntityName.Config['name'],
+	PathSlot extends T.ImportAliasEntityName.Config['path']
+>(
+	config: RefusingConfig<T.ImportAliasEntityName.Config, { name: NameSlot; path: PathSlot }, T.ImportAliasEntityName>,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound;
+export function buildImportAliasEntityName(
+	config: T.ImportAliasEntityName.Config,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasEntityName, [config]);
+	const _name = config.name;
+	const _path = config.path;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_entity_name', { name: _name, path: _path, terminator: _terminator });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportAliasEntityName as const, { _name, _path, _terminator });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ImportAliasEntityName as const);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _path);
+		storeCell(arena, record, 4, _terminator);
+		const node = arena.view(record);
+		return node as unknown as T.ImportAliasEntityName.Bound;
+	});
+}
+
+function buildImportAliasEntityName$patch(
+	source: object,
+	config: T.ImportAliasEntityName.Config,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasEntityName, [config]);
+	const _name = config.name;
+	const _path = config.path;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_entity_name', { name: _name, path: _path, terminator: _terminator });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportAliasEntityName as const, { _name, _path, _terminator });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ImportAliasEntityName as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'path', _path));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
+		const node = arena.view(record);
+		return node as unknown as T.ImportAliasEntityName.Bound;
+	});
+}
+function buildImportAliasEntityName$set(
+	source: object,
+	...[slot, input]:
+		| ['name', Partial<T.ImportAliasEntityName.Config>]
+		| ['path', Partial<T.ImportAliasEntityName.Config>]
+		| ['terminator', T.ImportAliasEntityName.Options]
+): T.ImportAliasEntityName.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'name':
+			case 'path':
+				return buildImportAliasEntityName$patch(
+					source,
+					{ ...(inputs.config as T.ImportAliasEntityName.Config), ...input },
+					inputs.options as T.ImportAliasEntityName.Options
+				);
+			case 'terminator':
+				return buildImportAliasEntityName$patch(source, inputs.config as T.ImportAliasEntityName.Config, {
+					...(inputs.options as T.ImportAliasEntityName.Options),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'name': {
+			const config = input;
+			const _name = config.name;
+			return setSlot(
+				source,
+				TSKindId.ImportAliasEntityName as const,
+				'import_alias_entity_name',
+				0,
+				'name',
+				_name
+			) as unknown as T.ImportAliasEntityName.Bound;
+		}
+		case 'path': {
+			const config = input;
+			const _path = config.path;
+			return setSlot(
+				source,
+				TSKindId.ImportAliasEntityName as const,
+				'import_alias_entity_name',
+				1,
+				'path',
+				_path
+			) as unknown as T.ImportAliasEntityName.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(
+				options?.terminator,
+				[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.ImportAliasEntityName as const,
+				'import_alias_entity_name',
+				2,
+				'terminator',
+				_terminator
+			) as unknown as T.ImportAliasEntityName.Bound;
+		}
+	}
+}
+function withImportAliasEntityName(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName$set(node, 'name', { name: value }))
+			);
+		case 'path':
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName$set(node, 'path', { path: value }))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName$set(node, 'terminator', { terminator: spelling }))
+			);
+	}
+	throw new Error(`import_alias_entity_name has no $with.${setter}`);
+}
+
+export function buildImportAliasExternalModuleReference<
+	NameSlot extends T.ImportAliasExternalModuleReference.Config['name'],
+	ModuleSlot extends T.ImportAliasExternalModuleReference.Config['module']
+>(
+	config: RefusingConfig<
+		T.ImportAliasExternalModuleReference.Config,
+		{ name: NameSlot; module: ModuleSlot },
+		T.ImportAliasExternalModuleReference
+	>,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound;
+export function buildImportAliasExternalModuleReference(
+	config: T.ImportAliasExternalModuleReference.Config,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasExternalModuleReference, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _name = config.name;
+	const _module = config.module;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_external_module_reference', {
+			typeOnly: _type_only,
+			name: _name,
+			module: _module,
+			terminator: _terminator
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportAliasExternalModuleReference as const, {
+		_type_only,
+		_name,
+		_module,
+		_terminator
+	});
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ImportAliasExternalModuleReference as const);
+		if (_type_only) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _module);
+		storeCell(arena, record, 5, _terminator);
+		const node = arena.view(record);
+		return node as unknown as T.ImportAliasExternalModuleReference.Bound;
+	});
+}
+
+function buildImportAliasExternalModuleReference$patch(
+	source: object,
+	config: T.ImportAliasExternalModuleReference.Config,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasExternalModuleReference, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _name = config.name;
+	const _module = config.module;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_external_module_reference', {
+			typeOnly: _type_only,
+			name: _name,
+			module: _module,
+			terminator: _terminator
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ImportAliasExternalModuleReference as const, {
+		_type_only,
+		_name,
+		_module,
+		_terminator
+	});
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ImportAliasExternalModuleReference as const);
+		patchFlag(record, 2, 1, _type_only);
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'module', _module));
+		patchCell(arena, record, 5, carriedSlot(source, 'terminator', _terminator));
+		const node = arena.view(record);
+		return node as unknown as T.ImportAliasExternalModuleReference.Bound;
+	});
+}
+function buildImportAliasExternalModuleReference$set(
+	source: object,
+	...[slot, input]:
+		| ['typeOnly', Partial<T.ImportAliasExternalModuleReference.Config>]
+		| ['name', Partial<T.ImportAliasExternalModuleReference.Config>]
+		| ['module', Partial<T.ImportAliasExternalModuleReference.Config>]
+		| ['terminator', T.ImportAliasExternalModuleReference.Options]
+): T.ImportAliasExternalModuleReference.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'typeOnly':
+			case 'name':
+			case 'module':
+				return buildImportAliasExternalModuleReference$patch(
+					source,
+					{ ...(inputs.config as T.ImportAliasExternalModuleReference.Config), ...input },
+					inputs.options as T.ImportAliasExternalModuleReference.Options
+				);
+			case 'terminator':
+				return buildImportAliasExternalModuleReference$patch(
+					source,
+					inputs.config as T.ImportAliasExternalModuleReference.Config,
+					{ ...(inputs.options as T.ImportAliasExternalModuleReference.Options), ...input }
+				);
+		}
+	}
+	switch (slot) {
+		case 'typeOnly': {
+			const config = input;
+			const _type_only = strictBooleanStorage(config.typeOnly);
+			return setSlot(
+				source,
+				TSKindId.ImportAliasExternalModuleReference as const,
+				'import_alias_external_module_reference',
+				0,
+				'typeOnly',
+				_type_only
+			) as unknown as T.ImportAliasExternalModuleReference.Bound;
+		}
+		case 'name': {
+			const config = input;
+			const _name = config.name;
+			return setSlot(
+				source,
+				TSKindId.ImportAliasExternalModuleReference as const,
+				'import_alias_external_module_reference',
+				1,
+				'name',
+				_name
+			) as unknown as T.ImportAliasExternalModuleReference.Bound;
+		}
+		case 'module': {
+			const config = input;
+			const _module = config.module;
+			return setSlot(
+				source,
+				TSKindId.ImportAliasExternalModuleReference as const,
+				'import_alias_external_module_reference',
+				2,
+				'module',
+				_module
+			) as unknown as T.ImportAliasExternalModuleReference.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
+				options?.terminator,
+				[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.ImportAliasExternalModuleReference as const,
+				'import_alias_external_module_reference',
+				3,
+				'terminator',
+				_terminator
+			) as unknown as T.ImportAliasExternalModuleReference.Bound;
+		}
+	}
+}
+function withImportAliasExternalModuleReference(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportAliasExternalModuleReference.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference$set(node, 'typeOnly', { typeOnly: value }))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference$set(node, 'name', { name: value }))
+			);
+		case 'module':
+			return applySetter(args, (value: Admit<T.String>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference$set(node, 'module', { module: value }))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () =>
+					buildImportAliasExternalModuleReference$set(node, 'terminator', { terminator: spelling })
+				)
+			);
+	}
+	throw new Error(`import_alias_external_module_reference has no $with.${setter}`);
+}
+
 export function buildAbstractMethodSignaturePlain<
 	NameSlot extends T.AbstractMethodSignaturePlain.Config['name'],
 	TypeParametersSlot extends T.AbstractMethodSignaturePlain.Config['typeParameters'],
@@ -31899,7 +31999,6 @@ export type FluentKindMap = {
 	as_expression: T.AsExpression.Bound;
 	satisfies_expression: T.SatisfiesExpression.Bound;
 	instantiation_expression: T.InstantiationExpression.Bound;
-	import_require_clause: T.ImportRequireClause.Bound;
 	extends_clause: T.ExtendsClause.Bound;
 	extends_clause_single: T.ExtendsClauseSingle.Bound;
 	implements_clause: T.ImplementsClause.Bound;
@@ -31907,7 +32006,6 @@ export type FluentKindMap = {
 	abstract_class_declaration: T.AbstractClassDeclaration.Bound;
 	module: T.Module.Bound;
 	internal_module: T.InternalModule.Bound;
-	import_alias: T.ImportAlias.Bound;
 	interface_declaration: T.InterfaceDeclaration.Bound;
 	extends_type_clause: T.ExtendsTypeClause.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
@@ -32041,6 +32139,8 @@ export type FluentKindMap = {
 	method_signature_plain: T.MethodSignaturePlain.Bound;
 	method_signature_getter: T.MethodSignatureGetter.Bound;
 	method_signature_setter: T.MethodSignatureSetter.Bound;
+	import_alias_entity_name: T.ImportAliasEntityName.Bound;
+	import_alias_external_module_reference: T.ImportAliasExternalModuleReference.Bound;
 	abstract_method_signature_plain: T.AbstractMethodSignaturePlain.Bound;
 	abstract_method_signature_getter: T.AbstractMethodSignatureGetter.Bound;
 	abstract_method_signature_setter: T.AbstractMethodSignatureSetter.Bound;
@@ -32170,7 +32270,6 @@ export const _factoryMap = {
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
 	instantiation_expression: buildInstantiationExpression,
-	import_require_clause: buildImportRequireClause,
 	extends_clause: buildExtendsClause,
 	extends_clause_single: buildExtendsClauseSingle,
 	implements_clause: buildImplementsClause,
@@ -32178,7 +32277,6 @@ export const _factoryMap = {
 	abstract_class_declaration: buildAbstractClassDeclaration,
 	module: buildModule,
 	internal_module: buildInternalModule,
-	import_alias: buildImportAlias,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -32312,6 +32410,8 @@ export const _factoryMap = {
 	method_signature_plain: buildMethodSignaturePlain,
 	method_signature_getter: buildMethodSignatureGetter,
 	method_signature_setter: buildMethodSignatureSetter,
+	import_alias_entity_name: buildImportAliasEntityName,
+	import_alias_external_module_reference: buildImportAliasExternalModuleReference,
 	abstract_method_signature_plain: buildAbstractMethodSignaturePlain,
 	abstract_method_signature_getter: buildAbstractMethodSignatureGetter,
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
@@ -32349,19 +32449,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: withHashBangLine,
 		92: withEscapeSequence,
 		99: withPrivatePropertyIdentifier,
-		130: withCommentLine,
-		131: withCommentBlock,
-		132: withNumberHex,
-		133: withNumberFloatPoint,
-		134: withNumberFloatLeadingPoint,
-		135: withNumberFloatScientific,
-		136: withNumberLegacyOctal,
-		138: withNumberBinary,
-		139: withNumberOctal,
-		140: withNumberBigintHex,
-		141: withNumberBigintBinary,
-		142: withNumberBigintOctal,
-		143: withNumberBigintDecimal,
+		129: withCommentLine,
+		130: withCommentBlock,
+		131: withNumberHex,
+		132: withNumberFloatPoint,
+		133: withNumberFloatLeadingPoint,
+		134: withNumberFloatScientific,
+		135: withNumberLegacyOctal,
+		137: withNumberBinary,
+		138: withNumberOctal,
+		139: withNumberBigintHex,
+		140: withNumberBigintBinary,
+		141: withNumberBigintOctal,
+		142: withNumberBigintDecimal,
 		188: withProgram,
 		190: withNamespaceExport,
 		191: withExportClause,
@@ -32443,158 +32543,158 @@ export const builtViews: BuiltViews = Object.freeze({
 		303: withAsExpression,
 		304: withSatisfiesExpression,
 		305: withInstantiationExpression,
-		306: withImportRequireClause,
-		307: withExtendsClause,
-		308: withExtendsClauseSingle,
-		309: withImplementsClause,
-		310: withAmbientDeclaration,
-		311: withAbstractClassDeclaration,
-		312: withModule,
-		313: withInternalModule,
-		315: withImportAlias,
-		317: withInterfaceDeclaration,
-		318: withExtendsTypeClause,
-		319: withEnumDeclaration,
-		320: withEnumBody,
-		321: withEnumAssignment,
-		322: withTypeAliasDeclaration,
-		325: withRequiredParameter,
-		326: withOptionalParameter,
-		328: withTypeAnnotation,
-		329: withAsserts,
-		330: withAssertsAnnotation,
-		332: withTupleParameter,
-		333: withOptionalTupleParameter,
-		334: withOptionalType,
-		335: withRestType,
-		337: withConstructorType,
-		339: withTemplateType,
-		340: withTemplateLiteralType,
-		341: withInferType,
-		342: withConditionalType,
-		343: withGenericType,
-		344: withTypePredicate,
-		345: withTypePredicateAnnotation,
-		346: withTypeQueryMemberExpression,
-		347: withTypeQuerySubscriptExpression,
-		348: withTypeQueryInstantiationExpression,
-		349: withTypeQuery,
-		350: withIndexTypeQuery,
-		351: withLookupType,
-		352: withLiteralType,
-		354: withParenthesizedType,
-		356: withTypeArguments,
-		357: withObjectType,
-		358: withCallSignature,
-		359: withPropertySignature,
-		360: withTypeParameters,
-		361: withTypeParameter,
-		362: withDefaultType,
-		363: withConstraint,
-		364: withConstructSignature,
-		365: withIndexSignature,
-		366: withArrayType,
-		367: withTupleType,
-		368: withReadonlyType,
-		371: withFunctionType,
-		372: withExportSpecifiers,
-		373: withImportSpecifiers,
-		375: withFormalParametersElements,
-		376: withEnumBodyElementName,
-		378: withEnumBodyElements,
-		379: withTypes,
-		380: withTypeParametersElements,
-		381: withTupleTypeMembers,
-		382: withImportClauseGroup,
-		383: withCatchClauseGroup,
-		384: withGetAccessorSignature,
-		387: withImportAttributeElements,
-		388: withImportTypeAttributes,
-		391: withImportType,
-		392: withMappedTypeTypeParameter,
-		394: withMappedTypeReadonlyToken,
-		395: withMappedTypeQuestionToken,
-		396: withMappedType,
-		398: withAmbientDeclarationGlobal,
-		400: withForBinding,
-		401: withObjectTypeContent,
-		402: withLiteralTypeNegativeNumber,
-		404: withBinaryExpressionIn,
-		405: withBinaryExpressionDefault,
-		408: withClassBodyMemberMethod,
-		409: withClassBodyMemberMethodSig,
-		410: withClassBodyMemberDeclaration,
-		411: withImportStatementClauseFrom,
-		412: withYieldExpressionDelegate,
-		414: withImportSpecifierName,
-		415: withImportSpecifierAs,
-		416: withParenthesizedExpressionTyped,
-		417: withParenthesizedExpressionSequence,
-		419: withExportStatementEqualsExport,
-		420: withExportStatementNamespaceExport,
-		421: withCallExpressionCall,
-		422: withCallExpressionTemplateCall,
-		423: withCallExpressionMember,
-		424: withStringDouble,
-		425: withStringSingle,
-		426: withUpdateExpressionPostfix,
-		427: withUpdateExpressionPrefix,
-		428: withArrowFunctionParameter,
-		429: withClassHeritageExtendsClause,
-		430: withImportClauseDefaultImport,
-		431: withExportStatementDefaultFrom,
-		432: withExportStatementDefaultDeclaration,
-		433: withExportStatementDefaultFromStarFrom,
-		434: withExportStatementDefaultFromNsFrom,
-		435: withExportStatementDefaultFromClauseFrom,
-		436: withExportStatementDefaultDeclarationDefaultKw,
-		437: withExportStatementDefaultDeclarationDefaultKwValue,
-		438: withVariableDeclaratorPlain,
-		439: withVariableDeclaratorDefinite,
-		442: withForDeclarationVarKind,
-		443: withForDeclarationLetConstKind,
-		444: withForDeclarationUsingKind,
-		445: withForInitializerLetConstKind,
-		446: withForInitializerVarKind,
-		447: withForInitializerUsingKind,
-		448: withOrTypeExpression,
-		450: withAndTypeExpression,
-		454: withSetterParameters,
-		455: withSetterParameter,
-		467: withMethodDefinitionPlain,
-		468: withMethodDefinitionGetter,
-		469: withMethodDefinitionSetter,
-		470: withMethodSignaturePlain,
-		471: withMethodSignatureGetter,
-		472: withMethodSignatureSetter,
-		473: withAbstractMethodSignaturePlain,
-		474: withAbstractMethodSignatureGetter,
-		475: withAbstractMethodSignatureSetter,
-		476: withPublicFieldDefinitionPlain,
-		477: withPublicFieldDefinitionAccessor,
-		482: withConstructorDeclaration,
-		486: withReceiverParameterDeclaration,
-		488: withFormalParametersElementsReceiver,
-		489: withFormalParametersElementsReceiverGroup,
-		520: withInterfaceBody
+		306: withExtendsClause,
+		307: withExtendsClauseSingle,
+		308: withImplementsClause,
+		309: withAmbientDeclaration,
+		310: withAbstractClassDeclaration,
+		311: withModule,
+		312: withInternalModule,
+		316: withInterfaceDeclaration,
+		317: withExtendsTypeClause,
+		318: withEnumDeclaration,
+		319: withEnumBody,
+		320: withEnumAssignment,
+		321: withTypeAliasDeclaration,
+		324: withRequiredParameter,
+		325: withOptionalParameter,
+		327: withTypeAnnotation,
+		328: withAsserts,
+		329: withAssertsAnnotation,
+		331: withTupleParameter,
+		332: withOptionalTupleParameter,
+		333: withOptionalType,
+		334: withRestType,
+		336: withConstructorType,
+		338: withTemplateType,
+		339: withTemplateLiteralType,
+		340: withInferType,
+		341: withConditionalType,
+		342: withGenericType,
+		343: withTypePredicate,
+		344: withTypePredicateAnnotation,
+		345: withTypeQueryMemberExpression,
+		346: withTypeQuerySubscriptExpression,
+		347: withTypeQueryInstantiationExpression,
+		348: withTypeQuery,
+		349: withIndexTypeQuery,
+		350: withLookupType,
+		351: withLiteralType,
+		353: withParenthesizedType,
+		355: withTypeArguments,
+		356: withObjectType,
+		357: withCallSignature,
+		358: withPropertySignature,
+		359: withTypeParameters,
+		360: withTypeParameter,
+		361: withDefaultType,
+		362: withConstraint,
+		363: withConstructSignature,
+		364: withIndexSignature,
+		365: withArrayType,
+		366: withTupleType,
+		367: withReadonlyType,
+		370: withFunctionType,
+		371: withExportSpecifiers,
+		372: withImportSpecifiers,
+		374: withFormalParametersElements,
+		375: withEnumBodyElementName,
+		377: withEnumBodyElements,
+		378: withTypes,
+		379: withTypeParametersElements,
+		380: withTupleTypeMembers,
+		381: withImportClauseGroup,
+		382: withCatchClauseGroup,
+		383: withGetAccessorSignature,
+		386: withImportAttributeElements,
+		387: withImportTypeAttributes,
+		390: withImportType,
+		391: withMappedTypeTypeParameter,
+		393: withMappedTypeReadonlyToken,
+		394: withMappedTypeQuestionToken,
+		395: withMappedType,
+		397: withAmbientDeclarationGlobal,
+		399: withForBinding,
+		400: withObjectTypeContent,
+		401: withLiteralTypeNegativeNumber,
+		403: withBinaryExpressionIn,
+		404: withBinaryExpressionDefault,
+		407: withClassBodyMemberMethod,
+		408: withClassBodyMemberMethodSig,
+		409: withClassBodyMemberDeclaration,
+		410: withImportStatementClauseFrom,
+		411: withYieldExpressionDelegate,
+		413: withImportSpecifierName,
+		414: withImportSpecifierAs,
+		415: withParenthesizedExpressionTyped,
+		416: withParenthesizedExpressionSequence,
+		418: withExportStatementEqualsExport,
+		419: withExportStatementNamespaceExport,
+		420: withCallExpressionCall,
+		421: withCallExpressionTemplateCall,
+		422: withCallExpressionMember,
+		423: withStringDouble,
+		424: withStringSingle,
+		425: withUpdateExpressionPostfix,
+		426: withUpdateExpressionPrefix,
+		427: withArrowFunctionParameter,
+		428: withClassHeritageExtendsClause,
+		429: withImportClauseDefaultImport,
+		430: withExportStatementDefaultFrom,
+		431: withExportStatementDefaultDeclaration,
+		432: withExportStatementDefaultFromStarFrom,
+		433: withExportStatementDefaultFromNsFrom,
+		434: withExportStatementDefaultFromClauseFrom,
+		435: withExportStatementDefaultDeclarationDefaultKw,
+		436: withExportStatementDefaultDeclarationDefaultKwValue,
+		437: withVariableDeclaratorPlain,
+		438: withVariableDeclaratorDefinite,
+		441: withForDeclarationVarKind,
+		442: withForDeclarationLetConstKind,
+		443: withForDeclarationUsingKind,
+		444: withForInitializerLetConstKind,
+		445: withForInitializerVarKind,
+		446: withForInitializerUsingKind,
+		447: withOrTypeExpression,
+		449: withAndTypeExpression,
+		453: withSetterParameters,
+		454: withSetterParameter,
+		466: withMethodDefinitionPlain,
+		467: withMethodDefinitionGetter,
+		468: withMethodDefinitionSetter,
+		469: withMethodSignaturePlain,
+		470: withMethodSignatureGetter,
+		471: withMethodSignatureSetter,
+		472: withImportAliasEntityName,
+		473: withImportAliasExternalModuleReference,
+		474: withAbstractMethodSignaturePlain,
+		475: withAbstractMethodSignatureGetter,
+		476: withAbstractMethodSignatureSetter,
+		477: withPublicFieldDefinitionPlain,
+		478: withPublicFieldDefinitionAccessor,
+		483: withConstructorDeclaration,
+		487: withReceiverParameterDeclaration,
+		489: withFormalParametersElementsReceiver,
+		490: withFormalParametersElementsReceiverGroup,
+		521: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
 		92: 4,
 		99: 4,
+		129: 4,
 		130: 4,
-		131: 4,
-		132: 5,
-		133: 8,
+		131: 5,
+		132: 8,
+		133: 7,
 		134: 7,
-		135: 7,
-		136: 4,
+		135: 4,
+		137: 5,
 		138: 5,
-		139: 5,
+		139: 4,
 		140: 4,
 		141: 4,
 		142: 4,
-		143: 4,
 		188: 4,
 		190: 3,
 		191: 3,
@@ -32676,158 +32776,158 @@ export const builtViews: BuiltViews = Object.freeze({
 		303: 4,
 		304: 4,
 		305: 4,
-		306: 4,
-		307: 3,
-		308: 4,
+		306: 3,
+		307: 4,
+		308: 3,
 		309: 3,
-		310: 3,
-		311: 7,
+		310: 7,
+		311: 4,
 		312: 4,
-		313: 4,
-		315: 5,
-		317: 6,
-		318: 3,
-		319: 5,
-		320: 3,
-		321: 4,
-		322: 6,
+		316: 6,
+		317: 3,
+		318: 5,
+		319: 3,
+		320: 4,
+		321: 6,
+		324: 8,
 		325: 8,
-		326: 8,
+		327: 3,
 		328: 3,
 		329: 3,
-		330: 3,
+		331: 4,
 		332: 4,
-		333: 4,
+		333: 3,
 		334: 3,
-		335: 3,
-		337: 6,
+		336: 6,
+		338: 3,
 		339: 3,
-		340: 3,
-		341: 4,
-		342: 6,
+		340: 4,
+		341: 6,
+		342: 4,
 		343: 4,
-		344: 4,
-		345: 3,
+		344: 3,
+		345: 5,
 		346: 5,
-		347: 5,
-		348: 4,
+		347: 4,
+		348: 3,
 		349: 3,
-		350: 3,
-		351: 4,
-		352: 3,
-		354: 3,
-		356: 3,
+		350: 4,
+		351: 3,
+		353: 3,
+		355: 3,
+		356: 5,
 		357: 5,
-		358: 5,
-		359: 6,
-		360: 3,
-		361: 6,
-		362: 3,
-		363: 4,
+		358: 6,
+		359: 3,
+		360: 6,
+		361: 3,
+		362: 4,
+		363: 6,
 		364: 6,
-		365: 6,
+		365: 3,
 		366: 3,
 		367: 3,
-		368: 3,
-		371: 5,
+		370: 5,
+		371: 3,
 		372: 3,
-		373: 3,
+		374: 3,
 		375: 3,
-		376: 3,
+		377: 3,
 		378: 3,
 		379: 3,
 		380: 3,
 		381: 3,
-		382: 3,
-		383: 4,
-		384: 3,
-		387: 3,
-		388: 4,
-		391: 6,
-		392: 4,
+		382: 4,
+		383: 3,
+		386: 3,
+		387: 4,
+		390: 6,
+		391: 4,
+		393: 3,
 		394: 3,
-		395: 3,
-		396: 9,
-		398: 3,
+		395: 9,
+		397: 3,
+		399: 3,
 		400: 3,
 		401: 3,
-		402: 3,
-		404: 4,
-		405: 5,
-		408: 5,
+		403: 4,
+		404: 5,
+		407: 5,
+		408: 4,
 		409: 4,
 		410: 4,
-		411: 4,
-		412: 3,
-		414: 4,
-		415: 5,
-		416: 4,
-		417: 3,
+		411: 3,
+		413: 4,
+		414: 5,
+		415: 4,
+		416: 3,
+		418: 4,
 		419: 4,
-		420: 4,
-		421: 5,
-		422: 4,
-		423: 5,
+		420: 5,
+		421: 4,
+		422: 5,
+		423: 3,
 		424: 3,
-		425: 3,
+		425: 4,
 		426: 4,
-		427: 4,
-		428: 3,
+		427: 3,
+		428: 4,
 		429: 4,
-		430: 4,
-		431: 5,
-		432: 4,
-		433: 3,
+		430: 5,
+		431: 4,
+		432: 3,
+		433: 4,
 		434: 4,
-		435: 4,
-		436: 3,
-		437: 4,
-		438: 5,
-		439: 4,
-		442: 3,
+		435: 3,
+		436: 4,
+		437: 5,
+		438: 4,
+		441: 3,
+		442: 5,
 		443: 5,
-		444: 5,
-		445: 4,
-		446: 3,
-		447: 4,
-		448: 3,
-		450: 3,
-		454: 4,
-		455: 7,
-		467: 9,
+		444: 4,
+		445: 3,
+		446: 4,
+		447: 3,
+		449: 3,
+		453: 4,
+		454: 7,
+		466: 9,
+		467: 7,
 		468: 7,
-		469: 7,
-		470: 8,
+		469: 8,
+		470: 6,
 		471: 6,
-		472: 6,
-		473: 8,
-		474: 6,
+		472: 5,
+		473: 6,
+		474: 8,
 		475: 6,
-		476: 9,
-		477: 8,
-		482: 5,
-		486: 7,
-		488: 4,
-		489: 3,
-		520: 5
+		476: 6,
+		477: 9,
+		478: 8,
+		483: 5,
+		487: 7,
+		489: 4,
+		490: 3,
+		521: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
 		92: 2,
 		99: 2,
+		129: 2,
 		130: 2,
 		131: 2,
 		132: 2,
 		133: 2,
 		134: 2,
 		135: 2,
-		136: 2,
+		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
-		143: 2,
 		188: 2,
 		190: 2,
 		191: 2,
@@ -32916,24 +33016,23 @@ export const builtViews: BuiltViews = Object.freeze({
 		310: 2,
 		311: 2,
 		312: 2,
-		313: 2,
-		315: 2,
+		316: 2,
 		317: 2,
-		318: 2,
-		319: 3,
+		318: 3,
+		319: 2,
 		320: 2,
 		321: 2,
-		322: 2,
+		324: 3,
 		325: 3,
-		326: 3,
+		327: 2,
 		328: 2,
 		329: 2,
-		330: 2,
+		331: 2,
 		332: 2,
 		333: 2,
 		334: 2,
-		335: 2,
-		337: 3,
+		336: 3,
+		338: 2,
 		339: 2,
 		340: 2,
 		341: 2,
@@ -32941,61 +33040,61 @@ export const builtViews: BuiltViews = Object.freeze({
 		343: 2,
 		344: 2,
 		345: 2,
-		346: 2,
-		347: 3,
+		346: 3,
+		347: 2,
 		348: 2,
 		349: 2,
 		350: 2,
 		351: 2,
-		352: 2,
-		354: 2,
+		353: 2,
+		355: 2,
 		356: 2,
 		357: 2,
-		358: 2,
-		359: 3,
-		360: 2,
-		361: 3,
+		358: 3,
+		359: 2,
+		360: 3,
+		361: 2,
 		362: 2,
-		363: 2,
+		363: 3,
 		364: 3,
-		365: 3,
+		365: 2,
 		366: 2,
 		367: 2,
-		368: 2,
+		370: 2,
 		371: 2,
 		372: 2,
-		373: 2,
+		374: 2,
 		375: 2,
-		376: 2,
+		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
 		381: 2,
 		382: 2,
 		383: 2,
-		384: 2,
+		386: 2,
 		387: 2,
-		388: 2,
+		390: 2,
 		391: 2,
-		392: 2,
+		393: 2,
 		394: 2,
 		395: 2,
-		396: 2,
-		398: 2,
+		397: 2,
+		399: 2,
 		400: 2,
 		401: 2,
-		402: 2,
+		403: 2,
 		404: 2,
-		405: 2,
+		407: 2,
 		408: 2,
 		409: 2,
 		410: 2,
 		411: 2,
-		412: 2,
+		413: 3,
 		414: 3,
-		415: 3,
+		415: 2,
 		416: 2,
-		417: 2,
+		418: 2,
 		419: 2,
 		420: 2,
 		421: 2,
@@ -33007,8 +33106,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		427: 2,
 		428: 2,
 		429: 2,
-		430: 2,
-		431: 3,
+		430: 3,
+		431: 2,
 		432: 2,
 		433: 2,
 		434: 2,
@@ -33016,76 +33115,77 @@ export const builtViews: BuiltViews = Object.freeze({
 		436: 2,
 		437: 2,
 		438: 2,
-		439: 2,
+		441: 2,
 		442: 2,
-		443: 2,
-		444: 3,
+		443: 3,
+		444: 2,
 		445: 2,
-		446: 2,
-		447: 3,
-		448: 2,
-		450: 2,
-		454: 2,
-		455: 3,
+		446: 3,
+		447: 2,
+		449: 2,
+		453: 2,
+		454: 3,
+		466: 3,
 		467: 3,
 		468: 3,
 		469: 3,
 		470: 3,
 		471: 3,
-		472: 3,
+		472: 2,
 		473: 3,
 		474: 3,
 		475: 3,
 		476: 3,
 		477: 3,
-		482: 2,
-		486: 3,
-		488: 2,
+		478: 3,
+		483: 2,
+		487: 3,
 		489: 2,
-		520: 2
+		490: 2,
+		521: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
 		92: [[2, false, '_content']],
 		99: [[2, false, '_content']],
+		129: [[2, false, '_content']],
 		130: [[2, false, '_content']],
-		131: [[2, false, '_content']],
-		132: [
+		131: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		133: [
+		132: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent']
 		],
-		134: [
+		133: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		135: [
+		134: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		136: [[2, false, '_content']],
+		135: [[2, false, '_content']],
+		137: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
 		138: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		139: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
-		],
+		139: [[2, false, '_content']],
 		140: [[2, false, '_content']],
 		141: [[2, false, '_content']],
 		142: [[2, false, '_content']],
-		143: [[2, false, '_content']],
 		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
@@ -33369,59 +33469,59 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		306: [
-			[2, false, '_name'],
-			[3, false, '_source']
-		],
-		307: [[2, true, '_types']],
-		308: [
+		306: [[2, true, '_types']],
+		307: [
 			[2, false, '_value'],
 			[3, false, '_type_arguments']
 		],
-		309: [[2, true, '_type']],
-		310: [[2, false, '_content']],
-		311: [
+		308: [[2, true, '_type']],
+		309: [[2, false, '_content']],
+		310: [
 			[2, true, '_attributes'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
+		311: [
+			[2, false, '_name'],
+			[3, false, '_body']
+		],
 		312: [
 			[2, false, '_name'],
 			[3, false, '_body']
 		],
-		313: [
-			[2, false, '_name'],
-			[3, false, '_body']
-		],
-		315: [
-			[2, false, '_name'],
-			[3, false, '_path'],
-			[4, false, '_terminator']
-		],
-		317: [
+		316: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_extends_type_clause'],
 			[5, false, '_body']
 		],
-		318: [[2, true, '_type']],
-		319: [
+		317: [[2, true, '_type']],
+		318: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		320: [[2, false, '_elements']],
-		321: [
+		319: [[2, false, '_elements']],
+		320: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		322: [
+		321: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value'],
 			[5, false, '_terminator']
+		],
+		324: [
+			[3, true, '_attributes'],
+			[4, false, '_accessibility_modifier'],
+			[2, 0, '_override'],
+			[2, 1, '_readonly'],
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
 		325: [
 			[3, true, '_attributes'],
@@ -33432,89 +33532,80 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		326: [
-			[3, true, '_attributes'],
-			[4, false, '_accessibility_modifier'],
-			[2, 0, '_override'],
-			[2, 1, '_readonly'],
-			[5, false, '_name'],
-			[6, false, '_type'],
-			[7, false, '_value']
+		327: [[2, false, '_type']],
+		328: [[2, false, '_content']],
+		329: [[2, false, '_asserts']],
+		331: [
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
-		328: [[2, false, '_type']],
-		329: [[2, false, '_content']],
-		330: [[2, false, '_asserts']],
 		332: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		333: [
-			[2, false, '_name'],
-			[3, false, '_type']
-		],
+		333: [[2, false, '_type']],
 		334: [[2, false, '_type']],
-		335: [[2, false, '_type']],
-		337: [
+		336: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		339: [[2, false, '_type']],
-		340: [[2, true, '_elements']],
-		341: [
+		338: [[2, false, '_type']],
+		339: [[2, true, '_elements']],
+		340: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		342: [
+		341: [
 			[2, false, '_check_type'],
 			[3, false, '_extends_type'],
 			[4, false, '_consequence'],
 			[5, false, '_alternative']
 		],
-		343: [
+		342: [
 			[2, false, '_type'],
 			[3, false, '_type_arguments']
 		],
-		344: [
+		343: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		345: [[2, false, '_type_predicate']],
-		346: [
+		344: [[2, false, '_type_predicate']],
+		345: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		347: [
+		346: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		348: [
+		347: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		349: [[2, false, '_expression']],
-		350: [[2, false, '_type']],
-		351: [
+		348: [[2, false, '_expression']],
+		349: [[2, false, '_type']],
+		350: [
 			[2, false, '_object_type'],
 			[3, false, '_index_type']
 		],
-		352: [[2, false, '_content']],
-		354: [[2, false, '_type']],
-		356: [[2, false, '_types']],
-		357: [
+		351: [[2, false, '_content']],
+		353: [[2, false, '_type']],
+		355: [[2, false, '_types']],
+		356: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']
 		],
-		358: [
+		357: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		359: [
+		358: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33523,51 +33614,55 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3, '_optional'],
 			[5, false, '_type']
 		],
-		360: [[2, false, '_elements']],
-		361: [
+		359: [[2, false, '_elements']],
+		360: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_constraint'],
 			[5, false, '_value']
 		],
-		362: [[2, false, '_type']],
-		363: [
+		361: [[2, false, '_type']],
+		362: [
 			[2, false, '_operator'],
 			[3, false, '_type']
 		],
-		364: [
+		363: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		365: [
+		364: [
 			[2, 0, '_readonly'],
 			[3, false, '_name'],
 			[4, false, '_index_type'],
 			[5, false, '_type']
 		],
-		366: [[2, false, '_element']],
-		367: [[2, false, '_tuple_type_members']],
-		368: [[2, false, '_type']],
-		371: [
+		365: [[2, false, '_element']],
+		366: [[2, false, '_tuple_type_members']],
+		367: [[2, false, '_type']],
+		370: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
+		],
+		371: [
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		372: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		373: [
+		374: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		375: [
+		375: [[2, false, '_name']],
+		377: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		376: [[2, false, '_name']],
 		378: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -33580,37 +33675,33 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		381: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		382: [[2, false, '_content']],
-		383: [
+		381: [[2, false, '_content']],
+		382: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		384: [[2, false, '_type']],
-		387: [
+		383: [[2, false, '_type']],
+		386: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		388: [
+		387: [
 			[2, false, '_elements'],
 			[3, false, '_trailing_comma']
 		],
-		391: [
+		390: [
 			[2, false, '_source'],
 			[3, false, '_attributes'],
 			[4, false, '_qualifier'],
 			[5, false, '_type_arguments']
 		],
-		392: [
+		391: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
+		393: [[2, false, '_sign']],
 		394: [[2, false, '_sign']],
-		395: [[2, false, '_sign']],
-		396: [
+		395: [
 			[2, false, '_readonly_token'],
 			[3, false, '_type_parameter'],
 			[4, false, '_name_type'],
@@ -33619,154 +33710,154 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_terminator'],
 			[8, false, '_members']
 		],
-		398: [[2, false, '_body']],
-		400: [[2, false, '_name']],
-		401: [
+		397: [[2, false, '_body']],
+		399: [[2, false, '_name']],
+		400: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		402: [[2, false, '_value']],
-		404: [
+		401: [[2, false, '_value']],
+		403: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		405: [
+		404: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		408: [
+		407: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		409: [
+		408: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		410: [
+		409: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
-		411: [
+		410: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
 		],
-		412: [[2, false, '_expression']],
-		414: [
+		411: [[2, false, '_expression']],
+		413: [
 			[2, 0, '_type_only'],
 			[3, false, '_name']
 		],
-		415: [
+		414: [
 			[2, 0, '_type_only'],
 			[3, false, '_export'],
 			[4, false, '_name']
 		],
-		416: [
+		415: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
-		417: [[2, false, '_sequence_expression']],
-		419: [
+		416: [[2, false, '_sequence_expression']],
+		418: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
 		],
-		420: [
+		419: [
 			[2, false, '_name'],
 			[3, false, '_terminator']
 		],
-		421: [
+		420: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		422: [
+		421: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		423: [
+		422: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
+		423: [[2, true, '_elements']],
 		424: [[2, true, '_elements']],
-		425: [[2, true, '_elements']],
-		426: [
+		425: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		427: [
+		426: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		428: [[2, false, '_parameter']],
-		429: [
+		427: [[2, false, '_parameter']],
+		428: [
 			[2, false, '_extends_clause'],
 			[3, false, '_implements_clause']
 		],
-		430: [
+		429: [
 			[2, false, '_identifier'],
 			[3, false, '_import_clause_group']
 		],
-		431: [
+		430: [
 			[2, 0, '_type_only'],
 			[3, false, '_content'],
 			[4, false, '_terminator']
 		],
-		432: [
+		431: [
 			[2, true, '_attributes'],
 			[3, false, '_content']
 		],
-		433: [[2, false, '_source']],
-		434: [
+		432: [[2, false, '_source']],
+		433: [
 			[2, false, '_namespace_export'],
 			[3, false, '_source']
 		],
-		435: [
+		434: [
 			[2, false, '_export_clause'],
 			[3, false, '_source']
 		],
-		436: [[2, false, '_content']],
-		437: [
+		435: [[2, false, '_content']],
+		436: [
 			[2, false, '_value'],
 			[3, false, '_automatic_semicolon']
 		],
-		438: [
+		437: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		439: [
+		438: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		442: [[2, false, '_declarators']],
-		443: [
+		441: [[2, false, '_declarators']],
+		442: [
 			[2, false, '_kind'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		443: [
+			[2, 0, '_async'],
 			[3, false, '_declarators'],
 			[4, false, '_terminator']
 		],
 		444: [
-			[2, 0, '_async'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
-		445: [
 			[2, false, '_kind'],
 			[3, true, '_declarators']
 		],
-		446: [[2, true, '_declarators']],
-		447: [
+		445: [[2, true, '_declarators']],
+		446: [
 			[2, 0, '_async'],
 			[3, true, '_declarators']
 		],
-		448: [[2, true, '_types']],
-		450: [[2, true, '_types']],
-		454: [
+		447: [[2, true, '_types']],
+		449: [[2, true, '_types']],
+		453: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		455: [
+		454: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -33774,7 +33865,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		467: [
+		466: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33788,7 +33879,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		468: [
+		467: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33796,7 +33887,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		469: [
+		468: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33804,7 +33895,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		470: [
+		469: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33817,21 +33908,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		471: [
+		470: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		472: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
+		472: [
+			[2, false, '_name'],
+			[3, false, '_path'],
+			[4, false, '_terminator']
+		],
 		473: [
+			[2, 0, '_type_only'],
+			[3, false, '_name'],
+			[4, false, '_module'],
+			[5, false, '_terminator']
+		],
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -33841,19 +33943,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		474: [
+		475: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		475: [
+		476: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		476: [
+		477: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -33866,7 +33968,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		477: [
+		478: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -33876,12 +33978,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		482: [
+		483: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		486: [
+		487: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -33889,12 +33991,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		488: [
+		489: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		489: [[2, false, '_elements']],
-		520: [
+		490: [[2, false, '_elements']],
+		521: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']
@@ -33906,7 +34008,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		91: leafUnescapedSingleStringFragment,
 		97: leafRegexPattern,
 		98: leafRegexFlags,
-		137: leafNumberDecimal,
+		136: leafNumberDecimal,
 		172: leafTemplateChars,
 		173: leafTernaryQmark,
 		174: leafHtmlComment,

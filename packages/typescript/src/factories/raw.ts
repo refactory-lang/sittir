@@ -106,7 +106,6 @@ export const buildTypeAssertion = dispatched(() => backend().buildTypeAssertion)
 export const buildAsExpression = dispatched(() => backend().buildAsExpression);
 export const buildSatisfiesExpression = dispatched(() => backend().buildSatisfiesExpression);
 export const buildInstantiationExpression = dispatched(() => backend().buildInstantiationExpression);
-export const buildImportRequireClause = dispatched(() => backend().buildImportRequireClause);
 export const buildExtendsClause = dispatched(() => backend().buildExtendsClause);
 export const buildExtendsClauseSingle = dispatched(() => backend().buildExtendsClauseSingle);
 export const buildImplementsClause = dispatched(() => backend().buildImplementsClause);
@@ -114,7 +113,6 @@ export const buildAmbientDeclaration = dispatched(() => backend().buildAmbientDe
 export const buildAbstractClassDeclaration = dispatched(() => backend().buildAbstractClassDeclaration);
 export const buildModule = dispatched(() => backend().buildModule);
 export const buildInternalModule = dispatched(() => backend().buildInternalModule);
-export const buildImportAlias = dispatched(() => backend().buildImportAlias);
 export const buildInterfaceDeclaration = dispatched(() => backend().buildInterfaceDeclaration);
 export const buildExtendsTypeClause = dispatched(() => backend().buildExtendsTypeClause);
 export const buildEnumDeclaration = dispatched(() => backend().buildEnumDeclaration);
@@ -260,6 +258,10 @@ export const buildMethodDefinitionSetter = dispatched(() => backend().buildMetho
 export const buildMethodSignaturePlain = dispatched(() => backend().buildMethodSignaturePlain);
 export const buildMethodSignatureGetter = dispatched(() => backend().buildMethodSignatureGetter);
 export const buildMethodSignatureSetter = dispatched(() => backend().buildMethodSignatureSetter);
+export const buildImportAliasEntityName = dispatched(() => backend().buildImportAliasEntityName);
+export const buildImportAliasExternalModuleReference = dispatched(
+	() => backend().buildImportAliasExternalModuleReference
+);
 export const buildAbstractMethodSignaturePlain = dispatched(() => backend().buildAbstractMethodSignaturePlain);
 export const buildAbstractMethodSignatureGetter = dispatched(() => backend().buildAbstractMethodSignatureGetter);
 export const buildAbstractMethodSignatureSetter = dispatched(() => backend().buildAbstractMethodSignatureSetter);
@@ -392,7 +394,6 @@ export const _factoryMap = {
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
 	instantiation_expression: buildInstantiationExpression,
-	import_require_clause: buildImportRequireClause,
 	extends_clause: buildExtendsClause,
 	extends_clause_single: buildExtendsClauseSingle,
 	implements_clause: buildImplementsClause,
@@ -400,7 +401,6 @@ export const _factoryMap = {
 	abstract_class_declaration: buildAbstractClassDeclaration,
 	module: buildModule,
 	internal_module: buildInternalModule,
-	import_alias: buildImportAlias,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -534,6 +534,8 @@ export const _factoryMap = {
 	method_signature_plain: buildMethodSignaturePlain,
 	method_signature_getter: buildMethodSignatureGetter,
 	method_signature_setter: buildMethodSignatureSetter,
+	import_alias_entity_name: buildImportAliasEntityName,
+	import_alias_external_module_reference: buildImportAliasExternalModuleReference,
 	abstract_method_signature_plain: buildAbstractMethodSignaturePlain,
 	abstract_method_signature_getter: buildAbstractMethodSignatureGetter,
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,

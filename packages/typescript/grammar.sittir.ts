@@ -240,6 +240,14 @@ const FLOW_TYPEOF_MODIFIER = "TypeScript ImportDeclaration, ImportSpecifier and 
 const FLOW_TYPEOF_IMPORT_WITNESSES = [
 	{ text: "import typeof X from 'y';\n", form: ['import', 'typeof', { symbol: 'import_clause' }, { symbol: '_from_clause' }, { symbol: '_semicolon' }], kind: 'import_statement', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
+const IMPORT_EQUALS = 'TypeScript ImportEqualsDeclaration: `import x = require("m")` is the declaration `import x = A.B` is, with an ExternalModuleReference for the EntityName; it may be exported and may be type-only, and no ImportAttributes follow it (tsc TS1005)';
+const IMPORT_REQUIRE_ATTRIBUTES_WITNESSES = [
+	{ text: 'import x = require("m") with { type: "json" };\n', form: ['import', { symbol: 'import_require_clause' }, { symbol: 'import_attribute' }, { symbol: '_semicolon' }], kind: 'import_statement', production: IMPORT_EQUALS }
+] as const;
+const EXPORTED_IMPORT_REQUIRE_WITNESSES = [
+	{ text: 'export import x = require("m");\n', form: ['import', { symbol: 'identifier' }, '=', 'require', '(', { symbol: 'string' }, ')', { symbol: '_semicolon' }], kind: 'import_alias', production: IMPORT_EQUALS },
+	{ text: 'export import type x = require("m");\n', form: ['import', 'type', { symbol: 'identifier' }, '=', 'require', '(', { symbol: 'string' }, ')', { symbol: '_semicolon' }], kind: 'import_alias', production: IMPORT_EQUALS }
+] as const;
 const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
 	{ text: "import { typeof X } from 'y';\n", form: ['typeof', { symbol: '_import_identifier' }], kind: 'import_specifier', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
@@ -696,12 +704,6 @@ export default grammar(enrich(base), wire({
 			6: field('terminator')
 		},
 
-		import_alias: {
-			1: field('name'),
-			3: field('value'),
-			4: field('terminator')
-		},
-
 		import_statement: [
 			{ '2/0': variant('clause_from') },
 			{
@@ -904,7 +906,6 @@ export default grammar(enrich(base), wire({
 		jsx_element: { 1: field('children') },
 		class: { '4/0': field('heritage') },
 		abstract_class_declaration: { '5/0': field('heritage') },
-		import_require_clause: { 0: field('name') },
 		array_type: { 0: field('element') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
@@ -1026,7 +1027,18 @@ export default grammar(enrich(base), wire({
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
 			choice(...original.members.filter((member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === 'internal_module')))
 		),
-		import_statement: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_WITNESSES, ($, original) => edit(original, { '1/0': 'type' })),
+		import_statement: reauthored('accepts-invalid-syntax', [...FLOW_TYPEOF_IMPORT_WITNESSES, ...IMPORT_REQUIRE_ATTRIBUTES_WITNESSES], ($, original) =>
+			edit(original, { '1/0': 'type', 'module_specifier:': narrow.except(match('import_require_clause')) })
+		),
+		import_alias: reauthored('rejects-valid-syntax', EXPORTED_IMPORT_REQUIRE_WITNESSES, ($, original) =>
+			choice(
+				variant('entity_name', edit(original, { 1: field('name'), 3: field('value'), 4: field('terminator') })),
+				variant(
+					'external_module_reference',
+					seq('import', optional(field('type_keyword', 'type')), field('name', $.identifier), '=', 'require', '(', field('source', $.string), ')', field('terminator', $._semicolon))
+				)
+			)
+		),
 		_import_attribute_elements: vocabulary(($) => seq(field('item', $.pair), repeat(seq(',', field('item', $.pair))), optional(','))),
 		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>
 			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })

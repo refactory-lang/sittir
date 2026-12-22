@@ -75,3 +75,13 @@ export const visibilityText: V.PathInput<TypeScriptMap, 'modifier.visibility'> =
 export const primitiveText: V.PathInput<TypeScriptMap, 'type.primitive'> = 'unique symbol';
 // @ts-expect-error a path read as text takes only its own texts at the root
 export const metaOtherText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'super';
+
+type ImportSpecifier = V.BuildInput<TypeScriptMap, 'declaration.import.specifier'>;
+
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: 'a', name: 'b' };
+// @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: 'a', name: 'b' };
+// @ts-expect-error the import statement holds the module, not its namespace binding
+export const namespaceModule: V.BuildInput<TypeScriptMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: 'm', name: 'ns' };
+// @ts-expect-error a template's interpolation has no format specifier
+export const interpolationFormat: V.BuildInput<TypeScriptMap, 'expression.interpolation'>['formatSpec'] = { $path: 'expression.interpolation.format' };

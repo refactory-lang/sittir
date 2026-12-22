@@ -637,7 +637,7 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildImportStatement({ ...config, typeOnly: value }, options))
 			);
 		case 'moduleSpecifier':
-			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>) =>
+			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.String>) =>
 				rebuilt(node, handle, () => buildImportStatement({ ...config, moduleSpecifier: value }, options))
 			);
 		case 'attributes':
@@ -8124,75 +8124,6 @@ export function objectInstantiationExpression$with$typeArguments(this: WithMembe
 	return callSetter(this, 'typeArguments', args);
 }
 
-export function buildImportRequireClause<
-	NameSlot extends T.ImportRequireClause.Config['name'],
-	SourceSlot extends T.ImportRequireClause.Config['source']
->(
-	config: RefusingConfig<T.ImportRequireClause.Config, { name: NameSlot; source: SourceSlot }, T.ImportRequireClause>
-): T.ImportRequireClause.Bound;
-export function buildImportRequireClause(config: T.ImportRequireClause.Config): T.ImportRequireClause.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportRequireClause, [config]);
-	const _name = config.name;
-	const _source = config.source;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_require_clause', { name: _name, source: _source });
-	const node = {
-		$type: TSKindId.ImportRequireClause as const,
-		_name,
-		_source,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		name: objectImportRequireClause$name,
-		source: objectImportRequireClause$source,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildImportRequireClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: objectImportRequireClause$with$name,
-		source: objectImportRequireClause$with$source,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportRequireClause.Bound;
-}
-
-function buildImportRequireClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ImportRequireClause.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportRequireClause({ ...config, name: value }))
-			);
-		case 'source':
-			return applySetter(args, (value: Admit<T.String>) =>
-				rebuilt(node, handle, () => buildImportRequireClause({ ...config, source: value }))
-			);
-	}
-	throw new Error(`import_require_clause has no $with.${setter}`);
-}
-export function objectImportRequireClause$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectImportRequireClause$source(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_source');
-}
-export function objectImportRequireClause$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectImportRequireClause$with$source(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'source', args);
-}
-
 export function buildExtendsClause<A extends NonEmptyArgs<Admit<T.ExtendsClauseSingle>>>(
 	...children: A & RefuseUndeclared<A>
 ): T.ExtendsClause.Bound;
@@ -8865,96 +8796,6 @@ export function objectInternalModule$with$name(this: WithMembers, ...args: unkno
 }
 export function objectInternalModule$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
-}
-
-export function buildImportAlias<
-	NameSlot extends T.ImportAlias.Config['name'],
-	PathSlot extends T.ImportAlias.Config['path']
->(
-	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; path: PathSlot }, T.ImportAlias>,
-	options?: T.ImportAlias.Options
-): T.ImportAlias.Bound;
-export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
-	const _name = config.name;
-	const _path = config.path;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
-	const node = {
-		$type: TSKindId.ImportAlias as const,
-		_name,
-		_path,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		name: objectImportAlias$name,
-		path: objectImportAlias$path,
-		terminator: objectImportAlias$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildImportAlias$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: objectImportAlias$with$name,
-		path: objectImportAlias$with$path,
-		terminator: objectImportAlias$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportAlias.Bound;
-}
-
-function buildImportAlias$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ImportAlias.Config;
-	const options = node[OPTIONS] as T.ImportAlias.Options;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildImportAlias({ ...config, name: value }, options))
-			);
-		case 'path':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportAlias({ ...config, path: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildImportAlias(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`import_alias has no $with.${setter}`);
-}
-export function objectImportAlias$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectImportAlias$path(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_path');
-}
-export function objectImportAlias$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._terminator;
-}
-export function objectImportAlias$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectImportAlias$with$path(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'path', args);
-}
-export function objectImportAlias$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
 }
 
 export function buildInterfaceDeclaration<
@@ -22420,6 +22261,226 @@ export function objectMethodSignatureSetter$with$parameter(this: WithMembers, ..
 	return callSetter(this, 'parameter', args);
 }
 
+export function buildImportAliasEntityName<
+	NameSlot extends T.ImportAliasEntityName.Config['name'],
+	PathSlot extends T.ImportAliasEntityName.Config['path']
+>(
+	config: RefusingConfig<T.ImportAliasEntityName.Config, { name: NameSlot; path: PathSlot }, T.ImportAliasEntityName>,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound;
+export function buildImportAliasEntityName(
+	config: T.ImportAliasEntityName.Config,
+	options?: T.ImportAliasEntityName.Options
+): T.ImportAliasEntityName.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasEntityName, [config]);
+	const _name = config.name;
+	const _path = config.path;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_entity_name', { name: _name, path: _path, terminator: _terminator });
+	const node = {
+		$type: TSKindId.ImportAliasEntityName as const,
+		_name,
+		_path,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		name: objectImportAliasEntityName$name,
+		path: objectImportAliasEntityName$path,
+		terminator: objectImportAliasEntityName$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildImportAliasEntityName$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		name: objectImportAliasEntityName$with$name,
+		path: objectImportAliasEntityName$with$path,
+		terminator: objectImportAliasEntityName$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasEntityName.Bound;
+}
+
+function buildImportAliasEntityName$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportAliasEntityName.Config;
+	const options = node[OPTIONS] as T.ImportAliasEntityName.Options;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName({ ...config, name: value }, options))
+			);
+		case 'path':
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName({ ...config, path: value }, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildImportAliasEntityName(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`import_alias_entity_name has no $with.${setter}`);
+}
+export function objectImportAliasEntityName$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectImportAliasEntityName$path(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_path');
+}
+export function objectImportAliasEntityName$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectImportAliasEntityName$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectImportAliasEntityName$with$path(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'path', args);
+}
+export function objectImportAliasEntityName$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildImportAliasExternalModuleReference<
+	NameSlot extends T.ImportAliasExternalModuleReference.Config['name'],
+	ModuleSlot extends T.ImportAliasExternalModuleReference.Config['module']
+>(
+	config: RefusingConfig<
+		T.ImportAliasExternalModuleReference.Config,
+		{ name: NameSlot; module: ModuleSlot },
+		T.ImportAliasExternalModuleReference
+	>,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound;
+export function buildImportAliasExternalModuleReference(
+	config: T.ImportAliasExternalModuleReference.Config,
+	options?: T.ImportAliasExternalModuleReference.Options
+): T.ImportAliasExternalModuleReference.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportAliasExternalModuleReference, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _name = config.name;
+	const _module = config.module;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_alias_external_module_reference', {
+			typeOnly: _type_only,
+			name: _name,
+			module: _module,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ImportAliasExternalModuleReference as const,
+		_type_only,
+		_name,
+		_module,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectImportAliasExternalModuleReference$typeOnly,
+		name: objectImportAliasExternalModuleReference$name,
+		module: objectImportAliasExternalModuleReference$module,
+		terminator: objectImportAliasExternalModuleReference$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildImportAliasExternalModuleReference$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectImportAliasExternalModuleReference$with$typeOnly,
+		name: objectImportAliasExternalModuleReference$with$name,
+		module: objectImportAliasExternalModuleReference$with$module,
+		terminator: objectImportAliasExternalModuleReference$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasExternalModuleReference.Bound;
+}
+
+function buildImportAliasExternalModuleReference$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportAliasExternalModuleReference.Config;
+	const options = node[OPTIONS] as T.ImportAliasExternalModuleReference.Options;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportAliasExternalModuleReference.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference({ ...config, typeOnly: value }, options))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference({ ...config, name: value }, options))
+			);
+		case 'module':
+			return applySetter(args, (value: Admit<T.String>) =>
+				rebuilt(node, handle, () => buildImportAliasExternalModuleReference({ ...config, module: value }, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () =>
+					buildImportAliasExternalModuleReference(config, { ...options, terminator: spelling })
+				)
+			);
+	}
+	throw new Error(`import_alias_external_module_reference has no $with.${setter}`);
+}
+export function objectImportAliasExternalModuleReference$typeOnly(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._type_only;
+}
+export function objectImportAliasExternalModuleReference$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectImportAliasExternalModuleReference$module(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_module');
+}
+export function objectImportAliasExternalModuleReference$terminator(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._terminator;
+}
+export function objectImportAliasExternalModuleReference$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectImportAliasExternalModuleReference$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectImportAliasExternalModuleReference$with$module(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'module', args);
+}
+export function objectImportAliasExternalModuleReference$with$terminator(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
 export function buildAbstractMethodSignaturePlain<
 	NameSlot extends T.AbstractMethodSignaturePlain.Config['name'],
 	TypeParametersSlot extends T.AbstractMethodSignaturePlain.Config['typeParameters'],
@@ -24790,7 +24851,6 @@ export type FluentKindMap = {
 	as_expression: T.AsExpression.Bound;
 	satisfies_expression: T.SatisfiesExpression.Bound;
 	instantiation_expression: T.InstantiationExpression.Bound;
-	import_require_clause: T.ImportRequireClause.Bound;
 	extends_clause: T.ExtendsClause.Bound;
 	extends_clause_single: T.ExtendsClauseSingle.Bound;
 	implements_clause: T.ImplementsClause.Bound;
@@ -24798,7 +24858,6 @@ export type FluentKindMap = {
 	abstract_class_declaration: T.AbstractClassDeclaration.Bound;
 	module: T.Module.Bound;
 	internal_module: T.InternalModule.Bound;
-	import_alias: T.ImportAlias.Bound;
 	interface_declaration: T.InterfaceDeclaration.Bound;
 	extends_type_clause: T.ExtendsTypeClause.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
@@ -24932,6 +24991,8 @@ export type FluentKindMap = {
 	method_signature_plain: T.MethodSignaturePlain.Bound;
 	method_signature_getter: T.MethodSignatureGetter.Bound;
 	method_signature_setter: T.MethodSignatureSetter.Bound;
+	import_alias_entity_name: T.ImportAliasEntityName.Bound;
+	import_alias_external_module_reference: T.ImportAliasExternalModuleReference.Bound;
 	abstract_method_signature_plain: T.AbstractMethodSignaturePlain.Bound;
 	abstract_method_signature_getter: T.AbstractMethodSignatureGetter.Bound;
 	abstract_method_signature_setter: T.AbstractMethodSignatureSetter.Bound;
@@ -25061,7 +25122,6 @@ export const _factoryMap = {
 	as_expression: buildAsExpression,
 	satisfies_expression: buildSatisfiesExpression,
 	instantiation_expression: buildInstantiationExpression,
-	import_require_clause: buildImportRequireClause,
 	extends_clause: buildExtendsClause,
 	extends_clause_single: buildExtendsClauseSingle,
 	implements_clause: buildImplementsClause,
@@ -25069,7 +25129,6 @@ export const _factoryMap = {
 	abstract_class_declaration: buildAbstractClassDeclaration,
 	module: buildModule,
 	internal_module: buildInternalModule,
-	import_alias: buildImportAlias,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -25203,6 +25262,8 @@ export const _factoryMap = {
 	method_signature_plain: buildMethodSignaturePlain,
 	method_signature_getter: buildMethodSignatureGetter,
 	method_signature_setter: buildMethodSignatureSetter,
+	import_alias_entity_name: buildImportAliasEntityName,
+	import_alias_external_module_reference: buildImportAliasExternalModuleReference,
 	abstract_method_signature_plain: buildAbstractMethodSignaturePlain,
 	abstract_method_signature_getter: buildAbstractMethodSignatureGetter,
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,

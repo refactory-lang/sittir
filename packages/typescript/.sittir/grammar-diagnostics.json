@@ -3166,30 +3166,6 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.alias.attributes: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.alias.importClause: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.alias.typeOnly: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
     "code": "portable-kind-unclaimed",
     "severity": "error",
     "canProceed": false,
@@ -3733,7 +3709,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.interface: arm 317 fills one slot twice"
+    "message": "declaration.type.interface: arm 316 fills one slot twice"
   },
   {
     "scope": "grammar",

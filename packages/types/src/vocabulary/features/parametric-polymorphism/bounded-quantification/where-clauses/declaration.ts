@@ -46,6 +46,9 @@ export namespace Declaration {
 			readonly split?: number;
 			// r only
 		}
+		export interface Struct<G extends GrammarMap, K extends Under<'declaration.type.struct'> = 'declaration.type.struct'> {
+			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
+		}
 		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {
 			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}

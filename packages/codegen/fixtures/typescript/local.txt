@@ -854,3 +854,29 @@ type T<X> = T extends { x: infer X extends number } ? X : never;
           (automatic_semicolon)))
       (identifier)
       (predefined_type))))
+
+================================================================================
+Exported and type-only imports by require
+================================================================================
+
+export import x = require("m");
+export import type y = require("m");
+import type z = require("m");
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement_default_declaration
+    (import_alias_external_module_reference
+      (identifier)
+      (string_double
+        (string_fragment))))
+  (export_statement_default_declaration
+    (import_alias_external_module_reference
+      (identifier)
+      (string_double
+        (string_fragment))))
+  (import_alias_external_module_reference
+    (identifier)
+    (string_double
+      (string_fragment))))

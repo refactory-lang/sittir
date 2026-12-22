@@ -175,7 +175,6 @@ export const records = {
 	AsExpressionNode: { words: 4, expression: { word: 2 }, type_: { word: 3 } },
 	SatisfiesExpressionNode: { words: 4, expression: { word: 2 }, type_: { word: 3 } },
 	InstantiationExpressionNode: { words: 4, function: { word: 2 }, type_arguments: { word: 3 } },
-	ImportRequireClauseNode: { words: 4, name: { word: 2 }, source: { word: 3 } },
 	ExtendsClauseNode: { words: 3, types: { word: 2, run: true } },
 	ExtendsClauseSingleNode: { words: 4, value: { word: 2 }, type_arguments: { word: 3 } },
 	ImplementsClauseNode: { words: 3, type_: { word: 2, run: true } },
@@ -190,7 +189,6 @@ export const records = {
 	},
 	ModuleNode: { words: 4, name: { word: 2 }, body: { word: 3 } },
 	InternalModuleNode: { words: 4, name: { word: 2 }, body: { word: 3 } },
-	ImportAliasNode: { words: 5, name: { word: 2 }, path: { word: 3 }, terminator: { word: 4 } },
 	InterfaceDeclarationNode: {
 		words: 6,
 		name: { word: 2 },
@@ -512,6 +510,14 @@ export const records = {
 		override_: { word: 2, bit: 1 },
 		name: { word: 4 },
 		parameter: { word: 5 }
+	},
+	ImportAliasEntityNameNode: { words: 5, name: { word: 2 }, path: { word: 3 }, terminator: { word: 4 } },
+	ImportAliasExternalModuleReferenceNode: {
+		words: 6,
+		type_only: { word: 2, bit: 0 },
+		name: { word: 3 },
+		module: { word: 4 },
+		terminator: { word: 5 }
 	},
 	AbstractMethodSignaturePlainNode: {
 		words: 8,

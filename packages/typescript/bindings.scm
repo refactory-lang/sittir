@@ -264,7 +264,6 @@
 (import_statement import_attribute: (_) @attributes)
 (import_statement module_specifier: (import_statement_clause_from source: (_) @module))
 (import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
-(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @module)) @declaration.import.alias
 (import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
@@ -323,7 +322,9 @@
 (import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))
 (import_alias) @declaration.import.alias
-(import_alias value: (_) @path)
+(import_alias_entity_name value: (_) @path)
+(import_alias_external_module_reference source: (_) @module)
+(import_alias_external_module_reference type_keyword: "type" @typeOnly)
 (namespace_export) @clause.export.namespace
 (namespace_export (_) @name)
 (export_specifier) @clause.export.specifier

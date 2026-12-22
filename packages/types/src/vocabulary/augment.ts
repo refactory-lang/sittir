@@ -111,6 +111,7 @@ import type * as identityComparison from './features/identity-comparison/index.t
 import type * as ifAlternative from './features/if-alternative/index.ts';
 import type * as implicitConcatenation from './features/implicit-concatenation/index.ts';
 import type * as importAliases from './features/modules/import-aliases/index.ts';
+import type * as importLists from './features/modules/namespace-imports/import-lists/index.ts';
 import type * as importTrees from './features/modules/import-trees/index.ts';
 import type * as innerDocComments from './features/inner-doc-comments/index.ts';
 import type * as interfaceConformance from './features/interface-conformance/index.ts';
@@ -153,6 +154,7 @@ import type * as multilineStrings from './features/multiline-strings/index.ts';
 import type * as multipleInheritance from './features/methods/classes/multiple-inheritance/index.ts';
 import type * as multiwayBranch from './features/multiway-branch/index.ts';
 import type * as namedArguments from './features/named-arguments/index.ts';
+import type * as namedImports from './features/modules/import-aliases/named-imports/index.ts';
 import type * as namespaceImports from './features/modules/namespace-imports/index.ts';
 import type * as nonNullAssertions from './features/type-annotations/non-null-assertions/index.ts';
 import type * as nullableTypes from './features/type-annotations/nullable-types/index.ts';
@@ -427,7 +429,10 @@ declare module './clause.ts' {
 			interface Wildcard<
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.wildcard'> = 'clause.import.wildcard'
-			> extends wildcardImports.Clause.Import.Wildcard<G, K> {}
+			> extends wildcardImports.Clause.Import.Wildcard<G, K> {
+				readonly module?: gate.In<G, features.GoDeclarations, goDeclarations.Clause.Import.Wildcard<G, K>['module']>;
+				readonly path?: gate.In<G, features.ImportTrees, importTrees.Clause.Import.Wildcard<G, K>['path']>;
+			}
 			type Any<G extends GrammarMap> =
 				| V.Clause.Import<G>
 				| V.Clause.Import.Attributes<G>
@@ -826,6 +831,11 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Import.Alias<G, K>['ambient']
 				>;
+				readonly typeOnly?: gate.In<
+					G,
+					features.TypeOnlyImports,
+					typeOnlyImports.Declaration.Import.Alias<G, K>['typeOnly']
+				>;
 			}
 			interface Clause<
 				G extends GrammarMap,
@@ -834,7 +844,9 @@ declare module './declaration.ts' {
 			interface Namespace<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.namespace'> = 'declaration.import.namespace'
-			> extends namespaceImports.Declaration.Import.Namespace<G, K> {}
+			> extends namespaceImports.Declaration.Import.Namespace<G, K> {
+				readonly module?: gate.In<G, features.ImportLists, importLists.Declaration.Import.Namespace<G, K>['module']>;
+			}
 			interface Package<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.package'> = 'declaration.import.package'
@@ -882,6 +894,8 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.specifier'> = 'declaration.import.specifier'
 			> extends importAliases.Declaration.Import.Specifier<G, K> {
+				readonly export?: gate.In<G, features.NamedImports, namedImports.Declaration.Import.Specifier<G, K>['export']>;
+				readonly path?: gate.In<G, features.ImportTrees, importTrees.Declaration.Import.Specifier<G, K>['path']>;
 				readonly typeOnly?: gate.In<
 					G,
 					features.TypeOnlyImports,
@@ -945,6 +959,11 @@ declare module './declaration.ts' {
 						features.PythonDeclarations,
 						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['decorators']
 					>;
+					readonly doc?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['doc']
+					>;
 					readonly override?: gate.In<
 						G,
 						features.ExplicitOverrides,
@@ -964,6 +983,11 @@ declare module './declaration.ts' {
 						G,
 						features.AccessorAnnotations,
 						accessorAnnotations.Declaration.Member.Accessor.Getter<G, K>['type']
+					>;
+					readonly typeParameters?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['typeParameters']
 					>;
 				}
 				namespace Getter {
@@ -1073,6 +1097,11 @@ declare module './declaration.ts' {
 						features.PythonDeclarations,
 						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['decorators']
 					>;
+					readonly doc?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['doc']
+					>;
 					readonly override?: gate.In<
 						G,
 						features.ExplicitOverrides,
@@ -1083,10 +1112,20 @@ declare module './declaration.ts' {
 						features.FieldEncapsulation,
 						fieldEncapsulation.Declaration.Member.Accessor.Setter<G, K>['privateName']
 					>;
+					readonly returnType?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['returnType']
+					>;
 					readonly static?: gate.In<
 						G,
 						features.JavaScriptClasses,
 						javascriptClasses.Declaration.Member.Accessor.Setter<G, K>['static']
+					>;
+					readonly typeParameters?: gate.In<
+						G,
+						features.PythonDeclarations,
+						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['typeParameters']
 					>;
 				}
 				namespace Setter {
@@ -2670,7 +2709,9 @@ declare module './declaration.ts' {
 			interface Struct<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.struct'> = 'declaration.type.struct'
-			> extends structs.Declaration.Type.Struct<G, K> {}
+			> extends structs.Declaration.Type.Struct<G, K> {
+				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.Struct<G, K>['bounds']>;
+			}
 			namespace Struct {
 				interface Private<
 					G extends GrammarMap,
@@ -4259,7 +4300,19 @@ declare module './expression.ts' {
 		interface Interpolation<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.interpolation'> = 'expression.interpolation'
-		> extends stringInterpolation.Expression.Interpolation<G, K> {}
+		> extends stringInterpolation.Expression.Interpolation<G, K> {
+			readonly conversion?: gate.In<
+				G,
+				features.FormatStrings,
+				formatStrings.Expression.Interpolation<G, K>['conversion']
+			>;
+			readonly debug?: gate.In<G, features.FormatStrings, formatStrings.Expression.Interpolation<G, K>['debug']>;
+			readonly formatSpec?: gate.In<
+				G,
+				features.FormatStrings,
+				formatStrings.Expression.Interpolation<G, K>['formatSpec']
+			>;
+		}
 		namespace Interpolation {
 			interface Conversion<
 				G extends GrammarMap,
@@ -5466,6 +5519,19 @@ declare module './statement.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'statement.import'> = 'statement.import'
 		> extends modules.Statement.Import<G, K> {
+			readonly argument?: gate.In<G, features.ImportTrees, importTrees.Statement.Import<G, K>['argument']>;
+			readonly attributes?: gate.In<
+				G,
+				features.JavaScriptModules,
+				javascriptModules.Statement.Import<G, K>['attributes']
+			>;
+			readonly importClause?: gate.In<
+				G,
+				features.JavaScriptModules,
+				javascriptModules.Statement.Import<G, K>['importClause']
+			>;
+			readonly module?: gate.In<G, features.NamedImports, namedImports.Statement.Import<G, K>['module']>;
+			readonly names?: gate.In<G, features.FromImports, fromImports.Statement.Import<G, K>['names']>;
 			readonly static?: gate.In<G, features.StaticImports, staticImports.Statement.Import<G, K>['static']>;
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Import<G, K>['typeOnly']>;
 		}
@@ -8105,7 +8171,10 @@ declare module './utils.ts' {
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
-		readonly 'declaration.import.alias': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.import.alias': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
 		readonly 'declaration.import.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'declaration.member.accessor.getter': {
 			readonly computed: features.ComputedKeys;
@@ -9219,9 +9288,9 @@ declare module './utils.ts' {
 			readonly async: features.AsyncFunctionExpressions;
 			readonly generator: features.GeneratorFunctions;
 		};
-		readonly 'expression.interpolation': { readonly debug: object };
-		readonly 'expression.interpolation.conversion': { readonly debug: object };
-		readonly 'expression.interpolation.format': { readonly debug: object };
+		readonly 'expression.interpolation': { readonly debug: features.FormatStrings };
+		readonly 'expression.interpolation.conversion': { readonly debug: features.FormatStrings };
+		readonly 'expression.interpolation.format': { readonly debug: features.FormatStrings };
 		readonly 'expression.lambda': {
 			readonly async: features.AsyncLambdas;
 			readonly move: features.References;

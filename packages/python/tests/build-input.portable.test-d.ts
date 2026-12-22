@@ -60,7 +60,9 @@ export const dottedFunctionName: Function['name'] = dottedRead;
 
 declare const aliasRead: V.Read<PythonMap, 'declaration.import.specifier'>;
 declare const namespaceRead: V.Read<PythonMap, 'declaration.import.namespace'>;
-export const importNames: V.BuildInput<PythonMap, 'statement.import'>['names'] = [namespaceRead, 'a'];
+export const importNames: V.BuildInput<PythonMap, 'statement.import'>['names'] = [namespaceRead, dottedRead];
+// @ts-expect-error an imported module is read as a dotted name, which is not built from text
+export const importNameText: V.BuildInput<PythonMap, 'statement.import'>['names'] = ['a'];
 export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['names'] = [aliasRead, '*'];
 // @ts-expect-error a from-import holds what it imports as its names, never as content
 export const fromImportContent: V.BuildInput<PythonMap, 'statement.import.from'>['content'] = [aliasRead];
@@ -111,8 +113,15 @@ export const familyReturned: Returned = { $path: 'expression.binary', left: 'a',
 
 export const addTail: Returned = { $path: 'add', left: 'a', right: 'b' };
 
-type ImportedNames = V.Read<PythonMap, 'statement.import.from'>['argument'];
+type ImportedName = NonNullable<V.Read<PythonMap, 'statement.import.from'>['names']>[number];
 
 // @ts-expect-error a fixed word reads as its text, never as a bare kind id
-export const wildcardKindId: ImportedNames = PyKindId.WildcardImport;
-export const wildcardText: ImportedNames = '*';
+export const wildcardKindId: ImportedName = PyKindId.WildcardImport;
+export const wildcardText: ImportedName = '*';
+
+type ImportSpecifier = V.BuildInput<PythonMap, 'declaration.import.specifier'>;
+
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: dottedRead, name: 'y' };
+// @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: dottedRead, name: 'y' };
+export const importedModule: V.BuildInput<PythonMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: dottedRead, name: 'n' };

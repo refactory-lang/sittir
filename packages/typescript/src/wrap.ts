@@ -6269,65 +6269,6 @@ function wrapInstantiationExpression$typeArguments$native(this: object) {
 	return hydrateSlot<T.TypeArguments>(this, '_type_arguments', tree);
 }
 
-export function wrapImportRequireClause(data: T.ImportRequireClause, tree: TreeHandle): T.ImportRequireClause.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImportRequireClause as const,
-		$with: undefined as unknown as object,
-		name: O.objectImportRequireClause$name,
-		source: O.objectImportRequireClause$source,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImportRequireClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: O.objectImportRequireClause$with$name,
-		source: O.objectImportRequireClause$with$source,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportRequireClause.Parsed;
-}
-function wrapImportRequireClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImportRequireClause;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ImportRequireClause['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportRequireClause(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportRequireClause, 'name', v) },
-						tree
-					)
-				)
-			);
-		case 'source':
-			return applySetter(args, (v: NonNullable<T.ImportRequireClause['_source']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportRequireClause(
-						{ ...$edited(data), _source: admitSlot(handle, TSKindId.ImportRequireClause, 'source', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`import_require_clause has no $with.${setter}`);
-}
-
 export function wrapExtendsClause(data: T.ExtendsClause, tree: TreeHandle): T.ExtendsClause.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -6899,70 +6840,6 @@ function wrapInternalModule$with(node: Held, setter: string, args: readonly unkn
 			);
 	}
 	throw new Error(`internal_module has no $with.${setter}`);
-}
-
-export function wrapImportAlias(data: T.ImportAlias, tree: TreeHandle): T.ImportAlias.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ImportAlias as const,
-		$with: undefined as unknown as object,
-		name: O.objectImportAlias$name,
-		path: O.objectImportAlias$path,
-		terminator: O.objectImportAlias$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapImportAlias$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: O.objectImportAlias$with$name,
-		path: O.objectImportAlias$with$path,
-		terminator: O.objectImportAlias$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ImportAlias.Parsed;
-}
-function wrapImportAlias$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ImportAlias;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ImportAlias['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportAlias({ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportAlias, 'name', v) }, tree)
-				)
-			);
-		case 'path':
-			return applySetter(args, (v: NonNullable<T.ImportAlias['_path']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportAlias({ ...$edited(data), _path: admitSlot(handle, TSKindId.ImportAlias, 'path', v) }, tree)
-				)
-			);
-		case 'terminator':
-			return applySetter(args, (v: NonNullable<T.ImportAlias['_terminator']>) =>
-				rebuilt(node, handle, () =>
-					wrapImportAlias(
-						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.ImportAlias, 'terminator', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`import_alias has no $with.${setter}`);
 }
 
 export function wrapInterfaceDeclaration(
@@ -17634,6 +17511,169 @@ function wrapMethodSignatureSetter$parameter$native(this: object) {
 	return hydrateSlot<T.SetterParameters>(this, '_parameter', tree);
 }
 
+export function wrapImportAliasEntityName(
+	data: T.ImportAliasEntityName,
+	tree: TreeHandle
+): T.ImportAliasEntityName.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImportAliasEntityName as const,
+		$with: undefined as unknown as object,
+		name: O.objectImportAliasEntityName$name,
+		path: O.objectImportAliasEntityName$path,
+		terminator: O.objectImportAliasEntityName$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImportAliasEntityName$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		name: O.objectImportAliasEntityName$with$name,
+		path: O.objectImportAliasEntityName$with$path,
+		terminator: O.objectImportAliasEntityName$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasEntityName.Parsed;
+}
+function wrapImportAliasEntityName$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImportAliasEntityName;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ImportAliasEntityName['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasEntityName(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportAliasEntityName, 'name', v) },
+						tree
+					)
+				)
+			);
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.ImportAliasEntityName['_path']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasEntityName(
+						{ ...$edited(data), _path: admitSlot(handle, TSKindId.ImportAliasEntityName, 'path', v) },
+						tree
+					)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.ImportAliasEntityName['_terminator']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasEntityName(
+						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.ImportAliasEntityName, 'terminator', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`import_alias_entity_name has no $with.${setter}`);
+}
+
+export function wrapImportAliasExternalModuleReference(
+	data: T.ImportAliasExternalModuleReference,
+	tree: TreeHandle
+): T.ImportAliasExternalModuleReference.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ImportAliasExternalModuleReference as const,
+		$with: undefined as unknown as object,
+		typeOnly: O.objectImportAliasExternalModuleReference$typeOnly,
+		name: O.objectImportAliasExternalModuleReference$name,
+		module: O.objectImportAliasExternalModuleReference$module,
+		terminator: O.objectImportAliasExternalModuleReference$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImportAliasExternalModuleReference$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: O.objectImportAliasExternalModuleReference$with$typeOnly,
+		name: O.objectImportAliasExternalModuleReference$with$name,
+		module: O.objectImportAliasExternalModuleReference$with$module,
+		terminator: O.objectImportAliasExternalModuleReference$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasExternalModuleReference.Parsed;
+}
+function wrapImportAliasExternalModuleReference$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ImportAliasExternalModuleReference;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (v: NonNullable<T.ImportAliasExternalModuleReference['_type_only']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasExternalModuleReference(
+						{
+							...$edited(data),
+							_type_only: admitSlot(handle, TSKindId.ImportAliasExternalModuleReference, 'typeOnly', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ImportAliasExternalModuleReference['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasExternalModuleReference(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportAliasExternalModuleReference, 'name', v) },
+						tree
+					)
+				)
+			);
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.ImportAliasExternalModuleReference['_module']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasExternalModuleReference(
+						{ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportAliasExternalModuleReference, 'module', v) },
+						tree
+					)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.ImportAliasExternalModuleReference['_terminator']>) =>
+				rebuilt(node, handle, () =>
+					wrapImportAliasExternalModuleReference(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.ImportAliasExternalModuleReference, 'terminator', v)
+						},
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`import_alias_external_module_reference has no $with.${setter}`);
+}
+
 export function wrapAbstractMethodSignaturePlain(
 	data: T.AbstractMethodSignaturePlain,
 	tree: TreeHandle
@@ -19394,7 +19434,7 @@ function viewImportStatement$typeOnly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewImportStatement$moduleSpecifier(this: RecordHandle) {
-	return viewSlot<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>(this, 3);
+	return viewSlot<T.ImportStatementClauseFrom | T.String>(this, 3);
 }
 function viewImportStatement$attributes(this: RecordHandle) {
 	return viewSlot<T.ImportAttribute | undefined>(this, 4);
@@ -22473,38 +22513,6 @@ function viewInstantiationExpression(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.InstantiationExpression.Parsed;
 }
 
-function viewImportRequireClause$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewImportRequireClause$source(this: RecordHandle) {
-	return viewSlot<T.String>(this, 3);
-}
-function viewImportRequireClause(data: RecordPosition, tree: TreeHandle): T.ImportRequireClause.Parsed {
-	const node = {
-		$type: TSKindId.ImportRequireClause as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		name: viewImportRequireClause$name,
-		source: viewImportRequireClause$source,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { name: $with$name, source: $with$source, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImportRequireClause.Parsed;
-}
-
 function viewExtendsClause$types(this: RecordHandle) {
 	return viewSlots<T.ExtendsClauseSingle>(this, 2, true);
 }
@@ -22778,42 +22786,6 @@ function viewInternalModule(data: RecordPosition, tree: TreeHandle): T.InternalM
 	node.$with = { name: $with$name, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.InternalModule.Parsed;
-}
-
-function viewImportAlias$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewImportAlias$path(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 3);
-}
-function viewImportAlias$terminator(this: RecordHandle) {
-	return childSlot(this, 4);
-}
-function viewImportAlias(data: RecordPosition, tree: TreeHandle): T.ImportAlias.Parsed {
-	const node = {
-		$type: TSKindId.ImportAlias as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		name: viewImportAlias$name,
-		path: viewImportAlias$path,
-		terminator: viewImportAlias$terminator,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { name: $with$name, path: $with$path, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ImportAlias.Parsed;
 }
 
 function viewInterfaceDeclaration$name(this: RecordHandle) {
@@ -28403,6 +28375,91 @@ function viewMethodSignatureSetter(data: RecordPosition, tree: TreeHandle): T.Me
 	return node as unknown as T.MethodSignatureSetter.Parsed;
 }
 
+function viewImportAliasEntityName$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 2);
+}
+function viewImportAliasEntityName$path(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 3);
+}
+function viewImportAliasEntityName$terminator(this: RecordHandle) {
+	return childSlot(this, 4);
+}
+function viewImportAliasEntityName(data: RecordPosition, tree: TreeHandle): T.ImportAliasEntityName.Parsed {
+	const node = {
+		$type: TSKindId.ImportAliasEntityName as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		name: viewImportAliasEntityName$name,
+		path: viewImportAliasEntityName$path,
+		terminator: viewImportAliasEntityName$terminator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { name: $with$name, path: $with$path, terminator: $with$terminator, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasEntityName.Parsed;
+}
+
+function viewImportAliasExternalModuleReference$typeOnly(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewImportAliasExternalModuleReference$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 3);
+}
+function viewImportAliasExternalModuleReference$module(this: RecordHandle) {
+	return viewSlot<T.String>(this, 4);
+}
+function viewImportAliasExternalModuleReference$terminator(this: RecordHandle) {
+	return childSlot(this, 5);
+}
+function viewImportAliasExternalModuleReference(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.ImportAliasExternalModuleReference.Parsed {
+	const node = {
+		$type: TSKindId.ImportAliasExternalModuleReference as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		typeOnly: viewImportAliasExternalModuleReference$typeOnly,
+		name: viewImportAliasExternalModuleReference$name,
+		module: viewImportAliasExternalModuleReference$module,
+		terminator: viewImportAliasExternalModuleReference$terminator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		typeOnly: $with$typeOnly,
+		name: $with$name,
+		module: $with$module,
+		terminator: $with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ImportAliasExternalModuleReference.Parsed;
+}
+
 function viewAbstractMethodSignaturePlain$accessibilityModifier(this: RecordHandle) {
 	return childSlot(this, 3);
 }
@@ -29394,6 +29451,9 @@ function $with$methodDefinition(this: Received<RecordPosition>, ...args: unknown
 function $with$methodSignature(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.methodSignature'), _wrap, 'methodSignature', args);
 }
+function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
+}
 function $with$moduleExportName(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.moduleExportName'), _wrap, 'moduleExportName', args);
 }
@@ -29681,7 +29741,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.SatisfiesExpression]: (d, t) => wrapSatisfiesExpression(d as unknown as T.SatisfiesExpression, t),
 	[TSKindId.InstantiationExpression]: (d, t) =>
 		wrapInstantiationExpression(d as unknown as T.InstantiationExpression, t),
-	[TSKindId.ImportRequireClause]: (d, t) => wrapImportRequireClause(d as unknown as T.ImportRequireClause, t),
 	[TSKindId.ExtendsClause]: (d, t) => wrapExtendsClause(d as unknown as T.ExtendsClause, t),
 	[TSKindId.ExtendsClauseSingle]: (d, t) => wrapExtendsClauseSingle(d as unknown as T.ExtendsClauseSingle, t),
 	[TSKindId.ImplementsClause]: (d, t) => wrapImplementsClause(d as unknown as T.ImplementsClause, t),
@@ -29690,7 +29749,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapAbstractClassDeclaration(d as unknown as T.AbstractClassDeclaration, t),
 	[TSKindId.Module]: (d, t) => wrapModule(d as unknown as T.Module, t),
 	[TSKindId.InternalModule]: (d, t) => wrapInternalModule(d as unknown as T.InternalModule, t),
-	[TSKindId.ImportAlias]: (d, t) => wrapImportAlias(d as unknown as T.ImportAlias, t),
 	[TSKindId.InterfaceDeclaration]: (d, t) => wrapInterfaceDeclaration(d as unknown as T.InterfaceDeclaration, t),
 	[TSKindId.ExtendsTypeClause]: (d, t) => wrapExtendsTypeClause(d as unknown as T.ExtendsTypeClause, t),
 	[TSKindId.EnumDeclaration]: (d, t) => wrapEnumDeclaration(d as unknown as T.EnumDeclaration, t),
@@ -29858,6 +29916,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.MethodSignaturePlain]: (d, t) => wrapMethodSignaturePlain(d as unknown as T.MethodSignaturePlain, t),
 	[TSKindId.MethodSignatureGetter]: (d, t) => wrapMethodSignatureGetter(d as unknown as T.MethodSignatureGetter, t),
 	[TSKindId.MethodSignatureSetter]: (d, t) => wrapMethodSignatureSetter(d as unknown as T.MethodSignatureSetter, t),
+	[TSKindId.ImportAliasEntityName]: (d, t) => wrapImportAliasEntityName(d as unknown as T.ImportAliasEntityName, t),
+	[TSKindId.ImportAliasExternalModuleReference]: (d, t) =>
+		wrapImportAliasExternalModuleReference(d as unknown as T.ImportAliasExternalModuleReference, t),
 	[TSKindId.AbstractMethodSignaturePlain]: (d, t) =>
 		wrapAbstractMethodSignaturePlain(d as unknown as T.AbstractMethodSignaturePlain, t),
 	[TSKindId.AbstractMethodSignatureGetter]: (d, t) =>
@@ -29978,7 +30039,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AsExpression]: viewAsExpression,
 	[TSKindId.SatisfiesExpression]: viewSatisfiesExpression,
 	[TSKindId.InstantiationExpression]: viewInstantiationExpression,
-	[TSKindId.ImportRequireClause]: viewImportRequireClause,
 	[TSKindId.ExtendsClause]: viewExtendsClause,
 	[TSKindId.ExtendsClauseSingle]: viewExtendsClauseSingle,
 	[TSKindId.ImplementsClause]: viewImplementsClause,
@@ -29986,7 +30046,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AbstractClassDeclaration]: viewAbstractClassDeclaration,
 	[TSKindId.Module]: viewModule,
 	[TSKindId.InternalModule]: viewInternalModule,
-	[TSKindId.ImportAlias]: viewImportAlias,
 	[TSKindId.InterfaceDeclaration]: viewInterfaceDeclaration,
 	[TSKindId.ExtendsTypeClause]: viewExtendsTypeClause,
 	[TSKindId.EnumDeclaration]: viewEnumDeclaration,
@@ -30113,6 +30172,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.MethodSignaturePlain]: viewMethodSignaturePlain,
 	[TSKindId.MethodSignatureGetter]: viewMethodSignatureGetter,
 	[TSKindId.MethodSignatureSetter]: viewMethodSignatureSetter,
+	[TSKindId.ImportAliasEntityName]: viewImportAliasEntityName,
+	[TSKindId.ImportAliasExternalModuleReference]: viewImportAliasExternalModuleReference,
 	[TSKindId.AbstractMethodSignaturePlain]: viewAbstractMethodSignaturePlain,
 	[TSKindId.AbstractMethodSignatureGetter]: viewAbstractMethodSignatureGetter,
 	[TSKindId.AbstractMethodSignatureSetter]: viewAbstractMethodSignatureSetter,

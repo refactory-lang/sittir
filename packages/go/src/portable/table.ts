@@ -123693,6 +123693,7 @@ export const build: PortableBuildTable = {
 		'GoTypes',
 		'GotoStatements',
 		'IfAlternative',
+		'ImportLists',
 		'ImportTrees',
 		'Interfaces',
 		'JavaScriptExpressions',

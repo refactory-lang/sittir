@@ -14,31 +14,14 @@ export namespace Declaration {
 				// claimed by pt
 				readonly $path: K;
 				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
-				readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
-				// p only
 				readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Identifier.Metavariable<G> | V.Declaration.TypeParameter.Any<G>>[];
-				// p only
 			}
 			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends SubKindOf<V.Declaration<G, K>> {
 				// claimed by pt
 				readonly $path: K;
 				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
-				readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
-				// p only
 				readonly parameter: Slot<G, K, 'parameter', V.Declaration.Parameter.AnyWithPattern<G> | string>;
-				readonly returnType?: Slot<
-					G,
-					K,
-					'returnType',
-					| V.Identifier.Any<G>
-					| V.Literal.Any<G>
-					| V.Type.AnyWithExpression<G>
-				>;
-				// p only
 				readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Identifier.Metavariable<G> | V.Declaration.TypeParameter.Any<G>>[];
-				// p only
 			}
 		}
 	}

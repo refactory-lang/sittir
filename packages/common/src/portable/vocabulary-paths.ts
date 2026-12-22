@@ -1389,6 +1389,7 @@ export const vocabularyModifiers = /* @__PURE__ */ Object.freeze([
 	['declaration.function.signature', 'unsafe', 'unsafe'],
 	['declaration.function', 'unsafe', 'unsafe'],
 	['declaration.import.alias', 'ambient', 'ambient'],
+	['declaration.import.alias', 'type_only', 'typeOnly'],
 	['declaration.import.specifier', 'type_only', 'typeOnly'],
 	['declaration.member.accessor.getter', 'computed', 'computed'],
 	['declaration.member.accessor.getter', 'override', 'override'],

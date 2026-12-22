@@ -3420,7 +3420,7 @@ The `clause.import.attributes.legacy` node: an import attribute clause written w
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Alias`
 
-Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file. `import x = A.B` holds what `A.B` reaches in `path`, a namespace, a class, an enum or a value, so its kind varies. `import x = require('m')` holds the module it loads in `module`.
+Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file. `import x = A.B` holds what `A.B` reaches in `path`, a namespace, a class, an enum or a value, so its kind varies. `import x = require('m')` holds the module it loads in `module`, and may be type-only.
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Clause`
 
@@ -3432,15 +3432,55 @@ The `declaration.import` kind: a name an import declares in its file. Every form
 
 ### `packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts::Declaration::Import::Specifier`
 
-The `declaration.import.specifier` node: one export or one item, imported under `name`. The other side is absent where the source writes no rename, so `name` is then the name as written. It is named for what it reaches: `export` is another module's export, as in typescript's `{ a as b }` and python's `from m import a as b`, and `path` is an item a qualified path reaches, as in rust's `use a::b as c`.
+The `declaration.import.specifier` node: one export or one item, imported under `name`. The other side is absent where the source writes no rename, so `name` is then the name as written. It is named for what it reaches: `export` is another module's export, as in typescript's `{ a as b }` and python's `from m import a as b`, and `path` is an item a qualified path reaches, as in rust's `use a::b as c`. No language has both, so named imports hold the first and import trees the second.
 
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts::Declaration::Import::Namespace`
 
-The `declaration.import.namespace` node: a whole module bound to one name, as in typescript's `* as ns`, python's `import a.b as c` and go's `import f "fmt"`. `module` is the module where the binding itself names it; typescript's sits on the statement. `name` is absent where go writes none, since the package then declares its own name.
+The `declaration.import.namespace` node: a whole module bound to one name, as in typescript's `* as ns`, python's `import a.b as c` and go's `import f "fmt"`. `module` is the module where the binding itself names it, in a grammar that composes import lists; typescript's sits on the statement. `name` is absent where go writes none, since the package then declares its own name.
 
 ### `packages/types/src/vocabulary/features/modules/namespace-imports/index.ts::NamespaceImports`
 
 The feature of a grammar that binds a whole module to one name, after tsc's `NamespaceImport`. Go, python and typescript compose it.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/index.ts::NamedImports`
+
+The feature of a grammar that imports the exports of a module by name, each under its own name or another. Typescript and python compose it. Rust renames an import too, but what it renames is an item a path reaches, so it composes import aliases and import trees instead.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/declaration.ts::Declaration::Import::Specifier`
+
+The specifier's `export` under named imports: the name of the module's export, set where the source renames it, as in typescript's `{ a as b }` and python's `from m import a as b`.
+
+### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/statement.ts::Statement::Import`
+
+The import statement's `module` under named imports: the module whose exports the statement names. It is restated by python's `statement.import.from`, so python shows it on a plain `import a` as well, where nothing fills it.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/index.ts::ImportLists`
+
+The feature of a grammar whose one import statement lists several modules, python's `import a, b as c` and go's `import ( … )`, so that each binding names its own module. Typescript has namespace imports without it, since its statement names the one module.
+
+### `packages/types/src/vocabulary/features/modules/namespace-imports/import-lists/declaration.ts::Declaration::Import::Namespace`
+
+The namespace binding's `module` under import lists: the module this binding loads, beside the other bindings of the same statement.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/statement.ts::Statement::Import`
+
+The import statement's `argument` under import trees: the one tree a rust `use` declares, a path, a renamed item, a list or a wildcard.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Specifier`
+
+The specifier's `path` under import trees: the item a qualified path reaches, set where the source renames it, as in rust's `use a::b as c`.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Import`
+
+The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the import attributes after its module.
+
+### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Alias`
+
+The `typeOnly` mark on typescript's `import type x = require('m')`. tsc refuses it on `import type x = A.B` (TS1392), and so does the grammar.
+
+### `packages/types/src/vocabulary/features/go-declarations/clause.ts::Clause::Import::Wildcard`
+
+The wildcard's `module` under go declarations: go's `import . "fmt"` names the module in the binding itself, where python's statement names it and rust's wildcard holds a `path`.
 
 ### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Specifier`
 

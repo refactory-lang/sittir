@@ -90,3 +90,9 @@ export const sizeKindId: LetType = TSKindId.UsizeKeyword;
 export const unitKindId: LetType = TSKindId.UnitType;
 // @ts-expect-error a fixed word reads as its text, never as a bare kind id
 export const crateName: V.Read<RustMap, 'type.expression.instantiation'>['type'] = TSKindId.Crate;
+
+type ImportSpecifier = V.BuildInput<RustMap, 'declaration.import.specifier'>;
+
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: 'a', name: 'b' };
+// @ts-expect-error a use tree renames the item a path reaches, never an export of a module
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: 'a', name: 'b' };

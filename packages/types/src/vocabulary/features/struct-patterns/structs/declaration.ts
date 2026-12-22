@@ -24,7 +24,6 @@ export namespace Declaration {
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>
 			>[];
-			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}
 	}
 }

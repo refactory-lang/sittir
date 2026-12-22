@@ -1824,25 +1824,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('import_require_clause', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importRequireClause({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				source: { $type: TSKindId.StringDouble, elements: [] } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImportRequireClause);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importRequireClause({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				source: { $type: TSKindId.StringDouble, elements: [] } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('extends_clause', () => {
 		it('factory produces correct type', () => {
 			const node = ir.extendsClause({
@@ -2047,18 +2028,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('importAlias builds the parent', () => {
-			const node = ir.ambientDeclaration.importAlias(
-				{
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					path: { $type: TSKindId.Identifier, text: 'test' } as never
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
-			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ImportAlias);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('global builds the parent', () => {
 			const node = ir.ambientDeclaration.global({ $type: TSKindId.StatementBlock, statements: [] } as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
@@ -2107,31 +2076,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.internalModule({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('import_alias', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importAlias(
-				{
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					path: { $type: TSKindId.Identifier, text: 'test' } as never
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
-			expect(node.$type).toBe(TSKindId.ImportAlias);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importAlias(
-				{
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					path: { $type: TSKindId.Identifier, text: 'test' } as never
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -4287,15 +4231,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('importAlias builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.importAlias({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				path: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ImportAlias);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('ambient builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.ambient({
 				content: {
@@ -4480,20 +4415,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
 					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.importAlias builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.importAlias({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						path: { $type: TSKindId.Identifier, text: 'test' } as never
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
 				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
@@ -4963,6 +4884,56 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_alias_entity_name', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importAliasEntityName(
+				{
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					path: { $type: TSKindId.Identifier, text: 'test' } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ImportAliasEntityName);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importAliasEntityName(
+				{
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					path: { $type: TSKindId.Identifier, text: 'test' } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_alias_external_module_reference', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importAliasExternalModuleReference(
+				{
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					module: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ImportAliasExternalModuleReference);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importAliasExternalModuleReference(
+				{
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					module: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

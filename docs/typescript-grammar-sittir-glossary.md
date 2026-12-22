@@ -303,11 +303,13 @@ them once each, in canonical flat order. The former per-arm kinds and their
 				// flow_maybe_type: 1 field(s)
 ```
 
-### `import_alias` (`packages/typescript/grammar.sittir.ts:573`)
+### `import_alias` (`packages/typescript/grammar.sittir.ts`, `rules`)
 
-```text
-				// import_alias: 3 field(s)
-```
+Both forms of tsc's `ImportEqualsDeclaration`, each its own variant: `entity_name`
+is `import x = A.B`, and `external_module_reference` is `import x = require("m")`,
+which upstream's `import_statement` holds instead. As one kind the require form
+can be exported, as tsc has it, and takes no import attributes, which tsc refuses
+(TS1005). Only that form takes `type`: tsc refuses `import type x = A.B` (TS1392).
 
 ### `import_attribute` (`packages/typescript/grammar.sittir.ts:580`)
 
@@ -315,17 +317,11 @@ them once each, in canonical flat order. The former per-arm kinds and their
 				// import_attribute: 1 field(s)
 ```
 
-### `import_require_clause` (`packages/typescript/grammar.sittir.ts:585`)
+### `import_statement` (`packages/typescript/grammar.sittir.ts`, `rules`)
 
-```text
-				// import_require_clause: 1 field(s)
-```
-
-### `import_statement` (`packages/typescript/grammar.sittir.ts:588`)
-
-```text
-				// import_statement: 4 field(s)
-```
+The statement keeps `type` and loses upstream's Flow `typeof`, which tsc refuses,
+and its require form, which `import_alias` holds. Without that arm nothing refers
+to upstream's `import_require_clause`, so the kind goes.
 
 ### `index_type_query` (`packages/typescript/grammar.sittir.ts:595`)
 

@@ -854,6 +854,20 @@
     ]
   },
   {
+    "type": "import_alias",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "import_alias_entity_name",
+        "named": true
+      },
+      {
+        "type": "import_alias_external_module_reference",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "import_specifier",
     "named": true,
     "subtypes": [
@@ -4959,7 +4973,7 @@
     "fields": {}
   },
   {
-    "type": "import_alias",
+    "type": "import_alias_entity_name",
     "named": true,
     "fields": {
       "name": {
@@ -4997,6 +5011,56 @@
           {
             "type": "automatic_semicolon",
             "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "import_alias_external_module_reference",
+    "named": true,
+    "fields": {
+      "module": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "automatic_semicolon",
+            "named": true
+          }
+        ]
+      },
+      "type_only": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": false
           }
         ]
       }
@@ -5093,32 +5157,6 @@
           "named": true
         }
       ]
-    }
-  },
-  {
-    "type": "import_require_clause",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "source": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      }
     }
   },
   {
@@ -5225,10 +5263,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "import_require_clause",
-            "named": true
-          },
           {
             "type": "import_statement_clause_from",
             "named": true

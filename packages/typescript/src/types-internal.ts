@@ -94,7 +94,8 @@ export interface SubBuilderRowKind {
 	'declaration.function': TSKindId.FunctionDeclaration;
 	'declaration.functionSignature': TSKindId.FunctionSignature;
 	'declaration.generatorFunction': TSKindId.GeneratorFunctionDeclaration;
-	'declaration.importAlias': TSKindId.ImportAlias;
+	'declaration.importAlias.entityName': TSKindId.ImportAliasEntityName;
+	'declaration.importAlias.externalModuleReference': TSKindId.ImportAliasExternalModuleReference;
 	'declaration.interface': TSKindId.InterfaceDeclaration;
 	'declaration.internalModule': TSKindId.InternalModule;
 	'declaration.lexical': TSKindId.LexicalDeclaration;
@@ -116,6 +117,8 @@ export interface SubBuilderRowKind {
 	'forInitializer.letConstKind': TSKindId.ForInitializerLetConstKind;
 	'forInitializer.usingKind': TSKindId.ForInitializerUsingKind;
 	'forInitializer.varKind': TSKindId.ForInitializerVarKind;
+	'importAlias.entityName': TSKindId.ImportAliasEntityName;
+	'importAlias.externalModuleReference': TSKindId.ImportAliasExternalModuleReference;
 	'importSpecifier.as': TSKindId.ImportSpecifierAs;
 	'importSpecifier.name': TSKindId.ImportSpecifierName;
 	'metaProperty.importMeta': TSKindId.MetaPropertyImportMeta;
@@ -162,7 +165,8 @@ export interface SubBuilderRowKind {
 	'statement.declaration.function': TSKindId.FunctionDeclaration;
 	'statement.declaration.functionSignature': TSKindId.FunctionSignature;
 	'statement.declaration.generatorFunction': TSKindId.GeneratorFunctionDeclaration;
-	'statement.declaration.importAlias': TSKindId.ImportAlias;
+	'statement.declaration.importAlias.entityName': TSKindId.ImportAliasEntityName;
+	'statement.declaration.importAlias.externalModuleReference': TSKindId.ImportAliasExternalModuleReference;
 	'statement.declaration.interface': TSKindId.InterfaceDeclaration;
 	'statement.declaration.internalModule': TSKindId.InternalModule;
 	'statement.declaration.lexical': TSKindId.LexicalDeclaration;

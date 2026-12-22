@@ -11383,8 +11383,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			modifiers: ['debug']
+			]
 		},
 		'expression.lambda': {
 			root: true,

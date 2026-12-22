@@ -2,6 +2,10 @@ import type { GrammarMap, Slot } from '../../../map.ts';
 import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
+	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
+		readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attributes.Any<G>>;
+		readonly importClause?: Slot<G, K, 'importClause', V.Declaration.Import.Clause<G>>;
+	}
 	export interface Export<G extends GrammarMap, K extends Under<'statement.export'> = 'statement.export'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by t
 		readonly $path: K;

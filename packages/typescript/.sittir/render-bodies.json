@@ -4119,10 +4119,10 @@
 			"field": "implements_clause_after"
 		}
 	],
-	"import_alias": [
+	"import_alias_entity_name": [
 		{
 			"kind": "seam",
-			"field": "import_alias_before"
+			"field": "import_alias_entity_name_before"
 		},
 		{
 			"kind": "text",
@@ -4158,7 +4158,107 @@
 		},
 		{
 			"kind": "seam",
-			"field": "import_alias_after"
+			"field": "import_alias_entity_name_after"
+		}
+	],
+	"import_alias_external_module_reference": [
+		{
+			"kind": "seam",
+			"field": "import_alias_external_module_reference_before"
+		},
+		{
+			"kind": "text",
+			"text": "import"
+		},
+		{
+			"kind": "seam",
+			"field": "import_keyword_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "type_only",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "type_only_before"
+						},
+						{
+							"kind": "slot",
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "eq_before"
+		},
+		{
+			"kind": "text",
+			"text": "="
+		},
+		{
+			"kind": "seam",
+			"field": "eq_after"
+		},
+		{
+			"kind": "seam",
+			"field": "require_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "require"
+		},
+		{
+			"kind": "seam",
+			"field": "require_keyword_after"
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "module"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "import_alias_external_module_reference_after"
 		}
 	],
 	"import_attribute": [
@@ -4277,68 +4377,6 @@
 		{
 			"kind": "seam",
 			"field": "import_clause_group_after"
-		}
-	],
-	"import_require_clause": [
-		{
-			"kind": "seam",
-			"field": "import_require_clause_before"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "eq_before"
-		},
-		{
-			"kind": "text",
-			"text": "="
-		},
-		{
-			"kind": "seam",
-			"field": "eq_after"
-		},
-		{
-			"kind": "seam",
-			"field": "require_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "require"
-		},
-		{
-			"kind": "seam",
-			"field": "require_keyword_after"
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_before"
-		},
-		{
-			"kind": "text",
-			"text": "("
-		},
-		{
-			"kind": "seam",
-			"field": "lparen_after"
-		},
-		{
-			"kind": "slot",
-			"name": "source"
-		},
-		{
-			"kind": "seam",
-			"field": "rparen_before"
-		},
-		{
-			"kind": "text",
-			"text": ")"
-		},
-		{
-			"kind": "seam",
-			"field": "import_require_clause_after"
 		}
 	],
 	"import_specifier_as": [
