@@ -2650,7 +2650,6 @@ const _S7: ReadonlyMap<string, string> = new Map([
 	['while', 'is a reserved word'],
 	['with', 'is a reserved word']
 ]);
-
 export function resolveProgram_shebang(value: T.Program.LooseConfig['shebang']): Admit<T.Program['_shebang']> {
 	return _resolveOneBranch<T.HashBangLine>(value, 'hash_bang_line', undefined, true);
 }

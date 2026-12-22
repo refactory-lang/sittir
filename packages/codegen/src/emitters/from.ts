@@ -1,4 +1,6 @@
-import type { TypesEmitInput } from './inputs/types.ts';
+import type { ConstantItem, TypesEmitInput } from './inputs/types.ts';
+import { arrayValue, nameValue, newValue, stringValue } from './value-expression.ts';
+import { arrayType, genericType, predefinedType, readonlyType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -77,33 +79,35 @@ function buildSupertypeByKey(nodeMap: NodeMap): Map<string, string> {
 	return supertypeByKey;
 }
 
-function buildKindInterner(
-	supertypeByKey: Map<string, string>,
-	kindTableIndex: Map<string, number>,
-	kindTableLiterals: string[],
-	namedEntries: Map<string, string>,
-	siteTableLiterals: string[]
-): KindInterner {
+interface InternedKindTables {
+	readonly index: Map<string, number>;
+	readonly kinds: (readonly string[])[];
+	readonly named: Map<string, readonly string[]>;
+	readonly sites: (readonly (readonly [string, string])[])[];
+	readonly siteKeys: string[];
+}
+
+function buildKindInterner(supertypeByKey: Map<string, string>, tables: InternedKindTables): KindInterner {
 	const site = (refused: ReadonlyMap<string, string>): string => {
 		const key = asciiJson([...refused]);
-		const idx = siteTableLiterals.indexOf(key);
-		return `_S${idx === -1 ? siteTableLiterals.push(key) - 1 : idx}`;
+		const idx = tables.siteKeys.indexOf(key);
+		if (idx !== -1) return `_S${idx}`;
+		tables.sites.push([...refused]);
+		return `_S${tables.siteKeys.push(key) - 1}`;
 	};
 	const kindsOf = (kinds: readonly string[]): string => {
 		const superKey = [...kinds].sort().join('\n');
 		const superName = supertypeByKey.get(superKey);
 		if (superName !== undefined) {
-			if (!namedEntries.has(superName)) {
-				namedEntries.set(superName, asciiJson(kinds));
-			}
+			if (!tables.named.has(superName)) tables.named.set(superName, [...kinds]);
 			return superName;
 		}
 		const key = asciiJson(kinds);
-		let idx = kindTableIndex.get(key);
+		let idx = tables.index.get(key);
 		if (idx === undefined) {
-			idx = kindTableLiterals.length;
-			kindTableIndex.set(key, idx);
-			kindTableLiterals.push(key);
+			idx = tables.kinds.length;
+			tables.index.set(key, idx);
+			tables.kinds.push([...kinds]);
 		}
 		return `_K${idx}`;
 	};
@@ -255,18 +259,28 @@ function coercerOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonl
 	});
 }
 
-function emitInternedKindTable(lines: string[], namedEntries: Map<string, string>, kindTableLiterals: string[], siteTableLiterals: readonly string[]): void {
-	if (kindTableLiterals.length > 0 || namedEntries.size > 0 || siteTableLiterals.length > 0) {
-		lines.push('// Interned resolver kind lists (dedup)');
-		for (const [name, literal] of namedEntries) {
-			lines.push(`const ${name}: readonly string[] = ${literal};`);
-		}
-		for (let i = 0; i < kindTableLiterals.length; i++) {
-			lines.push(`const _K${i}: readonly string[] = ${kindTableLiterals[i]};`);
-		}
-		for (const [i, literal] of siteTableLiterals.entries()) lines.push(`const _S${i}: ReadonlyMap<string, string> = new Map(${literal});`);
-		lines.push('');
-	}
+const KIND_LIST_TYPE = readonlyType(arrayType(predefinedType('string')));
+
+const SITE_MAP_TYPE = genericType('ReadonlyMap', predefinedType('string'), predefinedType('string'));
+
+const stringList = (texts: readonly string[]) => arrayValue(texts.map(stringValue));
+
+function internedKindTables(tables: InternedKindTables): ConstantItem[] {
+	const table = (name: string, type: typeof KIND_LIST_TYPE, value: ReturnType<typeof stringList>, comment?: readonly string[]): ConstantItem => ({
+		kind: 'constant',
+		name,
+		exported: false,
+		type,
+		value,
+		...(comment === undefined ? {} : { comment })
+	});
+	const all = [
+		...[...tables.named].map(([name, kinds]) => table(name, KIND_LIST_TYPE, stringList(kinds))),
+		...tables.kinds.map((kinds, i) => table(`_K${i}`, KIND_LIST_TYPE, stringList(kinds))),
+		...tables.sites.map((pairs, i) => table(`_S${i}`, SITE_MAP_TYPE, newValue(nameValue('Map'), arrayValue(pairs.map((pair) => stringList(pair))))))
+	];
+	const [first, ...rest] = all;
+	return first === undefined ? [] : [{ ...first, comment: ['Interned resolver kind lists (dedup)'] }, ...rest];
 }
 
 export namespace from {
@@ -1938,13 +1952,11 @@ function emitResolverHelpers(
 	emitLooseConfigGuard(lines);
 }
 
-export class FromEmitter implements CodegenEmitter<string> {
+export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 	readonly #ctx: EmitFromConfig;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #internKinds: KindInterner;
-	readonly #kindTableLiterals: string[];
-	readonly #namedEntries: Map<string, string>;
-	readonly #siteTableLiterals: string[];
+	readonly #kindTables: InternedKindTables;
 	readonly #preambleLines: string[];
 	readonly #output: string[] = [];
 
@@ -1953,11 +1965,8 @@ export class FromEmitter implements CodegenEmitter<string> {
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 
 		const supertypeByKey = buildSupertypeByKey(nodeMap);
-		const kindTableIndex = new Map<string, number>();
-		const kindTableLiterals: string[] = [];
-		const namedEntries = new Map<string, string>();
-		const siteTableLiterals: string[] = [];
-		const internKinds = buildKindInterner(supertypeByKey, kindTableIndex, kindTableLiterals, namedEntries, siteTableLiterals);
+		const kindTables: InternedKindTables = { index: new Map(), kinds: [], named: new Map(), sites: [], siteKeys: [] };
+		const internKinds = buildKindInterner(supertypeByKey, kindTables);
 
 		const lines: string[] = [GENERATED_HEADER, ''];
 		emitNamespaceImports(lines);
@@ -1966,9 +1975,7 @@ export class FromEmitter implements CodegenEmitter<string> {
 		this.#ctx = config;
 		this.#kindEntries = kindEntries;
 		this.#internKinds = internKinds;
-		this.#kindTableLiterals = kindTableLiterals;
-		this.#namedEntries = namedEntries;
-		this.#siteTableLiterals = siteTableLiterals;
+		this.#kindTables = kindTables;
 		this.#preambleLines = lines;
 	}
 
@@ -2007,23 +2014,18 @@ export class FromEmitter implements CodegenEmitter<string> {
 		}
 	}
 
-	finalizeInput(): TypesEmitInput {
-		const [, ...module] = this.finalize().split('\n');
-		return { items: [{ kind: 'text', site: 'coercer module', text: module.join('\n') }] };
-	}
-
-	finalize(): string {
+	finalize(): TypesEmitInput {
 		const lines = [...this.#preambleLines];
 		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries);
 		lines.push('');
-		emitInternedKindTable(lines, this.#namedEntries, this.#kindTableLiterals, this.#siteTableLiterals);
+		const tail: string[] = [];
 		for (const block of this.#output) {
-			lines.push(block);
-			lines.push('');
+			tail.push(block);
+			tail.push('');
 		}
-		emitFromMapDeclaration(lines, this.#ctx.nodeMap, this.#kindEntries);
-		const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
-		const usesArgs = lines.some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
+		emitFromMapDeclaration(tail, this.#ctx.nodeMap, this.#kindEntries);
+		const body = [...lines, ...tail].filter((l) => !l.startsWith('import ')).join('\n');
+		const usesArgs = [...lines, ...tail].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
 		const pruned = lines.flatMap((l) => {
 			if (!usesArgs && l === ARGS_HELPER) return [];
 			if (l === RAW_IMPORT) {
@@ -2052,6 +2054,14 @@ export class FromEmitter implements CodegenEmitter<string> {
 			}
 			return [l];
 		});
-		return pruneUnusedImports(pruned, ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]).join('\n');
+		const kept = pruneUnusedImports([...pruned, ...tail], ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
+		const [, ...preamble] = kept.slice(0, kept.length - tail.length);
+		return {
+			items: [
+				{ kind: 'text', site: 'coercer preamble and helpers', text: preamble.join('\n') },
+				...internedKindTables(this.#kindTables),
+				{ kind: 'text', site: 'coercers and maps', text: tail.join('\n') }
+			]
+		};
 	}
 }

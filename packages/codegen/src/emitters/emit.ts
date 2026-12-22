@@ -196,7 +196,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factories = collector.guard(() => factoryEmitter.finalize());
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
-	const from = collector.guard(() => fromEmitter.finalizeInput());
+	const from = collector.guard(() => fromEmitter.finalize());
 	const wrap = collector.guard(() => wrapEmitter.finalize());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));

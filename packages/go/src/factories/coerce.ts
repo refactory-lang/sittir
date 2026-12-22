@@ -1422,7 +1422,6 @@ const _S1: ReadonlyMap<string, string> = new Map([
 	['var', 'is a reserved word'],
 	['_', "is this slot's keyword"]
 ]);
-
 export function resolveSourceFile_elements(
 	value: T.SourceFile.LooseConfig['elements']
 ): Admit<T.SourceFile['_elements']> {

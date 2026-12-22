@@ -265,7 +265,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a string, a non-negative integer, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces use, so the module's imports follow from what it names. Task 14 extends it with the forms the factory modules need.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, a string, a non-negative integer, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces use, so the module's imports follow from what it names. Task 14 extends it with the forms the factory modules need.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -287,9 +287,17 @@ A member of a name, such as `F.buildX`.
 
 A call of a value on argument values.
 
+### `packages/codegen/src/emitters/value-expression.ts::newValue`
+
+A construction of a value on argument values: `new Map(entries)`.
+
+### `packages/codegen/src/emitters/value-expression.ts::arrayValue`
+
+An array of values.
+
 ### `packages/codegen/src/emitters/value-expression.ts::stringValue`
 
-A string value. It prints single-quoted and takes no escapes, since the strings a builder module holds are identifiers and kind names.
+A string value. It prints single-quoted when its text is plain printable ASCII without a quote or backslash, and as an escaped ASCII literal otherwise.
 
 ### `packages/codegen/src/emitters/value-expression.ts::numberValue`
 
@@ -10230,10 +10238,6 @@ A mixed-enum slot resolves a bare string by keyword extraction first, then lexic
 // Emitter protocol — init / dispatchNode / finalize
 // ---------------------------------------------------------------------------
 ```
-
-### `packages/codegen/src/emitters/from.ts::FromEmitter::finalizeInput`
-
-The coercer module as a types-module input: the text `finalize` writes, minus the generated header the module emitter writes, as one text item named for the coercer module. The imports, the tables and the coercer bodies move out of it into structured items one group at a time.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
 

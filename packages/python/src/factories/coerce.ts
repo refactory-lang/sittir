@@ -2161,7 +2161,6 @@ const _S1: ReadonlyMap<string, string> = new Map([
 	['yield', 'is a reserved word'],
 	['_', "is this slot's keyword"]
 ]);
-
 export function coerceToModule(): T.EmptyModule;
 
 export function coerceToModule<const A extends T.Module.LooseArgs>(

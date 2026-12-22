@@ -691,7 +691,6 @@ const _K12: readonly string[] = [
 	'inline_flags_group_disable'
 ];
 const _K13: readonly string[] = ['zero_or_more', 'one_or_more', 'optional', 'count_quantifier'];
-
 export function resolvePattern_content(value: T.Pattern.LooseConfig['content']): Admit<T.Pattern['_content']> {
 	return _resolveOne<T.Alternation | T.Term>(value, _K0, _K1);
 }

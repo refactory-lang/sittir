@@ -15,6 +15,10 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 			return dot(again(value.object) as Parameters<typeof dot>[0], value.property);
 		case 'callValue':
 			return call(again(value.callee) as Parameters<typeof call>[0], ...value.arguments.map(again));
+		case 'newValue':
+			return t.newExpression({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) });
+		case 'arrayValue':
+			return t.array(...(value.elements.map(again) as never[]));
 		case 'stringValue':
 			return str(value.value);
 		case 'numberValue':

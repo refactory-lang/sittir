@@ -1760,7 +1760,6 @@ const _S2: ReadonlyMap<string, string> = new Map([
 	['null', 'is a reserved word'],
 	['_', "is this slot's keyword"]
 ]);
-
 export function coerceToProgram(): T.EmptyProgram;
 
 export function coerceToProgram<const A extends T.Program.LooseArgs>(

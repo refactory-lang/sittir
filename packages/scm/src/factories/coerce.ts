@@ -571,7 +571,6 @@ const _K8: readonly string[] = [
 ];
 const _K9: readonly string[] = ['_immediate_identifier'];
 const _K10: readonly string[] = ['immediate_string'];
-
 export function coerceToProgram(): T.EmptyProgram;
 
 export function coerceToProgram<const A extends T.Program.LooseArgs>(

@@ -11,6 +11,10 @@ export const dottedValue = (namespace: string, name: string): ValueExpression =>
 
 export const callValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'callValue', callee, arguments: args });
 
+export const newValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'newValue', callee, arguments: args });
+
+export const arrayValue = (elements: readonly ValueExpression[]): ValueExpression => ({ kind: 'arrayValue', elements });
+
 export const stringValue = (value: string): ValueExpression => ({ kind: 'stringValue', value });
 
 export const numberValue = (value: number): ValueExpression => {
@@ -40,7 +44,10 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 		case 'memberValue':
 			return verbatimValueTexts(value.object);
 		case 'callValue':
+		case 'newValue':
 			return [...verbatimValueTexts(value.callee), ...value.arguments.flatMap(verbatimValueTexts)];
+		case 'arrayValue':
+			return value.elements.flatMap(verbatimValueTexts);
 		case 'objectValue':
 			return value.members.flatMap((member) => verbatimValueTexts('spread' in member ? member.spread : member.value));
 		case 'nameValue':
@@ -57,7 +64,10 @@ export function referencedValueNames(value: ValueExpression): string[] {
 		case 'memberValue':
 			return referencedValueNames(value.object);
 		case 'callValue':
+		case 'newValue':
 			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
+		case 'arrayValue':
+			return value.elements.flatMap(referencedValueNames);
 		case 'objectValue':
 			return value.members.flatMap((member) => referencedValueNames('spread' in member ? member.spread : member.value));
 		case 'verbatimValue':
@@ -68,6 +78,10 @@ export function referencedValueNames(value: ValueExpression): string[] {
 	}
 }
 
+const PLAIN_STRING = /^[\x20-\x7e]*$/;
+
+const printStringValue = (text: string): string => (PLAIN_STRING.test(text) && !/['\\]/.test(text) ? `'${text}'` : asciiJson(text));
+
 export function printValueExpression(value: ValueExpression): string {
 	switch (value.kind) {
 		case 'nameValue':
@@ -76,8 +90,12 @@ export function printValueExpression(value: ValueExpression): string {
 			return `${printValueExpression(value.object)}.${value.property}`;
 		case 'callValue':
 			return `${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
+		case 'newValue':
+			return `new ${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
+		case 'arrayValue':
+			return `[${value.elements.map(printValueExpression).join(', ')}]`;
 		case 'stringValue':
-			return `'${value.value}'`;
+			return printStringValue(value.value);
 		case 'verbatimValue':
 			return value.text;
 		case 'numberValue':

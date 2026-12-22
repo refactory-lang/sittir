@@ -3061,7 +3061,6 @@ const _S6: ReadonlyMap<string, string> = new Map([
 	['Thiscall', "is this slot's keyword"],
 	['Fastcall', "is this slot's keyword"]
 ]);
-
 export function resolveCompilationUnit_shebangDirective(
 	value: T.CompilationUnit.LooseConfig['shebangDirective']
 ): Admit<T.CompilationUnit['_shebang_directive']> {

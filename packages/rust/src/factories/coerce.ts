@@ -2603,7 +2603,6 @@ const _S2: ReadonlyMap<string, string> = new Map([
 ]);
 const _S3: ReadonlyMap<string, string> = new Map([['self', "is this slot's keyword"]]);
 const _S4: ReadonlyMap<string, string> = new Map([['super', "is this slot's keyword"]]);
-
 export function resolveSourceFile_shebang(value: T.SourceFile.LooseConfig['shebang']): Admit<T.SourceFile['_shebang']> {
 	return _resolveOneBranch<T.Shebang>(value, 'shebang', undefined, true);
 }
