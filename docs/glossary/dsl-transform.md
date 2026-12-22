@@ -742,10 +742,8 @@ Throws when a `field()` patch lands on a repeat whose elements are an element su
  *
  * @remarks
  * The lift's body is deposited under `ruleName` unless `rules:` already
- * authors a rule of that name — an authored body wins, which is how a
- * shared arm (one lift referenced from two parents, e.g. python's
- * parenthesized import list) gets a parent-neutral kind whose inner list
- * carries the same visible name as the bare arm. The name is recorded
+ * authors a rule of that name — an authored body wins, and the arm's own
+ * body is not used (wireRegisterMintedRule). The name is recorded
  * on the lift (wireRenameLift), so every other reference follows.
  * A variant passes the same name for rule and node and gets a plain
  * symbol back; an alias() placeholder passes a hidden rule name and gets
