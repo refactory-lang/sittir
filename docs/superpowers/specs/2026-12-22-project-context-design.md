@@ -1,6 +1,6 @@
 # A project: names and scopes across an engine's files
 
-**Status:** draft for the user's review, 2026-12-22. Written by sittir-brainstorm from the user's words the same day:
+**Status:** approved by the user on 2026-12-22, with its calls as written. Written by sittir-brainstorm from the user's words the same day:
 - "at minimum we need to build out the concept of a project (within an engine) where names and scopes can be "registered"";
 - on names registered by hand and names read from files: "Both would be in scope - but we should design out the project context fully - if a file (or directory) is added to a project - in theory it's contents would be registered on parse, and if a builder was invoked within a project's context (in theory we can wire up project.build.* over the engine's builders) builder output would automatically be registered as needed";
 - "normalizing things to the vocabulary (in the portable api but possibly in the lower level api if we're renaming everything there anyway) should allow us to implement these tools generically";
@@ -174,7 +174,7 @@ The project knows the file but not the place, since the node isn't placed yet. S
 
 - **What creates an instance is stated once per language, on the declaration's path,** beside the resolver's facts: `expression.call.construct` for typescript's class, `expression.call` for python's, `expression.collection.struct` for rust's struct. `construct` reads the fact. A declaration whose language states none is refused.
 - **`call` and `construct` count their arguments** where the declaration's parameters are known. Too few or too many is refused, with defaults and variadic parameters allowed for. A declaration with several signatures takes the arguments if one of them does. Where an instance is made from fields, as in rust and go, `construct` takes them by name, and refuses one the type doesn't have or a missing one the language requires. A hand-registered name isn't checked.
-- Each form is built through the language's portable builders, so the result is an ordinary node of the engine. Not checked: that a default engine reaches those builders today, since they were made for the portable one.
+- Each form is built through the language's generated portable builders, so the result is an ordinary node of the engine. A default engine can already run them: the generated-build tests wrap them for one with `scopeBuilders`.
 
 ### Imports
 
@@ -226,11 +226,11 @@ The resolver's questions are asked of the project, over all its files: a referen
 
 ## Phases
 
-1. **The project, by hand.** `project`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust.
+1. **The project, by hand.** `project`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust, and go and java too if their bindings are finished by then (the user scheduled that work on 2026-12-22, right after the first of the vocabulary's two pull requests).
    - It needs the vocabulary's import rows, and the fact for what creates an instance.
    - It is enough for the emitters, which build new files and import from modules they can name.
 2. **Names from files.** `parse`, `add` for files and directories, `update`, and the resolver's file tier, which replaces the stricter check. It needs `engine.read` and, for `update`, the TextRef design's `$update`.
-3. **Across files.** The module adapters follow imports, so names reached through another file no longer need registering, and the adapters read each language's configuration. Go and java join as their vocabulary conforms.
+3. **Across files.** The module adapters follow imports, so names reached through another file no longer need registering, and the adapters read each language's configuration.
 4. **Transforms** stage into projects.
 
 The register's tables are built once, in phase 1, in their final form.
@@ -240,7 +240,9 @@ The register's tables are built once, in phase 1, in their final form.
 - **The resolver:** its project tier is this project. It gains the reverse question, how a file writes a declaration, and its adapters gain the reverse answer, how one file names another.
 - **The transforms:** its account of today is corrected, since `Project` was never built. Its transaction is a project. Extract builds the new function's call, and any import the moved code needs, through `file`.
 
-## Calls made here, for review
+## Calls
+
+The user approved these on 2026-12-22.
 
 1. **A project holds one language and sits in its engine.** The declared `Project.engine()` goes. `staged`, `diff`, `files`, `save` and `discard` stay.
 2. **The file is a second argument of the callback.** `file.reference`, `file.call` and `file.construct` sit apart from `build`, whose names are the grammar's kinds.
