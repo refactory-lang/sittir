@@ -46,7 +46,7 @@
                 }
             }
         },
-        "reason": "Three builders lose a second, top-level name for a form their group already offers: `ir.exceptClauseExceptionAs` is `ir.exceptClauseException.as`, and `ir.ambientDeclarationGlobal` and `ir.ambientDeclarationModule` are `ir.ambientDeclaration.global` and `.module`. builtRenderParse adds two runs, one through each kind's raw builder and one through the builders `ir` names at its top level. The raw run still builds, renders and reparses each kind from the same corpus entry; the `ir` run no longer finds these three, as with the other forms reached only through their group."
+        "reason": "`ir` no longer names three kinds at its top level: `ir.exceptClauseExceptionAs`, `ir.ambientDeclarationGlobal` and `ir.ambientDeclarationModule` are gone, and `ir.exceptClause.exception.as`, `ir.ambientDeclaration.global` and `ir.ambientDeclaration.module` build the whole clause or declaration. builtRenderParse adds two runs, one through each kind's raw builder and one through the builders `ir` names at its top level. The raw run still builds, renders and reparses each kind from the same corpus entry; the `ir` run no longer finds these three, as with the other kinds `ir` doesn't name at its top level."
     },
     "backend": "native",
     "commit": "b112431",
