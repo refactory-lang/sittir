@@ -240,10 +240,10 @@ export function numberInputTest(shape: NumberShape, value: string): string {
 	return shape.base === 'float' ? `(typeof ${value} === 'number')` : `(typeof ${value} === 'number' || typeof ${value} === 'bigint')`;
 }
 
-export function numericSlotInputs(node: AssembledNode): readonly (readonly [slot: AssembledNonterminal, input: string])[] {
+export function numericSlotInputs(node: AssembledNode): readonly (readonly [slot: AssembledNonterminal, input: TypeExpression])[] {
 	return storageNodeOf(node).slots.flatMap((slot) => {
 		const shape = numericSlotShape(slot);
-		return shape === undefined ? [] : [[slot, numberInputType(shape)] as const];
+		return shape === undefined ? [] : [[slot, numberInputTypeOf(shape)] as const];
 	});
 }
 

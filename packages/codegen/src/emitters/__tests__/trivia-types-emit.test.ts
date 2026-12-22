@@ -41,7 +41,7 @@ describe('empty forms in the emitted types', () => {
 	it('types the inner side with no gap name', () => {
 		const types = emitTypes({ grammar: 'rust', nodeMap, generatedIdTables, triviaKinds: [...triviaKinds(nodeMap)] });
 		expect(types).not.toMatch(/\binnerAt\b/);
-		expect(types).toContain("export type InnerTrivia<N> = GrammarInnerTrivia<N, RustTypeMap['trivia']>;");
+		expect(types).toContain('export type InnerTrivia<N> = GrammarInnerTrivia<N, RustTypeMap["trivia"]>;');
 	});
 
 	it('names the trivia members through each supertype that covers them', () => {
