@@ -639,6 +639,36 @@
 			"field": "case_list_pattern_after"
 		}
 	],
+	"case_parenthesized_pattern": [
+		{
+			"kind": "seam",
+			"field": "case_parenthesized_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "pattern"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "case_parenthesized_pattern_after"
+		}
+	],
 	"case_pattern": [
 		{
 			"kind": "slot",
@@ -683,6 +713,12 @@
 		{
 			"kind": "seam",
 			"field": "case_tuple_pattern_after"
+		}
+	],
+	"case_tuple_pattern_elements": [
+		{
+			"kind": "slot",
+			"name": "item"
 		}
 	],
 	"chevron": [
@@ -3891,6 +3927,36 @@
 		{
 			"kind": "seam",
 			"field": "parenthesized_list_splat_after"
+		}
+	],
+	"parenthesized_pattern": [
+		{
+			"kind": "seam",
+			"field": "parenthesized_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": "("
+		},
+		{
+			"kind": "seam",
+			"field": "lparen_after"
+		},
+		{
+			"kind": "slot",
+			"name": "pattern"
+		},
+		{
+			"kind": "seam",
+			"field": "rparen_before"
+		},
+		{
+			"kind": "text",
+			"text": ")"
+		},
+		{
+			"kind": "seam",
+			"field": "parenthesized_pattern_after"
 		}
 	],
 	"patterns": [

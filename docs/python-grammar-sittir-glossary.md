@@ -460,8 +460,8 @@ one splat and is now a parenthesized expression.
 				// (KNOWN_ISSUES).
 				//
 				// The full `_simple_pattern` reconstruction (base body verbatim except
-				// arms 3/4, and without `splat_pattern`, which only the sequence and
-				// mapping lists hold) is deliberate: a numeric-key transform would
+				// arms 3/4, without `splat_pattern`, which only the sequence and
+				// mapping lists hold, and with `case_parenthesized_pattern` last) is deliberate: a numeric-key transform would
 				// flat-broadcast across the choice. Arm ORDER must stay identical — the
 				// patches entry `_simple_pattern: [{ '10': … }, { '10/2': variant('negative') }]`
 				// composes on top of this body and addresses the negative-literal arm by index.
@@ -764,7 +764,15 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 
 ### `tuple_pattern` (`packages/python/grammar.sittir.ts`)
 
-The `semantic-gap` override uses `edit(original, …)` to replace only the optional middle of the upstream sequence. A singleton pattern requires its comma and builds as `(x,)`. The parser rejects `(x) = y`, per the maintainer's #550 decision; it still accepts empty and multi-element tuple patterns. The upstream witness records that `(x) = y` binds the whole value, rather than unpacking a tuple. Tuple expressions reuse the same element construction in `_tuple_elements`, with their existing separate `parenthesized_expression` kind.
+The `semantic-gap` override uses `edit(original, …)` to replace only the optional middle of the upstream sequence. A singleton pattern requires its comma and builds as `(x,)`, so `(x)` is a `parenthesized_pattern`. The witnesses record what upstream's one kind hides: `(x) = y` binds the whole value, rather than unpacking a tuple, and `case (a):` matches what `a` matches, rather than a one-element sequence. Tuple expressions reuse the same element construction in `_tuple_elements`, with their existing separate `parenthesized_expression` kind.
+
+### `parenthesized_pattern`, `case_parenthesized_pattern` (`packages/python/grammar.sittir.ts`)
+
+A pattern in parentheses, which means what the pattern inside it means: the first on an assignment, loop or comprehension target, the second in a case clause. Each holds one `pattern`. They are two kinds because the two contexts have separate pattern rules, as `tuple_pattern` and `case_tuple_pattern` do.
+
+### `_pattern_without_splat` (`packages/python/grammar.sittir.ts`)
+
+`pattern` without its star form, for the inside of parentheses: CPython refuses `(*a) = c`. It costs one parser conflict with `primary_expression`, since at `(a` the parser can't yet tell a target from an expression.
 
 ### `tupleElements` (`packages/python/grammar.sittir.ts`)
 

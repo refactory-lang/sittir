@@ -456,292 +456,301 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33,
 	34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62,
 	63, 64, 67, 68, 69, 70, 71, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 112, 113, 114, 115, 116,
-	117, 118, 119, 120, 121, 122, 123, 128, 129, 130, 131, 132, 143, 153, 154, 155, 215, 216, 257, 262, 263, 290
+	117, 118, 119, 120, 121, 122, 123, 128, 129, 130, 131, 132, 143, 153, 154, 155, 215, 216, 257, 262, 263, 289
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	_simple_statements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 364
+		282, 285, 287, 288, 300, 303, 304, 305, 306, 313, 369
 	]),
-	import_statement: new Set([142, 187, 364]),
-	future_import_statement: new Set([141, 142, 187, 301]),
+	import_statement: new Set([142, 187, 369]),
+	future_import_statement: new Set([141, 142, 187, 300]),
 	import_list: new Set([142, 187]),
 	print_statement: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 286, 288, 289, 314
+		261, 272, 282, 285, 287, 288, 313
 	]),
 	chevron: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	expression_statement: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
-		252, 261, 272, 282, 304, 305, 306, 307, 314
+		252, 261, 272, 282, 303, 304, 305, 306, 313
 	]),
 	return_statement: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	delete_statement: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	else_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 211, 212, 213,
 		214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261,
-		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 364
+		264, 272, 282, 285, 287, 288, 300, 303, 304, 305, 306, 309, 310, 311, 313, 369
 	]),
 	finally_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 211, 212, 213,
 		214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261,
-		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 364
+		264, 272, 282, 285, 287, 288, 300, 303, 304, 305, 306, 309, 310, 311, 313, 369
 	]),
 	with_item: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
 		211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
-		252, 261, 272, 282, 314
+		252, 261, 272, 282, 313
 	]),
-	parameters: new Set([1, 197, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280]),
-	lambda_parameters: new Set([1, 197, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280]),
+	parameters: new Set([1, 197, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280, 322]),
+	lambda_parameters: new Set([1, 197, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280, 322]),
 	list_splat: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	dictionary_splat: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	type_parameter: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 230, 231, 232, 233, 234, 235, 237, 238, 239, 240, 241, 242, 243, 244,
-		245, 246, 247, 250, 251, 252, 261, 267, 272, 282, 314
+		245, 246, 247, 250, 251, 252, 261, 267, 272, 282, 313
 	]),
 	parenthesized_list_splat: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	argument_list: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
-		252, 261, 268, 272, 282, 314
+		252, 261, 268, 272, 282, 313
 	]),
 	decorator: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	expression_list: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	case_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	_simple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	dict_pattern: new Set([1, 193, 206, 270]),
-	parameters_elements: new Set([1, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280]),
-	patterns: new Set([1, 198, 201, 202, 205, 225, 226, 280]),
-	tuple_pattern: new Set([1, 198, 201, 202, 205, 225, 226, 280]),
-	list_pattern: new Set([1, 198, 201, 202, 205, 225, 226, 280]),
+	parameters_elements: new Set([1, 198, 201, 202, 203, 204, 205, 206, 225, 226, 229, 262, 263, 280, 322]),
+	patterns: new Set([1, 198, 201, 202, 205, 225, 226, 280, 322]),
+	tuple_pattern: new Set([1, 198, 201, 202, 205, 225, 226, 280, 322]),
+	list_pattern: new Set([1, 198, 201, 202, 205, 225, 226, 280, 322]),
 	not_operator: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	yield: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	type: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 241, 242, 243, 244, 245,
-		246, 247, 250, 251, 252, 261, 272, 282, 314
+		246, 247, 250, 251, 252, 261, 272, 282, 313
 	]),
 	splat_type: new Set([1, 232]),
 	list: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	set: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	tuple: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	dictionary: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	parenthesized_expression: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	collection_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	if_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	await: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	simple_statements_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 272, 282,
-		286, 288, 289, 301, 304, 305, 306, 307, 314, 364
+		285, 287, 288, 300, 303, 304, 305, 306, 313, 369
 	]),
 	subjects: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	with_clause_with_items: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 169, 173, 174, 181, 186, 205,
 		207, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250,
-		251, 252, 261, 272, 282, 314
+		251, 252, 261, 272, 282, 313
 	]),
 	types: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 230, 231, 232, 233, 234, 235, 237, 238, 239, 240, 241, 242, 243, 244,
-		245, 246, 247, 250, 251, 252, 261, 272, 282, 314
+		245, 246, 247, 250, 251, 252, 261, 272, 282, 313
 	]),
 	argument_list_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
-		252, 261, 272, 282, 314
+		252, 261, 272, 282, 313
 	]),
 	list_pattern_case_patterns: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	dict_pattern_elements: new Set([1, 193, 206]),
 	subscripts: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 227, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251,
-		252, 261, 272, 282, 314
+		252, 261, 272, 282, 313
 	]),
 	dictionary_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	slice_group: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
-	type_params: new Set([1, 279, 315, 316, 317]),
-	type_params_items: new Set([1, 315, 316, 317]),
-	tuple_pattern_elements: new Set([1, 198, 201, 202, 205, 225, 226, 280]),
+	type_params: new Set([1, 279, 318, 319, 320]),
+	type_params_items: new Set([1, 318, 319, 320]),
+	tuple_pattern_elements: new Set([1, 198, 201, 202, 205, 225, 226, 280, 322]),
 	tuple_elements: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
-	case_tuple_pattern: new Set([
+	case_tuple_pattern_elements: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
-	]),
-	case_list_pattern: new Set([
-		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	print_arguments: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	print_chevron_arguments: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	print_statement_plain: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 286, 314
+		261, 272, 282, 285, 313
 	]),
 	class_pattern_arguments: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 205, 206, 251, 252, 269, 270, 284, 285, 290, 298
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	simple_pattern_negative: new Set([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]),
-	except_clause_exception: new Set([283, 299]),
+	except_clause_exception: new Set([283, 298]),
 	parenthesized_import_list: new Set([141, 142, 187]),
 	expression_statement_tuple: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	]),
 	with_clause_bare: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 169, 173, 174, 181, 186, 205,
 		207, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250,
-		251, 252, 261, 272, 282, 314
+		251, 252, 261, 272, 282, 313
 	]),
 	with_clause_paren: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 169, 173, 174, 181, 186, 205,
 		207, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250,
-		251, 252, 261, 266, 272, 282, 314
+		251, 252, 261, 266, 272, 282, 313
 	]),
 	suite_inline: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 364
+		282, 285, 287, 288, 300, 303, 304, 305, 306, 313, 369
 	]),
 	suite_block: new Set([185]),
 	suite_empty: new Set([121]),
 	yield_from_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
+	]),
+	case_list_pattern: new Set([
+		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
+	]),
+	case_tuple_pattern: new Set([
+		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
+	]),
+	case_parenthesized_pattern: new Set([
+		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
+		195, 196, 205, 206, 251, 252, 269, 270, 284, 289, 297, 315, 316, 317
 	]),
 	type_param_type_var_tuple: new Set([1]),
 	type_param_param_spec: new Set([1]),
-	suite_block_class_declaration: new Set([321]),
+	parenthesized_pattern: new Set([1, 198, 201, 202, 205, 225, 226, 280, 322]),
+	suite_block_class_declaration: new Set([325]),
 	names: new Set([142, 187]),
 	bare_tuple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
-		195, 196, 198, 201, 202, 205, 206, 225, 226, 251, 252, 269, 270, 280, 284, 285, 290, 298
+		195, 196, 198, 201, 202, 205, 206, 225, 226, 251, 252, 269, 270, 280, 284, 289, 297, 315, 316, 317, 322
 	]),
 	spread_pattern: new Set([1, 225, 226]),
 	map_spread_pattern: new Set([1, 225, 226]),
 	as_pattern_target: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
 		212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252,
-		261, 272, 282, 314
+		261, 272, 282, 313
 	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
@@ -978,8 +987,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	type_params_items: TSKindId.TypeParamsItems,
 	tuple_pattern_elements: TSKindId.TuplePatternElements,
 	tuple_elements: TSKindId.TupleElements,
-	case_tuple_pattern: TSKindId.CaseTuplePattern,
-	case_list_pattern: TSKindId.CaseListPattern,
+	case_tuple_pattern_elements: TSKindId.CaseTuplePatternElements,
 	print_arguments: TSKindId.PrintArguments,
 	print_chevron_arguments: TSKindId.PrintChevronArguments,
 	print_statement_plain: TSKindId.PrintStatementPlain,
@@ -996,8 +1004,12 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	suite_block: TSKindId.SuiteBlock,
 	suite_empty: TSKindId.SuiteEmpty,
 	yield_from_clause: TSKindId.YieldFromClause,
+	case_list_pattern: TSKindId.CaseListPattern,
+	case_tuple_pattern: TSKindId.CaseTuplePattern,
+	case_parenthesized_pattern: TSKindId.CaseParenthesizedPattern,
 	type_param_type_var_tuple: TSKindId.TypeParamTypeVarTuple,
 	type_param_param_spec: TSKindId.TypeParamParamSpec,
+	parenthesized_pattern: TSKindId.ParenthesizedPattern,
 	block_class_declaration: TSKindId.BlockClassDeclaration,
 	suite_block_class_declaration: TSKindId.SuiteBlockClassDeclaration,
 	names: TSKindId.Names,
@@ -1048,8 +1060,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	type_params: 'type_params_items',
 	type_params_items: 'type_param',
 	tuple_pattern_elements: 'pattern',
-	case_tuple_pattern: 'list_pattern_case_patterns',
-	case_list_pattern: 'list_pattern_case_patterns',
 	print_arguments: 'expression',
 	print_chevron_arguments: 'expression',
 	print_statement_plain: 'print_arguments',
@@ -1062,6 +1072,9 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	suite_inline: 'simple_statements_elements',
 	suite_block: 'block',
 	yield_from_clause: 'expression',
+	case_list_pattern: 'list_pattern_case_patterns',
+	case_tuple_pattern: 'case_tuple_pattern_elements',
+	case_parenthesized_pattern: 'case_pattern',
 	type_param_type_var_tuple: 'identifier',
 	type_param_param_spec: 'identifier',
 	suite_block_class_declaration: 'block_class_declaration',
@@ -1106,8 +1119,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'await',
 	'slice_group',
 	'type_params',
-	'case_tuple_pattern',
-	'case_list_pattern',
 	'print_statement_plain',
 	'simple_pattern_negative',
 	'except_clause_exception',
@@ -1117,8 +1128,12 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'suite_block',
 	'suite_empty',
 	'yield_from_clause',
+	'case_list_pattern',
+	'case_tuple_pattern',
+	'case_parenthesized_pattern',
 	'type_param_type_var_tuple',
 	'type_param_param_spec',
+	'parenthesized_pattern',
 	'suite_block_class_declaration',
 	'spread_pattern',
 	'map_spread_pattern',
@@ -1137,8 +1152,8 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'tuple',
 	'dictionary',
 	'slice_group',
-	'case_tuple_pattern',
-	'case_list_pattern'
+	'case_list_pattern',
+	'case_tuple_pattern'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1271,10 +1286,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return (coerceToTuplePatternElements as (...args: unknown[]) => unknown)(...children);
 		case 'tuple_elements':
 			return (coerceToTupleElements as (...args: unknown[]) => unknown)(...children);
-		case 'case_tuple_pattern':
-			return F.buildCaseTuplePattern(children[0] as Parameters<typeof F.buildCaseTuplePattern>[0]);
-		case 'case_list_pattern':
-			return F.buildCaseListPattern(children[0] as Parameters<typeof F.buildCaseListPattern>[0]);
+		case 'case_tuple_pattern_elements':
+			return (coerceToCaseTuplePatternElements as (...args: unknown[]) => unknown)(...children);
 		case 'print_arguments':
 			return (coerceToPrintArguments as (...args: unknown[]) => unknown)(...children);
 		case 'print_chevron_arguments':
@@ -1307,10 +1320,18 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildSuiteEmpty(children[0] as Parameters<typeof F.buildSuiteEmpty>[0]);
 		case 'yield_from_clause':
 			return F.buildYieldFromClause(children[0] as Parameters<typeof F.buildYieldFromClause>[0]);
+		case 'case_list_pattern':
+			return F.buildCaseListPattern(children[0] as Parameters<typeof F.buildCaseListPattern>[0]);
+		case 'case_tuple_pattern':
+			return F.buildCaseTuplePattern(children[0] as Parameters<typeof F.buildCaseTuplePattern>[0]);
+		case 'case_parenthesized_pattern':
+			return F.buildCaseParenthesizedPattern(children[0] as Parameters<typeof F.buildCaseParenthesizedPattern>[0]);
 		case 'type_param_type_var_tuple':
 			return F.buildTypeParamTypeVarTuple(children[0] as Parameters<typeof F.buildTypeParamTypeVarTuple>[0]);
 		case 'type_param_param_spec':
 			return F.buildTypeParamParamSpec(children[0] as Parameters<typeof F.buildTypeParamParamSpec>[0]);
+		case 'parenthesized_pattern':
+			return F.buildParenthesizedPattern(children[0] as Parameters<typeof F.buildParenthesizedPattern>[0]);
 		case 'block_class_declaration':
 			return (coerceToBlockClassDeclaration as (...args: unknown[]) => unknown)(...children);
 		case 'suite_block_class_declaration':
@@ -1607,6 +1628,7 @@ const _K14: readonly string[] = [
 	'spread_pattern',
 	'tuple_pattern',
 	'list_pattern',
+	'parenthesized_pattern',
 	'bare_tuple_pattern'
 ];
 const _K15: readonly string[] = [
@@ -1682,7 +1704,8 @@ const _K21: readonly string[] = [
 	'float_scientific',
 	'simple_pattern_negative',
 	'complex_pattern',
-	'dotted_name'
+	'dotted_name',
+	'case_parenthesized_pattern'
 ];
 const _K22: readonly string[] = ['integer_decimal_imaginary', 'integer_decimal_plain'];
 const _K23: readonly string[] = [
@@ -1708,7 +1731,14 @@ const _K25: readonly string[] = [
 	'tuple_pattern',
 	'map_spread_pattern'
 ];
-const _K26: readonly string[] = ['subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern'];
+const _K26: readonly string[] = [
+	'subscript',
+	'attribute',
+	'spread_pattern',
+	'tuple_pattern',
+	'list_pattern',
+	'parenthesized_pattern'
+];
 const _K27: readonly string[] = ['tuple_pattern'];
 const _K28: readonly string[] = [
 	'await',
@@ -2103,7 +2133,8 @@ const _K54: readonly string[] = [
 	'assignment_type',
 	'assignment_typed'
 ];
-const _K55: readonly string[] = [
+const _K55: readonly string[] = ['subscript', 'attribute', 'tuple_pattern', 'list_pattern', 'parenthesized_pattern'];
+const _K56: readonly string[] = [
 	'_simple_statements',
 	'if_statement',
 	'for_statement',
@@ -2116,16 +2147,17 @@ const _K55: readonly string[] = [
 	'decorated_definition_class_declaration',
 	'match_statement'
 ];
-const _K56: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
-const _K57: readonly string[] = [
+const _K57: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
+const _K58: readonly string[] = [
 	'subscript',
 	'attribute',
 	'spread_pattern',
 	'tuple_pattern',
 	'list_pattern',
+	'parenthesized_pattern',
 	'case_pattern'
 ];
-const _K58: readonly string[] = ['subscript', 'attribute'];
+const _K59: readonly string[] = ['subscript', 'attribute'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['False', 'is a reserved word'],
 	['await', 'is a reserved word'],
@@ -3857,6 +3889,7 @@ export function resolveSimplePattern_content(
 						| T.ComplexPattern
 						| T.DottedName
 						| TSKindId.WildcardPattern
+						| T.CaseParenthesizedPattern
 					>(value, _K20, _K21)
 				),
 				[
@@ -3908,6 +3941,7 @@ export function coerceToSimplePattern(input: T.SimplePattern.Loose): ReturnType<
 								| T.ComplexPattern
 								| T.DottedName
 								| TSKindId.WildcardPattern
+								| T.CaseParenthesizedPattern
 							>(
 								configFieldOr(input, 'content', () => input, TSKindId.SimplePattern),
 								_K20,
@@ -3985,6 +4019,7 @@ export function coerceToUnionPattern(...input: T.UnionPattern.LooseArgs): Return
 							| T.ComplexPattern
 							| T.DottedName
 							| TSKindId.WildcardPattern
+							| T.CaseParenthesizedPattern
 						>(_e, _K20, _K21)
 					),
 					[
@@ -4068,6 +4103,7 @@ export function resolveKeyValuePattern_key(
 						| T.ComplexPattern
 						| T.DottedName
 						| TSKindId.WildcardPattern
+						| T.CaseParenthesizedPattern
 					>(value, _K20, _K21)
 				),
 				[
@@ -4136,6 +4172,7 @@ export function resolveKeywordPattern_pattern(
 						| T.ComplexPattern
 						| T.DottedName
 						| TSKindId.WildcardPattern
+						| T.CaseParenthesizedPattern
 					>(value, _K20, _K21)
 				),
 				[
@@ -4302,7 +4339,15 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 			_elems,
 			undefined,
 			(els) => _resolveMany<T.Pattern>(els, _K13, _K26, undefined, _S0, 'Patterns.items'),
-			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern']
+			[
+				'identifier',
+				'subscript',
+				'attribute',
+				'spread_pattern',
+				'tuple_pattern',
+				'list_pattern',
+				'parenthesized_pattern'
+			]
 		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
@@ -6561,7 +6606,15 @@ export function coerceToTuplePatternElements(
 			_elems,
 			undefined,
 			(els) => _resolveMany<T.Pattern>(els, _K13, _K26, undefined, _S0, 'TuplePatternElements.items'),
-			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern']
+			[
+				'identifier',
+				'subscript',
+				'attribute',
+				'spread_pattern',
+				'tuple_pattern',
+				'list_pattern',
+				'parenthesized_pattern'
+			]
 		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
@@ -6692,85 +6745,34 @@ export function coerceToExceptClauseExceptionAs(
 	});
 }
 
-export function resolveCaseTuplePattern_elements(
-	value: T.CaseTuplePattern.LooseConfig['elements']
-): T.CaseTuplePattern.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
-		? coerceToListPatternCasePatterns(...(value as unknown as Parameters<typeof coerceToListPatternCasePatterns>))
-		: _resolveOneBranch<T.ListPatternCasePatterns>(
-				value,
-				'list_pattern_case_patterns',
-				undefined,
-				true
-			)) as unknown as T.CaseTuplePattern.Config['elements'];
-}
-
-export function coerceToCaseTuplePattern(): T.EmptyCaseTuplePattern;
-export function coerceToCaseTuplePattern<const A extends T.ListPatternCasePatterns.LooseArgs>(
-	...args: RefusingInput<A, T.ListPatternCasePatterns.LooseArgs>
-): ReturnType<typeof F.buildCaseTuplePattern>;
-export function coerceToCaseTuplePattern<const I extends T.CaseTuplePattern.Loose | undefined>(
-	input: RefusingInput<I, T.CaseTuplePattern.Loose>
-): ReturnType<typeof F.buildCaseTuplePattern>;
-export function coerceToCaseTuplePattern(input?: undefined): ReturnType<typeof F.buildCaseTuplePattern>;
-export function coerceToCaseTuplePattern(...args: unknown[]): ReturnType<typeof F.buildCaseTuplePattern> {
-	if (args.length > 1)
-		return F.buildCaseTuplePattern(
-			coerceToListPatternCasePatterns(...(args as Parameters<typeof coerceToListPatternCasePatterns>))
-		);
-	const input = args[0] as T.CaseTuplePattern.Loose | undefined;
-	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseTuplePattern))
-		return input as unknown as ReturnType<typeof F.buildCaseTuplePattern>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.CaseTuplePattern))
-		currentHandle()?.admit?.(TSKindId.CaseTuplePattern, [input], undefined, true);
-	return F.buildCaseTuplePattern(
-		_resolveOneBranch<T.ListPatternCasePatterns>(
-			configFieldOr(input, 'elements', () => input, TSKindId.CaseTuplePattern),
-			'list_pattern_case_patterns',
-			undefined,
-			true
-		)
-	);
-}
-
-export function resolveCaseListPattern_elements(
-	value: T.CaseListPattern.LooseConfig['elements']
-): T.CaseListPattern.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
-		? coerceToListPatternCasePatterns(...(value as unknown as Parameters<typeof coerceToListPatternCasePatterns>))
-		: _resolveOneBranch<T.ListPatternCasePatterns>(
-				value,
-				'list_pattern_case_patterns',
-				undefined,
-				true
-			)) as unknown as T.CaseListPattern.Config['elements'];
-}
-
-export function coerceToCaseListPattern(): T.EmptyCaseListPattern;
-export function coerceToCaseListPattern<const A extends T.ListPatternCasePatterns.LooseArgs>(
-	...args: RefusingInput<A, T.ListPatternCasePatterns.LooseArgs>
-): ReturnType<typeof F.buildCaseListPattern>;
-export function coerceToCaseListPattern<const I extends T.CaseListPattern.Loose | undefined>(
-	input: RefusingInput<I, T.CaseListPattern.Loose>
-): ReturnType<typeof F.buildCaseListPattern>;
-export function coerceToCaseListPattern(input?: undefined): ReturnType<typeof F.buildCaseListPattern>;
-export function coerceToCaseListPattern(...args: unknown[]): ReturnType<typeof F.buildCaseListPattern> {
-	if (args.length > 1)
-		return F.buildCaseListPattern(
-			coerceToListPatternCasePatterns(...(args as Parameters<typeof coerceToListPatternCasePatterns>))
-		);
-	const input = args[0] as T.CaseListPattern.Loose | undefined;
-	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseListPattern))
-		return input as unknown as ReturnType<typeof F.buildCaseListPattern>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.CaseListPattern))
-		currentHandle()?.admit?.(TSKindId.CaseListPattern, [input], undefined, true);
-	return F.buildCaseListPattern(
-		_resolveOneBranch<T.ListPatternCasePatterns>(
-			configFieldOr(input, 'elements', () => input, TSKindId.CaseListPattern),
-			'list_pattern_case_patterns',
-			undefined,
-			true
-		)
+export function coerceToCaseTuplePatternElements<const A extends T.CaseTuplePatternElements.LooseArgs>(
+	...args: RefusingInput<A, T.CaseTuplePatternElements.LooseArgs>
+): ReturnType<typeof F.buildCaseTuplePatternElements>;
+export function coerceToCaseTuplePatternElements(
+	...input: T.CaseTuplePatternElements.LooseArgs
+): ReturnType<typeof F.buildCaseTuplePatternElements> {
+	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, input);
+	const _optsFirst =
+		typeof input[0] === 'object' &&
+		input[0] !== null &&
+		!Array.isArray(input[0]) &&
+		!('$type' in (input[0] as object)) &&
+		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
+	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.CaseTuplePatternElements))
+		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildCaseTuplePatternElements>;
+	const _elems = restItems(_rest);
+	return (
+		F.buildCaseTuplePatternElements as (...args: unknown[]) => ReturnType<typeof F.buildCaseTuplePatternElements>
+	)(
+		options,
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K45), [
+			'case_pattern',
+			'spread_pattern'
+		]) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
 	);
 }
 
@@ -8920,6 +8922,115 @@ export function coerceToYieldFromClause(input: T.YieldFromClause.Loose): ReturnT
 	);
 }
 
+export function resolveCaseListPattern_elements(
+	value: T.CaseListPattern.LooseConfig['elements']
+): T.CaseListPattern.Config['elements'] {
+	return (Array.isArray(value) && value.length > 0
+		? coerceToListPatternCasePatterns(...(value as unknown as Parameters<typeof coerceToListPatternCasePatterns>))
+		: _resolveOneBranch<T.ListPatternCasePatterns>(
+				value,
+				'list_pattern_case_patterns',
+				undefined,
+				true
+			)) as unknown as T.CaseListPattern.Config['elements'];
+}
+
+export function coerceToCaseListPattern(): T.EmptyCaseListPattern;
+export function coerceToCaseListPattern<const A extends T.ListPatternCasePatterns.LooseArgs>(
+	...args: RefusingInput<A, T.ListPatternCasePatterns.LooseArgs>
+): ReturnType<typeof F.buildCaseListPattern>;
+export function coerceToCaseListPattern<const I extends T.CaseListPattern.Loose | undefined>(
+	input: RefusingInput<I, T.CaseListPattern.Loose>
+): ReturnType<typeof F.buildCaseListPattern>;
+export function coerceToCaseListPattern(input?: undefined): ReturnType<typeof F.buildCaseListPattern>;
+export function coerceToCaseListPattern(...args: unknown[]): ReturnType<typeof F.buildCaseListPattern> {
+	if (args.length > 1)
+		return F.buildCaseListPattern(
+			coerceToListPatternCasePatterns(...(args as Parameters<typeof coerceToListPatternCasePatterns>))
+		);
+	const input = args[0] as T.CaseListPattern.Loose | undefined;
+	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseListPattern))
+		return input as unknown as ReturnType<typeof F.buildCaseListPattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.CaseListPattern))
+		currentHandle()?.admit?.(TSKindId.CaseListPattern, [input], undefined, true);
+	return F.buildCaseListPattern(
+		_resolveOneBranch<T.ListPatternCasePatterns>(
+			configFieldOr(input, 'elements', () => input, TSKindId.CaseListPattern),
+			'list_pattern_case_patterns',
+			undefined,
+			true
+		)
+	);
+}
+
+export function resolveCaseTuplePattern_elements(
+	value: T.CaseTuplePattern.LooseConfig['elements']
+): T.CaseTuplePattern.Config['elements'] {
+	return (Array.isArray(value) && value.length > 0
+		? coerceToCaseTuplePatternElements(...(value as unknown as Parameters<typeof coerceToCaseTuplePatternElements>))
+		: _resolveOneBranch<T.CaseTuplePatternElements>(
+				value,
+				'case_tuple_pattern_elements',
+				undefined,
+				true
+			)) as unknown as T.CaseTuplePattern.Config['elements'];
+}
+
+export function coerceToCaseTuplePattern(): T.EmptyCaseTuplePattern;
+export function coerceToCaseTuplePattern<const A extends T.CaseTuplePatternElements.LooseArgs>(
+	...args: RefusingInput<A, T.CaseTuplePatternElements.LooseArgs>
+): ReturnType<typeof F.buildCaseTuplePattern>;
+export function coerceToCaseTuplePattern<const I extends T.CaseTuplePattern.Loose | undefined>(
+	input: RefusingInput<I, T.CaseTuplePattern.Loose>
+): ReturnType<typeof F.buildCaseTuplePattern>;
+export function coerceToCaseTuplePattern(input?: undefined): ReturnType<typeof F.buildCaseTuplePattern>;
+export function coerceToCaseTuplePattern(...args: unknown[]): ReturnType<typeof F.buildCaseTuplePattern> {
+	if (args.length > 1)
+		return F.buildCaseTuplePattern(
+			coerceToCaseTuplePatternElements(...(args as Parameters<typeof coerceToCaseTuplePatternElements>))
+		);
+	const input = args[0] as T.CaseTuplePattern.Loose | undefined;
+	if (input !== undefined && isNodeOfKind(input, TSKindId.CaseTuplePattern))
+		return input as unknown as ReturnType<typeof F.buildCaseTuplePattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.CaseTuplePattern))
+		currentHandle()?.admit?.(TSKindId.CaseTuplePattern, [input], undefined, true);
+	return F.buildCaseTuplePattern(
+		_resolveOneBranch<T.CaseTuplePatternElements>(
+			configFieldOr(input, 'elements', () => input, TSKindId.CaseTuplePattern),
+			'case_tuple_pattern_elements',
+			undefined,
+			true
+		)
+	);
+}
+
+export function resolveCaseParenthesizedPattern_pattern(
+	value: T.CaseParenthesizedPattern.LooseConfig['pattern']
+): T.CaseParenthesizedPattern.Config['pattern'] {
+	return _resolveOneBranch<T.CasePattern>(
+		value,
+		'case_pattern'
+	) as unknown as T.CaseParenthesizedPattern.Config['pattern'];
+}
+
+export function coerceToCaseParenthesizedPattern<const I extends T.CaseParenthesizedPattern.Loose>(
+	input: RefusingInput<I, T.CaseParenthesizedPattern.Loose>
+): ReturnType<typeof F.buildCaseParenthesizedPattern>;
+export function coerceToCaseParenthesizedPattern(
+	input: T.CaseParenthesizedPattern.Loose
+): ReturnType<typeof F.buildCaseParenthesizedPattern> {
+	if (isNodeOfKind(input, TSKindId.CaseParenthesizedPattern))
+		return input as unknown as ReturnType<typeof F.buildCaseParenthesizedPattern>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.CaseParenthesizedPattern))
+		currentHandle()?.admit?.(TSKindId.CaseParenthesizedPattern, [input], undefined, true);
+	return F.buildCaseParenthesizedPattern(
+		_resolveOneBranch<T.CasePattern>(
+			configFieldOr(input, 'pattern', () => input, TSKindId.CaseParenthesizedPattern),
+			'case_pattern'
+		)
+	);
+}
+
 export function resolveTypeParamTypeVar_name(
 	value: T.TypeParamTypeVar.LooseConfig['name']
 ): Admit<T.TypeParamTypeVar['_name']> {
@@ -9005,6 +9116,39 @@ export function coerceToTypeParamParamSpec(
 			'identifier',
 			_S0,
 			'TypeParamParamSpec.name'
+		)
+	);
+}
+
+export function resolveParenthesizedPattern_pattern(
+	value: T.ParenthesizedPattern.LooseConfig['pattern']
+): Admit<T.ParenthesizedPattern['_pattern']> {
+	return _resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
+		value,
+		_K13,
+		_K55,
+		undefined,
+		_S0,
+		'ParenthesizedPattern.pattern'
+	);
+}
+
+export function coerceToParenthesizedPattern<const I extends T.ParenthesizedPattern.Loose>(
+	input: RefusingInput<I, T.ParenthesizedPattern.Loose>
+): ReturnType<typeof F.buildParenthesizedPattern>;
+export function coerceToParenthesizedPattern(
+	input: T.ParenthesizedPattern.Loose
+): ReturnType<typeof F.buildParenthesizedPattern> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.ParenthesizedPattern))
+		currentHandle()?.admit?.(TSKindId.ParenthesizedPattern, [input], undefined, true);
+	return F.buildParenthesizedPattern(
+		_resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
+			configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
+			_K13,
+			_K55,
+			undefined,
+			_S0,
+			'ParenthesizedPattern.pattern'
 		)
 	);
 }
@@ -9141,7 +9285,7 @@ export function coerceToBlockClassDeclaration(
 			| T.ConstructorDeclaration
 			| T.DecoratedDefinitionClassDeclaration
 			| T.MethodDeclaration
-		>(_elems, _K0, _K55) as unknown as Parameters<typeof F.buildBlockClassDeclaration>)
+		>(_elems, _K0, _K56) as unknown as Parameters<typeof F.buildBlockClassDeclaration>)
 	);
 }
 
@@ -9200,7 +9344,7 @@ export function resolveDecoratedDefinitionClassDeclaration_decorators(
 export function resolveDecoratedDefinitionClassDeclaration_definition(
 	value: T.DecoratedDefinitionClassDeclaration.LooseConfig['definition']
 ): Admit<T.DecoratedDefinitionClassDeclaration['_definition']> {
-	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K56);
+	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K57);
 }
 
 export function coerceToDecoratedDefinitionClassDeclaration<
@@ -9284,12 +9428,21 @@ export function coerceToBareTuplePattern(
 				_resolveMany<T.Pattern | T.CasePattern | T.SplatPatternList>(
 					els,
 					_K13,
-					_K57,
+					_K58,
 					undefined,
 					_S0,
 					'BareTuplePattern.elements'
 				),
-			['identifier', 'subscript', 'attribute', 'spread_pattern', 'tuple_pattern', 'list_pattern', 'case_pattern']
+			[
+				'identifier',
+				'subscript',
+				'attribute',
+				'spread_pattern',
+				'tuple_pattern',
+				'list_pattern',
+				'parenthesized_pattern',
+				'case_pattern'
+			]
 		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>)
 	);
 }
@@ -9303,7 +9456,7 @@ export function resolveSpreadPattern_pattern(
 				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 					value,
 					_K13,
-					_K58,
+					_K59,
 					undefined,
 					_S1,
 					'SpreadPattern.pattern'
@@ -9349,7 +9502,7 @@ export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): ReturnType<
 							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 								configFieldOr(input, 'pattern', () => input, TSKindId.SpreadPattern),
 								_K13,
-								_K58,
+								_K59,
 								undefined,
 								_S1,
 								'SpreadPattern.pattern'
@@ -9367,7 +9520,7 @@ export function resolveMapSpreadPattern_pattern(
 	return _resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 		value,
 		_K13,
-		_K58,
+		_K59,
 		undefined,
 		_S0,
 		'MapSpreadPattern.pattern'
@@ -9401,7 +9554,7 @@ export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): Retur
 		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.MapSpreadPattern),
 			_K13,
-			_K58,
+			_K59,
 			undefined,
 			_S0,
 			'MapSpreadPattern.pattern'
@@ -9761,8 +9914,7 @@ export interface _FromMap {
 	readonly tuple_pattern_elements: typeof coerceToTuplePatternElements;
 	readonly tuple_elements: typeof coerceToTupleElements;
 	readonly except_clause_exception_as: typeof coerceToExceptClauseExceptionAs;
-	readonly case_tuple_pattern: typeof coerceToCaseTuplePattern;
-	readonly case_list_pattern: typeof coerceToCaseListPattern;
+	readonly case_tuple_pattern_elements: typeof coerceToCaseTuplePatternElements;
 	readonly print_arguments: typeof coerceToPrintArguments;
 	readonly print_chevron_arguments: typeof coerceToPrintChevronArguments;
 	readonly print_statement_chevron: typeof coerceToPrintStatementChevron;
@@ -9807,9 +9959,13 @@ export interface _FromMap {
 	readonly suite_empty: typeof coerceToSuiteEmpty;
 	readonly comparison_operator_comparator: typeof coerceToComparisonOperatorComparator;
 	readonly yield_from_clause: typeof coerceToYieldFromClause;
+	readonly case_list_pattern: typeof coerceToCaseListPattern;
+	readonly case_tuple_pattern: typeof coerceToCaseTuplePattern;
+	readonly case_parenthesized_pattern: typeof coerceToCaseParenthesizedPattern;
 	readonly type_param_type_var: typeof coerceToTypeParamTypeVar;
 	readonly type_param_type_var_tuple: typeof coerceToTypeParamTypeVarTuple;
 	readonly type_param_param_spec: typeof coerceToTypeParamParamSpec;
+	readonly parenthesized_pattern: typeof coerceToParenthesizedPattern;
 	readonly string_fragment: typeof coerceToStringFragment;
 	readonly escape_interpolation: typeof coerceToEscapeInterpolation;
 	readonly _indent: typeof coerceToIndent;
@@ -9967,8 +10123,7 @@ export const _fromMap: _FromMap = {
 	tuple_pattern_elements: coerceToTuplePatternElements,
 	tuple_elements: coerceToTupleElements,
 	except_clause_exception_as: coerceToExceptClauseExceptionAs,
-	case_tuple_pattern: coerceToCaseTuplePattern,
-	case_list_pattern: coerceToCaseListPattern,
+	case_tuple_pattern_elements: coerceToCaseTuplePatternElements,
 	print_arguments: coerceToPrintArguments,
 	print_chevron_arguments: coerceToPrintChevronArguments,
 	print_statement_chevron: coerceToPrintStatementChevron,
@@ -10013,9 +10168,13 @@ export const _fromMap: _FromMap = {
 	suite_empty: coerceToSuiteEmpty,
 	comparison_operator_comparator: coerceToComparisonOperatorComparator,
 	yield_from_clause: coerceToYieldFromClause,
+	case_list_pattern: coerceToCaseListPattern,
+	case_tuple_pattern: coerceToCaseTuplePattern,
+	case_parenthesized_pattern: coerceToCaseParenthesizedPattern,
 	type_param_type_var: coerceToTypeParamTypeVar,
 	type_param_type_var_tuple: coerceToTypeParamTypeVarTuple,
 	type_param_param_spec: coerceToTypeParamParamSpec,
+	parenthesized_pattern: coerceToParenthesizedPattern,
 	string_fragment: coerceToStringFragment,
 	escape_interpolation: coerceToEscapeInterpolation,
 	_indent: coerceToIndent,
@@ -10219,8 +10378,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		tuple_pattern_elements: ['items'],
 		tuple_elements: ['items'],
 		except_clause_exception_as: ['value', 'alias'],
-		case_tuple_pattern: ['elements'],
-		case_list_pattern: ['elements'],
+		case_tuple_pattern_elements: ['items'],
 		print_arguments: ['items'],
 		print_chevron_arguments: ['items'],
 		print_statement_chevron: ['chevron', 'arguments'],
@@ -10261,9 +10419,13 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		suite_empty: ['newline'],
 		comparison_operator_comparator: ['operators', 'primaryExpression'],
 		yield_from_clause: ['expression'],
+		case_list_pattern: ['elements'],
+		case_tuple_pattern: ['elements'],
+		case_parenthesized_pattern: ['pattern'],
 		type_param_type_var: ['name', 'bounds'],
 		type_param_type_var_tuple: ['name'],
 		type_param_param_spec: ['name'],
+		parenthesized_pattern: ['pattern'],
 		constructor_declaration: ['async', 'typeParameters', 'parameters', 'returnType', 'body'],
 		block_class_declaration: ['statements'],
 		suite_block_class_declaration: ['blockClassDeclaration'],

@@ -275,6 +275,7 @@
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (tuple_pattern) @pattern.expression.collection.tuple
+(parenthesized_pattern) @pattern.expression.parenthesized
 (pattern_list) @pattern.expression.collection.tuple.bare
 (pattern_list item: (_) @elements)
 (pattern_list "," @trailingComma .)
@@ -305,6 +306,7 @@
 (complex_pattern operator: "+") @pattern.expression.binary.arithmetic.add
 (complex_pattern operator: "-") @pattern.expression.binary.arithmetic.subtract
 (case_tuple_pattern) @pattern.expression.collection.tuple
+(case_parenthesized_pattern) @pattern.expression.parenthesized
 (case_list_pattern) @pattern.expression.collection.list
 (case_as_pattern) @pattern.declaration.variable
 (case_as_pattern (case_pattern) @pattern)

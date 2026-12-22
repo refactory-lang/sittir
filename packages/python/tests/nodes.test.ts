@@ -1563,7 +1563,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('keywordPattern.caseTuplePattern builds the parent', () => {
 			const node = ir.casePattern.keywordPattern.caseTuplePattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				pattern: ir.listPatternCasePatterns({
+				pattern: ir.caseTuplePatternElements({
 					$type: TSKindId.CasePattern,
 					content: {
 						$type: TSKindId.KeywordPattern,
@@ -1689,6 +1689,21 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.KeywordPattern);
 		});
+		it('keywordPattern.caseParenthesizedPattern builds the parent', () => {
+			const node = ir.casePattern.keywordPattern.caseParenthesizedPattern({
+				member: { $type: TSKindId.Identifier, text: 'test' } as never,
+				pattern: {
+					$type: TSKindId.CasePattern,
+					content: {
+						$type: TSKindId.KeywordPattern,
+						member: { $type: TSKindId.Identifier, text: 'test' } as never,
+						pattern: TSKindId.True as never
+					} as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.CasePattern);
+			expect((node as any).content()?.$type).toBe(TSKindId.KeywordPattern);
+		});
 		it('simplePattern.classPattern builds the parent', () => {
 			const node = ir.casePattern.simplePattern.classPattern({
 				type: { $type: TSKindId.DottedName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
@@ -1717,7 +1732,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('simplePattern.caseTuplePattern builds the parent', () => {
 			const node = ir.casePattern.simplePattern.caseTuplePattern(
-				ir.listPatternCasePatterns({
+				ir.caseTuplePatternElements({
 					$type: TSKindId.CasePattern,
 					content: {
 						$type: TSKindId.KeywordPattern,
@@ -1814,6 +1829,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('simplePattern.wildcardPattern builds the parent', () => {
 			const node = ir.casePattern.simplePattern.wildcardPattern();
+			expect(node.$type).toBe(TSKindId.CasePattern);
+			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
+		});
+		it('simplePattern.caseParenthesizedPattern builds the parent', () => {
+			const node = ir.casePattern.simplePattern.caseParenthesizedPattern({
+				$type: TSKindId.CasePattern,
+				content: {
+					$type: TSKindId.KeywordPattern,
+					member: { $type: TSKindId.Identifier, text: 'test' } as never,
+					pattern: TSKindId.True as never
+				} as never
+			} as never);
 			expect(node.$type).toBe(TSKindId.CasePattern);
 			expect((node as any).content()?.$type).toBe(TSKindId.SimplePattern);
 		});
@@ -1983,7 +2010,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					} as never,
 					identifier: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
-				key: ir.listPatternCasePatterns({
+				key: ir.caseTuplePatternElements({
 					$type: TSKindId.CasePattern,
 					content: {
 						$type: TSKindId.KeywordPattern,
@@ -2231,6 +2258,30 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.WildcardPattern);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
+		it('caseParenthesizedPattern builds the parent', () => {
+			const node = ir.keyValuePattern.caseParenthesizedPattern({
+				value: {
+					$type: TSKindId.CaseAsPattern,
+					casePattern: {
+						$type: TSKindId.KeywordPattern,
+						member: { $type: TSKindId.Identifier, text: 'test' } as never,
+						pattern: TSKindId.True as never
+					} as never,
+					identifier: { $type: TSKindId.Identifier, text: 'test' } as never
+				} as never,
+				key: {
+					$type: TSKindId.CasePattern,
+					content: {
+						$type: TSKindId.KeywordPattern,
+						member: { $type: TSKindId.Identifier, text: 'test' } as never,
+						pattern: TSKindId.True as never
+					} as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.KeyValuePattern);
+			expect((node as any).key()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 	});
 
 	describe('keyword_pattern', () => {
@@ -2290,7 +2341,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('caseTuplePattern builds the parent', () => {
 			const node = ir.keywordPattern.caseTuplePattern({
 				member: { $type: TSKindId.Identifier, text: 'test' } as never,
-				pattern: ir.listPatternCasePatterns({
+				pattern: ir.caseTuplePatternElements({
 					$type: TSKindId.CasePattern,
 					content: {
 						$type: TSKindId.KeywordPattern,
@@ -2422,6 +2473,22 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$type).toBe(TSKindId.KeywordPattern);
 			const seated = (node as any).pattern();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.WildcardPattern);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('caseParenthesizedPattern builds the parent', () => {
+			const node = ir.keywordPattern.caseParenthesizedPattern({
+				member: { $type: TSKindId.Identifier, text: 'test' } as never,
+				pattern: {
+					$type: TSKindId.CasePattern,
+					content: {
+						$type: TSKindId.KeywordPattern,
+						member: { $type: TSKindId.Identifier, text: 'test' } as never,
+						pattern: TSKindId.True as never
+					} as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.KeywordPattern);
+			expect((node as any).pattern()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -3885,27 +3952,37 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('case_tuple_pattern', () => {
+	describe('case_tuple_pattern_elements', () => {
 		it('factory produces correct type', () => {
-			const node = ir.caseTuplePattern();
-			expect(node.$type).toBe(TSKindId.CaseTuplePattern);
+			const node = ir.caseTuplePatternElements(
+				...[
+					{
+						$type: TSKindId.CasePattern,
+						content: {
+							$type: TSKindId.KeywordPattern,
+							member: { $type: TSKindId.Identifier, text: 'test' } as never,
+							pattern: TSKindId.True as never
+						} as never
+					} as never
+				]
+			);
+			expect(node.$type).toBe(TSKindId.CaseTuplePatternElements);
 			expectBuiltNode(node);
 		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.caseTuplePattern();
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('case_list_pattern', () => {
-		it('factory produces correct type', () => {
-			const node = ir.caseListPattern();
-			expect(node.$type).toBe(TSKindId.CaseListPattern);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.caseListPattern();
-			expect(() => node.$render!()).not.toThrow();
+		it('render produces non-empty string', () => {
+			const node = ir.caseTuplePatternElements(
+				...[
+					{
+						$type: TSKindId.CasePattern,
+						content: {
+							$type: TSKindId.KeywordPattern,
+							member: { $type: TSKindId.Identifier, text: 'test' } as never,
+							pattern: TSKindId.True as never
+						} as never
+					} as never
+				]
+			);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -4426,6 +4503,59 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('case_list_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.caseListPattern();
+			expect(node.$type).toBe(TSKindId.CaseListPattern);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.caseListPattern();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('case_tuple_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.caseTuplePattern();
+			expect(node.$type).toBe(TSKindId.CaseTuplePattern);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.caseTuplePattern();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('case_parenthesized_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.caseParenthesizedPattern({
+				$type: TSKindId.CasePattern,
+				content: {
+					$type: TSKindId.KeywordPattern,
+					member: { $type: TSKindId.Identifier, text: 'test' } as never,
+					pattern: TSKindId.True as never
+				} as never
+			} as never);
+			expect(node.$type).toBe(TSKindId.CaseParenthesizedPattern);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.caseParenthesizedPattern({
+				$type: TSKindId.CasePattern,
+				content: {
+					$type: TSKindId.KeywordPattern,
+					member: { $type: TSKindId.Identifier, text: 'test' } as never,
+					pattern: TSKindId.True as never
+				} as never
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+			expect(rendered).toContain('True');
+		});
+	});
+
 	describe('type_param_type_var', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeParamTypeVar({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
@@ -4461,6 +4591,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.typeParamParamSpec({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('parenthesized_pattern', () => {
+		it('factory produces correct type', () => {
+			const node = ir.parenthesizedPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ParenthesizedPattern);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.parenthesizedPattern({ $type: TSKindId.Identifier, text: 'test' } as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');

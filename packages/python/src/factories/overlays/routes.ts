@@ -197,6 +197,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly listSplat: Builders['buildSpreadPattern'];
 		readonly tuple: Builders['buildTuplePattern'];
 		readonly list: Builders['buildListPattern'];
+		readonly parenthesized: Builders['buildParenthesizedPattern'];
 	};
 	readonly assignment: {
 		readonly eq: Builders['buildAssignmentEq'];
@@ -502,6 +503,20 @@ export interface Routes<Builders extends AnyBuilders> {
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
+	readonly keywordPattern$caseParenthesizedPattern: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildCaseParenthesizedPattern']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildCaseParenthesizedPattern']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeywordPattern']>
+	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$hex$long: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
 			pattern: ArgsOf<Builders['buildIntegerHexLong']>;
@@ -695,6 +710,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly complexPattern: Overlay.Routes<Builders>['keywordPattern$complexPattern'];
 		readonly dottedName: Overlay.Routes<Builders>['keywordPattern$dottedName'];
 		readonly wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'];
+		readonly caseParenthesizedPattern: Overlay.Routes<Builders>['keywordPattern$caseParenthesizedPattern'];
 	};
 	readonly simplePattern$classPattern: Seat<
 		ArgsOf<Builders['buildClassPattern']>,
@@ -777,6 +793,10 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly simplePattern$wildcardPattern: (
 		options?: OptionsArg<Builders['buildSimplePattern']>
 	) => ReturnType<Builders['buildSimplePattern']>;
+	readonly simplePattern$caseParenthesizedPattern: Seat<
+		ArgsOf<Builders['buildCaseParenthesizedPattern']>,
+		ReturnType<typeof F.buildSimplePattern>
+	>;
 	readonly simplePattern$hex$long: Seat<
 		ArgsOf<Builders['buildIntegerHexLong']>,
 		ReturnType<typeof F.buildSimplePattern>
@@ -860,6 +880,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly complexPattern: Overlay.Routes<Builders>['simplePattern$complexPattern'];
 		readonly dottedName: Overlay.Routes<Builders>['simplePattern$dottedName'];
 		readonly wildcardPattern: Overlay.Routes<Builders>['simplePattern$wildcardPattern'];
+		readonly caseParenthesizedPattern: Overlay.Routes<Builders>['simplePattern$caseParenthesizedPattern'];
 	};
 	readonly casePattern$caseAsPattern: Seat<
 		ArgsOf<Builders['buildCaseAsPattern']>,
@@ -985,6 +1006,10 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly casePattern$keywordPattern$wildcardPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['keywordPattern$wildcardPattern']>,
+		ReturnType<typeof F.buildCasePattern>
+	>;
+	readonly casePattern$keywordPattern$caseParenthesizedPattern: Seat<
+		ArgsOf<Overlay.Routes<Builders>['keywordPattern$caseParenthesizedPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$hex$long: Seat<
@@ -1145,6 +1170,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$wildcardPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
+	readonly casePattern$simplePattern$caseParenthesizedPattern: Seat<
+		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseParenthesizedPattern']>,
+		ReturnType<typeof F.buildCasePattern>
+	>;
 	readonly casePattern$simplePattern$hex$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$hex$long']>,
 		ReturnType<typeof F.buildCasePattern>
@@ -1230,6 +1259,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly complexPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$complexPattern'];
 			readonly dottedName: Overlay.Routes<Builders>['casePattern$keywordPattern$dottedName'];
 			readonly wildcardPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$wildcardPattern'];
+			readonly caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseParenthesizedPattern'];
 		};
 		readonly simplePattern: Overlay.Routes<Builders>['casePattern$simplePattern'] & {
 			readonly classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'];
@@ -1270,6 +1300,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly complexPattern: Overlay.Routes<Builders>['casePattern$simplePattern$complexPattern'];
 			readonly dottedName: Overlay.Routes<Builders>['casePattern$simplePattern$dottedName'];
 			readonly wildcardPattern: Overlay.Routes<Builders>['casePattern$simplePattern$wildcardPattern'];
+			readonly caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseParenthesizedPattern'];
 		};
 	};
 	readonly keyValuePattern$classPattern: <
@@ -1524,6 +1555,20 @@ export interface Routes<Builders extends AnyBuilders> {
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
 		options?: OptionsArg<Builders['buildKeyValuePattern']>
 	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$caseParenthesizedPattern: <
+		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+			key: ArgsOf<Builders['buildCaseParenthesizedPattern']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
+					key: ArgsOf<Builders['buildCaseParenthesizedPattern']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildKeyValuePattern']>
+	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern$hex$long: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
 			key: ArgsOf<Builders['buildIntegerHexLong']>;
@@ -1713,6 +1758,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly complexPattern: Overlay.Routes<Builders>['keyValuePattern$complexPattern'];
 		readonly dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'];
 		readonly wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'];
+		readonly caseParenthesizedPattern: Overlay.Routes<Builders>['keyValuePattern$caseParenthesizedPattern'];
 	};
 	readonly integer: typeof F.buildIntegerDecimalPlain & {
 		readonly hex: Overlay.Routes<Builders>['integerHex'];
@@ -3880,6 +3926,15 @@ export const keywordPattern$wildcardPattern =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'>, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...config, pattern: value } as never, options as never);
+export const keywordPattern$caseParenthesizedPattern =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
+	};
 export const keywordPattern$hex$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -4035,6 +4090,10 @@ export const simplePattern$wildcardPattern =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+export const simplePattern$caseParenthesizedPattern =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const simplePattern$hex$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4180,6 +4239,10 @@ export const casePattern$keywordPattern$wildcardPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const casePattern$keywordPattern$caseParenthesizedPattern =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const casePattern$keywordPattern$hex$long =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4309,6 +4372,10 @@ export const casePattern$simplePattern$dottedName =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const casePattern$simplePattern$wildcardPattern =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const casePattern$simplePattern$caseParenthesizedPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -4533,6 +4600,12 @@ export const keyValuePattern$wildcardPattern =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'>, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...config, key: value } as never, options as never);
+export const keyValuePattern$caseParenthesizedPattern =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
+	};
 export const keyValuePattern$hex$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {

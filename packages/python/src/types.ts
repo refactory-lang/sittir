@@ -317,7 +317,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[366, '_simple_statements'],
+	[371, '_simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -372,7 +372,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[365, '_simple_pattern'],
+	[370, '_simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -467,84 +467,88 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[281, 'case_pattern_list'],
 	[282, 'tuple_elements'],
 	[283, 'except_clause_exception_as'],
-	[284, 'case_tuple_pattern'],
-	[285, 'case_list_pattern'],
-	[286, 'print_arguments'],
-	[287, 'print_chevron_arguments'],
-	[288, 'print_statement_chevron'],
-	[289, 'print_statement_plain'],
-	[290, 'wildcard_pattern'],
-	[291, 'class_pattern_arguments'],
-	[292, 'comprehension_clauses'],
-	[293, 'integer_hex'],
-	[294, 'integer_octal'],
-	[295, 'integer_binary'],
-	[296, 'integer_legacy_octal'],
-	[297, 'integer_decimal'],
-	[298, 'simple_pattern_negative'],
-	[299, 'except_clause_exception_list'],
-	[300, 'except_clause_exception'],
-	[301, 'parenthesized_import_list'],
-	[302, 'splat_pattern_list'],
-	[303, 'splat_pattern_dictionary'],
-	[304, 'assignment_eq'],
-	[305, 'assignment_type'],
-	[306, 'assignment_typed'],
-	[307, 'expression_statement_tuple'],
-	[308, 'with_clause_bare'],
-	[309, 'with_clause_paren'],
-	[310, 'suite_inline'],
-	[311, 'suite_block'],
-	[312, 'suite_empty'],
-	[313, 'comparison_operator_comparator'],
-	[314, 'yield_from_clause'],
-	[315, 'type_param_type_var'],
-	[316, 'type_param_type_var_tuple'],
-	[317, 'type_param_param_spec'],
-	[319, 'constructor_declaration'],
-	[321, 'block_class_declaration'],
-	[322, 'suite_block_class_declaration'],
-	[323, 'decorated_definition_class_declaration'],
-	[324, 'module_repeat1'],
-	[325, 'import_prefix_repeat1'],
-	[326, '_import_list_repeat1'],
-	[327, '_match_block_repeat1'],
-	[328, 'try_statement_repeat1'],
-	[329, 'global_statement_repeat1'],
-	[330, 'decorated_definition_repeat1'],
-	[331, 'expression_list_repeat1'],
-	[332, 'union_pattern_repeat1'],
-	[333, '_parameters_repeat1'],
-	[334, '_patterns_repeat1'],
-	[335, 'comparison_operator_repeat1'],
-	[336, 'pattern_list_repeat1'],
-	[337, 'union_type_repeat1'],
-	[338, '_collection_elements_repeat1'],
-	[339, 'for_in_clause_repeat1'],
-	[340, 'concatenated_string_repeat1'],
-	[341, 'string_repeat1'],
-	[342, 'string_content_repeat1'],
-	[343, 'format_specifier_repeat1'],
-	[344, 'simple_statements_elements_repeat1'],
-	[345, 'with_clause_with_items_repeat1'],
-	[346, 'types_repeat1'],
-	[347, 'argument_list_elements_repeat1'],
-	[348, 'list_pattern_case_patterns_repeat1'],
-	[349, 'dict_pattern_elements_repeat1'],
-	[350, 'subscripts_repeat1'],
-	[351, 'dictionary_elements_repeat1'],
-	[352, 'type_params_items_repeat1'],
-	[353, '_tuple_pattern_elements_repeat1'],
-	[354, 'case_pattern_list_repeat1'],
-	[355, '_tuple_elements_repeat1'],
-	[356, '_print_arguments_repeat1'],
-	[357, 'class_pattern_arguments_repeat1'],
-	[358, 'comprehension_clauses_repeat1'],
-	[359, 'except_clause_exception_list_repeat1'],
-	[361, 'as_pattern_target'],
-	[362, 'format_expression'],
-	[363, 'method_declaration'],
-	[364, 'names'],
+	[284, 'case_tuple_pattern_elements'],
+	[285, 'print_arguments'],
+	[286, 'print_chevron_arguments'],
+	[287, 'print_statement_chevron'],
+	[288, 'print_statement_plain'],
+	[289, 'wildcard_pattern'],
+	[290, 'class_pattern_arguments'],
+	[291, 'comprehension_clauses'],
+	[292, 'integer_hex'],
+	[293, 'integer_octal'],
+	[294, 'integer_binary'],
+	[295, 'integer_legacy_octal'],
+	[296, 'integer_decimal'],
+	[297, 'simple_pattern_negative'],
+	[298, 'except_clause_exception_list'],
+	[299, 'except_clause_exception'],
+	[300, 'parenthesized_import_list'],
+	[301, 'splat_pattern_list'],
+	[302, 'splat_pattern_dictionary'],
+	[303, 'assignment_eq'],
+	[304, 'assignment_type'],
+	[305, 'assignment_typed'],
+	[306, 'expression_statement_tuple'],
+	[307, 'with_clause_bare'],
+	[308, 'with_clause_paren'],
+	[309, 'suite_inline'],
+	[310, 'suite_block'],
+	[311, 'suite_empty'],
+	[312, 'comparison_operator_comparator'],
+	[313, 'yield_from_clause'],
+	[315, 'case_list_pattern'],
+	[316, 'case_tuple_pattern'],
+	[317, 'case_parenthesized_pattern'],
+	[318, 'type_param_type_var'],
+	[319, 'type_param_type_var_tuple'],
+	[320, 'type_param_param_spec'],
+	[322, 'parenthesized_pattern'],
+	[323, 'constructor_declaration'],
+	[325, 'block_class_declaration'],
+	[326, 'suite_block_class_declaration'],
+	[327, 'decorated_definition_class_declaration'],
+	[328, 'module_repeat1'],
+	[329, 'import_prefix_repeat1'],
+	[330, '_import_list_repeat1'],
+	[331, '_match_block_repeat1'],
+	[332, 'try_statement_repeat1'],
+	[333, 'global_statement_repeat1'],
+	[334, 'decorated_definition_repeat1'],
+	[335, 'expression_list_repeat1'],
+	[336, 'union_pattern_repeat1'],
+	[337, '_parameters_repeat1'],
+	[338, '_patterns_repeat1'],
+	[339, 'comparison_operator_repeat1'],
+	[340, 'pattern_list_repeat1'],
+	[341, 'union_type_repeat1'],
+	[342, '_collection_elements_repeat1'],
+	[343, 'for_in_clause_repeat1'],
+	[344, 'concatenated_string_repeat1'],
+	[345, 'string_repeat1'],
+	[346, 'string_content_repeat1'],
+	[347, 'format_specifier_repeat1'],
+	[348, 'simple_statements_elements_repeat1'],
+	[349, 'with_clause_with_items_repeat1'],
+	[350, 'types_repeat1'],
+	[351, 'argument_list_elements_repeat1'],
+	[352, 'list_pattern_case_patterns_repeat1'],
+	[353, 'dict_pattern_elements_repeat1'],
+	[354, 'subscripts_repeat1'],
+	[355, 'dictionary_elements_repeat1'],
+	[356, 'type_params_items_repeat1'],
+	[357, '_tuple_pattern_elements_repeat1'],
+	[358, 'case_pattern_list_repeat1'],
+	[359, '_tuple_elements_repeat1'],
+	[360, 'case_tuple_pattern_elements_repeat1'],
+	[361, '_print_arguments_repeat1'],
+	[362, 'class_pattern_arguments_repeat1'],
+	[363, 'comprehension_clauses_repeat1'],
+	[364, 'except_clause_exception_list_repeat1'],
+	[366, 'as_pattern_target'],
+	[367, 'format_expression'],
+	[368, 'method_declaration'],
+	[369, 'names'],
 	[65535, 'ERROR']
 ]);
 
@@ -687,7 +691,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[366, 'simple_statements'],
+	[371, 'simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -742,7 +746,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[365, 'simple_pattern'],
+	[370, 'simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -837,84 +841,88 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[281, 'bare_tuple_pattern'],
 	[282, 'tuple_elements'],
 	[283, 'except_clause_exception_as'],
-	[284, 'case_tuple_pattern'],
-	[285, 'case_list_pattern'],
-	[286, 'print_arguments'],
-	[287, 'print_chevron_arguments'],
-	[288, 'print_statement_chevron'],
-	[289, 'print_statement_plain'],
-	[290, 'wildcard_pattern'],
-	[291, 'class_pattern_arguments'],
-	[292, 'comprehension_clauses'],
-	[293, 'integer_hex'],
-	[294, 'integer_octal'],
-	[295, 'integer_binary'],
-	[296, 'integer_legacy_octal'],
-	[297, 'integer_decimal'],
-	[298, 'simple_pattern_negative'],
-	[299, 'except_clause_exception_list'],
-	[300, 'except_clause_exception'],
-	[301, 'parenthesized_import_list'],
-	[302, 'spread_pattern'],
-	[303, 'map_spread_pattern'],
-	[304, 'assignment_eq'],
-	[305, 'assignment_type'],
-	[306, 'assignment_typed'],
-	[307, 'expression_statement_tuple'],
-	[308, 'with_clause_bare'],
-	[309, 'with_clause_paren'],
-	[310, 'suite_inline'],
-	[311, 'suite_block'],
-	[312, 'suite_empty'],
-	[313, 'comparison_operator_comparator'],
-	[314, 'yield_from_clause'],
-	[315, 'type_param_type_var'],
-	[316, 'type_param_type_var_tuple'],
-	[317, 'type_param_param_spec'],
-	[319, 'constructor_declaration'],
-	[321, 'block_class_declaration'],
-	[322, 'suite_block_class_declaration'],
-	[323, 'decorated_definition_class_declaration'],
-	[324, 'module_repeat1'],
-	[325, 'import_prefix_repeat1'],
-	[326, '_import_list_repeat1'],
-	[327, '_match_block_repeat1'],
-	[328, 'try_statement_repeat1'],
-	[329, 'global_statement_repeat1'],
-	[330, 'decorated_definition_repeat1'],
-	[331, 'expression_list_repeat1'],
-	[332, 'union_pattern_repeat1'],
-	[333, '_parameters_repeat1'],
-	[334, '_patterns_repeat1'],
-	[335, 'comparison_operator_repeat1'],
-	[336, 'pattern_list_repeat1'],
-	[337, 'union_type_repeat1'],
-	[338, '_collection_elements_repeat1'],
-	[339, 'for_in_clause_repeat1'],
-	[340, 'concatenated_string_repeat1'],
-	[341, 'string_repeat1'],
-	[342, 'string_content_repeat1'],
-	[343, 'format_specifier_repeat1'],
-	[344, 'simple_statements_elements_repeat1'],
-	[345, 'with_clause_with_items_repeat1'],
-	[346, 'types_repeat1'],
-	[347, 'argument_list_elements_repeat1'],
-	[348, 'list_pattern_case_patterns_repeat1'],
-	[349, 'dict_pattern_elements_repeat1'],
-	[350, 'subscripts_repeat1'],
-	[351, 'dictionary_elements_repeat1'],
-	[352, 'type_params_items_repeat1'],
-	[353, '_tuple_pattern_elements_repeat1'],
-	[354, 'case_pattern_list_repeat1'],
-	[355, '_tuple_elements_repeat1'],
-	[356, '_print_arguments_repeat1'],
-	[357, 'class_pattern_arguments_repeat1'],
-	[358, 'comprehension_clauses_repeat1'],
-	[359, 'except_clause_exception_list_repeat1'],
-	[361, 'as_pattern_target'],
-	[362, 'format_expression'],
-	[363, 'method_declaration'],
-	[364, 'names'],
+	[284, 'case_tuple_pattern_elements'],
+	[285, 'print_arguments'],
+	[286, 'print_chevron_arguments'],
+	[287, 'print_statement_chevron'],
+	[288, 'print_statement_plain'],
+	[289, 'wildcard_pattern'],
+	[290, 'class_pattern_arguments'],
+	[291, 'comprehension_clauses'],
+	[292, 'integer_hex'],
+	[293, 'integer_octal'],
+	[294, 'integer_binary'],
+	[295, 'integer_legacy_octal'],
+	[296, 'integer_decimal'],
+	[297, 'simple_pattern_negative'],
+	[298, 'except_clause_exception_list'],
+	[299, 'except_clause_exception'],
+	[300, 'parenthesized_import_list'],
+	[301, 'spread_pattern'],
+	[302, 'map_spread_pattern'],
+	[303, 'assignment_eq'],
+	[304, 'assignment_type'],
+	[305, 'assignment_typed'],
+	[306, 'expression_statement_tuple'],
+	[307, 'with_clause_bare'],
+	[308, 'with_clause_paren'],
+	[309, 'suite_inline'],
+	[310, 'suite_block'],
+	[311, 'suite_empty'],
+	[312, 'comparison_operator_comparator'],
+	[313, 'yield_from_clause'],
+	[315, 'case_list_pattern'],
+	[316, 'case_tuple_pattern'],
+	[317, 'case_parenthesized_pattern'],
+	[318, 'type_param_type_var'],
+	[319, 'type_param_type_var_tuple'],
+	[320, 'type_param_param_spec'],
+	[322, 'parenthesized_pattern'],
+	[323, 'constructor_declaration'],
+	[325, 'block_class_declaration'],
+	[326, 'suite_block_class_declaration'],
+	[327, 'decorated_definition_class_declaration'],
+	[328, 'module_repeat1'],
+	[329, 'import_prefix_repeat1'],
+	[330, '_import_list_repeat1'],
+	[331, '_match_block_repeat1'],
+	[332, 'try_statement_repeat1'],
+	[333, 'global_statement_repeat1'],
+	[334, 'decorated_definition_repeat1'],
+	[335, 'expression_list_repeat1'],
+	[336, 'union_pattern_repeat1'],
+	[337, '_parameters_repeat1'],
+	[338, '_patterns_repeat1'],
+	[339, 'comparison_operator_repeat1'],
+	[340, 'pattern_list_repeat1'],
+	[341, 'union_type_repeat1'],
+	[342, '_collection_elements_repeat1'],
+	[343, 'for_in_clause_repeat1'],
+	[344, 'concatenated_string_repeat1'],
+	[345, 'string_repeat1'],
+	[346, 'string_content_repeat1'],
+	[347, 'format_specifier_repeat1'],
+	[348, 'simple_statements_elements_repeat1'],
+	[349, 'with_clause_with_items_repeat1'],
+	[350, 'types_repeat1'],
+	[351, 'argument_list_elements_repeat1'],
+	[352, 'list_pattern_case_patterns_repeat1'],
+	[353, 'dict_pattern_elements_repeat1'],
+	[354, 'subscripts_repeat1'],
+	[355, 'dictionary_elements_repeat1'],
+	[356, 'type_params_items_repeat1'],
+	[357, '_tuple_pattern_elements_repeat1'],
+	[358, 'case_pattern_list_repeat1'],
+	[359, '_tuple_elements_repeat1'],
+	[360, 'case_tuple_pattern_elements_repeat1'],
+	[361, '_print_arguments_repeat1'],
+	[362, 'class_pattern_arguments_repeat1'],
+	[363, 'comprehension_clauses_repeat1'],
+	[364, 'except_clause_exception_list_repeat1'],
+	[366, 'as_pattern_target'],
+	[367, 'format_expression'],
+	[368, 'method_declaration'],
+	[369, 'names'],
 	[65535, 'ERROR']
 ]);
 
@@ -1491,10 +1499,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TupleElements;
 		case 'except_clause_exception_as':
 			return TSKindId.ExceptClauseExceptionAs;
-		case 'case_tuple_pattern':
-			return TSKindId.CaseTuplePattern;
-		case 'case_list_pattern':
-			return TSKindId.CaseListPattern;
+		case 'case_tuple_pattern_elements':
+			return TSKindId.CaseTuplePatternElements;
 		case 'print_arguments':
 			return TSKindId.PrintArguments;
 		case 'print_chevron_arguments':
@@ -1553,12 +1559,20 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ComparisonOperatorComparator;
 		case 'yield_from_clause':
 			return TSKindId.YieldFromClause;
+		case 'case_list_pattern':
+			return TSKindId.CaseListPattern;
+		case 'case_tuple_pattern':
+			return TSKindId.CaseTuplePattern;
+		case 'case_parenthesized_pattern':
+			return TSKindId.CaseParenthesizedPattern;
 		case 'type_param_type_var':
 			return TSKindId.TypeParamTypeVar;
 		case 'type_param_type_var_tuple':
 			return TSKindId.TypeParamTypeVarTuple;
 		case 'type_param_param_spec':
 			return TSKindId.TypeParamParamSpec;
+		case 'parenthesized_pattern':
+			return TSKindId.ParenthesizedPattern;
 		case 'constructor_declaration':
 			return TSKindId.ConstructorDeclaration;
 		case 'block_class_declaration':
@@ -1631,6 +1645,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CasePatternListRepeat1;
 		case '_tuple_elements_repeat1':
 			return TSKindId._TupleElementsRepeat1;
+		case 'case_tuple_pattern_elements_repeat1':
+			return TSKindId.CaseTuplePatternElementsRepeat1;
 		case '_print_arguments_repeat1':
 			return TSKindId._PrintArgumentsRepeat1;
 		case 'class_pattern_arguments_repeat1':
@@ -1932,7 +1948,8 @@ export enum PatternKind {
 	Attribute = 'attribute',
 	SpreadPattern = 'spread_pattern',
 	TuplePattern = 'tuple_pattern',
-	ListPattern = 'list_pattern'
+	ListPattern = 'list_pattern',
+	ParenthesizedPattern = 'parenthesized_pattern'
 }
 
 export enum ExpressionWithinForInClauseKind {
@@ -3312,7 +3329,8 @@ export interface SimplePattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
@@ -3333,7 +3351,8 @@ export interface SimplePattern {
 			| Float
 			| SimplePatternNegative
 			| ComplexPattern
-			| DottedName;
+			| DottedName
+			| CaseParenthesizedPattern;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<
@@ -3354,6 +3373,7 @@ export interface SimplePattern {
 				| T.ComplexPattern
 				| T.DottedName
 				| TSKindId.WildcardPattern
+				| T.CaseParenthesizedPattern
 			>
 		>;
 	};
@@ -3373,7 +3393,8 @@ export interface SimplePattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 }
 
 export interface CaseAsPattern {
@@ -3423,6 +3444,7 @@ export interface UnionPattern {
 		| ComplexPattern
 		| DottedName
 		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern
 	>;
 	readonly __slotNames__?: {
 		readonly _patterns: 'patterns';
@@ -3445,6 +3467,7 @@ export interface UnionPattern {
 			| SimplePatternNegative
 			| ComplexPattern
 			| DottedName
+			| CaseParenthesizedPattern
 		>;
 	};
 	readonly __slotHints__?: {
@@ -3467,6 +3490,7 @@ export interface UnionPattern {
 						| T.ComplexPattern
 						| T.DottedName
 						| TSKindId.WildcardPattern
+						| T.CaseParenthesizedPattern
 				  )
 				| Admit<T.SimplePattern>
 			>,
@@ -3491,6 +3515,7 @@ export interface UnionPattern {
 		| ComplexPattern
 		| DottedName
 		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern
 	>;
 }
 
@@ -3545,7 +3570,8 @@ export interface KeyValuePattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 	readonly _value: CasePattern;
 	readonly __slotNames__?: {
 		readonly _key: 'key';
@@ -3568,7 +3594,8 @@ export interface KeyValuePattern {
 			| Float
 			| SimplePatternNegative
 			| ComplexPattern
-			| DottedName;
+			| DottedName
+			| CaseParenthesizedPattern;
 		readonly value: CaseAsPattern | KeywordPattern | SimplePattern;
 	};
 	readonly __wrapperHints__?: {
@@ -3597,7 +3624,8 @@ export interface KeyValuePattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 	readonly value: () => CaseAsPattern | KeywordPattern | SimplePattern;
 }
 
@@ -3620,7 +3648,8 @@ export interface KeywordPattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 	readonly __slotNames__?: {
 		readonly _member: 'member';
 		readonly _pattern: 'pattern';
@@ -3642,7 +3671,8 @@ export interface KeywordPattern {
 			| Float
 			| SimplePatternNegative
 			| ComplexPattern
-			| DottedName;
+			| DottedName
+			| CaseParenthesizedPattern;
 	};
 	readonly __refusedWords__?: {
 		readonly member: _W0;
@@ -3668,7 +3698,8 @@ export interface KeywordPattern {
 		| SimplePatternNegative
 		| ComplexPattern
 		| DottedName
-		| TSKindId.WildcardPattern;
+		| TSKindId.WildcardPattern
+		| CaseParenthesizedPattern;
 }
 
 export interface ClassPattern {
@@ -5492,70 +5523,24 @@ export interface ExceptClauseExceptionAs {
 	readonly alias: () => Expression | undefined;
 }
 
-export interface CaseTuplePattern {
-	readonly $type: TSKindId.CaseTuplePattern;
-	readonly _elements?: ListPatternCasePatterns;
+export interface CaseTuplePatternElements {
+	readonly $type: TSKindId.CaseTuplePatternElements;
+	readonly _item: NonEmptyArray<CasePattern | SplatPatternList>;
+	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
-		readonly _elements: 'elements';
-	};
-	readonly __inputHints__?: {
-		readonly elements?: readonly (CasePattern | SplatPatternList)[] | undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly elements: ListPatternCasePatterns;
-	};
-	readonly __looseHints__?: {
-		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | ListPatternCasePatterns;
+		readonly _item: 'items';
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ListPatternCasePatterns>, readonly unknown[]> | ReturnType<T.CaseTuplePattern['elements']>,
-			true
-		>;
+		readonly items: SlotHint<NonEmptyArray<T.CasePattern | T.SplatPatternList>, false, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.CasePattern | T.SplatPatternList,
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
 		>;
-		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.ListPatternCasePatterns.BuildArgs>;
-		};
 	};
-	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList> | undefined;
-}
-
-export interface CaseListPattern {
-	readonly $type: TSKindId.CaseListPattern;
-	readonly _elements?: ListPatternCasePatterns;
-	readonly __slotNames__?: {
-		readonly _elements: 'elements';
-	};
-	readonly __inputHints__?: {
-		readonly elements?: readonly (CasePattern | SplatPatternList)[] | undefined;
-	};
-	readonly __wrapperHints__?: {
-		readonly elements: ListPatternCasePatterns;
-	};
-	readonly __looseHints__?: {
-		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | ListPatternCasePatterns;
-	};
-	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ListPatternCasePatterns>, readonly unknown[]> | ReturnType<T.CaseListPattern['elements']>,
-			true
-		>;
-		readonly $listView: ListViewHint<
-			T.CasePattern | T.SplatPatternList,
-			{
-				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-			}
-		>;
-		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.ListPatternCasePatterns.BuildArgs>;
-		};
-	};
-	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList> | undefined;
+	readonly items: () => NonEmptyArray<CasePattern | SplatPatternList>;
 }
 
 export interface PrintArguments {
@@ -6439,6 +6424,93 @@ export interface YieldFromClause {
 	readonly expression: () => Expression;
 }
 
+export interface CaseListPattern {
+	readonly $type: TSKindId.CaseListPattern;
+	readonly _elements?: ListPatternCasePatterns;
+	readonly __slotNames__?: {
+		readonly _elements: 'elements';
+	};
+	readonly __inputHints__?: {
+		readonly elements?: readonly (CasePattern | SplatPatternList)[] | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly elements: ListPatternCasePatterns;
+	};
+	readonly __looseHints__?: {
+		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | ListPatternCasePatterns;
+	};
+	readonly __slotHints__?: {
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.ListPatternCasePatterns>, readonly unknown[]> | ReturnType<T.CaseListPattern['elements']>,
+			true
+		>;
+		readonly $listView: ListViewHint<
+			T.CasePattern | T.SplatPatternList,
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
+		>;
+		readonly $listSlots: {
+			readonly elements: ListSlotHint<T.ListPatternCasePatterns.BuildArgs>;
+		};
+	};
+	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList> | undefined;
+}
+
+export interface CaseTuplePattern {
+	readonly $type: TSKindId.CaseTuplePattern;
+	readonly _elements?: CaseTuplePatternElements;
+	readonly __slotNames__?: {
+		readonly _elements: 'elements';
+	};
+	readonly __inputHints__?: {
+		readonly elements?: readonly (CasePattern | SplatPatternList)[] | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly elements: CaseTuplePatternElements;
+	};
+	readonly __looseHints__?: {
+		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | CaseTuplePatternElements;
+	};
+	readonly __slotHints__?: {
+		readonly elements: SlotHint<
+			Exclude<NonNullable<T.CaseTuplePatternElements>, readonly unknown[]> | ReturnType<T.CaseTuplePattern['elements']>,
+			true
+		>;
+		readonly $listView: ListViewHint<
+			T.CasePattern | T.SplatPatternList,
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
+		>;
+		readonly $listSlots: {
+			readonly elements: ListSlotHint<T.CaseTuplePatternElements.BuildArgs>;
+		};
+	};
+	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList> | undefined;
+}
+
+export interface CaseParenthesizedPattern {
+	readonly $type: TSKindId.CaseParenthesizedPattern;
+	readonly _pattern: CasePattern;
+	readonly __slotNames__?: {
+		readonly _pattern: 'pattern';
+	};
+	readonly __inputHints__?: {
+		readonly pattern: CaseAsPattern | KeywordPattern | SimplePattern;
+	};
+	readonly __wrapperHints__?: {
+		readonly pattern: CasePattern;
+	};
+	readonly __looseHints__?: {
+		readonly pattern: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+	};
+	readonly __slotHints__?: {
+		readonly pattern: SlotHint<NonNullable<T.CasePattern>>;
+	};
+	readonly pattern: () => CaseAsPattern | KeywordPattern | SimplePattern;
+}
+
 export interface TypeParamTypeVar {
 	readonly $type: TSKindId.TypeParamTypeVar;
 	readonly _name: Identifier;
@@ -6498,6 +6570,21 @@ export interface TypeParamParamSpec {
 		readonly name: SlotHint<T.Identifier>;
 	};
 	readonly name: () => Identifier;
+}
+
+export interface ParenthesizedPattern {
+	readonly $type: TSKindId.ParenthesizedPattern;
+	readonly _pattern: Exclude<Pattern, ListSplatPattern>;
+	readonly __slotNames__?: {
+		readonly _pattern: 'pattern';
+	};
+	readonly __refusedWords__?: {
+		readonly pattern: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly pattern: SlotHint<Exclude<T.Pattern, T.ListSplatPattern>>;
+	};
+	readonly pattern: () => Exclude<Pattern, ListSplatPattern>;
 }
 
 export interface StringStart {
@@ -7166,7 +7253,14 @@ export type Parameter =
 	| PositionalSeparator
 	| MapSpreadPattern;
 
-export type Pattern = Identifier | Subscript | Attribute | ListSplatPattern | TuplePattern | ListPattern;
+export type Pattern =
+	| Identifier
+	| Subscript
+	| Attribute
+	| ListSplatPattern
+	| TuplePattern
+	| ListPattern
+	| ParenthesizedPattern;
 
 export type Expression =
 	| ComparisonOperator
@@ -7482,8 +7576,7 @@ export interface OptionsHintMap {
 	tuplePatternElements: TuplePatternElements.Hints;
 	tupleElements: TupleElements.Hints;
 	exceptClauseExceptionAs: ExceptClauseExceptionAs.Hints;
-	caseTuplePattern: CaseTuplePattern.Hints;
-	caseListPattern: CaseListPattern.Hints;
+	caseTuplePatternElements: CaseTuplePatternElements.Hints;
 	printArguments: PrintArguments.Hints;
 	printChevronArguments: PrintChevronArguments.Hints;
 	printStatementChevron: PrintStatementChevron.Hints;
@@ -7503,9 +7596,13 @@ export interface OptionsHintMap {
 	suiteBlock: SuiteBlock.Hints;
 	comparisonOperatorComparator: ComparisonOperatorComparator.Hints;
 	yieldFromClause: YieldFromClause.Hints;
+	caseListPattern: CaseListPattern.Hints;
+	caseTuplePattern: CaseTuplePattern.Hints;
+	caseParenthesizedPattern: CaseParenthesizedPattern.Hints;
 	typeParamTypeVar: TypeParamTypeVar.Hints;
 	typeParamTypeVarTuple: TypeParamTypeVarTuple.Hints;
 	typeParamParamSpec: TypeParamParamSpec.Hints;
+	parenthesizedPattern: ParenthesizedPattern.Hints;
 	constructorDeclaration: ConstructorDeclaration.Hints;
 	blockClassDeclaration: BlockClassDeclaration.Hints;
 	suiteBlockClassDeclaration: SuiteBlockClassDeclaration.Hints;
@@ -8065,6 +8162,7 @@ export namespace UnionPattern {
 		readonly __optionsHint__?: {
 			readonly patterns?: {
 				readonly caseListPattern?: { readonly after?: WhitespaceKindId };
+				readonly caseParenthesizedPattern?: { readonly after?: WhitespaceKindId };
 				readonly caseTuplePattern?: { readonly after?: WhitespaceKindId };
 				readonly classPattern?: { readonly after?: WhitespaceKindId };
 				readonly complexPattern?: { readonly after?: WhitespaceKindId };
@@ -8166,6 +8264,7 @@ export namespace Patterns {
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly listPattern?: { readonly after?: WhitespaceKindId };
+				readonly parenthesizedPattern?: { readonly after?: WhitespaceKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -9047,6 +9146,7 @@ export namespace TuplePatternElements {
 				readonly attribute?: { readonly after?: WhitespaceKindId };
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly listPattern?: { readonly after?: WhitespaceKindId };
+				readonly parenthesizedPattern?: { readonly after?: WhitespaceKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -9112,24 +9212,18 @@ export namespace ExceptClauseExceptionAs {
 	}
 }
 
-export namespace CaseTuplePattern {
+export namespace CaseTuplePatternElements {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly lparen?: { readonly after?: WhitespaceKindId };
-			readonly rparen?: { readonly before?: WhitespaceKindId };
-		};
-	}
-}
-
-export namespace CaseListPattern {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly lbrack?: { readonly after?: WhitespaceKindId };
-			readonly rbrack?: { readonly before?: WhitespaceKindId };
+			readonly item?: {
+				readonly caseAsPattern?: { readonly after?: WhitespaceKindId };
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+				readonly keywordPattern?: { readonly after?: WhitespaceKindId };
+				readonly separator?: {
+					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				};
+				readonly spreadPattern?: { readonly after?: WhitespaceKindId };
+			};
 		};
 	}
 }
@@ -9463,6 +9557,39 @@ export namespace YieldFromClause {
 	}
 }
 
+export namespace CaseListPattern {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly lbrack?: { readonly after?: WhitespaceKindId };
+			readonly rbrack?: { readonly before?: WhitespaceKindId };
+		};
+	}
+}
+
+export namespace CaseTuplePattern {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly lparen?: { readonly after?: WhitespaceKindId };
+			readonly rparen?: { readonly before?: WhitespaceKindId };
+		};
+	}
+}
+
+export namespace CaseParenthesizedPattern {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly lparen?: { readonly after?: WhitespaceKindId };
+			readonly rparen?: { readonly before?: WhitespaceKindId };
+		};
+	}
+}
+
 export namespace TypeParamTypeVar {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -9489,6 +9616,17 @@ export namespace TypeParamParamSpec {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly starStar?: { readonly after?: WhitespaceKindId };
+		};
+	}
+}
+
+export namespace ParenthesizedPattern {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly lparen?: { readonly after?: WhitespaceKindId };
+			readonly rparen?: { readonly before?: WhitespaceKindId };
 		};
 	}
 }
@@ -9556,6 +9694,7 @@ export namespace BareTuplePattern {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly keywordPattern?: { readonly after?: WhitespaceKindId };
 				readonly listPattern?: { readonly after?: WhitespaceKindId };
+				readonly parenthesizedPattern?: { readonly after?: WhitespaceKindId };
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
 				};
@@ -11400,34 +11539,19 @@ export interface ExceptClauseExceptionAsNs extends NodeNs<
 	readonly LooseArgs: ExceptClauseExceptionAs.LooseArgs;
 }
 
-export interface CaseTuplePatternNs extends NodeNs<
-	CaseTuplePattern,
+export interface CaseTuplePatternElementsNs extends NodeNs<
+	CaseTuplePatternElements,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	CaseTuplePattern.Bound,
-	'elements',
-	TSKindId.CaseTuplePattern,
-	CaseTuplePattern.Parsed,
-	EmptyCaseTuplePattern
+	CaseTuplePatternElements.Bound,
+	'item',
+	TSKindId.CaseTuplePatternElements,
+	CaseTuplePatternElements.Parsed,
+	never
 > {
-	readonly BuildArgs: CaseTuplePattern.BuildArgs;
-	readonly LooseArgs: CaseTuplePattern.LooseArgs;
-}
-
-export interface CaseListPatternNs extends NodeNs<
-	CaseListPattern,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	CaseListPattern.Bound,
-	'elements',
-	TSKindId.CaseListPattern,
-	CaseListPattern.Parsed,
-	EmptyCaseListPattern
-> {
-	readonly BuildArgs: CaseListPattern.BuildArgs;
-	readonly LooseArgs: CaseListPattern.LooseArgs;
+	readonly BuildArgs: CaseTuplePatternElements.BuildArgs;
+	readonly LooseArgs: CaseTuplePatternElements.LooseArgs;
 }
 
 export interface PrintArgumentsNs extends NodeNs<
@@ -12039,6 +12163,51 @@ export interface YieldFromClauseNs extends NodeNs<
 	readonly LooseArgs: YieldFromClause.LooseArgs;
 }
 
+export interface CaseListPatternNs extends NodeNs<
+	CaseListPattern,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	CaseListPattern.Bound,
+	'elements',
+	TSKindId.CaseListPattern,
+	CaseListPattern.Parsed,
+	EmptyCaseListPattern
+> {
+	readonly BuildArgs: CaseListPattern.BuildArgs;
+	readonly LooseArgs: CaseListPattern.LooseArgs;
+}
+
+export interface CaseTuplePatternNs extends NodeNs<
+	CaseTuplePattern,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	CaseTuplePattern.Bound,
+	'elements',
+	TSKindId.CaseTuplePattern,
+	CaseTuplePattern.Parsed,
+	EmptyCaseTuplePattern
+> {
+	readonly BuildArgs: CaseTuplePattern.BuildArgs;
+	readonly LooseArgs: CaseTuplePattern.LooseArgs;
+}
+
+export interface CaseParenthesizedPatternNs extends NodeNs<
+	CaseParenthesizedPattern,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	CaseParenthesizedPattern.Bound,
+	'pattern',
+	TSKindId.CaseParenthesizedPattern,
+	CaseParenthesizedPattern.Parsed,
+	never
+> {
+	readonly BuildArgs: CaseParenthesizedPattern.BuildArgs;
+	readonly LooseArgs: CaseParenthesizedPattern.LooseArgs;
+}
+
 export interface TypeParamTypeVarNs extends NodeNs<
 	TypeParamTypeVar,
 	LeafScalarMap,
@@ -12082,6 +12251,21 @@ export interface TypeParamParamSpecNs extends NodeNs<
 > {
 	readonly BuildArgs: TypeParamParamSpec.BuildArgs;
 	readonly LooseArgs: TypeParamParamSpec.LooseArgs;
+}
+
+export interface ParenthesizedPatternNs extends NodeNs<
+	ParenthesizedPattern,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ParenthesizedPattern.Bound,
+	'pattern',
+	TSKindId.ParenthesizedPattern,
+	ParenthesizedPattern.Parsed,
+	never
+> {
+	readonly BuildArgs: ParenthesizedPattern.BuildArgs;
+	readonly LooseArgs: ParenthesizedPattern.LooseArgs;
 }
 
 export interface StringStartNs extends NodeNs<
@@ -12514,8 +12698,7 @@ export interface NamespaceMap {
 	[TSKindId.TuplePatternElements]: TuplePatternElementsNs;
 	[TSKindId.TupleElements]: TupleElementsNs;
 	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAsNs;
-	[TSKindId.CaseTuplePattern]: CaseTuplePatternNs;
-	[TSKindId.CaseListPattern]: CaseListPatternNs;
+	[TSKindId.CaseTuplePatternElements]: CaseTuplePatternElementsNs;
 	[TSKindId.PrintArguments]: PrintArgumentsNs;
 	[TSKindId.PrintChevronArguments]: PrintChevronArgumentsNs;
 	[TSKindId.PrintStatementChevron]: PrintStatementChevronNs;
@@ -12556,9 +12739,13 @@ export interface NamespaceMap {
 	[TSKindId.SuiteEmpty]: SuiteEmptyNs;
 	[TSKindId.ComparisonOperatorComparator]: ComparisonOperatorComparatorNs;
 	[TSKindId.YieldFromClause]: YieldFromClauseNs;
+	[TSKindId.CaseListPattern]: CaseListPatternNs;
+	[TSKindId.CaseTuplePattern]: CaseTuplePatternNs;
+	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPatternNs;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVarNs;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTupleNs;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpecNs;
+	[TSKindId.ParenthesizedPattern]: ParenthesizedPatternNs;
 	[TSKindId.StringStart]: StringStartNs;
 	[TSKindId.StringEnd]: StringEndNs;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclarationNs;
@@ -12724,8 +12911,7 @@ export interface BoundByKindId {
 	[TSKindId.TuplePatternElements]: TuplePatternElements.Bound;
 	[TSKindId.TupleElements]: TupleElements.Bound;
 	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Bound;
-	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Bound;
-	[TSKindId.CaseListPattern]: CaseListPattern.Bound;
+	[TSKindId.CaseTuplePatternElements]: CaseTuplePatternElements.Bound;
 	[TSKindId.PrintArguments]: PrintArguments.Bound;
 	[TSKindId.PrintChevronArguments]: PrintChevronArguments.Bound;
 	[TSKindId.PrintStatementChevron]: PrintStatementChevron.Bound;
@@ -12766,9 +12952,13 @@ export interface BoundByKindId {
 	[TSKindId.SuiteEmpty]: SuiteEmpty.Bound;
 	[TSKindId.ComparisonOperatorComparator]: ComparisonOperatorComparator.Bound;
 	[TSKindId.YieldFromClause]: YieldFromClause.Bound;
+	[TSKindId.CaseListPattern]: CaseListPattern.Bound;
+	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Bound;
+	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPattern.Bound;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVar.Bound;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTuple.Bound;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpec.Bound;
+	[TSKindId.ParenthesizedPattern]: ParenthesizedPattern.Bound;
 	[TSKindId.StringStart]: StringStart.Bound;
 	[TSKindId.StringEnd]: StringEnd.Bound;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Bound;
@@ -12914,8 +13104,7 @@ export interface ParsedByKindId {
 	[TSKindId.TuplePatternElements]: TuplePatternElements.Parsed;
 	[TSKindId.TupleElements]: TupleElements.Parsed;
 	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Parsed;
-	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Parsed;
-	[TSKindId.CaseListPattern]: CaseListPattern.Parsed;
+	[TSKindId.CaseTuplePatternElements]: CaseTuplePatternElements.Parsed;
 	[TSKindId.PrintArguments]: PrintArguments.Parsed;
 	[TSKindId.PrintChevronArguments]: PrintChevronArguments.Parsed;
 	[TSKindId.PrintStatementChevron]: PrintStatementChevron.Parsed;
@@ -12956,9 +13145,13 @@ export interface ParsedByKindId {
 	[TSKindId.SuiteEmpty]: SuiteEmpty.Parsed;
 	[TSKindId.ComparisonOperatorComparator]: ComparisonOperatorComparator.Parsed;
 	[TSKindId.YieldFromClause]: YieldFromClause.Parsed;
+	[TSKindId.CaseListPattern]: CaseListPattern.Parsed;
+	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Parsed;
+	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPattern.Parsed;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVar.Parsed;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTuple.Parsed;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpec.Parsed;
+	[TSKindId.ParenthesizedPattern]: ParenthesizedPattern.Parsed;
 	[TSKindId.StringStart]: StringStart.Parsed;
 	[TSKindId.StringEnd]: StringEnd.Parsed;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Parsed;
@@ -13215,8 +13408,7 @@ export interface TypeKeyOf {
 	[TSKindId.TuplePatternElements]: 'tuplePatternElements';
 	[TSKindId.TupleElements]: 'tupleElements';
 	[TSKindId.ExceptClauseExceptionAs]: 'exceptClauseExceptionAs';
-	[TSKindId.CaseTuplePattern]: 'caseTuplePattern';
-	[TSKindId.CaseListPattern]: 'caseListPattern';
+	[TSKindId.CaseTuplePatternElements]: 'caseTuplePatternElements';
 	[TSKindId.PrintArguments]: 'printArguments';
 	[TSKindId.PrintChevronArguments]: 'printChevronArguments';
 	[TSKindId.PrintStatementChevron]: 'printStatementChevron';
@@ -13257,9 +13449,13 @@ export interface TypeKeyOf {
 	[TSKindId.SuiteEmpty]: 'suiteEmpty';
 	[TSKindId.ComparisonOperatorComparator]: 'comparisonOperatorComparator';
 	[TSKindId.YieldFromClause]: 'yieldFromClause';
+	[TSKindId.CaseListPattern]: 'caseListPattern';
+	[TSKindId.CaseTuplePattern]: 'caseTuplePattern';
+	[TSKindId.CaseParenthesizedPattern]: 'caseParenthesizedPattern';
 	[TSKindId.TypeParamTypeVar]: 'typeParamTypeVar';
 	[TSKindId.TypeParamTypeVarTuple]: 'typeParamTypeVarTuple';
 	[TSKindId.TypeParamParamSpec]: 'typeParamParamSpec';
+	[TSKindId.ParenthesizedPattern]: 'parenthesizedPattern';
 	[TSKindId.StringStart]: 'stringStart';
 	[TSKindId.StringEnd]: 'stringEnd';
 	[TSKindId.ConstructorDeclaration]: 'constructorDeclaration';
@@ -14749,6 +14945,7 @@ export namespace SimplePattern {
 			| T.ComplexPattern
 			| T.DottedName
 			| TSKindId.WildcardPattern
+			| T.CaseParenthesizedPattern
 		>
 	];
 	export type LooseArgs = [value: T.SimplePattern.Loose];
@@ -14823,6 +15020,7 @@ export namespace UnionPattern {
 								| T.ComplexPattern
 								| T.DottedName
 								| TSKindId.WildcardPattern
+								| T.CaseParenthesizedPattern
 						  )
 						| Admit<T.SimplePattern>
 					>
@@ -14849,6 +15047,7 @@ export namespace UnionPattern {
 									| T.ComplexPattern
 									| T.DottedName
 									| TSKindId.WildcardPattern
+									| T.CaseParenthesizedPattern
 							  )
 							| Admit<T.SimplePattern>
 						>
@@ -14875,7 +15074,8 @@ export namespace UnionPattern {
 								| T.SimplePatternNegative
 								| T.ComplexPattern
 								| T.DottedName
-								| TSKindId.WildcardPattern,
+								| TSKindId.WildcardPattern
+								| T.CaseParenthesizedPattern,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap
@@ -14902,7 +15102,8 @@ export namespace UnionPattern {
 							| T.SimplePatternNegative
 							| T.ComplexPattern
 							| T.DottedName
-							| TSKindId.WildcardPattern,
+							| TSKindId.WildcardPattern
+							| T.CaseParenthesizedPattern,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -17409,14 +17610,15 @@ export namespace ExceptClauseExceptionAs {
 	export type Kind = TSKindId.ExceptClauseExceptionAs;
 }
 
-export namespace CaseTuplePattern {
-	export type Config = ConfigFor<TSKindId.CaseTuplePattern>;
-	export interface Bound extends BoundOf<T.CaseTuplePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.CaseTuplePattern['$type'];
+export namespace CaseTuplePatternElements {
+	export type Config = ConfigFor<TSKindId.CaseTuplePatternElements>;
+	export interface Bound extends BoundOf<T.CaseTuplePatternElements, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.CaseTuplePatternElements['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CaseTuplePattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.CaseTuplePattern['$type'];
+	export interface Parsed
+		extends ParsedOf<T.CaseTuplePatternElements, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.CaseTuplePatternElements['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -17425,38 +17627,50 @@ export namespace CaseTuplePattern {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.CaseTuplePattern['$type']>;
+		readonly $snapshot: () => Snapshot<T.CaseTuplePatternElements['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CaseTuplePattern>;
-	export type LooseConfig = LooseConfigFor<TSKindId.CaseTuplePattern>;
-	export type BuildArgs = [value?: Admit<T.ListPatternCasePatterns>] | T.ListPatternCasePatterns.BuildArgs;
-	export type LooseArgs = [value?: T.CaseTuplePattern.Loose] | T.ListPatternCasePatterns.LooseArgs;
-	export type Kind = TSKindId.CaseTuplePattern;
-}
-
-export namespace CaseListPattern {
-	export type Config = ConfigFor<TSKindId.CaseListPattern>;
-	export interface Bound extends BoundOf<T.CaseListPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.CaseListPattern['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.CaseListPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.CaseListPattern['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.CaseListPattern['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.CaseListPattern>;
-	export type LooseConfig = LooseConfigFor<TSKindId.CaseListPattern>;
-	export type BuildArgs = [value?: Admit<T.ListPatternCasePatterns>] | T.ListPatternCasePatterns.BuildArgs;
-	export type LooseArgs = [value?: T.CaseListPattern.Loose] | T.ListPatternCasePatterns.LooseArgs;
-	export type Kind = TSKindId.CaseListPattern;
+	export type Loose = LooseFor<TSKindId.CaseTuplePatternElements>;
+	export type LooseConfig = LooseConfigFor<TSKindId.CaseTuplePatternElements>;
+	export type BuildArgs =
+		| [...elements: NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				...elements: NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>
+		  ]
+		| [elements: ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				elements: ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+		  ];
+	export type LooseArgs =
+		| [
+				...elements: NonEmptyArgs<
+					| T.CaseTuplePatternElements.Loose
+					| LooseValue<T.CasePattern | T.SplatPatternList, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				...elements: NonEmptyArgs<
+					| T.CaseTuplePatternElements.Loose
+					| LooseValue<T.CasePattern | T.SplatPatternList, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [
+				elements: ListItems<
+					NonEmptyArgs<LooseValue<T.CasePattern | T.SplatPatternList, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+				>
+		  ]
+		| [
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+				elements: ListItems<
+					NonEmptyArgs<LooseValue<T.CasePattern | T.SplatPatternList, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+				>
+		  ];
+	export type Kind = TSKindId.CaseTuplePatternElements;
+	type NonEmptySlots = Proven<
+		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
+	>;
 }
 
 export namespace PrintArguments {
@@ -18876,6 +19090,84 @@ export namespace YieldFromClause {
 	export type Kind = TSKindId.YieldFromClause;
 }
 
+export namespace CaseListPattern {
+	export type Config = ConfigFor<TSKindId.CaseListPattern>;
+	export interface Bound extends BoundOf<T.CaseListPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.CaseListPattern['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.CaseListPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.CaseListPattern['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.CaseListPattern['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.CaseListPattern>;
+	export type LooseConfig = LooseConfigFor<TSKindId.CaseListPattern>;
+	export type BuildArgs = [value?: Admit<T.ListPatternCasePatterns>] | T.ListPatternCasePatterns.BuildArgs;
+	export type LooseArgs = [value?: T.CaseListPattern.Loose] | T.ListPatternCasePatterns.LooseArgs;
+	export type Kind = TSKindId.CaseListPattern;
+}
+
+export namespace CaseTuplePattern {
+	export type Config = ConfigFor<TSKindId.CaseTuplePattern>;
+	export interface Bound extends BoundOf<T.CaseTuplePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.CaseTuplePattern['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.CaseTuplePattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.CaseTuplePattern['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.CaseTuplePattern['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.CaseTuplePattern>;
+	export type LooseConfig = LooseConfigFor<TSKindId.CaseTuplePattern>;
+	export type BuildArgs = [value?: Admit<T.CaseTuplePatternElements>] | T.CaseTuplePatternElements.BuildArgs;
+	export type LooseArgs = [value?: T.CaseTuplePattern.Loose] | T.CaseTuplePatternElements.LooseArgs;
+	export type Kind = TSKindId.CaseTuplePattern;
+}
+
+export namespace CaseParenthesizedPattern {
+	export type Config = ConfigFor<TSKindId.CaseParenthesizedPattern>;
+	export interface Bound extends BoundOf<T.CaseParenthesizedPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.CaseParenthesizedPattern['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.CaseParenthesizedPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.CaseParenthesizedPattern['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.CaseParenthesizedPattern['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.CaseParenthesizedPattern>;
+	export type LooseConfig = LooseConfigFor<TSKindId.CaseParenthesizedPattern>;
+	export type BuildArgs =
+		| [value: Admit<T.CasePattern>]
+		| [value: Admit<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>];
+	export type LooseArgs = [value: T.CaseParenthesizedPattern.Loose];
+	export type Kind = TSKindId.CaseParenthesizedPattern;
+}
+
 export namespace TypeParamTypeVar {
 	export type Config = ConfigFor<TSKindId.TypeParamTypeVar>;
 	export interface Bound extends BoundOf<T.TypeParamTypeVar, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -18951,6 +19243,32 @@ export namespace TypeParamParamSpec {
 	export type BuildArgs = [value: Admit<T.Identifier>];
 	export type LooseArgs = [value: T.TypeParamParamSpec.Loose];
 	export type Kind = TSKindId.TypeParamParamSpec;
+}
+
+export namespace ParenthesizedPattern {
+	export type Config = ConfigFor<TSKindId.ParenthesizedPattern>;
+	export interface Bound extends BoundOf<T.ParenthesizedPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ParenthesizedPattern['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.ParenthesizedPattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ParenthesizedPattern['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ParenthesizedPattern['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ParenthesizedPattern>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ParenthesizedPattern>;
+	export type BuildArgs = [value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>];
+	export type LooseArgs = [value: T.ParenthesizedPattern.Loose];
+	export type Kind = TSKindId.ParenthesizedPattern;
 }
 
 export namespace StringStart {
@@ -19842,12 +20160,12 @@ export interface PythonTypeMap extends GrammarTypeMap {
 		| { readonly node: Dictionary; readonly empty: EmptyDictionary }
 		| { readonly node: Dictionary.Bound; readonly empty: EmptyDictionary }
 		| { readonly node: Dictionary.Parsed; readonly empty: EmptyDictionary.Parsed }
-		| { readonly node: CaseTuplePattern; readonly empty: EmptyCaseTuplePattern }
-		| { readonly node: CaseTuplePattern.Bound; readonly empty: EmptyCaseTuplePattern }
-		| { readonly node: CaseTuplePattern.Parsed; readonly empty: EmptyCaseTuplePattern.Parsed }
 		| { readonly node: CaseListPattern; readonly empty: EmptyCaseListPattern }
 		| { readonly node: CaseListPattern.Bound; readonly empty: EmptyCaseListPattern }
-		| { readonly node: CaseListPattern.Parsed; readonly empty: EmptyCaseListPattern.Parsed };
+		| { readonly node: CaseListPattern.Parsed; readonly empty: EmptyCaseListPattern.Parsed }
+		| { readonly node: CaseTuplePattern; readonly empty: EmptyCaseTuplePattern }
+		| { readonly node: CaseTuplePattern.Bound; readonly empty: EmptyCaseTuplePattern }
+		| { readonly node: CaseTuplePattern.Parsed; readonly empty: EmptyCaseTuplePattern.Parsed };
 	readonly trivia: Comment | Dedent | Indent | Layout | LineContinuation;
 }
 
@@ -19957,16 +20275,6 @@ export namespace EmptyDictionary {
 	};
 }
 
-export interface EmptyCaseTuplePattern extends CaseTuplePattern.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyCaseTuplePattern {
-	export type Parsed = CaseTuplePattern.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyCaseTuplePattern.Parsed> & InnerTrivia<EmptyCaseTuplePattern.Parsed>;
-	};
-}
-
 export interface EmptyCaseListPattern extends CaseListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 }
@@ -19974,5 +20282,15 @@ export interface EmptyCaseListPattern extends CaseListPattern.Bound {
 export namespace EmptyCaseListPattern {
 	export type Parsed = CaseListPattern.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyCaseListPattern.Parsed> & InnerTrivia<EmptyCaseListPattern.Parsed>;
+	};
+}
+
+export interface EmptyCaseTuplePattern extends CaseTuplePattern.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+
+export namespace EmptyCaseTuplePattern {
+	export type Parsed = CaseTuplePattern.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyCaseTuplePattern.Parsed> & InnerTrivia<EmptyCaseTuplePattern.Parsed>;
 	};
 }

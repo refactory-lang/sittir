@@ -20,6 +20,7 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'notOperator'
 		| 'parenthesizedExpression'
 		| 'parenthesizedListSplat'
+		| 'parenthesizedPattern'
 		| 'set'
 		| 'tuple'
 		| 'tuplePattern'

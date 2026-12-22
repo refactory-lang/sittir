@@ -9869,20 +9869,21 @@ function wrapExceptClauseExceptionAs$with(node: Held, setter: string, args: read
 	throw new Error(`except_clause_exception_as has no $with.${setter}`);
 }
 
-function wrapCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.elements(), 'items'), undefined);
+function wrapCaseTuplePatternElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
 }
-export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle): T.CaseTuplePattern.Parsed {
+export function wrapCaseTuplePatternElements(
+	data: T.CaseTuplePatternElements,
+	tree: TreeHandle
+): T.CaseTuplePatternElements.Parsed {
 	const handle = currentHandle();
-	const listView = ownerView(data._elements, '_item', (list) =>
-		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
-	);
+	const listedLength = storedElements(data._item).length;
 	const node = {
 		...data,
-		$type: TSKindId.CaseTuplePattern as const,
+		$type: TSKindId.CaseTuplePatternElements as const,
 		$with: undefined as unknown as object,
-		elements: O.objectCaseTuplePattern$elements,
-		length: listView.length,
+		items: O.objectCaseTuplePatternElements$items,
+		length: listedLength,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
 		entries: LIST_METHODS.entries,
@@ -9911,7 +9912,7 @@ export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle)
 		toSpliced: LIST_METHODS.toSpliced,
 		values: LIST_METHODS.values,
 		with: LIST_METHODS.with,
-		delimiter: listOption(listView.list, 'delimiter', undefined),
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9927,186 +9928,64 @@ export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle)
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapCaseTuplePattern$with,
+		[WITH]: wrapCaseTuplePatternElements$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: O.objectCaseTuplePattern$with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseTuplePattern$listRead)
-	);
-	return node as unknown as T.CaseTuplePattern.Parsed;
-}
-function wrapCaseTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CaseTuplePattern;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'items',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.ListPatternCasePatterns as const,
-									optional: true,
-									make: RAW.buildListPatternCasePatterns
-								},
-								(v: NonNullable<T.CaseTuplePattern['_elements']>) =>
-									wrapCaseTuplePattern(
-										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseTuplePattern, 'elements', v) },
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ListPatternCasePatterns
-			);
-	}
-	throw new Error(`case_tuple_pattern has no $with.${setter}`);
-}
-
-function wrapCaseTuplePattern$elements$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_elements', tree);
-}
-
-function wrapCaseListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.elements(), 'items'), undefined);
-}
-export function wrapCaseListPattern(data: T.CaseListPattern, tree: TreeHandle): T.CaseListPattern.Parsed {
-	const handle = currentHandle();
-	const listView = ownerView(data._elements, '_item', (list) =>
-		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
-	);
-	const node = {
-		...data,
-		$type: TSKindId.CaseListPattern as const,
-		$with: undefined as unknown as object,
-		elements: O.objectCaseListPattern$elements,
-		length: listView.length,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: listOption(listView.list, 'delimiter', undefined),
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapCaseListPattern$with,
-		[Symbol.dispose]: releaseNothing
+	node.$with = {
+		items: O.objectCaseTuplePatternElements$with$items,
+		delimiter: O.objectCaseTuplePatternElements$with$delimiter,
+		[RECEIVER]: node
 	};
-	node.$with = { elements: O.objectCaseListPattern$with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	holdReadItems(
-		node,
-		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseListPattern$listRead)
-	);
-	return node as unknown as T.CaseListPattern.Parsed;
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapCaseTuplePatternElements$listRead);
+	return node as unknown as T.CaseTuplePatternElements.Parsed;
 }
-function wrapCaseListPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapCaseTuplePatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.CaseListPattern;
+	const data = node[INPUT] as T.CaseTuplePatternElements;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'items',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.ListPatternCasePatterns as const,
-									optional: true,
-									make: RAW.buildListPatternCasePatterns
-								},
-								(v: NonNullable<T.CaseListPattern['_elements']>) =>
-									wrapCaseListPattern(
-										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseListPattern, 'elements', v) },
-										tree
-									)
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CaseTuplePatternElements['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								wrapCaseTuplePatternElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.CaseTuplePatternElements,
+											'items',
+											restItems(v.slice(1)) as unknown as typeof v
+										)
+									},
+									tree
+								),
+								v[0] as object
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ListPatternCasePatterns
+						: wrapCaseTuplePatternElements(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.CaseTuplePatternElements, 'items', restItems(v))
+								},
+								tree
+							)
+				)
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapCaseTuplePatternElements({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
-	throw new Error(`case_list_pattern has no $with.${setter}`);
-}
-
-function wrapCaseListPattern$elements$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_elements', tree);
+	throw new Error(`case_tuple_pattern_elements has no $with.${setter}`);
 }
 
 function wrapPrintArguments$listRead(this: object): readonly unknown[] {
@@ -13272,6 +13151,314 @@ function wrapYieldFromClause$with(node: Held, setter: string, args: readonly unk
 	throw new Error(`yield_from_clause has no $with.${setter}`);
 }
 
+function wrapCaseListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+export function wrapCaseListPattern(data: T.CaseListPattern, tree: TreeHandle): T.CaseListPattern.Parsed {
+	const handle = currentHandle();
+	const listView = ownerView(data._elements, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
+	const node = {
+		...data,
+		$type: TSKindId.CaseListPattern as const,
+		$with: undefined as unknown as object,
+		elements: O.objectCaseListPattern$elements,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCaseListPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { elements: O.objectCaseListPattern$with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseListPattern$listRead)
+	);
+	return node as unknown as T.CaseListPattern.Parsed;
+}
+function wrapCaseListPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CaseListPattern;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.ListPatternCasePatterns as const,
+									optional: true,
+									make: RAW.buildListPatternCasePatterns
+								},
+								(v: NonNullable<T.CaseListPattern['_elements']>) =>
+									wrapCaseListPattern(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseListPattern, 'elements', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ListPatternCasePatterns
+			);
+	}
+	throw new Error(`case_list_pattern has no $with.${setter}`);
+}
+
+function wrapCaseListPattern$elements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_elements', tree);
+}
+
+function wrapCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+export function wrapCaseTuplePattern(data: T.CaseTuplePattern, tree: TreeHandle): T.CaseTuplePattern.Parsed {
+	const handle = currentHandle();
+	const listView = ownerView(data._elements, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
+	const node = {
+		...data,
+		$type: TSKindId.CaseTuplePattern as const,
+		$with: undefined as unknown as object,
+		elements: O.objectCaseTuplePattern$elements,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCaseTuplePattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { elements: O.objectCaseTuplePattern$with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapCaseTuplePattern$listRead)
+	);
+	return node as unknown as T.CaseTuplePattern.Parsed;
+}
+function wrapCaseTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CaseTuplePattern;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.CaseTuplePatternElements as const,
+									optional: true,
+									make: RAW.buildCaseTuplePatternElements
+								},
+								(v: NonNullable<T.CaseTuplePattern['_elements']>) =>
+									wrapCaseTuplePattern(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseTuplePattern, 'elements', v) },
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.CaseTuplePatternElements
+			);
+	}
+	throw new Error(`case_tuple_pattern has no $with.${setter}`);
+}
+
+function wrapCaseTuplePattern$elements$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.CaseTuplePatternElements | undefined>(this, '_elements', tree);
+}
+
+export function wrapCaseParenthesizedPattern(
+	data: T.CaseParenthesizedPattern,
+	tree: TreeHandle
+): T.CaseParenthesizedPattern.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.CaseParenthesizedPattern as const,
+		$with: undefined as unknown as object,
+		pattern: O.objectCaseParenthesizedPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCaseParenthesizedPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: O.objectCaseParenthesizedPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.CaseParenthesizedPattern.Parsed;
+}
+function wrapCaseParenthesizedPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.CaseParenthesizedPattern;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'pattern':
+			return hoistedWith(
+				node,
+				'pattern',
+				'_pattern',
+				'content',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.CaseParenthesizedPattern['_pattern']>) =>
+						rebuilt(node, handle, () =>
+							wrapCaseParenthesizedPattern(
+								{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.CaseParenthesizedPattern, 'pattern', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildCasePattern(v), TSKindId.CasePattern)),
+				TSKindId.CasePattern
+			);
+	}
+	throw new Error(`case_parenthesized_pattern has no $with.${setter}`);
+}
+
+function wrapCaseParenthesizedPattern$pattern$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.CasePattern>(this, '_pattern', tree);
+}
+
 export function wrapTypeParamTypeVar(data: T.TypeParamTypeVar, tree: TreeHandle): T.TypeParamTypeVar.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -13513,6 +13700,54 @@ function wrapTypeParamParamSpec$with(node: Held, setter: string, args: readonly 
 			);
 	}
 	throw new Error(`type_param_param_spec has no $with.${setter}`);
+}
+
+export function wrapParenthesizedPattern(
+	data: T.ParenthesizedPattern,
+	tree: TreeHandle
+): T.ParenthesizedPattern.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ParenthesizedPattern as const,
+		$with: undefined as unknown as object,
+		pattern: O.objectParenthesizedPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapParenthesizedPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: O.objectParenthesizedPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedPattern.Parsed;
+}
+function wrapParenthesizedPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ParenthesizedPattern;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (v: NonNullable<T.ParenthesizedPattern['_pattern']>) =>
+				rebuilt(node, handle, () =>
+					wrapParenthesizedPattern(
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.ParenthesizedPattern, 'pattern', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`parenthesized_pattern has no $with.${setter}`);
 }
 
 export function wrapStringStart(data: T.StringStart, tree: TreeHandle): T.StringStart.Parsed {
@@ -16986,6 +17221,7 @@ function viewSimplePattern$content(this: RecordHandle) {
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>(this, 2);
 }
 function viewSimplePattern(data: RecordPosition, tree: TreeHandle): T.SimplePattern.Parsed {
@@ -17074,6 +17310,7 @@ function viewUnionPattern$patterns(this: RecordHandle) {
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>(this, 2, true);
 }
 function viewUnionPattern(data: RecordPosition, tree: TreeHandle): T.UnionPattern.Parsed {
@@ -17189,6 +17426,7 @@ function viewKeyValuePattern$key(this: RecordHandle) {
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>(this, 2);
 }
 function viewKeyValuePattern$value(this: RecordHandle) {
@@ -17252,6 +17490,7 @@ function viewKeywordPattern$pattern(this: RecordHandle) {
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>(this, 3);
 }
 function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPattern.Parsed {
@@ -20349,28 +20588,21 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ExceptClauseExceptionAs.Parsed;
 }
 
-function viewCaseTuplePattern$elements(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2),
-		[listElementsHop(undefined, 'items')],
-		true
-	);
+function viewCaseTuplePatternElements$items(this: RecordHandle) {
+	return viewSlots<T.CasePattern | T.SplatPatternList>(this, 2, true);
 }
-function viewCaseTuplePattern$elements$native(this: RecordHandle) {
-	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 2);
+function viewCaseTuplePatternElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
 }
-function viewCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.elements(), 'items'), undefined);
-}
-function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTuplePattern.Parsed {
+function viewCaseTuplePatternElements(data: RecordPosition, tree: TreeHandle): T.CaseTuplePatternElements.Parsed {
 	const node = {
-		$type: TSKindId.CaseTuplePattern as const,
+		$type: TSKindId.CaseTuplePatternElements as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: (data as Partial<RecordHandle>).$cache,
+		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		elements: viewCaseTuplePattern$elements,
+		items: viewCaseTuplePatternElements$items,
 		length: 0,
 		at: LIST_METHODS.at,
 		concat: LIST_METHODS.concat,
@@ -20414,87 +20646,12 @@ function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTup
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
-	node.length = listView.length ?? 0;
-	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewCaseTuplePattern$listRead);
-	return node as unknown as T.CaseTuplePattern.Parsed;
-}
-
-function viewCaseListPattern$elements(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2),
-		[listElementsHop(undefined, 'items')],
-		true
-	);
-}
-function viewCaseListPattern$elements$native(this: RecordHandle) {
-	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 2);
-}
-function viewCaseListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
-	return listItems(ownerElements(this.elements(), 'items'), undefined);
-}
-function viewCaseListPattern(data: RecordPosition, tree: TreeHandle): T.CaseListPattern.Parsed {
-	const node = {
-		$type: TSKindId.CaseListPattern as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: (data as Partial<RecordHandle>).$cache,
-		$_layout: data.$_layout,
-		elements: viewCaseListPattern$elements,
-		length: 0,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: undefined as unknown,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
-	node.length = listView.length ?? 0;
-	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
-	holdReadItems(node, viewCaseListPattern$listRead);
-	return node as unknown as T.CaseListPattern.Parsed;
+	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewCaseTuplePatternElements$listRead);
+	return node as unknown as T.CaseTuplePatternElements.Parsed;
 }
 
 function viewPrintArguments$items(this: RecordHandle) {
@@ -22251,6 +22408,193 @@ function viewYieldFromClause(data: RecordPosition, tree: TreeHandle): T.YieldFro
 	return node as unknown as T.YieldFromClause.Parsed;
 }
 
+function viewCaseListPattern$elements(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2),
+		[listElementsHop(undefined, 'items')],
+		true
+	);
+}
+function viewCaseListPattern$elements$native(this: RecordHandle) {
+	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 2);
+}
+function viewCaseListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+function viewCaseListPattern(data: RecordPosition, tree: TreeHandle): T.CaseListPattern.Parsed {
+	const node = {
+		$type: TSKindId.CaseListPattern as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: (data as Partial<RecordHandle>).$cache,
+		$_layout: data.$_layout,
+		elements: viewCaseListPattern$elements,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewCaseListPattern$listRead);
+	return node as unknown as T.CaseListPattern.Parsed;
+}
+
+function viewCaseTuplePattern$elements(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.CaseTuplePatternElements | undefined>(this, 2),
+		[listElementsHop(undefined, 'items')],
+		true
+	);
+}
+function viewCaseTuplePattern$elements$native(this: RecordHandle) {
+	return viewSlot<T.CaseTuplePatternElements | undefined>(this, 2);
+}
+function viewCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.elements(), 'items'), undefined);
+}
+function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTuplePattern.Parsed {
+	const node = {
+		$type: TSKindId.CaseTuplePattern as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: (data as Partial<RecordHandle>).$cache,
+		$_layout: data.$_layout,
+		elements: viewCaseTuplePattern$elements,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { elements: $with$elements, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewCaseTuplePattern$listRead);
+	return node as unknown as T.CaseTuplePattern.Parsed;
+}
+
+function viewCaseParenthesizedPattern$pattern(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.CasePattern>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(this, 2);
+			}
+		],
+		false
+	);
+}
+function viewCaseParenthesizedPattern$pattern$native(this: RecordHandle) {
+	return viewSlot<T.CasePattern>(this, 2);
+}
+function viewCaseParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.CaseParenthesizedPattern.Parsed {
+	const node = {
+		$type: TSKindId.CaseParenthesizedPattern as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		pattern: viewCaseParenthesizedPattern$pattern,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.CaseParenthesizedPattern.Parsed;
+}
+
 function viewTypeParamTypeVar$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
@@ -22351,6 +22695,34 @@ function viewTypeParamParamSpec(data: RecordPosition, tree: TreeHandle): T.TypeP
 	node.$with = { name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeParamParamSpec.Parsed;
+}
+
+function viewParenthesizedPattern$pattern(this: RecordHandle) {
+	return viewSlot<Exclude<T.Pattern, T.ListSplatPattern>>(this, 2);
+}
+function viewParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.ParenthesizedPattern.Parsed {
+	const node = {
+		$type: TSKindId.ParenthesizedPattern as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		pattern: viewParenthesizedPattern$pattern,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ParenthesizedPattern.Parsed;
 }
 
 function viewStringStart$prefix(this: RecordHandle) {
@@ -23564,8 +23936,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TupleElements]: (d, t) => wrapTupleElements(d as unknown as T.TupleElements, t),
 	[TSKindId.ExceptClauseExceptionAs]: (d, t) =>
 		wrapExceptClauseExceptionAs(d as unknown as T.ExceptClauseExceptionAs, t),
-	[TSKindId.CaseTuplePattern]: (d, t) => wrapCaseTuplePattern(d as unknown as T.CaseTuplePattern, t),
-	[TSKindId.CaseListPattern]: (d, t) => wrapCaseListPattern(d as unknown as T.CaseListPattern, t),
+	[TSKindId.CaseTuplePatternElements]: (d, t) =>
+		wrapCaseTuplePatternElements(d as unknown as T.CaseTuplePatternElements, t),
 	[TSKindId.PrintArguments]: (d, t) => wrapPrintArguments(d as unknown as T.PrintArguments, t),
 	[TSKindId.PrintChevronArguments]: (d, t) => wrapPrintChevronArguments(d as unknown as T.PrintChevronArguments, t),
 	[TSKindId.PrintStatementChevron]: (d, t) => wrapPrintStatementChevron(d as unknown as T.PrintStatementChevron, t),
@@ -23614,9 +23986,14 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ComparisonOperatorComparator]: (d, t) =>
 		wrapComparisonOperatorComparator(d as unknown as T.ComparisonOperatorComparator, t),
 	[TSKindId.YieldFromClause]: (d, t) => wrapYieldFromClause(d as unknown as T.YieldFromClause, t),
+	[TSKindId.CaseListPattern]: (d, t) => wrapCaseListPattern(d as unknown as T.CaseListPattern, t),
+	[TSKindId.CaseTuplePattern]: (d, t) => wrapCaseTuplePattern(d as unknown as T.CaseTuplePattern, t),
+	[TSKindId.CaseParenthesizedPattern]: (d, t) =>
+		wrapCaseParenthesizedPattern(d as unknown as T.CaseParenthesizedPattern, t),
 	[TSKindId.TypeParamTypeVar]: (d, t) => wrapTypeParamTypeVar(d as unknown as T.TypeParamTypeVar, t),
 	[TSKindId.TypeParamTypeVarTuple]: (d, t) => wrapTypeParamTypeVarTuple(d as unknown as T.TypeParamTypeVarTuple, t),
 	[TSKindId.TypeParamParamSpec]: (d, t) => wrapTypeParamParamSpec(d as unknown as T.TypeParamParamSpec, t),
+	[TSKindId.ParenthesizedPattern]: (d, t) => wrapParenthesizedPattern(d as unknown as T.ParenthesizedPattern, t),
 	[TSKindId.StringStart]: (d, t) => wrapStringStart(d as unknown as T.StringStart, t),
 	[TSKindId.StringEnd]: (d, t) => wrapStringEnd(d as unknown as T.StringEnd, t),
 	[TSKindId.ConstructorDeclaration]: (d, t) => wrapConstructorDeclaration(d as unknown as T.ConstructorDeclaration, t),
@@ -23770,8 +24147,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TuplePatternElements]: viewTuplePatternElements,
 	[TSKindId.TupleElements]: viewTupleElements,
 	[TSKindId.ExceptClauseExceptionAs]: viewExceptClauseExceptionAs,
-	[TSKindId.CaseTuplePattern]: viewCaseTuplePattern,
-	[TSKindId.CaseListPattern]: viewCaseListPattern,
+	[TSKindId.CaseTuplePatternElements]: viewCaseTuplePatternElements,
 	[TSKindId.PrintArguments]: viewPrintArguments,
 	[TSKindId.PrintChevronArguments]: viewPrintChevronArguments,
 	[TSKindId.PrintStatementChevron]: viewPrintStatementChevron,
@@ -23812,9 +24188,13 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.SuiteEmpty]: viewSuiteEmpty,
 	[TSKindId.ComparisonOperatorComparator]: viewComparisonOperatorComparator,
 	[TSKindId.YieldFromClause]: viewYieldFromClause,
+	[TSKindId.CaseListPattern]: viewCaseListPattern,
+	[TSKindId.CaseTuplePattern]: viewCaseTuplePattern,
+	[TSKindId.CaseParenthesizedPattern]: viewCaseParenthesizedPattern,
 	[TSKindId.TypeParamTypeVar]: viewTypeParamTypeVar,
 	[TSKindId.TypeParamTypeVarTuple]: viewTypeParamTypeVarTuple,
 	[TSKindId.TypeParamParamSpec]: viewTypeParamParamSpec,
+	[TSKindId.ParenthesizedPattern]: viewParenthesizedPattern,
 	[TSKindId.StringStart]: viewStringStart,
 	[TSKindId.StringEnd]: viewStringEnd,
 	[TSKindId.ConstructorDeclaration]: viewConstructorDeclaration,
@@ -24139,20 +24519,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapTypeParams$items$native.call(this);
 		}
 	}),
-	[TSKindId.CaseTuplePattern]: Object.freeze({
-		elements(this: object) {
-			return isRecordPosition(this)
-				? viewCaseTuplePattern$elements$native.call(this as unknown as RecordHandle)
-				: wrapCaseTuplePattern$elements$native.call(this);
-		}
-	}),
-	[TSKindId.CaseListPattern]: Object.freeze({
-		elements(this: object) {
-			return isRecordPosition(this)
-				? viewCaseListPattern$elements$native.call(this as unknown as RecordHandle)
-				: wrapCaseListPattern$elements$native.call(this);
-		}
-	}),
 	[TSKindId.PrintStatementChevron]: Object.freeze({
 		chevron(this: object) {
 			return isRecordPosition(this)
@@ -24226,6 +24592,27 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewSuiteBlock$block$native.call(this as unknown as RecordHandle)
 				: wrapSuiteBlock$block$native.call(this);
+		}
+	}),
+	[TSKindId.CaseListPattern]: Object.freeze({
+		elements(this: object) {
+			return isRecordPosition(this)
+				? viewCaseListPattern$elements$native.call(this as unknown as RecordHandle)
+				: wrapCaseListPattern$elements$native.call(this);
+		}
+	}),
+	[TSKindId.CaseTuplePattern]: Object.freeze({
+		elements(this: object) {
+			return isRecordPosition(this)
+				? viewCaseTuplePattern$elements$native.call(this as unknown as RecordHandle)
+				: wrapCaseTuplePattern$elements$native.call(this);
+		}
+	}),
+	[TSKindId.CaseParenthesizedPattern]: Object.freeze({
+		pattern(this: object) {
+			return isRecordPosition(this)
+				? viewCaseParenthesizedPattern$pattern$native.call(this as unknown as RecordHandle)
+				: wrapCaseParenthesizedPattern$pattern$native.call(this);
 		}
 	}),
 	[TSKindId.TypeParamTypeVar]: Object.freeze({

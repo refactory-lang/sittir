@@ -267,6 +267,44 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between primary_expression, _pattern_without_splat on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_pattern_without_splat"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_pattern_without_splat",
+          "pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "'match'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "primary_expression",
+          "_pattern_without_splat"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between primary_expression, print_statement_plain on '*' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -573,7 +611,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.equal: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -581,7 +619,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.greater: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -589,7 +627,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater_equal: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.greater_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -597,7 +635,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.less: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -605,7 +643,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less_equal: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.less_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -613,7 +651,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.not_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -621,7 +659,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal.legacy: arm 313 builds through its holder"
+    "message": "element.comparator.comparison.not_equal.legacy: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -629,7 +667,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is: arm 313 builds through its holder"
+    "message": "element.comparator.identity.is: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -637,7 +675,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is_not: arm 313 builds through its holder"
+    "message": "element.comparator.identity.is_not: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -645,7 +683,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.in: arm 313 builds through its holder"
+    "message": "element.comparator.membership.in: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -653,7 +691,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.not_in: arm 313 builds through its holder"
+    "message": "element.comparator.membership.not_in: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",

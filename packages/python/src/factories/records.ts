@@ -5283,6 +5283,7 @@ export function buildSimplePattern<
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>
 >(value: V & RefuseUndeclared<V>): T.SimplePattern.Bound;
 export function buildSimplePattern(
@@ -5303,6 +5304,7 @@ export function buildSimplePattern(
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>
 ): T.SimplePattern.Bound {
 	const _content = kindIdStorage<NonNullable<T.SimplePattern['_content']>>(value);
@@ -5337,6 +5339,7 @@ function buildSimplePattern$patch(
 		| T.ComplexPattern
 		| T.DottedName
 		| TSKindId.WildcardPattern
+		| T.CaseParenthesizedPattern
 	>
 ): T.SimplePattern.Bound {
 	const _content = kindIdStorage<NonNullable<T.SimplePattern['_content']>>(value);
@@ -5376,6 +5379,7 @@ function withSimplePattern(node: object, setter: string, args: readonly unknown[
 							| T.ComplexPattern
 							| T.DottedName
 							| TSKindId.WildcardPattern
+							| T.CaseParenthesizedPattern
 						>
 					>
 				) => rebuilt(node, handle, () => buildSimplePattern$patch(node, value))
@@ -5518,6 +5522,7 @@ export function buildUnionPattern<
 					| T.ComplexPattern
 					| T.DottedName
 					| TSKindId.WildcardPattern
+					| T.CaseParenthesizedPattern
 			  )
 			| Admit<T.SimplePattern>
 		>
@@ -5544,6 +5549,7 @@ export function buildUnionPattern<
 						| T.ComplexPattern
 						| T.DottedName
 						| TSKindId.WildcardPattern
+						| T.CaseParenthesizedPattern
 				  )
 				| Admit<T.SimplePattern>
 			>
@@ -5570,6 +5576,7 @@ export function buildUnionPattern(...args: unknown[]): T.UnionPattern.Bound {
 					| T.ComplexPattern
 					| T.DottedName
 					| TSKindId.WildcardPattern
+					| T.CaseParenthesizedPattern
 			  )
 			| Admit<T.SimplePattern>
 		>
@@ -5579,7 +5586,7 @@ export function buildUnionPattern(...args: unknown[]): T.UnionPattern.Bound {
 		rejectBareText(
 			children,
 			'UnionPattern.patterns',
-			'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName'
+			'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern'
 		),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.patterns'
@@ -5616,6 +5623,7 @@ function buildUnionPattern$patch(source: object, ...args: unknown[]): T.UnionPat
 					| T.ComplexPattern
 					| T.DottedName
 					| TSKindId.WildcardPattern
+					| T.CaseParenthesizedPattern
 			  )
 			| Admit<T.SimplePattern>
 		>
@@ -5625,7 +5633,7 @@ function buildUnionPattern$patch(source: object, ...args: unknown[]): T.UnionPat
 		rejectBareText(
 			children,
 			'UnionPattern.patterns',
-			'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName'
+			'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern'
 		),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'UnionPattern.patterns'
@@ -5667,6 +5675,7 @@ function withUnionPattern(node: object, setter: string, args: readonly unknown[]
 									| T.ComplexPattern
 									| T.DottedName
 									| TSKindId.WildcardPattern
+									| T.CaseParenthesizedPattern
 							  )
 							| Admit<T.SimplePattern>
 						>
@@ -13729,238 +13738,131 @@ function withExceptClauseExceptionAs(node: object, setter: string, args: readonl
 	throw new Error(`except_clause_exception_as has no $with.${setter}`);
 }
 
-export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
-export function buildCaseTuplePattern<V extends Admit<T.ListPatternCasePatterns>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseTuplePatternElements>;
+export function buildCaseTuplePatternElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildCaseTuplePatternElements>;
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+): ReturnType<typeof _buildCaseTuplePatternElements>;
+export function buildCaseTuplePatternElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0]);
-	}
-	const built =
+): ReturnType<typeof _buildCaseTuplePatternElements>;
+export function buildCaseTuplePatternElements(...args: unknown[]) {
+	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ListPatternCasePatterns as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseTuplePattern as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('CaseTuplePattern: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0])
-		: _buildCaseTuplePattern(
-				(buildListPatternCasePatterns as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildCaseTuplePattern
-				>[0]
-			);
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+	return _buildCaseTuplePatternElements(elements, options);
 }
-function _buildCaseTuplePattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseTuplePattern.Bound {
-	const _elements = hydrateStored(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
+function _buildCaseTuplePatternElements(
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.CaseTuplePatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
+	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'case_tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern', { elements: _elements });
+	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseTuplePattern as const, { _elements });
+	handle?.verifyStored?.(TSKindId.CaseTuplePatternElements as const, { _item });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.CaseTuplePattern as const);
-		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, _elements);
-		return node as unknown as T.CaseTuplePattern.Bound;
+		const record = arena.record(TSKindId.CaseTuplePatternElements as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.CaseTuplePatternElements.Bound;
 	});
 }
 
-function _buildCaseTuplePattern$patch(
+function _buildCaseTuplePatternElements$patch(
 	source: object,
-	value?: Admit<T.ListPatternCasePatterns>
-): T.CaseTuplePattern.Bound {
-	const _elements = hydrateStored(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.CaseTuplePatternElements.Bound {
+	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
+	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'case_tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern', { elements: _elements });
+	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseTuplePattern as const, { _elements });
+	handle?.verifyStored?.(TSKindId.CaseTuplePatternElements as const, { _item });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.CaseTuplePattern as const);
-		const carried = carriedSlot(source, 'elements', _elements);
-		patchCell(arena, record, 2, carried);
-		const node = arena.view(record, 2, carried);
-		return node as unknown as T.CaseTuplePattern.Bound;
+		const record = arena.copy(source, TSKindId.CaseTuplePatternElements as const);
+		patchList(arena, record, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.CaseTuplePatternElements.Bound;
 	});
 }
-function withCaseTuplePattern(node: object, setter: string, args: readonly unknown[]): unknown {
+function withCaseTuplePatternElements(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'items',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ListPatternCasePatterns as const, optional: true, make: buildListPatternCasePatterns },
-								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseTuplePattern$patch(node, value)
+		case 'items': {
+			const inputs = builtInputs(node);
+			const options = inputs.options as {
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			};
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>) =>
+				rebuilt(node, handle, () =>
+					typeof vs[0] === 'object' &&
+					vs[0] !== null &&
+					!Array.isArray(vs[0]) &&
+					!('$type' in (vs[0] as object)) &&
+					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								_buildCaseTuplePatternElements$patch(
+									node,
+									restItems(vs.slice(1)) as unknown as typeof vs,
+									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
+										? { ...options, delimiter: undefined }
+										: options
+								),
+								vs[0] as object
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ListPatternCasePatterns
-			);
-	}
-	throw new Error(`case_tuple_pattern has no $with.${setter}`);
-}
-
-export function buildCaseListPattern(): T.EmptyCaseListPattern;
-export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ListPatternCasePatterns as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseListPattern as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('CaseListPattern: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0])
-		: _buildCaseListPattern(
-				(buildListPatternCasePatterns as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildCaseListPattern
-				>[0]
-			);
-}
-function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseListPattern.Bound {
-	const _elements = hydrateStored(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'case_list_pattern', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseListPattern as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.CaseListPattern as const);
-		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record, 2, _elements);
-		return node as unknown as T.CaseListPattern.Bound;
-	});
-}
-
-function _buildCaseListPattern$patch(
-	source: object,
-	value?: Admit<T.ListPatternCasePatterns>
-): T.CaseListPattern.Bound {
-	const _elements = hydrateStored(value);
-	const listView = ownerView(_elements, '_item');
-	if (listView.length === undefined) refuseParsedStub('_elements');
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'case_list_pattern', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CaseListPattern as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.CaseListPattern as const);
-		const carried = carriedSlot(source, 'elements', _elements);
-		patchCell(arena, record, 2, carried);
-		const node = arena.view(record, 2, carried);
-		return node as unknown as T.CaseListPattern.Bound;
-	});
-}
-function withCaseListPattern(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'items',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.ListPatternCasePatterns as const, optional: true, make: buildListPatternCasePatterns },
-								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseListPattern$patch(node, value)
+						: _buildCaseTuplePatternElements$patch(
+								node,
+								restItems(vs),
+								restItems(vs).length === 1 && options.delimiter === Delimiter.None
+									? { ...options, delimiter: undefined }
+									: options
 							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.ListPatternCasePatterns
+				)
 			);
+		}
+		case 'delimiter': {
+			const inputs = builtInputs(node);
+			const elements = inputs.elements as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+			const options = inputs.options as {
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			};
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildCaseTuplePatternElements$patch(node, elements, { ...options, delimiter: v }))
+			);
+		}
 	}
-	throw new Error(`case_list_pattern has no $with.${setter}`);
+	throw new Error(`case_tuple_pattern_elements has no $with.${setter}`);
 }
 
 export function buildPrintArguments<A extends NonEmptyArgs<Admit<T.Expression>>>(
@@ -18994,6 +18896,336 @@ function withYieldFromClause(node: object, setter: string, args: readonly unknow
 	throw new Error(`yield_from_clause has no $with.${setter}`);
 }
 
+export function buildCaseListPattern(): T.EmptyCaseListPattern;
+export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ListPatternCasePatterns as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseListPattern as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('CaseListPattern: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0])
+		: _buildCaseListPattern(
+				(buildListPatternCasePatterns as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildCaseListPattern
+				>[0]
+			);
+}
+function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseListPattern.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_list_pattern', { elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseListPattern as const, { _elements });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CaseListPattern as const);
+		storeCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
+		return node as unknown as T.CaseListPattern.Bound;
+	});
+}
+
+function _buildCaseListPattern$patch(
+	source: object,
+	value?: Admit<T.ListPatternCasePatterns>
+): T.CaseListPattern.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_list_pattern', { elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseListPattern as const, { _elements });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CaseListPattern as const);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
+		return node as unknown as T.CaseListPattern.Bound;
+	});
+}
+function withCaseListPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ListPatternCasePatterns as const, optional: true, make: buildListPatternCasePatterns },
+								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseListPattern$patch(node, value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ListPatternCasePatterns
+			);
+	}
+	throw new Error(`case_list_pattern has no $with.${setter}`);
+}
+
+export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
+export function buildCaseTuplePattern<V extends Admit<T.CaseTuplePatternElements>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseTuplePatternElements as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseTuplePattern as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('CaseTuplePattern: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0])
+		: _buildCaseTuplePattern(
+				(buildCaseTuplePatternElements as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildCaseTuplePattern
+				>[0]
+			);
+}
+function _buildCaseTuplePattern(value?: Admit<T.CaseTuplePatternElements>): T.CaseTuplePattern.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern', { elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseTuplePattern as const, { _elements });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CaseTuplePattern as const);
+		storeCell(arena, record, 2, _elements);
+		const node = arena.view(record, 2, _elements);
+		return node as unknown as T.CaseTuplePattern.Bound;
+	});
+}
+
+function _buildCaseTuplePattern$patch(
+	source: object,
+	value?: Admit<T.CaseTuplePatternElements>
+): T.CaseTuplePattern.Bound {
+	const _elements = hydrateStored(value);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern', { elements: _elements });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseTuplePattern as const, { _elements });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CaseTuplePattern as const);
+		const carried = carriedSlot(source, 'elements', _elements);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
+		return node as unknown as T.CaseTuplePattern.Bound;
+	});
+}
+function withCaseTuplePattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.CaseTuplePatternElements as const,
+									optional: true,
+									make: buildCaseTuplePatternElements
+								},
+								(value?: Admit<NonNullable<T.CaseTuplePatternElements>>) => _buildCaseTuplePattern$patch(node, value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.CaseTuplePatternElements
+			);
+	}
+	throw new Error(`case_tuple_pattern has no $with.${setter}`);
+}
+
+export function buildCaseParenthesizedPattern<V extends Admit<T.CasePattern>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseParenthesizedPattern>;
+export function buildCaseParenthesizedPattern<V extends Admit<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseParenthesizedPattern>;
+export function buildCaseParenthesizedPattern(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildCaseParenthesizedPattern(args[0] as Parameters<typeof _buildCaseParenthesizedPattern>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.CasePattern as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.CaseParenthesizedPattern as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'CaseParenthesizedPattern: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildCaseParenthesizedPattern(args[0] as Parameters<typeof _buildCaseParenthesizedPattern>[0])
+		: _buildCaseParenthesizedPattern(
+				(buildCasePattern as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildCaseParenthesizedPattern
+				>[0]
+			);
+}
+function _buildCaseParenthesizedPattern(value: Admit<T.CasePattern>): T.CaseParenthesizedPattern.Bound {
+	const _pattern = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_parenthesized_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseParenthesizedPattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.CaseParenthesizedPattern as const);
+		storeCell(arena, record, 2, _pattern);
+		const node = arena.view(record);
+		return node as unknown as T.CaseParenthesizedPattern.Bound;
+	});
+}
+
+function _buildCaseParenthesizedPattern$patch(
+	source: object,
+	value: Admit<T.CasePattern>
+): T.CaseParenthesizedPattern.Bound {
+	const _pattern = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'case_parenthesized_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.CaseParenthesizedPattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.CaseParenthesizedPattern as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		const node = arena.view(record);
+		return node as unknown as T.CaseParenthesizedPattern.Bound;
+	});
+}
+function withCaseParenthesizedPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return hoistedWith(
+				node,
+				'pattern',
+				'_pattern',
+				'content',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.CasePattern>>) =>
+						rebuilt(node, handle, () => _buildCaseParenthesizedPattern$patch(node, value))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildCasePattern(v), TSKindId.CasePattern)),
+				TSKindId.CasePattern
+			);
+	}
+	throw new Error(`case_parenthesized_pattern has no $with.${setter}`);
+}
+
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
 	BoundsSlot extends T.TypeParamTypeVar.Config['bounds']
@@ -19247,6 +19479,52 @@ function withTypeParamParamSpec(node: object, setter: string, args: readonly unk
 			);
 	}
 	throw new Error(`type_param_param_spec has no $with.${setter}`);
+}
+
+export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.ListSplatPattern>>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>
+): T.ParenthesizedPattern.Bound;
+export function buildParenthesizedPattern(
+	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+): T.ParenthesizedPattern.Bound {
+	const _pattern = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedPattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ParenthesizedPattern as const);
+		storeCell(arena, record, 2, _pattern);
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedPattern.Bound;
+	});
+}
+
+function buildParenthesizedPattern$patch(
+	source: object,
+	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+): T.ParenthesizedPattern.Bound {
+	const _pattern = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'parenthesized_pattern', { pattern: _pattern });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ParenthesizedPattern as const, { _pattern });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ParenthesizedPattern as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		const node = arena.view(record);
+		return node as unknown as T.ParenthesizedPattern.Bound;
+	});
+}
+function withParenthesizedPattern(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'pattern':
+			return applySetter(args, (value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>) =>
+				rebuilt(node, handle, () => buildParenthesizedPattern$patch(node, value))
+			);
+	}
+	throw new Error(`parenthesized_pattern has no $with.${setter}`);
 }
 
 export function buildStringStart<V extends Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>>(
@@ -21652,8 +21930,7 @@ export type FluentKindMap = {
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	tuple_elements: T.TupleElements.Bound;
 	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
-	case_tuple_pattern: T.CaseTuplePattern.Bound;
-	case_list_pattern: T.CaseListPattern.Bound;
+	case_tuple_pattern_elements: T.CaseTuplePatternElements.Bound;
 	print_arguments: T.PrintArguments.Bound;
 	print_chevron_arguments: T.PrintChevronArguments.Bound;
 	print_statement_chevron: T.PrintStatementChevron.Bound;
@@ -21698,9 +21975,13 @@ export type FluentKindMap = {
 	suite_empty: T.SuiteEmpty.Bound;
 	comparison_operator_comparator: T.ComparisonOperatorComparator.Bound;
 	yield_from_clause: T.YieldFromClause.Bound;
+	case_list_pattern: T.CaseListPattern.Bound;
+	case_tuple_pattern: T.CaseTuplePattern.Bound;
+	case_parenthesized_pattern: T.CaseParenthesizedPattern.Bound;
 	type_param_type_var: T.TypeParamTypeVar.Bound;
 	type_param_type_var_tuple: T.TypeParamTypeVarTuple.Bound;
 	type_param_param_spec: T.TypeParamParamSpec.Bound;
+	parenthesized_pattern: T.ParenthesizedPattern.Bound;
 	string_start: T.StringStart.Bound;
 	string_fragment: T.StringFragment;
 	escape_interpolation: T.EscapeInterpolation;
@@ -21862,8 +22143,7 @@ export const _factoryMap = {
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
 	except_clause_exception_as: buildExceptClauseExceptionAs,
-	case_tuple_pattern: buildCaseTuplePattern,
-	case_list_pattern: buildCaseListPattern,
+	case_tuple_pattern_elements: buildCaseTuplePatternElements,
 	print_arguments: buildPrintArguments,
 	print_chevron_arguments: buildPrintChevronArguments,
 	print_statement_chevron: buildPrintStatementChevron,
@@ -21908,9 +22188,13 @@ export const _factoryMap = {
 	suite_empty: buildSuiteEmpty,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
+	case_list_pattern: buildCaseListPattern,
+	case_tuple_pattern: buildCaseTuplePattern,
+	case_parenthesized_pattern: buildCaseParenthesizedPattern,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
+	parenthesized_pattern: buildParenthesizedPattern,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,
@@ -22085,40 +22369,43 @@ export const builtViews: BuiltViews = Object.freeze({
 		280: withTuplePatternElements,
 		282: withTupleElements,
 		283: withExceptClauseExceptionAs,
-		284: withCaseTuplePattern,
-		285: withCaseListPattern,
-		286: withPrintArguments,
-		287: withPrintChevronArguments,
-		288: withPrintStatementChevron,
-		289: withPrintStatementPlain,
-		291: withClassPatternArguments,
-		292: withComprehensionClauses,
-		298: withSimplePatternNegative,
-		299: withExceptClauseExceptionList,
-		300: withExceptClauseException,
-		301: withParenthesizedImportList,
-		304: withAssignmentEq,
-		305: withAssignmentType,
-		306: withAssignmentTyped,
-		307: withExpressionStatementTuple,
-		308: withWithClauseBare,
-		309: withWithClauseParen,
-		310: withSuiteInline,
-		311: withSuiteBlock,
-		312: withSuiteEmpty,
-		313: withComparisonOperatorComparator,
-		314: withYieldFromClause,
-		315: withTypeParamTypeVar,
-		316: withTypeParamTypeVarTuple,
-		317: withTypeParamParamSpec,
-		319: withConstructorDeclaration,
-		321: withBlockClassDeclaration,
-		322: withSuiteBlockClassDeclaration,
-		323: withDecoratedDefinitionClassDeclaration,
-		361: withAsPatternTarget,
-		362: withFormatExpression,
-		363: withMethodDeclaration,
-		364: withNames
+		284: withCaseTuplePatternElements,
+		285: withPrintArguments,
+		286: withPrintChevronArguments,
+		287: withPrintStatementChevron,
+		288: withPrintStatementPlain,
+		290: withClassPatternArguments,
+		291: withComprehensionClauses,
+		297: withSimplePatternNegative,
+		298: withExceptClauseExceptionList,
+		299: withExceptClauseException,
+		300: withParenthesizedImportList,
+		303: withAssignmentEq,
+		304: withAssignmentType,
+		305: withAssignmentTyped,
+		306: withExpressionStatementTuple,
+		307: withWithClauseBare,
+		308: withWithClauseParen,
+		309: withSuiteInline,
+		310: withSuiteBlock,
+		311: withSuiteEmpty,
+		312: withComparisonOperatorComparator,
+		313: withYieldFromClause,
+		315: withCaseListPattern,
+		316: withCaseTuplePattern,
+		317: withCaseParenthesizedPattern,
+		318: withTypeParamTypeVar,
+		319: withTypeParamTypeVarTuple,
+		320: withTypeParamParamSpec,
+		322: withParenthesizedPattern,
+		323: withConstructorDeclaration,
+		325: withBlockClassDeclaration,
+		326: withSuiteBlockClassDeclaration,
+		327: withDecoratedDefinitionClassDeclaration,
+		366: withAsPatternTarget,
+		367: withFormatExpression,
+		368: withMethodDeclaration,
+		369: withNames
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -22269,37 +22556,40 @@ export const builtViews: BuiltViews = Object.freeze({
 		284: 3,
 		285: 3,
 		286: 3,
-		287: 3,
-		288: 4,
-		289: 3,
+		287: 4,
+		288: 3,
+		290: 3,
 		291: 3,
-		292: 3,
+		297: 3,
 		298: 3,
 		299: 3,
 		300: 3,
-		301: 3,
+		303: 4,
 		304: 4,
-		305: 4,
-		306: 5,
+		305: 5,
+		306: 3,
 		307: 3,
 		308: 3,
 		309: 3,
 		310: 3,
 		311: 3,
-		312: 3,
-		313: 4,
-		314: 3,
-		315: 4,
+		312: 4,
+		313: 3,
+		315: 3,
 		316: 3,
 		317: 3,
-		319: 7,
-		321: 3,
+		318: 4,
+		319: 3,
+		320: 3,
 		322: 3,
-		323: 4,
-		361: 3,
-		362: 6,
-		363: 8,
-		364: 3
+		323: 7,
+		325: 3,
+		326: 3,
+		327: 4,
+		366: 3,
+		367: 6,
+		368: 8,
+		369: 3
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -22452,13 +22742,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		286: 2,
 		287: 2,
 		288: 2,
-		289: 2,
+		290: 2,
 		291: 2,
-		292: 2,
+		297: 2,
 		298: 2,
 		299: 2,
 		300: 2,
-		301: 2,
+		303: 2,
 		304: 2,
 		305: 2,
 		306: 2,
@@ -22469,18 +22759,21 @@ export const builtViews: BuiltViews = Object.freeze({
 		311: 2,
 		312: 2,
 		313: 2,
-		314: 2,
 		315: 2,
 		316: 2,
 		317: 2,
-		319: 3,
-		321: 2,
+		318: 2,
+		319: 2,
+		320: 2,
 		322: 2,
-		323: 2,
-		361: 2,
-		362: 3,
-		363: 3,
-		364: 2
+		323: 3,
+		325: 2,
+		326: 2,
+		327: 2,
+		366: 2,
+		367: 3,
+		368: 3,
+		369: 2
 	}),
 	places: Object.freeze({
 		72: [[2, false, '_content']],
@@ -22929,87 +23222,93 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_value'],
 			[3, false, '_alias']
 		],
-		284: [[2, false, '_elements']],
-		285: [[2, false, '_elements']],
+		284: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		285: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
 		286: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
 		287: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		288: [
 			[2, false, '_chevron'],
 			[3, false, '_arguments']
 		],
-		289: [[2, false, '_arguments']],
-		291: [
+		288: [[2, false, '_arguments']],
+		290: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		292: [[2, true, '_content']],
-		298: [[2, false, '_value']],
-		299: [[2, true, '_value']],
-		300: [[2, false, '_content']],
-		301: [[2, false, '_import_list']],
-		304: [
+		291: [[2, true, '_content']],
+		297: [[2, false, '_value']],
+		298: [[2, true, '_value']],
+		299: [[2, false, '_content']],
+		300: [[2, false, '_import_list']],
+		303: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		305: [
+		304: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		306: [
+		305: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		307: [
+		306: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		308: [
+		307: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		309: [[2, false, '_with_items']],
-		310: [[2, false, '_statements']],
-		311: [[2, false, '_block']],
-		312: [[2, false, '_newline']],
-		313: [
+		308: [[2, false, '_with_items']],
+		309: [[2, false, '_statements']],
+		310: [[2, false, '_block']],
+		311: [[2, false, '_newline']],
+		312: [
 			[2, false, '_operators'],
 			[3, false, '_primary_expression']
 		],
-		314: [[2, false, '_expression']],
-		315: [
+		313: [[2, false, '_expression']],
+		315: [[2, false, '_elements']],
+		316: [[2, false, '_elements']],
+		317: [[2, false, '_pattern']],
+		318: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		316: [[2, false, '_name']],
-		317: [[2, false, '_name']],
-		319: [
+		319: [[2, false, '_name']],
+		320: [[2, false, '_name']],
+		322: [[2, false, '_pattern']],
+		323: [
 			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
 			[6, false, '_body']
 		],
-		321: [[2, true, '_statements']],
-		322: [[2, false, '_block_class_declaration']],
-		323: [
+		325: [[2, true, '_statements']],
+		326: [[2, false, '_block_class_declaration']],
+		327: [
 			[2, true, '_decorator'],
 			[3, false, '_definition']
 		],
-		361: [[2, false, '_content']],
-		362: [
+		366: [[2, false, '_content']],
+		367: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		363: [
+		368: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -23017,7 +23316,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_body']
 		],
-		364: [
+		369: [
 			[2, true, '_name'],
 			['side', true, false]
 		]

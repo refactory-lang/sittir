@@ -124,8 +124,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly tupleElements: Builders['buildTupleElements'];
 	readonly exceptClauseExceptionAs: Builders['buildExceptClauseExceptionAs'];
-	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
-	readonly caseListPattern: Builders['buildCaseListPattern'];
+	readonly caseTuplePatternElements: Builders['buildCaseTuplePatternElements'];
 	readonly printArguments: Builders['buildPrintArguments'];
 	readonly printChevronArguments: Builders['buildPrintChevronArguments'];
 	readonly printStatementChevron: Builders['buildPrintStatementChevron'];
@@ -152,9 +151,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly suiteInline: Builders['buildSuiteInline'];
 	readonly suiteBlock: Builders['buildSuiteBlock'];
 	readonly suiteEmpty: Builders['buildSuiteEmpty'];
+	readonly caseListPattern: Builders['buildCaseListPattern'];
+	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
+	readonly caseParenthesizedPattern: Builders['buildCaseParenthesizedPattern'];
 	readonly typeParamTypeVar: Builders['buildTypeParamTypeVar'];
 	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
 	readonly typeParamParamSpec: Builders['buildTypeParamParamSpec'];
+	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly blockClassDeclaration: Builders['buildBlockClassDeclaration'];
 	readonly suiteBlockClassDeclaration: Builders['buildSuiteBlockClassDeclaration'];
@@ -344,7 +347,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		attribute: $at('buildAttribute'),
 		listSplat: $at('buildSpreadPattern'),
 		tuple: $at('buildTuplePattern'),
-		list: $at('buildListPattern')
+		list: $at('buildListPattern'),
+		parenthesized: $at('buildParenthesizedPattern')
 	} as const);
 	const assignment: Overlay.Routes<Builders>['assignment'] = Object.freeze({
 		eq: $at('buildAssignmentEq'),
@@ -476,6 +480,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const keywordPattern$wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'] =
 		K.keywordPattern$wildcardPattern($at('buildKeywordPattern'), TSKindId.WildcardPattern);
+	const keywordPattern$caseParenthesizedPattern: Overlay.Routes<Builders>['keywordPattern$caseParenthesizedPattern'] =
+		K.keywordPattern$caseParenthesizedPattern($at('buildKeywordPattern'), $at('buildCaseParenthesizedPattern'));
 	const keywordPattern$hex$long: Overlay.Routes<Builders>['keywordPattern$hex$long'] = K.keywordPattern$hex$long(
 		$at('buildKeywordPattern'),
 		integerHex.long
@@ -550,7 +556,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negative: keywordPattern$negative,
 			complexPattern: keywordPattern$complexPattern,
 			dottedName: keywordPattern$dottedName,
-			wildcardPattern: keywordPattern$wildcardPattern
+			wildcardPattern: keywordPattern$wildcardPattern,
+			caseParenthesizedPattern: keywordPattern$caseParenthesizedPattern
 		} as const)
 	);
 	const simplePattern$classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'] =
@@ -625,6 +632,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const simplePattern$wildcardPattern: Overlay.Routes<Builders>['simplePattern$wildcardPattern'] =
 		K.simplePattern$wildcardPattern($at('buildSimplePattern'), TSKindId.WildcardPattern);
+	const simplePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['simplePattern$caseParenthesizedPattern'] =
+		K.simplePattern$caseParenthesizedPattern(F.buildSimplePattern, $at('buildCaseParenthesizedPattern'));
 	const simplePattern$hex$long: Overlay.Routes<Builders>['simplePattern$hex$long'] = K.simplePattern$hex$long(
 		F.buildSimplePattern,
 		integerHex.long
@@ -703,7 +712,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negative: simplePattern$negative,
 			complexPattern: simplePattern$complexPattern,
 			dottedName: simplePattern$dottedName,
-			wildcardPattern: simplePattern$wildcardPattern
+			wildcardPattern: simplePattern$wildcardPattern,
+			caseParenthesizedPattern: simplePattern$caseParenthesizedPattern
 		} as const)
 	);
 	const casePattern$caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'] = K.casePattern$caseAsPattern(
@@ -760,6 +770,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$keywordPattern$dottedName(F.buildCasePattern, keywordPattern.dottedName);
 	const casePattern$keywordPattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$wildcardPattern'] =
 		K.casePattern$keywordPattern$wildcardPattern(F.buildCasePattern, keywordPattern.wildcardPattern);
+	const casePattern$keywordPattern$caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseParenthesizedPattern'] =
+		K.casePattern$keywordPattern$caseParenthesizedPattern(F.buildCasePattern, keywordPattern.caseParenthesizedPattern);
 	const casePattern$keywordPattern$hex$long: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$long'] =
 		K.casePattern$keywordPattern$hex$long(F.buildCasePattern, keywordPattern.hex.long);
 	const casePattern$keywordPattern$hex$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$plain'] =
@@ -826,6 +838,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$simplePattern$dottedName(F.buildCasePattern, simplePattern.dottedName);
 	const casePattern$simplePattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$simplePattern$wildcardPattern'] =
 		K.casePattern$simplePattern$wildcardPattern(F.buildCasePattern, simplePattern.wildcardPattern);
+	const casePattern$simplePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseParenthesizedPattern'] =
+		K.casePattern$simplePattern$caseParenthesizedPattern(F.buildCasePattern, simplePattern.caseParenthesizedPattern);
 	const casePattern$simplePattern$hex$long: Overlay.Routes<Builders>['casePattern$simplePattern$hex$long'] =
 		K.casePattern$simplePattern$hex$long(F.buildCasePattern, simplePattern.hex.long);
 	const casePattern$simplePattern$hex$plain: Overlay.Routes<Builders>['casePattern$simplePattern$hex$plain'] =
@@ -900,7 +914,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					negative: casePattern$keywordPattern$negative,
 					complexPattern: casePattern$keywordPattern$complexPattern,
 					dottedName: casePattern$keywordPattern$dottedName,
-					wildcardPattern: casePattern$keywordPattern$wildcardPattern
+					wildcardPattern: casePattern$keywordPattern$wildcardPattern,
+					caseParenthesizedPattern: casePattern$keywordPattern$caseParenthesizedPattern
 				} as const)
 			),
 			simplePattern: Object.freeze(
@@ -952,7 +967,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					negative: casePattern$simplePattern$negative,
 					complexPattern: casePattern$simplePattern$complexPattern,
 					dottedName: casePattern$simplePattern$dottedName,
-					wildcardPattern: casePattern$simplePattern$wildcardPattern
+					wildcardPattern: casePattern$simplePattern$wildcardPattern,
+					caseParenthesizedPattern: casePattern$simplePattern$caseParenthesizedPattern
 				} as const)
 			)
 		} as const)
@@ -1021,6 +1037,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$dottedName($at('buildKeyValuePattern'), $at('buildDottedName'));
 	const keyValuePattern$wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'] =
 		K.keyValuePattern$wildcardPattern($at('buildKeyValuePattern'), TSKindId.WildcardPattern);
+	const keyValuePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['keyValuePattern$caseParenthesizedPattern'] =
+		K.keyValuePattern$caseParenthesizedPattern($at('buildKeyValuePattern'), $at('buildCaseParenthesizedPattern'));
 	const keyValuePattern$hex$long: Overlay.Routes<Builders>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
 		$at('buildKeyValuePattern'),
 		integerHex.long
@@ -1096,7 +1114,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negative: keyValuePattern$negative,
 			complexPattern: keyValuePattern$complexPattern,
 			dottedName: keyValuePattern$dottedName,
-			wildcardPattern: keyValuePattern$wildcardPattern
+			wildcardPattern: keyValuePattern$wildcardPattern,
+			caseParenthesizedPattern: keyValuePattern$caseParenthesizedPattern
 		} as const)
 	);
 	const integer: Overlay.Routes<Builders>['integer'] = Object.freeze(
@@ -2449,8 +2468,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		tupleElements: $at('buildTupleElements'),
 		exceptClauseExceptionAs: $at('buildExceptClauseExceptionAs'),
-		caseTuplePattern: $at('buildCaseTuplePattern'),
-		caseListPattern: $at('buildCaseListPattern'),
+		caseTuplePatternElements: $at('buildCaseTuplePatternElements'),
 		printArguments: $at('buildPrintArguments'),
 		printChevronArguments: $at('buildPrintChevronArguments'),
 		printStatementChevron: $at('buildPrintStatementChevron'),
@@ -2477,9 +2495,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		suiteInline: $at('buildSuiteInline'),
 		suiteBlock: $at('buildSuiteBlock'),
 		suiteEmpty: $at('buildSuiteEmpty'),
+		caseListPattern: $at('buildCaseListPattern'),
+		caseTuplePattern: $at('buildCaseTuplePattern'),
+		caseParenthesizedPattern: $at('buildCaseParenthesizedPattern'),
 		typeParamTypeVar: $at('buildTypeParamTypeVar'),
 		typeParamTypeVarTuple: $at('buildTypeParamTypeVarTuple'),
 		typeParamParamSpec: $at('buildTypeParamParamSpec'),
+		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		blockClassDeclaration: $at('buildBlockClassDeclaration'),
 		suiteBlockClassDeclaration: $at('buildSuiteBlockClassDeclaration'),

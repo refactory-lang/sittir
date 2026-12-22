@@ -3408,7 +3408,7 @@ The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the
 
 ### `packages/types/src/vocabulary/features/destructuring/tuple-patterns/pattern.ts::Pattern::Expression::Parenthesized`
 
-The `pattern.expression.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, while `(p,)` is a one-element `pattern.expression.collection.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
+The `pattern.expression.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, and so does python's, in a case clause and on a target, while `(p,)` is a one-element `pattern.expression.collection.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
 
 ### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Element::Pair`
 

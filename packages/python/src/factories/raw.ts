@@ -142,8 +142,7 @@ export const buildTypeParamsItems = dispatched(() => backend().buildTypeParamsIt
 export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
 export const buildTupleElements = dispatched(() => backend().buildTupleElements);
 export const buildExceptClauseExceptionAs = dispatched(() => backend().buildExceptClauseExceptionAs);
-export const buildCaseTuplePattern = dispatched(() => backend().buildCaseTuplePattern);
-export const buildCaseListPattern = dispatched(() => backend().buildCaseListPattern);
+export const buildCaseTuplePatternElements = dispatched(() => backend().buildCaseTuplePatternElements);
 export const buildPrintArguments = dispatched(() => backend().buildPrintArguments);
 export const buildPrintChevronArguments = dispatched(() => backend().buildPrintChevronArguments);
 export const buildPrintStatementChevron = dispatched(() => backend().buildPrintStatementChevron);
@@ -188,9 +187,13 @@ export const buildSuiteBlock = dispatched(() => backend().buildSuiteBlock);
 export const buildSuiteEmpty = dispatched(() => backend().buildSuiteEmpty);
 export const buildComparisonOperatorComparator = dispatched(() => backend().buildComparisonOperatorComparator);
 export const buildYieldFromClause = dispatched(() => backend().buildYieldFromClause);
+export const buildCaseListPattern = dispatched(() => backend().buildCaseListPattern);
+export const buildCaseTuplePattern = dispatched(() => backend().buildCaseTuplePattern);
+export const buildCaseParenthesizedPattern = dispatched(() => backend().buildCaseParenthesizedPattern);
 export const buildTypeParamTypeVar = dispatched(() => backend().buildTypeParamTypeVar);
 export const buildTypeParamTypeVarTuple = dispatched(() => backend().buildTypeParamTypeVarTuple);
 export const buildTypeParamParamSpec = dispatched(() => backend().buildTypeParamParamSpec);
+export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildStringStart = dispatched(() => backend().buildStringStart);
 export const buildStringFragment = dispatched(() => backend().buildStringFragment);
 export const buildEscapeInterpolation = dispatched(() => backend().buildEscapeInterpolation);
@@ -353,8 +356,7 @@ export const _factoryMap = {
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
 	except_clause_exception_as: buildExceptClauseExceptionAs,
-	case_tuple_pattern: buildCaseTuplePattern,
-	case_list_pattern: buildCaseListPattern,
+	case_tuple_pattern_elements: buildCaseTuplePatternElements,
 	print_arguments: buildPrintArguments,
 	print_chevron_arguments: buildPrintChevronArguments,
 	print_statement_chevron: buildPrintStatementChevron,
@@ -399,9 +401,13 @@ export const _factoryMap = {
 	suite_empty: buildSuiteEmpty,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
+	case_list_pattern: buildCaseListPattern,
+	case_tuple_pattern: buildCaseTuplePattern,
+	case_parenthesized_pattern: buildCaseParenthesizedPattern,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
+	parenthesized_pattern: buildParenthesizedPattern,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,

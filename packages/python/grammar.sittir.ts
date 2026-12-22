@@ -81,6 +81,17 @@ const SPLAT_OUTSIDE_SEQUENCE_WITNESSES = [
 	{ text: 'match x:\n    case {"k": *a}:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
 	{ text: 'match x:\n    case *a | b:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION }
 ] as const;
+const WITH_PARENTHESES = ($: any, member: any) => choice(member, $.parenthesized_pattern);
+const caseTupleElements = ($: any) => tupleElements(field('item', choice($.case_pattern, $.splat_pattern_list)));
+const PARENTHESIZED_PATTERN_GAP = [
+	{ text: '(x) = y\n', form: ['(', { symbol: 'pattern' }, ')'], kind: 'tuple_pattern', meaning: 'Binds the entire value, rather than unpacking a one-element tuple.' },
+	{
+		text: 'match x:\n    case (a):\n        pass\n',
+		form: ['(', { symbol: 'pattern' }, ')'],
+		kind: 'tuple_pattern',
+		meaning: 'Matches what the pattern inside it matches, rather than a one-element sequence, which takes its comma.'
+	}
+] as const;
 const DOUBLE_STAR_WILDCARD_WITNESSES = [
 	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
 ] as const;
@@ -451,6 +462,8 @@ export default grammar(enrich(base), wire({
 			4: field('alternative')
 		},
 
+		pattern: { '.': WITH_PARENTHESES },
+
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
 		_simple_pattern: [
 			{ '10': ($) => choice($.integer, $.float, seq('-', field('value', choice($.integer, $.float)))) },
@@ -641,10 +654,14 @@ export default grammar(enrich(base), wire({
 		_tuple_pattern_elements: vocabulary(($) => tupleElements(field('item', $.pattern))),
 		tuple_pattern: reauthored(
 			'semantic-gap',
-			[{ text: '(x) = y\n', form: ['(', { symbol: 'pattern' }, ')'], kind: 'tuple_pattern', meaning: 'Binds the entire value, rather than unpacking a one-element tuple (#550).' }],
+			PARENTHESIZED_PATTERN_GAP,
 			($, original) => edit(original, { 1: field('elements', optional(alias($._tuple_pattern_elements, $.tuple_pattern_elements))) })
 		),
-		case_pattern_list: vocabulary(($) => tupleElements(field('item', choice($.case_pattern, $.splat_pattern_list)))),
+		_pattern_without_splat: vocabulary({ serves: 'tuple_pattern' }, () =>
+			edit(copy.base('pattern', { name: '_pattern_without_splat' }), { '.': narrow.except(match('list_splat_pattern')) }, { '.': WITH_PARENTHESES })
+		),
+		parenthesized_pattern: vocabulary({ serves: 'tuple_pattern' }, ($) => edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: field('pattern', $._pattern_without_splat) })),
+		case_pattern_list: vocabulary(($) => caseTupleElements($)),
 		case_clause: reauthored(
 			'semantic-gap',
 			[
@@ -697,8 +714,7 @@ export default grammar(enrich(base), wire({
 
 		// See docs/python-grammar-sittir-glossary.md::format_specifier
 		// See docs/python-grammar-sittir-glossary.md::case_tuple_pattern
-		case_tuple_pattern: vocabulary(($) => seq('(', optional(field('elements', $.list_pattern_case_patterns)), ')')),
-		case_list_pattern: vocabulary(($) => seq('[', optional(field('elements', $.list_pattern_case_patterns)), ']')),
+		case_tuple_pattern_elements: vocabulary(($) => caseTupleElements($)),
 
 		_print_arguments: vocabulary(($) =>
 			seq(field('item', $.expression), repeat(seq(',', field('item', $.expression))), optional(','))
@@ -719,8 +735,8 @@ export default grammar(enrich(base), wire({
 				choice(
 					$.class_pattern,
 					$.union_pattern,
-					$.case_list_pattern,
-					$.case_tuple_pattern,
+					alias(edit(copy('_list_pattern', { name: 'case_list_pattern' }), { 1: ($$) => optional(field('elements', $$.list_pattern_case_patterns)) }), $.case_list_pattern),
+					alias(edit(copy('_tuple_pattern', { name: 'case_tuple_pattern' }), { 1: ($$) => optional(field('elements', $$.case_tuple_pattern_elements)) }), $.case_tuple_pattern),
 					$.dict_pattern,
 					$.string,
 					$.concatenated_string,
@@ -730,7 +746,8 @@ export default grammar(enrich(base), wire({
 					seq(optional('-'), choice($.integer, $.float)),
 					$.complex_pattern,
 					$.dotted_name,
-					alias($._wildcard_pattern, $.wildcard_pattern)
+					alias($._wildcard_pattern, $.wildcard_pattern),
+					alias(edit(copy('_tuple_pattern', { name: 'case_parenthesized_pattern' }), { 1: ($$) => field('pattern', $$.case_pattern) }), $.case_parenthesized_pattern)
 				)
 			)
 		),

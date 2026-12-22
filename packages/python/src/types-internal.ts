@@ -179,6 +179,7 @@ export interface SubBuilderRowKind {
 	'pattern.identifier': TSKindId.Identifier;
 	'pattern.list': TSKindId.ListPattern;
 	'pattern.listSplat': TSKindId.SpreadPattern;
+	'pattern.parenthesized': TSKindId.ParenthesizedPattern;
 	'pattern.subscript': TSKindId.Subscript;
 	'pattern.tuple': TSKindId.TuplePattern;
 	'primaryExpression.attribute': TSKindId.Attribute;

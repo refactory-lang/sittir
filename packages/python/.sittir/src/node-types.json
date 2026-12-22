@@ -34,6 +34,36 @@
     ]
   },
   {
+    "type": "_pattern_without_splat",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "attribute",
+        "named": true
+      },
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "list_pattern",
+        "named": true
+      },
+      {
+        "type": "parenthesized_pattern",
+        "named": true
+      },
+      {
+        "type": "subscript",
+        "named": true
+      },
+      {
+        "type": "tuple_pattern",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_statement",
     "named": true,
     "subtypes": [
@@ -389,6 +419,10 @@
       },
       {
         "type": "list_pattern",
+        "named": true
+      },
+      {
+        "type": "parenthesized_pattern",
         "named": true
       },
       {
@@ -1293,6 +1327,22 @@
     }
   },
   {
+    "type": "case_parenthesized_pattern",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "case_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "case_pattern",
     "named": true,
     "fields": {},
@@ -1324,7 +1374,27 @@
         "required": false,
         "types": [
           {
-            "type": "list_pattern_case_patterns",
+            "type": "case_tuple_pattern_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "case_tuple_pattern_elements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "case_pattern",
+            "named": true
+          },
+          {
+            "type": "spread_pattern",
             "named": true
           }
         ]
@@ -2967,6 +3037,10 @@
             "named": true
           },
           {
+            "type": "case_parenthesized_pattern",
+            "named": true
+          },
+          {
             "type": "case_tuple_pattern",
             "named": true
           },
@@ -3086,6 +3160,10 @@
         "types": [
           {
             "type": "case_list_pattern",
+            "named": true
+          },
+          {
+            "type": "case_parenthesized_pattern",
             "named": true
           },
           {
@@ -3691,6 +3769,22 @@
     }
   },
   {
+    "type": "parenthesized_pattern",
+    "named": true,
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_pattern_without_splat",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "pass_statement",
     "named": true,
     "fields": {}
@@ -3936,6 +4030,10 @@
       "types": [
         {
           "type": "case_list_pattern",
+          "named": true
+        },
+        {
+          "type": "case_parenthesized_pattern",
           "named": true
         },
         {
@@ -4867,6 +4965,10 @@
         "types": [
           {
             "type": "case_list_pattern",
+            "named": true
+          },
+          {
+            "type": "case_parenthesized_pattern",
             "named": true
           },
           {
