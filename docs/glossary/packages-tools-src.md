@@ -641,15 +641,15 @@ The reasons a name can have no binding, as the resolver's design lists them. `me
 
 ### `packages/tools/src/scripts/project-oracle.ts::ResolvedSite`
 
-A resolver's answer for one site: its binding's declaration sites and uses, or the reason it has none. The type takes one or the other whole, so an answer can't leave out its uses or carry a binding beside a reason.
+A resolver's answer for one site: its binding's declaration sites and uses, or the reason it has none. The type takes one or the other whole, so an answer can't leave out its uses.
 
 ### `packages/tools/src/scripts/project-oracle.ts::ServedSite`
 
-A language server's answer for one site it was asked about: the places it gave as definitions, none when it found nothing. A place outside the project has a root the case doesn't name, such as the file's address.
+A language server's answer for one site: the places it gave as definitions, none when it found nothing, or `undefined` when the site is outside what is measured and the server wasn't asked. The caller states which, so a lost answer can't pass for a site left out. A place outside the project has a root the case doesn't name, such as the file's address.
 
 ### `packages/tools/src/scripts/project-oracle.ts::compareResolver`
 
-Compares a resolver's answers with a case and returns what is wrong, one line for each, naming the case and the site. An empty list means every site was answered once with exactly its declarations and uses, or exactly its reason. A declaration or use too many counts as much as one too few, because a matching location alone doesn't show that the others are right. A site with no answer, a site with several, and an answer at a place the case doesn't label are wrong too.
+Compares a resolver's answers with a case and returns what is wrong, one line for each, naming the case and the site. An empty list means every site was answered once with exactly its declarations and uses, or exactly its reason. A reason beside a binding is wrong. A declaration or use too many counts as much as one too few, because a matching location alone doesn't show that the others are right. A site with no answer, a site with several, and an answer at a place the case doesn't label are wrong too.
 
 ### `packages/tools/src/scripts/project-oracle.ts::compareServer`
 
@@ -657,10 +657,10 @@ Compares a language server's definitions with a case. A server can say less than
 
 - **`agreements`:** a bound site with exactly its declarations, or an `external` name the server places outside the project.
 - **`unresolved`:** by reason, a site the case leaves unresolved where the server found nothing either.
-- **`excluded`:** a site the server wasn't asked about.
+- **`excluded`:** a site stated as not asked about.
 - **`unanswered`:** a bound site where the server found nothing.
 - **`partial`:** some of a binding's declarations and nothing else. For a call of an overload, TypeScript's server names only the signature the call matches.
-- **`disagreements`:** everything else, with both answers. An answer at a place the case doesn't label is added here.
+- **`disagreements`:** everything else, with both answers, including a site with no answer or several. An answer at a place the case doesn't label is added here.
 
 ### `packages/tools/src/scripts/project-oracle.ts::PositionEncoding`
 
@@ -668,7 +668,7 @@ The unit a language server counts a character's position in, as the client and t
 
 ### `packages/tools/src/scripts/project-oracle.ts::serverSpans`
 
-Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, a position before its line or inside a character, and a range that ends before it starts, since each shows that the server read another text or another encoding.
+Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, a character that is negative, fractional or infinite, a position inside a character, and a range that ends before it starts, since each shows that the server read another text or another encoding.
 
 ### `packages/tools/src/built.ts::runsBuilt`
 

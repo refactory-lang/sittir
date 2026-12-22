@@ -64,7 +64,7 @@ interface Unbound {
 export type ResolvedSite = Site & (Bound | Unbound);
 
 export interface ServedSite extends Site {
-	readonly definitions: readonly Site[];
+	readonly definitions: readonly Site[] | undefined;
 }
 
 interface ServerComparison {
@@ -139,11 +139,10 @@ export function projectCase(name: string, roots: readonly WrittenRoot[], read: (
 			const { label, text } = site;
 			const [start, end] = site.at;
 			const named = `${name} "${label}"`;
-			const [length, needed] = [end - start, byteLength(text)];
-			if (length !== needed)
-				throw new Error(`${named}: ${file} ${start}..${end} has byte length ${length}, and "${text}" has ${needed}`);
-			const spelled = bytes.subarray(start, end).toString();
-			if (spelled !== text) throw new Error(`${named}: ${file} ${start}..${end} reads "${spelled}", not "${text}"`);
+			if (start >= end || bytes.indexOf(text, start) !== start || start + byteLength(text) !== end)
+				throw new Error(
+					`${named}: "${text}" is not the text at ${file} ${start}..${end}, which reads "${bytes.subarray(start, end)}"`
+				);
 			const place = placeText({ root, span: { start, end } });
 			const beside = labels.get(place);
 			if (beside !== undefined) throw new Error(`${name}: "${beside}" and "${label}" label one place`);
@@ -171,6 +170,8 @@ export function projectCases(directory: string): ProjectCase[] {
 
 const samePlaces = (some: readonly Site[], others: readonly Site[]): boolean =>
 	isDeepStrictEqual(placesOf(some), placesOf(others));
+
+const timesAnswered = (times: number): string => (times === 0 ? 'never answered' : `answered ${times} times`);
 
 function isPartOf(some: readonly Site[], all: readonly Site[]): boolean {
 	const places = new Set(placesOf(some));
@@ -201,11 +202,15 @@ function comparing<A extends Site>({ name, sites }: ProjectCase, answers: readon
 export function compareResolver(project: ProjectCase, answers: readonly ResolvedSite[]): readonly string[] {
 	const { named, wanted, bindingAt, bySite, misplaced } = comparing(project, answers);
 	const wrongAt = (site: LabeledSite, [answer, ...more]: readonly ResolvedSite[]): string | undefined => {
-		if (answer === undefined) return 'never answered';
-		if (more.length > 0) return `answered ${more.length + 1} times`;
-		const got = answer.unresolved === undefined ? named(answer.declarations) : `no binding (${answer.unresolved})`;
+		if (answer === undefined || more.length > 0) return timesAnswered(answer === undefined ? 0 : more.length + 1);
+		const got = [
+			...(answer.declarations === undefined ? [] : [named(answer.declarations)]),
+			...(answer.unresolved === undefined ? [] : [`no binding (${answer.unresolved})`])
+		].join(' beside ');
 		if ('unresolved' in site)
-			return answer.unresolved === site.unresolved ? undefined : `expected no binding (${site.unresolved}), got ${got}`;
+			return answer.declarations === undefined && answer.unresolved === site.unresolved
+				? undefined
+				: `expected no binding (${site.unresolved}), got ${got}`;
 		const { declarations, uses } = bindingAt(site);
 		if (answer.unresolved !== undefined || !samePlaces(answer.declarations, declarations))
 			return `expected ${wanted('declaration', declarations)}, got ${got}`;
@@ -228,8 +233,8 @@ export function compareServer(project: ProjectCase, answers: readonly ServedSite
 	let excluded = 0;
 	for (const { site, at, found } of bySite) {
 		const definitions = found[0]?.definitions;
-		if (definitions === undefined) excluded++;
-		else if (found.length > 1) disagreements.push(`${at}: answered ${found.length} times`);
+		if (found.length !== 1) disagreements.push(`${at}: ${timesAnswered(found.length)}`);
+		else if (definitions === undefined) excluded++;
 		else if ('unresolved' in site) {
 			const reason = site.unresolved;
 			if (definitions.length === 0) unresolved[reason] = (unresolved[reason] ?? 0) + 1;
@@ -264,7 +269,8 @@ export function serverSpans(source: string, encoding: PositionEncoding): (range:
 	const indexOf = ({ line, character }: ServerPosition): number => {
 		const range = lines[line];
 		if (range === undefined) throw new Error(`line ${line} is past the last line, ${lines.length - 1}`);
-		if (character < 0) throw new Error(`character ${character} of line ${line} is before the line`);
+		if (!Number.isInteger(character) || character < 0)
+			throw new Error(`character ${character} of line ${line} is not a position`);
 		let index = range.start;
 		let left = character;
 		for (const held of source.slice(range.start, range.end)) {

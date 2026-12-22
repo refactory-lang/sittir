@@ -86,12 +86,20 @@ describe('a case that contradicts itself is refused', () => {
 	const site = { label: 'a, declared', text: 'a', at: [4, 5], declares: 'a' } as const;
 
 	it.each([
-		['a span over other text', [{ ...site, at: [0, 1] }], 'made/up "a, declared": main.ts 0..1 reads "l", not "a"'],
-		['a span past the end', [{ ...site, at: [40, 41] }], 'made/up "a, declared": main.ts 40..41 reads "", not "a"'],
+		[
+			'a span over other text',
+			[{ ...site, at: [0, 1] }],
+			'made/up "a, declared": "a" is not the text at main.ts 0..1, which reads "l"'
+		],
+		[
+			'a span past the end',
+			[{ ...site, at: [40, 41] }],
+			'made/up "a, declared": "a" is not the text at main.ts 40..41, which reads ""'
+		],
 		[
 			'a span longer than its text',
 			[{ ...site, at: [4, 9] }],
-			'made/up "a, declared": main.ts 4..9 has byte length 5, and "a" has 1'
+			'made/up "a, declared": "a" is not the text at main.ts 4..9, which reads "a = a"'
 		],
 		['two sites with one label', [site, { ...site, at: [8, 9] }], 'made/up: two sites are labeled "a, declared"'],
 		[
@@ -130,12 +138,21 @@ describe('a case that contradicts itself is refused', () => {
 		);
 	});
 
-	it('a span that starts or ends inside a character', () => {
-		const at = (start: number, end: number) => (): ProjectCase =>
-			madeUp('éé', [{ label: 'é', text: 'é', at: [start, end], declares: 'é' }]);
-		expect(at(2, 4)).not.toThrow();
-		expect(at(0, 1)).toThrow(new Error('made/up "é": main.ts 0..1 has byte length 1, and "é" has 2'));
-		expect(at(1, 3)).toThrow(/main\.ts 1\.\.3 reads/);
+	it('counts a span in bytes', () => {
+		expect(() => madeUp('éé', [{ label: 'é', text: 'é', at: [2, 4], declares: 'é' }])).not.toThrow();
+	});
+
+	it.each([
+		['ends inside a character', 'éé', 'é', [0, 1]],
+		['starts inside a character', 'éé', 'é', [1, 3]],
+		['holds part of a character the text replaces', '😀', '\ufffd', [0, 3]],
+		['counts back from the end', 'abc', 'b', [-2, -1]],
+		['is not whole', 'abc', 'b', [1.25, 2.25]],
+		['is empty', 'abc', '', [1, 1]]
+	])('a span that %s', (_, source, text, at) => {
+		expect(() => madeUp(source, [{ label: 'it', text, at, declares: 'it' }])).toThrow(
+			/^made\/up "it": ".*" is not the text at main\.ts/
+		);
 	});
 });
 
@@ -251,18 +268,47 @@ describe('a resolver', () => {
 		]);
 	});
 
-	it('gives a binding or a reason, never both', () => {
+	it('that gives a reason beside a binding disagrees, wherever it is', () => {
+		const [report, value] = [siteLabeled(python, 'report, called'), siteLabeled(python, 'value, read')];
 		// @ts-expect-error
-		const mixed: ResolvedSite = { ...placeOf(python.sites[0]!), unresolved: 'undeclared', declarations: [], uses: [] };
+		const refusedAndBound: ResolvedSite = {
+			...placeOf(report),
+			unresolved: 'undeclared',
+			declarations: declared(python, 'outer'),
+			uses: []
+		};
+		// @ts-expect-error
+		const boundAndRefused: ResolvedSite = {
+			...placeOf(value),
+			unresolved: 'dynamic',
+			declarations: declared(python, 'value'),
+			uses: used(python, 'value')
+		};
+		expect(
+			compareResolver(
+				python,
+				changing(
+					changing(resolved(python), report, () => refusedAndBound),
+					value,
+					() => boundAndRefused
+				)
+			)
+		).toEqual([
+			'python/closure "value, read": expected the declaration "value, declared", got "value, declared" beside no binding (dynamic)',
+			'python/closure "report, called": expected no binding (undeclared), got "outer, declared" beside no binding (undeclared)'
+		]);
+	});
+
+	it('cannot leave out its uses', () => {
 		// @ts-expect-error
 		const half: ResolvedSite = { ...placeOf(python.sites[0]!), declarations: [] };
-		expect([mixed, half]).toHaveLength(2);
+		expect(half.uses).toBeUndefined();
 	});
 });
 
 describe('a language server', () => {
 	const NOTHING = { agreements: 0, unresolved: {}, excluded: 0, unanswered: [], partial: [], disagreements: [] };
-	const answering = (project: ProjectCase, label: string, definitions: readonly Site[]) =>
+	const answering = (project: ProjectCase, label: string, definitions: ServedSite['definitions']) =>
 		compareServer(
 			project,
 			changing(served(project), siteLabeled(project, label), (answer) => ({ ...answer, definitions }))
@@ -311,17 +357,27 @@ describe('a language server', () => {
 		]);
 	});
 
-	it('leaves out the sites it was not asked about, and counts them', () => {
-		const uses = served(rust).filter((_, index) => 'uses' in rust.sites[index]!);
-		expect(compareServer(rust, uses)).toEqual({ ...NOTHING, agreements: 6, excluded: 6 });
+	it('is not judged at a site it was not asked about, which is counted', () => {
+		const onUses = served(rust).map((answer, index) =>
+			'uses' in rust.sites[index]! ? answer : { ...answer, definitions: undefined }
+		);
+		expect(compareServer(rust, onUses)).toEqual({ ...NOTHING, agreements: 6, excluded: 6 });
+	});
+
+	it('disagrees at a site with no answer at all', () => {
+		expect(compareServer(rust, served(rust).slice(1))).toEqual({
+			...NOTHING,
+			agreements: 11,
+			disagreements: ['rust/shadowing "consume, declared": never answered']
+		});
 	});
 
 	it('disagrees at a place the case does not label, and at one it answered twice', () => {
-		const [first] = served(rust);
-		const elsewhere: ServedSite = { root: 'lost', span: first!.span, definitions: [] };
-		expect(compareServer(rust, [first!, first!, elsewhere])).toEqual({
+		const answers = served(rust);
+		const elsewhere: ServedSite = { root: 'lost', span: { start: 3, end: 10 }, definitions: [] };
+		expect(compareServer(rust, [...answers, answers[0]!, elsewhere])).toEqual({
 			...NOTHING,
-			excluded: 11,
+			agreements: 11,
 			disagreements: [
 				'rust/shadowing "consume, declared": answered 2 times',
 				'rust/shadowing lost 3..10: answered, but the case labels no name there'
@@ -396,11 +452,13 @@ describe('a language server position', () => {
 	});
 
 	it.each([
-		['ab', 0],
-		['ab\n', 1]
-	])('is refused before its line in %j', (source, line) => {
-		expect(() => spanIn(source, 'utf-16', line, -1, 0)).toThrow(
-			new Error(`character -1 of line ${line} is before the line`)
+		['ab', 0, -1],
+		['ab\n', 1, -1],
+		['ab', 0, 1.5],
+		['ab', 0, Number.POSITIVE_INFINITY]
+	])('is refused in %j when its character on line %i is %d', (source, line, character) => {
+		expect(() => spanIn(source, 'utf-16', line, 0, character)).toThrow(
+			new Error(`character ${character} of line ${line} is not a position`)
 		);
 	});
 
