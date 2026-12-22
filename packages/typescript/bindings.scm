@@ -508,8 +508,7 @@
 (mapped_type type: (_ type: (_) @type))
 (mapped_type_type_parameter) @type.declaration.type_parameter
 (mapped_type_type_parameter type: (_) @bounds)
-(literal_type) @type.literal
-(literal_type (_) @value)
+(literal_type (_) @element)
 (lookup_type) @type.expression.subscript
 (conditional_type) @type.expression.conditional
 (conditional_type left: (_) @checkType right: (_) @extendsType)

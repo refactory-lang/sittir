@@ -5993,8 +5993,6 @@ declare module './type.ts' {
 				| V.Type.Expression.Unit<G>;
 		}
 		type Intersection<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Binary.Logical.And<G>>;
-		interface Literal<G extends GrammarMap, K extends gate.Under<'type.literal'> = 'type.literal'> extends typeAlgebra
-			.Type.Literal<G, K> {}
 		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
 			.Mapped<G, K> {}
 		namespace Mapped {
@@ -7939,7 +7937,6 @@ declare module './map.ts' {
 		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;
 		readonly 'type.expression.unary.unique': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
 		readonly 'type.expression.unit': gate.In<G, features.SystemsTypes, V.Type.Expression.Unit<G>>;
-		readonly 'type.literal': gate.In<G, features.TypeAlgebra, V.Type.Literal<G>>;
 		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
 		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
 		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;

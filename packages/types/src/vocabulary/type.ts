@@ -22,4 +22,5 @@ export namespace Type {
 		readonly $path: K;
 	}
 	export type Identifier<G extends GrammarMap> = V.Identifier.Any<G>;
+	export type Literal<G extends GrammarMap> = V.Literal.Any<G>;
 }

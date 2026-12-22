@@ -73,7 +73,6 @@ describe('an unnamed slot reads under the name of what it holds', () => {
 		['typescript', 'import a, { b } from "m";\n', 'clause.import.names', 'specifiers'],
 		['typescript', 'import { b } from "m";\n', 'clause.import.names', 'specifiers'],
 		['typescript', 'declare const x: number;\n', 'declaration.ambient', 'body'],
-		['typescript', 'type T = "a";\n', 'type.literal', 'value'],
 		['rust', 'fn f() {\n    g::<T>();\n}\n', 'element.type_argument', 'argument'],
 		['rust', 'fn f() {\n    S { a: 1 };\n}\n', 'element.struct.field', 'name']
 	] as const)('%s reads %j as %s with its %s, never content, and builds it back', (grammar, source, path, slot) => {

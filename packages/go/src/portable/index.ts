@@ -624,15 +624,55 @@ export interface PortableIds {
 	type:
 		| 268
 		| TSKindId.ArrayType
+		| TSKindId.EscapeSequenceArm1
+		| TSKindId.EscapeSequenceArm2
+		| TSKindId.EscapeSequenceArm3
+		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceArm5
+		| TSKindId.False
+		| TSKindId.FloatLiteralArm1
+		| TSKindId.FloatLiteralArm2
+		| TSKindId.FloatLiteralArm3
+		| TSKindId.FloatLiteralArm4Arm1
+		| TSKindId.FloatLiteralArm4Arm2
+		| TSKindId.FloatLiteralArm4Arm3
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
 		| TSKindId.Identifier
+		| TSKindId.ImaginaryLiteralArm1
+		| TSKindId.ImaginaryLiteralArm2
+		| TSKindId.ImaginaryLiteralArm3
+		| TSKindId.ImaginaryLiteralArm4
+		| TSKindId.ImaginaryLiteralArm5
+		| TSKindId.ImaginaryLiteralArm6
+		| TSKindId.ImaginaryLiteralArm7
+		| TSKindId.ImaginaryLiteralArm8
+		| TSKindId.ImaginaryLiteralArm9Arm1
+		| TSKindId.ImaginaryLiteralArm9Arm2
+		| TSKindId.ImaginaryLiteralArm9Arm3
 		| TSKindId.ImplicitLengthArrayType
+		| TSKindId.IntLiteralArm1
+		| TSKindId.IntLiteralArm2
+		| TSKindId.IntLiteralArm3
+		| TSKindId.IntLiteralArm4
+		| TSKindId.IntLiteralArm5
+		| TSKindId.InterpretedStringLiteral
+		| TSKindId.InterpretedStringLiteralContent
+		| TSKindId.Nil
 		| TSKindId.ParenthesizedType
 		| TSKindId.PointerType
 		| TSKindId.QualifiedType
+		| TSKindId.RawStringLiteral
+		| TSKindId.RawStringLiteralContent
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.SliceType
-		| TSKindId.StructType;
+		| TSKindId.StructType
+		| TSKindId.True;
 	'type.expression':
 		| 268
 		| TSKindId.ArrayType
@@ -656,6 +696,47 @@ export interface PortableIds {
 	'type.expression.parenthesized': TSKindId.ParenthesizedType;
 	'type.expression.reference': 268 | TSKindId.PointerType;
 	'type.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
+	'type.literal':
+		| TSKindId.EscapeSequenceArm1
+		| TSKindId.EscapeSequenceArm2
+		| TSKindId.EscapeSequenceArm3
+		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceArm5
+		| TSKindId.False
+		| TSKindId.FloatLiteralArm1
+		| TSKindId.FloatLiteralArm2
+		| TSKindId.FloatLiteralArm3
+		| TSKindId.FloatLiteralArm4Arm1
+		| TSKindId.FloatLiteralArm4Arm2
+		| TSKindId.FloatLiteralArm4Arm3
+		| TSKindId.ImaginaryLiteralArm1
+		| TSKindId.ImaginaryLiteralArm2
+		| TSKindId.ImaginaryLiteralArm3
+		| TSKindId.ImaginaryLiteralArm4
+		| TSKindId.ImaginaryLiteralArm5
+		| TSKindId.ImaginaryLiteralArm6
+		| TSKindId.ImaginaryLiteralArm7
+		| TSKindId.ImaginaryLiteralArm8
+		| TSKindId.ImaginaryLiteralArm9Arm1
+		| TSKindId.ImaginaryLiteralArm9Arm2
+		| TSKindId.ImaginaryLiteralArm9Arm3
+		| TSKindId.IntLiteralArm1
+		| TSKindId.IntLiteralArm2
+		| TSKindId.IntLiteralArm3
+		| TSKindId.IntLiteralArm4
+		| TSKindId.IntLiteralArm5
+		| TSKindId.InterpretedStringLiteral
+		| TSKindId.InterpretedStringLiteralContent
+		| TSKindId.Nil
+		| TSKindId.RawStringLiteral
+		| TSKindId.RawStringLiteralContent
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
+		| TSKindId.True;
 }
 
 export interface PortableTexts {
@@ -818,6 +899,7 @@ export interface PortableTexts {
 	'type.expression.parenthesized': never;
 	'type.expression.reference': never;
 	'type.identifier': never;
+	'type.literal': never;
 }
 
 export interface PortableKindsAt {
@@ -1180,6 +1262,7 @@ export interface PortableKindsAt {
 		readonly $path: 'type';
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
+		readonly literal: PortableKindsAt['type.literal'];
 	};
 	'type.expression': {
 		readonly $path: 'type.expression';
@@ -1205,6 +1288,7 @@ export interface PortableKindsAt {
 	'type.expression.parenthesized': { readonly $path: 'type.expression.parenthesized' };
 	'type.expression.reference': { readonly $path: 'type.expression.reference' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
+	'type.literal': { readonly $namespace: 'type.literal' };
 }
 
 export interface PortableIsAt {
@@ -2160,6 +2244,7 @@ export interface PortableIsAt {
 	type: PortableGuard<PortableIds['type'], GoNode, TSKindId, PortableTexts['type']> & {
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
+		readonly literal: PortableIsAt['type.literal'];
 	};
 	'type.expression': PortableGuard<
 		PortableIds['type.expression'],
@@ -2230,6 +2315,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
+	'type.literal': PortableGuard<PortableIds['type.literal'], GoNode, TSKindId, PortableTexts['type.literal']> & {};
 }
 
 export interface PortableKinds {
@@ -2967,18 +3053,58 @@ const table: PortableTable = {
 			ids: [
 				268,
 				TSKindId.ArrayType,
+				TSKindId.EscapeSequenceArm1,
+				TSKindId.EscapeSequenceArm2,
+				TSKindId.EscapeSequenceArm3,
+				TSKindId.EscapeSequenceArm4,
+				TSKindId.EscapeSequenceArm5,
+				TSKindId.False,
+				TSKindId.FloatLiteralArm1,
+				TSKindId.FloatLiteralArm2,
+				TSKindId.FloatLiteralArm3,
+				TSKindId.FloatLiteralArm4Arm1,
+				TSKindId.FloatLiteralArm4Arm2,
+				TSKindId.FloatLiteralArm4Arm3,
 				TSKindId.FunctionType,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
+				TSKindId.ImaginaryLiteralArm1,
+				TSKindId.ImaginaryLiteralArm2,
+				TSKindId.ImaginaryLiteralArm3,
+				TSKindId.ImaginaryLiteralArm4,
+				TSKindId.ImaginaryLiteralArm5,
+				TSKindId.ImaginaryLiteralArm6,
+				TSKindId.ImaginaryLiteralArm7,
+				TSKindId.ImaginaryLiteralArm8,
+				TSKindId.ImaginaryLiteralArm9Arm1,
+				TSKindId.ImaginaryLiteralArm9Arm2,
+				TSKindId.ImaginaryLiteralArm9Arm3,
 				TSKindId.ImplicitLengthArrayType,
+				TSKindId.IntLiteralArm1,
+				TSKindId.IntLiteralArm2,
+				TSKindId.IntLiteralArm3,
+				TSKindId.IntLiteralArm4,
+				TSKindId.IntLiteralArm5,
+				TSKindId.InterpretedStringLiteral,
+				TSKindId.InterpretedStringLiteralContent,
+				TSKindId.Nil,
 				TSKindId.ParenthesizedType,
 				TSKindId.PointerType,
 				TSKindId.QualifiedType,
+				TSKindId.RawStringLiteral,
+				TSKindId.RawStringLiteralContent,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.SliceType,
-				TSKindId.StructType
+				TSKindId.StructType,
+				TSKindId.True
 			],
 			exact: true,
-			targets: ['identifier']
+			targets: ['identifier', 'literal']
 		},
 		'type.expression': {
 			ids: [
@@ -3008,7 +3134,53 @@ const table: PortableTable = {
 		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
 		'type.expression.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
 		'type.expression.reference': { ids: [268, TSKindId.PointerType], exact: true },
-		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] }
+		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
+		'type.literal': {
+			ids: [
+				TSKindId.EscapeSequenceArm1,
+				TSKindId.EscapeSequenceArm2,
+				TSKindId.EscapeSequenceArm3,
+				TSKindId.EscapeSequenceArm4,
+				TSKindId.EscapeSequenceArm5,
+				TSKindId.False,
+				TSKindId.FloatLiteralArm1,
+				TSKindId.FloatLiteralArm2,
+				TSKindId.FloatLiteralArm3,
+				TSKindId.FloatLiteralArm4Arm1,
+				TSKindId.FloatLiteralArm4Arm2,
+				TSKindId.FloatLiteralArm4Arm3,
+				TSKindId.ImaginaryLiteralArm1,
+				TSKindId.ImaginaryLiteralArm2,
+				TSKindId.ImaginaryLiteralArm3,
+				TSKindId.ImaginaryLiteralArm4,
+				TSKindId.ImaginaryLiteralArm5,
+				TSKindId.ImaginaryLiteralArm6,
+				TSKindId.ImaginaryLiteralArm7,
+				TSKindId.ImaginaryLiteralArm8,
+				TSKindId.ImaginaryLiteralArm9Arm1,
+				TSKindId.ImaginaryLiteralArm9Arm2,
+				TSKindId.ImaginaryLiteralArm9Arm3,
+				TSKindId.IntLiteralArm1,
+				TSKindId.IntLiteralArm2,
+				TSKindId.IntLiteralArm3,
+				TSKindId.IntLiteralArm4,
+				TSKindId.IntLiteralArm5,
+				TSKindId.InterpretedStringLiteral,
+				TSKindId.InterpretedStringLiteralContent,
+				TSKindId.Nil,
+				TSKindId.RawStringLiteral,
+				TSKindId.RawStringLiteralContent,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
+				TSKindId.True
+			],
+			exact: true,
+			targets: ['literal']
+		}
 	},
 	entries: {
 		[268]: [{ path: 'type.expression.reference', within: [], test: [] }],

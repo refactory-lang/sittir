@@ -1235,10 +1235,22 @@ export interface PortableIds {
 		| TSKindId.BoundedType
 		| TSKindId.BracketedType
 		| TSKindId.CharKeyword
+		| TSKindId.CharLiteralEmpty
+		| TSKindId.CharLiteralEscapedHex
+		| TSKindId.CharLiteralEscapedSimple
+		| TSKindId.CharLiteralEscapedUnicodeBraced
+		| TSKindId.CharLiteralEscapedUnicodeFixed
+		| TSKindId.CharLiteralPlain
 		| TSKindId.Crate
 		| TSKindId.DynamicType
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeBraced
+		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.F32Keyword
 		| TSKindId.F64Keyword
+		| TSKindId.FalseKeyword
+		| TSKindId.FloatLiteral
 		| TSKindId.FunctionTypeFnForm
 		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.GenericType
@@ -1249,16 +1261,23 @@ export interface PortableIds {
 		| TSKindId.I64Keyword
 		| TSKindId.I8Keyword
 		| TSKindId.Identifier
+		| TSKindId.IntegerLiteralBinary
+		| TSKindId.IntegerLiteralDecimal
+		| TSKindId.IntegerLiteralHex
+		| TSKindId.IntegerLiteralOctal
 		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.MacroType
 		| TSKindId.Metavariable
+		| TSKindId.NegativeLiteral
 		| TSKindId.NeverType
 		| TSKindId.ParenthesizedTraitBound
 		| TSKindId.ParenthesizedType
 		| TSKindId.PointerTypeConst
 		| TSKindId.PointerTypeMut
+		| TSKindId.RawStringLiteral
+		| TSKindId.RawStringLiteralContent
 		| TSKindId.ReferenceType
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
@@ -1266,7 +1285,10 @@ export interface PortableIds {
 		| TSKindId.Self
 		| TSKindId.SelfModule
 		| TSKindId.StrKeyword
+		| TSKindId.StringContent
+		| TSKindId.StringLiteral
 		| TSKindId.Super
+		| TSKindId.TrueKeyword
 		| TSKindId.TupleType
 		| TSKindId.U128Keyword
 		| TSKindId.U16Keyword
@@ -1335,6 +1357,29 @@ export interface PortableIds {
 		| TSKindId.U64Keyword
 		| TSKindId.U8Keyword
 		| TSKindId.UsizeKeyword;
+	'type.literal':
+		| TSKindId.CharLiteralEmpty
+		| TSKindId.CharLiteralEscapedHex
+		| TSKindId.CharLiteralEscapedSimple
+		| TSKindId.CharLiteralEscapedUnicodeBraced
+		| TSKindId.CharLiteralEscapedUnicodeFixed
+		| TSKindId.CharLiteralPlain
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeBraced
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.FalseKeyword
+		| TSKindId.FloatLiteral
+		| TSKindId.IntegerLiteralBinary
+		| TSKindId.IntegerLiteralDecimal
+		| TSKindId.IntegerLiteralHex
+		| TSKindId.IntegerLiteralOctal
+		| TSKindId.NegativeLiteral
+		| TSKindId.RawStringLiteral
+		| TSKindId.RawStringLiteralContent
+		| TSKindId.StringContent
+		| TSKindId.StringLiteral
+		| TSKindId.TrueKeyword;
 	'type.primitive': TSKindId.NeverType;
 	'type.primitive.never': TSKindId.NeverType;
 	'type.qualified': TSKindId.BracketedType;
@@ -1959,6 +2004,7 @@ export interface PortableTexts {
 		| 'u64'
 		| 'u8'
 		| 'usize';
+	'type.literal': never;
 	'type.primitive': '!';
 	'type.primitive.never': '!';
 	'type.qualified': never;
@@ -2949,6 +2995,7 @@ export interface PortableKindsAt {
 		readonly dynamic: PortableKindsAt['type.dynamic'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
+		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly qualified: PortableKindsAt['type.qualified'];
 	};
@@ -2995,6 +3042,7 @@ export interface PortableKindsAt {
 	'type.expression.reference.raw': { readonly $path: 'type.expression.reference.raw' };
 	'type.expression.unit': { readonly $path: 'type.expression.unit' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
+	'type.literal': { readonly $namespace: 'type.literal' };
 	'type.primitive': { readonly $path: 'type.primitive'; readonly never: PortableKindsAt['type.primitive.never'] };
 	'type.primitive.never': { readonly $path: 'type.primitive.never' };
 	'type.qualified': { readonly $path: 'type.qualified' };
@@ -5499,6 +5547,7 @@ export interface PortableIsAt {
 		readonly dynamic: PortableIsAt['type.dynamic'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
+		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
 		readonly qualified: PortableIsAt['type.qualified'];
 	};
@@ -5613,6 +5662,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
+	'type.literal': PortableGuard<PortableIds['type.literal'], RustNode, TSKindId, PortableTexts['type.literal']> & {};
 	'type.primitive': PortableGuard<
 		PortableIds['type.primitive'],
 		RustNode,
@@ -7225,10 +7275,22 @@ const table: PortableTable = {
 				TSKindId.BoundedType,
 				TSKindId.BracketedType,
 				TSKindId.CharKeyword,
+				TSKindId.CharLiteralEmpty,
+				TSKindId.CharLiteralEscapedHex,
+				TSKindId.CharLiteralEscapedSimple,
+				TSKindId.CharLiteralEscapedUnicodeBraced,
+				TSKindId.CharLiteralEscapedUnicodeFixed,
+				TSKindId.CharLiteralPlain,
 				TSKindId.Crate,
 				TSKindId.DynamicType,
+				TSKindId.EscapeSequenceHex,
+				TSKindId.EscapeSequenceSimple,
+				TSKindId.EscapeSequenceUnicodeBraced,
+				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.F32Keyword,
 				TSKindId.F64Keyword,
+				TSKindId.FalseKeyword,
+				TSKindId.FloatLiteral,
 				TSKindId.FunctionTypeFnForm,
 				TSKindId.FunctionTypeTraitForm,
 				TSKindId.GenericType,
@@ -7239,16 +7301,23 @@ const table: PortableTable = {
 				TSKindId.I64Keyword,
 				TSKindId.I8Keyword,
 				TSKindId.Identifier,
+				TSKindId.IntegerLiteralBinary,
+				TSKindId.IntegerLiteralDecimal,
+				TSKindId.IntegerLiteralHex,
+				TSKindId.IntegerLiteralOctal,
 				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.MacroType,
 				TSKindId.Metavariable,
+				TSKindId.NegativeLiteral,
 				TSKindId.NeverType,
 				TSKindId.ParenthesizedTraitBound,
 				TSKindId.ParenthesizedType,
 				TSKindId.PointerTypeConst,
 				TSKindId.PointerTypeMut,
+				TSKindId.RawStringLiteral,
+				TSKindId.RawStringLiteralContent,
 				TSKindId.ReferenceType,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
@@ -7256,7 +7325,10 @@ const table: PortableTable = {
 				TSKindId.Self,
 				TSKindId.SelfModule,
 				TSKindId.StrKeyword,
+				TSKindId.StringContent,
+				TSKindId.StringLiteral,
 				TSKindId.Super,
+				TSKindId.TrueKeyword,
 				TSKindId.TupleType,
 				TSKindId.U128Keyword,
 				TSKindId.U16Keyword,
@@ -7267,7 +7339,7 @@ const table: PortableTable = {
 				TSKindId.UsizeKeyword
 			],
 			exact: true,
-			targets: ['identifier']
+			targets: ['identifier', 'literal']
 		},
 		'type.abstract': { ids: [TSKindId.AbstractType], exact: true },
 		'type.dynamic': { ids: [TSKindId.BoundedType, TSKindId.DynamicType], exact: true },
@@ -7346,6 +7418,34 @@ const table: PortableTable = {
 			],
 			exact: true,
 			targets: ['identifier']
+		},
+		'type.literal': {
+			ids: [
+				TSKindId.CharLiteralEmpty,
+				TSKindId.CharLiteralEscapedHex,
+				TSKindId.CharLiteralEscapedSimple,
+				TSKindId.CharLiteralEscapedUnicodeBraced,
+				TSKindId.CharLiteralEscapedUnicodeFixed,
+				TSKindId.CharLiteralPlain,
+				TSKindId.EscapeSequenceHex,
+				TSKindId.EscapeSequenceSimple,
+				TSKindId.EscapeSequenceUnicodeBraced,
+				TSKindId.EscapeSequenceUnicodeFixed,
+				TSKindId.FalseKeyword,
+				TSKindId.FloatLiteral,
+				TSKindId.IntegerLiteralBinary,
+				TSKindId.IntegerLiteralDecimal,
+				TSKindId.IntegerLiteralHex,
+				TSKindId.IntegerLiteralOctal,
+				TSKindId.NegativeLiteral,
+				TSKindId.RawStringLiteral,
+				TSKindId.RawStringLiteralContent,
+				TSKindId.StringContent,
+				TSKindId.StringLiteral,
+				TSKindId.TrueKeyword
+			],
+			exact: true,
+			targets: ['literal']
 		},
 		'type.primitive': { ids: [TSKindId.NeverType], exact: true },
 		'type.primitive.never': { ids: [TSKindId.NeverType], exact: true },

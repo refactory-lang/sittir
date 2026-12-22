@@ -49,9 +49,9 @@ describe('the portable round trip', () => {
 		expect(result).toMatchObject({
 			total: 1,
 			carried: [],
-			erred: [{ entry: 'signed literal type', carries: [{ kind: 'literal_type', reason: 'error' }] }],
+			erred: [{ entry: 'signed literal type', carries: [{ kind: 'or_type_expression', reason: 'error' }] }],
 			armless: [],
-			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | + 4;\n' }]
+			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | +4;\n' }]
 		});
 	});
 

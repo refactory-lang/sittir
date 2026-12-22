@@ -828,12 +828,42 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| TSKindId.ConcatenatedString
 		| TSKindId.ConstrainedType
 		| TSKindId.DottedName
+		| TSKindId.Ellipsis
+		| TSKindId.EscapeInterpolation
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceNamed
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
+		| TSKindId.False
+		| TSKindId.FloatLeadingPoint
+		| TSKindId.FloatPoint
+		| TSKindId.FloatScientific
 		| TSKindId.GenericType
 		| TSKindId.Identifier
+		| TSKindId.IntegerBinaryLong
+		| TSKindId.IntegerBinaryPlain
+		| TSKindId.IntegerDecimalImaginary
+		| TSKindId.IntegerDecimalLong
+		| TSKindId.IntegerDecimalPlain
+		| TSKindId.IntegerHexLong
+		| TSKindId.IntegerHexPlain
+		| TSKindId.IntegerLegacyOctalLong
+		| TSKindId.IntegerLegacyOctalPlain
+		| TSKindId.IntegerOctalLong
+		| TSKindId.IntegerOctalPlain
 		| TSKindId.MemberType
+		| TSKindId.None
+		| TSKindId.SimplePatternNegative
 		| TSKindId.SplatType
+		| TSKindId.String
+		| TSKindId.StringFragment
+		| TSKindId.True
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
 	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
@@ -843,6 +873,37 @@ export interface PortableIds {
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
 	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'type.literal':
+		| TSKindId.ConcatenatedString
+		| TSKindId.Ellipsis
+		| TSKindId.EscapeInterpolation
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceLineBreak
+		| TSKindId.EscapeSequenceNamed
+		| TSKindId.EscapeSequenceOctal
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
+		| TSKindId.False
+		| TSKindId.FloatLeadingPoint
+		| TSKindId.FloatPoint
+		| TSKindId.FloatScientific
+		| TSKindId.IntegerBinaryLong
+		| TSKindId.IntegerBinaryPlain
+		| TSKindId.IntegerDecimalImaginary
+		| TSKindId.IntegerDecimalLong
+		| TSKindId.IntegerDecimalPlain
+		| TSKindId.IntegerHexLong
+		| TSKindId.IntegerHexPlain
+		| TSKindId.IntegerLegacyOctalLong
+		| TSKindId.IntegerLegacyOctalPlain
+		| TSKindId.IntegerOctalLong
+		| TSKindId.IntegerOctalPlain
+		| TSKindId.None
+		| TSKindId.SimplePatternNegative
+		| TSKindId.String
+		| TSKindId.StringFragment
+		| TSKindId.True;
 	'type.rest': TSKindId.SplatType;
 	'type.union': TSKindId.UnionType;
 }
@@ -1094,6 +1155,7 @@ export interface PortableTexts {
 	'type.expression.instantiation': never;
 	'type.expression.instantiation.nullable': never;
 	'type.identifier': never;
+	'type.literal': never;
 	'type.rest': never;
 	'type.union': never;
 }
@@ -1698,6 +1760,7 @@ export interface PortableKindsAt {
 		readonly constrained: PortableKindsAt['type.constrained'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
+		readonly literal: PortableKindsAt['type.literal'];
 		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
@@ -1722,6 +1785,7 @@ export interface PortableKindsAt {
 	};
 	'type.expression.instantiation.nullable': { readonly $path: 'type.expression.instantiation.nullable' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
+	'type.literal': { readonly $namespace: 'type.literal' };
 	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
@@ -3313,6 +3377,7 @@ export interface PortableIsAt {
 		readonly constrained: PortableIsAt['type.constrained'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
+		readonly literal: PortableIsAt['type.literal'];
 		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
@@ -3367,6 +3432,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
+	'type.literal': PortableGuard<PortableIds['type.literal'], PythonNode, TSKindId, PortableTexts['type.literal']> & {};
 	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
 }
@@ -4405,16 +4471,46 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
+				TSKindId.ConcatenatedString,
 				TSKindId.ConstrainedType,
 				TSKindId.DottedName,
+				TSKindId.Ellipsis,
+				TSKindId.EscapeInterpolation,
+				TSKindId.EscapeSequenceHex,
+				TSKindId.EscapeSequenceLineBreak,
+				TSKindId.EscapeSequenceNamed,
+				TSKindId.EscapeSequenceOctal,
+				TSKindId.EscapeSequenceSimple,
+				TSKindId.EscapeSequenceUnicodeFixed,
+				TSKindId.EscapeSequenceUnicodeWide,
+				TSKindId.False,
+				TSKindId.FloatLeadingPoint,
+				TSKindId.FloatPoint,
+				TSKindId.FloatScientific,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
+				TSKindId.IntegerBinaryLong,
+				TSKindId.IntegerBinaryPlain,
+				TSKindId.IntegerDecimalImaginary,
+				TSKindId.IntegerDecimalLong,
+				TSKindId.IntegerDecimalPlain,
+				TSKindId.IntegerHexLong,
+				TSKindId.IntegerHexPlain,
+				TSKindId.IntegerLegacyOctalLong,
+				TSKindId.IntegerLegacyOctalPlain,
+				TSKindId.IntegerOctalLong,
+				TSKindId.IntegerOctalPlain,
 				TSKindId.MemberType,
+				TSKindId.None,
+				TSKindId.SimplePatternNegative,
 				TSKindId.SplatType,
+				TSKindId.String,
+				TSKindId.StringFragment,
+				TSKindId.True,
 				TSKindId.UnionType
 			],
 			exact: true,
-			targets: ['identifier', 'type.expression.binary.logical.or']
+			targets: ['identifier', 'literal', 'type.expression.binary.logical.or']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
 		'type.expression': { ids: [TSKindId.GenericType, TSKindId.UnionType], exact: true },
@@ -4427,6 +4523,42 @@ const table: PortableTable = {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
+		},
+		'type.literal': {
+			ids: [
+				TSKindId.ConcatenatedString,
+				TSKindId.Ellipsis,
+				TSKindId.EscapeInterpolation,
+				TSKindId.EscapeSequenceHex,
+				TSKindId.EscapeSequenceLineBreak,
+				TSKindId.EscapeSequenceNamed,
+				TSKindId.EscapeSequenceOctal,
+				TSKindId.EscapeSequenceSimple,
+				TSKindId.EscapeSequenceUnicodeFixed,
+				TSKindId.EscapeSequenceUnicodeWide,
+				TSKindId.False,
+				TSKindId.FloatLeadingPoint,
+				TSKindId.FloatPoint,
+				TSKindId.FloatScientific,
+				TSKindId.IntegerBinaryLong,
+				TSKindId.IntegerBinaryPlain,
+				TSKindId.IntegerDecimalImaginary,
+				TSKindId.IntegerDecimalLong,
+				TSKindId.IntegerDecimalPlain,
+				TSKindId.IntegerHexLong,
+				TSKindId.IntegerHexPlain,
+				TSKindId.IntegerLegacyOctalLong,
+				TSKindId.IntegerLegacyOctalPlain,
+				TSKindId.IntegerOctalLong,
+				TSKindId.IntegerOctalPlain,
+				TSKindId.None,
+				TSKindId.SimplePatternNegative,
+				TSKindId.String,
+				TSKindId.StringFragment,
+				TSKindId.True
+			],
+			exact: true,
+			targets: ['literal']
 		},
 		'type.rest': { ids: [TSKindId.SplatType], exact: true },
 		'type.union': { ids: [TSKindId.UnionType], exact: true, targets: ['type.expression.binary.logical.or'] }

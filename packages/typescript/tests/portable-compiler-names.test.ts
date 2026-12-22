@@ -29,7 +29,7 @@ const mappedK = { $path: 'type.declaration.type_parameter', name: 'K', bounds: {
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
 	['N16', 'type A = T extends string ? 1 : 2;\n', 'type.expression.conditional', { checkType: 'T', extendsType: 'string' }, ['left', 'right']],
 	['N17', 'class C {\n  declare x: number;\n}\n', 'declaration.member.field', { $modifiers: ['ambient'] }, ['$flags']],
-	['N18', 'type A = T["a"];\n', 'type.expression.subscript', { objectType: 'T', indexType: { $path: 'type.literal' } }, ['type']],
+	['N18', 'type A = T["a"];\n', 'type.expression.subscript', { objectType: 'T', indexType: { $path: 'literal.string' } }, ['type']],
 	['N19', 'type A = keyof T;\n', 'type.expression.unary.keyof', { type: 'T' }, []],
 	['N27', 'type A = readonly string[];\n', 'type.expression.unary.readonly', { type: { $path: 'type.expression.collection.list' } }, []],
 	['N20', 'export { a as b };\n', 'clause.export', { specifiers: [{ $path: 'clause.export.specifier' }] }, ['exportSpecifiers']],

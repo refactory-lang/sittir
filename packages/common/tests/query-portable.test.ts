@@ -110,7 +110,7 @@ describe('an alias reads as its target in a language that holds it', async () =>
 	it('reaches through an alias of a namespace that holds another alias', () => {
 		const number = first(descendants(py, 'x = 1\n').ofType(kinds.literal.number.integer));
 		expect(is.statement(number)).toBe(true);
-		expect(is.type(number)).toBe(false);
+		expect(is.type(number)).toBe(true);
 		const tsNumber = first(descendants(ts, 'x = 1;').ofType(kinds.literal.number));
 		expect(is.statement(tsNumber)).toBe(true);
 	});

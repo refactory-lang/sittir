@@ -87,11 +87,6 @@ export namespace Type {
 		}
 	}
 	export type Intersection<G extends GrammarMap> = V.Type.Expression.Binary.Logical.And<G>;
-	export interface Literal<G extends GrammarMap, K extends Under<'type.literal'> = 'type.literal'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly value: Slot<G, K, 'value', unknown>;
-	}
 	export interface Mapped<G extends GrammarMap, K extends Under<'type.mapped'> = 'type.mapped'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;

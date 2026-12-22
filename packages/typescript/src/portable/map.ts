@@ -225,6 +225,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -242,7 +259,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -275,7 +291,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'clause.case.label.default': {
 			readonly $text: PortableTexts['clause.case.label.default'];
@@ -679,6 +698,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -696,7 +732,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -729,7 +764,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'clause.export': {
 			readonly specifiers: V.Read<TypeScriptMap, 'clause.export.specifier'>;
@@ -774,6 +812,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -791,7 +846,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -824,7 +878,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attributes': {
@@ -878,6 +935,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -895,7 +969,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -929,7 +1002,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -1088,6 +1164,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -1105,7 +1198,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -1139,7 +1231,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -1403,6 +1498,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -1420,7 +1532,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -1454,7 +1565,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.private': {
@@ -1708,6 +1822,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -1725,7 +1856,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -1759,7 +1889,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.protected': {
@@ -2013,6 +2146,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2030,7 +2180,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -2064,7 +2213,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.public': {
@@ -2318,6 +2470,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2335,7 +2504,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -2369,7 +2537,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature': {
@@ -2482,6 +2653,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2499,7 +2687,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -2533,7 +2720,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract': {
@@ -2646,6 +2836,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2663,7 +2870,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -2697,7 +2903,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.private': {
@@ -2810,6 +3019,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2827,7 +3053,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -2861,7 +3086,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': {
@@ -2974,6 +3202,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -2991,7 +3236,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -3025,7 +3269,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': {
@@ -3138,6 +3385,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -3155,7 +3419,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -3189,7 +3452,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.private': {
@@ -3302,6 +3568,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -3319,7 +3602,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -3353,7 +3635,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.protected': {
@@ -3466,6 +3751,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -3483,7 +3785,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -3517,7 +3818,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.getter.signature.public': {
@@ -3630,6 +3934,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -3647,7 +3968,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -3681,7 +4001,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.accessor.setter': {
@@ -6526,6 +6849,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -6543,7 +6883,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -6576,7 +6915,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -6791,6 +7133,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -6808,7 +7167,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -6841,7 +7199,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -7056,6 +7417,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -7073,7 +7451,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -7106,7 +7483,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -7321,6 +7701,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -7338,7 +7735,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -7371,7 +7767,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -7586,6 +7985,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -7603,7 +8019,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -7636,7 +8051,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -7851,6 +8269,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -7868,7 +8303,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -7901,7 +8335,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -8116,6 +8553,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -8133,7 +8587,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -8166,7 +8619,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8279,6 +8735,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -8296,7 +8769,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -8329,7 +8801,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8442,6 +8917,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -8459,7 +8951,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -8492,7 +8983,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8605,6 +9099,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -8622,7 +9133,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -8655,7 +9165,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8775,6 +9288,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -8792,7 +9322,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -8826,7 +9355,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -9088,6 +9620,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -9105,7 +9654,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -9139,7 +9687,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -9401,6 +9952,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -9418,7 +9986,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -9452,7 +10019,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -9714,6 +10284,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -9731,7 +10318,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -9765,7 +10351,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -10027,6 +10616,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10044,7 +10650,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10078,7 +10683,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -10199,6 +10807,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10216,7 +10841,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10250,7 +10874,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -10371,6 +10998,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10388,7 +11032,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10422,7 +11065,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -10543,6 +11189,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10560,7 +11223,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10594,7 +11256,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -10715,6 +11380,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10732,7 +11414,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10766,7 +11447,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -10887,6 +11571,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -10904,7 +11605,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -10938,7 +11638,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11059,6 +11762,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11076,7 +11796,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11110,7 +11829,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11231,6 +11953,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11248,7 +11987,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11282,7 +12020,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11403,6 +12144,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11420,7 +12178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11454,7 +12211,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11575,6 +12335,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11592,7 +12369,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11626,7 +12402,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11747,6 +12526,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11764,7 +12560,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11798,7 +12593,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -11919,6 +12717,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -11936,7 +12751,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -11970,7 +12784,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -12091,6 +12908,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -12108,7 +12942,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -12142,7 +12975,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -12404,6 +13240,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -12421,7 +13274,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -12455,7 +13307,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -12717,6 +13572,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -12734,7 +13606,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -12768,7 +13639,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -13030,6 +13904,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -13047,7 +13938,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -13081,7 +13971,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -13336,6 +14229,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -13353,7 +14263,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -13386,7 +14295,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -13601,6 +14513,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -13618,7 +14547,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -13651,7 +14579,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -13866,6 +14797,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -13883,7 +14831,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -13916,7 +14863,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -14131,6 +15081,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14148,7 +15115,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14181,7 +15147,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -14396,6 +15365,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14413,7 +15399,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14446,7 +15431,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -14564,6 +15552,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14581,7 +15586,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14615,7 +15619,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'declaration.member.signature.construct': {
@@ -14629,6 +15636,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14646,7 +15670,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14679,7 +15702,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'declaration.member.signature.index': {
@@ -14687,6 +15713,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14704,7 +15747,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14737,12 +15779,32 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -14760,7 +15822,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -14793,7 +15854,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'indexType' | 'name' | 'type'>;
 		};
 		readonly 'declaration.member.static_block': {
@@ -15391,6 +16455,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -15408,7 +16489,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -15441,7 +16521,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter': {
@@ -15565,6 +16648,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -15582,7 +16682,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -15615,7 +16714,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.private': {
@@ -15739,6 +16841,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -15756,7 +16875,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -15789,7 +16907,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.protected': {
@@ -15913,6 +17034,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -15930,7 +17068,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -15963,7 +17100,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.public': {
@@ -16087,6 +17227,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16104,7 +17261,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16137,7 +17293,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -16249,6 +17408,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16266,7 +17442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16299,7 +17474,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.type.class': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -16308,6 +17486,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16325,7 +17520,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16358,7 +17552,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly members:
 				| V.Read<TypeScriptMap, 'declaration.member.accessor.getter'>
 				| V.Read<TypeScriptMap, 'declaration.member.accessor.getter.private'>
@@ -16475,6 +17672,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16492,7 +17706,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16525,7 +17738,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type_parameter': {
@@ -16533,6 +17749,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16550,7 +17783,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16583,11 +17815,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly default:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16605,7 +17857,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16638,7 +17889,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -16651,6 +17905,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16668,7 +17939,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16701,7 +17971,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -16849,6 +18122,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -16866,7 +18156,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -16899,7 +18188,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -17363,6 +18655,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -17377,7 +18686,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -17410,7 +18718,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'element.tuple.member': {
@@ -17422,6 +18733,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -17439,7 +18767,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -17472,7 +18799,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'element.tuple.member.optional': {
@@ -17481,6 +18811,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -17498,7 +18845,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -17531,7 +18877,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'expression.assignment': {
@@ -25210,6 +26559,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -25227,7 +26593,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -25260,7 +26625,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct': {
@@ -25415,6 +26783,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -25432,7 +26817,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -25465,7 +26849,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct.bare': {
@@ -25516,6 +26903,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -25533,7 +26937,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -25566,7 +26969,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'callee'>;
 		};
 		readonly 'expression.call.import': {
@@ -25682,6 +27088,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -25699,7 +27122,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -25732,7 +27154,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.template': {
@@ -25893,6 +27318,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -25910,7 +27352,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -25943,7 +27384,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.cast.assertion.angle_bracket': {
@@ -26054,6 +27498,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -26071,7 +27532,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -26104,7 +27564,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.cast.non_null': {
@@ -26321,6 +27784,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -26338,7 +27818,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -26371,7 +27850,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.class': {
@@ -26381,6 +27863,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -26398,7 +27897,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -26431,7 +27929,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly members:
 				| V.Read<TypeScriptMap, 'declaration.member.accessor.getter'>
 				| V.Read<TypeScriptMap, 'declaration.member.accessor.getter.private'>
@@ -26953,6 +28454,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -26970,7 +28488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -27004,7 +28521,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -27259,6 +28779,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -27276,7 +28813,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -27309,7 +28845,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
 		};
 		readonly 'expression.interpolation': {
@@ -27535,6 +29074,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -27552,7 +29108,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -27586,7 +29141,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
@@ -27952,6 +29510,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -27969,7 +29544,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -28002,7 +29576,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms:
 				| V.Form<never, 'type', { readonly expression: V.Read<TypeScriptMap, 'expression.sequence'> }>
 				| V.Form<
@@ -33124,6 +34701,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33141,7 +34735,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33174,7 +34767,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'bounds' | 'name'> | V.Form<'name'>;
 		};
@@ -33183,6 +34779,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33200,7 +34813,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33233,7 +34845,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'type.expression.binary.logical.or': {
@@ -33241,6 +34856,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33258,7 +34890,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33291,7 +34922,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'type.expression.call.import': {
@@ -33305,6 +34939,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33322,7 +34973,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33355,7 +35005,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'source'>;
 		};
 		readonly 'type.expression.collection.list': {
@@ -33363,6 +35016,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
@@ -33376,7 +35046,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33409,7 +35078,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'element'>;
 		};
 		readonly 'type.expression.collection.object': {
@@ -33451,6 +35123,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33468,7 +35157,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33503,13 +35191,33 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'type.expression.conditional': {
 			readonly alternative:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33527,7 +35235,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33560,11 +35267,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly checkType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33582,7 +35309,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33615,11 +35341,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly consequence:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33637,7 +35383,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33670,11 +35415,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly extendsType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33692,7 +35457,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33725,7 +35489,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'alternative' | 'checkType' | 'consequence' | 'extendsType'>;
 		};
 		readonly 'type.expression.function': {
@@ -33740,6 +35507,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -33757,7 +35541,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -33791,7 +35574,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'returnType'>;
 		};
@@ -33808,420 +35594,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'type'>;
-		};
-		readonly 'type.expression.instantiation': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
-			readonly typeArguments:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
-		};
-		readonly 'type.expression.parenthesized': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
-		readonly 'type.expression.subscript': {
-			readonly indexType:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly objectType:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<'indexType' | 'objectType'>;
-		};
-		readonly 'type.expression.unary.keyof': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
-		readonly 'type.expression.unary.readonly': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
-				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
-				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
-				| V.Read<TypeScriptMap, 'type.expression.subscript'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
-				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
-				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.MappedType.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
-		readonly 'type.expression.unary.typeof': {
-			readonly expression:
-				| V.Read<TypeScriptMap, 'expression.instantiation'>
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
-				| V.Read<TypeScriptMap, 'type.expression.call.import'>
-				| 'this'
-				| V.Unmapped<'typescript:type_query_subscript_expression'>;
-			readonly $forms: V.Form<'expression'>;
-		};
-		readonly 'type.expression.unary.unique': {
-			readonly $text: PortableTexts['type.expression.unary.unique'];
-		};
-		readonly 'type.literal': {
-			readonly value:
 				| V.Read<TypeScriptMap, 'literal.boolean.false'>
 				| V.Read<TypeScriptMap, 'literal.boolean.true'>
 				| V.Read<TypeScriptMap, 'literal.null'>
@@ -34239,16 +35611,556 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'value'>;
+			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'type'>;
+		};
+		readonly 'type.expression.instantiation': {
+			readonly type:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+			readonly typeArguments:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
+		};
+		readonly 'type.expression.parenthesized': {
+			readonly type:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'type'>;
+		};
+		readonly 'type.expression.subscript': {
+			readonly indexType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly objectType:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'indexType' | 'objectType'>;
+		};
+		readonly 'type.expression.unary.keyof': {
+			readonly type:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'type'>;
+		};
+		readonly 'type.expression.unary.readonly': {
+			readonly type:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
+				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
+				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
+				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
+				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
+				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
+				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
+				| V.Read<TypeScriptMap, 'type.expression.subscript'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
+				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
+				| V.Read<TypeScriptMap, 'type.mapped'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
+				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
+				| V.Read<TypeScriptMap, 'type.mapped.required'>
+				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
+				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
+				| V.Text<TypeScriptMap, 'type.primitive.never'>
+				| V.Text<TypeScriptMap, 'type.primitive.object'>
+				| V.Text<TypeScriptMap, 'type.primitive.string'>
+				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
+				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
+				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
+				| V.Text<TypeScriptMap, 'type.primitive.void'>
+				| V.Text<TypeScriptMap, 'type.receiver'>
+				| V.Read<TypeScriptMap, 'type.template'>
+				| 'any'
+				| 'boolean'
+				| 'const'
+				| 'never'
+				| 'number'
+				| 'object'
+				| 'string'
+				| 'symbol'
+				| 'this'
+				| 'unique symbol'
+				| 'unknown'
+				| 'void'
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
+			readonly $forms: V.Form<'type'>;
+		};
+		readonly 'type.expression.unary.typeof': {
+			readonly expression:
+				| V.Read<TypeScriptMap, 'expression.instantiation'>
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Text<TypeScriptMap, 'identifier.receiver'>
+				| V.Read<TypeScriptMap, 'type.expression.call.import'>
+				| 'this'
+				| V.Unmapped<'typescript:type_query_subscript_expression'>;
+			readonly $forms: V.Form<'expression'>;
+		};
+		readonly 'type.expression.unary.unique': {
+			readonly $text: PortableTexts['type.expression.unary.unique'];
 		};
 		readonly 'type.mapped': {
 			readonly nameType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34266,7 +36178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34299,11 +36210,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34321,7 +36252,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34354,7 +36284,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34363,6 +36296,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34380,7 +36330,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34413,11 +36362,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34435,7 +36404,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34468,7 +36436,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34477,6 +36448,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34494,7 +36482,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34527,11 +36514,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34549,7 +36556,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34582,7 +36588,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34591,6 +36600,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34608,7 +36634,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34641,11 +36666,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34663,7 +36708,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34696,7 +36740,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34705,6 +36752,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34722,7 +36786,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34755,11 +36818,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34777,7 +36860,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34810,7 +36892,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34819,6 +36904,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34836,7 +36938,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34869,11 +36970,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34891,7 +37012,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34924,7 +37044,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -34933,6 +37056,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -34950,7 +37090,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -34983,11 +37122,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35005,7 +37164,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35038,7 +37196,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -35047,6 +37208,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35064,7 +37242,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35097,11 +37274,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35119,7 +37316,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35152,7 +37348,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -35161,6 +37360,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35178,7 +37394,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35211,11 +37426,31 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35233,7 +37468,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35266,7 +37500,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
 			readonly $forms: V.Form<'typeParameter'>;
 		};
@@ -35275,6 +37512,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35292,7 +37546,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35325,7 +37578,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.predicate': {
@@ -35358,6 +37614,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35375,7 +37648,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35408,7 +37680,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'parameter'> | V.Form<'parameter' | 'type'>;
 		};
 		readonly 'type.primitive': {
@@ -35449,6 +37724,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
+				| V.Read<TypeScriptMap, 'literal.boolean.false'>
+				| V.Read<TypeScriptMap, 'literal.boolean.true'>
+				| V.Read<TypeScriptMap, 'literal.null'>
+				| V.Read<TypeScriptMap, 'literal.null.undefined'>
+				| V.Read<TypeScriptMap, 'literal.number.float'>
+				| V.Read<TypeScriptMap, 'literal.number.float.leading_point'>
+				| V.Read<TypeScriptMap, 'literal.number.float.scientific'>
+				| V.Read<TypeScriptMap, 'literal.number.integer'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.big.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.binary'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.hex'>
+				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
+				| V.Read<TypeScriptMap, 'literal.number.negative'>
+				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
@@ -35466,7 +37758,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
-				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
 				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
@@ -35499,7 +37790,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.NumberFloatLeadingPoint.Parsed
+				| T.NumberFloatPoint.Parsed
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.template': {
@@ -35836,7 +38130,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.expression.unary.readonly': TSKindId.ReadonlyType;
 			readonly 'type.expression.unary.typeof': TSKindId.TypeQuery;
 			readonly 'type.expression.unary.unique': TSKindId.Unique;
-			readonly 'type.literal': TSKindId.LiteralType;
 			readonly 'type.mapped': TSKindId.MappedType;
 			readonly 'type.mapped.mutable': TSKindId.MappedType;
 			readonly 'type.mapped.mutable.optional': TSKindId.MappedType;
@@ -36342,7 +38635,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.unary.readonly': never;
 		readonly 'type.expression.unary.typeof': never;
 		readonly 'type.expression.unary.unique': never;
-		readonly 'type.literal': never;
 		readonly 'type.mapped': never;
 		readonly 'type.mapped.mutable': never;
 		readonly 'type.mapped.mutable.optional': never;
@@ -36765,6 +39057,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -36782,7 +39090,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -36796,7 +39103,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37160,6 +39467,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37177,7 +39500,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -37191,7 +39513,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37214,6 +39536,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.implements': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37231,7 +39569,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -37245,7 +39582,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37271,6 +39608,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37288,7 +39641,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -37303,7 +39655,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37449,6 +39801,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37466,7 +39834,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -37481,7 +39848,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37715,6 +40082,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37732,7 +40115,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -37747,7 +40129,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -37980,6 +40362,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -37997,7 +40395,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38012,7 +40409,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -38245,6 +40642,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -38262,7 +40675,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38277,7 +40689,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -38510,6 +40922,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -38527,7 +40955,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38542,7 +40969,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -38648,6 +41075,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -38665,7 +41108,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38680,7 +41122,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -38786,6 +41228,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -38803,7 +41261,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38818,7 +41275,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -38924,6 +41381,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -38941,7 +41414,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -38956,7 +41428,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -39062,6 +41534,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -39079,7 +41567,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -39094,7 +41581,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -39200,6 +41687,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -39217,7 +41720,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -39232,7 +41734,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -39338,6 +41840,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -39355,7 +41873,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -39370,7 +41887,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -39476,6 +41993,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -39493,7 +42026,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -39508,7 +42040,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -39614,6 +42146,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -39631,7 +42179,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -39646,7 +42193,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -42218,6 +44765,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -42235,7 +44798,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -42249,7 +44811,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -42449,6 +45011,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -42466,7 +45044,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -42480,7 +45057,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -42680,6 +45257,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -42697,7 +45290,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -42711,7 +45303,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -42911,6 +45503,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -42928,7 +45536,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -42942,7 +45549,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -43142,6 +45749,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -43159,7 +45782,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -43173,7 +45795,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -43373,6 +45995,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -43390,7 +46028,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -43404,7 +46041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -43604,6 +46241,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -43621,7 +46274,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -43635,7 +46287,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -43741,6 +46393,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -43758,7 +46426,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -43772,7 +46439,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -43878,6 +46545,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -43895,7 +46578,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -43909,7 +46591,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -44015,6 +46697,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -44032,7 +46730,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -44046,7 +46743,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -44159,6 +46856,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -44176,7 +46889,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -44191,7 +46903,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -44431,6 +47143,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -44448,7 +47176,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -44463,7 +47190,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -44703,6 +47430,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -44720,7 +47463,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -44735,7 +47477,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -44975,6 +47717,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -44992,7 +47750,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45007,7 +47764,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45247,6 +48004,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45264,7 +48037,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45279,7 +48051,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45392,6 +48164,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45409,7 +48197,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45424,7 +48211,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45537,6 +48324,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45554,7 +48357,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45569,7 +48371,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45682,6 +48484,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45699,7 +48517,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45714,7 +48531,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45827,6 +48644,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45844,7 +48677,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -45859,7 +48691,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -45972,6 +48804,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -45989,7 +48837,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46004,7 +48851,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46117,6 +48964,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46134,7 +48997,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46149,7 +49011,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46262,6 +49124,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46279,7 +49157,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46294,7 +49171,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46407,6 +49284,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46424,7 +49317,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46439,7 +49331,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46552,6 +49444,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46569,7 +49477,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46584,7 +49491,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46697,6 +49604,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46714,7 +49637,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46729,7 +49651,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46842,6 +49764,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -46859,7 +49797,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -46874,7 +49811,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -46987,6 +49924,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -47004,7 +49957,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -47019,7 +49971,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -47259,6 +50211,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -47276,7 +50244,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -47291,7 +50258,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -47531,6 +50498,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -47548,7 +50531,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -47563,7 +50545,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -47803,6 +50785,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -47820,7 +50818,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -47835,7 +50832,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -48068,6 +51065,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -48085,7 +51098,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -48099,7 +51111,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -48299,6 +51311,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -48316,7 +51344,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -48330,7 +51357,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -48530,6 +51557,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -48547,7 +51590,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -48561,7 +51603,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -48761,6 +51803,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -48778,7 +51836,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -48792,7 +51849,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -48992,6 +52049,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49009,7 +52082,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49023,7 +52095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49136,6 +52208,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49153,7 +52241,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49168,7 +52255,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49187,6 +52274,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49204,7 +52307,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49218,7 +52320,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49230,6 +52332,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.signature.index': {
 			readonly indexType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49247,7 +52365,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49261,7 +52378,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49271,6 +52388,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49288,7 +52421,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49302,7 +52434,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49832,6 +52964,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module_property': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49849,7 +52997,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -49863,7 +53010,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -49979,6 +53126,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -49996,7 +53159,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50010,7 +53172,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50126,6 +53288,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50143,7 +53321,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50157,7 +53334,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50273,6 +53450,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50290,7 +53483,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50304,7 +53496,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50420,6 +53612,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50437,7 +53645,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50451,7 +53658,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50557,6 +53764,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50574,7 +53797,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50588,7 +53810,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50600,6 +53822,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50617,7 +53855,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50631,7 +53868,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50740,6 +53977,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50757,7 +54010,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50771,7 +54023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50783,6 +54035,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50800,7 +54068,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50814,7 +54081,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50824,6 +54091,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50841,7 +54124,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50855,7 +54137,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -50871,6 +54153,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -50888,7 +54186,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -50902,7 +54199,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -51018,6 +54315,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -51035,7 +54348,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -51049,7 +54361,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -51453,6 +54765,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'element.template.substitution': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -51467,7 +54795,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.keyof': 'keyof';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -51481,7 +54808,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -51494,6 +54821,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly name: { readonly 'pattern.element.spread': 'spread' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -51511,7 +54854,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -51525,7 +54867,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -51537,6 +54879,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'element.tuple.member.optional': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -51554,7 +54912,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -51568,7 +54925,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -58543,6 +61900,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -58560,7 +61933,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -58574,7 +61946,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -58715,6 +62087,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -58732,7 +62120,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -58746,7 +62133,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -58792,6 +62179,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -58809,7 +62212,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -58823,7 +62225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -58930,6 +62332,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -58947,7 +62365,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -58961,7 +62378,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -59105,6 +62522,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -59122,7 +62555,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -59136,7 +62568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -59242,6 +62674,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -59259,7 +62707,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -59273,7 +62720,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -59475,6 +62922,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -59492,7 +62955,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -59506,7 +62968,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -59518,6 +62980,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -59535,7 +63013,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -59549,7 +63026,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -60034,6 +63511,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -60051,7 +63544,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -60066,7 +63558,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -60300,6 +63792,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -60317,7 +63825,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -60331,7 +63838,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -60541,6 +64048,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -60558,7 +64081,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -60573,7 +64095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -60904,6 +64426,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -60921,7 +64459,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -60935,7 +64472,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65326,6 +68863,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65343,7 +68896,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65357,7 +68909,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65369,6 +68921,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.and': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65386,7 +68954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65400,7 +68967,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65412,6 +68979,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.or': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65429,7 +69012,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65443,7 +69025,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65456,6 +69038,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly qualifier: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65473,7 +69071,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65487,7 +69084,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65499,6 +69096,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
@@ -65512,7 +69125,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.keyof': 'keyof';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65526,7 +69138,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65570,6 +69182,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'element.tuple.member': 'member';
 				readonly 'element.tuple.member.optional': 'member.optional';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65587,7 +69215,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65601,7 +69228,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65614,6 +69241,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.conditional': {
 			readonly alternative: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65631,7 +69274,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65645,7 +69287,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65655,6 +69297,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly checkType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65672,7 +69330,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65686,7 +69343,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65696,6 +69353,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly consequence: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65713,7 +69386,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65727,7 +69399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65737,6 +69409,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly extendsType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65754,7 +69442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65768,7 +69455,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65787,6 +69474,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -65804,7 +69507,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -65819,7 +69521,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -65838,307 +69540,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified' };
-			readonly typeArguments: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.parenthesized': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.subscript': {
-			readonly indexType: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-			readonly objectType: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.unary.keyof': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.unary.readonly': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
-				readonly 'type.expression.call.import': 'import';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.object': 'collection.object';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.subscript': 'subscript';
-				readonly 'type.expression.unary.keyof': 'keyof';
-				readonly 'type.expression.unary.readonly': 'unary.readonly';
-				readonly 'type.expression.unary.typeof': 'typeof';
-				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-			};
-		};
-		readonly 'type.expression.unary.typeof': {
-			readonly expression: {
-				readonly 'expression.instantiation': 'instantiation';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'type.expression.call.import': 'import';
-			};
-		};
-		readonly 'type.literal': {
-			readonly value: {
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66155,12 +69556,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.hex': 'integer.hex';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-			};
-		};
-		readonly 'type.mapped': {
-			readonly nameType: {
-				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66178,7 +69573,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66192,7 +69586,414 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.instantiation': {
+			readonly type: { readonly 'identifier.qualified': 'qualified' };
+			readonly typeArguments: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.parenthesized': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.subscript': {
+			readonly indexType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+			readonly objectType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.unary.keyof': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.unary.readonly': {
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
+				readonly 'type.primitive.symbol': 'symbol';
+				readonly 'type.primitive.unchecked': 'unchecked';
+				readonly 'type.primitive.unknown': 'unknown';
+				readonly 'type.primitive.void': 'void';
+				readonly 'type.receiver': 'receiver';
+				readonly 'type.template': 'template';
+			};
+		};
+		readonly 'type.expression.unary.typeof': {
+			readonly expression: {
+				readonly 'expression.instantiation': 'instantiation';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.receiver': 'receiver';
+				readonly 'type.expression.call.import': 'import';
+			};
+		};
+		readonly 'type.mapped': {
+			readonly nameType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'type.declaration.type_parameter': 'type_parameter';
+				readonly 'type.expression.binary.logical.and': 'and';
+				readonly 'type.expression.binary.logical.or': 'or';
+				readonly 'type.expression.call.import': 'import';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.object': 'collection.object';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.subscript': 'subscript';
+				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
+				readonly 'type.expression.unary.typeof': 'typeof';
+				readonly 'type.expression.unary.unique': 'unique';
+				readonly 'type.mapped': 'mapped';
+				readonly 'type.mapped.mutable': 'mutable';
+				readonly 'type.mapped.mutable.optional': 'mutable.optional';
+				readonly 'type.mapped.mutable.required': 'mutable.required';
+				readonly 'type.mapped.optional': 'mapped.optional';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
+				readonly 'type.mapped.readonly.optional': 'readonly.optional';
+				readonly 'type.mapped.readonly.required': 'readonly.required';
+				readonly 'type.mapped.required': 'mapped.required';
+				readonly 'type.primitive.boolean': 'boolean';
+				readonly 'type.primitive.floating.float64': 'float64';
+				readonly 'type.primitive.never': 'never';
+				readonly 'type.primitive.object': 'primitive.object';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66202,6 +70003,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66219,7 +70036,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66233,7 +70049,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66245,6 +70061,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.mutable': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66262,7 +70094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66276,7 +70107,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66286,6 +70117,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66303,7 +70150,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66317,7 +70163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66329,6 +70175,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.mutable.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66346,7 +70208,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66360,7 +70221,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66370,6 +70231,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66387,7 +70264,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66401,7 +70277,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66413,6 +70289,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.mutable.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66430,7 +70322,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66444,7 +70335,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66454,6 +70345,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66471,7 +70378,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66485,7 +70391,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66497,6 +70403,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66514,7 +70436,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66528,7 +70449,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66538,6 +70459,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66555,7 +70492,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66569,7 +70505,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66581,6 +70517,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.readonly': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66598,7 +70550,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66612,7 +70563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66622,6 +70573,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66639,7 +70606,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66653,7 +70619,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66665,6 +70631,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.readonly.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66682,7 +70664,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66696,7 +70677,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66706,6 +70687,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66723,7 +70720,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66737,7 +70733,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66749,6 +70745,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.readonly.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66766,7 +70778,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66780,7 +70791,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66790,6 +70801,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66807,7 +70834,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66821,7 +70847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66833,6 +70859,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.mapped.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66850,7 +70892,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66864,7 +70905,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66874,6 +70915,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66891,7 +70948,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66905,7 +70961,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66917,6 +70973,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.optional': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66934,7 +71006,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -66948,7 +71019,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -66973,6 +71044,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -66990,7 +71077,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -67004,7 +71090,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';
@@ -67016,6 +71102,22 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.rest': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.null': 'null';
+				readonly 'literal.null.undefined': 'undefined';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.binary.logical.or': 'or';
@@ -67033,7 +71135,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
-				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
 				readonly 'type.mapped.mutable': 'mutable';
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
@@ -67047,7 +71148,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.floating.float64': 'float64';
 				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
+				readonly 'type.primitive.string': 'primitive.string';
 				readonly 'type.primitive.symbol': 'symbol';
 				readonly 'type.primitive.unchecked': 'unchecked';
 				readonly 'type.primitive.unknown': 'unknown';

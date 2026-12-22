@@ -1042,6 +1042,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| TSKindId.TemplateChars
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
@@ -1049,6 +1050,8 @@ export interface PortableIds {
 		| TSKindId.ConditionalType
 		| TSKindId.ConstructorType
 		| TSKindId.DefaultKeyword
+		| TSKindId.EscapeSequence
+		| TSKindId.False
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
 		| TSKindId.Identifier
@@ -1057,31 +1060,54 @@ export interface PortableIds {
 		| TSKindId.InferType
 		| TSKindId.AndTypeExpression
 		| TSKindId.IntersectionTypePrefix
-		| TSKindId.LiteralType
+		| TSKindId.LiteralTypeNegativeNumber
 		| TSKindId.LookupType
 		| TSKindId.MappedType
 		| TSKindId.MappedTypeTypeParameter
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.NeverKeyword
+		| TSKindId.Null
+		| TSKindId.NumberBigintBinary
+		| TSKindId.NumberBigintDecimal
+		| TSKindId.NumberBigintHex
+		| TSKindId.NumberBigintOctal
+		| TSKindId.NumberBinary
+		| TSKindId.NumberDecimal
+		| TSKindId.NumberFloatLeadingPoint
+		| TSKindId.NumberFloatPoint
+		| TSKindId.NumberFloatScientific
+		| TSKindId.NumberHex
 		| TSKindId.NumberKeyword
+		| TSKindId.NumberLegacyOctal
+		| TSKindId.NumberOctal
 		| TSKindId.ObjectKeyword
 		| TSKindId.ObjectType
 		| TSKindId.OptionalType
 		| TSKindId.ParenthesizedType
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.ReadonlyType
+		| TSKindId.Regex
+		| TSKindId.RegexFlags
+		| TSKindId.RegexPattern
 		| TSKindId.RestType
+		| TSKindId.StringDouble
 		| TSKindId.StringKeyword
+		| TSKindId.StringSingle
 		| TSKindId.Super
 		| TSKindId.SymbolKeyword
 		| TSKindId.TemplateLiteralType
+		| TSKindId.TemplateString
 		| TSKindId.This
 		| TSKindId.ThisType
+		| TSKindId.True
 		| TSKindId.TupleType
 		| TSKindId.TypePredicate
 		| TSKindId.TypeQuery
 		| TSKindId.TypeQueryMemberExpression
+		| TSKindId.Undefined
+		| TSKindId.UnescapedDoubleStringFragment
+		| TSKindId.UnescapedSingleStringFragment
 		| TSKindId.OrTypeExpression
 		| TSKindId.UnionTypePrefix
 		| TSKindId.Unique
@@ -1147,7 +1173,34 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'type.intersection': TSKindId.AndTypeExpression | TSKindId.IntersectionTypePrefix;
-	'type.literal': TSKindId.LiteralType;
+	'type.literal':
+		| TSKindId.TemplateChars
+		| TSKindId.EscapeSequence
+		| TSKindId.False
+		| TSKindId.LiteralTypeNegativeNumber
+		| TSKindId.Null
+		| TSKindId.NumberBigintBinary
+		| TSKindId.NumberBigintDecimal
+		| TSKindId.NumberBigintHex
+		| TSKindId.NumberBigintOctal
+		| TSKindId.NumberBinary
+		| TSKindId.NumberDecimal
+		| TSKindId.NumberFloatLeadingPoint
+		| TSKindId.NumberFloatPoint
+		| TSKindId.NumberFloatScientific
+		| TSKindId.NumberHex
+		| TSKindId.NumberLegacyOctal
+		| TSKindId.NumberOctal
+		| TSKindId.Regex
+		| TSKindId.RegexFlags
+		| TSKindId.RegexPattern
+		| TSKindId.StringDouble
+		| TSKindId.StringSingle
+		| TSKindId.TemplateString
+		| TSKindId.True
+		| TSKindId.Undefined
+		| TSKindId.UnescapedDoubleStringFragment
+		| TSKindId.UnescapedSingleStringFragment;
 	'type.mapped': TSKindId.MappedType;
 	'type.mapped.mutable': TSKindId.MappedType;
 	'type.mapped.mutable.optional': TSKindId.MappedType;
@@ -2402,7 +2455,7 @@ export interface PortableKindsAt {
 	'type.expression.unary.unique': { readonly $path: 'type.expression.unary.unique' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.intersection': { readonly $namespace: 'type.intersection' };
-	'type.literal': { readonly $path: 'type.literal' };
+	'type.literal': { readonly $namespace: 'type.literal' };
 	'type.mapped': {
 		readonly $path: 'type.mapped';
 		readonly mutable: PortableKindsAt['type.mapped.mutable'];
@@ -6170,6 +6223,7 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
+				TSKindId.TemplateChars,
 				TSKindId.AnyKeyword,
 				TSKindId.ArrayType,
 				TSKindId.Asserts,
@@ -6177,6 +6231,8 @@ const table: PortableTable = {
 				TSKindId.ConditionalType,
 				TSKindId.ConstructorType,
 				TSKindId.DefaultKeyword,
+				TSKindId.EscapeSequence,
+				TSKindId.False,
 				TSKindId.FunctionType,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
@@ -6185,31 +6241,54 @@ const table: PortableTable = {
 				TSKindId.InferType,
 				TSKindId.AndTypeExpression,
 				TSKindId.IntersectionTypePrefix,
-				TSKindId.LiteralType,
+				TSKindId.LiteralTypeNegativeNumber,
 				TSKindId.LookupType,
 				TSKindId.MappedType,
 				TSKindId.MappedTypeTypeParameter,
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.NeverKeyword,
+				TSKindId.Null,
+				TSKindId.NumberBigintBinary,
+				TSKindId.NumberBigintDecimal,
+				TSKindId.NumberBigintHex,
+				TSKindId.NumberBigintOctal,
+				TSKindId.NumberBinary,
+				TSKindId.NumberDecimal,
+				TSKindId.NumberFloatLeadingPoint,
+				TSKindId.NumberFloatPoint,
+				TSKindId.NumberFloatScientific,
+				TSKindId.NumberHex,
 				TSKindId.NumberKeyword,
+				TSKindId.NumberLegacyOctal,
+				TSKindId.NumberOctal,
 				TSKindId.ObjectKeyword,
 				TSKindId.ObjectType,
 				TSKindId.OptionalType,
 				TSKindId.ParenthesizedType,
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.ReadonlyType,
+				TSKindId.Regex,
+				TSKindId.RegexFlags,
+				TSKindId.RegexPattern,
 				TSKindId.RestType,
+				TSKindId.StringDouble,
 				TSKindId.StringKeyword,
+				TSKindId.StringSingle,
 				TSKindId.Super,
 				TSKindId.SymbolKeyword,
 				TSKindId.TemplateLiteralType,
+				TSKindId.TemplateString,
 				TSKindId.This,
 				TSKindId.ThisType,
+				TSKindId.True,
 				TSKindId.TupleType,
 				TSKindId.TypePredicate,
 				TSKindId.TypeQuery,
 				TSKindId.TypeQueryMemberExpression,
+				TSKindId.Undefined,
+				TSKindId.UnescapedDoubleStringFragment,
+				TSKindId.UnescapedSingleStringFragment,
 				TSKindId.OrTypeExpression,
 				TSKindId.UnionTypePrefix,
 				TSKindId.Unique,
@@ -6217,7 +6296,7 @@ const table: PortableTable = {
 				TSKindId.VoidKeyword
 			],
 			exact: false,
-			targets: ['identifier', 'type.expression.binary.logical.and', 'type.expression.binary.logical.or']
+			targets: ['identifier', 'literal', 'type.expression.binary.logical.and', 'type.expression.binary.logical.or']
 		},
 		'type.declaration': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
 		'type.declaration.type_parameter': { ids: [TSKindId.InferType, TSKindId.MappedTypeTypeParameter], exact: true },
@@ -6306,7 +6385,39 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['type.expression.binary.logical.and']
 		},
-		'type.literal': { ids: [TSKindId.LiteralType], exact: true },
+		'type.literal': {
+			ids: [
+				TSKindId.TemplateChars,
+				TSKindId.EscapeSequence,
+				TSKindId.False,
+				TSKindId.LiteralTypeNegativeNumber,
+				TSKindId.Null,
+				TSKindId.NumberBigintBinary,
+				TSKindId.NumberBigintDecimal,
+				TSKindId.NumberBigintHex,
+				TSKindId.NumberBigintOctal,
+				TSKindId.NumberBinary,
+				TSKindId.NumberDecimal,
+				TSKindId.NumberFloatLeadingPoint,
+				TSKindId.NumberFloatPoint,
+				TSKindId.NumberFloatScientific,
+				TSKindId.NumberHex,
+				TSKindId.NumberLegacyOctal,
+				TSKindId.NumberOctal,
+				TSKindId.Regex,
+				TSKindId.RegexFlags,
+				TSKindId.RegexPattern,
+				TSKindId.StringDouble,
+				TSKindId.StringSingle,
+				TSKindId.TemplateString,
+				TSKindId.True,
+				TSKindId.Undefined,
+				TSKindId.UnescapedDoubleStringFragment,
+				TSKindId.UnescapedSingleStringFragment
+			],
+			exact: true,
+			targets: ['literal']
+		},
 		'type.mapped': { ids: [TSKindId.MappedType], exact: false },
 		'type.mapped.mutable': { ids: [TSKindId.MappedType], exact: false },
 		'type.mapped.mutable.optional': { ids: [TSKindId.MappedType], exact: false },
@@ -6883,7 +6994,6 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
-		[TSKindId.LiteralType]: [{ path: 'type.literal', within: [], test: [] }],
 		[TSKindId.LiteralTypeNegativeNumber]: [{ path: 'literal.number.negative', within: [], test: [] }],
 		[TSKindId.LookupType]: [{ path: 'type.expression.subscript', within: [], test: [] }],
 		[TSKindId.MappedType]: [

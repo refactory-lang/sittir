@@ -627,7 +627,6 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'type.expression.unary.underlying',
 	'type.expression.unary.unique',
 	'type.expression.unit',
-	'type.literal',
 	'type.mapped',
 	'type.mapped.mutable',
 	'type.mapped.mutable.optional',
@@ -727,6 +726,7 @@ export const vocabularyAliases = /* @__PURE__ */ Object.freeze([
 	['statement.expression', 'expression', null],
 	['type.identifier', 'identifier', null],
 	['type.intersection', 'type.expression.binary.logical.and', 'TypeAlgebra'],
+	['type.literal', 'literal', null],
 	['type.union', 'type.expression.binary.logical.or', 'UnionTypes']
 ] as const);
 
@@ -1274,7 +1274,6 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = /* @__PU
 	'type.expression.unary.underlying': 'GoTypes',
 	'type.expression.unary.unique': 'TypeAlgebra',
 	'type.expression.unit': 'SystemsTypes',
-	'type.literal': 'TypeAlgebra',
 	'type.mapped': 'TypeAlgebra',
 	'type.mapped.mutable': 'TypeAlgebra',
 	'type.mapped.mutable.optional': 'TypeAlgebra',

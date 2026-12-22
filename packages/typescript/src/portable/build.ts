@@ -1462,6 +1462,7 @@ type attribute$283_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -1473,11 +1474,65 @@ type attribute$283_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -1526,9 +1581,6 @@ type attribute$283_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -1558,7 +1610,11 @@ type attribute$283_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -1596,20 +1652,39 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('attribute.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('attribute.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -1618,6 +1693,58 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -1666,9 +1793,6 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -1699,6 +1823,17 @@ const attribute$283_typeArguments$item = (value: attribute$283_typeArguments$ite
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('attribute.typeArguments', value);
 		default:
 			return unbuilt('attribute.typeArguments', value);
 	}
@@ -4430,6 +4565,7 @@ type clause_implements$309_types$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -4441,11 +4577,65 @@ type clause_implements$309_types$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -4494,9 +4684,6 @@ type clause_implements$309_types$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -4526,7 +4713,11 @@ type clause_implements$309_types$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const clause_implements$309_types = (value: clause_implements$309_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -4564,20 +4755,39 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.implements.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('clause.implements.types', value);
 	}
 	switch (value.$path) {
@@ -4586,6 +4796,58 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -4634,9 +4896,6 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -4667,6 +4926,17 @@ const clause_implements$309_types = (value: clause_implements$309_types$Item) =>
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('clause.implements.types', value);
 		default:
 			return unbuilt('clause.implements.types', value);
 	}
@@ -11196,6 +11466,7 @@ type declaration_member_signature_construct$364_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -11207,11 +11478,65 @@ type declaration_member_signature_construct$364_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -11260,9 +11585,6 @@ type declaration_member_signature_construct$364_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -11292,7 +11614,11 @@ type declaration_member_signature_construct$364_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_member_signature_construct$364_type = (
 	value: declaration_member_signature_construct$364_type$Item
 ) => {
@@ -11332,20 +11658,43 @@ const declaration_member_signature_construct$364_type = (
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.member.signature.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.member.signature.construct.type', value);
 	}
 	switch (value.$path) {
@@ -11354,6 +11703,58 @@ const declaration_member_signature_construct$364_type = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -11402,9 +11803,6 @@ const declaration_member_signature_construct$364_type = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -11435,6 +11833,17 @@ const declaration_member_signature_construct$364_type = (
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.member.signature.construct.type', value);
 		default:
 			return unbuilt('declaration.member.signature.construct.type', value);
 	}
@@ -15534,6 +15943,7 @@ type declaration_module_property$400_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -15545,11 +15955,65 @@ type declaration_module_property$400_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -15598,9 +16062,6 @@ type declaration_module_property$400_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -15630,7 +16091,11 @@ type declaration_module_property$400_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_module_property$400_type = (value: declaration_module_property$400_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -15668,20 +16133,39 @@ const declaration_module_property$400_type = (value: declaration_module_property
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.module_property.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('declaration.module_property.type', value);
 	}
 	switch (value.$path) {
@@ -15690,6 +16174,58 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -15738,9 +16274,6 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -15771,6 +16304,17 @@ const declaration_module_property$400_type = (value: declaration_module_property
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('declaration.module_property.type', value);
 		default:
 			return unbuilt('declaration.module_property.type', value);
 	}
@@ -16521,6 +17065,7 @@ type declaration_parameter$325_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -16532,11 +17077,65 @@ type declaration_parameter$325_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -16585,9 +17184,6 @@ type declaration_parameter$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -16617,7 +17213,11 @@ type declaration_parameter$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter$325_type = (value: declaration_parameter$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16655,20 +17255,43 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.type', value);
 	}
 	switch (value.$path) {
@@ -16677,6 +17300,58 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -16725,9 +17400,6 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -16758,6 +17430,17 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.type', value);
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -17513,6 +18196,7 @@ type declaration_parameter$326_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -17524,11 +18208,65 @@ type declaration_parameter$326_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -17577,9 +18315,6 @@ type declaration_parameter$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -17609,7 +18344,11 @@ type declaration_parameter$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter$326_type = (value: declaration_parameter$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17647,20 +18386,43 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.type', value);
 	}
 	switch (value.$path) {
@@ -17669,6 +18431,58 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -17717,9 +18531,6 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -17750,6 +18561,17 @@ const declaration_parameter$326_type = (value: declaration_parameter$326_type$It
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.type', value);
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -18500,6 +19322,7 @@ type declaration_parameter_private$325_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -18511,11 +19334,65 @@ type declaration_parameter_private$325_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -18564,9 +19441,6 @@ type declaration_parameter_private$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -18596,7 +19470,11 @@ type declaration_parameter_private$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_private$325_type = (value: declaration_parameter_private$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18634,20 +19512,43 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.private.type', value);
 	}
 	switch (value.$path) {
@@ -18656,6 +19557,58 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -18704,9 +19657,6 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -18737,6 +19687,17 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.private.type', value);
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -19492,6 +20453,7 @@ type declaration_parameter_private$326_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -19503,11 +20465,65 @@ type declaration_parameter_private$326_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -19556,9 +20572,6 @@ type declaration_parameter_private$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -19588,7 +20601,11 @@ type declaration_parameter_private$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_private$326_type = (value: declaration_parameter_private$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19626,20 +20643,43 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.private.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.private.type', value);
 	}
 	switch (value.$path) {
@@ -19648,6 +20688,58 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -19696,9 +20788,6 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -19729,6 +20818,17 @@ const declaration_parameter_private$326_type = (value: declaration_parameter_pri
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.private.type', value);
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -20479,6 +21579,7 @@ type declaration_parameter_protected$325_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -20490,11 +21591,65 @@ type declaration_parameter_protected$325_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -20543,9 +21698,6 @@ type declaration_parameter_protected$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -20575,7 +21727,11 @@ type declaration_parameter_protected$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_protected$325_type = (value: declaration_parameter_protected$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20613,20 +21769,43 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	switch (value.$path) {
@@ -20635,6 +21814,58 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -20683,9 +21914,6 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -20716,6 +21944,17 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.protected.type', value);
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -21471,6 +22710,7 @@ type declaration_parameter_protected$326_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -21482,11 +22722,65 @@ type declaration_parameter_protected$326_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -21535,9 +22829,6 @@ type declaration_parameter_protected$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -21567,7 +22858,11 @@ type declaration_parameter_protected$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_protected$326_type = (value: declaration_parameter_protected$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -21605,20 +22900,43 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.protected.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	switch (value.$path) {
@@ -21627,6 +22945,58 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -21675,9 +23045,6 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -21708,6 +23075,17 @@ const declaration_parameter_protected$326_type = (value: declaration_parameter_p
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.protected.type', value);
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -22458,6 +23836,7 @@ type declaration_parameter_public$325_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -22469,11 +23848,65 @@ type declaration_parameter_public$325_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -22522,9 +23955,6 @@ type declaration_parameter_public$325_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -22554,7 +23984,11 @@ type declaration_parameter_public$325_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_public$325_type = (value: declaration_parameter_public$325_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -22592,20 +24026,43 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.public.type', value);
 	}
 	switch (value.$path) {
@@ -22614,6 +24071,58 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -22662,9 +24171,6 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -22695,6 +24201,17 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.public.type', value);
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
@@ -23450,6 +24967,7 @@ type declaration_parameter_public$326_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -23461,11 +24979,65 @@ type declaration_parameter_public$326_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -23514,9 +25086,6 @@ type declaration_parameter_public$326_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -23546,7 +25115,11 @@ type declaration_parameter_public$326_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_public$326_type = (value: declaration_parameter_public$326_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -23584,20 +25157,43 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.public.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.public.type', value);
 	}
 	switch (value.$path) {
@@ -23606,6 +25202,58 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -23654,9 +25302,6 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -23687,6 +25332,17 @@ const declaration_parameter_public$326_type = (value: declaration_parameter_publ
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.public.type', value);
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
@@ -24364,6 +26020,7 @@ type declaration_parameter_receiver$488_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -24375,11 +26032,65 @@ type declaration_parameter_receiver$488_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -24428,9 +26139,6 @@ type declaration_parameter_receiver$488_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -24460,7 +26168,11 @@ type declaration_parameter_receiver$488_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_parameter_receiver$488_type = (value: declaration_parameter_receiver$488_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -24498,20 +26210,43 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.parameter.receiver.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.parameter.receiver.type', value);
 	}
 	switch (value.$path) {
@@ -24520,6 +26255,58 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -24568,9 +26355,6 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -24601,6 +26385,17 @@ const declaration_parameter_receiver$488_type = (value: declaration_parameter_re
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.parameter.receiver.type', value);
 		default:
 			return unbuilt('declaration.parameter.receiver.type', value);
 	}
@@ -24664,6 +26459,7 @@ type declaration_type_parameter$361_bounds$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -24675,11 +26471,65 @@ type declaration_type_parameter$361_bounds$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -24728,9 +26578,6 @@ type declaration_type_parameter$361_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -24760,7 +26607,11 @@ type declaration_type_parameter$361_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_type_parameter$361_bounds = (value: declaration_type_parameter$361_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -24798,20 +26649,39 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 				return b.constraint(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.constraint(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.constraint(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.constraint(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.constraint(b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value })));
+		if (value === false)
+			return b.constraint(b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value })));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.constraint(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.constraint(b.literalType(value));
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	switch (value.$path) {
@@ -24820,6 +26690,58 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.constraint(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.constraint(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.constraint(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.constraint(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.constraint(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.constraint(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.constraint(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.constraint(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.constraint(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.constraint(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.constraint(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.constraint(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.constraint(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.constraint(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.constraint(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.constraint(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.constraint(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.constraint(b.literalType(literal_string$426(value)));
+			return b.constraint(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.constraint(type_declaration_type_parameter$341(value));
@@ -24868,9 +26790,6 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.constraint(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.constraint(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.constraint(type_mapped$397(value));
@@ -24901,6 +26820,17 @@ const declaration_type_parameter$361_bounds = (value: declaration_type_parameter
 		case 'template':
 		case 'type.template':
 			return b.constraint(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.constraint(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.constraint(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.constraint(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.type_parameter.bounds', value);
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -24927,6 +26857,7 @@ type declaration_type_parameter$361_default$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -24938,11 +26869,65 @@ type declaration_type_parameter$361_default$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -24991,9 +26976,6 @@ type declaration_type_parameter$361_default$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -25023,7 +27005,11 @@ type declaration_type_parameter$361_default$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_type_parameter$361_default = (value: declaration_type_parameter$361_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25061,20 +27047,39 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 				return b.defaultType(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.defaultType(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type_parameter.default', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.defaultType(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.defaultType(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.defaultType(b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value })));
+		if (value === false)
+			return b.defaultType(b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value })));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.defaultType(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.defaultType(b.literalType(value));
 		return unseated('declaration.type_parameter.default', value);
 	}
 	switch (value.$path) {
@@ -25083,6 +27088,58 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.defaultType(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.defaultType(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.defaultType(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.defaultType(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.defaultType(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.defaultType(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.defaultType(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.defaultType(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.defaultType(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.defaultType(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.defaultType(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.defaultType(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.defaultType(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.defaultType(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.defaultType(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.defaultType(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.defaultType(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.defaultType(b.literalType(literal_string$426(value)));
+			return b.defaultType(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.defaultType(type_declaration_type_parameter$341(value));
@@ -25131,9 +27188,6 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.defaultType(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.defaultType(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.defaultType(type_mapped$397(value));
@@ -25164,6 +27218,17 @@ const declaration_type_parameter$361_default = (value: declaration_type_paramete
 		case 'template':
 		case 'type.template':
 			return b.defaultType(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.defaultType(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.defaultType(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.defaultType(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.type_parameter.default', value);
 		default:
 			return unbuilt('declaration.type_parameter.default', value);
 	}
@@ -25256,6 +27321,7 @@ type declaration_type_type_alias$322_value$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -25267,11 +27333,65 @@ type declaration_type_type_alias$322_value$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -25320,9 +27440,6 @@ type declaration_type_type_alias$322_value$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -25352,7 +27469,11 @@ type declaration_type_type_alias$322_value$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_type_type_alias$322_value = (value: declaration_type_type_alias$322_value$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25390,20 +27511,39 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.value', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('declaration.type.type_alias.value', value);
 	}
 	switch (value.$path) {
@@ -25412,6 +27552,58 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -25460,9 +27652,6 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -25493,6 +27682,17 @@ const declaration_type_type_alias$322_value = (value: declaration_type_type_alia
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('declaration.type.type_alias.value', value);
 		default:
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
@@ -25604,6 +27804,7 @@ type declaration_variable$440_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -25615,11 +27816,65 @@ type declaration_variable$440_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -25668,9 +27923,6 @@ type declaration_variable$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -25700,7 +27952,11 @@ type declaration_variable$440_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_variable$440_type = (value: declaration_variable$440_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25738,20 +27994,43 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
@@ -25760,6 +28039,58 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -25808,9 +28139,6 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -25841,6 +28169,17 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.variable.type', value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -26530,6 +28869,7 @@ type declaration_variable$441_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -26541,11 +28881,65 @@ type declaration_variable$441_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -26594,9 +28988,6 @@ type declaration_variable$441_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -26626,7 +29017,11 @@ type declaration_variable$441_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_variable$441_type = (value: declaration_variable$441_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26664,20 +29059,43 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.variable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.variable.type', value);
 	}
 	switch (value.$path) {
@@ -26686,6 +29104,58 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -26734,9 +29204,6 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -26767,6 +29234,17 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.variable.type', value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -27028,6 +29506,7 @@ type declaration_variable_pattern$440_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -27039,11 +29518,65 @@ type declaration_variable_pattern$440_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -27092,9 +29625,6 @@ type declaration_variable_pattern$440_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -27124,7 +29654,11 @@ type declaration_variable_pattern$440_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const declaration_variable_pattern$440_type = (value: declaration_variable_pattern$440_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -27162,20 +29696,43 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.variable.pattern.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('declaration.variable.pattern.type', value);
 	}
 	switch (value.$path) {
@@ -27184,6 +29741,58 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -27232,9 +29841,6 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -27265,6 +29871,17 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.variable.pattern.type', value);
 		default:
 			return unbuilt('declaration.variable.pattern.type', value);
 	}
@@ -28821,6 +31438,7 @@ type element_template_substitution$339_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -28832,11 +31450,65 @@ type element_template_substitution$339_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -28876,9 +31548,6 @@ type element_template_substitution$339_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -28908,7 +31577,11 @@ type element_template_substitution$339_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const element_template_substitution$339_type = (value: element_template_substitution$339_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -28946,20 +31619,39 @@ const element_template_substitution$339_type = (value: element_template_substitu
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('element.template.substitution.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352, 354, 355,
-					357, 366, 367, 369, 370, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 354, 355, 357,
+					366, 367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('element.template.substitution.type', value);
 	}
 	switch (value.$path) {
@@ -28968,6 +31660,58 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -29007,9 +31751,6 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -29040,6 +31781,17 @@ const element_template_substitution$339_type = (value: element_template_substitu
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('element.template.substitution.type', value);
 		default:
 			return unbuilt('element.template.substitution.type', value);
 	}
@@ -29093,6 +31845,7 @@ type element_tuple_member$332_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -29104,11 +31857,65 @@ type element_tuple_member$332_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -29157,9 +31964,6 @@ type element_tuple_member$332_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -29189,7 +31993,11 @@ type element_tuple_member$332_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -29227,20 +32035,43 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('element.tuple.member.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('element.tuple.member.type', value);
 	}
 	switch (value.$path) {
@@ -29249,6 +32080,58 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -29297,9 +32180,6 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -29330,6 +32210,17 @@ const element_tuple_member$332_type = (value: element_tuple_member$332_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('element.tuple.member.type', value);
 		default:
 			return unbuilt('element.tuple.member.type', value);
 	}
@@ -29376,6 +32267,7 @@ type element_tuple_member_optional$333_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -29387,11 +32279,65 @@ type element_tuple_member_optional$333_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -29440,9 +32386,6 @@ type element_tuple_member_optional$333_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -29472,7 +32415,11 @@ type element_tuple_member_optional$333_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const element_tuple_member_optional$333_type = (value: element_tuple_member_optional$333_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -29510,20 +32457,43 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('element.tuple.member.optional.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('element.tuple.member.optional.type', value);
 	}
 	switch (value.$path) {
@@ -29532,6 +32502,58 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -29580,9 +32602,6 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -29613,6 +32632,17 @@ const element_tuple_member_optional$333_type = (value: element_tuple_member_opti
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('element.tuple.member.optional.type', value);
 		default:
 			return unbuilt('element.tuple.member.optional.type', value);
 	}
@@ -75730,6 +78760,7 @@ type expression_call$423_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -75741,11 +78772,65 @@ type expression_call$423_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -75794,9 +78879,6 @@ type expression_call$423_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -75826,7 +78908,11 @@ type expression_call$423_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_call$423_typeArguments$item = (value: expression_call$423_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -75864,20 +78950,39 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.call.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -75886,6 +78991,58 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -75934,9 +79091,6 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -75967,6 +79121,17 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.typeArguments', value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -77926,6 +81091,7 @@ type expression_call$425_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -77937,11 +81103,65 @@ type expression_call$425_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -77990,9 +81210,6 @@ type expression_call$425_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -78022,7 +81239,11 @@ type expression_call$425_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_call$425_typeArguments$item = (value: expression_call$425_typeArguments$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78060,20 +81281,39 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.call.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -78082,6 +81322,58 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -78130,9 +81422,6 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -78163,6 +81452,17 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.typeArguments', value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -79110,6 +82410,7 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -79121,11 +82422,65 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -79174,9 +82529,6 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -79206,7 +82558,11 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_call_construct$255_typeArguments$item = (
 	value: expression_call_construct$255_typeArguments$item$Item
 ) => {
@@ -79246,20 +82602,39 @@ const expression_call_construct$255_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.construct.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -79268,6 +82643,58 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -79316,9 +82743,6 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -79349,6 +82773,17 @@ const expression_call_construct$255_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.construct.typeArguments', value);
 		default:
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
@@ -79646,6 +83081,7 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -79657,11 +83093,65 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -79710,9 +83200,6 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -79742,7 +83229,11 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_call_construct_bare$255_typeArguments$item = (
 	value: expression_call_construct_bare$255_typeArguments$item$Item
 ) => {
@@ -79782,23 +83273,39 @@ const expression_call_construct_bare$255_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.call.construct.bare.typeArguments',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.call.construct.bare.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -79807,6 +83314,58 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -79855,9 +83414,6 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -79888,6 +83444,17 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.construct.bare.typeArguments', value);
 		default:
 			return unbuilt('expression.call.construct.bare.typeArguments', value);
 	}
@@ -80856,6 +84423,7 @@ type expression_cast_assertion$303_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -80867,11 +84435,65 @@ type expression_cast_assertion$303_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -80920,9 +84542,6 @@ type expression_cast_assertion$303_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -80952,7 +84571,11 @@ type expression_cast_assertion$303_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_cast_assertion$303_type = (value: expression_cast_assertion$303_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80990,20 +84613,39 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.cast.assertion.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.cast.assertion.type', value);
 	}
 	switch (value.$path) {
@@ -81012,6 +84654,58 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -81060,9 +84754,6 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -81093,6 +84784,17 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$303
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.cast.assertion.type', value);
 		default:
 			return unbuilt('expression.cast.assertion.type', value);
 	}
@@ -81756,6 +85458,7 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -81767,11 +85470,65 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -81820,9 +85577,6 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -81852,7 +85606,11 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_cast_assertion_angle_bracket$302_type = (
 	value: expression_cast_assertion_angle_bracket$302_type$Item
 ) => {
@@ -81892,23 +85650,39 @@ const expression_cast_assertion_angle_bracket$302_type = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.cast.assertion.angle_bracket.type',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.cast.assertion.angle_bracket.type', value);
 	}
 	switch (value.$path) {
@@ -81917,6 +85691,58 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -81965,9 +85791,6 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -81998,6 +85821,17 @@ const expression_cast_assertion_angle_bracket$302_type = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 		default:
 			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	}
@@ -83302,6 +87136,7 @@ type expression_cast_satisfies$304_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -83313,11 +87148,65 @@ type expression_cast_satisfies$304_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -83366,9 +87255,6 @@ type expression_cast_satisfies$304_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -83398,7 +87284,11 @@ type expression_cast_satisfies$304_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -83436,20 +87326,39 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.cast.satisfies.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.cast.satisfies.type', value);
 	}
 	switch (value.$path) {
@@ -83458,6 +87367,58 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -83506,9 +87467,6 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -83539,6 +87497,17 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$304
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.cast.satisfies.type', value);
 		default:
 			return unbuilt('expression.cast.satisfies.type', value);
 	}
@@ -86923,6 +90892,7 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -86934,11 +90904,65 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -86987,9 +91011,6 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -87019,7 +91040,11 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_instantiation$305_typeArguments$item = (
 	value: expression_instantiation$305_typeArguments$item$Item
 ) => {
@@ -87059,20 +91084,39 @@ const expression_instantiation$305_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -87081,6 +91125,58 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -87129,9 +91225,6 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -87162,6 +91255,17 @@ const expression_instantiation$305_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.instantiation.typeArguments', value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -87775,6 +91879,7 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -87786,11 +91891,65 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -87839,9 +91998,6 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -87871,7 +92027,11 @@ type expression_instantiation$348_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_instantiation$348_typeArguments$item = (
 	value: expression_instantiation$348_typeArguments$item$Item
 ) => {
@@ -87911,20 +92071,39 @@ const expression_instantiation$348_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -87933,6 +92112,58 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -87981,9 +92212,6 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -88014,6 +92242,17 @@ const expression_instantiation$348_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.instantiation.typeArguments', value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -89330,6 +93569,7 @@ type expression_parenthesized$418_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -89341,11 +93581,65 @@ type expression_parenthesized$418_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -89394,9 +93688,6 @@ type expression_parenthesized$418_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -89426,7 +93717,11 @@ type expression_parenthesized$418_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const expression_parenthesized$418_type = (value: expression_parenthesized$418_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -89464,20 +93759,43 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
@@ -89486,6 +93804,58 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -89534,9 +93904,6 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -89567,6 +93934,17 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('expression.parenthesized.type', value);
 		default:
 			return unbuilt('expression.parenthesized.type', value);
 	}
@@ -119741,6 +124119,7 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -119752,11 +124131,65 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -119805,9 +124238,6 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -119837,7 +124267,11 @@ type type_declaration_type_parameter$341_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_declaration_type_parameter$341_bounds = (value: type_declaration_type_parameter$341_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119875,20 +124309,39 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.declaration.type_parameter.bounds', value);
 	}
 	switch (value.$path) {
@@ -119897,6 +124350,58 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -119945,9 +124450,6 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -119978,6 +124480,17 @@ const type_declaration_type_parameter$341_bounds = (value: type_declaration_type
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.declaration.type_parameter.bounds', value);
 		default:
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
@@ -120024,6 +124537,7 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -120035,11 +124549,65 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -120088,9 +124656,6 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -120120,7 +124685,11 @@ type type_declaration_type_parameter$393_bounds$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_declaration_type_parameter$393_bounds = (value: type_declaration_type_parameter$393_bounds$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120158,20 +124727,39 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.declaration.type_parameter.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.declaration.type_parameter.bounds', value);
 	}
 	switch (value.$path) {
@@ -120180,6 +124768,58 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -120228,9 +124868,6 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -120261,6 +124898,17 @@ const type_declaration_type_parameter$393_bounds = (value: type_declaration_type
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.declaration.type_parameter.bounds', value);
 		default:
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
@@ -120307,6 +124955,7 @@ type type_expression_binary_logical_and$452_types$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -120318,11 +124967,65 @@ type type_expression_binary_logical_and$452_types$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -120371,9 +125074,6 @@ type type_expression_binary_logical_and$452_types$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -120403,7 +125103,11 @@ type type_expression_binary_logical_and$452_types$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_binary_logical_and$452_types = (value: type_expression_binary_logical_and$452_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120441,20 +125145,39 @@ const type_expression_binary_logical_and$452_types = (value: type_expression_bin
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.binary.logical.and.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.binary.logical.and.types', value);
 	}
 	switch (value.$path) {
@@ -120463,6 +125186,58 @@ const type_expression_binary_logical_and$452_types = (value: type_expression_bin
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -120511,9 +125286,6 @@ const type_expression_binary_logical_and$452_types = (value: type_expression_bin
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -120544,6 +125316,17 @@ const type_expression_binary_logical_and$452_types = (value: type_expression_bin
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.binary.logical.and.types', value);
 		default:
 			return unbuilt('type.expression.binary.logical.and.types', value);
 	}
@@ -120562,6 +125345,7 @@ type type_expression_binary_logical_or$450_types$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -120573,11 +125357,65 @@ type type_expression_binary_logical_or$450_types$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -120626,9 +125464,6 @@ type type_expression_binary_logical_or$450_types$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -120658,7 +125493,11 @@ type type_expression_binary_logical_or$450_types$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_binary_logical_or$450_types = (value: type_expression_binary_logical_or$450_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120696,20 +125535,39 @@ const type_expression_binary_logical_or$450_types = (value: type_expression_bina
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.binary.logical.or.types', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	switch (value.$path) {
@@ -120718,6 +125576,58 @@ const type_expression_binary_logical_or$450_types = (value: type_expression_bina
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -120766,9 +125676,6 @@ const type_expression_binary_logical_or$450_types = (value: type_expression_bina
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -120799,6 +125706,17 @@ const type_expression_binary_logical_or$450_types = (value: type_expression_bina
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.binary.logical.or.types', value);
 		default:
 			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
@@ -120886,6 +125804,7 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -120897,11 +125816,65 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -120950,9 +125923,6 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -120982,7 +125952,11 @@ type type_expression_call_import$392_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_call_import$392_typeArguments$item = (
 	value: type_expression_call_import$392_typeArguments$item$Item
 ) => {
@@ -121022,20 +125996,39 @@ const type_expression_call_import$392_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.call.import.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.call.import.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -121044,6 +126037,58 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -121092,9 +126137,6 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -121125,6 +126167,17 @@ const type_expression_call_import$392_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.call.import.typeArguments', value);
 		default:
 			return unbuilt('type.expression.call.import.typeArguments', value);
 	}
@@ -121143,6 +126196,7 @@ type type_expression_collection_list$366_element$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -121154,11 +126208,65 @@ type type_expression_collection_list$366_element$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
@@ -121195,9 +126303,6 @@ type type_expression_collection_list$366_element$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -121227,7 +126332,11 @@ type type_expression_collection_list$366_element$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_collection_list$366_element = (value: type_expression_collection_list$366_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -121265,20 +126374,39 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.collection.list.element', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 352, 354, 355, 357,
-					366, 367, 369, 370, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 354, 355, 357, 366,
+					367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.collection.list.element', value);
 	}
 	switch (value.$path) {
@@ -121287,6 +126415,58 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'and':
 		case 'type.expression.binary.logical.and':
 			return type_expression_binary_logical_and$452(value);
@@ -121323,9 +126503,6 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -121356,6 +126533,17 @@ const type_expression_collection_list$366_element = (value: type_expression_coll
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.collection.list.element', value);
 		default:
 			return unbuilt('type.expression.collection.list.element', value);
 	}
@@ -121617,6 +126805,7 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -121628,6 +126817,10 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'element.tuple.member'>
 	| TailInput<TypeScriptMap, 'element.tuple.member', 'member'>
 	| TypeScriptMap['nodes']['element.tuple.member']
@@ -121639,6 +126832,56 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -121687,9 +126930,6 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -121724,7 +126964,11 @@ type type_expression_collection_tuple$367_elements$item$Item =
 	| TypeScriptMap['nodes']['type.rest']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_collection_tuple$367_elements$item = (
 	value: type_expression_collection_tuple$367_elements$item$Item
 ) => {
@@ -121764,8 +127008,20 @@ const type_expression_collection_tuple$367_elements$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.collection.tuple.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -121773,11 +127029,18 @@ const type_expression_collection_tuple$367_elements$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 332, 333, 334, 335, 337, 338, 340, 341, 342, 343,
-					349, 350, 351, 352, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					349, 350, 351, 354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.collection.tuple.elements', value);
 	}
 	switch (value.$path) {
@@ -121792,6 +127055,58 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -121840,9 +127155,6 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -121878,6 +127190,17 @@ const type_expression_collection_tuple$367_elements$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.collection.tuple.elements', value);
 		default:
 			return unbuilt('type.expression.collection.tuple.elements', value);
 	}
@@ -121896,6 +127219,7 @@ type type_expression_conditional$342_alternative$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -121907,11 +127231,65 @@ type type_expression_conditional$342_alternative$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -121960,9 +127338,6 @@ type type_expression_conditional$342_alternative$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -121992,7 +127367,11 @@ type type_expression_conditional$342_alternative$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_conditional$342_alternative = (value: type_expression_conditional$342_alternative$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122030,20 +127409,39 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.conditional.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.conditional.alternative', value);
 	}
 	switch (value.$path) {
@@ -122052,6 +127450,58 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -122100,9 +127550,6 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -122133,6 +127580,17 @@ const type_expression_conditional$342_alternative = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.conditional.alternative', value);
 		default:
 			return unbuilt('type.expression.conditional.alternative', value);
 	}
@@ -122151,6 +127609,7 @@ type type_expression_conditional$342_checkType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -122162,11 +127621,65 @@ type type_expression_conditional$342_checkType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -122215,9 +127728,6 @@ type type_expression_conditional$342_checkType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -122247,7 +127757,11 @@ type type_expression_conditional$342_checkType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_conditional$342_checkType = (value: type_expression_conditional$342_checkType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122285,20 +127799,39 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.conditional.checkType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.conditional.checkType', value);
 	}
 	switch (value.$path) {
@@ -122307,6 +127840,58 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -122355,9 +127940,6 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -122388,6 +127970,17 @@ const type_expression_conditional$342_checkType = (value: type_expression_condit
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.conditional.checkType', value);
 		default:
 			return unbuilt('type.expression.conditional.checkType', value);
 	}
@@ -122406,6 +127999,7 @@ type type_expression_conditional$342_consequence$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -122417,11 +128011,65 @@ type type_expression_conditional$342_consequence$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -122470,9 +128118,6 @@ type type_expression_conditional$342_consequence$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -122502,7 +128147,11 @@ type type_expression_conditional$342_consequence$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_conditional$342_consequence = (value: type_expression_conditional$342_consequence$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122540,20 +128189,39 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.conditional.consequence', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.conditional.consequence', value);
 	}
 	switch (value.$path) {
@@ -122562,6 +128230,58 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -122610,9 +128330,6 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -122643,6 +128360,17 @@ const type_expression_conditional$342_consequence = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.conditional.consequence', value);
 		default:
 			return unbuilt('type.expression.conditional.consequence', value);
 	}
@@ -122661,6 +128389,7 @@ type type_expression_conditional$342_extendsType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -122672,11 +128401,65 @@ type type_expression_conditional$342_extendsType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -122725,9 +128508,6 @@ type type_expression_conditional$342_extendsType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -122757,7 +128537,11 @@ type type_expression_conditional$342_extendsType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_conditional$342_extendsType = (value: type_expression_conditional$342_extendsType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122795,20 +128579,39 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.conditional.extendsType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.conditional.extendsType', value);
 	}
 	switch (value.$path) {
@@ -122817,6 +128620,58 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -122865,9 +128720,6 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -122898,6 +128750,17 @@ const type_expression_conditional$342_extendsType = (value: type_expression_cond
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.conditional.extendsType', value);
 		default:
 			return unbuilt('type.expression.conditional.extendsType', value);
 	}
@@ -122951,6 +128814,7 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -122962,11 +128826,65 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -123015,9 +128933,6 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -123047,7 +128962,11 @@ type type_expression_instantiation$343_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_instantiation$343_typeArguments$item = (
 	value: type_expression_instantiation$343_typeArguments$item$Item
 ) => {
@@ -123087,20 +129006,39 @@ const type_expression_instantiation$343_typeArguments$item = (
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	switch (value.$path) {
@@ -123109,6 +129047,58 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -123157,9 +129147,6 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -123190,6 +129177,17 @@ const type_expression_instantiation$343_typeArguments$item = (
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.instantiation.typeArguments', value);
 		default:
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
@@ -123208,6 +129206,7 @@ type type_expression_parenthesized$354_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -123219,11 +129218,65 @@ type type_expression_parenthesized$354_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -123272,9 +129325,6 @@ type type_expression_parenthesized$354_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -123304,7 +129354,11 @@ type type_expression_parenthesized$354_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_parenthesized$354_type = (value: type_expression_parenthesized$354_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123342,20 +129396,39 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.parenthesized.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.parenthesized.type', value);
 	}
 	switch (value.$path) {
@@ -123364,6 +129437,58 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -123412,9 +129537,6 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -123445,6 +129567,17 @@ const type_expression_parenthesized$354_type = (value: type_expression_parenthes
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.parenthesized.type', value);
 		default:
 			return unbuilt('type.expression.parenthesized.type', value);
 	}
@@ -123463,6 +129596,7 @@ type type_expression_subscript$351_indexType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -123474,11 +129608,65 @@ type type_expression_subscript$351_indexType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -123527,9 +129715,6 @@ type type_expression_subscript$351_indexType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -123559,7 +129744,11 @@ type type_expression_subscript$351_indexType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_subscript$351_indexType = (value: type_expression_subscript$351_indexType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123597,20 +129786,39 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.subscript.indexType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.subscript.indexType', value);
 	}
 	switch (value.$path) {
@@ -123619,6 +129827,58 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -123667,9 +129927,6 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -123700,6 +129957,17 @@ const type_expression_subscript$351_indexType = (value: type_expression_subscrip
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.subscript.indexType', value);
 		default:
 			return unbuilt('type.expression.subscript.indexType', value);
 	}
@@ -123718,6 +129986,7 @@ type type_expression_subscript$351_objectType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -123729,11 +129998,65 @@ type type_expression_subscript$351_objectType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
@@ -123770,9 +130093,6 @@ type type_expression_subscript$351_objectType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -123802,7 +130122,11 @@ type type_expression_subscript$351_objectType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_subscript$351_objectType = (value: type_expression_subscript$351_objectType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -123840,20 +130164,39 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.subscript.objectType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 352, 354, 355, 357,
-					366, 367, 369, 370, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 342, 343, 349, 350, 351, 354, 355, 357, 366,
+					367, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.subscript.objectType', value);
 	}
 	switch (value.$path) {
@@ -123862,6 +130205,58 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'and':
 		case 'type.expression.binary.logical.and':
 			return type_expression_binary_logical_and$452(value);
@@ -123898,9 +130293,6 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -123931,6 +130323,17 @@ const type_expression_subscript$351_objectType = (value: type_expression_subscri
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.subscript.objectType', value);
 		default:
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
@@ -123949,6 +130352,7 @@ type type_expression_unary_keyof$350_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -123960,11 +130364,65 @@ type type_expression_unary_keyof$350_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -124007,9 +130465,6 @@ type type_expression_unary_keyof$350_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -124039,7 +130494,11 @@ type type_expression_unary_keyof$350_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof$350_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124077,20 +130536,39 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.unary.keyof.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 352, 354, 355,
-					357, 366, 367, 368, 369, 370, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 338, 340, 341, 342, 343, 349, 350, 351, 354, 355, 357,
+					366, 367, 368, 369, 370, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.unary.keyof.type', value);
 	}
 	switch (value.$path) {
@@ -124099,6 +130577,58 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -124141,9 +130671,6 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -124174,6 +130701,17 @@ const type_expression_unary_keyof$350_type = (value: type_expression_unary_keyof
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.unary.keyof.type', value);
 		default:
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
@@ -124192,6 +130730,7 @@ type type_expression_unary_readonly$368_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -124203,11 +130742,65 @@ type type_expression_unary_readonly$368_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -124256,9 +130849,6 @@ type type_expression_unary_readonly$368_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -124288,7 +130878,11 @@ type type_expression_unary_readonly$368_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_expression_unary_readonly$368_type = (value: type_expression_unary_readonly$368_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124326,20 +130920,39 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.expression.unary.readonly.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.expression.unary.readonly.type', value);
 	}
 	switch (value.$path) {
@@ -124348,6 +130961,58 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -124396,9 +131061,6 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -124429,6 +131091,17 @@ const type_expression_unary_readonly$368_type = (value: type_expression_unary_re
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.expression.unary.readonly.type', value);
 		default:
 			return unbuilt('type.expression.unary.readonly.type', value);
 	}
@@ -124487,12 +131160,41 @@ const type_expression_unary_typeof$349_expression = (value: type_expression_unar
 			return unbuilt('type.expression.unary.typeof.expression', value);
 	}
 };
-type type_literal$352_value$Item =
+type type_mapped$397_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
 	| bigint
 	| false
 	| number
 	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
 	| TypeScriptMap['nodes']['literal.boolean.false']
@@ -124542,138 +131244,7 @@ type type_literal$352_value$Item =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
-	| {
-			readonly $path: 'literal.number';
-			readonly $value: number | bigint;
-	  };
-const type_literal$352_value = (value: type_literal$352_value$Item) => {
-	if (typeof value === 'string') {
-		return untexted('type.literal.value', value);
-	}
-	if (typeof value === 'bigint') {
-		return literal_number$143({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number$137({ $path: 'literal.number', $value: value });
-		}
-		return literal_number$133({ $path: 'literal.number', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
-			)
-		)
-			return value;
-		return unseated('type.literal.value', value);
-	}
-	switch (value.$path) {
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$280(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$279(value);
-		case 'null':
-		case 'literal.null':
-			return literal_null$281(value);
-		case 'undefined':
-		case 'literal.null.undefined':
-			return literal_null_undefined$105(value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$133(value);
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$134(value);
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$135(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$137(value);
-		case 'big':
-		case 'literal.number.integer.big':
-			return literal_number_integer_big$143(value);
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$141(value);
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$140(value);
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$142(value);
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$138(value);
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$132(value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$139(value);
-		case 'negative':
-		case 'literal.number.negative':
-			return unbuilt('type.literal.value', value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$426(value);
-			return literal_string$427(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return literal_number$143({ $path: 'literal.number', $value: value.$value });
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$137({ $path: 'literal.number', $value: value.$value });
-				}
-				return literal_number$133({ $path: 'literal.number', $value: value.$value });
-			}
-			return unbuilt('type.literal.value', value);
-		default:
-			return unbuilt('type.literal.value', value);
-	}
-};
-type type_mapped$397_nameType$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.expression.unary.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -124722,9 +131293,6 @@ type type_mapped$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -124754,7 +131322,11 @@ type type_mapped$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124792,20 +131364,39 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.nameType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.mapped.nameType', value);
 	}
 	switch (value.$path) {
@@ -124814,6 +131405,58 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -124862,9 +131505,6 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -124895,6 +131535,17 @@ const type_mapped$397_nameType = (value: type_mapped$397_nameType$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.nameType', value);
 		default:
 			return unbuilt('type.mapped.nameType', value);
 	}
@@ -124913,6 +131564,7 @@ type type_mapped$397_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -124924,11 +131576,65 @@ type type_mapped$397_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -124977,9 +131683,6 @@ type type_mapped$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -125009,7 +131712,11 @@ type type_mapped$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125047,20 +131754,43 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('type.mapped.type', value);
 	}
 	switch (value.$path) {
@@ -125069,6 +131799,58 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -125117,9 +131899,6 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -125150,6 +131929,17 @@ const type_mapped$397_type = (value: type_mapped$397_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.type', value);
 		default:
 			return unbuilt('type.mapped.type', value);
 	}
@@ -125184,6 +131974,7 @@ type type_mapped_mutable$397_nameType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -125195,11 +131986,65 @@ type type_mapped_mutable$397_nameType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -125248,9 +132093,6 @@ type type_mapped_mutable$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -125280,7 +132122,11 @@ type type_mapped_mutable$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125318,20 +132164,39 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.mutable.nameType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.mapped.mutable.nameType', value);
 	}
 	switch (value.$path) {
@@ -125340,6 +132205,58 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -125388,9 +132305,6 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -125421,6 +132335,17 @@ const type_mapped_mutable$397_nameType = (value: type_mapped_mutable$397_nameTyp
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.mutable.nameType', value);
 		default:
 			return unbuilt('type.mapped.mutable.nameType', value);
 	}
@@ -125439,6 +132364,7 @@ type type_mapped_mutable$397_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -125450,11 +132376,65 @@ type type_mapped_mutable$397_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -125503,9 +132483,6 @@ type type_mapped_mutable$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -125535,7 +132512,11 @@ type type_mapped_mutable$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125573,20 +132554,43 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.mutable.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('type.mapped.mutable.type', value);
 	}
 	switch (value.$path) {
@@ -125595,6 +132599,58 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -125643,9 +132699,6 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -125676,6 +132729,17 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$397_type$Item) 
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.mutable.type', value);
 		default:
 			return unbuilt('type.mapped.mutable.type', value);
 	}
@@ -125710,6 +132774,7 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -125721,11 +132786,65 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -125774,9 +132893,6 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -125806,7 +132922,11 @@ type type_mapped_mutable_required$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_required$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125844,20 +132964,39 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.mutable.required.nameType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.mapped.mutable.required.nameType', value);
 	}
 	switch (value.$path) {
@@ -125866,6 +133005,58 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -125914,9 +133105,6 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -125947,6 +133135,17 @@ const type_mapped_mutable_required$397_nameType = (value: type_mapped_mutable_re
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.mutable.required.nameType', value);
 		default:
 			return unbuilt('type.mapped.mutable.required.nameType', value);
 	}
@@ -125965,6 +133164,7 @@ type type_mapped_mutable_required$397_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -125976,11 +133176,65 @@ type type_mapped_mutable_required$397_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -126029,9 +133283,6 @@ type type_mapped_mutable_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -126061,7 +133312,11 @@ type type_mapped_mutable_required$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_required$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126099,20 +133354,43 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.mutable.required.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('type.mapped.mutable.required.type', value);
 	}
 	switch (value.$path) {
@@ -126121,6 +133399,58 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -126169,9 +133499,6 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -126202,6 +133529,17 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.mutable.required.type', value);
 		default:
 			return unbuilt('type.mapped.mutable.required.type', value);
 	}
@@ -126236,6 +133574,7 @@ type type_mapped_required$397_nameType$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -126247,11 +133586,65 @@ type type_mapped_required$397_nameType$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -126300,9 +133693,6 @@ type type_mapped_required$397_nameType$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -126332,7 +133722,11 @@ type type_mapped_required$397_nameType$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameType$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126370,20 +133764,39 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.required.nameType', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.mapped.required.nameType', value);
 	}
 	switch (value.$path) {
@@ -126392,6 +133805,58 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -126440,9 +133905,6 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -126473,6 +133935,17 @@ const type_mapped_required$397_nameType = (value: type_mapped_required$397_nameT
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.required.nameType', value);
 		default:
 			return unbuilt('type.mapped.required.nameType', value);
 	}
@@ -126491,6 +133964,7 @@ type type_mapped_required$397_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -126502,11 +133976,65 @@ type type_mapped_required$397_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -126555,9 +134083,6 @@ type type_mapped_required$397_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -126587,7 +134112,11 @@ type type_mapped_required$397_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126625,20 +134154,43 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 				return b.typeAnnotation(b.identifier(value));
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.mapped.required.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
 		return unseated('type.mapped.required.type', value);
 	}
 	switch (value.$path) {
@@ -126647,6 +134199,58 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			return b.typeAnnotation(identifier_qualified$316(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$105(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$404$352(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$426(value)));
+			return b.typeAnnotation(b.literalType(literal_string$427(value)));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return b.typeAnnotation(type_declaration_type_parameter$341(value));
@@ -126695,9 +134299,6 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return b.typeAnnotation(type_expression_unary_typeof$349(value));
-		case 'literal':
-		case 'type.literal':
-			return b.typeAnnotation(type_literal$352(value));
 		case 'mapped':
 		case 'type.mapped':
 			return b.typeAnnotation(type_mapped$397(value));
@@ -126728,6 +134329,17 @@ const type_mapped_required$397_type = (value: type_mapped_required$397_type$Item
 		case 'template':
 		case 'type.template':
 			return b.typeAnnotation(type_template$340(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.required.type', value);
 		default:
 			return unbuilt('type.mapped.required.type', value);
 	}
@@ -126762,6 +134374,7 @@ type type_optional$334_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -126773,11 +134386,65 @@ type type_optional$334_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -126826,9 +134493,6 @@ type type_optional$334_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -126858,7 +134522,11 @@ type type_optional$334_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_optional$334_type = (value: type_optional$334_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126896,20 +134564,39 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.optional.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.optional.type', value);
 	}
 	switch (value.$path) {
@@ -126918,6 +134605,58 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -126966,9 +134705,6 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -126999,6 +134735,17 @@ const type_optional$334_type = (value: type_optional$334_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.optional.type', value);
 		default:
 			return unbuilt('type.optional.type', value);
 	}
@@ -127017,6 +134764,7 @@ type type_rest$335_type$Item =
 	| 'unknown'
 	| 'void'
 	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
 	| Text<TypeScriptMap, 'type.expression.unary.unique'>
 	| Text<TypeScriptMap, 'type.primitive.boolean'>
 	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -127028,11 +134776,65 @@ type type_rest$335_type$Item =
 	| Text<TypeScriptMap, 'type.primitive.unknown'>
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
 	| BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
@@ -127081,9 +134883,6 @@ type type_rest$335_type$Item =
 	| BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>
 	| TypeScriptMap['nodes']['type.expression.unary.typeof']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
 	| BuildInput<TypeScriptMap, 'type.mapped'>
 	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
 	| TypeScriptMap['nodes']['type.mapped']
@@ -127113,7 +134912,11 @@ type type_rest$335_type$Item =
 	| TypeScriptMap['nodes']['type.mapped.required']
 	| BuildInput<TypeScriptMap, 'type.template'>
 	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template'];
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
 const type_rest$335_type = (value: type_rest$335_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127151,20 +134954,39 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 				return b.identifier(value);
 		}
 	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
 	if (typeof value === 'number') {
-		return unnumbered('type.rest.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 352,
-					354, 355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
+					1, 38, 39, 40, 41, 42, 44, 88, 109, 120, 121, 122, 316, 331, 337, 338, 340, 341, 342, 343, 349, 350, 351, 354,
+					355, 357, 366, 367, 368, 369, 370, 371, 392, 397, 450, 452, 524
 				]
 			)
 		)
 			return value;
+		if (
+			seated(
+				value,
+				[105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 404, 405, 426, 427]
+			)
+		)
+			return b.literalType(value);
 		return unseated('type.rest.type', value);
 	}
 	switch (value.$path) {
@@ -127173,6 +134995,58 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$316(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$105(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$404$352(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$426(value));
+			return b.literalType(literal_string$427(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
 			return type_declaration_type_parameter$341(value);
@@ -127221,9 +135095,6 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'typeof':
 		case 'type.expression.unary.typeof':
 			return type_expression_unary_typeof$349(value);
-		case 'literal':
-		case 'type.literal':
-			return type_literal$352(value);
 		case 'mapped':
 		case 'type.mapped':
 			return type_mapped$397(value);
@@ -127254,6 +135125,17 @@ const type_rest$335_type = (value: type_rest$335_type$Item) => {
 		case 'template':
 		case 'type.template':
 			return type_template$340(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.rest.type', value);
 		default:
 			return unbuilt('type.rest.type', value);
 	}
@@ -130097,13 +137979,6 @@ const type_expression_unary_unique$120 = (
 	if (unroutedSlot !== undefined) return unrouted('type.expression.unary.unique', unroutedSlot);
 	return 120;
 };
-const type_literal$352 = (
-	input: PathInput<TypeScriptMap, 'type.literal', 'literal'>
-): ReturnType<typeof b.literalType> => {
-	const unroutedSlot = unroutedIn(input, ['value']);
-	if (unroutedSlot !== undefined) return unrouted('type.literal', unroutedSlot);
-	return b.literalType(type_literal$352_value(input.value));
-};
 const type_mapped$397 = (input: PathInput<TypeScriptMap, 'type.mapped', 'mapped'>): ReturnType<typeof b.mappedType> => {
 	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
 	if (unroutedSlot !== undefined) return unrouted('type.mapped', unroutedSlot);
@@ -130229,7 +138104,9 @@ const type_primitive_object$44 = (
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.object', unroutedSlot);
 	return 44;
 };
-const type_primitive_string$41 = (input: PathInput<TypeScriptMap, 'type.primitive.string', 'string'>) => {
+const type_primitive_string$41 = (
+	input: PathInput<TypeScriptMap, 'type.primitive.string', 'primitive.string' | 'string'>
+) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
 	return 41;
@@ -130958,9 +138835,6 @@ const type_expression_unary_typeof = (input: PathInput<TypeScriptMap, 'type.expr
 const type_expression_unary_unique = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
 	return type_expression_unary_unique$120(input);
 };
-const type_literal = (input: PathInput<TypeScriptMap, 'type.literal'>) => {
-	return type_literal$352(input);
-};
 const type_mapped = (input: PathInput<TypeScriptMap, 'type.mapped'>) => {
 	return type_mapped$397(input);
 };
@@ -131238,7 +139112,6 @@ export const portableBuild = {
 				unique: type_expression_unary_unique
 			}
 		},
-		literal: type_literal,
 		mapped: Object.assign(type_mapped, {
 			mutable: Object.assign(type_mapped_mutable, { required: type_mapped_mutable_required }),
 			required: type_mapped_required

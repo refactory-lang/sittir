@@ -2582,6 +2582,10 @@ The alias `statement.expression`, of `expression`: an expression statement reads
 
 The alias `type.identifier`, of `identifier`: a type position may be a name.
 
+### `packages/types/src/vocabulary/type.ts::Type::Literal`
+
+The alias `type.literal`, of `literal`: a literal type is the literal itself, as tsc's `LiteralType` wraps an expression literal, so typescript's `literal_type` is a container a type slot reads as its literal (`let x: "a"` reads `literal.string`).
+
 ### `packages/types/src/vocabulary/utils.ts::Missing`
 
 What a gated member or alias is where the language lacks the feature that owns it: an interface no value has, whose `$missing` names the feature. Its `$path` is a brand, `$missing:${string}`, so reading `$path` on a kind-set stays a `string` with no `undefined`, narrowing on a path leaves the arm out, and `Extract` by a kind's path does not select it.

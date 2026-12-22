@@ -632,20 +632,47 @@ export interface PortableIds {
 	'statement.try': TSKindId.TryStatementCatches | TSKindId.TryStatementFinally;
 	type:
 		| TSKindId.ArrayType
+		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.BooleanType
 		| TSKindId.ByteKeyword
 		| TSKindId.CharKeyword
+		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.DecimalIntegerLiteralArm1
+		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.DoubleKeyword
+		| TSKindId.EscapeSequenceArm1
+		| TSKindId.EscapeSequenceArm2
+		| TSKindId.EscapeSequenceArm3
+		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceArm5
+		| TSKindId.False
 		| TSKindId.FloatKeyword
 		| TSKindId.GenericType
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.IntKeyword
 		| TSKindId.LongKeyword
+		| TSKindId.MultilineStringFragment
+		| TSKindId.NullLiteral
+		| TSKindId.OctalIntegerLiteral
 		| TSKindId.ScopedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ShortKeyword
+		| TSKindId.StringFragment
+		| TSKindId.StringLiteralLine
+		| TSKindId.StringLiteralTextBlock
 		| TSKindId.Super
 		| TSKindId.This
+		| TSKindId.True
 		| TSKindId.VoidType;
 	'type.expression': TSKindId.ArrayType | TSKindId.GenericType;
 	'type.expression.collection': TSKindId.ArrayType;
@@ -657,6 +684,34 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.Super
 		| TSKindId.This;
+	'type.literal':
+		| TSKindId.BinaryIntegerLiteral
+		| TSKindId.CharacterLiteral
+		| TSKindId.ClassLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.DecimalIntegerLiteralArm1
+		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.EscapeSequenceArm1
+		| TSKindId.EscapeSequenceArm2
+		| TSKindId.EscapeSequenceArm3
+		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceArm5
+		| TSKindId.False
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
+		| TSKindId.HexIntegerLiteral
+		| TSKindId.MultilineStringFragment
+		| TSKindId.NullLiteral
+		| TSKindId.OctalIntegerLiteral
+		| TSKindId.StringFragment
+		| TSKindId.StringLiteralLine
+		| TSKindId.StringLiteralTextBlock
+		| TSKindId.True;
 	'type.primitive':
 		| TSKindId.BooleanType
 		| TSKindId.ByteKeyword
@@ -867,6 +922,7 @@ export interface PortableTexts {
 	'type.expression.collection.list': never;
 	'type.expression.instantiation': never;
 	'type.identifier': 'super' | 'this';
+	'type.literal': never;
 	'type.primitive': 'boolean' | 'byte' | 'char' | 'double' | 'float' | 'int' | 'long' | 'short' | 'void';
 	'type.primitive.boolean': 'boolean';
 	'type.primitive.character': 'char';
@@ -1306,6 +1362,7 @@ export interface PortableKindsAt {
 		readonly $path: 'type';
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
+		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
 	};
 	'type.expression': {
@@ -1320,6 +1377,7 @@ export interface PortableKindsAt {
 	'type.expression.collection.list': { readonly $path: 'type.expression.collection.list' };
 	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
+	'type.literal': { readonly $namespace: 'type.literal' };
 	'type.primitive': {
 		readonly $path: 'type.primitive';
 		readonly boolean: PortableKindsAt['type.primitive.boolean'];
@@ -2481,6 +2539,7 @@ export interface PortableIsAt {
 	type: PortableGuard<PortableIds['type'], JavaNode, TSKindId, PortableTexts['type']> & {
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
+		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
 	};
 	'type.expression': PortableGuard<
@@ -2516,6 +2575,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.identifier']
 	> & {};
+	'type.literal': PortableGuard<PortableIds['type.literal'], JavaNode, TSKindId, PortableTexts['type.literal']> & {};
 	'type.primitive': PortableGuard<
 		PortableIds['type.primitive'],
 		JavaNode,
@@ -3377,24 +3437,51 @@ const table: PortableTable = {
 		type: {
 			ids: [
 				TSKindId.ArrayType,
+				TSKindId.BinaryIntegerLiteral,
 				TSKindId.BooleanType,
 				TSKindId.ByteKeyword,
 				TSKindId.CharKeyword,
+				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
+				TSKindId.DecimalIntegerLiteralArm1,
+				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.DoubleKeyword,
+				TSKindId.EscapeSequenceArm1,
+				TSKindId.EscapeSequenceArm2,
+				TSKindId.EscapeSequenceArm3,
+				TSKindId.EscapeSequenceArm4,
+				TSKindId.EscapeSequenceArm5,
+				TSKindId.False,
 				TSKindId.FloatKeyword,
 				TSKindId.GenericType,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
+				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
 				TSKindId.IntKeyword,
 				TSKindId.LongKeyword,
+				TSKindId.MultilineStringFragment,
+				TSKindId.NullLiteral,
+				TSKindId.OctalIntegerLiteral,
 				TSKindId.ScopedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ShortKeyword,
+				TSKindId.StringFragment,
+				TSKindId.StringLiteralLine,
+				TSKindId.StringLiteralTextBlock,
 				TSKindId.Super,
 				TSKindId.This,
+				TSKindId.True,
 				TSKindId.VoidType
 			],
 			exact: true,
-			targets: ['identifier']
+			targets: ['identifier', 'literal']
 		},
 		'type.expression': { ids: [TSKindId.ArrayType, TSKindId.GenericType], exact: true },
 		'type.expression.collection': { ids: [TSKindId.ArrayType], exact: true },
@@ -3410,6 +3497,39 @@ const table: PortableTable = {
 			],
 			exact: true,
 			targets: ['identifier']
+		},
+		'type.literal': {
+			ids: [
+				TSKindId.BinaryIntegerLiteral,
+				TSKindId.CharacterLiteral,
+				TSKindId.ClassLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
+				TSKindId.DecimalIntegerLiteralArm1,
+				TSKindId.DecimalIntegerLiteralArm2,
+				TSKindId.EscapeSequenceArm1,
+				TSKindId.EscapeSequenceArm2,
+				TSKindId.EscapeSequenceArm3,
+				TSKindId.EscapeSequenceArm4,
+				TSKindId.EscapeSequenceArm5,
+				TSKindId.False,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
+				TSKindId.HexIntegerLiteral,
+				TSKindId.MultilineStringFragment,
+				TSKindId.NullLiteral,
+				TSKindId.OctalIntegerLiteral,
+				TSKindId.StringFragment,
+				TSKindId.StringLiteralLine,
+				TSKindId.StringLiteralTextBlock,
+				TSKindId.True
+			],
+			exact: true,
+			targets: ['literal']
 		},
 		'type.primitive': {
 			ids: [

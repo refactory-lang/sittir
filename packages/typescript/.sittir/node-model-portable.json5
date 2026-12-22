@@ -8737,29 +8737,6 @@
       ]
     },
     "literal_type": {
-      "vocab": "type.literal",
-      "read": [
-        {
-          "vocab": "type.literal",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "value",
-          "route": "slot",
-          "slot": "content",
-          "path": [
-            {
-              "owner": "literal_type",
-              "slot": "content"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "content",
         "kinds": [
@@ -16429,8 +16406,8 @@
       },
       {
         "depth": 2,
-        "paths": 78,
-        "kinds": 111,
+        "paths": 77,
+        "kinds": 110,
         "refinements": 3
       },
       {

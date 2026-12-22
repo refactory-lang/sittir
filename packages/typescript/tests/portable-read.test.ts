@@ -25,7 +25,7 @@ describe('the portable read', () => {
 
 	it('reads a delegating yield at its holder and a negative literal type in its seat, and builds the delegate only with its operand', () => {
 		expect(firstOf('function* f() {\n  yield* x;\n}\n')).toMatchObject({ statements: [{ $path: 'expression.yield.delegate', expression: 'x' }] });
-		expect(firstOf('type T = -1;\n')).toMatchObject({ value: { $path: 'type.literal', value: { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } } } });
+		expect(firstOf('type T = -1;\n')).toMatchObject({ value: { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } } });
 		expect(() => runtime.build({ $path: 'expression.yield.delegate' } as never)).toThrow('it needs expression');
 	});
 
@@ -211,7 +211,7 @@ describe('the portable read', () => {
 
 	it('carries a node a parse error sits beside, or a node whose read passes through one, so the error text survives the round trip', () => {
 		for (const [source, rendered] of [
-			['let x: 2 | +4;', 'let x: 2 | + 4;\n'],
+			['let x: 2 | +4;', 'let x: 2 | +4;\n'],
 			['export class A { set y(a: number, b: number) {} }', 'export class A {\n  set y(a: number, b: number) {}\n}\n']
 		] as const) {
 			const carried: unknown[] = [];
