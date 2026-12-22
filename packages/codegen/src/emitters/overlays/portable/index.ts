@@ -128,6 +128,11 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
 			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, member.typeName] as const]))),
+			folds: Object.fromEntries(
+				[...nodeMap.nodes.values()].flatMap((node) =>
+					node.foldedKinds === undefined ? [] : [node, ...node.foldedKinds].flatMap((shown) => (shown.kindId === undefined ? [] : [[shown.kindId, node.typeName] as const]))
+				)
+			),
 			tails: Object.fromEntries(typed.tails.map(([path, slotTails]) => [path, Object.fromEntries(slotTails.map(([slot, at]) => [slot, Object.fromEntries(at)]))]))
 		},
 		typed,
