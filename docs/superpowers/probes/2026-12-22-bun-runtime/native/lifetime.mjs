@@ -2,21 +2,34 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { writeSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { isMainThread, Worker, workerData } from 'node:worker_threads'
+import { isMainThread, Worker } from 'node:worker_threads'
 
 const require = createRequire(import.meta.url)
+const load = () => require('./lifetime.node')
 const trials = 128
 const runtime = process.versions.bun ? 'bun' : 'node'
 const tick = () => new Promise(resolve => setImmediate(resolve))
 
 function create(addon) {
   const bytes = new Uint8Array(addon.allocate())
+  assert(bytes.buffer instanceof ArrayBuffer)
   assert.equal(bytes.byteLength, 4096)
   assert.equal(bytes[0], 0)
   bytes[0] = 0xa5
   assert.equal(addon.borrow(), bytes.buffer)
+}
+
+function transfer(addon) {
+  create(addon)
+  const original = addon.borrow()
+  const alias = new Uint8Array(original)
+  const moved = original.transfer()
+  assert.equal(original.byteLength, 0)
+  assert.equal(alias.byteLength, 0)
+  assert.equal(moved.byteLength, 4096)
+  assert.equal(new Uint8Array(moved)[0], 0xa5)
+  writeSync(2, 'buffer-probe transferred 1\n')
 }
 
 async function collect() {
@@ -51,8 +64,8 @@ async function detach(addon) {
   writeSync(2, 'buffer-probe gc 0\n')
 }
 
-async function worker(binary) {
-  const child = new Worker(new URL(import.meta.url), { workerData: binary })
+async function worker() {
+  const child = new Worker(new URL(import.meta.url))
   await new Promise((resolve, reject) => {
     child.once('error', reject)
     child.once('exit', code => code === 0 ? resolve() : reject(new Error('worker exit ' + code)))
@@ -60,9 +73,10 @@ async function worker(binary) {
   writeSync(2, 'buffer-probe worker_exit 0\n')
 }
 
-function check(binary, scenario) {
+function check(scenario) {
   const options = runtime === 'node' ? ['--expose-gc'] : []
-  const child = spawnSync(process.execPath, [...options, fileURLToPath(import.meta.url), binary, scenario],
+  const entry = process.argv[2] === '--embedded' ? ['--embedded'] : [fileURLToPath(import.meta.url)]
+  const child = spawnSync(process.execPath, [...options, ...entry, scenario],
     { timeout: 20000, encoding: 'utf8' })
   const log = child.stderr ?? ''
   const events = log.split(/\r?\n/).filter(s => s.startsWith('buffer-probe '))
@@ -85,6 +99,7 @@ function check(binary, scenario) {
     assert.deepEqual(ids('cleanup'), [scenario === 'detach' ? 0 : 1], 'environment cleanup')
     assert.deepEqual(ids('retired'), scenario === 'detach' ? expected : [], 'logical retirement')
     if (scenario === 'detach') assert.deepEqual(ids('gc'), [0], 'collection checkpoint')
+    if (scenario === 'transfer') assert.deepEqual(ids('transferred'), [1], 'transfer with a live native pin')
     if (scenario === 'worker') assert.deepEqual(ids('worker_exit'), [0], 'worker exit')
     assert.equal(ids('duplicate').length, 0, 'double finalizer')
     assert.deepEqual(ids('free'), expected, 'missing finalizer')
@@ -96,16 +111,16 @@ function check(binary, scenario) {
 }
 
 if (!isMainThread) {
-  create(require(workerData))
+  create(load())
 } else {
-  const [, , path, scenario] = process.argv
-  assert(path, 'usage: lifetime.mjs path/to/lifetime.node')
-  const binary = resolve(path)
-  if (scenario === 'detach') await detach(require(binary))
-  else if (scenario === 'shutdown') create(require(binary))
-  else if (scenario === 'worker') await worker(binary)
+  const scenario = process.argv[process.argv[2] === '--embedded' ? 3 : 2]
+  if (scenario === 'detach') await detach(load())
+  else if (scenario === 'transfer') transfer(load())
+  else if (scenario === 'shutdown') create(load())
+  else if (scenario === 'worker') await worker()
   else {
-    const results = ['detach', 'shutdown', 'worker'].map(name => check(binary, name))
+    assert(!scenario, 'expected --embedded on the standalone probe')
+    const results = ['detach', 'transfer', 'shutdown', 'worker'].map(check)
     const ok = results.every(test => test.ok)
     console.log(JSON.stringify({ runtime, version: process.versions[runtime], napi: process.versions.napi, results, ok }))
     if (!ok) process.exitCode = 1

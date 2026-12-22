@@ -9,8 +9,75 @@ const fixtures = {
   scm: '(identifier) @name\n'
 }
 
+// Literal imports keep the test graph visible to the ahead-of-time compiler.
+const grammars = {
+  rust: () => import('@sittir/rust'),
+  typescript: () => import('@sittir/typescript'),
+  python: () => import('@sittir/python'),
+  regex: () => import('@sittir/regex'),
+  scm: () => import('@sittir/scm')
+}
+
+async function lifetime(retry) {
+  const { default: rust } = await grammars.rust()
+  const observed = { exposesWords: false }
+  let alias
+  {
+    using engine = await rust.createEngine({ nodeStorage: 'arena' })
+    alias = observeScope(engine, observed, retry)
+  }
+  if (alias) {
+    observed.afterDispose = alias.byteLength
+    assert.equal(alias.byteLength, 0)
+  }
+  return observed
+}
+
+function observeScope(engine, observed, retry) {
+  let root, name, built, identifier, edited, alias
+  {
+    using scope = engine.scope()
+    root = engine.parse(fixtures.rust)
+    const fn = root.statements()[0]
+    // Current builds expose the backing view. Future private arenas can omit it.
+    const words = root.$words
+    if (words !== undefined) {
+      assert(words instanceof Uint32Array)
+      assert(words.buffer instanceof ArrayBuffer)
+      alias = new Uint8Array(words.buffer, words.byteOffset, 4)
+      observed.exposesWords = true
+      observed.sameView = words === fn.$words
+      observed.words = words.length
+      observed.aliasBytes = alias.byteLength
+    }
+    name = fn.name()
+    built = engine.build.statement.function({ name: 'hello', parameters: [], body: engine.build.block() })
+    identifier = engine.build.identifier('handle')
+    edited = fn.$with.name(identifier)
+    assert.equal(root.$render(), fixtures.rust)
+    assert.equal(name.$text(), 'greet')
+    assert.equal(built.$render(), 'fn hello() {}')
+    assert.equal(edited.name().$text(), 'handle')
+  }
+  if (alias) observed.afterScope = alias.byteLength
+  if (!retry) return alias
+  assert.throws(() => root.$render(), /released/)
+  if (alias) observed.afterRejectedRender = alias.byteLength
+  assert.throws(() => name.$text(), /released/)
+  assert.throws(() => built.$render(), /released/)
+  assert.throws(() => edited.$render(), /released/)
+  // Record how this build handles a standalone leaf, without specifying its lifetime.
+  try {
+    observed.identifierAfterClose = identifier.$render()
+  } catch (error) {
+    assert.match(error.message, /released/)
+    observed.identifierAfterClose = null
+  }
+  return alias
+}
+
 async function check(lang, nodeStorage) {
-  const grammar = (await import('@sittir/' + lang)).default
+  const grammar = (await grammars[lang]()).default
   using engine = await grammar.createEngine({ nodeStorage })
   using scope = engine.scope()
   const source = fixtures[lang]
@@ -40,6 +107,7 @@ async function check(lang, nodeStorage) {
 if (!isMainThread) {
   await check('rust', workerData)
 } else {
+  const scope = { idle: await lifetime(false), retry: await lifetime(true) }
   const cases = {}
   for (const name of Object.keys(fixtures)) {
     const arena = await check(name, 'arena')
@@ -54,5 +122,5 @@ if (!isMainThread) {
       worker.on('exit', code => code === 0 ? resolve() : reject(new Error('worker exit ' + code)))
     })
   }
-  console.log(JSON.stringify({ cases, workers: 2 }))
+  console.log(JSON.stringify({ cases, workers: 2, scope }))
 }

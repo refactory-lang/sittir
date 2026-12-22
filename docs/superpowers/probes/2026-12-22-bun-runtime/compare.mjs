@@ -6,22 +6,27 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const dir = fileURLToPath(new URL('.', import.meta.url))
-const [bunPath, binary, addon] = process.argv.slice(2)
-assert(bunPath && binary && addon, 'usage: node compare.mjs BUN STANDALONE LIFETIME_NODE')
-const hosts = { node: process.execPath, bun: resolve(bunPath), standalone: resolve(binary) }
+const [bunPath, output] = process.argv.slice(2)
+assert(bunPath && output, 'usage: node compare.mjs BUN OUTPUT_DIRECTORY')
+const out = resolve(output)
+const hosts = { node: process.execPath, bun: resolve(bunPath) }
 const storage = ['arena', 'object']
 const scratch = mkdtempSync(join(tmpdir(), 'sittir-compare-'))
 const temp = join(scratch, 'tmp')
 const env = { HOME: scratch, TMPDIR: temp, PATH: '/none', BUN_RUNTIME_TRANSPILER_CACHE_PATH: '0' }
 
-function run(host, args, input = '', status = 0) {
+function run(host, program, args = [], input = '', status = 0) {
+  const exe = hosts[host] ?? join(out, program + '-' + host)
+  const flags = host === 'node' && program === 'workload' ? ['--expose-gc'] : []
+  const entry = program === 'lifetime' ? 'native/lifetime.mjs' : program + '.mjs'
+  const argv = hosts[host] ? [...flags, join(dir, entry), ...args] : args
   const start = performance.now()
-  const result = spawnSync(hosts[host], args, { cwd: scratch, encoding: 'utf8', timeout: 60000, env, input })
+  const result = spawnSync(exe, argv, { cwd: scratch, encoding: 'utf8', timeout: 60000, env, input })
   const ms = performance.now() - start
   if (result.error) throw result.error
-  assert.equal(result.status, status, [host, ...args, result.signal, result.stderr.slice(0, 500)].join(' '))
+  assert.equal(result.status, status, [host, program, ...args, result.signal, result.stderr.slice(0, 700)].join(' '))
   if (!status) assert.equal(result.stderr, '')
-  if (host === 'standalone') assert.deepEqual(readdirSync(temp), [], 'launcher left temporary files')
+  if (host === 'launcher') assert(!readdirSync(temp).some(name => name.startsWith('sittir-run-')))
   return { ms: Number(ms.toFixed(2)), stdout: result.stdout, stderr: result.stderr }
 }
 
@@ -39,8 +44,7 @@ const fixtures = [
   ['const S: &str = "fn greet() {}";\nfn greet() {}\n', null, 'cannot locate a unique verbatim function']
 ]
 function cli(host, mode, [input, output, error]) {
-  const args = host === 'standalone' ? [] : [join(dir, 'expose.mjs')]
-  const result = run(host, [...args, 'greet', mode], input, error ? 1 : 0)
+  const result = run(host, 'expose', ['greet', mode], input, error ? 1 : 0)
   assert.equal(result.stdout, output ?? '')
   assert.equal(result.stderr, error ? 'expose: ' + error + '\n' : '')
   return result.ms
@@ -53,17 +57,20 @@ function median(values) {
 
 function compare() {
   const report = {
-    system: { platform: process.platform, arch: process.arch, cpu: cpus()[0].model, binaryBytes: statSync(hosts.standalone).size },
-    compat: {}, lifetime: {}, cliCasesPerStorage: fixtures.length, cliMs: {}, medians: {}, samples: []
+    system: { platform: process.platform, arch: process.arch, cpu: cpus()[0].model },
+    binaryBytes: {}, compat: {}, lifetime: {}, cliCasesPerStorage: fixtures.length,
+    cliMs: {}, emptyCacheAotMs: [], medians: {}, samples: []
   }
-  const runtimes = ['node', 'bun']
-  const targets = Object.keys(hosts)
+  const runtimes = ['node', 'bun', 'aot']
+  const targets = [...runtimes, 'launcher']
+  for (const host of ['launcher', 'aot']) report.binaryBytes[host] = statSync(join(out, 'expose-' + host)).size
   for (const host of runtimes) {
-    report.compat[host] = JSON.parse(run(host, [join(dir, 'compat.mjs')]).stdout)
-    report.lifetime[host] = JSON.parse(run(host, [join(dir, 'native/lifetime.mjs'), resolve(addon)]).stdout)
+    report.compat[host] = JSON.parse(run(host, 'compat').stdout)
+    assert.deepEqual(report.compat[host], report.compat.node, host + ' compatibility')
+    const args = host === 'aot' ? ['--embedded'] : []
+    report.lifetime[host] = JSON.parse(run(host, 'lifetime', args).stdout)
     assert(report.lifetime[host].ok)
   }
-  assert.deepEqual(report.compat.node, report.compat.bun, 'traversal differs between hosts')
   for (const host of targets) {
     for (const mode of storage) for (const fixture of fixtures) cli(host, mode, fixture)
     report.cliMs[host] = []
@@ -75,18 +82,23 @@ function compare() {
     targets.push(targets.shift())
   }
   for (const host of targets) report.medians[host] = { cliMs: median(report.cliMs[host]) }
+  for (let i = 0; i < 11; ++i) {
+    rmSync(temp, { recursive: true })
+    mkdirSync(temp)
+    report.emptyCacheAotMs.push(cli('aot', 'arena', fixtures[0]))
+  }
+  report.medians.aot.emptyCacheMs = median(report.emptyCacheAotMs)
   for (let i = 0; i < 5; ++i) {
     for (const mode of i % 2 ? [...storage].reverse() : storage) {
       for (const host of runtimes) {
-        const flags = host === 'node' ? ['--expose-gc'] : []
-        const result = JSON.parse(run(host, [...flags, join(dir, 'workload.mjs'), mode]).stdout)
+        const result = JSON.parse(run(host, 'workload', [mode]).stdout)
         assert.equal(result.storage, mode)
         report.workload ??= result.workload
         assert.deepEqual(result.workload, report.workload)
         report.samples.push({ host, storage: mode, us: result.us, rssMiB: result.rssMiB })
       }
     }
-    runtimes.reverse()
+    runtimes.push(runtimes.shift())
     console.error('workload round', i + 1)
   }
   for (const host of runtimes) {
