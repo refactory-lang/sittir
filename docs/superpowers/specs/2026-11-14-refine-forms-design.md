@@ -1,6 +1,6 @@
 # Refine forms: node arms, a declared default, kept routes
 
-**Status:** approved, 2026-11-14: the user approved the design for the three sites and `object_type` declaring `default: 'curly'`. The user ruled "Post-parse: extend refine" on 2026-11-14 for typescript's `member_expression`, `using_declaration` and the for-header's `using`. The choice slot stays in the grammar, and the default and named forms come from `refine()`, not from parser variants.
+**Status:** approved, 2026-11-14: the user approved the design for the three sites and `object_type` declaring `default: 'curly'`. The user ruled "Post-parse: extend refine" on 2026-11-14 for typescript's `member_expression`, `using_declaration` and the for-header's `using`. The choice slot stays in the grammar, and the default and named forms come from `refine()`, not from parser variants. Extended on 2026-12-22 (the user, "Yes to all five") with [forms that leave one slot](#a-form-that-leaves-one-slot), [one name per form](#one-name-per-form) and [Rust's ranges](#rusts-ranges).
 
 ## The end state
 
@@ -109,6 +109,46 @@ Every form's config, and the bare builder's, is built from the kind's emitted `C
 
 **After.** Forms are added beside the kind's routes and seats. `ir.usingDeclaration` is the bare builder with `.plain`, `.await`, `.semi` and `.automaticSemicolon`, and every seated route stays. A form named like a route or a seat already on the kind fails generation, naming both.
 
+## A form that leaves one slot
+
+A form that leaves one slot takes that slot's value directly, as a kind with one slot does. The rule covers `refine()` forms and the forms named after a token.
+
+| call | today | after |
+|---|---|---|
+| csharp `ir.prefixUnaryExpression.bang` | `bang({ expression: x })` | `bang(x)` |
+| csharp `ir.ordering.ascending` | `ascending({ expression: x })` | `ascending(x)` |
+| typescript `ir.objectType` and `ir.interfaceBody`, with their `.curly` and `.flow` | `curly({ members })` | `curly(members)` |
+
+- **The argument's shape** follows the classification a one-slot kind uses, so an optional slot's argument may be left out and a list slot takes its items.
+- **A bare builder with a declared default** follows it too. When the default leaves one slot, the builder takes that slot's value, or the full config with the pinned field: `ir.rangePattern.upperBounded(b)`, or `ir.rangePattern.upperBounded({ operator, end })`.
+
+## One name per form
+
+A token that a declared form pins gets no second form named after the token. `range_pattern_bounded` has `.inclusive`, and no `.dotDotEq` beside it.
+
+## Rust's ranges
+
+Expressions and patterns are built the same way, and neither needs the operator. The names are the portable vocabulary's: `expression.range.exclusive`, `.inclusive` and `.inclusive.legacy`, and the same under `pattern.range`.
+
+| kind | forms | default |
+|---|---|---|
+| `range_expression_bounded`, `range_pattern_bounded` | `exclusive` (`..`), `inclusive` (`..=`), `legacy` (`...`) | `exclusive` |
+| `range_expression_upper_bounded`, `range_pattern_upper_bounded` | `exclusive` (`..`), `inclusive` (`..=`) | `exclusive` |
+
+| Rust | call, on `ir.rangeExpression` and on `ir.rangePattern` |
+|---|---|
+| `a..b` | `bounded({ start: a, end: b })` |
+| `a..=b` | `bounded.inclusive({ start: a, end: b })` |
+| `a...b` | `bounded.legacy({ start: a, end: b })` |
+| `..b` | `upperBounded(b)` |
+| `..=b` | `upperBounded.inclusive(b)` |
+| `a..` | `lowerBounded(a)` |
+| `..`, expressions only | `unbounded()` |
+
+- The operator can still be given: `bounded({ start, operator, end })` and `upperBounded({ operator, end })`.
+- `a..` and `..` have one operator, so `lowerBounded` and `unbounded` have no forms.
+- `..=b` isn't in the expression grammar today. The change that adds it to `range_expression_upper_bounded` refines it as above, and tests the operator in `bindings.scm`: `..=` is `expression.range.inclusive`, and `..` is `.exclusive`.
+
 ## A minted kind keeps its place
 
 The variant hoist of `_for_header` mints `for_header_using_kind`. Naming it in `edits:` today moves its rule ahead of the unedited mints in the rule order. That shifts 41 kind ids, though rule bodies, precedences and conflicts don't change. Wire assembles the evaluated bodies in callback order and appends unedited deposits after them, so an edited mint takes its callback's place.
@@ -121,7 +161,7 @@ The variant hoist of `_for_header` mints `for_header_using_kind`. Naming it in `
   - The dogfooded emitter writes code through the builders and never reads a member expression's form.
   - The portable layer reads `a?.b` as `expression.member` with the `optionalChain` flag, from typescript's bindings capture of `optional_chain`, and builds it through that flag's presets on the `operator` slot, which stays.
 - **Forms in the portable layer:** none of the three sites needs one. `using_declaration` and the for-header's `using` have no portable path, and `expression.member` is covered above.
-- **The pinned emitter:** every change here is additive. A call that passes `operator` still type-checks after a pin bump, and the emitter may drop `operator: '.'` once the bump lands.
+- **The pinned emitter:** the changes at the three sites are additive. A call that passes `operator` still type-checks after a pin bump, and the emitter may drop `operator: '.'` once the bump lands. The one-slot rule isn't additive: the emitters' `objectType` and `interfaceBody` calls pass `{ members }` today, and pass the members directly once the pin moves past it.
 
 ## Public surface
 
@@ -132,6 +172,10 @@ The variant hoist of `_for_header` mints `for_header_using_kind`. Naming it in `
 | typescript bare builders | `operator` / `kind` required | optional on `memberExpression`, `usingDeclaration`, `forHeaderUsingKind`; `opening`/`closing` optional together on `objectType`, `interfaceBody` |
 | `T.MemberExpression`, `T.UsingDeclaration`, `T.ForHeaderUsingKind` | — | gain `Dot`/`Optional` and `Plain`/`Await` namespaces; `Config` as above |
 | `T.ObjectType.Config`, `T.InterfaceBody.Config` | `Curly.Config` | `Omit<Full, 'opening' \| 'closing'> \| Full` |
+| every form that leaves one slot | takes a config with that slot | takes the slot's value |
+| rust `ir.rangeExpression.bounded`, `ir.rangePattern.bounded` | `operator` required; patterns have `.dotDot`, `.dotDotEq`, `.dotDotDot` | `operator` optional; both have `.exclusive`, `.inclusive`, `.legacy` |
+| rust `ir.rangePattern.upperBounded` | `{ operator, end }`; `.dotDot`, `.dotDotEq` | the end, or `{ operator, end }`; `.exclusive`, `.inclusive` |
+| rust `ir.rangeExpression.upperBounded` | the end | the end, or `{ operator, end }`; `.exclusive`, `.inclusive`, once the grammar has `..=b` |
 
 ## Verification
 

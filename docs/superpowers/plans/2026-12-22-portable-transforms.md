@@ -23,8 +23,8 @@
 | --- | --- |
 | Equal siblings share a route | Move the second edited sibling and check that only its edit travels |
 | Reformatting escapes the permitted interval | Widen the writer’s fallback and detect one changed byte beyond the selected token |
-| A failed preview leaks into the next layout | Reject a split after a valid preview, then reproduce the original arrangement exactly |
-| A move silently changes evaluation | Test a short-circuited call and a mutable captured value before approving the inline or extract rules |
+| A failed preview leaks into the next one | Reject a split after a valid preview, then reproduce the original arrangement exactly |
+| A move silently changes evaluation | Require a refusal for a short-circuited call and for a captured value that changes |
 | A local change breaks an untouched importer | Refuse a restricted write set when a dependent requires a change |
 
 ## Interfaces for review
@@ -36,7 +36,7 @@ Offer these names, examples, result types and refusals for review before exposin
 | `project.transform(passes, { roots? })` | Stage one transaction for the ordered passes. Default to the whole project. A root set can represent one input or a package. Analysis includes every affected binding and dependent. Return changed root occurrences on success or a refusal. |
 | `{ path, rewrite(value, occurrence, project) }` | Match a portable path in its grammar contract. Return the same value for no change, nothing to skip, or a replacement admitted by the holder. |
 | `rename(target, name)`, `inline(declaration)`, `extract(input, name)` | Produce passes. Select against the current pass input. A target is one binding or resolving occurrence. Extract takes an expression occurrence or `{ holder, slot, start, count }` over contiguous list items. |
-| `project.textEdits(layout?)` | For existing inputs return checked edits by destination in ascending original UTF-8 byte order. Each edit has `offset`, `oldLength` and replacement `text`. Use `project.print` for complete new outputs. |
+| `project.textEdits(outputs?)` | For existing inputs return checked edits by destination in ascending original UTF-8 byte order. Each edit has `offset`, `oldLength` and replacement `text`. Use `project.print` for complete new outputs. |
 
 A refusal carries the pass index, operation, reason, primary occurrence and related sites in project order. Include an origin and byte range when available. A failed output check also gives the destination, first mismatching route and expected and observed facts. Return site data by value, usable after temporary owners close.
 
@@ -98,20 +98,20 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 
 - [ ] In the Rust shadowing fixture above, rename the second binding to `y`. Run `rename` expecting only the second declaration and call argument to change. Add the spec’s Python `global total` example and its local-only counterpart.
 - [ ] In `rename.ts` resolve one target and enumerate all contributing declarations and uses. Check `project.lookup` at declarations and uses for collisions, capture and reverse capture. Report both sites. Refuse external or member targets, dynamic references in scope and unsettled required uses. Leave member properties unchanged. Refuse Rust token-tree matches and report every matching token site.
-- [ ] Change identifier bytes only for ordinary renames. Follow exports to importers while preserving explicitly renamed locals. Renaming the local side of `import { a }` to `b` yields `import { a as b }`. Report `unsupported-import-alias` with the form for Python `import a.b` and Java single-type imports. Present `{x}` becoming `{x: y}` versus refusal for a ruling before enabling shorthand. Never silently change the key.
+- [ ] Change identifier bytes only for ordinary renames. Follow exports to importers while preserving explicitly renamed locals. Renaming the local side of `import { a }` to `b` yields `import { a as b }`. Report `unsupported-import-alias` with the form for Python `import a.b` and Java single-type imports. Renaming `x` to `y` writes a shorthand `{x}` as `{x: y}` (the user, 2026-12-22). Never silently change the key.
 - [ ] Stage a call to `load.$reference`, then rename the declaration in another pass. Print together, split, reject a capturing split and print together again. Verify the same logical target through output aliases, identical first and last bytes and no import for a discarded use.
-- [ ] Rerun `rename` with one refusal fixture per reason, overloads and repeated Python assignments. Commit the verified forms and record outstanding shorthand policy.
+- [ ] Rerun `rename` with one refusal fixture per reason, overloads and repeated Python assignments. Commit the verified forms.
 
 ### Task 7 · Inline a variable (`inline`)
 
-- [ ] Before implementing evaluation policy, present `const v = tick(); const y = flag && v;` and `let n = 1; const x = n; n = 2; return x;` for a ruling. Record the approved behavior beside the [open semantic questions](../specs/2026-12-10-portable-transforms-design.md#open-semantic-questions). Count and order calls and compare returned values on the fixtures.
+- [ ] Refuse `const v = tick(); const y = flag && v;` and `let n = 1; const x = n; n = 2; return x;`, each with its reason, by the [evaluation rule](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys). Count and order calls and compare returned values on the fixtures.
 - [ ] Run `inline` with the approved expectations and the Rust product and TypeScript VAT examples. Demonstrate the missing grouping, stale read or skipped call. Require the VAT comment to disappear with its declaration.
 - [ ] In `inline.ts` require one initialized declaration and no assignment, compound assignment or update to its binding. Compare every free name’s binding at every destination. Apply the approved safety rule within the existing limits. Literals and names may have several uses. Other expressions require a single use in the same block with no intervening statement.
 - [ ] Carry original spelling and symbolic targets into replacements, apply grouping and splice out the declaration. Rerun `inline` with `0x1F`, a shadowing Rust `let width`, a cross-block use, multiple calls and all approved stability cases. Commit only the verified policy.
 
 ### Task 8 · Extract an expression (`extract-expression`)
 
-- [ ] Settle the reverse short-circuit case with the same evaluation ruling. Run `extract-expression` on an ordinary operand, a conditional call and two identical expressions with only the second selected. Require insertion before the containing statement and replacement of only the chosen occurrence.
+- [ ] Refuse the reverse short-circuit case by the same evaluation rule. Run `extract-expression` on an ordinary operand, a conditional call and two identical expressions with only the second selected. Require insertion before the containing statement and replacement of only the chosen occurrence.
 - [ ] In `extract-expression.ts` check that the proposed name is unbound at insertion and use and cannot capture any other use. Verify original free bindings after moving the expression. Build `declaration.variable.constant` or the admitted parent path. Record the actual build path per grammar. Use the new declaration’s `$reference` at the selected slot.
 - [ ] Rerun `extract-expression` for conflicting names at each point, missing insertion slots, unsupported paths and the approved conditional case. Commit expression extraction.
 
@@ -120,7 +120,7 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 - [ ] Run `extract-function` on the spec’s `sum_prices` and `sumPrices` examples. Require one parameter, the original written `Item[]` in TypeScript, one returned `total` and a call in the enclosing function. Check Python’s rendered blank lines and the retained member access.
 - [ ] In `extract-function.ts` validate one contiguous statement run and a fresh name. Collect free bindings declared inside the enclosing function in first-use order. Create parameters from their written types. Keep outside bindings symbolic and preserve predeclared names. Reject collisions and reverse capture at both insertion and call sites. Refuse writes to free names, receiver reads and control leaving the run, including `return`, `break`, `continue`, `?`, `yield` and `await`.
 - [ ] Return at most one declared name read afterwards. Refuse missing mandatory written types, including an untyped Rust return. Add the function immediately after its enclosing top-level declaration in the same logical scope. Move compatible bytes, remap parameter uses and replace the run with a call using the new function’s `$reference`. Recreate a returned declaration with its original path.
-- [ ] Rerun `extract-function` with zero, one and two outputs, reversed parameter declaration order, an inner loop, each forbidden exit and a split layout. Verify all moved and remaining uses. Commit function extraction.
+- [ ] Rerun `extract-function` with zero, one and two outputs, reversed parameter declaration order, an inner loop, each forbidden exit and a program split across files. Verify all moved and remaining uses. Commit function extraction.
 
 ## Release evidence
 
@@ -132,4 +132,4 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 - [ ] Rerun `corpus` with correct expectations. Run `pnpm exec vitest run packages/tools/src/__tests__/transforms` in both storages and `pnpm exec tsx packages/tools/src/scripts/transform-corpus.ts` on built packages. Record analysis, projection, staging, placement, materialization, rendering, reparse and verification costs, live owners and failed-attempt cleanup. Compare ordinary parse, build and render on the same TextRef revision. Measure queries locally.
 - [ ] Run the [integration commands](2026-12-18-textref-rendered-text.md#verification-commands) applicable to the changed pipeline. Commit reproducible fixtures, the corpus runner, measured results and usage examples. Report any unsupported form and pending decision explicitly.
 
-**Completion** — Each supported transformation must pass its success and refusal cases, preserve unrelated bytes and bindings and produce replayable edits. No failed transform may leak staging, no failed layout may prevent retry and no recoverable write failure may leave a partial result. Defer lowerings and translation to their own designs in that order.
+**Completion** — Each supported transformation must pass its success and refusal cases, preserve unrelated bytes and bindings and produce replayable edits. No failed transform may leak staging, no failed print may prevent retry and no recoverable write failure may leave a partial result. Defer lowerings and translation to their own designs in that order.

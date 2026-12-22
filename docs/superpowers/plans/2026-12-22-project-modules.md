@@ -34,7 +34,7 @@ Before implementation, present these rows against the existing engine types. Kee
 | --- | --- |
 | `await project.add(path)` | Ordered admitted root occurrences with source diagnostics. A directory returns one per selected input. Keep the in-memory `add(rootOrRoots, options?)` overload synchronous. |
 | `project.update(root, fn)` | Stage one changed root privately. Pass `(draft, build)` to the synchronous callback. Return the current root occurrence so callers can reacquire sites. |
-| `project.print()`, `diff()`, `staged()`, `files()`, `save()` | Reuse the Phase 2 calls, defaulting unchanged placements to known origins. An anonymous contribution without a destination still needs a layout. |
+| `project.print()`, `diff()`, `staged()`, `files()`, `save()` | Reuse the Phase 2 calls, defaulting unchanged placements to known origins. An anonymous contribution without a destination still needs an output path. |
 
 **Proposed internal adapter contract.** Under `packages/common/src/project-modules/`, share `index.ts` and one implementation per language. Extend Phase 2’s existing adapters in place if already split. The inputs are the admitted roots with origins, generated module facts and available configuration. Each adapter supplies predeclared names, scope membership and directed import and export relationships with the evidence for each decision. For a requested output spelling, resolve it back against candidate destinations and the same configuration. Return the selected module or a reason including missing context, inaccessible target or ambiguous candidates. Only the project binds names through those relationships. Extend the shared comparator in `packages/common/src/project-check.ts` for reachability through aliases and re-exports.
 
@@ -61,7 +61,7 @@ Before implementation, present these rows against the existing engine types. Kee
 
 ## Supply each adapter and check the reverse path
 
-For each language create a temporary fixture project in its named test. First observe the failed lookup or unsupported adapter. Implement the listed relationships, assert exact binding and use sets through `find`, `resolve`, `lookup`, `references` and `freeNames`, then reparse the entire printed candidate with unchanged dependencies. Include a wrong-target layout with identical spellings and confirm refusal leaves the original project usable. For tasks 3–6 use the proposed test paths under `packages/tools/src/__tests__/` and run the named commands before and after each change. Where syntax permits, compare an equivalent construction without origins. Keep supported configuration, default paths and exclusions explicit in the fixture. Seek a vocabulary ruling for any unsupported declaration form.
+For each language create a temporary fixture project in its named test. First observe the failed lookup or unsupported adapter. Implement the listed relationships, assert exact binding and use sets through `find`, `resolve`, `lookup`, `references` and `freeNames`, then reparse the entire printed candidate with unchanged dependencies. Include `outputs` that reach a wrong target with an identical spelling and confirm refusal leaves the original project usable. For tasks 3–6 use the proposed test paths under `packages/tools/src/__tests__/` and run the named commands before and after each change. Where syntax permits, compare an equivalent construction without origins. Keep supported configuration, default paths and exclusions explicit in the fixture. Seek a vocabulary ruling for any unsupported declaration form.
 
 ### Task 3 · TypeScript modules and scripts
 
@@ -111,8 +111,8 @@ For each language create a temporary fixture project in its named test. First ob
 **Status** — Planned. Extend the Phase 2 writer in `packages/common/src/project.ts` and `packages/tools/src/__tests__/project-save.test.ts`.
 
 - [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-save.test.ts` on two existing edited inputs, one unchanged dependency and one new destination. Compare preview, diff and staged output. After preview, externally change the dependency or a configuration input used for resolution. Require revalidation and refusal of stale evidence before writing.
-- [ ] Use the retained baselines and isolated output verification. Inject a skip and a write failure after replacing one input and creating the new destination. Assert reverse restoration, exact prior bytes and no double interceptor call. Report any failed recovery by path. Keep unsaved changes retryable. A different layout never implies deletion.
-- [ ] Exercise discard, retry and successful save. Require an empty subsequent diff for that layout. Reopen the directory in a fresh project and compare every saved binding through fixture labels and origin-relative sites. Rerun the command and commit existing-source persistence.
+- [ ] Use the retained baselines and isolated output verification. Inject a skip and a write failure after replacing one input and creating the new destination. Assert reverse restoration, exact prior bytes and no double interceptor call. Report any failed recovery by path. Keep unsaved changes retryable. Different `outputs` never imply deletion.
+- [ ] Exercise discard, retry and successful save. Require an empty subsequent diff for the same `outputs`. Reopen the directory in a fresh project and compare every saved binding through fixture labels and origin-relative sites. Rerun the command and commit existing-source persistence.
 
 ### Task 9 · Extend the definition oracle and measure cost
 

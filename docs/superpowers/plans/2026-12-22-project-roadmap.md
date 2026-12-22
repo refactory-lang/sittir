@@ -1,6 +1,6 @@
 # Project resolution, printing and transforms · Implementation roadmap
 
-**Goal.** Build and resolve a program before choosing any paths. Print it in more than one layout, apply the same analysis to existing sources and make verified changes across a project.
+**Goal.** Build and resolve a program before choosing any paths. Print it as one file or as several, apply the same analysis to existing sources and make verified changes across a project.
 
 **Architecture.** Vocabulary interfaces describe declaration sites, slot roles and permitted targets. One native resolver belongs to each project. The project owns binding identity and staged changes. TextRef governs concrete ownership and bytes. The printer checks each proposed output against the logical program. Transforms use the same project, staging and printer.
 
@@ -13,7 +13,7 @@
 | Phase and governing design | Implementation order | Demonstration required for acceptance |
 | --- | --- | --- |
 | 1 · [Vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots) and [project resolver](../specs/2026-12-10-portable-resolver-design.md) | [First plan, Tasks 1–4](2026-12-22-project-context.md#phase-1--project-and-lexical-resolution) | In two roots with no paths, resolve each use and list every use of each binding. A shadowed binding, a hidden inner function and a repeated placement all give distinct answers. Disable rendering and disk I/O. |
-| 2 · [Construction, output and save](../specs/2026-12-22-project-context-design.md) | [First plan, Tasks 5–10](2026-12-22-project-context.md#phase-2--symbolic-construction-printing-and-save) | Use `model.$reference` before admission. Print together, split, reject a capturing layout and print together again. Recover exactly the initial bytes. Roll back a failed second write. |
+| 2 · [Construction, output and save](../specs/2026-12-22-project-context-design.md) | [First plan, Tasks 5–10](2026-12-22-project-context.md#phase-2--symbolic-construction-printing-and-save) | Use `model.$reference` before admission. Print together, split, reject `outputs` that capture a use and print together again. Recover exactly the initial bytes. Roll back a failed second write. |
 | 3 · [Existing projects](../specs/2026-12-22-project-context-design.md#phases) and [module relationships](../specs/2026-12-10-portable-resolver-design.md#module-adapters) | [Source integration, Tasks 1–9](2026-12-22-project-modules.md) | Open real sources, resolve through an alias and re-export, edit a provider, invalidate an unchanged consumer, save and reproduce the intended bindings in a fresh project. |
 | 4 · [Portable transforms](../specs/2026-12-10-portable-transforms-design.md) | [Transform runner and codemods, Tasks 1–10](2026-12-22-portable-transforms.md) | Rename, inline and extract on supported forms. Reject capture and unsafe cases. Prove comment and byte preservation, then replay editor edits after all temporary owners have closed. |
 
@@ -46,7 +46,7 @@ flowchart TD
 | Inventory declaration and use sites, probes over `Contract<F>`, test fixtures | Use the [vocabulary names plan](2026-12-03-vocabulary-compiler-names.md) for actual paths. Verify the selected forms against generated bindings. Preserve the later macro `callee` ruling. |
 | Collect and bind concrete input | The shared slot decoder must supply every required node and scalar route. A grammar missing a required route gets a diagnostic. Keep unsupported forms out of the passing count. |
 | Construct symbolic programs | Use the data constructors shared with the draft builders. A project construction can survive ordinary calls. A callback draft expires on exit. Project values never enter the ordinary renderer. |
-| Check generated layouts | Require both import and export facts and builders for the split example. The first vocabulary changes supply imports. The [Go and Java conformance work](2026-12-03-go-java-conformance.md) sits between the two vocabulary changes. The second supplies the remaining export forms. Test a combined layout earlier if possible. |
+| Check generated outputs | Require both import and export facts and builders for the split example. The first vocabulary changes supply imports. The [Go and Java conformance work](2026-12-03-go-java-conformance.md) sits between the two vocabulary changes. The second supplies the remaining export forms. Test a single combined file earlier if possible. |
 | Read directories and exercise individual adapters | Engine reads and batch admission unlock discovery. Start with synthetic module graphs. Verify a language’s reverse paths against the Phase 2 printer before claiming that language’s output support. |
 | Match and compare, then apply private edits | Matching can start after Phase 2. Multi-root write-back uses Phase 3’s private candidates and TextRef’s owner protocol. Run the long-list prerequisite before transforming lists. |
 | Adopt in the pinned emitter and expose the Rust client | Each follows its own dependency below. Neither requires shipping the codemods first. |
@@ -58,13 +58,13 @@ Start with TypeScript, Python and Rust as each becomes supported. Add Go and Jav
 - **Identity.** A binding may have multiple declaration sites. A placement has an occurrence route. A source interval belongs to one input or output. Compare binding identity through explicit site correspondence, including aliases. Never equate a spelling, route, address or destination with a binding.
 - **Typing.** `Slot<G, P, M, Syntax, Target = never>` keeps syntax and target narrowing independent. Only the project projection admits `RefTo<Target>` when the target set is nonempty. A single-target declaration or selected binding exposes read-only `$reference`. No ambient namespace is stored in it. Derive use requirements per occurrence, including distinctions between value lookup and runtime use.
 - **Ownership.** Admit copied, project-owned input while a donor is live. Each concrete placement owns its structure and descriptors. Immutable bytes may be shared. A private edit, materialization and verification each close their temporary owners on every exit.
-- **Visibility.** A generated program may omit paths. Authored imports, module configuration and logical boundaries can matter immediately. Missing evidence produces a reason. A new layout cannot grant access to a hidden local or silently redirect an existing use.
+- **Visibility.** A generated program may omit paths. Authored imports, module configuration and logical boundaries can matter immediately. Missing evidence produces a reason. New `outputs` cannot grant access to a hidden local or silently redirect an existing use.
 
 | Failure injected | State the test must observe |
 | --- | --- |
 | Bad second input during admission | No new contributions or leaked owners |
 | Later transform pass fails | Restore the state before this transform transaction, including earlier unrelated staging |
-| Layout cannot express a surviving target | Reject that preview only. A different layout can still be tried |
+| `outputs` cannot express a surviving target | Reject that preview only. Different `outputs` can still be tried |
 | Interceptor skips or a later write fails | Abort the save, reverse this attempt’s writes, preserve unsaved changes and report any unrecovered paths |
 | Removed declaration replaced with an identical name and route | Reject its old handle. A checked identity-preserving rename must still reach its original target |
 
@@ -121,10 +121,10 @@ The printer must be available in a completed earlier revision before the emitter
 | Decision | Witness and proposed disposition | Blocks |
 | --- | --- | --- |
 | Public surface and result shapes | Review declaration selection, registration lists, the draft callback and refusal details on one-root and two-module examples. Preserve `engine.project(node)` for projection. | Public API commits for each phase |
-| Output and configuration defaults | Prove the reverse mapping for each supported form. Require explicit layout or configuration when the project cannot choose safely. Decide how repeated disk admission works. | The affected adapter and disk overload |
-| Evaluation order and stable reads | Compare a conditional `tick()` before and after inline and extraction. Read a captured variable after reassignment. Recommend refusing when count, order, conditional execution or value stability cannot be established. | Phase 4 Tasks 7–8 |
-| Object shorthand | Renaming `x` to `y` in `{x}` can change an observable key. Recommend `{x: y}` only when the alias expansion and its edit range are supported. Otherwise refuse. | That rename form in Task 6 |
+| Output and configuration defaults | Prove the reverse mapping for each supported form. Require explicit `outputs` or configuration when the project cannot choose safely. Decide how repeated disk admission works. | The affected adapter and disk overload |
 | Parenthesization of ordinary builds | Transform assignment already wraps looser operands. Decide separately whether a direct builder should do so. | Only a change to ordinary builds |
+
+The user settled two on 2026-12-22: inline and extract refuse a move that could change what runs or what it reads, and renaming `x` to `y` writes `{x}` as `{x: y}` ([rules](../specs/2026-12-10-portable-transforms-design.md#evaluation-order-and-shorthand-keys)).
 
 ## Verification and handoff
 
