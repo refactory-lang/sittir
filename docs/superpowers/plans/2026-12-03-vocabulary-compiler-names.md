@@ -1161,6 +1161,16 @@ A second PR from `master`, once the first merges (brainstorm, 2026-12-14), each 
 
 87. A bare number in a low-level slot builds one thing whatever its value (brainstorm, 2026-12-20). On the typescript pin, `t.enumAssignment({ name, value })`'s `value` admits `number`, and the run time builds `A = 277` from 277 but `A = this` from 278 (279 `super`, 280 `true`, 281 `false`, 282 `null`), because a number equal to an admitted fixed word's kind id is read as that word (implement's probe; regression pinned in `emitters/pinned/__tests__/kinds.test.ts`). The portable surface already rules 'In a slot that takes numbers, a bare number is a number'. On the low-level API a kind id does name a kind, and a numeric enum member types as a number, so the type can't tell them apart. Census first: per grammar, every low-level slot that takes both a number and a fixed word's bare kind id, and the calls that build each today. Then the options go to the user with the census (a number there is always a number and a fixed word is passed as its node; the build refuses a number that is also an admitted fixed word's id; or another). Changed calls are API rows. Owner engine-api, after 76.
 
+88. A supertype holds every kind of a fold it shows (brainstorm, 2026-12-22). `codegen/src/compiler/assemble.ts::resolveHiddenSubtypes` keeps one subtype per name, and two kinds of one `merge` share the fold's name, so the supertype holds the first alone. Typescript's `union_type` and `intersection_type` have the shape, and their two arms have the same slots, so nothing they build or read changes today. The vocabulary branch refuses the shape where the slots differ (`supertype-fold-kind-dropped`). This item removes the refusal: the supertype holds both kinds, and the routes, the guards and the portable build treat the kinds of one fold as one. Three fixes were tried on typescript on 2026-12-22, and none was kept:
+
+    | fix | what changed in typescript |
+    |---|---|
+    | the supertype holds both kinds | about 4,900 lines added and 450 removed, no new diagnostic. `ir.unionType` becomes callable, gains `.list` and `.prefix`, which are one builder, and loses `.orExpression`; `is.unionType.prefix` is true for a `list` union; `intersectionType` changes the same way; the generated portable build has each union's functions twice |
+    | both kinds, and arms that show one kind are no variants | those routes stay, and about 700 lines of diagnostics are added |
+    | the supertype holds the fold whole, by no one kind's id | `portable/build.ts` and `table.ts` are largely rewritten, 32 diagnostics are added, and four constructor paths no longer place a `receiver` parameter |
+
+    Red first, on a synthetic supertype over two kinds whose slots differ: its type names both, and the generated build takes both where the supertype is held. Typescript's surface doesn't change. The patches and the first fix's typescript diff are in `sittir-evidence/vocabulary/supertype-fold-kinds/`, beside the checkout. Its own PR, after the one that carries V8's remaining arms, V10 and V11; owner not assigned.
+
 ## Ceiling raises and their retirements
 
 A ceiling rises only with the user's grant, and only once this section names its retirement: the task or item, its owner, and the count it returns to (the user, 2026-12-12).

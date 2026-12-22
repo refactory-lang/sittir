@@ -15,7 +15,7 @@ import { hydrateSlotRefs } from '../assemble.ts';
 import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
-import { AbstractAssembledCompound, foldedKindOf, isNodeRef, slotMinimum, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
+import { AbstractAssembledCompound, type AssembledSupertype, foldedKindOf, isNodeRef, slotMinimum, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
 import { foldMemberType, foldNarrowingsOf, emitTypesModules, printTypesInput } from '../../emitters/types.ts';
 import { functionType, objectType, qualifiedIdentifier, typeIdentifier } from '../../emitters/type-expression.ts';
@@ -158,6 +158,29 @@ describe('a merge folds its kinds into one display node', () => {
 		it('narrows no kind under it by how many items the kind needs, since a node of the fold takes its form from its items', () => {
 			expect(narrowed(twoOrMore('word'), oneOrMore('word'))).toEqual([]);
 			expect(narrowed(twoOrMore('word'), twoOrMore('digits'))).toEqual(['first', 'other']);
+		});
+	});
+
+	describe('under a supertype that shows both of its kinds', () => {
+		const BOTH = CHOICE(ALIAS(SYM('first'), 'path'), ALIAS(SYM('other'), 'path'));
+		const shown = (first: unknown, other: unknown, either: unknown = BOTH, nested: Record<string, unknown> = {}) => () =>
+			assembleUnsurfaced({
+				...predictedRawGrammarOf({ program: SEQ(STRING('h'), SYM('either')), either, ...nested, first, other, word: PATTERN('[a-z]+'), type_word: PATTERN('[A-Z][a-z]*') }, ['either']),
+				bindingEffects: [{ kind: 'merge', name: 'path', kinds: ['first', 'other'] }]
+			} as RawGrammar);
+		const barred = SEQ(STRING('|'), FIELD('item', SYM('word')));
+
+		it.each([
+			['directly', BOTH, {}],
+			['through a hidden choice', CHOICE(SYM('_nested'), SYM('word')), { _nested: BOTH }]
+		])('is refused when a slot of theirs admits different kinds, since the supertype holds the first alone: shown %s', (_label, either, nested) => {
+			expect(shown(qualified('::', 'word'), qualified('::', 'type_word'), either, nested)).toThrow(
+				"supertype-fold-kind-dropped: supertype 'either' shows 'first' and 'other' as 'path' and holds only 'first', but slot 'name' (required, one) admits word in 'first' and slot 'name' (required, one) admits type_word in 'other'"
+			);
+		});
+
+		it('is taken when every slot of theirs admits the same kinds, however many items each kind needs', () => {
+			expect(shown(SEQ(FIELD('item', SYM('word')), { type: 'REPEAT1', content: barred }), SEQ(STRING('|'), FIELD('item', SYM('word')), REPEAT(barred)))).not.toThrow();
 		});
 	});
 
@@ -306,6 +329,17 @@ describe('a copy shown as its source', () => {
 		const rules = (held: string) => `rules: { outer: ($) => seq('o', field('inner', replace(copy($.inner), 'item:', $.word))), user: ($) => seq('u', field('outer', replace(copy($.outer), 'inner:', ${held}))) }`;
 		const linked = (held: string) => evaluateTempGrammar(upstream, rules(held)).then((raw) => assemblePredicted(raw));
 		await expect(linked('$.inner')).rejects.toThrow(/shown-copy-not-narrowing: _outer_user is shown as outer but does not narrow it: inner holds any inner, where the source slot holds only _inner_outer/);
+	});
+
+	it('is held beside its source by a supertype that shows both', async () => {
+		const upstream = {
+			extras: '/\\s/',
+			supertypes: '$.either',
+			rules: `source: ($) => repeat(seq('h', $.either)), either: ($) => choice($.pair, $.other), pair: ($) => ${PAIR}, other: ($) => seq('o', $.word)`
+		};
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { either: ($) => choice($.pair, replace(copy($.pair), 'left:', $.word), $.other) }`));
+		const { subtypes } = storageNodeOf(nodeMap.nodes.get('either')!) as AssembledSupertype;
+		expect(subtypes.map((ref) => foldedKindOf(ref, nodeMap)?.kind)).toEqual(['pair', '_pair_either', undefined]);
 	});
 
 	it("folds when it holds a copy that narrows its own source, and its read checks the held copy against that copy's narrowing", async () => {

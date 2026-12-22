@@ -17,7 +17,7 @@ export interface MergeShape {
 
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
-const slotText = ({ name, required, multiple }: MergeSlotShape): string =>
+export const slotText = ({ name, required, multiple }: MergeSlotShape): string =>
 	`${name === '' ? 'a slot' : `slot '${name}'`} (${required ? 'required' : 'optional'}, ${multiple ? 'several' : 'one'})`;
 
 const orderOf = (slots: readonly MergeSlotShape[]): readonly MergeSlotShape[] =>

@@ -344,6 +344,7 @@ The `kind-shape-mismatch` record for a kind whose rule is not the shape its mode
  *   caller to `SupertypeRule | ChoiceRule` (the two shapes `classifyNode`
  *   returns `'supertype'` for).
  * @param ctx - The Assemble phase context, used for hidden-rule resolution.
+ * @param dropped - Collects the references {@link resolveHiddenSubtypes} leaves out.
  * @returns The ordered list of concrete kind names that are members of this
  *   supertype union after resolving any hidden-rule indirections.
  * @remarks
@@ -404,7 +405,8 @@ Every node also gets the key it resolved to as its `typeKey`: the key the engine
  *
  * @param names - Raw subtype names from the rule tree (may include `_`-prefixed hidden names).
  * @param ctx - Assemble phase context; `ctx.normalizedRules`/`ctx.topLevelAliasBodies` resolve hidden rule bodies.
- * @returns The resolved list of concrete kind names, deduplicated and in visitation order.
+ * @param dropped - Collects each reference left out because its name is already held with another storage id.
+ * @returns The resolved list of concrete kind names, deduplicated by name and in visitation order.
  * @remarks
  *   Tree-sitter inlines hidden rules at parse time — a `_type_identifier` defined as
  *   `alias($.identifier, $.type_identifier)` shows up as `type_identifier` at runtime,
@@ -1863,6 +1865,10 @@ One slot as a merge compares it: its name (empty where the caller does not know 
 ### `packages/codegen/src/compiler/merge-shape.ts::MergeShape`
 
 What `mergeDifference` compares of one kind: its slots, then its template's structure (`layoutOf`) when the caller has the kind's render rule, with the kinds each of the template's slots holds, in the order the layout names them (`slotKindsInLayout`), which decide whether a list may lead with its separator in one kind and not the other. A held fixed token is its quoted text, so it never equals a kind of the same name. It has no options: a fold's options are its display's, and an `options:` address that names a kind under a fold names no site (`option-address-invalid`).
+
+### `packages/codegen/src/compiler/merge-shape.ts::slotText`
+
+How a refusal names a slot: its name, or `a slot` when it has none, with its requiredness and arity.
 
 ### `packages/codegen/src/compiler/merge-shape.ts::mergeDifference`
 
@@ -7343,6 +7349,18 @@ Folds each copy shown under its source's name into its source: the copy half of 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
 
 What one slot holds of each fold it names: for each fold display a value references, the kinds under that fold the slot holds (`node-map.ts::foldedKindOf`), sorted and joined so two slots compare by text. A value that names no fold is left out, and a fold the slot reaches only through a supertype is not followed.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::DroppedSubtype`
+
+A subtype a supertype doesn't hold because it holds another under the same name: the two references, each with its storage id. `assemble.ts::resolveHiddenSubtypes` records one each time a name comes back with another storage id, and `refuseDroppedFoldKinds` judges them once the folds are linked.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::refuseDroppedFoldKinds`
+
+Refuses a supertype that shows two kinds of one `merge` under the fold's name and so holds only the first, where a slot of theirs admits different kinds or differs in requiredness or arity (`admittedDifference`). Generation stops with a `supertype-fold-kind-dropped` failure naming the supertype, both kinds and the slot. Without it the supertype's type leaves the second kind out and the generated build refuses it where the supertype is held. Kinds whose slots agree pass, since every reader of the held kind reads the same facts of the dropped one; how many items a list needs is not compared, because each reader takes the fold's own minimum. A name that is no fold is not judged. A source and its copy never reach it: they arrive under different names, and the supertype holds both.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::admittedDifference`
+
+The first slot of two kinds of one fold that differs in requiredness, in arity or in the concrete kinds and literals it admits (`heldKindsOf`), as the text `refuseDroppedFoldKinds` reports, or undefined when every slot agrees. The two kinds have the same slot names, which `mergeDifference` checked when the fold was linked.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldDifference`
 

@@ -7,8 +7,8 @@ import { findEntryForKindName } from '@sittir/model/symbol-table';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { asSourceHolds, foldDifference, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
+import { asSourceHolds, foldDifference, leadsDiffer, mergeDifference, slotKindsInLayout, slotText, type MergeShape } from './merge-shape.ts';
+import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
@@ -93,6 +93,43 @@ export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, folds: Read
 		return difference === undefined ? [] : [mergeRefusal({ display, kinds: kinds.map((kind) => kind.kind), reason: difference })];
 	});
 	if (refused.length > 0) throw emitShapeFailures(refused);
+}
+
+export interface DroppedSubtype {
+	readonly held: SubtypeRef;
+	readonly dropped: SubtypeRef;
+}
+
+export function refuseDroppedFoldKinds(nodes: ReadonlyMap<string, AssembledNode>, droppedBy: ReadonlyMap<string, readonly DroppedSubtype[]>): void {
+	const ctx: NodesCtx = { nodes };
+	const kindOf = ({ name, storageKindId }: SubtypeRef): AssembledNode | undefined => foldedKindOf({ node: { kind: 'unresolved-ref', name }, storageKindId, multiplicity: 'single' }, ctx);
+	const refused = [...droppedBy].flatMap(([supertype, subtypes]) =>
+		subtypes.flatMap(({ held, dropped }): EmitShapeFailure[] => {
+			const [first, other] = [kindOf(held), kindOf(dropped)];
+			const difference = first === undefined || other === undefined ? undefined : admittedDifference(first, other, ctx);
+			if (difference === undefined) return [];
+			return [
+				{
+					code: 'supertype-fold-kind-dropped',
+					ownerKind: supertype,
+					message: `supertype '${supertype}' shows '${first!.kind}' and '${other!.kind}' as '${held.name}' and holds only '${first!.kind}', but ${difference}`,
+					proposal: `give '${other!.kind}' a visible name of its own, or show it outside '${supertype}'`,
+					details: { supertype, fold: held.name, held: first!.kind, dropped: other!.kind }
+				}
+			];
+		})
+	);
+	if (refused.length > 0) throw emitShapeFailures(refused);
+}
+
+function admittedDifference(first: AssembledNode, other: AssembledNode, ctx: NodesCtx): string | undefined {
+	const admits = (slot: AssembledNonterminal): string =>
+		`${slotText({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })} admits ${[...new Set(heldKindsOf(slot, ctx))].sort().join(', ')}`;
+	for (const slot of storageNodeOf(first).slots) {
+		const [ours, theirs] = [admits(slot), admits(storageNodeOf(other).slots.find(({ name }) => name === slot.name)!)];
+		if (ours !== theirs) return `${ours} in '${first.kind}' and ${theirs} in '${other.kind}'`;
+	}
+	return undefined;
 }
 
 function heldFoldKinds(slot: AssembledNonterminal | undefined, ctx: NodesCtx): ReadonlyMap<string, string> {
