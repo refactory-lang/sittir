@@ -3,14 +3,17 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import {
-	compareAnswers,
+	compareResolver,
+	compareServer,
 	projectCase,
 	projectCases,
 	serverSpans,
-	type AnsweredSite,
+	UNRESOLVED_REASONS,
 	type LabeledSite,
 	type PositionEncoding,
 	type ProjectCase,
+	type ResolvedSite,
+	type ServedSite,
 	type Site
 } from '../scripts/project-oracle.ts';
 
@@ -28,30 +31,38 @@ const siteLabeled = ({ sites }: ProjectCase, label: string): LabeledSite => {
 	return found;
 };
 
+const madeUp = (source: string, sites: readonly object[]): ProjectCase => {
+	const roots = JSON.stringify([{ label: 'main', file: 'main.ts', sites }]);
+	return projectCase('made/up', JSON.parse(roots), () => source);
+};
+
 const placeOf = ({ root, span }: Site): Site => ({ root, span });
 const placesOf = (project: ProjectCase, ...labels: string[]): Site[] =>
 	labels.map((label) => placeOf(siteLabeled(project, label)));
+const declared = (project: ProjectCase, binding: string): Site[] =>
+	project.sites.filter((site) => 'declares' in site && site.declares === binding).map(placeOf);
+const used = (project: ProjectCase, binding: string): Site[] =>
+	project.sites.filter((site) => 'uses' in site && site.uses === binding).map(placeOf);
 
-function rightAnswers(project: ProjectCase): AnsweredSite[] {
-	const declared = (binding: string): Site[] =>
-		project.sites.filter((site) => 'declares' in site && site.declares === binding).map(placeOf);
-	const used = (binding: string): Site[] =>
-		project.sites.filter((site) => 'uses' in site && site.uses === binding).map(placeOf);
-	return project.sites.map((site) => {
-		if ('unresolved' in site) return { ...placeOf(site), answer: { unresolved: site.unresolved } };
+const resolved = (project: ProjectCase): ResolvedSite[] =>
+	project.sites.map((site) => {
+		if ('unresolved' in site) return { ...placeOf(site), unresolved: site.unresolved };
 		const binding = 'declares' in site ? site.declares : site.uses;
-		return { ...placeOf(site), answer: { declarations: declared(binding), uses: used(binding) } };
+		return { ...placeOf(site), declarations: declared(project, binding), uses: used(project, binding) };
 	});
-}
 
-const answering = (project: ProjectCase, label: string, answer: AnsweredSite['answer']): AnsweredSite[] => {
-	const at = siteLabeled(project, label);
-	return rightAnswers(project).map((given) =>
-		given.span.start === at.span.start && given.root === at.root ? { ...placeOf(at), answer } : given
-	);
-};
+const served = (project: ProjectCase): ServedSite[] =>
+	project.sites.map((site) => ({
+		...placeOf(site),
+		definitions: 'unresolved' in site ? [] : declared(project, 'declares' in site ? site.declares : site.uses)
+	}));
 
-const CLEAN = { unresolved: {}, disagreements: [], partial: [], unanswered: [] };
+const changing = <A extends Site>(answers: readonly A[], at: Site, change: (answer: A) => A): A[] =>
+	answers.map((answer) => (answer.root === at.root && answer.span.start === at.span.start ? change(answer) : answer));
+
+const rust = caseNamed('rust/shadowing');
+const python = caseNamed('python/closure');
+const typescript = caseNamed('typescript/overload');
 
 describe('project cases', () => {
 	it('are the three lexical ones, each with every site bound or refused', () => {
@@ -62,38 +73,26 @@ describe('project cases', () => {
 		]);
 	});
 
-	it.each(CASES.map((project) => [project.name, project] as const))(
-		'%s agrees with the right answers',
-		(_, project) => {
-			const refused = project.sites.filter((site) => 'unresolved' in site).length;
-			expect(compareAnswers(project, rightAnswers(project))).toEqual({
-				...CLEAN,
-				agreements: project.sites.length - refused,
-				unresolved: refused === 0 ? {} : { undeclared: refused }
-			});
-		}
-	);
-
-	it('gives an overload one binding with its three declarations and both calls', () => {
-		const project = caseNamed('typescript/overload');
+	it('give an overload one binding with its three declarations and both calls', () => {
 		const starts = (sites: readonly Site[]): number[] => sites.map(({ span }) => span.start);
-		expect(starts(project.sites.filter((site) => 'declares' in site && site.declares === 'format'))).toEqual([
-			9, 49, 89
+		expect([starts(declared(typescript, 'format')), starts(used(typescript, 'format'))]).toEqual([
+			[9, 49, 89],
+			[155, 168]
 		]);
-		expect(starts(project.sites.filter((site) => 'uses' in site && site.uses === 'format'))).toEqual([155, 168]);
 	});
 });
 
 describe('a case that contradicts itself is refused', () => {
 	const site = { label: 'a, declared', text: 'a', at: [4, 5], declares: 'a' } as const;
-	const reading = (sites: readonly object[], source = 'let a = a;'): (() => ProjectCase) => {
-		const roots = JSON.stringify([{ label: 'main', file: 'main.ts', sites }]);
-		return () => projectCase('made/up', JSON.parse(roots), () => source);
-	};
 
 	it.each([
-		['a span over other text', [{ ...site, at: [0, 3] }], 'made/up "a, declared": main.ts 0..3 reads "let", not "a"'],
+		['a span over other text', [{ ...site, at: [0, 1] }], 'made/up "a, declared": main.ts 0..1 reads "l", not "a"'],
 		['a span past the end', [{ ...site, at: [40, 41] }], 'made/up "a, declared": main.ts 40..41 reads "", not "a"'],
+		[
+			'a span longer than its text',
+			[{ ...site, at: [4, 9] }],
+			'made/up "a, declared": main.ts 4..9 has byte length 5, and "a" has 1'
+		],
 		['two sites with one label', [site, { ...site, at: [8, 9] }], 'made/up: two sites are labeled "a, declared"'],
 		[
 			'two labels at one place',
@@ -121,7 +120,7 @@ describe('a case that contradicts itself is refused', () => {
 			'made/up "a, read": lost is not a reason a name stays unresolved'
 		]
 	])('%s', (_, sites, message) => {
-		expect(reading(sites)).toThrow(new Error(message));
+		expect(() => madeUp('let a = a;', sites)).toThrow(new Error(message));
 	});
 
 	it('two roots with one label', () => {
@@ -131,151 +130,153 @@ describe('a case that contradicts itself is refused', () => {
 		);
 	});
 
-	it('counts a span in bytes', () => {
-		expect(
-			reading([{ label: 'größe, declared', text: 'größe', at: [4, 11], declares: 'größe' }], 'let größe = 1;')
-		).not.toThrow();
+	it('a span that starts or ends inside a character', () => {
+		const at = (start: number, end: number) => (): ProjectCase =>
+			madeUp('éé', [{ label: 'é', text: 'é', at: [start, end], declares: 'é' }]);
+		expect(at(2, 4)).not.toThrow();
+		expect(at(0, 1)).toThrow(new Error('made/up "é": main.ts 0..1 has byte length 1, and "é" has 2'));
+		expect(at(1, 3)).toThrow(/main\.ts 1\.\.3 reads/);
 	});
 });
 
-describe('a wrong answer is found, and names its case and site', () => {
-	const rust = caseNamed('rust/shadowing');
-	const python = caseNamed('python/closure');
-	const typescript = caseNamed('typescript/overload');
+describe('a resolver', () => {
+	const answering = (
+		project: ProjectCase,
+		label: string,
+		change: (answer: ResolvedSite) => ResolvedSite
+	): readonly string[] => compareResolver(project, changing(resolved(project), siteLabeled(project, label), change));
 
-	it('another declaration with the same spelling', () => {
-		const answers = answering(rust, 'x, read by the second let', {
+	it.each(CASES.map((project) => [project.name, project] as const))(
+		'that answers %s right has no disagreements',
+		(_, project) => {
+			expect(compareResolver(project, resolved(project))).toEqual([]);
+		}
+	);
+
+	it('that picks another declaration with the same spelling disagrees', () => {
+		const wrong = answering(rust, 'x, read by the second let', (answer) => ({
+			...placeOf(answer),
 			declarations: placesOf(rust, 'x, declared by the second let'),
-			uses: undefined
-		});
-		expect(compareAnswers(rust, answers)).toEqual({
-			...CLEAN,
-			agreements: 11,
-			disagreements: [
-				'rust/shadowing "x, read by the second let": expected the declaration "x, declared by the first let", got "x, declared by the second let"'
-			]
-		});
-	});
-
-	it('an extra declaration beside the right one', () => {
-		const answers = answering(rust, 'x, passed after the block', {
-			declarations: placesOf(rust, 'x, declared by the second let', 'x, declared in the block'),
-			uses: undefined
-		});
-		expect(compareAnswers(rust, answers).disagreements).toEqual([
-			'rust/shadowing "x, passed after the block": expected the declaration "x, declared by the second let", got "x, declared by the second let" and "x, declared in the block"'
+			uses: used(rust, 'x, second')
+		}));
+		expect(wrong).toEqual([
+			'rust/shadowing "x, read by the second let": expected the declaration "x, declared by the first let", got "x, declared by the second let"'
 		]);
 	});
 
-	it('one declaration given twice', () => {
-		const answers = answering(typescript, 'format, called with a number', {
-			declarations: placesOf(typescript, 'format, declared for a number', 'format, declared for a number'),
-			uses: undefined
-		});
-		expect(compareAnswers(typescript, answers).disagreements).toEqual([
-			'typescript/overload "format, called with a number": expected the declarations "format, declared for a string", "format, declared for a number" and "format, implemented", got "format, declared for a number" and "format, declared for a number"'
-		]);
-	});
-
-	it('no declaration at all', () => {
-		expect(
-			compareAnswers(python, answering(python, 'value, read', { declarations: [], uses: undefined })).disagreements
-		).toEqual(['python/closure "value, read": expected the declaration "value, declared", got none']);
-	});
-
-	it('a use of a name that has none', () => {
-		const answers = answering(rust, 'value, declared', {
-			declarations: placesOf(rust, 'value, declared'),
-			uses: placesOf(rust, 'x, passed in the block')
-		});
-		expect(compareAnswers(rust, answers).disagreements).toEqual([
-			'rust/shadowing "value, declared": expected no uses, got "x, passed in the block"'
-		]);
-	});
-
-	it('one use left out of a binding', () => {
-		const answers = answering(rust, 'x, declared by the second let', {
-			declarations: placesOf(rust, 'x, declared by the second let'),
-			uses: placesOf(rust, 'x, read by the let in the block')
-		});
-		expect(compareAnswers(rust, answers).disagreements).toEqual([
-			'rust/shadowing "x, declared by the second let": expected the uses "x, read by the let in the block" and "x, passed after the block", got "x, read by the let in the block"'
-		]);
-	});
-
-	it('a binding for a name nothing declares', () => {
-		const answers = answering(python, 'report, called', {
-			declarations: placesOf(python, 'within, declared'),
-			uses: undefined
-		});
-		expect(compareAnswers(python, answers)).toEqual({
-			...CLEAN,
-			agreements: 9,
-			disagreements: ['python/closure "report, called": expected no binding (undeclared), got "within, declared"']
-		});
-	});
-
-	it('the wrong reason', () => {
-		expect(compareAnswers(python, answering(python, 'report, called', { unresolved: 'member' })).disagreements).toEqual(
-			['python/closure "report, called": expected no binding (undeclared), got no binding (member)']
+	it.each([
+		[
+			'adds one',
+			['format, declared for a string', 'format, declared for a number', 'format, implemented', 'value, implemented']
+		],
+		['leaves one out', ['format, declared for a string', 'format, implemented']],
+		[
+			'repeats one',
+			['format, declared for a string', 'format, declared for a number', 'format, implemented', 'format, implemented']
+		],
+		['gives none', []]
+	])('that %s of the declarations disagrees', (_, labels) => {
+		const wrong = answering(typescript, 'format, called with a string', (answer) => ({
+			...placeOf(answer),
+			declarations: placesOf(typescript, ...labels),
+			uses: used(typescript, 'format')
+		}));
+		expect(wrong).toHaveLength(1);
+		expect(wrong[0]).toContain(
+			'typescript/overload "format, called with a string": expected the declarations "format, declared for a string", "format, declared for a number" and "format, implemented", got '
 		);
 	});
 
-	it('a reason for a name that is bound', () => {
+	it.each([
+		['leaves one out', ['x, read by the let in the block'], '"x, read by the let in the block"'],
+		[
+			'adds one',
+			['x, read by the let in the block', 'x, passed in the block', 'x, passed after the block'],
+			'"x, read by the let in the block", "x, passed in the block" and "x, passed after the block"'
+		],
+		['gives none', [], 'none']
+	])('that %s of the uses disagrees', (_, labels, got) => {
+		const wrong = answering(rust, 'x, declared by the second let', (answer) => ({
+			...placeOf(answer),
+			declarations: declared(rust, 'x, second'),
+			uses: placesOf(rust, ...labels)
+		}));
+		expect(wrong).toEqual([
+			`rust/shadowing "x, declared by the second let": expected the uses "x, read by the let in the block" and "x, passed after the block", got ${got}`
+		]);
+	});
+
+	it.each(UNRESOLVED_REASONS)('that binds a name the case leaves %s disagrees', (reason) => {
+		const project = madeUp('let a = b;', [
+			{ label: 'a', text: 'a', at: [4, 5], declares: 'a' },
+			{ label: 'b', text: 'b', at: [8, 9], unresolved: reason }
+		]);
+		const wrong = answering(project, 'b', (answer) => ({
+			...placeOf(answer),
+			declarations: placesOf(project, 'a'),
+			uses: placesOf(project, 'b')
+		}));
+		expect(wrong).toEqual([`made/up "b": expected no binding (${reason}), got "a"`]);
+	});
+
+	it('that gives another reason disagrees', () => {
+		expect(answering(python, 'report, called', (answer) => ({ ...placeOf(answer), unresolved: 'member' }))).toEqual([
+			'python/closure "report, called": expected no binding (undeclared), got no binding (member)'
+		]);
+	});
+
+	it('that gives a reason for a bound name disagrees', () => {
 		expect(
-			compareAnswers(python, answering(python, 'total, read before its assignment', { unresolved: 'undeclared' }))
-				.disagreements
+			answering(python, 'total, read before its assignment', (answer) => ({
+				...placeOf(answer),
+				unresolved: 'undeclared'
+			}))
 		).toEqual([
 			'python/closure "total, read before its assignment": expected the declaration "total, assigned after the closure", got no binding (undeclared)'
 		]);
 	});
 
-	it('a site that was never asked, and one the case does not label', () => {
-		const asked = rightAnswers(rust).slice(1);
-		const elsewhere: AnsweredSite = {
-			root: 'main',
-			span: { start: 40, end: 43 },
-			answer: { unresolved: 'unclassified' }
-		};
-		expect(compareAnswers(rust, [...asked, elsewhere])).toEqual({
-			...CLEAN,
-			agreements: 11,
-			disagreements: [
-				'rust/shadowing "consume, declared": never answered',
-				'rust/shadowing main 40..43: answered, but the case labels no name there'
-			]
-		});
+	it('that misses a site and finds one that is not a name disagrees at both', () => {
+		const elsewhere: ResolvedSite = { root: 'main', span: { start: 40, end: 43 }, unresolved: 'unclassified' };
+		expect(compareResolver(rust, [...resolved(rust).slice(1), elsewhere])).toEqual([
+			'rust/shadowing "consume, declared": never answered',
+			'rust/shadowing main 40..43: answered, but the case labels no name there'
+		]);
 	});
 
-	it('one site answered twice', () => {
-		const answers = rightAnswers(rust);
-		expect(compareAnswers(rust, [...answers, answers[0]!]).disagreements).toEqual([
+	it('that answers a site twice disagrees', () => {
+		const answers = resolved(rust);
+		expect(compareResolver(rust, [...answers, answers[0]!])).toEqual([
 			'rust/shadowing "consume, declared": answered 2 times'
 		]);
 	});
 
-	it('part of a complete answer', () => {
-		const answers = answering(typescript, 'format, called with a string', {
-			declarations: placesOf(typescript, 'format, declared for a string'),
-			uses: placesOf(typescript, 'format, called with a string', 'format, called with a number')
-		});
-		expect(compareAnswers(typescript, answers).disagreements).toEqual([
-			'typescript/overload "format, called with a string": expected the declarations "format, declared for a string", "format, declared for a number" and "format, implemented", got "format, declared for a string"'
-		]);
+	it('gives a binding or a reason, never both', () => {
+		// @ts-expect-error
+		const mixed: ResolvedSite = { ...placeOf(python.sites[0]!), unresolved: 'undeclared', declarations: [], uses: [] };
+		// @ts-expect-error
+		const half: ResolvedSite = { ...placeOf(python.sites[0]!), declarations: [] };
+		expect([mixed, half]).toHaveLength(2);
 	});
 });
 
-describe('a language server that says less is counted apart', () => {
-	const project = caseNamed('typescript/overload');
-	const at = serverSpans(project.sources.get('main')!, 'utf-16');
+describe('a language server', () => {
+	const NOTHING = { agreements: 0, unresolved: {}, excluded: 0, unanswered: [], partial: [], disagreements: [] };
+	const answering = (project: ProjectCase, label: string, definitions: readonly Site[]) =>
+		compareServer(
+			project,
+			changing(served(project), siteLabeled(project, label), (answer) => ({ ...answer, definitions }))
+		);
 
-	it('as partial, when it names one declaration of an overload', () => {
-		const answers = answering(project, 'format, called with a number', {
-			declarations: [{ root: 'main', span: at({ start: { line: 1, character: 9 }, end: { line: 1, character: 15 } }) }],
-			uses: undefined
-		});
-		expect(compareAnswers(project, answers)).toEqual({
-			...CLEAN,
+	it('agrees when it names every declaration, and finds nothing where nothing is declared', () => {
+		expect(compareServer(python, served(python))).toEqual({ ...NOTHING, agreements: 9, unresolved: { undeclared: 1 } });
+	});
+
+	it('is partial when it names one declaration of an overload', () => {
+		const at = serverSpans(typescript.sources.get('main')!, 'utf-16');
+		const signature = { root: 'main', span: at({ start: { line: 1, character: 9 }, end: { line: 1, character: 15 } }) };
+		expect(answering(typescript, 'format, called with a number', [signature])).toEqual({
+			...NOTHING,
 			agreements: 8,
 			partial: [
 				'typescript/overload "format, called with a number": got "format, declared for a number", of 3 declarations'
@@ -283,20 +284,79 @@ describe('a language server that says less is counted apart', () => {
 		});
 	});
 
-	it('as unanswered, when it says nothing about a bound name', () => {
-		expect(compareAnswers(project, answering(project, 'value, read', undefined))).toEqual({
-			...CLEAN,
+	it.each([
+		['a wrong one beside a right one', ['format, declared for a number', 'value, a number']],
+		['one of them twice', ['format, declared for a number', 'format, declared for a number']],
+		['a wrong one alone', ['value, a number']]
+	])('disagrees, and is not partial, when it names %s', (_, labels) => {
+		const { partial, disagreements } = answering(
+			typescript,
+			'format, called with a number',
+			placesOf(typescript, ...labels)
+		);
+		expect([partial.length, disagreements.length]).toEqual([0, 1]);
+	});
+
+	it('is unanswered when it finds nothing for a bound name', () => {
+		expect(answering(typescript, 'value, read', [])).toEqual({
+			...NOTHING,
 			agreements: 8,
 			unanswered: ['typescript/overload "value, read"']
 		});
 	});
 
-	it('as unresolved, when it says nothing about a name the case leaves unresolved', () => {
-		const python = caseNamed('python/closure');
-		expect(compareAnswers(python, answering(python, 'report, called', undefined))).toEqual({
-			...CLEAN,
-			agreements: 9,
-			unresolved: { undeclared: 1 }
+	it('disagrees when it binds a name nothing declares', () => {
+		expect(answering(python, 'report, called', placesOf(python, 'within, declared')).disagreements).toEqual([
+			'python/closure "report, called": expected no binding (undeclared), got "within, declared"'
+		]);
+	});
+
+	it('leaves out the sites it was not asked about, and counts them', () => {
+		const uses = served(rust).filter((_, index) => 'uses' in rust.sites[index]!);
+		expect(compareServer(rust, uses)).toEqual({ ...NOTHING, agreements: 6, excluded: 6 });
+	});
+
+	it('disagrees at a place the case does not label, and at one it answered twice', () => {
+		const [first] = served(rust);
+		const elsewhere: ServedSite = { root: 'lost', span: first!.span, definitions: [] };
+		expect(compareServer(rust, [first!, first!, elsewhere])).toEqual({
+			...NOTHING,
+			excluded: 11,
+			disagreements: [
+				'rust/shadowing "consume, declared": answered 2 times',
+				'rust/shadowing lost 3..10: answered, but the case labels no name there'
+			]
+		});
+	});
+
+	describe('that places a name outside the project', () => {
+		const project = madeUp('log(a);', [
+			{ label: 'log', text: 'log', at: [0, 3], unresolved: 'external' },
+			{ label: 'a', text: 'a', at: [4, 5], unresolved: 'undeclared' }
+		]);
+		const library = { root: 'file:///lib.d.ts', span: { start: 9, end: 12 } };
+
+		it('agrees on an external name', () => {
+			expect(answering(project, 'log', [library])).toEqual({
+				...NOTHING,
+				agreements: 1,
+				unresolved: { undeclared: 1 }
+			});
+		});
+
+		it('disagrees on an external name when a definition is inside it', () => {
+			expect(answering(project, 'log', [library, ...placesOf(project, 'a')]).disagreements).toEqual([
+				'made/up "log": expected no binding (external), got file:///lib.d.ts 9..12 and "a"'
+			]);
+		});
+
+		it('disagrees on any other name', () => {
+			expect(answering(project, 'a', [library]).disagreements).toEqual([
+				'made/up "a": expected no binding (undeclared), got file:///lib.d.ts 9..12'
+			]);
+			expect(answering(rust, 'x, passed in the block', [library]).disagreements).toEqual([
+				'rust/shadowing "x, passed in the block": expected the declaration "x, declared in the block", got file:///lib.d.ts 9..12'
+			]);
 		});
 	});
 });
@@ -336,11 +396,21 @@ describe('a language server position', () => {
 	});
 
 	it.each([
-		['utf-8', 1],
-		['utf-16', 1]
-	] as const)('is refused inside a character in %s', (encoding, character) => {
-		expect(() => spanIn('😀', encoding, 0, character, character)).toThrow(
-			new Error('character 1 of line 0 is inside "😀"')
+		['ab', 0],
+		['ab\n', 1]
+	])('is refused before its line in %j', (source, line) => {
+		expect(() => spanIn(source, 'utf-16', line, -1, 0)).toThrow(
+			new Error(`character -1 of line ${line} is before the line`)
 		);
+	});
+
+	it('is refused when its range ends before it starts', () => {
+		expect(() => spanIn('abc', 'utf-16', 0, 2, 1)).toThrow(
+			new Error('the range ends at byte 1, before its start at 2')
+		);
+	});
+
+	it.each(['utf-8', 'utf-16'] as const)('is refused inside a character in %s', (encoding) => {
+		expect(() => spanIn('😀', encoding, 0, 1, 1)).toThrow(new Error('character 1 of line 0 is inside "😀"'));
 	});
 });

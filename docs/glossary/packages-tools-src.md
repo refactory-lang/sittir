@@ -621,7 +621,7 @@ Reads every labeled case under a directory, by grammar and then by case. A case 
 
 ### `packages/tools/src/scripts/project-oracle.ts::projectCase`
 
-Checks one case and returns it. Throws when an interval doesn't spell the site's text, when two sites share a label or a place, when two roots share a label, when a site has no expectation or more than one, when a reason isn't one of the resolver's, and when a use's binding has no declaration.
+Checks one case and returns it. Throws when an interval doesn't hold exactly the bytes of the site's text, when two sites share a label or a place, when two roots share a label, when a site has no expectation or more than one, when a reason isn't one of the resolver's, and when a use's binding has no declaration.
 
 ### `packages/tools/src/scripts/project-oracle.ts::ProjectCase`
 
@@ -635,21 +635,32 @@ A place a name stands: its root's label and its byte span there. Two sites are t
 
 A site of a case, with its label and its one expectation.
 
-### `packages/tools/src/scripts/project-oracle.ts::AnsweredSite`
+### `packages/tools/src/scripts/project-oracle.ts::UNRESOLVED_REASONS`
 
-What a resolver or a language server said about one site. An answer is the binding's declaration sites with its uses, or the reason there is no binding. `uses` is `undefined` for a server, which only gives definitions; a resolver gives them, so they are always compared. An answer of `undefined` means the site was asked about and nothing came back.
+The reasons a name can have no binding, as the resolver's design lists them. `member` is a name that needs a type to resolve, such as `length` in `x.length`, so its count is the number of names outside the resolver's scope.
 
-### `packages/tools/src/scripts/project-oracle.ts::compareAnswers`
+### `packages/tools/src/scripts/project-oracle.ts::ResolvedSite`
 
-Compares answers with a case, and names the case and the site in every difference. A declaration or use too many counts as much as one too few, because a matching location alone doesn't show that the others are right.
+A resolver's answer for one site: its binding's declaration sites and uses, or the reason it has none. The type takes one or the other whole, so an answer can't leave out its uses or carry a binding beside a reason.
 
-- **`agreements`** counts the bound sites answered with exactly their declarations, and exactly their uses where uses are given.
-- **`unresolved`** counts, by reason, the sites the case leaves unresolved and the answers didn't bind. A server can't give a reason, so its silence counts here. `member` is the count of names outside the resolver's scope.
-- **`disagreements`** holds every wrong answer, every site that got no answer or several, and every answer at a place the case doesn't label.
-- **`partial`** holds the answers that name some of a binding's declarations and nothing else, with no uses. TypeScript's server gives one for each call of an overload: the signature that call matches.
-- **`unanswered`** holds the bound sites a server was silent about.
+### `packages/tools/src/scripts/project-oracle.ts::ServedSite`
 
-A resolver passes only when the last three are empty. For a server, `partial` and `unanswered` are reported and aren't failures.
+A language server's answer for one site it was asked about: the places it gave as definitions, none when it found nothing. A place outside the project has a root the case doesn't name, such as the file's address.
+
+### `packages/tools/src/scripts/project-oracle.ts::compareResolver`
+
+Compares a resolver's answers with a case and returns what is wrong, one line for each, naming the case and the site. An empty list means every site was answered once with exactly its declarations and uses, or exactly its reason. A declaration or use too many counts as much as one too few, because a matching location alone doesn't show that the others are right. A site with no answer, a site with several, and an answer at a place the case doesn't label are wrong too.
+
+### `packages/tools/src/scripts/project-oracle.ts::compareServer`
+
+Compares a language server's definitions with a case. A server can say less than a resolver without being wrong, so each kind of answer is counted apart, and every site is counted once:
+
+- **`agreements`:** a bound site with exactly its declarations, or an `external` name the server places outside the project.
+- **`unresolved`:** by reason, a site the case leaves unresolved where the server found nothing either.
+- **`excluded`:** a site the server wasn't asked about.
+- **`unanswered`:** a bound site where the server found nothing.
+- **`partial`:** some of a binding's declarations and nothing else. For a call of an overload, TypeScript's server names only the signature the call matches.
+- **`disagreements`:** everything else, with both answers. An answer at a place the case doesn't label is added here.
 
 ### `packages/tools/src/scripts/project-oracle.ts::PositionEncoding`
 
@@ -657,7 +668,7 @@ The unit a language server counts a character's position in, as the client and t
 
 ### `packages/tools/src/scripts/project-oracle.ts::serverSpans`
 
-Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, and for a position inside a character, since either shows that the server read another text or another encoding.
+Turns a language server's ranges in one source into byte spans. A line ends at a line feed, at a carriage return, or at both together, as the protocol says, and a position past its line's end stands at that end. Throws for a line past the source's last one, a position before its line or inside a character, and a range that ends before it starts, since each shows that the server read another text or another encoding.
 
 ### `packages/tools/src/built.ts::runsBuilt`
 

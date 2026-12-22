@@ -2,9 +2,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { byteLength, sliceSpan, sourceSpans, type ByteSpan, type IndexRange } from '@sittir/common';
+import { byteLength, sourceSpans, type ByteSpan, type IndexRange } from '@sittir/common';
 
-const UNRESOLVED_REASONS = [
+export const UNRESOLVED_REASONS = [
 	'dynamic',
 	'external',
 	'member',
@@ -49,20 +49,31 @@ interface WrittenRoot {
 	readonly sites: readonly WrittenSite[];
 }
 
-type SiteAnswer =
-	| { readonly declarations: readonly Site[]; readonly uses: readonly Site[] | undefined }
-	| { readonly unresolved: UnresolvedReason };
-
-export interface AnsweredSite extends Site {
-	readonly answer: SiteAnswer | undefined;
+interface Bound {
+	readonly declarations: readonly Site[];
+	readonly uses: readonly Site[];
+	readonly unresolved?: never;
 }
 
-interface Comparison {
+interface Unbound {
+	readonly unresolved: UnresolvedReason;
+	readonly declarations?: never;
+	readonly uses?: never;
+}
+
+export type ResolvedSite = Site & (Bound | Unbound);
+
+export interface ServedSite extends Site {
+	readonly definitions: readonly Site[];
+}
+
+interface ServerComparison {
 	readonly agreements: number;
 	readonly unresolved: Readonly<Partial<Record<UnresolvedReason, number>>>;
-	readonly disagreements: readonly string[];
-	readonly partial: readonly string[];
+	readonly excluded: number;
 	readonly unanswered: readonly string[];
+	readonly partial: readonly string[];
+	readonly disagreements: readonly string[];
 }
 
 export type PositionEncoding = 'utf-8' | 'utf-16' | 'utf-32';
@@ -122,12 +133,16 @@ export function projectCase(name: string, roots: readonly WrittenRoot[], read: (
 	for (const { label: root, file, sites: written } of roots) {
 		if (sources.has(root)) throw new Error(`${name}: two roots are labeled "${root}"`);
 		const source = read(file);
+		const bytes = Buffer.from(source);
 		sources.set(root, source);
 		for (const site of written) {
 			const { label, text } = site;
 			const [start, end] = site.at;
 			const named = `${name} "${label}"`;
-			const spelled = sliceSpan(source, { start, end });
+			const [length, needed] = [end - start, byteLength(text)];
+			if (length !== needed)
+				throw new Error(`${named}: ${file} ${start}..${end} has byte length ${length}, and "${text}" has ${needed}`);
+			const spelled = bytes.subarray(start, end).toString();
 			if (spelled !== text) throw new Error(`${named}: ${file} ${start}..${end} reads "${spelled}", not "${text}"`);
 			const place = placeText({ root, span: { start, end } });
 			const beside = labels.get(place);
@@ -157,57 +172,79 @@ export function projectCases(directory: string): ProjectCase[] {
 const samePlaces = (some: readonly Site[], others: readonly Site[]): boolean =>
 	isDeepStrictEqual(placesOf(some), placesOf(others));
 
-function namesSomeOf(declarations: readonly Site[], answer: SiteAnswer): boolean {
-	if ('unresolved' in answer || answer.uses !== undefined) return false;
-	const places = new Set(placesOf(answer.declarations));
-	return (
-		places.size > 0 && places.size === answer.declarations.length && places.isSubsetOf(new Set(placesOf(declarations)))
-	);
+function isPartOf(some: readonly Site[], all: readonly Site[]): boolean {
+	const places = new Set(placesOf(some));
+	return places.size === some.length && places.isSubsetOf(new Set(placesOf(all)));
 }
 
-export function compareAnswers({ name, sites }: ProjectCase, answered: readonly AnsweredSite[]): Comparison {
+function comparing<A extends Site>({ name, sites }: ProjectCase, answers: readonly A[]) {
 	const labels = new Map(sites.map((site) => [placeText(site), `"${site.label}"`]));
-	const listed = (places: readonly Site[]): string =>
+	const bindings = bindingsOf(sites);
+	const given = Map.groupBy(answers, placeText);
+	const named = (places: readonly Site[]): string =>
 		places.length === 0
 			? 'none'
 			: NAMES.format(places.map((place) => labels.get(placeText(place)) ?? placeText(place)));
-	const wanted = (what: string, places: readonly Site[]): string =>
-		places.length === 0 ? `no ${what}s` : `the ${what}${places.length === 1 ? '' : 's'} ${listed(places)}`;
-	const given = (answer: SiteAnswer): string =>
-		'unresolved' in answer ? `no binding (${answer.unresolved})` : listed(answer.declarations);
-	const bindings = bindingsOf(sites);
-	const answers = Map.groupBy(answered, placeText);
-	const unresolved: Partial<Record<UnresolvedReason, number>> = {};
-	const disagreements: string[] = [];
-	const partial: string[] = [];
-	const unanswered: string[] = [];
-	let agreements = 0;
+	return {
+		named,
+		wanted: (what: string, places: readonly Site[]): string =>
+			places.length === 0 ? `no ${what}s` : `the ${what}${places.length === 1 ? '' : 's'} ${named(places)}`,
+		bindingAt: (site: Exclude<LabeledSite, { readonly unresolved: UnresolvedReason }>): Binding =>
+			bindings.get('declares' in site ? site.declares : site.uses)!,
+		bySite: sites.map((site) => ({ site, at: `${name} "${site.label}"`, found: given.get(placeText(site)) ?? [] })),
+		misplaced: [...given.keys()]
+			.filter((place) => !labels.has(place))
+			.map((place) => `${name} ${place}: answered, but the case labels no name there`)
+	};
+}
 
-	for (const site of sites) {
-		const at = `${name} "${site.label}"`;
-		const disagree = (why: string): void => void disagreements.push(`${at}: ${why}`);
-		const found = answers.get(placeText(site)) ?? [];
-		const answer = found[0]?.answer;
-		if (found.length !== 1) disagree(found.length === 0 ? 'never answered' : `answered ${found.length} times`);
+export function compareResolver(project: ProjectCase, answers: readonly ResolvedSite[]): readonly string[] {
+	const { named, wanted, bindingAt, bySite, misplaced } = comparing(project, answers);
+	const wrongAt = (site: LabeledSite, [answer, ...more]: readonly ResolvedSite[]): string | undefined => {
+		if (answer === undefined) return 'never answered';
+		if (more.length > 0) return `answered ${more.length + 1} times`;
+		const got = answer.unresolved === undefined ? named(answer.declarations) : `no binding (${answer.unresolved})`;
+		if ('unresolved' in site)
+			return answer.unresolved === site.unresolved ? undefined : `expected no binding (${site.unresolved}), got ${got}`;
+		const { declarations, uses } = bindingAt(site);
+		if (answer.unresolved !== undefined || !samePlaces(answer.declarations, declarations))
+			return `expected ${wanted('declaration', declarations)}, got ${got}`;
+		return samePlaces(answer.uses, uses) ? undefined : `expected ${wanted('use', uses)}, got ${named(answer.uses)}`;
+	};
+	const wrong = bySite.flatMap(({ site, at, found }) => {
+		const why = wrongAt(site, found);
+		return why === undefined ? [] : [`${at}: ${why}`];
+	});
+	return [...wrong, ...misplaced];
+}
+
+export function compareServer(project: ProjectCase, answers: readonly ServedSite[]): ServerComparison {
+	const { named, wanted, bindingAt, bySite, misplaced } = comparing(project, answers);
+	const unresolved: Partial<Record<UnresolvedReason, number>> = {};
+	const unanswered: string[] = [];
+	const partial: string[] = [];
+	const disagreements: string[] = [];
+	let agreements = 0;
+	let excluded = 0;
+	for (const { site, at, found } of bySite) {
+		const definitions = found[0]?.definitions;
+		if (definitions === undefined) excluded++;
+		else if (found.length > 1) disagreements.push(`${at}: answered ${found.length} times`);
 		else if ('unresolved' in site) {
-			const agrees = answer === undefined || ('unresolved' in answer && answer.unresolved === site.unresolved);
-			if (agrees) unresolved[site.unresolved] = (unresolved[site.unresolved] ?? 0) + 1;
-			else disagree(`expected no binding (${site.unresolved}), got ${given(answer)}`);
-		} else if (answer === undefined) unanswered.push(at);
-		else {
-			const { declarations, uses } = bindings.get('declares' in site ? site.declares : site.uses)!;
-			if ('unresolved' in answer || !samePlaces(answer.declarations, declarations)) {
-				if (namesSomeOf(declarations, answer))
-					partial.push(`${at}: got ${given(answer)}, of ${declarations.length} declarations`);
-				else disagree(`expected ${wanted('declaration', declarations)}, got ${given(answer)}`);
-			} else if (answer.uses !== undefined && !samePlaces(answer.uses, uses))
-				disagree(`expected ${wanted('use', uses)}, got ${listed(answer.uses)}`);
-			else agreements++;
+			const reason = site.unresolved;
+			if (definitions.length === 0) unresolved[reason] = (unresolved[reason] ?? 0) + 1;
+			else if (reason === 'external' && definitions.every(({ root }) => !project.sources.has(root))) agreements++;
+			else disagreements.push(`${at}: expected no binding (${reason}), got ${named(definitions)}`);
+		} else {
+			const { declarations } = bindingAt(site);
+			if (definitions.length === 0) unanswered.push(at);
+			else if (samePlaces(definitions, declarations)) agreements++;
+			else if (isPartOf(definitions, declarations))
+				partial.push(`${at}: got ${named(definitions)}, of ${declarations.length} declarations`);
+			else disagreements.push(`${at}: expected ${wanted('declaration', declarations)}, got ${named(definitions)}`);
 		}
 	}
-	for (const place of answers.keys())
-		if (!labels.has(place)) disagreements.push(`${name} ${place}: answered, but the case labels no name there`);
-	return { agreements, unresolved, disagreements, partial, unanswered };
+	return { agreements, unresolved, excluded, unanswered, partial, disagreements: [...disagreements, ...misplaced] };
 }
 
 const UNITS: Readonly<Record<PositionEncoding, (character: string) => number>> = {
@@ -227,6 +264,7 @@ export function serverSpans(source: string, encoding: PositionEncoding): (range:
 	const indexOf = ({ line, character }: ServerPosition): number => {
 		const range = lines[line];
 		if (range === undefined) throw new Error(`line ${line} is past the last line, ${lines.length - 1}`);
+		if (character < 0) throw new Error(`character ${character} of line ${line} is before the line`);
 		let index = range.start;
 		let left = character;
 		for (const held of source.slice(range.start, range.end)) {
@@ -237,5 +275,9 @@ export function serverSpans(source: string, encoding: PositionEncoding): (range:
 		}
 		return index;
 	};
-	return ({ start, end }) => spans.toSpan({ start: indexOf(start), end: indexOf(end) });
+	return (range) => {
+		const { start, end } = spans.toSpan({ start: indexOf(range.start), end: indexOf(range.end) });
+		if (end < start) throw new Error(`the range ends at byte ${end}, before its start at ${start}`);
+		return { start, end };
+	};
 }
