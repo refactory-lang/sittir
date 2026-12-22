@@ -1,6 +1,6 @@
 # Portable transforms: the foundation and the everyday codemods
 
-**Status.** The original transform decisions were approved on 2026-12-10 (` Calls). This revision follows the 2026-12-22 [project design](2026-12-22-project-context-design.md) and its [resolver](2026-12-10-portable-resolver-design.md). It supersedes standalone tree resolution, choosing imports while rewriting a file and the requirement to reparse unplaced symbolic constructions between passes. Exact source edits, checked output and all-or-none saving still apply. The API examples use provisional names.
+**Status.** The original transform decisions were approved on 2026-12-10 (see [Calls](#calls)). This revision follows the 2026-12-22 [project design](2026-12-22-project-context-design.md) and its [resolver](2026-12-10-portable-resolver-design.md). It supersedes standalone tree resolution, choosing imports while rewriting a file and the requirement to reparse unplaced symbolic constructions between passes. Exact source edits, checked output and all-or-none saving still apply. The API examples use provisional names.
 
 A transform runs in a project, including for one in-memory root. It changes logical declarations and references. Printing decides how to express them in the chosen outputs. A rename can therefore be staged before the caller chooses any output paths.
 
@@ -133,13 +133,13 @@ flowchart TD
 
 ### A transform
 
-The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic use exposes its target and requested form. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
+The runner matches portable paths and slots on project contributions. An ordinary tree supplies its projection. An unprinted construction supplies the logical paths and slots already selected by the project builders. A symbolic use exposes its target and the role and form of its occurrence. It has no fabricated identifier, import clause or source interval. A rewrite that depends on unchosen syntax must report that dependency.
 
 - **A transform is a path to match and a rewrite.** The rewrite receives a match's portable structure and uses the project's questions at that occurrence. Return a structure, the same one for no change, or nothing to skip it.
 - **A match retains its place for the pass.** The runner associates each projected object with the root and route of its occurrence in a temporary weak map. This adds no work to ordinary projection. For a parsed primitive, a runner lookup by holder and slot supplies its original node, including its spelling. Moving the primitive value alone can turn `0x1F` into `31`. For project constructions the runner preserves symbolic references through the rewrite. A request for an output-specific spelling has to wait for printing.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
-  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic uses by target, form and options.
+  - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic targets by project and binding or provisional key. Compare form and receiver on the enclosing construction.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
   - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range (` Calls).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
@@ -159,7 +159,7 @@ Every selection is interpreted in a project. Register roots with `project.add(ro
 
 `project.find(name, { in: scope, namespace })` gives candidates. A transform must establish a unique target before acting. A binding may have several declaration sites. Check each new name at its declaration and wherever it will be visible. Refuse capture in either direction and report both sites. Propagate the project's reason when it cannot settle a required use.
 
-Use `project.reference(target, { as, local, on })`, `project.call` or `project.construct` for a use the transform introduces. The target is a binding or an unambiguous declaration. A [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) occupies the reference-bearing slot in the project construction. Preserve the target kind, selected binding, namespace and requested form through staging. The composed vocabulary slot type supplies the admissible target kinds and namespaces. Preserve the distinction between a direct function reference and a reference to a parameter used as a callee. Extract can stage a call to a new function while both are still unplaced. Only surviving uses require spelling. An unrelated identifier or property of the same name cannot trigger an import.
+Put `target.$reference` in the appropriate project construction slot for a use the transform introduces. Select a declaration site or binding that identifies one target. `project.call` and `project.construct` use that same field. A [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) preserves target identity through staging. Recompute namespace and access at each new placement from its holding slot and active form. Refuse a move that would violate the original use’s meaning. Preserve an explicit receiver as part of its member access. Distinguish a direct function reference from a reference to a parameter used as a callee. Extract can stage a call to a new function while both are still unplaced. Only surviving uses require spelling. An unrelated identifier or property of the same name cannot trigger an import.
 
 ### Writing back
 
@@ -290,7 +290,7 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
   - read the receiver.
 
   It also refuses where the language needs a type that no declaration writes (call 12).
-- Retain compatible source bytes for the moved items. Stage the replacement with `project.call` on the new declaration and declare any returned name with its original path. Check free uses in the new scope. Keep any required reference to an outside binding symbolic until printing.
+- Retain compatible source bytes for the moved items. Stage the replacement with the new declaration’s `$reference` as callee, or use `project.call` on the declaration. Declare any returned name with its original path. Check free uses in the new scope. Keep any required reference to an outside binding symbolic until printing.
 
 **Python.** Extract the loop and its total into `sum_prices`:
 
@@ -365,7 +365,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 ## Verification
 
 - **Fixtures.** Include before-and-after pairs per codemod and language, and a refusal for each reason. In `let x = 1; let x = x + 1; consume(x);`, renaming only the second Rust binding must leave both the first declaration and the second initializer's read untouched.
-- **Deferred placement.** Stage a call on an unplaced declaration, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required in each layout. A discarded use must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first layout again gives identical bytes.
+- **Deferred placement.** Stage a call using `load.$reference` before placement, rename the declaration in a second pass and print a legal TypeScript program both together and split. Verify the same logical targets with the imports and exports required in each layout. A discarded use must produce no import. Reject a split that hides a target or captures an existing reference. Verify that printing the first layout again gives identical bytes.
 - **Ownership.** Edit only the second of two identical nested occurrences. Then move, copy or discard it in the outer rewrite. Check both storages. Fail a later output and verify unchanged caller views, registrations and disk contents.
 - **Bytes.** An ordinary corpus rename touches identifier bytes only. Check explicit alias expansions separately. Exercise a lexical join that widens a render, non-ASCII text, CRLF, a dropped list comment, missing parentheses and a chained edit within inserted text. Verify editor replay after releasing temporary owners.
 - **Oracle.** Compare the language server's reference sets before and after a sampled rename, accounting for changed coordinates. Run in the corpus workflow with a floor per grammar that only rises. Measure the run time first.

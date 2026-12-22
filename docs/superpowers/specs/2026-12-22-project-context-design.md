@@ -14,7 +14,7 @@ using project = engine.openProject()
 const model = project.build.classDeclaration({ name: 'Model' })
 const service = project.build.classDeclaration({
   name: 'Service',
-  extends: project.reference(model)
+  extends: model.$reference
 })
 
 const [modelSite, serviceSite] = project.add([model, service])
@@ -26,6 +26,8 @@ const one = project.print(together)
 const two = project.print(apart)
 const again = project.print(together)
 ```
+
+Reading `model.$reference` identifies the target before either class has been admitted. `extends` supplies the value use. The same field can supply a type annotation elsewhere.
 
 These are proposed builder calls. The grammar supplies the actual class and heritage slots. The two classes enter the same logical scope in declaration order. `add` selects the program’s roots. No caller lists the names those roots declare. Between `add` and the first print the project can already answer which declaration the base class use denotes.
 
@@ -122,43 +124,54 @@ A lookup result is specific to its project and the inputs to that answer. On cha
 
 `project.build` follows the selected builder namespace, with the same slots, coercions, options and validation where the required facts are available. It also accepts compatible project values at those slots. `engine.build` continues to produce concrete syntax. An engine builder, renderer or ordinary editor rejects an unmaterialized project value. No normal engine call silently prints a project.
 
-A symbolic use carries the intended declaration or binding, namespace and requested form. It can also carry an explicit local alias or receiver. It has no provisional identifier text, physical path or import statement. A printed occurrence is ordinary syntax. No symbolic value crosses into the concrete render or release walk.
+A project-bound node that identifies a single declaration binding exposes a read-only `$reference` field. Its value is a reusable [`RefTo<Kind>`](#typed-references). Reading it alone creates no use, registration, import or obligation to print. Placing it in a construction supplies the context for a use. Admitting the construction gives that use an occurrence.
 
-| Request | Meaning | Examples after materialization |
+| Where the caller gets the field | What it identifies |
+| --- | --- |
+| `model.$reference` on a declaration construction | The provisional declaration, including before `add` |
+| `modelSite.$reference` on a project-bound declaration occurrence | The binding at that particular placement, whether parsed or built |
+| `binding.$reference` on a selected project binding | The selected binding, including a registered external name, promise or overload group |
+
+A declaration of several names, such as `const a = 1, b = 2`, requires selecting the declarator or name site first. For a scalar site use the binding returned by successful resolution. A declaration placed twice can yield distinct bindings. In that case use the particular occurrence. Refuse an ambiguous provisional target, including a reference obtained before the second placement. Neither an array of search results nor a node with no binding supplies a target.
+
+Expose the field directly where the vocabulary guarantees a single target. Otherwise require narrowing or binding selection first. For an existing use, `project.resolve(occurrence)` gives the binding or a reason resolution failed. An unresolved spelling supplies no reference. Plain engine nodes and callback drafts have no `$reference` field.
+
+| Construction | Meaning | Examples after materialization |
 | --- | --- | --- |
-| `project.reference(target)` | A value use by default | `Model`, `T.Model` |
-| `project.reference(target, { as: 'type' })` | A type use | `Item`, `types.Item` |
-| `project.reference(field, { on: receiver })` | A member of a supplied object | `object.a` |
-| `project.call(fn, args)` | A call to the selected binding | `bar(1)` |
-| `project.construct(cls, args)` | The language’s instance form | TypeScript `new Foo(1)`, Python `Foo(1)`, Rust `Foo { a: 1 }` |
+| `model.$reference` in a type annotation | Type use | `Model`, `types.Model` |
+| `model.$reference` in a class base | Value use in TypeScript | `Model`, `T.Model` |
+| `field.$reference` in the member slot of an access with a receiver | Member of that object | `object.a` |
+| `project.call(fn, args)` | Call using `fn.$reference` | `bar(1)` |
+| `project.construct(cls, args)` | Instance form using `cls.$reference` | TypeScript `new Foo(1)`, Python `Foo(1)`, Rust `Foo { a: 1 }` |
 
-Each call takes a single project binding or a declaring construction or occurrence that identifies one. Reject an array of search results. A member needs an explicit receiver. The project cannot infer a receiver’s type or prove which implementation runs. Check the receiver’s own references. Where a guarantee would require type inference, report that limitation.
+The call and construction helpers take a single binding or a project declaration identifying one. They use the same slot admission as a direct builder. An instance member needs a receiver in the enclosing construction. Check the receiver’s own references. The project cannot infer its type or prove which implementation runs. Report that limitation when a guarantee depends on it.
 
 Read the instance form from the declaration path. Examples are `expression.call.construct`, `expression.call` and `expression.collection.struct`. Refuse an unsupported form. Check known positional counts with defaults, variadics and overloads. Accept a count admitted by any signature. Check required and unknown named fields for struct forms. A registration without signatures gives no arity guarantee. Check what is known at construction, what depends on placement at admission, and what depends on output only at printing.
 
 ### Typed references
 
-A project-bound identifier has type `RefTo<Kind>`. The type argument describes its target declaration. A reference to the same function keeps that type whether printing eventually produces `load`, `read` or `io.load`. Its binding distinguishes two different functions of the same kind and spelling.
+The symbolic identifier exposed by `$reference` has type `RefTo<Kind>`. The type argument describes its target declaration. A reference to the same function keeps that type whether printing eventually produces `load`, `read` or `io.load`. Its binding distinguishes two different functions of the same kind and spelling.
 
 Given a function declaration construction `load`, a portable project can use the reference in an ordinary call slot.
 
 ```ts
-const callee = project.reference(load)
-const direct = project.build.expression.call({ callee, arguments: [] })
+const direct = project.build.expression.call({ callee: load.$reference, arguments: [] })
 const shorthand = project.call(load, [])
 ```
 
-Infer the specific target from `load`. In a generic grammar `G`, the result can be passed wherever `RefTo<V.Declaration.Function.Any<G>>` is accepted. Reading back the callee of that construction should preserve the supplied reference type. Both calls use the same slot checks and report the same count diagnostic if the function requires an argument.
+Infer the specific target from `load`. In a generic grammar `G`, `load.$reference` can be passed wherever `RefTo<V.Declaration.Function.Any<G>>` is accepted. Reading back the callee of that construction should preserve the supplied reference type. Both calls use the same slot checks and report the same count diagnostic if the function requires an argument.
 
 **The [vocabulary slot type](2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots) owns the alternatives.** A general call can have a function reference, a reference to a variable or parameter holding a value, or an expression such as the inner call in `getHandler()()`. A call through a parameter targets the parameter binding. It gives no proof about which function will run. Narrow on the actual form and target evidence. A macro call, for example, accepts a macro reference in its `callee` slot. It cannot take the value reference above.
 
-Generate project reads and builder inputs from the same composed slot. Apply this to each eligible element before optionality and list wrapping. Keep ordinary expression constructions and all existing syntax inputs. Concrete parses retain ordinary syntax, including unknown names. A project can resolve an occurrence to a binding without converting every parsed identifier to a symbolic value.
+The vocabulary declares `Slot<G, P, M, Syntax, Target>` with a bare declaration kind-set as `Target`. Only the project projection adds `RefTo<Target>` to the eligible syntax inputs and construction reads. Omit the arm for `never`. Apply this to each eligible element before optionality and list wrapping. Keep existing syntax inputs. Parsed reads still expose syntax.
 
-Keep the target kind and requested namespace together in `RefTo<Kind, Space = 'value'>`. The opaque type must distinguish both arguments structurally, for example through a required private brand. A type-only use of a class must fail in a value position even though the class itself occupies both namespaces. Registering a value by name permits a value use where that suffices. It provides no specific declaration kind or signature. Require narrowing before admitting it to a more specific position.
+**Namespace belongs to the occurrence.** Infer it from the holding slot and active form, following transparent wrappers. Validate it against the selected binding. The same `model.$reference` can supply both occurrences of `Model` in `const item: Model = new Model()`. An operand of TypeScript’s `typeof` type query also looks up a value, even though the query itself is erased. Import and export forms can restrict or carry several namespaces. Preserve the local alias’s restrictions when following it to its target. A type-only import cannot supply a runtime constructor. Report missing context if the use cannot be classified.
 
-**Passing and storage.** Declare the opaque runtime type in `@sittir/types`. Only the project can mint it. A project construction stores the reference directly as its slot value, including inside a list. Its target is a project-local key for the selected binding or provisional declaration, plus the use options. The target key can be shared by many uses. Record each occurrence separately when its enclosing construction is admitted. Keep receivers and arguments as construction inputs. No reference duplicates the declaration subtree or holds a borrowed view.
+**Passing and storage.** Declare the opaque `RefTo<Kind>` type in `@sittir/types`. Only the project supplies values of that type. Preserve the kind parameter in the type so unrelated targets cannot be interchanged. Registering a value by name alone establishes neither a specific declaration kind nor a signature. Require narrowing before admitting it to a more specific position.
 
-At admission check the project owner, lifetime, namespace, applicable target kind and slot role, including for untyped callers. Recheck the binding and each placement before printing. An inferred type cannot prove two values belong to the same live project. `project.resolve` relates a parsed identifier occurrence to its binding. Only a request such as `project.reference` creates a symbolic value. Materializing that value chooses an allowed concrete form and feeds it through normal slot admission. It never reuses the target declaration’s kind as the callee’s concrete syntax kind.
+Implement the read-only field on the project view. It can be lazy. Reading it repeatedly identifies the same target while it is valid. Compare project-local target keys, independent of JavaScript object identity. A construction stores the reference directly in its slot, including inside a list. Its key identifies the selected binding or provisional declaration. Each admitted placement gets its own use record. Receivers and arguments remain in the surrounding construction. Import alias preferences belong to the output. A reference contains no spelling, namespace choice, receiver, path, borrowed view or copy of its declaration.
+
+At admission check the project owner, lifetime, applicable target kind, slot role and permitted namespaces, including for untyped callers. Recheck the binding and each placement before printing. Materialize into an allowed concrete form through ordinary slot admission. No symbolic value reaches the concrete renderer or release walk.
 
 ### Ownership
 
@@ -170,7 +183,7 @@ Keep an abandoned construction collectible. Retain what an admitted root needs. 
 
 ## Printing
 
-`project.print(layout)` returns an ordered, read-only map from output path to text. The layout maps paths to ordered lists of admitted top-level contributions. Output paths refer to the project directory when one is present. They can be entirely virtual. A previously admitted input has its origin as the default destination when available. Generated roots and anonymous inputs need an explicit destination if no default exists. No output path is required by the resolver.
+`project.print(layout)` returns an ordered, read-only map from output path to text. The layout maps paths to ordered lists of admitted top-level contributions. For an explicit import alias, a destination may instead supply `{ roots, aliases }`, with the same ordered roots and a list of `{ target: model.$reference, local: 'Base' }` entries. Output paths refer to the project directory when one is present. They can be entirely virtual. A previously admitted input has its origin as the default destination when available. Generated roots and anonymous inputs need an explicit destination if no default exists. No output path is required by the resolver.
 
 1. **Collect the whole layout.** Normalize output paths. Reject duplicate destinations, foreign roots, missing contributions and accidental duplicate placement of a top-level declaration. Validate required language boundaries and ordering. Fix the destination of every participating declaration before processing any use, including mutually referring roots. Preserve source-backed inputs by default. A contribution admitted for analysis inside a nested scope requires a specific enclosing syntax slot and position to print. Without that placement, refuse it. Never hoist it to the top level by default.
 2. **Read the intended uses.** Visit surviving occurrences in their logical contexts. Validate each symbolic target and record the bindings of concrete uses that must be preserved. Collect all existing imports and exports, including aliases and type-only forms, before choosing any new ones. A discarded request needs nothing. A property named `A` cannot turn a discarded request for `A` into an import.
@@ -181,7 +194,7 @@ Keep an abandoned construction collectible. Retain what an admitted root needs. 
 
 ### Choosing the spelling
 
-The logical binding is fixed before these rules run. For each destination, try the applicable forms in order, subject to an explicit `local` request and the use’s namespace.
+The logical binding is fixed before these rules run. An optional `local` constraint on the output layout requests an import alias for a particular destination and binding. Two destinations may choose different aliases for one target. Apply the constraint only to surviving uses. For each destination, try the applicable forms in order, subject to that request and each use’s namespace.
 
 1. Use the visible local name, or a legal qualification through its enclosing namespace, module or package. A function-local declaration cannot be reached from outside that function merely because it is unique.
 2. Reuse a compatible named import and its actual local alias.
@@ -192,7 +205,7 @@ The adapter answers both how a destination can reach a target and what a printed
 
 A generated top-level declaration whose visibility was left to the project may receive the least visibility required for the selected arrangement. Keep an explicit visibility choice, authored exports and existing public names. Refuse a layout requiring promotion of a private, inaccessible or unknown declaration. A parsed declaration without an export remains subject to its original visibility. A language that cannot express a split without changing the program’s permitted scope relationships must reject it.
 
-Combine compatible names in first-use order. A TypeScript value use requires a value-capable import. Add `import type` only when every use of the proposed import is type-only. Never use a type-only alias in a runtime expression. Keep existing imports in place and extend a compatible import when possible. Otherwise insert after the last import, or after the opening license, directives, docstring, inner attributes and module comments when there is no import. Preserve each first statement’s own leading comments. Leave unrelated imports alone.
+Combine compatible names in first-use order. A TypeScript runtime use requires a value-capable import. Track runtime requirements separately from lookup namespace. Add `import type` only when every use of the proposed import permits it. Never use a type-only alias in a runtime expression. Keep existing imports in place and extend a compatible import when possible. Otherwise insert after the last import, or after the opening license, directives, docstring, inner attributes and module comments when there is no import. Preserve each first statement’s own leading comments. Leave unrelated imports alone.
 
 ## Edits, staged changes and saving
 
@@ -223,4 +236,4 @@ The first supported languages are TypeScript, Python and Rust as their vocabular
 
 This revision retires the original file-scoped `ProjectFile` callback, `file.written`, `file.reference`, `file.call` and `file.construct`. It supersedes the earlier choice to determine spelling on request, registration only after parsing a finished output, and the interim check that rejected every homonym at any depth. The resolver’s former file and project tiers now describe increasing coverage inside a single project. No standalone resolution or semantic file is introduced.
 
-The earlier decisions on one engine language per project, registration from both sources and builders, git ignores, explicit aliases, preservation of existing imports, argument checks, bindings availability and rollback remain. The project’s reference operations stay separate from the grammar’s builder names. The exact API rows, supported grammar forms, default path conventions and diagnostic shape still require review before implementation.
+The earlier decisions on one engine language per project, registration from both sources and builders, git ignores, explicit aliases, preservation of existing imports, argument checks, bindings availability and rollback remain. The read-only `$reference` field replaces the project method for requesting a reference. The fifth vocabulary slot parameter now names bare target kinds. The project projection wraps them and derives namespace per occurrence. The exact API rows, supported grammar forms, default path conventions and diagnostic shape still require review before implementation.

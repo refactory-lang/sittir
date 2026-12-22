@@ -44,7 +44,7 @@ A **scope** holds bindings. Its parent and any permitted module relationships de
 
 A **declaration site** is the occurrence that introduces a name. A **binding** is what that name denotes. It belongs to a scope and can occupy one or more namespaces. Several declaration sites may contribute to one binding. The same spelling in the same scope can also introduce distinct bindings. Each has its own visibility rule.
 
-A **reference** is a use, distinct from the vocabulary's `references` feature for forms such as `&x`. Classify it through the slot that holds it. A concrete use has a spelling to look up at an occurrence. A symbolic use has a target supplied by the project and may have no spelling yet.
+A **reference** is a use, distinct from the vocabulary's `references` feature for forms such as `&x`. Classify it through the slot that holds it. A concrete use has a spelling to look up at an occurrence. A symbolic use has a target supplied by the project and may have no spelling yet. The read-only `$reference` field identifies that target. Reading it creates no occurrence. Only a placement can contribute to `project.references(binding)`.
 
 A detached syntax node has no project meaning. The project identifies an occurrence by its registered tree and route to the site, including the slot and list position where needed. A copied subtree contributes a separate occurrence at each placement. A route can describe a name in a scalar slot as well as one held by a node. Never recover identity from the text, an arena address, an output path or the JavaScript object a builder returned.
 
@@ -52,7 +52,7 @@ A detached syntax node has no project meaning. The project identifies an occurre
 
 `project.parse(source, origin?)` contributes a parsed root. An optional source origin helps the adapter interpret the input. `project.add(rootOrRoots, { in: scope })` contributes roots in a selected logical scope, defaulting to the project root. Neither operation requires an output destination.
 
-A project construction can be the provisional target of a symbolic reference before the declaration is added. Once the project knows the declaration and use sites, it checks the target, namespace and access. An unplaced construction creates no visible binding. A target that has yet to be admitted remains pending. Refuse to print a surviving use whose target still cannot be identified unambiguously. The project owns these links outside the concrete syntax and outside any callback's draft lifetime.
+A declaration construction’s `$reference` can identify a provisional target before the declaration is added. A selected declaration occurrence or binding exposes the same field. For multiple names or distinct placements, select the particular site first. Once the project knows the declaration and use sites, it checks the target, namespace and access. An unplaced construction creates no visible binding. A target that has yet to be admitted remains pending. Refuse to print a surviving use whose target still cannot be identified unambiguously. The project owns these links outside the concrete syntax and outside any callback's draft lifetime.
 
 ### Example
 
@@ -96,7 +96,7 @@ The destination and visibility rules can differ even where the syntax has the sa
 
 ### Compiled into each grammar
 
-The bindings compiler follows each path to the admitted kinds, forms and slots. Codegen emits the role and required slot routes for the grammar's crate. Read the reference type of the composed slot before projecting it to concrete syntax. It determines the target kinds and namespaces for project reads and builds. A call through a parameter resolves to that parameter. Do not skip it in search of a function declaration. A kind ID alone may leave a choice between forms. Use the same generated discriminator and slot model as the portable reader. Report route gaps under the vocabulary's inventory rules. Reject malformed routes and contradictory stamps at generation. Use the role of the enclosing slot through transparent wrappers. Record a name for which no role applies as unclassified.
+The bindings compiler follows each path to the admitted kinds, forms and slots. Codegen emits the role and required slot routes for the grammar's crate. Read the composed slot’s target declaration kind-set separately from its syntax. The project projection wraps admitted targets in `RefTo<Kind>`. Infer the namespace at each occurrence from its holding slot and active form. Check the binding and any alias restrictions in that namespace. A single class target may have type and value uses. An import or export can carry multiple namespaces. A call through a parameter resolves to that parameter. Do not skip it in search of a function declaration. A kind ID alone may leave a choice between forms. Use the same generated discriminator and slot model as the portable reader. Report route gaps under the vocabulary's inventory rules. Reject malformed routes and contradictory stamps at generation. Use the role of the enclosing slot through transparent wrappers. Record a name for which no role applies as unclassified.
 
 ## Where it runs
 
@@ -120,7 +120,7 @@ All names below are illustrative. The [project design](2026-12-22-project-contex
 | `project.references(binding)` | Uses of the selected binding in tree order within each contribution. Retain enough information to follow an import to its target separately for a project-wide rename. |
 | `project.lookup(name, { at, namespace })` | The answer if this name were written at this point. Use it for capture checks, including reverse capture. |
 | `project.freeNames(subtree)` | Uses inside the selected occurrence that bind outside it. Surface unresolved uses separately so a transform cannot silently move them. |
-| `project.reference(bindingOrDeclaration, { as, local, on })` | A symbolic [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) targeting a single binding or an unambiguous declaration. Options specify the use form, an explicit local name or a receiver. The project can construct this before any physical placement. |
+| `declaration.$reference`, `binding.$reference` | A reusable [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) for one target. A declaration construction can supply it before admission. Read it from a selected project binding for registered names or after resolving an existing use. |
 
 Distinguish external names, dynamic lookups, members requiring type information, undeclared names, unclassified roles, ambiguous candidates and missing project context. Keep occurrence information for diagnostics. A name reached through an external import has a local binding and an external target. Never guess the target from a spelling, select the first search result by default or ask a language server during resolution.
 
@@ -139,7 +139,7 @@ The language adapter supplies the logical relationships that depend on the modul
 
 ### When printing
 
-A symbolic reference identifies its target before any output is chosen. Check the requested use against logical scope, namespace and visibility as soon as the project has its context. An unplaced expression may still need the scope of its eventual use. A physical arrangement cannot grant access that the program forbids.
+A symbolic reference identifies its target before any output is chosen. Check each occurrence against logical scope, namespace and visibility as soon as the project has its context. An unplaced expression may still need the scope of its eventual use. A physical arrangement cannot grant access that the program forbids.
 
 The layout in `project.print(layout)` maps destinations to registered top-level contributions. The adapter answers the reverse question of how a proposed destination can reach a target. The project materializes qualified names and any required imports and exports for surviving occurrences. It checks the whole proposed output together using the same resolver. Map each materialized use through any generated alias to its intended declaration. Check that existing uses keep their meaning. Refuse a layout that would introduce capture, lose visibility or require an unsupported module relationship. Printing leaves the logical program available for a different layout.
 
