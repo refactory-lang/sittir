@@ -154,7 +154,7 @@ async function emitted(grammar: { rules: readonly string[]; options: string }): 
 	return { factories: pkg.factories, loose: printTypesInput(pkg.from), pkg };
 }
 
-const flatSpecifiers = (text: string): string => text.replace(/from '(?:\.\.?\/)+([^']+)\.js'/g, "from './$1.ts'");
+const flatSpecifiers = (text: string): string => text.replace(/from ['"](?:\.\.?\/)+([^'"]+)\.js['"]/g, "from './$1.ts'");
 
 async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDiagnostic[]> {
 	return probeDiagnostics(

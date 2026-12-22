@@ -1,11 +1,12 @@
+import { referencedNames, usedImports } from './type-references.ts';
 import { printItem, type DeclaredItem } from './type-items.ts';
-import type { ConstantItem, TypesEmitInput, TypesItem } from './inputs/types.ts';
+import type { ConstantItem, ModuleImport, TextBlockItem, TypesEmitInput } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
 import { arrayType, functionType, genericType, parenthesizedType, predefinedType, indexedObjectType, propertyName, readonlyType, typeIdentifier, typeofType, unionType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -30,7 +31,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -117,8 +118,6 @@ function buildKindInterner(supertypeByKey: Map<string, string>, tables: Interned
 	return Object.assign(kindsOf, { site });
 }
 
-const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
-
 function ownOptionReads(owner: string, keys: readonly string[], config: string, options: string, indent = '  ', guard = `_isConfigBag(${config})`): string[] {
 	if (keys.length === 0) return [];
 	const key = (name: string): string => asciiJson(name);
@@ -144,19 +143,6 @@ function emptyOptionalListTest(value: string): string {
 	return `Array.isArray(${value}) && ${value}.length === 0`;
 }
 
-function emitNamespaceImports(lines: string[]): void {
-	lines.push(RAW_IMPORT);
-	lines.push(`import type * as T from '../types-internal.js';`);
-	lines.push(`import { TSKindId } from '../kinds.js';`);
-	lines.push(`import { KIND_NAMES } from '../types.js';`);
-	lines.push(DELIMITER_IMPORT);
-	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, memberStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
-	lines.push('');
-	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
-	lines.push('');
-}
-
 const ARGS_HELPER = [
 	"/** A function's parameters, including the readonly-rest signatures",
 	' *  `Parameters` cannot reflect. */',
@@ -169,6 +155,39 @@ const ARGS_HELPER = [
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
 const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+
+const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;';
+
+function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
+	const [first, ...rest] = names;
+	return { kind: 'import', source, typeOnly, specifiers: [{ name: first }, ...rest.map((name) => ({ name }))] };
+}
+
+const IMPORT_CANDIDATES: readonly ModuleImport[] = [
+	{ kind: 'namespaceImport', source: './raw.js', name: 'RawBuilders', typeOnly: false },
+	importsOf('../consts.js', false, ['TOKEN_INTERIORS']),
+	importsOf('@sittir/common/utils', false, ['lexedConfig', 'interiorPattern', 'numberText', 'spelledForm', 'spelledInterior', 'refuseSiblingLead']),
+	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
+	importsOf('../kinds.js', false, ['TSKindId']),
+	importsOf('../types.js', false, ['KIND_NAMES']),
+	importsOf('@sittir/common/utils', false, ['Delimiter']),
+	importsOf('@sittir/types', true, [TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL]),
+	importsOf('@sittir/common/utils', false, [
+		'coerceKindEnumStorage',
+		'coerceMixedEnumStorage',
+		'configFieldOr',
+		'currentHandle',
+		'describeValue',
+		'isNodeOfKind',
+		'isNodeValue',
+		'isWrapperConfig',
+		'listStorage',
+		'memberStorage',
+		'numberRefusal',
+		'restItems',
+		'withOptions'
+	])
+];
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -313,8 +332,8 @@ class TableMarks {
 		return `\u0000${this.#groups.push(group) - 1}`;
 	}
 
-	items(lines: readonly string[]): TypesItem[] {
-		const items: TypesItem[] = [];
+	items(lines: readonly string[]): (DeclaredItem | TextBlockItem)[] {
+		const items: (DeclaredItem | TextBlockItem)[] = [];
 		let text: string[] = [];
 		const flush = () => {
 			if (text.some((line) => line !== '')) items.push({ kind: 'text', site: 'coercer text', text: text.join('\n') });
@@ -2007,8 +2026,7 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 		const kindTables: InternedKindTables = { index: new Map(), kinds: [], named: new Map(), sites: [], siteKeys: [] };
 		const internKinds = buildKindInterner(supertypeByKey, kindTables);
 
-		const lines: string[] = [GENERATED_HEADER, ''];
-		emitNamespaceImports(lines);
+		const lines: string[] = [RAW_BINDING, ''];
 		emitFromFieldInputType(lines);
 
 		this.#ctx = config;
@@ -2064,40 +2082,9 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 			tail.push('');
 		}
 		emitFromMapDeclaration(tail, this.#ctx.nodeMap, this.#kindEntries, tables);
-		const body = [...lines, ...tail, ...tables.printed()].filter((l) => !l.startsWith('import ')).join('\n');
-		const usesArgs = [...lines, ...tail].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
-		const pruned = lines.flatMap((l) => {
-			if (!usesArgs && l === ARGS_HELPER) return [];
-			if (l === RAW_IMPORT) {
-				const usesInterior = /\bTOKEN_INTERIORS\b/.test(body);
-				const usesInteriorPattern = /\binteriorPattern\(/.test(body);
-				const usesLexedConfig = /\blexedConfig\(/.test(body);
-				const usesNumberText = /\bnumberText\(/.test(body);
-				const usesSpelled = /\bspelledInterior\(/.test(body);
-				const usesSpelledForm = /\bspelledForm\(/.test(body);
-				const usesSiblingLead = /\brefuseSiblingLead\(/.test(body);
-				if (usesInterior || usesNumberText || usesSpelled || usesSpelledForm) {
-					const common = [
-						...(usesLexedConfig ? ['lexedConfig'] : []),
-						...(usesInteriorPattern ? ['interiorPattern'] : []),
-						...(usesNumberText ? ['numberText'] : []),
-						...(usesSpelledForm ? ['spelledForm'] : []),
-						...(usesSpelled ? ['spelledInterior'] : []),
-						...(usesSiblingLead ? ['refuseSiblingLead'] : [])
-					];
-					return [
-						l,
-						...(usesInterior ? [`import { TOKEN_INTERIORS } from '../consts.js';`] : []),
-						`import { ${common.join(', ')} } from '@sittir/common/utils';`
-					];
-				}
-			}
-			return [l];
-		});
+		const usesArgs = [...lines, ...tail, ...tables.printed()].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
 		const interned = tables.mark(internedKindTables(this.#kindTables));
-		const printed = tables.printed();
-		const kept = pruneUnusedImports([...pruned, interned, ...tail, ...printed], ['Delimiter', 'describeValue', 'listStorage', 'memberStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
-		const [, ...module] = kept.slice(0, kept.length - printed.length);
-		return { items: tables.items(module) };
+		const items = tables.items([...(usesArgs ? lines : lines.filter((l) => l !== ARGS_HELPER)), interned, ...tail]);
+		return { items: [...usedImports(IMPORT_CANDIDATES, referencedNames(items)), ...items] };
 	}
 }
