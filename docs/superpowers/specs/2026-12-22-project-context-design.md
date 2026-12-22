@@ -157,7 +157,7 @@ The project knows the file but not the place, since the node isn't placed yet. S
 | Reason | Example |
 | --- | --- |
 | the name is taken in the file | `wrap.ts` declares its own `FunctionItem`, and no `local` was given |
-| it isn't visible outside its file | a function that isn't exported; a rust item with no `pub` |
+| it isn't visible outside its file, or its file doesn't say | a function that isn't exported; a rust item with no `pub` |
 | its module has no path from here | a file outside the project's directory, with no path the adapter knows |
 | it is a member and no object was given | a method, with no `on` |
 
@@ -187,7 +187,7 @@ The project knows the file but not the place, since the node isn't placed yet. S
 
 A file is finished when its `create` or `update` callback returns. Then:
 1. the noted imports are placed;
-2. its scopes and declarations are read from its tree and replace what was registered for it;
+2. it is rendered and parsed again, and the parse must be the tree that was built; its scopes and declarations are read from that parse and replace what was registered for it, so names always come from a parse;
 3. for each name the file wrote for a reference, **every use of that name in the file must resolve to that declaration**. A nested declaration that hides it where it is used is refused, naming both places;
 4. the file is staged.
 
@@ -204,7 +204,7 @@ The resolver's questions are asked of the project, over all its files: a referen
 ### Saving
 
 - `staged()`, `diff()` and `files()` show the changed files. `discard()` drops them.
-- **`save()` checks every file before it writes any.** Each is reparsed and compared, as the transforms spec's check does, and every hand-registered name of a project file must be declared by now. A file whose text on disk is not what `add` or `update` read is refused.
+- **`save()` checks every file before it writes any.** Each was parsed again and compared when it was finished, as the transforms spec's check does. Now every hand-registered name of a project file must be declared. A file whose text on disk is not what `add` or `update` read is refused.
 - **Then it writes them all.** If a write fails, the files already written get their old text back. A crash in the middle can leave some written: there is no journal.
 - A project is the transaction the transforms spec describes. A transform run stages into it, and several can share one.
 
@@ -225,6 +225,8 @@ The resolver's questions are asked of the project, over all its files: a referen
 - **A real user.** One pinned emitter drops its hand-kept import list, and its generated output is byte for byte the same.
 
 ## Phases
+
+Phase 1's plan is `docs/superpowers/plans/2026-12-22-project-context.md`.
 
 1. **The project, by hand.** `project`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust, and go and java too if their bindings are finished by then (the user scheduled that work on 2026-12-22, right after the first of the vocabulary's two pull requests).
    - It needs the vocabulary's import rows, and the fact for what creates an instance.
