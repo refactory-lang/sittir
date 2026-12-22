@@ -26,6 +26,9 @@ export interface EmitInputs {
 	'src/utils.ts': UtilsEmitInput;
 	'src/types.ts': TypesEmitInput;
 	'src/types-internal.ts': TypesEmitInput;
+	'src/factories/overlays/routes.ts': TypesEmitInput;
+	'src/factories/overlays/groups.ts': TypesEmitInput;
+	'src/factories/overlays/ir.ts': TypesEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;

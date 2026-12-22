@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { referencedNames, usedImports } from '../type-references.ts';
-import { wordsOf } from '../type-expression.ts';
+import { genericType, typeIdentifier, wordsOf } from '../type-expression.ts';
 import type { ModuleImport } from '../inputs/types.ts';
 
 describe('the names a types module refers to', () => {
@@ -14,13 +14,26 @@ describe('the names a types module refers to', () => {
 		expect(names.has('NonEmptyArray')).toBe(true);
 	});
 
+	it('reads the first segment of a dotted generic name', () => {
+		const names = referencedNames([{ kind: 'typeAlias', name: 'R', exported: true, type: genericType('Overlay.Routes', typeIdentifier('Builders')) }]);
+		expect([...names].sort()).toEqual(['Builders', 'Overlay']);
+	});
+
+	it('keeps the import of a name the module exports', () => {
+		const candidates: ModuleImport[] = [
+			{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }, { name: 'Other' }] },
+			{ kind: 'exportTypes', names: ['Routes'] }
+		];
+		expect(usedImports(candidates, new Set())).toEqual([{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }] }, candidates[1]]);
+	});
+
 	it('keeps the imports whose names are used, and every re-export and export star', () => {
 		const candidates: ModuleImport[] = [
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: [{ name: 'Used' }, { name: 'Unused' }] },
 			{ kind: 'import', source: './other.js', typeOnly: true, specifiers: [{ name: 'Gone' }] },
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
-			{ kind: 'namespaceImport', source: './a.js', name: 'T' },
-			{ kind: 'namespaceImport', source: './b.js', name: 'F$' },
+			{ kind: 'namespaceImport', source: './a.js', name: 'T', typeOnly: true },
+			{ kind: 'namespaceImport', source: './b.js', name: 'F$', typeOnly: true },
 			{ kind: 'exportStar', source: './types.js' }
 		];
 		const kept = usedImports(candidates, new Set(['Used', 'T']));

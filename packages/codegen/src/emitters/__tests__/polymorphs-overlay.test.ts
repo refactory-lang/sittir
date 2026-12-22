@@ -197,9 +197,9 @@ describe('the builder namespace wiring', () => {
 		const { nodeMap } = polymorphNodeMap();
 		const { wiring, combinators } = emitBuilderNamespace(nodeMap);
 
-		expect(wiring).toContain("import * as F from '../raw.js';");
-		expect(wiring).toContain("import * as K from './routes.js';");
-		expect(combinators).toContain("import type * as Overlay from './groups.js';");
+		expect(wiring).toContain('import * as F from "../raw.js";');
+		expect(wiring).toContain('import * as K from "./routes.js";');
+		expect(combinators).toContain('import type * as Overlay from "./groups.js";');
 		expect(combinators).toContain("readonly doc: Overlay.Routes<Builders>[\"comment$doc\"];");
 		expect(wiring).toContain('export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {');
 

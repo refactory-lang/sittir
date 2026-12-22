@@ -37,7 +37,10 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/kinds.ts': emitKinds,
 	'src/utils.ts': emitUtils,
 	'src/types.ts': emitTypes,
-	'src/types-internal.ts': emitTypes
+	'src/types-internal.ts': emitTypes,
+	'src/factories/overlays/routes.ts': emitTypes,
+	'src/factories/overlays/groups.ts': emitTypes,
+	'src/factories/overlays/ir.ts': emitTypes
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

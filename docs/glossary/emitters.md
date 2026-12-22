@@ -254,6 +254,18 @@ A type-only export of everything a module exports.
 
 An item that brings names into a types module or passes them on: a named import, a namespace import or an export star. The module's imports open its item list, in the order the module lists them.
 
+### `packages/codegen/src/emitters/inputs/types.ts::ExportTypesItem`
+
+A type-only export of names the module declares: `export type { Routes }`.
+
+### `packages/codegen/src/emitters/inputs/types.ts::BuilderNamespaceDecl`
+
+One local of the builder namespace function: its name, its type and the value it is bound to.
+
+### `packages/codegen/src/emitters/inputs/types.ts::BuilderNamespaceItem`
+
+The function that builds a grammar's builder namespace over a builder module: it takes the module, reads entries from it through a keyed accessor, binds each local `BuilderNamespaceDecl` in order and returns the namespace value. The function's name, the interface it returns and the accessor are its own; the locals and the returned value come from the wiring.
+
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
 The value a builder module computes, as data: a name, a member of a value, a call, a string, a non-negative integer, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces use, so the module's imports follow from what it names. Task 14 extends it with the forms the factory modules need.
@@ -305,6 +317,22 @@ An object key as source: bare when an identifier, else quoted.
 ### `packages/codegen/src/emitters/value-expression.ts::printValueExpression`
 
 A value expression as one line of source, for the places that still compose a module as text.
+
+### `packages/codegen/src/emitters/value-expression.ts::verbatimValueTexts`
+
+The texts held by verbatim values inside a value expression, so a renderer can read each once.
+
+### `packages/codegen/src/emitters/value-expression.ts::referencedValueNames`
+
+The names a value expression refers to: a name, the first name of a member, the callee and arguments of a call, the members of an object and the words of a verbatim value.
+
+### `packages/codegen/src/emitters/pinned/value-expression.ts::VerbatimValues`
+
+What the pinned value renderer reads a verbatim value's text through.
+
+### `packages/codegen/src/emitters/pinned/value-expression.ts::valueNodeOf`
+
+A value expression as pinned builder nodes: a name, a member, a call, a string or a number, an object with spreads and the `as const` assertion, or a verbatim value read from its text.
 
 ### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
 
@@ -13939,9 +13967,17 @@ The path of the IR module for a builder surface.
 
 The generated builder namespace and builder modules of one grammar: the files they produce and the row each entry takes.
 
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::OverlayModulePath`
+
+The overlay modules written as emit inputs: the routes, the groups and the builder namespace. The loose and strict builder modules and the two `ir` entry files are still text.
+
 ### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::files`
 
-The generated files, by path.
+The files still written as text, by path: the loose and strict builder modules and the two `ir` entry files.
+
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::modules`
+
+The overlay modules as emit inputs, by path. Their imports are derived from what their declarations and combinator text name; the combinator bodies are one named text field.
 
 ### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::entryRows`
 
@@ -14154,6 +14190,10 @@ The names each seated declaration refers to, by builder surface: the seated loca
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::PolymorphsOverlay::chunks`
 
 The wiring chunks the overlay emits.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::SITTIR_TYPES`
+
+The `@sittir/types` names a wiring module may import, each imported only when the module's declarations or combinator text name it.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::declOf`
 

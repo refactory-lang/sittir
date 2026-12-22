@@ -21,6 +21,8 @@ import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
 import { emitModule } from './bindings/read.ts';
 import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
+import type { TypesEmitInput } from './emitters/inputs/types.ts';
+import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -297,6 +299,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/is.ts', 'is.ts', emitted.is),
 			moduleText('src/utils.ts', 'utils.ts', emitted.utils)
 		]);
+		const overlayModules = await Promise.all(
+			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
+		);
 
 		const result: GeneratedFiles = {
 			renderEngine,
@@ -310,7 +315,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesDispatch: emitted.factoriesDispatch,
-			builderNamespaceFiles: emitted.builderNamespaceFiles,
+			builderNamespaceFiles: { ...emitted.builderNamespaceFiles, ...Object.fromEntries(overlayModules) },
 			wrap: emitted.wrap,
 			utils,
 			reparseHosts,

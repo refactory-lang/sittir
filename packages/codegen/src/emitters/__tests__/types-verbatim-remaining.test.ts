@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
-import type { InterfaceItem, NamespaceMember, TypesItem } from '../inputs/types.ts';
+import type { InterfaceItem, NamespaceMember, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import { builderNamespaceFiles } from '../overlays/builder-namespace.ts';
+import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
+import { verbatimValueTexts } from '../value-expression.ts';
 import { emitTypesModules } from '../types.ts';
-import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType } from '../type-expression.ts';
+import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType, verbatimTypeTexts } from '../type-expression.ts';
 
 const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node/blank-arm'];
 
@@ -91,7 +94,7 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 	});
 }
 
-const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader']);
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes']);
 
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
@@ -161,3 +164,47 @@ describe('the verbatim type walker', () => {
 		expect(verbatimSites([interfaceOf([{ name: '__slotHints__', type: objectType([{ name: 'a', type: genericType('SlotHint', arrayType(verbatimType('X'))) }]) }])])).toEqual(['__slotHints__/SlotHint#0']);
 	});
 });
+
+const OVERLAY_TEXT_SITES = ['routes Routes/member', 'ir builderNamespace/value', 'routes combinators'];
+
+function overlayTextSites(modules: Readonly<Record<string, TypesEmitInput>>): string[] {
+	return Object.entries(modules).flatMap(([path, input]) => {
+		const module = path.replace('factories/overlays/', '').replace('.ts', '');
+		return [
+			...input.items.flatMap((item) => {
+				if (item.kind === 'interface') return item.members.some((member) => verbatimTypeTexts(member.type).length > 0) ? [`${module} ${item.name}/member`] : [];
+				if (item.kind === 'builderNamespace') return item.decls.some((decl) => verbatimValueTexts(decl.value).length > 0) ? [`${module} ${item.name}/value`] : [];
+				return [];
+			}),
+			...((input.combinators ?? []).length > 0 ? [`${module} combinators`] : [])
+		];
+	});
+}
+
+describe('the overlay module inputs', async () => {
+	const emittedOverlays = await Promise.all(
+		['rust', 'typescript'].map(async (grammar) => {
+			const { nodeMap } = await emitReadyModel(grammar);
+			return builderNamespaceFiles({ nodeMap, wires: collectPolymorphWires(nodeMap) }).modules;
+		})
+	);
+
+	it('carries text only in the sub-builder function types, the verbatim values of the locals and the combinator bodies', () => {
+		const all = new Set<string>();
+		for (const modules of emittedOverlays) {
+			const found = overlayTextSites(modules);
+			expect(found.filter((site) => !OVERLAY_TEXT_SITES.includes(site))).toEqual([]);
+			found.forEach((site) => all.add(site));
+		}
+		expect([...all].sort()).toEqual([...OVERLAY_TEXT_SITES].sort());
+	});
+
+	it('opens each module with its imports and holds no item that is source text', () => {
+		for (const modules of emittedOverlays) {
+			for (const input of Object.values(modules)) {
+				expect(input.items.filter((item) => !ITEM_KINDS.has(item.kind))).toEqual([]);
+				expect(input.items[0]!.kind).toMatch(/import|namespaceImport/);
+			}
+		}
+	});
+}, FULL_PIPELINE_TIMEOUT);

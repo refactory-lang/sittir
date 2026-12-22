@@ -51,7 +51,9 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return qualifiedNameOf(t, type.qualifier, type.name);
 		case 'genericType': {
 			const [first, ...rest] = type.typeArguments.map((argument) => typeNodeOf(t, argument, verbatim));
-			return t.genericType({ name: type.name, typeArguments: t.typeArguments(first!, ...rest) });
+			const dot = type.name.lastIndexOf('.');
+			const name = dot === -1 ? type.name : qualifiedNameOf(t, type.name.slice(0, dot), type.name.slice(dot + 1));
+			return t.genericType({ name, typeArguments: t.typeArguments(first!, ...rest) });
 		}
 		case 'literalType':
 			if (typeof type.value === 'string') return t.literalType(stringOf(t, type.value));

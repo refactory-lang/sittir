@@ -1,6 +1,7 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
+import { wordsOf } from './type-expression.ts';
 
 export const nameValue = (name: string): ValueExpression => ({ kind: 'nameValue', name });
 
@@ -31,6 +32,41 @@ export const valueOfKindType = (type: TypeExpression): ValueExpression => {
 const IDENTIFIER_KEY = /^[A-Za-z_$][\w$]*$/;
 
 export const printObjectKey = (key: string): string => (IDENTIFIER_KEY.test(key) ? key : asciiJson(key));
+
+export function verbatimValueTexts(value: ValueExpression): string[] {
+	switch (value.kind) {
+		case 'verbatimValue':
+			return [value.text];
+		case 'memberValue':
+			return verbatimValueTexts(value.object);
+		case 'callValue':
+			return [...verbatimValueTexts(value.callee), ...value.arguments.flatMap(verbatimValueTexts)];
+		case 'objectValue':
+			return value.members.flatMap((member) => verbatimValueTexts('spread' in member ? member.spread : member.value));
+		case 'nameValue':
+		case 'stringValue':
+		case 'numberValue':
+			return [];
+	}
+}
+
+export function referencedValueNames(value: ValueExpression): string[] {
+	switch (value.kind) {
+		case 'nameValue':
+			return [value.name];
+		case 'memberValue':
+			return referencedValueNames(value.object);
+		case 'callValue':
+			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
+		case 'objectValue':
+			return value.members.flatMap((member) => referencedValueNames('spread' in member ? member.spread : member.value));
+		case 'verbatimValue':
+			return wordsOf(value.text);
+		case 'stringValue':
+		case 'numberValue':
+			return [];
+	}
+}
 
 export function printValueExpression(value: ValueExpression): string {
 	switch (value.kind) {

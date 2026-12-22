@@ -5,7 +5,6 @@ import { isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
-
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
@@ -135,7 +134,9 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildVarSpec']>
 	) => ReturnType<Builders['buildVarSpec']>;
-	readonly varSpec: Builders['buildVarSpec'] & { readonly arm: Overlay.Routes<Builders>['varSpec$arm'] };
+	readonly varSpec: Builders['buildVarSpec'] & {
+		readonly arm: Overlay.Routes<Builders>['varSpec$arm'];
+	};
 	readonly varDeclaration$varSpec: Seat<ArgsOf<Builders['buildVarSpec']>, ReturnType<typeof F.buildVarDeclaration>>;
 	readonly varDeclaration$varSpecList: Seat<
 		ArgsOf<Builders['buildVarSpecList']>,
@@ -717,6 +718,7 @@ export const importDeclaration$importSpec =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const importDeclaration$importSpecList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -741,6 +743,7 @@ export const sourceFile$elements$SourceFileArm1 = <
 		);
 	};
 };
+
 export const sourceFile$elements$SourceFileArm2 = <
 	PF extends (config: never) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -760,6 +763,7 @@ export const sourceFile$elements$SourceFileArm2 = <
 		);
 	};
 };
+
 export const sourceFile$packageClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -769,6 +773,7 @@ export const sourceFile$packageClause =
 		const { topLevelDeclaration: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, topLevelDeclaration: _c(child)(seated) } as never, options as never);
 	};
+
 export const sourceFile$functionDeclaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -784,6 +789,7 @@ export const sourceFile$functionDeclaration =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, topLevelDeclaration: _c(child)(inner) } as never, options as never);
 	};
+
 export const sourceFile$methodDeclaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -799,6 +805,7 @@ export const sourceFile$methodDeclaration =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, topLevelDeclaration: _c(child)(inner) } as never, options as never);
 	};
+
 export const sourceFile$importDeclaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -808,6 +815,7 @@ export const sourceFile$importDeclaration =
 		const { topLevelDeclaration: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, topLevelDeclaration: _c(child)(seated) } as never, options as never);
 	};
+
 export const sourceFile$importDeclaration$importSpec =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -820,6 +828,7 @@ export const sourceFile$importDeclaration$importSpec =
 			options as never
 		);
 	};
+
 export const sourceFile$importDeclaration$importSpecList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -853,6 +862,7 @@ export const constDeclaration$constSpec =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constDeclaration$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -877,10 +887,12 @@ export const varDeclaration$varSpec =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const varDeclaration$varSpecList =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const varDeclaration$varSpec$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -900,6 +912,7 @@ export const typeDeclarationGroup$elements = <
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
 	};
 };
+
 export const typeDeclarationGroup$importSpecListArm =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -921,10 +934,12 @@ export const typeDeclaration$typeSpec =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const typeDeclaration$typeAlias =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const typeDeclaration$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -941,6 +956,7 @@ export const fieldDeclaration$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
+
 export const fieldDeclaration$arm =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -962,6 +978,7 @@ export const statementListGroup$semi =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'sourceFileText'>, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...config, sourceFileText: value } as never, options as never);
+
 export const statementListGroup$null =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'sourceFileText'>, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -976,6 +993,7 @@ export const statementListArm$statements =
 		const { statements: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, statements: _c(child)(...seated) } as never, options as never);
 	};
+
 export const statementListArm$statementListGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -990,6 +1008,7 @@ export const statementListArm$statementListGroup =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, statementListGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const statementListArm$statementListGroup$semi =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -999,6 +1018,7 @@ export const statementListArm$statementListGroup$semi =
 		const { statementListGroup: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, statementListGroup: _c(child)(...seated) } as never, options as never);
 	};
+
 export const statementListArm$statementListGroup$null =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1008,6 +1028,7 @@ export const statementListArm$statementListGroup$null =
 		const { statementListGroup: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, statementListGroup: _c(child)(...seated) } as never, options as never);
 	};
+
 export const statementListArm$statementsstatementListGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1022,6 +1043,7 @@ export const statementListArm$statementsstatementListGroup =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, statementListGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const statementListArm$statementsstatementListGroup$semi =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1031,6 +1053,7 @@ export const statementListArm$statementsstatementListGroup$semi =
 		const { statementListGroup: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, statementListGroup: _c(child)(...seated) } as never, options as never);
 	};
+
 export const statementListArm$statementsstatementListGroup$null =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1045,34 +1068,42 @@ export const statementList$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$emptyLabeledStatement =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statements =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statementListGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statementListGroup$semi =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statementListGroup$null =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statements$statementListGroup =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statements$statementListGroup$semi =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const statementList$arm$statements$statementListGroup$null =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -1082,6 +1113,7 @@ export const receiveStatementGroup$eq =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
+
 export const receiveStatementGroup$colonEq =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -1101,6 +1133,7 @@ export const receiveStatement$group =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, receiveStatementGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const receiveStatement$group$eq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1113,6 +1146,7 @@ export const receiveStatement$group$eq =
 			options as never
 		);
 	};
+
 export const receiveStatement$group$colonEq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1140,6 +1174,7 @@ export const rangeClause$receiveStatementGroup =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, receiveStatementGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const rangeClause$receiveStatementGroup$eq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1152,6 +1187,7 @@ export const rangeClause$receiveStatementGroup$eq =
 			options as never
 		);
 	};
+
 export const rangeClause$receiveStatementGroup$colonEq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1179,6 +1215,7 @@ export const forStatement$forClause =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const forStatement$rangeClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -1193,18 +1230,21 @@ export const forStatement$rangeClause =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const forStatement$rangeClause$receiveStatementGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const forStatement$rangeClause$receiveStatementGroup$eq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const forStatement$rangeClause$receiveStatementGroup$colonEq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -1216,6 +1256,7 @@ export const callExpression$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const callExpression$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>

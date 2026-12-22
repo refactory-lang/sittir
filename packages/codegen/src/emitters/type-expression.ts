@@ -161,8 +161,9 @@ export function referencedTypeNames(type: TypeExpression): string[] {
 	const own = ((): string[] => {
 		switch (type.kind) {
 			case 'typeIdentifier':
-			case 'genericType':
 				return [type.name];
+			case 'genericType':
+				return [type.name.split('.')[0]!];
 			case 'qualifiedIdentifier':
 				return [type.qualifier.split('.')[0]!];
 			case 'typeofType':

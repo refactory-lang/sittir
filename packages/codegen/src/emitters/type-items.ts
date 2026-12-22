@@ -1,8 +1,10 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
-import type { ImportItem, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
+import type { BuilderNamespaceItem, ImportItem, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
+import { printValueExpression } from './value-expression.ts';
+import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from './overlays/module.ts';
 
 export type DeclaredItem = Exclude<TypesItem, ModuleImport>;
 
@@ -31,7 +33,7 @@ function printMembers(members: readonly PropertySignature[], depth: number): str
 function printInterface(item: InterfaceItem): string {
 	const heritage = item.extends === undefined || item.extends.length === 0 ? '' : ` extends ${item.extends.map(printTypeExpression).join(', ')}`;
 	const verbatim = (item.verbatimMembers ?? []).map((text) => `  ${text}\n`).join('');
-	return `${item.exported ? 'export ' : ''}interface ${item.name}${heritage} ${item.members.length === 0 && verbatim === '' ? '{}' : `{\n${printMembers(item.members, 1)}${verbatim}}`}`;
+	return `${item.exported ? 'export ' : ''}interface ${item.name}${printTypeParameters(item.typeParameters)}${heritage} ${item.members.length === 0 && verbatim === '' ? '{}' : `{\n${printMembers(item.members, 1)}${verbatim}}`}`;
 }
 
 const docOf = (item: { readonly doc?: string }): string => (item.doc === undefined ? '' : `/** ${item.doc} */\n`);
@@ -64,6 +66,13 @@ function printKindNameReader(item: KindNameReaderItem): string {
 	return `export function ${item.name}(kindName: string): ${['TSKindId', ...item.nameless.map(String)].join(' | ')} {\n  switch (kindName) {\n${cases}    ${UNKNOWN_KIND}\n  }\n}`;
 }
 
+function printBuilderNamespace(item: BuilderNamespaceItem): string {
+	const generic = `<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}>`;
+	const access = `\tconst ${BUILDERS_ACCESS} = <K extends keyof ${BUILDERS_TYPE}>(key: K): ${BUILDERS_TYPE}[K] => ${BUILDERS_PARAM}[key];`;
+	const decls = item.decls.map((decl) => `\tconst ${decl.name}: ${printTypeExpression(decl.type)} = ${printValueExpression(decl.value)};`);
+	return [`export function ${item.name}${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${item.interface}<${BUILDERS_TYPE}> {`, access, ...decls, `\treturn ${printValueExpression(item.returns)};`, '}'].join('\n');
+}
+
 const printImport = (item: ImportItem): string => {
 	const names = item.specifiers.map((spec) => (spec.local === undefined ? spec.name : `${spec.name} as ${spec.local}`)).join(', ');
 	const specifierList = `{ ${names} } from ${asciiJson(item.source)};`;
@@ -75,9 +84,13 @@ export function printItem(item: TypesItem): string {
 		case 'import':
 			return printImport(item);
 		case 'namespaceImport':
-			return `import type * as ${item.name} from ${asciiJson(item.source)};`;
+			return `import ${item.typeOnly ? 'type ' : ''}* as ${item.name} from ${asciiJson(item.source)};`;
+		case 'builderNamespace':
+			return `${commentOf(item)}${printBuilderNamespace(item)}`;
 		case 'exportStar':
 			return `export type * from ${asciiJson(item.source)};`;
+		case 'exportTypes':
+			return `export type { ${item.names.join(', ')} };`;
 		case 'typeAlias':
 			return `${commentOf(item)}${docOf(item)}${printAlias(item)}`;
 		case 'interface':

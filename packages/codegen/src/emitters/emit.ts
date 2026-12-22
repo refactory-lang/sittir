@@ -35,7 +35,7 @@ import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from
 import { isGrammar } from '../grammars.ts';
 import { classifyTemplateEmission, classifyWrapEmission, reportSkippedParserSymbol } from './shared.ts';
 import { classifyFactoryEmission, classifyFromEmission } from '../compiler/model/shared.ts';
-import { builderNamespaceFiles } from './overlays/builder-namespace.ts';
+import { builderNamespaceFiles, type OverlayModulePath } from './overlays/builder-namespace.ts';
 import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams } from '../compiler/model/join-seams/index.ts';
 import type { JoinFacts } from '@sittir/model/join-seams';
@@ -65,6 +65,7 @@ export interface EmitAllResult {
 	factoriesRecords: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
+	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: string;
 	wrap: string;
 	types: TypesEmitInput;
@@ -249,6 +250,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesRecords,
 		factoriesDispatch,
 		builderNamespaceFiles: namespaceFiles.files,
+		overlayModules: namespaceFiles.modules,
 		from,
 		wrap,
 		types,

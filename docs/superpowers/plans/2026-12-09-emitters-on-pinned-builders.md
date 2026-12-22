@@ -472,6 +472,8 @@ The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
 ### Task 12: The builder namespace and the builder modules
 
 The recipe, for every file `overlays/builder-namespace.ts` returns: `src/factories/overlays/{routes,groups,ir}.ts`, the builder modules `src/factories/loose.ts` and `strict.ts`, and `src/ir.ts` and `src/ir-strict.ts`. Their writers are `overlays/builder-namespace.ts`, `overlays/polymorphs.ts`, `overlays/refines.ts`, `overlays/module.ts` and `ir.ts` (`emitIrModule`).
+**Status:** the wiring references (`Ref`, `Decl`, the seat parents) hold a value expression and a type expression, with the names each refers to (`refs`); reachability follows those names. `routes.ts`, `groups.ts` and `ir.ts` are emit inputs: imports derived from the names the declarations and combinator text refer to, interfaces and aliases with type parameters, a `builderNamespace` item for the function in `ir.ts`, and `export type { … }`. Left as text: the loose and strict builder modules, the two `ir` entry files, and, in the three modules, the sub-builder function types (`verbatimType` at `Routes` members), the verbatim values of the `ir.ts` locals (from `valueStorageExpr`) and the combinator bodies (`combinators`). Task 14 converts those with the factory modules, and the none-remains test for these modules names each site and then asserts none.
+
 - **Facts from text, replaced:** each declaration's emit input carries `refs: readonly string[]`, the names its value refers to, set where the value is decided.
 - `referencedDecls` and `tokens` compute reachability over `refs`. The `REFERENCE` scans of emitted lines are deleted.
 

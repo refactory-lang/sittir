@@ -5,7 +5,6 @@ import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
 import type { AnyBuilders } from './routes.js';
-
 export interface Ir<Builders extends AnyBuilders> {
 	readonly pattern: Overlay.Routes<Builders>['pattern'];
 	readonly alternation: Builders['buildAlternation'];
