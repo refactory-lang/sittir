@@ -722,6 +722,33 @@ describe('guaranteedBy', () => {
 		expect(() => resolveRoutes(input)).toThrow(/method's @declaration\.function\.receiver takes parameters after a first item that no #eq\? gives a text/);
 	});
 
+	const receiverEntries = async (refinement: string) => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar(`(method) @declaration.function\n((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))\n${refinement}`)),
+			model
+		};
+		return resolveRoutes(input).readEntries.get('method') ?? [];
+	};
+	const selfTests = (entry: { readonly claim: { readonly predicates: readonly { readonly operator: string; readonly capture: string | null }[] } }) =>
+		entry.claim.predicates.filter((predicate) => predicate.operator === 'eq' && predicate.capture === '_self').length;
+
+	it('gives a refinement that inherits the rest route the test that guards it', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))');
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.private')!;
+		expect(refined.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(selfTests(refined)).toBe(1);
+	});
+
+	it('gives a refinement that captures the slot itself its own route and no inherited test', async () => {
+		const entries = await receiverEntries('((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.special (#eq? @name "__new__"))');
+		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
+		expect(own.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path)).toEqual([[{ owner: 'method', slot: 'parameters' }]]);
+		expect(selfTests(own)).toBe(0);
+	});
+
 	it('still refuses the items after a tested item that no anchor puts first', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));

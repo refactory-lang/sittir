@@ -650,6 +650,32 @@ const unconditional = (entry: ReadEntry): boolean =>
 
 const attaches = (slot: SlotFact, inherited: ReadonlySet<number>): boolean => slot.claims === undefined || slot.claims.some((index) => inherited.has(index));
 
+const ownCaptures = (facts: readonly SlotFact[], index: number): ReadonlySet<string> =>
+	new Set(facts.flatMap((m) => (m.route !== 'dropped' && m.claims?.includes(index) === true ? [m.name] : [])));
+
+const afterFirst = (slot: SlotFact): slot is Extract<SlotFact, { readonly route: 'nested' }> => slot.route === 'nested' && slot.after?.anchor === 'first';
+
+const replacedByOwn = (slot: SlotFact, index: number, own: ReadonlySet<string>): boolean => afterFirst(slot) && slot.claims?.includes(index) !== true && own.has(slot.name);
+
+function guardedByBase(input: GrammarInput, kind: string, entries: readonly ReadEntry[]): ReadEntry[] {
+	return entries.map((entry) => {
+		const inherited = inheritedClaims(entry, entries);
+		const own = ownCaptures(input.bindings.slots, entry.index);
+		const bases = input.bindings.slots.flatMap((m) =>
+			afterFirst(m) && m.claims !== undefined && !m.claims.includes(entry.index) && attaches(m, inherited) && !own.has(m.name) ? m.claims : []
+		);
+		const guards = [...new Set(bases)]
+			.flatMap((index) => input.bindings.claims[index]?.predicates ?? [])
+			.filter((predicate) => predicate.operator === 'eq' && predicate.capture?.startsWith('_') === true && predicate.subject?.down.at(-1)?.anchor === 'first');
+		const added = [...new Map(guards.map((predicate) => [JSON.stringify(predicate), predicate])).values()].filter(
+			(predicate) => !entry.claim.predicates.some((held) => JSON.stringify(held) === JSON.stringify(predicate))
+		);
+		if (added.length === 0) return entry;
+		const claim = { ...entry.claim, predicates: [...entry.claim.predicates, ...added] };
+		return { ...entry, claim, children: [...claimChildTests(input.model, kind, claim), ...elementExclusionsOf(input, kind, claim)] };
+	});
+}
+
 type Declares = (path: string, slot: string) => boolean;
 
 const names = (slot: SlotFact, entry: { readonly vocab: string }, inherited: ReadonlySet<number>, declares: Declares): boolean =>
@@ -997,7 +1023,8 @@ function slotsOf(
 	const identifier = entries.some((entry) => isIdentifierPath(entry.vocab));
 	const textual = !identifier && textValued(input.vocabulary, entry.vocab);
 	const scalarValued = input.vocabulary.kinds.has(entry.vocab) && input.vocabulary.slots(entry.vocab).get(VALUE)?.scalar !== undefined;
-	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped');
+	const own = ownCaptures(input.bindings.slots, entry.index);
+	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped' && !replacedByOwn(m, entry.index, own));
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
@@ -1855,6 +1882,8 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 					return entry;
 				})
 			);
+
+	for (const [kind, entries] of readEntries) readEntries.set(kind, guardedByBase(input, kind, entries));
 
 	const refined = refinedContainers(input.model, reads, input.bindings.containers);
 	const vocabOf = kindVocabs(input.model, reads, refined);
