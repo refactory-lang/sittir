@@ -492,6 +492,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 	it.each([
 		['python', { $path: 'statement.break' }, 'break'],
 		['python', { $path: 'statement.empty' }, 'pass'],
+		['rust', { $path: 'type.primitive.string' }, 'str'],
 		['rust', { $path: 'identifier.receiver' }, 'self'],
 		['typescript', { $path: 'statement.empty' }, ';'],
 		['typescript', { $path: 'identifier.super' }, 'super'],
@@ -512,6 +513,10 @@ describe('a fixed-text arm builds as its kind id', () => {
 	});
 
 	it.each([
+		['rust', 'type.primitive', 'u8'],
+		['rust', 'type.primitive', 'i128'],
+		['rust', 'type.primitive.integral.int128', 'u128'],
+		['rust', 'type.primitive.integral.size', 'isize'],
 		['rust', 'element.macro.fragment', 'expr'],
 		['typescript', 'type.primitive', 'number'],
 		['typescript', 'expression.meta', 'import.meta'],
@@ -528,6 +533,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 	});
 
 	it.each([
+		['rust', 'type.primitive'],
 		['rust', 'element.macro.fragment'],
 		['typescript', 'expression.meta'],
 		['typescript', 'modifier.visibility'],

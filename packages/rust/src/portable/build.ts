@@ -558,7 +558,18 @@ type clause_bounds_removed$217_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -670,23 +681,6 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$Slots['type
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -3527,7 +3521,18 @@ type declaration_constant$205_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -3642,23 +3647,6 @@ const declaration_constant$205_type = (value: declaration_constant$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -6737,7 +6725,18 @@ type declaration_parameter_receiver$450_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -6852,23 +6851,6 @@ const declaration_parameter_receiver$450_type = (value: declaration_parameter_re
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -7232,7 +7214,18 @@ type declaration_type_parameter$220_bounds$item$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -7359,23 +7352,6 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
@@ -7444,7 +7420,18 @@ type declaration_type_parameter$220_default$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -7559,23 +7546,6 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -7667,7 +7637,18 @@ type declaration_type_parameter_lifetime$221_bounds$item$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -7796,23 +7777,6 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
@@ -8093,7 +8057,18 @@ type declaration_type_parameter_value$219_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -8208,23 +8183,6 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -8362,7 +8320,18 @@ type declaration_variable$206_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -8477,23 +8446,6 @@ const declaration_variable$206_type = (value: declaration_variable$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -9595,7 +9547,18 @@ type declaration_variable$222_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -9710,23 +9673,6 @@ const declaration_variable$222_type = (value: declaration_variable$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -11430,6 +11376,17 @@ type element_macro_token_repetition$188_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -11457,7 +11414,6 @@ type element_macro_token_repetition$188_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -11475,7 +11431,6 @@ type element_macro_token_repetition$188_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -11732,23 +11687,6 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -11761,7 +11699,6 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -11810,7 +11747,6 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -11981,6 +11917,17 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -12011,7 +11958,6 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -12029,7 +11975,6 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -12291,23 +12236,6 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -12320,7 +12248,6 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -12369,7 +12296,6 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -12492,6 +12418,17 @@ type element_macro_token_tree$411_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -12519,7 +12456,6 @@ type element_macro_token_tree$411_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -12537,7 +12473,6 @@ type element_macro_token_tree$411_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -12794,23 +12729,6 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -12823,7 +12741,6 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -12872,7 +12789,6 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -12995,6 +12911,17 @@ type element_macro_token_tree$412_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -13022,7 +12949,6 @@ type element_macro_token_tree$412_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -13040,7 +12966,6 @@ type element_macro_token_tree$412_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -13297,23 +13222,6 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -13326,7 +13234,6 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -13375,7 +13282,6 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -13498,6 +13404,17 @@ type element_macro_token_tree$413_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -13525,7 +13442,6 @@ type element_macro_token_tree$413_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -13543,7 +13459,6 @@ type element_macro_token_tree$413_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -13800,23 +13715,6 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -13829,7 +13727,6 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -13878,7 +13775,6 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -14001,6 +13897,17 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -14028,7 +13935,6 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -14046,7 +13952,6 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -14303,23 +14208,6 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -14332,7 +14220,6 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -14381,7 +14268,6 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -14504,6 +14390,17 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -14531,7 +14428,6 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -14549,7 +14445,6 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -14806,23 +14701,6 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -14835,7 +14713,6 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -14884,7 +14761,6 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -15008,6 +14884,17 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -15029,7 +14916,6 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -15047,7 +14933,6 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -15303,23 +15188,6 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -15329,7 +15197,6 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -15378,7 +15245,6 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -15502,6 +15368,17 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -15523,7 +15400,6 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -15541,7 +15417,6 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -15797,23 +15672,6 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -15823,7 +15681,6 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -15872,7 +15729,6 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -15996,6 +15852,17 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -16017,7 +15884,6 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -16035,7 +15901,6 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -16291,23 +16156,6 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -16317,7 +16165,6 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -16366,7 +16213,6 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -16490,6 +16336,17 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -16511,7 +16368,6 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -16529,7 +16385,6 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -16787,23 +16642,6 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -16813,7 +16651,6 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -16862,7 +16699,6 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -16986,6 +16822,17 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -17007,7 +16854,6 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -17025,7 +16871,6 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -17283,23 +17128,6 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -17309,7 +17137,6 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -17358,7 +17185,6 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -17482,6 +17308,17 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -17503,7 +17340,6 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -17521,7 +17357,6 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -17779,23 +17614,6 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 		case 'element.macro.token_tree.delimited.paren':
 			return element_macro_token_tree_delimited_paren$414(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -17805,7 +17623,6 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -17854,7 +17671,6 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -17977,6 +17793,17 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -18004,7 +17831,6 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -18022,7 +17848,6 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -18279,23 +18104,6 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 		case 'element.macro.token_tree.paren':
 			return element_macro_token_tree_paren$411(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -18308,7 +18116,6 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -18357,7 +18164,6 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -18480,6 +18286,17 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -18510,7 +18327,6 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -18528,7 +18344,6 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -18788,23 +18603,6 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -18817,7 +18615,6 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -18866,7 +18663,6 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -18989,6 +18785,17 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -19019,7 +18826,6 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -19037,7 +18843,6 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -19297,23 +19102,6 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -19326,7 +19114,6 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -19375,7 +19162,6 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -19498,6 +19284,17 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -19528,7 +19325,6 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -19546,7 +19342,6 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -19806,23 +19601,6 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -19835,7 +19613,6 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -19884,7 +19661,6 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -20007,6 +19783,17 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -20037,7 +19824,6 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -20055,7 +19841,6 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -20317,23 +20102,6 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -20346,7 +20114,6 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -20395,7 +20162,6 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -20518,6 +20284,17 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -20548,7 +20325,6 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -20566,7 +20342,6 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -20828,23 +20603,6 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -20857,7 +20615,6 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -20906,7 +20663,6 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -21029,6 +20785,17 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -21059,7 +20826,6 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -21077,7 +20843,6 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -21339,23 +21104,6 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 		case 'element.macro.token_tree.pattern.paren':
 			return element_macro_token_tree_pattern_paren$408(value);
 		case 'identifier':
-			if (value.$value === 'u8') return b.nonSpecialToken(identifier$60(value));
-			if (value.$value === 'i8') return b.nonSpecialToken(identifier$61(value));
-			if (value.$value === 'u16') return b.nonSpecialToken(identifier$62(value));
-			if (value.$value === 'i16') return b.nonSpecialToken(identifier$63(value));
-			if (value.$value === 'u32') return b.nonSpecialToken(identifier$64(value));
-			if (value.$value === 'i32') return b.nonSpecialToken(identifier$65(value));
-			if (value.$value === 'u64') return b.nonSpecialToken(identifier$66(value));
-			if (value.$value === 'i64') return b.nonSpecialToken(identifier$67(value));
-			if (value.$value === 'u128') return b.nonSpecialToken(identifier$68(value));
-			if (value.$value === 'i128') return b.nonSpecialToken(identifier$69(value));
-			if (value.$value === 'isize') return b.nonSpecialToken(identifier$70(value));
-			if (value.$value === 'usize') return b.nonSpecialToken(identifier$71(value));
-			if (value.$value === 'f32') return b.nonSpecialToken(identifier$72(value));
-			if (value.$value === 'f64') return b.nonSpecialToken(identifier$73(value));
-			if (value.$value === 'bool') return b.nonSpecialToken(identifier$74(value));
-			if (value.$value === 'str') return b.nonSpecialToken(identifier$75(value));
-			if (value.$value === 'char') return b.nonSpecialToken(identifier$76(value));
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
 			return b.nonSpecialToken(identifier$1(value));
@@ -21368,7 +21116,6 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
-		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -21417,7 +21164,6 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -21477,7 +21223,18 @@ type element_predicate_lifetime$387_bounds$item$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
 	| RustMap['nodes']['clause.bounds.higher_ranked']
@@ -21604,23 +21361,6 @@ const element_predicate_lifetime$387_bounds$item = (value: element_predicate_lif
 		case 'clause.bounds.removed':
 			return clause_bounds_removed$217(value);
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
@@ -23259,7 +22999,18 @@ type element_type_binding$248_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -23374,23 +23125,6 @@ const element_type_binding$248_type = (value: element_type_binding$Slots['type']
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -66188,7 +65922,18 @@ type expression_cast_conversion$270_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -66303,23 +66048,6 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$S
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -69423,7 +69151,18 @@ type expression_lambda$374_returnType$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -69538,23 +69277,6 @@ const expression_lambda$374_returnType = (value: expression_lambda$Slots['return
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -123146,7 +122868,18 @@ type type_expression_collection_list$443_element$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -123261,23 +122994,6 @@ const type_expression_collection_list$443_element = (value: type_expression_coll
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -123346,7 +123062,18 @@ type type_expression_collection_list_repeat$442_element$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -123466,23 +123193,6 @@ const type_expression_collection_list_repeat$442_element = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -124263,7 +123973,18 @@ type type_expression_collection_tuple$240_elements$item$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -124380,23 +124101,6 @@ const type_expression_collection_tuple$240_elements$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -124569,7 +124273,18 @@ type type_expression_parenthesized$362_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -124684,23 +124399,6 @@ const type_expression_parenthesized$362_type = (value: type_expression_parenthes
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -124769,7 +124467,18 @@ type type_expression_parenthesized$435_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -124853,7 +124562,18 @@ type type_expression_reference$249_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -124968,23 +124688,6 @@ const type_expression_reference$249_type = (value: type_expression_reference$Slo
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -125053,7 +124756,18 @@ type type_expression_reference_raw$391_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -125168,23 +124882,6 @@ const type_expression_reference_raw$391_type = (value: type_expression_reference
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -125253,7 +124950,18 @@ type type_expression_reference_raw$392_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -125368,23 +125076,6 @@ const type_expression_reference_raw$392_type = (value: type_expression_reference
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -125453,7 +125144,18 @@ type type_qualified$236_trait$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -125565,23 +125267,6 @@ const type_qualified$236_trait = (value: type_qualified$Slots['trait']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -125647,7 +125332,18 @@ type type_qualified$236_type$Item =
 	| 'usize'
 	| Text<RustMap, 'identifier'>
 	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
 	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
@@ -125762,23 +125458,6 @@ const type_qualified$236_type = (value: type_qualified$Slots['type']) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			if (value.$value === 'u8') return identifier$60(value);
-			if (value.$value === 'i8') return identifier$61(value);
-			if (value.$value === 'u16') return identifier$62(value);
-			if (value.$value === 'i16') return identifier$63(value);
-			if (value.$value === 'u32') return identifier$64(value);
-			if (value.$value === 'i32') return identifier$65(value);
-			if (value.$value === 'u64') return identifier$66(value);
-			if (value.$value === 'i64') return identifier$67(value);
-			if (value.$value === 'u128') return identifier$68(value);
-			if (value.$value === 'i128') return identifier$69(value);
-			if (value.$value === 'isize') return identifier$70(value);
-			if (value.$value === 'usize') return identifier$71(value);
-			if (value.$value === 'f32') return identifier$72(value);
-			if (value.$value === 'f64') return identifier$73(value);
-			if (value.$value === 'bool') return identifier$74(value);
-			if (value.$value === 'str') return identifier$75(value);
-			if (value.$value === 'char') return identifier$76(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -127483,91 +127162,6 @@ const identifier$494 = (input: PathInput<RustMap, 'identifier'>) => {
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 494;
 };
-const identifier$60 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 60;
-};
-const identifier$61 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 61;
-};
-const identifier$62 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 62;
-};
-const identifier$63 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 63;
-};
-const identifier$64 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 64;
-};
-const identifier$65 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 65;
-};
-const identifier$66 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 66;
-};
-const identifier$67 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 67;
-};
-const identifier$68 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 68;
-};
-const identifier$69 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 69;
-};
-const identifier$70 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 70;
-};
-const identifier$71 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 71;
-};
-const identifier$72 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 72;
-};
-const identifier$73 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 73;
-};
-const identifier$74 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 74;
-};
-const identifier$75 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 75;
-};
-const identifier$76 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 76;
-};
 const identifier_label$300 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.label', unroutedSlot);
@@ -128615,10 +128209,188 @@ const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.uni
 	if (unroutedSlot !== undefined) return unrouted('type.expression.unit', unroutedSlot);
 	return 241;
 };
+const type_primitive$60 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 60;
+};
+const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 61;
+};
+const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 62;
+};
+const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 63;
+};
+const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 64;
+};
+const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 65;
+};
+const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 66;
+};
+const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 67;
+};
+const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 68;
+};
+const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 69;
+};
+const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 70;
+};
+const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 71;
+};
+const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 72;
+};
+const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 73;
+};
+const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 74;
+};
+const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 75;
+};
+const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 76;
+};
+const type_primitive_boolean$74 = (input: PathInput<RustMap, 'type.primitive.boolean', 'boolean'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
+	return 74;
+};
+const type_primitive_character$76 = (
+	input: PathInput<RustMap, 'type.primitive.character', 'character' | 'primitive.character'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.character', unroutedSlot);
+	return 76;
+};
+const type_primitive_floating_float32$72 = (
+	input: PathInput<RustMap, 'type.primitive.floating.float32', 'float32'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float32', unroutedSlot);
+	return 72;
+};
+const type_primitive_floating_float64$73 = (
+	input: PathInput<RustMap, 'type.primitive.floating.float64', 'float64'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
+	return 73;
+};
+const type_primitive_integral_int128$68 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
+	return 68;
+};
+const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
+	return 69;
+};
+const type_primitive_integral_int16$62 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	return 62;
+};
+const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
+	return 63;
+};
+const type_primitive_integral_int32$64 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	return 64;
+};
+const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
+	return 65;
+};
+const type_primitive_integral_int64$66 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 66;
+};
+const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
+	return 67;
+};
+const type_primitive_integral_int8$60 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 60;
+};
+const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
+	return 61;
+};
+const type_primitive_integral_size$70 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
+	return 70;
+};
+const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
+	return 71;
+};
 const type_primitive_never$251 = (input: PathInput<RustMap, 'type.primitive.never', 'never'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.never', unroutedSlot);
 	return 251;
+};
+const type_primitive_string$75 = (
+	input: PathInput<RustMap, 'type.primitive.string', 'primitive.string' | 'string'>
+) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive.string', unroutedSlot);
+	return 75;
 };
 const type_qualified$236 = (
 	input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>
@@ -129821,24 +129593,7 @@ const expression_yield = (input: ArmInput<PathInput<RustMap, 'expression.yield'>
 	return expression_yield$272(input);
 };
 const identifier = (input: PathInput<RustMap, 'identifier'>) => {
-	if ((typeof input === 'string' ? input : input.$value) === 'u8') return identifier$60(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'i8') return identifier$61(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'u16') return identifier$62(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'i16') return identifier$63(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'u32') return identifier$64(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'i32') return identifier$65(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'u64') return identifier$66(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'i64') return identifier$67(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'u128') return identifier$68(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'i128') return identifier$69(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'isize') return identifier$70(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'usize') return identifier$71(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'f32') return identifier$72(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'f64') return identifier$73(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'bool') return identifier$74(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'str') return identifier$75(input);
-	if ((typeof input === 'string' ? input : input.$value) === 'char') return identifier$76(input);
-	throw noFormBuildsError('rust', 'identifier', input, []);
+	return identifier$1(input);
 };
 const identifier_label = (input: PathInput<RustMap, 'identifier.label'>) => {
 	return identifier_label$300(input);
@@ -130143,8 +129898,73 @@ const type_expression_reference_raw = (
 const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>) => {
 	return type_expression_unit$241(input);
 };
+const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
+	if (input === 'u8') return type_primitive$60(input);
+	if (input === 'i8') return type_primitive$61(input);
+	if (input === 'u16') return type_primitive$62(input);
+	if (input === 'i16') return type_primitive$63(input);
+	if (input === 'u32') return type_primitive$64(input);
+	if (input === 'i32') return type_primitive$65(input);
+	if (input === 'u64') return type_primitive$66(input);
+	if (input === 'i64') return type_primitive$67(input);
+	if (input === 'u128') return type_primitive$68(input);
+	if (input === 'i128') return type_primitive$69(input);
+	if (input === 'isize') return type_primitive$70(input);
+	if (input === 'usize') return type_primitive$71(input);
+	if (input === 'f32') return type_primitive$72(input);
+	if (input === 'f64') return type_primitive$73(input);
+	if (input === 'bool') return type_primitive$74(input);
+	if (input === 'str') return type_primitive$75(input);
+	if (input === 'char') return type_primitive$76(input);
+	throw noFormBuildsError('rust', 'type.primitive', input, []);
+};
+const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
+	return type_primitive_boolean$74(input);
+};
+const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
+	return type_primitive_character$76(input);
+};
+const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
+	return type_primitive_floating_float32$72(input);
+};
+const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
+	return type_primitive_floating_float64$73(input);
+};
+const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
+	if (input === 'u128') return type_primitive_integral_int128$68(input);
+	if (input === 'i128') return type_primitive_integral_int128$69(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
+};
+const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
+	if (input === 'u16') return type_primitive_integral_int16$62(input);
+	if (input === 'i16') return type_primitive_integral_int16$63(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
+};
+const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
+	if (input === 'u32') return type_primitive_integral_int32$64(input);
+	if (input === 'i32') return type_primitive_integral_int32$65(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
+};
+const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
+	if (input === 'u64') return type_primitive_integral_int64$66(input);
+	if (input === 'i64') return type_primitive_integral_int64$67(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
+};
+const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
+	if (input === 'u8') return type_primitive_integral_int8$60(input);
+	if (input === 'i8') return type_primitive_integral_int8$61(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
+};
+const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
+	if (input === 'isize') return type_primitive_integral_size$70(input);
+	if (input === 'usize') return type_primitive_integral_size$71(input);
+	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
+};
 const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	return type_primitive_never$251(input);
+};
+const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
+	return type_primitive_string$75(input);
 };
 const type_qualified = (input: ArmInput<PathInput<RustMap, 'type.qualified'>, type_qualified$Slots>) => {
 	return type_qualified$236(input);
@@ -130343,7 +130163,21 @@ export const portableBuild = {
 			reference: Object.assign(type_expression_reference, { raw: type_expression_reference_raw }),
 			unit: type_expression_unit
 		},
-		primitive: { never: type_primitive_never },
+		primitive: Object.assign(type_primitive, {
+			boolean: type_primitive_boolean,
+			character: type_primitive_character,
+			floating: { float32: type_primitive_floating_float32, float64: type_primitive_floating_float64 },
+			integral: {
+				int128: type_primitive_integral_int128,
+				int16: type_primitive_integral_int16,
+				int32: type_primitive_integral_int32,
+				int64: type_primitive_integral_int64,
+				int8: type_primitive_integral_int8,
+				size: type_primitive_integral_size
+			},
+			never: type_primitive_never,
+			string: type_primitive_string
+		}),
 		qualified: type_qualified
 	}
 };

@@ -418,15 +418,39 @@ describe('portable is: rust', async () => {
 			expect(at('expression.range.inclusive')(range), kind).toBe(false);
 		}
 	});
-	it('reads a primitive type, a kind id, as an identifier, and the never type as the primitive never', () => {
-		const SOURCE = 'fn f(a: i8, b: u8, i: bool, k: &str) -> ! { loop {} }\n';
-		for (const keyword of ['i8_keyword', 'u8_keyword', 'bool_keyword', 'str_keyword'] as const) {
+	it('reads each primitive type, a kind id, by its keyword, an unsigned width as its signed width', () => {
+		const SOURCE = 'fn f(a: i8, b: u8, c: i128, d: isize, e: usize, g: f32, h: f64, i: bool, j: char, k: &str) -> ! { loop {} }\n';
+		for (const [keyword, path] of [
+			['i8_keyword', 'type.primitive.integral.int8'],
+			['u8_keyword', 'type.primitive.integral.int8'],
+			['i128_keyword', 'type.primitive.integral.int128'],
+			['isize_keyword', 'type.primitive.integral.size'],
+			['usize_keyword', 'type.primitive.integral.size'],
+			['f32_keyword', 'type.primitive.floating.float32'],
+			['f64_keyword', 'type.primitive.floating.float64'],
+			['bool_keyword', 'type.primitive.boolean'],
+			['char_keyword', 'type.primitive.character'],
+			['str_keyword', 'type.primitive.string'],
+			['never_type', 'type.primitive.never']
+		] as const) {
 			const node = find(SOURCE, keyword);
 			expect(typeof node, keyword).toBe('number');
-			expect(at('identifier')(node), keyword).toBe(true);
-			expect(at('type.primitive')(node), keyword).toBe(false);
+			expect(at(path)(node), keyword).toBe(true);
+			expect(at('type.primitive')(node), keyword).toBe(true);
 		}
-		expect(at('type.primitive.never')(find(SOURCE, 'never_type'))).toBe(true);
+		const f32 = find(SOURCE, 'f32_keyword');
+		const i8 = find(SOURCE, 'i8_keyword');
+		expect(at('type.primitive.integral')(f32)).toBe(false);
+		expect(at('type.primitive.floating')(i8)).toBe(false);
+		expect(at('type.primitive.integral.int16')(i8)).toBe(false);
+	});
+
+	it.skip('reads an unsigned width by its flag (pending: `unsigned` is a flag of type.primitive.integral, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
+		const SOURCE = 'fn f(a: i8, b: u8) {}\n';
+		const signed = find(SOURCE, 'i8_keyword');
+		const unsigned = find(SOURCE, 'u8_keyword');
+		expect(at('type.primitive.integral.int8.unsigned')(unsigned)).toBe(true);
+		expect(at('type.primitive.integral.int8.unsigned')(signed)).toBe(false);
 	});
 });
 

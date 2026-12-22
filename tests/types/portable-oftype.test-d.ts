@@ -47,8 +47,8 @@ const constItems = rustNodes.ofType(rs.kinds.ConstItem);
 declare const constItem: Item<typeof constItems>;
 const constBool = constItem.$query().type.ofType(rs.kinds.BoolKeyword);
 export type ConstBool = Expect<Equals<Item<typeof constBool>, typeof rs.kinds.BoolKeyword>>;
-const constBoolean = constItem.$query().value.ofType(portable.kinds.literal.boolean);
-export type ConstBoolean = Expect<Equals<Item<typeof constBoolean>, typeof rs.kinds.TrueKeyword | typeof rs.kinds.FalseKeyword>>;
+const constPrimitive = constItem.$query().type.ofType(portable.kinds.type.primitive.boolean);
+export type ConstPrimitive = Expect<Equals<Item<typeof constPrimitive>, typeof rs.kinds.BoolKeyword>>;
 
 type Has<U, X> = [Extract<U, X>] extends [never] ? false : true;
 

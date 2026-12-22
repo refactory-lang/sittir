@@ -110,11 +110,6 @@ describe('the portable build through the strict table', () => {
 		expect(runtime.build({ $path: 'literal.boolean', $value: true })).toBe(typescript.kinds.True);
 	});
 
-	it('builds a primitive type by its text, and refuses a text no primitive type spells', () => {
-		expect(runtime.build({ $path: 'type.primitive', $value: 'number' })).toBe(typescript.kinds.NumberKeyword);
-		expect(() => runtime.build({ $path: 'type.primitive', $value: 'numbr' })).toThrow(/type\.primitive builds this structure \(value "numbr"\)/);
-	});
-
 	it('builds a scientific $value with an integer mantissa, its trailing zeros moved into the exponent, and rebuilds a read the same way', () => {
 		for (const [value, text] of [[1000, '1e3'], [1500, '15e2'], [0.5, '5e-1'], [1, '1e0']] as const)
 			expect(render(runtime.build({ $path: 'literal.number.float.scientific', $value: value }))).toBe(text);

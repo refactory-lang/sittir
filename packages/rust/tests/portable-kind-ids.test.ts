@@ -9,11 +9,24 @@ const is = rust.is.portable;
 const K = rust.kinds;
 
 describe('rust\'s portable guards read a kind id of rust', () => {
+	it('classify a keyword leaf by its kind', () => {
+		expect(is.type.primitive.boolean(K.BoolKeyword)).toBe(true);
+		expect(is.type.primitive(K.BoolKeyword)).toBe(true);
+		expect(is.type.primitive.integral.int8(K.U8Keyword)).toBe(true);
+		expect(is.type.primitive.integral.int8(K.BoolKeyword)).toBe(false);
+	});
+
 	it('classify a keyword leaf by its fixed text', () => {
 		expect(is.literal.boolean.true(K.TrueKeyword)).toBe(true);
 		expect(is.literal.boolean.false(K.TrueKeyword)).toBe(false);
 		expect(is.literal.boolean.false(K.FalseKeyword)).toBe(true);
 		expect(is.identifier.receiver(K.Self)).toBe(true);
+	});
+
+	it('classify a kind id read from a parsed node', () => {
+		const fn = engine.parse('fn f() -> bool { true }\n').statements()[0] as unknown as { returnType(): unknown };
+		expect(typeof fn.returnType()).toBe('number');
+		expect(is.type.primitive.boolean(fn.returnType() as never)).toBe(true);
 	});
 
 	it('still read a node of rust', () => {
@@ -29,7 +42,7 @@ describe('rust\'s portable guards read a kind id of rust', () => {
 	it('are a language view over the shared tree: the shared guards refuse a bare kind id', () => {
 		expect(is).not.toBe(portable.is);
 		expect(Object.keys(is)).toEqual(Object.keys(portable.is));
-		expect(portable.is.literal.boolean.true(K.TrueKeyword)).toBe(false);
+		expect(portable.is.type.primitive.boolean(K.BoolKeyword)).toBe(false);
 	});
 
 	it('serve the same view on every rust engine, and on the portable engine', async () => {
@@ -41,6 +54,6 @@ describe('rust\'s portable guards read a kind id of rust', () => {
 		const copy = { ...rust };
 		const guards = (await createEngine(copy)).is.portable;
 		expect(guards).not.toBe(is);
-		expect(guards.literal.boolean.true(K.TrueKeyword)).toBe(true);
+		expect(guards.type.primitive.boolean(K.BoolKeyword)).toBe(true);
 	});
 });

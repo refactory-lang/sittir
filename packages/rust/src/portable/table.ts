@@ -57894,193 +57894,6 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 60,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'u8'
-						}
-					]
-				},
-				{
-					kind: 61,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'i8'
-						}
-					]
-				},
-				{
-					kind: 62,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'u16'
-						}
-					]
-				},
-				{
-					kind: 63,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'i16'
-						}
-					]
-				},
-				{
-					kind: 64,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'u32'
-						}
-					]
-				},
-				{
-					kind: 65,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'i32'
-						}
-					]
-				},
-				{
-					kind: 66,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'u64'
-						}
-					]
-				},
-				{
-					kind: 67,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'i64'
-						}
-					]
-				},
-				{
-					kind: 68,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'u128'
-						}
-					]
-				},
-				{
-					kind: 69,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'i128'
-						}
-					]
-				},
-				{
-					kind: 70,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'isize'
-						}
-					]
-				},
-				{
-					kind: 71,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'usize'
-						}
-					]
-				},
-				{
-					kind: 72,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'f32'
-						}
-					]
-				},
-				{
-					kind: 73,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'f64'
-						}
-					]
-				},
-				{
-					kind: 74,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'bool'
-						}
-					]
-				},
-				{
-					kind: 75,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'str'
-						}
-					]
-				},
-				{
-					kind: 76,
-					slots: [],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							text: 'char'
-						}
-					]
-				},
-				{
 					kind: 129,
 					slots: [],
 					presets: [],
@@ -58178,187 +57991,6 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					holders: [
-						[189, 'content'],
-						[192, 'path'],
-						[197, 'name'],
-						[198, 'name'],
-						[200, 'name'],
-						[200, 'value'],
-						[202, 'name'],
-						[202, 'type'],
-						[204, 'module'],
-						[204, 'alias'],
-						[205, 'name'],
-						[205, 'type'],
-						[205, 'value'],
-						[206, 'name'],
-						[206, 'type'],
-						[206, 'value'],
-						[207, 'name'],
-						[207, 'value'],
-						[208, 'name'],
-						[208, 'returnType'],
-						[209, 'name'],
-						[209, 'returnType'],
-						[212, 'type'],
-						[213, 'name'],
-						[214, 'name'],
-						[215, 'bounds'],
-						[216, 'type'],
-						[217, 'type'],
-						[219, 'name'],
-						[219, 'type'],
-						[219, 'default'],
-						[220, 'name'],
-						[220, 'default'],
-						[222, 'name'],
-						[222, 'type'],
-						[222, 'value'],
-						[223, 'argument'],
-						[225, 'path'],
-						[227, 'name'],
-						[227, 'rename'],
-						[231, 'pattern'],
-						[232, 'name'],
-						[232, 'type'],
-						[236, 'type'],
-						[236, 'trait'],
-						[237, 'name'],
-						[242, 'function'],
-						[243, 'type'],
-						[244, 'type'],
-						[248, 'associatedType'],
-						[248, 'type'],
-						[249, 'type'],
-						[256, 'callee'],
-						[260, 'qualifier'],
-						[260, 'name'],
-						[261, 'qualifier'],
-						[261, 'name'],
-						[262, 'qualifier'],
-						[262, 'name'],
-						[264, 'argument'],
-						[265, 'argument'],
-						[267, 'left'],
-						[267, 'right'],
-						[268, 'left'],
-						[268, 'right'],
-						[269, 'left'],
-						[269, 'right'],
-						[270, 'expression'],
-						[270, 'type'],
-						[271, 'expression'],
-						[272, 'expression'],
-						[273, 'function'],
-						[276, 'expression'],
-						[279, 'type'],
-						[281, 'name'],
-						[282, 'name'],
-						[282, 'value'],
-						[283, 'value'],
-						[284, 'condition'],
-						[285, 'pattern'],
-						[285, 'value'],
-						[286, 'left'],
-						[286, 'rights'],
-						[289, 'subject'],
-						[292, 'body'],
-						[293, 'pattern'],
-						[293, 'condition'],
-						[294, 'condition'],
-						[296, 'target'],
-						[296, 'iterable'],
-						[300, 'name'],
-						[301, 'expression'],
-						[303, 'object'],
-						[303, 'index'],
-						[304, 'expression'],
-						[305, 'object'],
-						[305, 'property'],
-						[310, 'trailingExpression'],
-						[312, 'type'],
-						[315, 'type'],
-						[316, 'type'],
-						[319, 'name'],
-						[319, 'pattern'],
-						[321, 'name'],
-						[321, 'pattern'],
-						[322, 'name'],
-						[322, 'pattern'],
-						[323, 'pattern'],
-						[345, 'items'],
-						[347, 'items'],
-						[351, 'items'],
-						[353, 'path'],
-						[354, 'items'],
-						[359, 'items'],
-						[360, 'items'],
-						[361, 'items'],
-						[362, 'type'],
-						[363, 'items'],
-						[368, 'expression'],
-						[369, 'items'],
-						[370, 'items'],
-						[373, 'value'],
-						[374, 'returnType'],
-						[375, 'body'],
-						[376, 'argument'],
-						[377, 'argument'],
-						[378, 'argument'],
-						[379, 'argument'],
-						[380, 'trait'],
-						[381, 'trait'],
-						[382, 'path'],
-						[385, 'trait'],
-						[385, 'returnType'],
-						[386, 'returnType'],
-						[388, 'bounded'],
-						[389, 'name'],
-						[390, 'name'],
-						[391, 'type'],
-						[392, 'type'],
-						[393, 'start'],
-						[393, 'end'],
-						[394, 'start'],
-						[395, 'end'],
-						[397, 'expression'],
-						[400, 'body'],
-						[417, 'member'],
-						[418, 'member'],
-						[418, 'pattern'],
-						[419, 'name'],
-						[420, 'name'],
-						[421, 'name'],
-						[422, 'end'],
-						[423, 'start'],
-						[423, 'end'],
-						[424, 'start'],
-						[425, 'name'],
-						[426, 'name'],
-						[427, 'name'],
-						[430, 'content'],
-						[431, 'expression'],
-						[432, 'type'],
-						[433, 'content'],
-						[435, 'type'],
-						[439, 'pattern'],
-						[441, 'patternNoTopAlt'],
-						[442, 'element'],
-						[442, 'length'],
-						[443, 'element'],
-						[444, 'items'],
-						[445, 'element'],
-						[445, 'length'],
-						[450, 'type'],
-						[492, 'callee'],
-						[487, 'content'],
-						[491, 'callee'],
-						[493, 'name'],
-						[493, 'returnType'],
-						[495, 'name'],
-						[495, 'returnType']
 					]
 				}
 			]
@@ -66083,11 +65715,431 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
+		'type.primitive': {
+			root: true,
+			arms: [
+				{
+					kind: 60,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u8'
+						}
+					]
+				},
+				{
+					kind: 61,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i8'
+						}
+					]
+				},
+				{
+					kind: 62,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u16'
+						}
+					]
+				},
+				{
+					kind: 63,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i16'
+						}
+					]
+				},
+				{
+					kind: 64,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u32'
+						}
+					]
+				},
+				{
+					kind: 65,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i32'
+						}
+					]
+				},
+				{
+					kind: 66,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u64'
+						}
+					]
+				},
+				{
+					kind: 67,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i64'
+						}
+					]
+				},
+				{
+					kind: 68,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u128'
+						}
+					]
+				},
+				{
+					kind: 69,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i128'
+						}
+					]
+				},
+				{
+					kind: 70,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'isize'
+						}
+					]
+				},
+				{
+					kind: 71,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'usize'
+						}
+					]
+				},
+				{
+					kind: 72,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'f32'
+						}
+					]
+				},
+				{
+					kind: 73,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'f64'
+						}
+					]
+				},
+				{
+					kind: 74,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'bool'
+						}
+					]
+				},
+				{
+					kind: 75,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'str'
+						}
+					]
+				},
+				{
+					kind: 76,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'char'
+						}
+					]
+				}
+			]
+		},
+		'type.primitive.boolean': {
+			root: true,
+			arms: [
+				{
+					kind: 74,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.primitive.character': {
+			root: true,
+			arms: [
+				{
+					kind: 76,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.primitive.floating.float32': {
+			root: true,
+			arms: [
+				{
+					kind: 72,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.primitive.floating.float64': {
+			root: true,
+			arms: [
+				{
+					kind: 73,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.primitive.integral.int128': {
+			root: true,
+			arms: [
+				{
+					kind: 68,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u128'
+						}
+					]
+				},
+				{
+					kind: 69,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i128'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
+		'type.primitive.integral.int16': {
+			root: true,
+			arms: [
+				{
+					kind: 62,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u16'
+						}
+					]
+				},
+				{
+					kind: 63,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i16'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
+		'type.primitive.integral.int32': {
+			root: true,
+			arms: [
+				{
+					kind: 64,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u32'
+						}
+					]
+				},
+				{
+					kind: 65,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i32'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
+		'type.primitive.integral.int64': {
+			root: true,
+			arms: [
+				{
+					kind: 66,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u64'
+						}
+					]
+				},
+				{
+					kind: 67,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i64'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
+		'type.primitive.integral.int8': {
+			root: true,
+			arms: [
+				{
+					kind: 60,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'u8'
+						}
+					]
+				},
+				{
+					kind: 61,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'i8'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
+		'type.primitive.integral.size': {
+			root: true,
+			arms: [
+				{
+					kind: 70,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'isize'
+						}
+					]
+				},
+				{
+					kind: 71,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							text: 'usize'
+						}
+					]
+				}
+			],
+			modifiers: ['unsigned']
+		},
 		'type.primitive.never': {
 			root: true,
 			arms: [
 				{
 					kind: 251,
+					slots: [],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.primitive.string': {
+			root: true,
+			arms: [
+				{
+					kind: 75,
 					slots: [],
 					presets: [],
 					modifiers: {},
@@ -66295,6 +66347,12 @@ export const build: PortableBuildTable = {
 		'OperatorOverloading',
 		'ParametricPolymorphism',
 		'PatternMatching',
+		'PrimitiveCharacterTypes',
+		'PrimitivePointerSizedIntegerTypes',
+		'PrimitiveSizedNumberTypes',
+		'PrimitiveStringTypes',
+		'PrimitiveTypes',
+		'PrimitiveWideIntegerTypes',
 		'RangeExpressions',
 		'RawStrings',
 		'References',

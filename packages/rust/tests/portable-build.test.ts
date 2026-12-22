@@ -152,9 +152,11 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'literal.number.float', $value: -1.5 })).toThrow(/float_literal spells no sign, so it cannot build -1\.5/);
 	});
 
-	it('builds a boolean by the value its binding declares', () => {
+	it('builds a boolean by the value its binding declares, and a primitive type by its text', () => {
 		expect(runtime.build({ $path: 'literal.boolean', $value: true })).toBe(rust.kinds.TrueKeyword);
 		expect(runtime.build({ $path: 'literal', $value: false })).toBe(rust.kinds.FalseKeyword);
+		expect(runtime.build({ $path: 'type.primitive', $value: 'u8' })).toBe(rust.kinds.U8Keyword);
+		expect(() => runtime.build({ $path: 'type.primitive', $value: 'u9' })).toThrow(/type\.primitive builds this structure \(value "u9"\)/);
 	});
 
 	it('refuses a path the language does not build, naming the path and the language', () => {

@@ -415,10 +415,8 @@ export interface PortableIds {
 		| TSKindId.AwaitExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.Block
-		| TSKindId.BoolKeyword
 		| TSKindId.BreakExpression
 		| TSKindId.CallExpression
-		| TSKindId.CharKeyword
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
 		| TSKindId.CharLiteralEscapedSimple
@@ -435,19 +433,12 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceSimple
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldExpression
 		| TSKindId.FloatLiteral
 		| TSKindId.ForExpression
 		| TSKindId.GenBlock
 		| TSKindId.GenericFunction
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
 		| TSKindId.IfExpression
 		| TSKindId.IndexExpression
@@ -455,7 +446,6 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralDecimal
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
@@ -480,7 +470,6 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructExpression
@@ -490,15 +479,9 @@ export interface PortableIds {
 		| TSKindId.TryExpression
 		| TSKindId.TupleExpression
 		| TSKindId.TypeCastExpression
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
 		| TSKindId.UnaryExpression
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
-		| TSKindId.UsizeKeyword
 		| TSKindId.WhileExpression
 		| TSKindId.YieldExpression;
 	'expression.assignment': TSKindId.AssignmentExpression | TSKindId.CompoundAssignmentExpr;
@@ -563,18 +546,8 @@ export interface PortableIds {
 	'expression.collection.tuple': TSKindId.TupleExpression;
 	'expression.continue': TSKindId.ContinueExpression;
 	'expression.identifier':
-		| TSKindId.BoolKeyword
-		| TSKindId.CharKeyword
 		| TSKindId.Crate
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
@@ -583,14 +556,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
-		| TSKindId.Super
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
-		| TSKindId.UsizeKeyword;
+		| TSKindId.Super;
 	'expression.if': TSKindId.IfExpression;
 	'expression.instantiation': TSKindId.GenericFunction;
 	'expression.lambda': TSKindId.ClosureExpressionBlock | TSKindId.ClosureExpressionExpr;
@@ -649,18 +615,8 @@ export interface PortableIds {
 	'expression.yield': TSKindId.YieldExpression;
 	file: TSKindId.SourceFile;
 	identifier:
-		| TSKindId.BoolKeyword
-		| TSKindId.CharKeyword
 		| TSKindId.Crate
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
@@ -669,14 +625,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
-		| TSKindId.Super
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
-		| TSKindId.UsizeKeyword;
+		| TSKindId.Super;
 	'identifier.label': TSKindId.Label;
 	'identifier.lifetime': TSKindId.Lifetime;
 	'identifier.metavariable': TSKindId.Metavariable;
@@ -764,9 +713,7 @@ export interface PortableIds {
 	'modifier.visibility.public.parent': TSKindId.VisibilityModifierPub;
 	'modifier.visibility.public.restricted': TSKindId.VisibilityModifierPub;
 	pattern:
-		| TSKindId.BoolKeyword
 		| TSKindId.CapturedPattern
-		| TSKindId.CharKeyword
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
 		| TSKindId.CharLiteralEscapedSimple
@@ -779,24 +726,16 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceSimple
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldPatternNamed
 		| TSKindId.FieldPatternShorthand
 		| TSKindId.FloatLiteral
 		| TSKindId.GenericPattern
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.MacroPattern
@@ -819,7 +758,6 @@ export interface PortableIds {
 		| TSKindId.Self
 		| TSKindId.SelfModule
 		| TSKindId.SlicePattern
-		| TSKindId.StrKeyword
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructPattern
@@ -827,12 +765,6 @@ export interface PortableIds {
 		| TSKindId.TrueKeyword
 		| TSKindId.TuplePattern
 		| TSKindId.TupleStructPattern
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
-		| TSKindId.UsizeKeyword
 		| TSKindId.WildcardPattern;
 	'pattern.declaration': TSKindId.CapturedPattern | TSKindId.MutPattern | TSKindId.RefPattern;
 	'pattern.declaration.variable': TSKindId.CapturedPattern | TSKindId.MutPattern | TSKindId.RefPattern;
@@ -879,18 +811,8 @@ export interface PortableIds {
 	'pattern.expression.range.inclusive.legacy': TSKindId.RangePatternBounded;
 	'pattern.expression.reference': TSKindId.ReferencePattern;
 	'pattern.identifier':
-		| TSKindId.BoolKeyword
-		| TSKindId.CharKeyword
 		| TSKindId.Crate
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
@@ -899,14 +821,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
-		| TSKindId.Super
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
-		| TSKindId.UsizeKeyword;
+		| TSKindId.Super;
 	'pattern.literal':
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
@@ -946,10 +861,8 @@ export interface PortableIds {
 		| TSKindId.AwaitExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.Block
-		| TSKindId.BoolKeyword
 		| TSKindId.BreakExpression
 		| TSKindId.CallExpression
-		| TSKindId.CharKeyword
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
 		| TSKindId.CharLiteralEscapedSimple
@@ -973,8 +886,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.ExternCrateDeclaration
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldDeclaration
 		| TSKindId.FieldExpression
@@ -986,11 +897,6 @@ export interface PortableIds {
 		| TSKindId.FunctionSignatureItem
 		| TSKindId.GenBlock
 		| TSKindId.GenericFunction
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
 		| TSKindId.IfExpression
 		| TSKindId.ImplItem
@@ -999,7 +905,6 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralDecimal
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.LetDeclaration
 		| TSKindId.Lifetime
@@ -1037,7 +942,6 @@ export interface PortableIds {
 		| TSKindId.SelfParameter
 		| TSKindId.SignatureMethodDeclaration
 		| TSKindId.StaticItem
-		| TSKindId.StrKeyword
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructExpression
@@ -1053,17 +957,11 @@ export interface PortableIds {
 		| TSKindId.TypeCastExpression
 		| TSKindId.TypeItem
 		| TSKindId.TypeParameter
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
 		| TSKindId.UnaryExpression
 		| TSKindId.UnionItem
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
 		| TSKindId.UseDeclaration
-		| TSKindId.UsizeKeyword
 		| TSKindId.VariadicParameter
 		| TSKindId.WhileExpression
 		| TSKindId.YieldExpression;
@@ -1129,10 +1027,8 @@ export interface PortableIds {
 		| TSKindId.AwaitExpression
 		| TSKindId.BinaryExpression
 		| TSKindId.Block
-		| TSKindId.BoolKeyword
 		| TSKindId.BreakExpression
 		| TSKindId.CallExpression
-		| TSKindId.CharKeyword
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
 		| TSKindId.CharLiteralEscapedSimple
@@ -1149,19 +1045,12 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceSimple
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldExpression
 		| TSKindId.FloatLiteral
 		| TSKindId.ForExpression
 		| TSKindId.GenBlock
 		| TSKindId.GenericFunction
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
 		| TSKindId.IfExpression
 		| TSKindId.IndexExpression
@@ -1169,7 +1058,6 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralDecimal
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
@@ -1194,7 +1082,6 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructExpression
@@ -1204,15 +1091,9 @@ export interface PortableIds {
 		| TSKindId.TryExpression
 		| TSKindId.TupleExpression
 		| TSKindId.TypeCastExpression
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
 		| TSKindId.UnaryExpression
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
-		| TSKindId.UsizeKeyword
 		| TSKindId.WhileExpression
 		| TSKindId.YieldExpression;
 	'statement.if': TSKindId.IfExpression;
@@ -1329,18 +1210,8 @@ export interface PortableIds {
 	'type.expression.reference.raw': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	'type.expression.unit': TSKindId.UnitType;
 	'type.identifier':
-		| TSKindId.BoolKeyword
-		| TSKindId.CharKeyword
 		| TSKindId.Crate
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.I8Keyword
 		| TSKindId.Identifier
-		| TSKindId.IsizeKeyword
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
@@ -1349,14 +1220,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.StrKeyword
-		| TSKindId.Super
-		| TSKindId.U128Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.U8Keyword
-		| TSKindId.UsizeKeyword;
+		| TSKindId.Super;
 	'type.literal':
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
@@ -1380,8 +1244,51 @@ export interface PortableIds {
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.TrueKeyword;
-	'type.primitive': TSKindId.NeverType;
+	'type.primitive':
+		| TSKindId.BoolKeyword
+		| TSKindId.CharKeyword
+		| TSKindId.F32Keyword
+		| TSKindId.F64Keyword
+		| TSKindId.I128Keyword
+		| TSKindId.I16Keyword
+		| TSKindId.I32Keyword
+		| TSKindId.I64Keyword
+		| TSKindId.I8Keyword
+		| TSKindId.IsizeKeyword
+		| TSKindId.NeverType
+		| TSKindId.StrKeyword
+		| TSKindId.U128Keyword
+		| TSKindId.U16Keyword
+		| TSKindId.U32Keyword
+		| TSKindId.U64Keyword
+		| TSKindId.U8Keyword
+		| TSKindId.UsizeKeyword;
+	'type.primitive.boolean': TSKindId.BoolKeyword;
+	'type.primitive.character': TSKindId.CharKeyword;
+	'type.primitive.floating': TSKindId.F32Keyword | TSKindId.F64Keyword;
+	'type.primitive.floating.float32': TSKindId.F32Keyword;
+	'type.primitive.floating.float64': TSKindId.F64Keyword;
+	'type.primitive.integral':
+		| TSKindId.I128Keyword
+		| TSKindId.I16Keyword
+		| TSKindId.I32Keyword
+		| TSKindId.I64Keyword
+		| TSKindId.I8Keyword
+		| TSKindId.IsizeKeyword
+		| TSKindId.U128Keyword
+		| TSKindId.U16Keyword
+		| TSKindId.U32Keyword
+		| TSKindId.U64Keyword
+		| TSKindId.U8Keyword
+		| TSKindId.UsizeKeyword;
+	'type.primitive.integral.int128': TSKindId.I128Keyword | TSKindId.U128Keyword;
+	'type.primitive.integral.int16': TSKindId.I16Keyword | TSKindId.U16Keyword;
+	'type.primitive.integral.int32': TSKindId.I32Keyword | TSKindId.U32Keyword;
+	'type.primitive.integral.int64': TSKindId.I64Keyword | TSKindId.U64Keyword;
+	'type.primitive.integral.int8': TSKindId.I8Keyword | TSKindId.U8Keyword;
+	'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 	'type.primitive.never': TSKindId.NeverType;
+	'type.primitive.string': TSKindId.StrKeyword;
 	'type.qualified': TSKindId.BracketedType;
 }
 
@@ -1631,28 +1538,7 @@ export interface PortableTexts {
 	'element.struct.field': never;
 	'element.type_argument': never;
 	'element.type_binding': never;
-	expression:
-		| '()'
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	expression: '()' | 'crate' | 'self' | 'super';
 	'expression.assignment': never;
 	'expression.assignment.compound': never;
 	'expression.assignment.compound.add': never;
@@ -1704,27 +1590,7 @@ export interface PortableTexts {
 	'expression.collection.struct': never;
 	'expression.collection.tuple': never;
 	'expression.continue': never;
-	'expression.identifier':
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	'expression.identifier': 'crate' | 'self' | 'super';
 	'expression.if': never;
 	'expression.instantiation': never;
 	'expression.lambda': never;
@@ -1748,27 +1614,7 @@ export interface PortableTexts {
 	'expression.unit': '()';
 	'expression.yield': never;
 	file: never;
-	identifier:
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	identifier: 'crate' | 'self' | 'super';
 	'identifier.label': never;
 	'identifier.lifetime': never;
 	'identifier.metavariable': never;
@@ -1802,29 +1648,7 @@ export interface PortableTexts {
 	'modifier.visibility.public.internal': 'crate';
 	'modifier.visibility.public.parent': never;
 	'modifier.visibility.public.restricted': never;
-	pattern:
-		| '..'
-		| '_'
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	pattern: '..' | '_' | 'crate' | 'self' | 'super';
 	'pattern.declaration': never;
 	'pattern.declaration.variable': never;
 	'pattern.element': '..';
@@ -1848,56 +1672,14 @@ export interface PortableTexts {
 	'pattern.expression.range.inclusive': never;
 	'pattern.expression.range.inclusive.legacy': never;
 	'pattern.expression.reference': never;
-	'pattern.identifier':
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	'pattern.identifier': 'crate' | 'self' | 'super';
 	'pattern.literal': never;
 	'pattern.or': never;
 	'pattern.statement': never;
 	'pattern.statement.block': never;
 	'pattern.statement.block.const': never;
 	'pattern.wildcard': '_';
-	statement:
-		| '()'
-		| ';'
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	statement: '()' | ';' | 'crate' | 'self' | 'super';
 	'statement.attribute': never;
 	'statement.block': never;
 	'statement.block.async': never;
@@ -1909,28 +1691,7 @@ export interface PortableTexts {
 	'statement.continue': never;
 	'statement.declaration': never;
 	'statement.empty': ';';
-	'statement.expression':
-		| '()'
-		| 'bool'
-		| 'char'
-		| 'crate'
-		| 'f32'
-		| 'f64'
-		| 'i128'
-		| 'i16'
-		| 'i32'
-		| 'i64'
-		| 'i8'
-		| 'isize'
-		| 'self'
-		| 'str'
-		| 'super'
-		| 'u128'
-		| 'u16'
-		| 'u32'
-		| 'u64'
-		| 'u8'
-		| 'usize';
+	'statement.expression': '()' | 'crate' | 'self' | 'super';
 	'statement.if': never;
 	'statement.import': never;
 	'statement.import.private': never;
@@ -1983,10 +1744,12 @@ export interface PortableTexts {
 	'type.expression.reference': never;
 	'type.expression.reference.raw': never;
 	'type.expression.unit': '()';
-	'type.identifier':
+	'type.identifier': 'crate' | 'self' | 'super';
+	'type.literal': never;
+	'type.primitive':
+		| '!'
 		| 'bool'
 		| 'char'
-		| 'crate'
 		| 'f32'
 		| 'f64'
 		| 'i128'
@@ -1995,18 +1758,39 @@ export interface PortableTexts {
 		| 'i64'
 		| 'i8'
 		| 'isize'
-		| 'self'
 		| 'str'
-		| 'super'
 		| 'u128'
 		| 'u16'
 		| 'u32'
 		| 'u64'
 		| 'u8'
 		| 'usize';
-	'type.literal': never;
-	'type.primitive': '!';
+	'type.primitive.boolean': 'bool';
+	'type.primitive.character': 'char';
+	'type.primitive.floating': 'f32' | 'f64';
+	'type.primitive.floating.float32': 'f32';
+	'type.primitive.floating.float64': 'f64';
+	'type.primitive.integral':
+		| 'i128'
+		| 'i16'
+		| 'i32'
+		| 'i64'
+		| 'i8'
+		| 'isize'
+		| 'u128'
+		| 'u16'
+		| 'u32'
+		| 'u64'
+		| 'u8'
+		| 'usize';
+	'type.primitive.integral.int128': 'i128' | 'u128';
+	'type.primitive.integral.int16': 'i16' | 'u16';
+	'type.primitive.integral.int32': 'i32' | 'u32';
+	'type.primitive.integral.int64': 'i64' | 'u64';
+	'type.primitive.integral.int8': 'i8' | 'u8';
+	'type.primitive.integral.size': 'isize' | 'usize';
 	'type.primitive.never': '!';
+	'type.primitive.string': 'str';
 	'type.qualified': never;
 }
 
@@ -3043,8 +2827,41 @@ export interface PortableKindsAt {
 	'type.expression.unit': { readonly $path: 'type.expression.unit' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.literal': { readonly $namespace: 'type.literal' };
-	'type.primitive': { readonly $path: 'type.primitive'; readonly never: PortableKindsAt['type.primitive.never'] };
+	'type.primitive': {
+		readonly $path: 'type.primitive';
+		readonly boolean: PortableKindsAt['type.primitive.boolean'];
+		readonly character: PortableKindsAt['type.primitive.character'];
+		readonly floating: PortableKindsAt['type.primitive.floating'];
+		readonly integral: PortableKindsAt['type.primitive.integral'];
+		readonly never: PortableKindsAt['type.primitive.never'];
+		readonly string: PortableKindsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': { readonly $path: 'type.primitive.boolean' };
+	'type.primitive.character': { readonly $path: 'type.primitive.character' };
+	'type.primitive.floating': {
+		readonly $path: 'type.primitive.floating';
+		readonly float32: PortableKindsAt['type.primitive.floating.float32'];
+		readonly float64: PortableKindsAt['type.primitive.floating.float64'];
+	};
+	'type.primitive.floating.float32': { readonly $path: 'type.primitive.floating.float32' };
+	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
+	'type.primitive.integral': {
+		readonly $path: 'type.primitive.integral';
+		readonly int128: PortableKindsAt['type.primitive.integral.int128'];
+		readonly int16: PortableKindsAt['type.primitive.integral.int16'];
+		readonly int32: PortableKindsAt['type.primitive.integral.int32'];
+		readonly int64: PortableKindsAt['type.primitive.integral.int64'];
+		readonly int8: PortableKindsAt['type.primitive.integral.int8'];
+		readonly size: PortableKindsAt['type.primitive.integral.size'];
+	};
+	'type.primitive.integral.int128': { readonly $path: 'type.primitive.integral.int128' };
+	'type.primitive.integral.int16': { readonly $path: 'type.primitive.integral.int16' };
+	'type.primitive.integral.int32': { readonly $path: 'type.primitive.integral.int32' };
+	'type.primitive.integral.int64': { readonly $path: 'type.primitive.integral.int64' };
+	'type.primitive.integral.int8': { readonly $path: 'type.primitive.integral.int8' };
+	'type.primitive.integral.size': { readonly $path: 'type.primitive.integral.size' };
 	'type.primitive.never': { readonly $path: 'type.primitive.never' };
+	'type.primitive.string': { readonly $path: 'type.primitive.string' };
 	'type.qualified': { readonly $path: 'type.qualified' };
 }
 
@@ -5668,12 +5485,107 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['type.primitive']
-	> & { readonly never: PortableIsAt['type.primitive.never'] };
+	> & {
+		readonly boolean: PortableIsAt['type.primitive.boolean'];
+		readonly character: PortableIsAt['type.primitive.character'];
+		readonly floating: PortableIsAt['type.primitive.floating'];
+		readonly integral: PortableIsAt['type.primitive.integral'];
+		readonly never: PortableIsAt['type.primitive.never'];
+		readonly string: PortableIsAt['type.primitive.string'];
+	};
+	'type.primitive.boolean': PortableGuard<
+		PortableIds['type.primitive.boolean'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.boolean']
+	> & {};
+	'type.primitive.character': PortableGuard<
+		PortableIds['type.primitive.character'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.character']
+	> & {};
+	'type.primitive.floating': PortableGuard<
+		PortableIds['type.primitive.floating'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating']
+	> & {
+		readonly float32: PortableIsAt['type.primitive.floating.float32'];
+		readonly float64: PortableIsAt['type.primitive.floating.float64'];
+	};
+	'type.primitive.floating.float32': PortableGuard<
+		PortableIds['type.primitive.floating.float32'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating.float32']
+	> & {};
+	'type.primitive.floating.float64': PortableGuard<
+		PortableIds['type.primitive.floating.float64'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.floating.float64']
+	> & {};
+	'type.primitive.integral': PortableGuard<
+		PortableIds['type.primitive.integral'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral']
+	> & {
+		readonly int128: PortableIsAt['type.primitive.integral.int128'];
+		readonly int16: PortableIsAt['type.primitive.integral.int16'];
+		readonly int32: PortableIsAt['type.primitive.integral.int32'];
+		readonly int64: PortableIsAt['type.primitive.integral.int64'];
+		readonly int8: PortableIsAt['type.primitive.integral.int8'];
+		readonly size: PortableIsAt['type.primitive.integral.size'];
+	};
+	'type.primitive.integral.int128': PortableGuard<
+		PortableIds['type.primitive.integral.int128'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.int128']
+	> & {};
+	'type.primitive.integral.int16': PortableGuard<
+		PortableIds['type.primitive.integral.int16'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.int16']
+	> & {};
+	'type.primitive.integral.int32': PortableGuard<
+		PortableIds['type.primitive.integral.int32'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.int32']
+	> & {};
+	'type.primitive.integral.int64': PortableGuard<
+		PortableIds['type.primitive.integral.int64'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.int64']
+	> & {};
+	'type.primitive.integral.int8': PortableGuard<
+		PortableIds['type.primitive.integral.int8'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.int8']
+	> & {};
+	'type.primitive.integral.size': PortableGuard<
+		PortableIds['type.primitive.integral.size'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.integral.size']
+	> & {};
 	'type.primitive.never': PortableGuard<
 		PortableIds['type.primitive.never'],
 		RustNode,
 		TSKindId,
 		PortableTexts['type.primitive.never']
+	> & {};
+	'type.primitive.string': PortableGuard<
+		PortableIds['type.primitive.string'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.primitive.string']
 	> & {};
 	'type.qualified': PortableGuard<
 		PortableIds['type.qualified'],
@@ -6281,10 +6193,8 @@ const table: PortableTable = {
 				TSKindId.AwaitExpression,
 				TSKindId.BinaryExpression,
 				TSKindId.Block,
-				TSKindId.BoolKeyword,
 				TSKindId.BreakExpression,
 				TSKindId.CallExpression,
-				TSKindId.CharKeyword,
 				TSKindId.CharLiteralEmpty,
 				TSKindId.CharLiteralEscapedHex,
 				TSKindId.CharLiteralEscapedSimple,
@@ -6301,19 +6211,12 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceSimple,
 				TSKindId.EscapeSequenceUnicodeBraced,
 				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldExpression,
 				TSKindId.FloatLiteral,
 				TSKindId.ForExpression,
 				TSKindId.GenBlock,
 				TSKindId.GenericFunction,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
 				TSKindId.IfExpression,
 				TSKindId.IndexExpression,
@@ -6321,7 +6224,6 @@ const table: PortableTable = {
 				TSKindId.IntegerLiteralDecimal,
 				TSKindId.IntegerLiteralHex,
 				TSKindId.IntegerLiteralOctal,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.LoopExpression,
@@ -6346,7 +6248,6 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructExpression,
@@ -6356,15 +6257,9 @@ const table: PortableTable = {
 				TSKindId.TryExpression,
 				TSKindId.TupleExpression,
 				TSKindId.TypeCastExpression,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
 				TSKindId.UnaryExpression,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
-				TSKindId.UsizeKeyword,
 				TSKindId.WhileExpression,
 				TSKindId.YieldExpression
 			],
@@ -6453,18 +6348,8 @@ const table: PortableTable = {
 		'expression.continue': { ids: [TSKindId.ContinueExpression], exact: true, targets: ['statement.continue'] },
 		'expression.identifier': {
 			ids: [
-				TSKindId.BoolKeyword,
-				TSKindId.CharKeyword,
 				TSKindId.Crate,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
@@ -6473,14 +6358,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
-				TSKindId.Super,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
-				TSKindId.UsizeKeyword
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -6565,18 +6443,8 @@ const table: PortableTable = {
 		file: { ids: [TSKindId.SourceFile], exact: true },
 		identifier: {
 			ids: [
-				TSKindId.BoolKeyword,
-				TSKindId.CharKeyword,
 				TSKindId.Crate,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
@@ -6585,14 +6453,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
-				TSKindId.Super,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
-				TSKindId.UsizeKeyword
+				TSKindId.Super
 			],
 			exact: true
 		},
@@ -6721,9 +6582,7 @@ const table: PortableTable = {
 		'modifier.visibility.public.restricted': { ids: [TSKindId.VisibilityModifierPub], exact: false },
 		pattern: {
 			ids: [
-				TSKindId.BoolKeyword,
 				TSKindId.CapturedPattern,
-				TSKindId.CharKeyword,
 				TSKindId.CharLiteralEmpty,
 				TSKindId.CharLiteralEscapedHex,
 				TSKindId.CharLiteralEscapedSimple,
@@ -6736,24 +6595,16 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceSimple,
 				TSKindId.EscapeSequenceUnicodeBraced,
 				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldPatternNamed,
 				TSKindId.FieldPatternShorthand,
 				TSKindId.FloatLiteral,
 				TSKindId.GenericPattern,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
 				TSKindId.IntegerLiteralBinary,
 				TSKindId.IntegerLiteralDecimal,
 				TSKindId.IntegerLiteralHex,
 				TSKindId.IntegerLiteralOctal,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.MacroPattern,
@@ -6776,7 +6627,6 @@ const table: PortableTable = {
 				TSKindId.Self,
 				TSKindId.SelfModule,
 				TSKindId.SlicePattern,
-				TSKindId.StrKeyword,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructPattern,
@@ -6784,12 +6634,6 @@ const table: PortableTable = {
 				TSKindId.TrueKeyword,
 				TSKindId.TuplePattern,
 				TSKindId.TupleStructPattern,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
-				TSKindId.UsizeKeyword,
 				TSKindId.WildcardPattern
 			],
 			exact: true,
@@ -6857,18 +6701,8 @@ const table: PortableTable = {
 		'pattern.expression.reference': { ids: [TSKindId.ReferencePattern], exact: true },
 		'pattern.identifier': {
 			ids: [
-				TSKindId.BoolKeyword,
-				TSKindId.CharKeyword,
 				TSKindId.Crate,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
@@ -6877,14 +6711,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
-				TSKindId.Super,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
-				TSKindId.UsizeKeyword
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -6934,10 +6761,8 @@ const table: PortableTable = {
 				TSKindId.AwaitExpression,
 				TSKindId.BinaryExpression,
 				TSKindId.Block,
-				TSKindId.BoolKeyword,
 				TSKindId.BreakExpression,
 				TSKindId.CallExpression,
-				TSKindId.CharKeyword,
 				TSKindId.CharLiteralEmpty,
 				TSKindId.CharLiteralEscapedHex,
 				TSKindId.CharLiteralEscapedSimple,
@@ -6961,8 +6786,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceUnicodeBraced,
 				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.ExternCrateDeclaration,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldDeclaration,
 				TSKindId.FieldExpression,
@@ -6974,11 +6797,6 @@ const table: PortableTable = {
 				TSKindId.FunctionSignatureItem,
 				TSKindId.GenBlock,
 				TSKindId.GenericFunction,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
 				TSKindId.IfExpression,
 				TSKindId.ImplItem,
@@ -6987,7 +6805,6 @@ const table: PortableTable = {
 				TSKindId.IntegerLiteralDecimal,
 				TSKindId.IntegerLiteralHex,
 				TSKindId.IntegerLiteralOctal,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.LetDeclaration,
 				TSKindId.Lifetime,
@@ -7025,7 +6842,6 @@ const table: PortableTable = {
 				TSKindId.SelfParameter,
 				TSKindId.SignatureMethodDeclaration,
 				TSKindId.StaticItem,
-				TSKindId.StrKeyword,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructExpression,
@@ -7041,17 +6857,11 @@ const table: PortableTable = {
 				TSKindId.TypeCastExpression,
 				TSKindId.TypeItem,
 				TSKindId.TypeParameter,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
 				TSKindId.UnaryExpression,
 				TSKindId.UnionItem,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
 				TSKindId.UseDeclaration,
-				TSKindId.UsizeKeyword,
 				TSKindId.VariadicParameter,
 				TSKindId.WhileExpression,
 				TSKindId.YieldExpression
@@ -7153,10 +6963,8 @@ const table: PortableTable = {
 				TSKindId.AwaitExpression,
 				TSKindId.BinaryExpression,
 				TSKindId.Block,
-				TSKindId.BoolKeyword,
 				TSKindId.BreakExpression,
 				TSKindId.CallExpression,
-				TSKindId.CharKeyword,
 				TSKindId.CharLiteralEmpty,
 				TSKindId.CharLiteralEscapedHex,
 				TSKindId.CharLiteralEscapedSimple,
@@ -7173,19 +6981,12 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceSimple,
 				TSKindId.EscapeSequenceUnicodeBraced,
 				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldExpression,
 				TSKindId.FloatLiteral,
 				TSKindId.ForExpression,
 				TSKindId.GenBlock,
 				TSKindId.GenericFunction,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
 				TSKindId.IfExpression,
 				TSKindId.IndexExpression,
@@ -7193,7 +6994,6 @@ const table: PortableTable = {
 				TSKindId.IntegerLiteralDecimal,
 				TSKindId.IntegerLiteralHex,
 				TSKindId.IntegerLiteralOctal,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.LoopExpression,
@@ -7218,7 +7018,6 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructExpression,
@@ -7228,15 +7027,9 @@ const table: PortableTable = {
 				TSKindId.TryExpression,
 				TSKindId.TupleExpression,
 				TSKindId.TypeCastExpression,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
 				TSKindId.UnaryExpression,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
-				TSKindId.UsizeKeyword,
 				TSKindId.WhileExpression,
 				TSKindId.YieldExpression
 			],
@@ -7387,18 +7180,8 @@ const table: PortableTable = {
 		'type.expression.unit': { ids: [TSKindId.UnitType], exact: true },
 		'type.identifier': {
 			ids: [
-				TSKindId.BoolKeyword,
-				TSKindId.CharKeyword,
 				TSKindId.Crate,
-				TSKindId.F32Keyword,
-				TSKindId.F64Keyword,
-				TSKindId.I128Keyword,
-				TSKindId.I16Keyword,
-				TSKindId.I32Keyword,
-				TSKindId.I64Keyword,
-				TSKindId.I8Keyword,
 				TSKindId.Identifier,
-				TSKindId.IsizeKeyword,
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
@@ -7407,14 +7190,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.StrKeyword,
-				TSKindId.Super,
-				TSKindId.U128Keyword,
-				TSKindId.U16Keyword,
-				TSKindId.U32Keyword,
-				TSKindId.U64Keyword,
-				TSKindId.U8Keyword,
-				TSKindId.UsizeKeyword
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -7447,8 +7223,59 @@ const table: PortableTable = {
 			exact: true,
 			targets: ['literal']
 		},
-		'type.primitive': { ids: [TSKindId.NeverType], exact: true },
+		'type.primitive': {
+			ids: [
+				TSKindId.BoolKeyword,
+				TSKindId.CharKeyword,
+				TSKindId.F32Keyword,
+				TSKindId.F64Keyword,
+				TSKindId.I128Keyword,
+				TSKindId.I16Keyword,
+				TSKindId.I32Keyword,
+				TSKindId.I64Keyword,
+				TSKindId.I8Keyword,
+				TSKindId.IsizeKeyword,
+				TSKindId.NeverType,
+				TSKindId.StrKeyword,
+				TSKindId.U128Keyword,
+				TSKindId.U16Keyword,
+				TSKindId.U32Keyword,
+				TSKindId.U64Keyword,
+				TSKindId.U8Keyword,
+				TSKindId.UsizeKeyword
+			],
+			exact: true
+		},
+		'type.primitive.boolean': { ids: [TSKindId.BoolKeyword], exact: true },
+		'type.primitive.character': { ids: [TSKindId.CharKeyword], exact: true },
+		'type.primitive.floating': { ids: [TSKindId.F32Keyword, TSKindId.F64Keyword], exact: true },
+		'type.primitive.floating.float32': { ids: [TSKindId.F32Keyword], exact: true },
+		'type.primitive.floating.float64': { ids: [TSKindId.F64Keyword], exact: true },
+		'type.primitive.integral': {
+			ids: [
+				TSKindId.I128Keyword,
+				TSKindId.I16Keyword,
+				TSKindId.I32Keyword,
+				TSKindId.I64Keyword,
+				TSKindId.I8Keyword,
+				TSKindId.IsizeKeyword,
+				TSKindId.U128Keyword,
+				TSKindId.U16Keyword,
+				TSKindId.U32Keyword,
+				TSKindId.U64Keyword,
+				TSKindId.U8Keyword,
+				TSKindId.UsizeKeyword
+			],
+			exact: true
+		},
+		'type.primitive.integral.int128': { ids: [TSKindId.I128Keyword, TSKindId.U128Keyword], exact: true },
+		'type.primitive.integral.int16': { ids: [TSKindId.I16Keyword, TSKindId.U16Keyword], exact: true },
+		'type.primitive.integral.int32': { ids: [TSKindId.I32Keyword, TSKindId.U32Keyword], exact: true },
+		'type.primitive.integral.int64': { ids: [TSKindId.I64Keyword, TSKindId.U64Keyword], exact: true },
+		'type.primitive.integral.int8': { ids: [TSKindId.I8Keyword, TSKindId.U8Keyword], exact: true },
+		'type.primitive.integral.size': { ids: [TSKindId.IsizeKeyword, TSKindId.UsizeKeyword], exact: true },
 		'type.primitive.never': { ids: [TSKindId.NeverType], exact: true },
+		'type.primitive.string': { ids: [TSKindId.StrKeyword], exact: true },
 		'type.qualified': { ids: [TSKindId.BracketedType], exact: true }
 	},
 	entries: {
@@ -7710,7 +7537,10 @@ const table: PortableTable = {
 		],
 		[TSKindId.BlockCommentRegular]: [{ path: 'comment.text', within: [], test: [] }],
 		[TSKindId.BlockKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.BoolKeyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.BoolKeyword]: [
+			{ path: 'type.primitive.boolean', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.BoundedType]: [{ path: 'type.dynamic.bare', within: [], test: [] }],
 		[TSKindId.BracketedType]: [{ path: 'type.qualified', within: [], test: [] }],
 		[TSKindId.BreakExpression]: [{ path: 'statement.break', within: [], test: [] }],
@@ -7748,7 +7578,10 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.CapturedPattern]: [{ path: 'pattern.declaration.variable', within: [], test: [] }],
-		[TSKindId.CharKeyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.CharKeyword]: [
+			{ path: 'type.primitive.character', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.CharLiteralEmpty]: [{ path: 'literal.character', within: [], test: [] }],
 		[TSKindId.CharLiteralEscapedHex]: [{ path: 'literal.character', within: [], test: [] }],
 		[TSKindId.CharLiteralEscapedSimple]: [{ path: 'literal.character', within: [], test: [] }],
@@ -8528,8 +8361,14 @@ const table: PortableTable = {
 			{ path: 'declaration.import.package', within: [], test: [] }
 		],
 		[TSKindId.ExternModifier]: [{ path: 'modifier.extern', within: [], test: [] }],
-		[TSKindId.F32Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.F64Keyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.F32Keyword]: [
+			{ path: 'type.primitive.floating.float32', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.F64Keyword]: [
+			{ path: 'type.primitive.floating.float64', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.FalseKeyword]: [
 			{ path: 'literal.boolean.false', within: [], test: [], refines: ['literal.boolean'] },
 			{ path: 'literal.boolean', within: [], test: [] }
@@ -8841,11 +8680,26 @@ const table: PortableTable = {
 		[TSKindId.GenericType]: [{ path: 'type.expression.instantiation', within: [], test: [] }],
 		[TSKindId.GenericTypeWithTurbofish]: [{ path: 'type.expression.instantiation.turbofish', within: [], test: [] }],
 		[TSKindId.HigherRankedTraitBound]: [{ path: 'clause.bounds.higher_ranked', within: [], test: [] }],
-		[TSKindId.I128Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.I16Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.I32Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.I64Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.I8Keyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.I128Keyword]: [
+			{ path: 'type.primitive.integral.int128', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.I16Keyword]: [
+			{ path: 'type.primitive.integral.int16', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.I32Keyword]: [
+			{ path: 'type.primitive.integral.int32', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.I64Keyword]: [
+			{ path: 'type.primitive.integral.int64', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.I8Keyword]: [
+			{ path: 'type.primitive.integral.int8', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.IdentKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfExpression]: [{ path: 'statement.if', within: [], test: [] }],
@@ -8855,7 +8709,10 @@ const table: PortableTable = {
 		[TSKindId.IntegerLiteralDecimal]: [{ path: 'literal.number.integer', within: [], test: [] }],
 		[TSKindId.IntegerLiteralHex]: [{ path: 'literal.number.integer.hex', within: [], test: [] }],
 		[TSKindId.IntegerLiteralOctal]: [{ path: 'literal.number.integer.octal', within: [], test: [] }],
-		[TSKindId.IsizeKeyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.IsizeKeyword]: [
+			{ path: 'type.primitive.integral.size', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.ItemKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.Label]: [{ path: 'identifier.label', within: [], test: [] }],
 		[TSKindId.LastMatchArm]: [{ path: 'clause.case.match', within: [], test: [] }],
@@ -9865,7 +9722,10 @@ const table: PortableTable = {
 			{ path: 'declaration.variable', within: [], test: [] }
 		],
 		[TSKindId.StmtKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
-		[TSKindId.StrKeyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.StrKeyword]: [
+			{ path: 'type.primitive.string', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.StringContent]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.StringLiteral]: [
 			{
@@ -10435,11 +10295,26 @@ const table: PortableTable = {
 			{ path: 'declaration.type.type_alias', within: [], test: [] }
 		],
 		[TSKindId.TypeParameter]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
-		[TSKindId.U128Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.U16Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.U32Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.U64Keyword]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.U8Keyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.U128Keyword]: [
+			{ path: 'type.primitive.integral.int128', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.U16Keyword]: [
+			{ path: 'type.primitive.integral.int16', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.U32Keyword]: [
+			{ path: 'type.primitive.integral.int32', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.U64Keyword]: [
+			{ path: 'type.primitive.integral.int64', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
+		[TSKindId.U8Keyword]: [
+			{ path: 'type.primitive.integral.int8', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.UnaryExpression]: [
 			{ path: 'expression.unary', within: [], test: [] },
 			{
@@ -10662,7 +10537,10 @@ const table: PortableTable = {
 		],
 		[TSKindId.UseList]: [{ path: 'clause.import.list', within: [], test: [] }],
 		[TSKindId.UseWildcard]: [{ path: 'clause.import.wildcard', within: [], test: [] }],
-		[TSKindId.UsizeKeyword]: [{ path: 'identifier', within: [], test: [] }],
+		[TSKindId.UsizeKeyword]: [
+			{ path: 'type.primitive.integral.size', within: [], test: [], refines: ['type.primitive'] },
+			{ path: 'type.primitive', within: [], test: [] }
+		],
 		[TSKindId.VariadicParameter]: [{ path: 'declaration.parameter.variadic', within: [], test: [] }],
 		[TSKindId.VisKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.VisibilityModifierPub]: [
@@ -10947,6 +10825,12 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		static: { op: 'and', of: [] }
 	},
 	[TSKindId.TraitItem]: { unsafe: { op: 'present', slots: { '213': 1 } } },
+	[TSKindId.U128Keyword]: { unsigned: { op: 'and', of: [] } },
+	[TSKindId.U16Keyword]: { unsigned: { op: 'and', of: [] } },
+	[TSKindId.U32Keyword]: { unsigned: { op: 'and', of: [] } },
+	[TSKindId.U64Keyword]: { unsigned: { op: 'and', of: [] } },
+	[TSKindId.U8Keyword]: { unsigned: { op: 'and', of: [] } },
+	[TSKindId.UsizeKeyword]: { unsigned: { op: 'and', of: [] } },
 	[TSKindId.VariadicParameter]: { mutable: { op: 'present', slots: { '231': 0 } } }
 } satisfies QueryModifiers);
 
@@ -10966,7 +10850,12 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	179: { content: { move: { types: [], kinds: [307, 308] } } },
-	189: { content: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } } },
+	189: {
+		content: {
+			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] }
+		}
+	},
 	195: {
 		declarations: {
 			async: { types: [], kinds: [208, 209] },
@@ -10994,6 +10883,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11001,6 +10891,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -11017,6 +10908,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -11033,6 +10925,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		value: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11040,6 +10933,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11047,6 +10941,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11054,15 +10949,29 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
-	215: { bounds: { exclusive: { types: [], kinds: [249] }, writable: { types: [392], kinds: [] } } },
-	217: { type: { exclusive: { types: [], kinds: [249] }, writable: { types: [392], kinds: [] } } },
+	215: {
+		bounds: {
+			exclusive: { types: [], kinds: [249] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			writable: { types: [392], kinds: [] }
+		}
+	},
+	217: {
+		type: {
+			exclusive: { types: [], kinds: [249] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			writable: { types: [392], kinds: [] }
+		}
+	},
 	219: {
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		default: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } }
@@ -11071,6 +10980,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		default: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11084,6 +10994,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		value: {
@@ -11114,6 +11025,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11121,14 +11033,20 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
-		trait: { exclusive: { types: [], kinds: [249] }, writable: { types: [392], kinds: [] } }
+		trait: {
+			exclusive: { types: [], kinds: [249] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
+			writable: { types: [392], kinds: [] }
+		}
 	},
 	248: {
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11136,6 +11054,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11234,6 +11153,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11546,6 +11466,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11553,6 +11474,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		items: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11604,6 +11526,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11666,6 +11589,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11673,6 +11597,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11680,6 +11605,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		bounded: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11687,6 +11613,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11694,6 +11621,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11781,6 +11709,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			exclusive: { types: [], kinds: [249] },
 			mutable: { types: [], kinds: [231, 232] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11799,6 +11728,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11807,6 +11737,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11830,6 +11761,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		element: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		},
 		length: {
@@ -11846,6 +11778,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		element: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11905,6 +11838,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		type: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11921,6 +11855,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	},
@@ -11928,6 +11863,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		returnType: {
 			exclusive: { types: [], kinds: [249] },
 			unsafe: { types: [], kinds: [386] },
+			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] },
 			writable: { types: [392], kinds: [] }
 		}
 	}
@@ -12046,7 +11982,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'move' };
 	}
 	interface NonSpecialToken {
-		readonly __slotModifiers__?: { readonly content: 'byte' };
+		readonly __slotModifiers__?: { readonly content: 'byte' | 'unsigned' };
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {
@@ -12067,48 +12003,51 @@ declare module '../types.js' {
 		};
 	}
 	interface FieldDeclaration {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ConstItem {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface StaticItem {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface TypeItem {
-		readonly __slotModifiers__?: { readonly value: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly value: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionItem {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionSignatureItem {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ImplItem {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TraitBounds {
-		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounds: 'exclusive' | 'unsigned' | 'writable' };
 	}
 	interface RemovedTraitBound {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsigned' | 'writable' };
 	}
 	interface ConstParameter {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable'; readonly default: 'byte' };
+		readonly __slotModifiers__?: {
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly default: 'byte';
+		};
 	}
 	interface TypeParameter {
-		readonly __slotModifiers__?: { readonly default: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly default: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface LetDeclaration {
 		readonly __slotModifiers__?: {
 			readonly name: 'byReference' | 'byte' | 'exclusive' | 'mutable';
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 			readonly value: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -12118,20 +12057,20 @@ declare module '../types.js' {
 	interface Parameter {
 		readonly __slotModifiers__?: {
 			readonly name: 'byReference' | 'byte' | 'exclusive' | 'mutable';
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface BracketedType {
 		readonly __slotModifiers__?: {
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
-			readonly trait: 'exclusive' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
+			readonly trait: 'exclusive' | 'unsigned' | 'writable';
 		};
 	}
 	interface TypeBinding {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ReferenceType {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface UnaryExpression {
 		readonly __slotModifiers__?: {
@@ -12164,7 +12103,7 @@ declare module '../types.js' {
 	interface TypeCastExpression {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
-			readonly type: 'exclusive' | 'unsafe' | 'writable';
+			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 		};
 	}
 	interface ReturnExpression {
@@ -12293,10 +12232,10 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
 	interface ParenthesizedType {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TupleTypeElements {
-		readonly __slotModifiers__?: { readonly items: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly items: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface AttributedElement {
 		readonly __slotModifiers__?: {
@@ -12319,7 +12258,7 @@ declare module '../types.js' {
 		};
 	}
 	interface ClosureExpressionBlock {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ClosureExpressionExpr {
 		readonly __slotModifiers__?: {
@@ -12347,19 +12286,19 @@ declare module '../types.js' {
 		};
 	}
 	interface FunctionTypeTraitForm {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface FunctionTypeFnForm {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface WherePredicateTypeBound {
-		readonly __slotModifiers__?: { readonly bounded: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly bounded: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface PointerTypeConst {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface PointerTypeMut {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface RangeExpressionBounded {
 		readonly __slotModifiers__?: {
@@ -12403,7 +12342,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly start: 'byte' };
 	}
 	interface AttributedParameter {
-		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface Argument {
 		readonly __slotModifiers__?: {
@@ -12411,10 +12350,10 @@ declare module '../types.js' {
 		};
 	}
 	interface AttributedOrderedField {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TypeArgument {
-		readonly __slotModifiers__?: { readonly content: 'byte' | 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly content: 'byte' | 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface ParenthesizedPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
@@ -12424,12 +12363,12 @@ declare module '../types.js' {
 	}
 	interface ArrayTypeSemi {
 		readonly __slotModifiers__?: {
-			readonly element: 'exclusive' | 'unsafe' | 'writable';
+			readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
 			readonly length: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
 	interface ArrayTypeList {
-		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface TuplePatternElements {
 		readonly __slotModifiers__?: { readonly items: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
@@ -12467,7 +12406,7 @@ declare module '../types.js' {
 		};
 	}
 	interface ReceiverParameterDeclaration {
-		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface AttributedParameterReceiver {
 		readonly __slotModifiers__?: { readonly content: 'mutable' | 'reference' };
@@ -12476,9 +12415,9 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
 	interface MethodDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface SignatureMethodDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'writable' };
+		readonly __slotModifiers__?: { readonly returnType: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 }

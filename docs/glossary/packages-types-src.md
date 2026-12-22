@@ -1940,11 +1940,7 @@ An attribute's `expression`, held where the content is no name. A build writes t
 
 ### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
 
-The area feature of typescript's types beside the shared ones: `type.primitive.string`, a name typescript reserves and no other language with bindings does, and a decorator's call's type arguments.
-
-### `packages/types/src/vocabulary/features/typescript-types/type.ts::Type`
-
-The typescript-types type namespace: the string type's text path.
+The area feature of typescript's types beside the shared ones: a decorator's call's type arguments.
 
 ### `packages/types/src/vocabulary/features/typescript-types/attribute.ts::Attribute`
 
@@ -3320,7 +3316,7 @@ A function type's `typeParameters`: the type parameters and lifetimes a generic 
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes`
 
-The primitive-types vocabulary feature: the boolean and floating types a language reserves names for, `type.primitive.boolean`, `type.primitive.floating` and `type.primitive.floating.float64`. Typescript and java compose it. Rust and go don't, since `bool` and `f64` are predeclared names there: a declaration can shadow them, so they read as `identifier`. `type.primitive` itself and `type.primitive.never` belong to static types, because rust reserves `!`.
+The primitive-types vocabulary feature: the boolean type and the floating type built into a language, `type.primitive.boolean`, `type.primitive.floating` and `type.primitive.floating.float64`. It covers a type a keyword names, java's `double`, and one a predeclared name does in a type position, rust's `f64`, so a consumer reads both under one path. Typescript, java and rust compose it. The string and character types and the sized numbers are features of their own, since typescript has one number type of no stated size and java has no built-in string type. `type.primitive` itself and `type.primitive.never` belong to static types.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes::primitive-types`
 
@@ -3328,31 +3324,67 @@ The `primitive-types` feature key of the primitive-types vocabulary.
 
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/type.ts::Type`
 
-The primitive-types type namespace: the text paths under `type.primitive` that every language composing the feature reserves.
+The primitive-types type namespace: the text paths under `type.primitive` that every language composing the feature claims.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/index.ts::SizedPrimitiveTypes`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/index.ts::PrimitiveStringTypes`
 
-The sized-primitive-types vocabulary feature: the character type and the numbers of a stated size a language reserves names for, `type.primitive.character`, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. It extends primitive types. Java composes it. Typescript doesn't, since its one number type states no size, and neither do rust and go, whose `i32` and `int32` are predeclared names.
+The primitive-string-types vocabulary feature: a string type built into the language, `type.primitive.string`. Typescript and rust compose it. Java doesn't: its `String` is a class of the library, so the name reads as `identifier`, though java has string literals. It extends type annotations and no other primitive feature, because a language can have a string type without the character type or the sized numbers.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/index.ts::SizedPrimitiveTypes::sized-primitive-types`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/index.ts::PrimitiveStringTypes::primitive-string-types`
 
-The `sized-primitive-types` feature key of the sized-primitive-types vocabulary.
+The `primitive-string-types` feature key of the primitive-string-types vocabulary.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/type.ts::Type`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-string-types/type.ts::Type`
 
-The sized-primitive-types type namespace. The character type sits here and not with character literals, because a language can write character literals and leave the type's name unreserved, as rust does with `char`.
+The primitive-string-types type namespace: the string type's text path.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts::SystemsPrimitiveTypes`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/index.ts::PrimitiveCharacterTypes`
 
-The systems-primitive-types vocabulary feature: the 128-bit and pointer-sized integers a language reserves names for, `type.primitive.integral.int128` and `type.primitive.integral.size`. It extends sized primitive types. No grammar with bindings claims either path; both stay declared for a language that reserves them.
+The primitive-character-types vocabulary feature: a type of single characters built into the language, `type.primitive.character`. Java and rust compose it. It extends type annotations and no other primitive feature. Its literals are the characters feature's, since a language can have one and not the other.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts::SystemsPrimitiveTypes::systems-primitive-types`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/index.ts::PrimitiveCharacterTypes::primitive-character-types`
 
-The `systems-primitive-types` feature key of the systems-primitive-types vocabulary.
+The `primitive-character-types` feature key of the primitive-character-types vocabulary.
 
-### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/type.ts::Type`
+### `packages/types/src/vocabulary/features/type-annotations/primitive-character-types/type.ts::Type`
 
-The systems-primitive-types type namespace: the integral refinements only a systems language names.
+The primitive-character-types type namespace: the character type's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes`
+
+The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. An integer path takes the `unsigned` modifier, which rust's `u8` sets. It extends primitive types, whose `floating` the 32-bit type refines. Java and rust compose it. Typescript doesn't, since its one number type states no size.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes::primitive-sized-number-types`
+
+The `primitive-sized-number-types` feature key of the primitive-sized-number-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/type.ts::Type`
+
+The primitive-sized-number-types type namespace: the 32-bit floating type and the integers up to 64 bits.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes`
+
+The primitive-pointer-sized-integer-types vocabulary feature: the integers as wide as a pointer built into a language, `type.primitive.integral.size`. It extends the sized number types, whose `integral` it refines. Rust composes it, for `isize` and `usize`. It is apart from the wide integers because a language can have one and not the other: C# has `nint` and no 128-bit keyword.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/index.ts::PrimitivePointerSizedIntegerTypes::primitive-pointer-sized-integer-types`
+
+The `primitive-pointer-sized-integer-types` feature key of the primitive-pointer-sized-integer-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-pointer-sized-integer-types/type.ts::Type`
+
+The primitive-pointer-sized-integer-types type namespace: the pointer-sized integer's text path.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/index.ts::PrimitiveWideIntegerTypes`
+
+The primitive-wide-integer-types vocabulary feature: the 128-bit integers built into a language, `type.primitive.integral.int128`. It extends the sized number types, whose `integral` it refines. Rust composes it, for `i128` and `u128`.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/index.ts::PrimitiveWideIntegerTypes::primitive-wide-integer-types`
+
+The `primitive-wide-integer-types` feature key of the primitive-wide-integer-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/type.ts::Type`
+
+The primitive-wide-integer-types type namespace: the 128-bit integer's text path.
 
 ### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects`
 

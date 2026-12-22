@@ -5,7 +5,7 @@ import { TSKindId } from '../src/types.ts';
 
 const rs = await createEngine(rust);
 
-const SOURCE = 'fn f(a: *mut u8, b: *const u8, c: *mut i8, d: String) { let e = move || 1; let g = || 2; let h = 3; }\nmod m { async fn x() {} }\nmod n { fn y() {} }\n';
+const SOURCE = 'fn f(a: u8, b: i8, c: usize, d: String) { let e = move || 1; let g = || 2; let h = 3; }\nmod m { async fn x() {} }\nmod n { fn y() {} }\n';
 
 type Node = { readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } } };
 const textOf = (node: unknown): string => {
@@ -21,13 +21,14 @@ describe('c.<slot>.is(modifier) in a where condition', () => {
 	const lists = () => rs.parse(SOURCE).$query().$descendants.ofType(rs.kinds.DeclarationList);
 
 	it('selects the nodes whose slot holds a kind that always carries the modifier', () => {
-		expect([...params().where((c) => c.type.is('writable'))].map(nameOf)).toEqual(['a', 'c']);
-		expect([...params().where((c) => c.type.is('writable').not())].map(nameOf)).toEqual(['b', 'd']);
+		expect([...params().where((c) => c.type.is('unsigned'))].map(nameOf)).toEqual(['a', 'c']);
+		expect([...params().where((c) => c.type.is('unsigned').not())].map(nameOf)).toEqual(['b', 'd']);
 	});
 
-	it('selects natively what the read holds: the parameters typed by a mutable pointer', () => {
-		const reference = [...params()].filter((p) => (p as { type(): { readonly $type: number } }).type().$type === TSKindId.PointerTypeMut).map(nameOf);
-		expect([...params().where((c) => c.type.is('writable'))].map(nameOf)).toEqual(reference);
+	it('selects natively what the read holds: the parameters typed by an unsigned keyword', () => {
+		const UNSIGNED = [TSKindId.U8Keyword, TSKindId.U16Keyword, TSKindId.U32Keyword, TSKindId.U64Keyword, TSKindId.U128Keyword, TSKindId.UsizeKeyword];
+		const reference = [...params()].filter((p) => UNSIGNED.includes((p as { type(): number }).type())).map(nameOf);
+		expect([...params().where((c) => c.type.is('unsigned'))].map(nameOf)).toEqual(reference);
 	});
 
 	it('tests a modifier a held kind carries by its own slots on the node the slot holds', () => {

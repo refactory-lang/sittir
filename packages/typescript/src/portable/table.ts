@@ -50286,6 +50286,7 @@ export const build: PortableBuildTable = {
 		'Overloading',
 		'ParametricPolymorphism',
 		'PostTestLoops',
+		'PrimitiveStringTypes',
 		'PrimitiveTypes',
 		'ReadonlyMembers',
 		'RegularExpressions',
