@@ -1356,7 +1356,8 @@ function emitBareRoutingTables(
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		if (storageNodeOf(node).storage !== 'kindId') continue;
+		const stored = storageNodeOf(node);
+		if (stored.storage !== 'kindId' || stored instanceof AssembledEnum) continue;
 		const id = idOf(kind);
 		if (id !== undefined) idStored.push(id);
 	}
@@ -1371,6 +1372,9 @@ function emitBareRoutingTables(
 		const names = node.bareAccepts;
 		if (names === undefined) continue;
 		const ids = [...names].flatMap((name) => {
+			const held = nodeMap.nodes.get(name);
+			const storage = held === undefined ? undefined : storageNodeOf(held);
+			if (storage instanceof AssembledEnum) return [...storage.resolvedKindIds];
 			const id = idOf(name);
 			return id === undefined ? [] : [id];
 		});
