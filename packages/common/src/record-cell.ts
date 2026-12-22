@@ -597,6 +597,19 @@ export function siteKey(word: number, item: number, side: 'leading' | 'trailing'
 	return (((word << format.nodeId.itemBits) | item) << format.sideRows.siteSideBits) | format.sideCodes[side];
 }
 
+export interface NamedSource {
+	readonly holder: number;
+	readonly site: number;
+	readonly span: ByteSpan;
+}
+
+export function decodeSideSides(words: ArrayLike<number>, at: number, format: CellFormat): NamedSource | undefined {
+	const holder = sideAddress(words, at, format, format.sideSides, 'source node');
+	if (holder === undefined) return undefined;
+	const from = at + sideFieldOffset(words, at, words[at]!, format, format.sideSides.bit);
+	return { holder, site: words[from + 1]!, span: { start: words[from + 3]!, end: words[from + 4]! } };
+}
+
 /** The slot word, the item and the side a site's key holds (`siteKey`). */
 export function siteOfKey(key: number, format: CellFormat): { readonly word: number; readonly item: number; readonly side: 'leading' | 'trailing' } {
 	const site = key >>> format.sideRows.siteSideBits;

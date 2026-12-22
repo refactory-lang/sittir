@@ -32,7 +32,11 @@ export function viewOfLiteral(value: unknown, holder: object): unknown {
 	const literal = leaf[LEAF_LITERAL];
 	if (literal === undefined || leaf[LEAF_HOLDER] === holder) return value;
 	const view = literal[LEAF_VIEW];
-	return view === undefined ? literal : view(literal, holder as Held);
+	if (view === undefined) return literal;
+	const made = view(literal, holder as Held) as { $_layout?: unknown };
+	const { $_layout: sides } = value as { readonly $_layout?: unknown };
+	if (sides !== undefined) made.$_layout = sides;
+	return made;
 }
 
 export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | undefined {

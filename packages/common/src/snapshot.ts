@@ -5,7 +5,7 @@ import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
 import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
 import { linkUnder, storedSlotValues } from './record-view.ts';
-import type { Link } from './handle.ts';
+import { resolveRoot, type Link } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -114,6 +114,7 @@ function detachedLayout(layout: Record<string, unknown>, { tree, own, link }: Me
 }
 
 function copyStep(value: Record<string, unknown>, { work, path }: SnapshotWalk, parsed: Parsed | undefined): Record<string, unknown> {
+	resolveRoot(value);
 	enterPath(path, value);
 	const out: Record<string, unknown> = {};
 	for (const key of Object.keys(value)) {

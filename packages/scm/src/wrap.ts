@@ -24,6 +24,7 @@ import {
 	treeTokenOf,
 	HANDLE,
 	SELF,
+	takeRoute,
 	INPUT,
 	READ_TREE,
 	WITH,
@@ -84,9 +85,11 @@ function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly 
 
 export function wrapProgram(data: T.Program, tree: TreeHandle): T.Program.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Program as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		definitions: O.objectProgram$definitions,
 		$render: objectRender,
@@ -133,9 +136,11 @@ function wrapProgram$with(node: Held, setter: string, args: readonly unknown[]):
 
 export function wrapEscapeSequence(data: T.EscapeSequence, tree: TreeHandle): T.EscapeSequence.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.EscapeSequence as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		content: O.objectEscapeSequence$content,
 		$render: objectRender,
@@ -180,9 +185,11 @@ function wrapEscapeSequence$with(node: Held, setter: string, args: readonly unkn
 
 export function wrapCapture(data: T.Capture, tree: TreeHandle): T.Capture.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Capture as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectCapture$name,
 		$render: objectRender,
@@ -224,9 +231,11 @@ function wrapCapture$with(node: Held, setter: string, args: readonly unknown[]):
 
 export function wrapString(data: T.String, tree: TreeHandle): T.String.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.String as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		stringContent: O.objectString$stringContent,
 		$render: objectRender,
@@ -300,9 +309,11 @@ function wrapString$stringContent$native(this: object) {
 
 export function wrapImmediateString(data: T.ImmediateString, tree: TreeHandle): T.ImmediateString.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.ImmediateString as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		stringContent: O.objectImmediateString$stringContent,
 		$render: objectRender,
@@ -379,9 +390,11 @@ function wrapImmediateString$stringContent$native(this: object) {
 
 export function wrapStringContent(data: T.StringContent, tree: TreeHandle): T.StringContent.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.StringContent as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		contents: O.objectStringContent$contents,
 		$render: objectRender,
@@ -426,9 +439,11 @@ function wrapStringContent$with(node: Held, setter: string, args: readonly unkno
 
 export function wrapParameters(data: T.Parameters, tree: TreeHandle): T.Parameters.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Parameters as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		elements: O.objectParameters$elements,
 		$render: objectRender,
@@ -473,9 +488,11 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 
 export function wrapComment(data: T.Comment, tree: TreeHandle): T.Comment.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Comment as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		content: O.objectComment$content,
 		$render: objectRender,
@@ -515,9 +532,11 @@ function wrapComment$with(node: Held, setter: string, args: readonly unknown[]):
 
 export function wrapList(data: T.List, tree: TreeHandle): T.List.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.List as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		definitions: O.objectList$definitions,
 		elements: O.objectList$elements,
@@ -569,9 +588,11 @@ function wrapList$with(node: Held, setter: string, args: readonly unknown[]): un
 
 export function wrapGrouping(data: T.Grouping, tree: TreeHandle): T.Grouping.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Grouping as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		groupingGroups: O.objectGrouping$groupingGroups,
 		elements: O.objectGrouping$elements,
@@ -638,9 +659,11 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 
 export function wrapMissingNode(data: T.MissingNode, tree: TreeHandle): T.MissingNode.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.MissingNode as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectMissingNode$name,
 		elements: O.objectMissingNode$elements,
@@ -692,9 +715,11 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 
 export function wrapAnonymousNode(data: T.AnonymousNode, tree: TreeHandle): T.AnonymousNode.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.AnonymousNode as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectAnonymousNode$name,
 		elements: O.objectAnonymousNode$elements,
@@ -750,9 +775,11 @@ function wrapAnonymousNode$with(node: Held, setter: string, args: readonly unkno
 
 export function wrapFieldDefinition(data: T.FieldDefinition, tree: TreeHandle): T.FieldDefinition.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.FieldDefinition as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectFieldDefinition$name,
 		definition: O.objectFieldDefinition$definition,
@@ -808,9 +835,11 @@ function wrapFieldDefinition$with(node: Held, setter: string, args: readonly unk
 
 export function wrapNegatedField(data: T.NegatedField, tree: TreeHandle): T.NegatedField.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NegatedField as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		identifier: O.objectNegatedField$identifier,
 		$render: objectRender,
@@ -855,9 +884,11 @@ function wrapNegatedField$with(node: Held, setter: string, args: readonly unknow
 
 export function wrapPredicate(data: T.Predicate, tree: TreeHandle): T.Predicate.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.Predicate as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		prefix: O.objectPredicate$prefix,
 		name: O.objectPredicate$name,
@@ -961,9 +992,11 @@ export function wrapListElementQuantifier(
 	tree: TreeHandle
 ): T.ListElementQuantifier.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.ListElementQuantifier as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		quantifier: O.objectListElementQuantifier$quantifier,
 		$render: objectRender,
@@ -1008,9 +1041,11 @@ function wrapListElementQuantifier$with(node: Held, setter: string, args: readon
 
 export function wrapGroupExpressionArm(data: T.GroupExpressionArm, tree: TreeHandle): T.GroupExpressionArm.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.GroupExpressionArm as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		left: O.objectGroupExpressionArm$left,
 		right: O.objectGroupExpressionArm$right,
@@ -1072,9 +1107,11 @@ export function wrapNamedNodeExpressionArm(
 	tree: TreeHandle
 ): T.NamedNodeExpressionArm.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeExpressionArm as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		left: O.objectNamedNodeExpressionArm$left,
 		right: O.objectNamedNodeExpressionArm$right,
@@ -1133,9 +1170,11 @@ function wrapNamedNodeExpressionArm$with(node: Held, setter: string, args: reado
 
 export function wrapGroupingGroup(data: T.GroupingGroup, tree: TreeHandle): T.GroupingGroup.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.GroupingGroup as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		groupExpression: O.objectGroupingGroup$groupExpression,
 		anchor: O.objectGroupingGroup$anchor,
@@ -1191,9 +1230,11 @@ function wrapGroupingGroup$with(node: Held, setter: string, args: readonly unkno
 
 export function wrapNamedNodePlain(data: T.NamedNodePlain, tree: TreeHandle): T.NamedNodePlain.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodePlain as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		name: O.objectNamedNodePlain$name,
 		namedNodeGroup: O.objectNamedNodePlain$namedNodeGroup,
@@ -1260,9 +1301,11 @@ function wrapNamedNodePlain$with(node: Held, setter: string, args: readonly unkn
 
 export function wrapNamedNodeSupertyped(data: T.NamedNodeSupertyped, tree: TreeHandle): T.NamedNodeSupertyped.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeSupertyped as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		supertype: O.objectNamedNodeSupertyped$supertype,
 		name: O.objectNamedNodeSupertyped$name,
@@ -1349,9 +1392,11 @@ export function wrapNamedNodeGroupChildren(
 	tree: TreeHandle
 ): T.NamedNodeGroupChildren.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeGroupChildren as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		anchor: O.objectNamedNodeGroupChildren$anchor,
 		namedNodeExpressions: O.objectNamedNodeGroupChildren$namedNodeExpressions,
@@ -1426,9 +1471,11 @@ export function wrapNamedNodeGroupAnchoredLast(
 	tree: TreeHandle
 ): T.NamedNodeGroupAnchoredLast.Parsed {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeGroupAnchoredLast as const,
+		$link: route,
 		$with: undefined as unknown as object,
 		anchor: O.objectNamedNodeGroupAnchoredLast$anchor,
 		namedNodeExpressions: O.objectNamedNodeGroupAnchoredLast$namedNodeExpressions,
@@ -2473,8 +2520,10 @@ function $with$type(this: Received<RecordPosition>, ...args: unknown[]): unknown
 
 function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
+		$link: route,
 		$text: objectText,
 		$render: objectRender,
 		toString: handleToString,
@@ -2496,8 +2545,10 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 
 function wrapError(data: _UntypedNode, _tree: TreeHandle): object {
 	const handle = currentHandle();
+	const route = takeRoute();
 	const node = {
 		...data,
+		$link: route,
 		$text: objectText,
 		$render: objectRender,
 		toString: handleToString,

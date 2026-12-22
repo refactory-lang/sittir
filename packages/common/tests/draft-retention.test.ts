@@ -2,18 +2,48 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 
-it('nothing a draft callback keeps holds its engine once the callback has ended, in either storage', () => {
-	const fixture = fileURLToPath(new URL('./fixtures/draft-retention.mts', import.meta.url));
-	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
+function counts<T>(fixture: string): T {
+	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fileURLToPath(new URL(`./fixtures/${fixture}`, import.meta.url))], {
 		cwd: fileURLToPath(new URL('..', import.meta.url)),
 		encoding: 'utf8',
 		env: { ...process.env, SITTIR_BACKEND: 'native' }
 	});
-	const { engines, counted } = JSON.parse(out.trim().split('\n').at(-1) ?? '') as { readonly engines: number; readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>> };
+	return JSON.parse(out.trim().split('\n').at(-1) ?? '') as T;
+}
+
+it('nothing a draft callback keeps holds its engine once the callback has ended, in either storage', () => {
+	const { engines, counted } = counts<{ readonly engines: number; readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>> }>('draft-retention.mts');
 	expect(Object.keys(counted)).toEqual(['object', 'arena']);
 	for (const [storage, kept] of Object.entries(counted)) {
 		const { 'an ordinary builder': control, ...ofCallback } = kept;
 		expect(control, storage).toBe(engines);
 		expect(Object.entries(ofCallback).filter(([, alive]) => alive > 0), storage).toEqual([]);
 	}
+}, 120_000);
+
+interface UpdateCounts {
+	readonly trees: number;
+	readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>>;
+	readonly replaced: Readonly<Record<string, number>>;
+	readonly released: Readonly<Record<string, number>>;
+}
+
+let updateCounts: UpdateCounts | undefined;
+const updated = (): UpdateCounts => (updateCounts ??= counts<UpdateCounts>('update-retention.mts'));
+
+it('a view holds neither its root nor what else was read of the tree, and an updated root no view it replaced, in either storage', () => {
+	const { trees, counted } = updated();
+	expect(Object.keys(counted)).toEqual(['object', 'arena']);
+	for (const [storage, { control, ...kept }] of Object.entries(counted)) {
+		expect(control, storage).toBe(trees);
+		expect(Object.entries(kept).filter(([, alive]) => alive! > 0), storage).toEqual([]);
+	}
+}, 120_000);
+
+it('nothing holds the read an update replaced whole once the updated tree is released too, in either storage', () => {
+	expect(updated().released).toEqual({ object: 0, arena: 0 });
+}, 120_000);
+
+it.fails.each(['object', 'arena'])('an updated tree holds nothing of the read it replaced whole once it has rendered, in %s storage', (storage) => {
+	expect(updated().replaced[storage]).toBe(0);
 }, 120_000);

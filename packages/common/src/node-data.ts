@@ -5,9 +5,9 @@ import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfTo
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
-import { linkUnder, routeReadOf, storedSlotValues } from './record-view.ts';
+import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -247,7 +247,7 @@ export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena
 	const holder = (at as { readonly $node?: number }).$node;
 	const words = (node as { readonly $words?: LeafHandle['$words'] }).$words;
 	const leafMemo = at as { [RELEASE_COUNT]?: number };
-	if (holder !== undefined && words !== undefined) arena.refuseReleasedView(holder, words, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
+	if (holder !== undefined && words !== undefined) arena.refuseReleasedView((node as Routed).$link ?? (at as RoutedCoordinate)[LINK], holder, words, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
 }
 
 export function keyName(key: number, format: NodeIdFormat): { readonly node: number; readonly site: number } {
@@ -355,6 +355,12 @@ export function carryPlace(from: object, to: object, source: SourceIdentity | un
 	if (source !== undefined) places.set(to, source);
 }
 
+export function standFor(to: object, source: SourceIdentity | undefined): void {
+	if (source === undefined) return;
+	markParsed(to);
+	places.set(to, source);
+}
+
 /** A tree whose trivia table answers for a node: the tree and the node's index in it. */
 interface TableAt {
 	readonly tree: TreeHandle & Required<Pick<TreeHandle, 'triviaSide' | 'writeTriviaSide'>>;
@@ -385,12 +391,12 @@ function sourceTree(source: SourceIdentity): TreeHandle | undefined {
  * was rebuilt from (`placeOf`); `undefined` when none answers.
  */
 export function unitSidesOf(node: object, built: ArenaRef | undefined = arenaRefOf(node)): readonly UnitSidesWire[] | undefined {
-	if (built !== undefined) return built.at === undefined ? undefined : built.arena.tree.unitSides(built.at, linkUnder(node, built.arena));
+	if (built !== undefined) return built.at === undefined ? undefined : built.arena.tree.unitSides(built.at, node);
 	const held = heldUnitSides(node);
 	if (held !== undefined) return held;
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.unitSides !== undefined && index !== undefined) return tree.unitSides(index, tree.arena === undefined ? undefined : linkUnder(node, tree.arena));
+	if (tree?.unitSides !== undefined && index !== undefined) return tree.unitSides(index, node);
 	const source = placeOf(node);
 	const from = source === undefined ? undefined : sourceTree(source);
 	return source === undefined || from === undefined ? undefined : carriedUnitSides(node, source.index, from);
@@ -570,7 +576,7 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	const site = sitedLeaf(node);
 	if (site !== undefined) return { entries: (siteSide(site, side) ?? []) as TriviaEntry[], tree: undefined };
 	const at = tableAt(node, built ?? arenaRefOf(node));
-	const written = at?.tree.triviaSide(at.index, side, at.tree.arena === undefined ? undefined : linkUnder(node, at.tree.arena));
+	const written = at?.tree.triviaSide(at.index, side, node);
 	if (written !== undefined) return { entries: written as TriviaEntry[], tree: treeOf(node) };
 	const stored = triviaOf(node)?.[side];
 	if (stored !== undefined) return { entries: stored, tree: undefined };
@@ -615,7 +621,7 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
 	if (site !== undefined) return sidesWhere((side) => siteSide(site, side));
 	const built = resolved ?? arenaRefOf(node);
 	if (built?.at === undefined) return triviaOf(node);
-	return sidesWhere((side) => built.arena.tree.triviaSide(built.at, side, linkUnder(node, built.arena)));
+	return sidesWhere((side) => built.arena.tree.triviaSide(built.at, side, node));
 }
 
 /**
@@ -824,6 +830,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 		return out;
 	}
 	if (!isRecord(value)) return value;
+	resolveRoot(value);
 	const bears = bearer === undefined || bearer === value;
 	const edges = bears ? changed : NO_EDGES;
 	if (owner !== undefined && slot !== undefined) refuseOtherEngine(RENDERED_NODE, value, owner);

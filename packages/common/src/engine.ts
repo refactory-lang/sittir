@@ -731,9 +731,9 @@ export function createNativeEngine<
 				const at = built.at;
 				if (at !== undefined) {
 					const settled = (): number => {
-						built.arena.liveAt(node as object, at);
+						const now = built.arena.liveAt(node as object);
 						built.arena.settle();
-						return at;
+						return now;
 					};
 					const text = (): string => arenaRender.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
 					return createRenderHandle(

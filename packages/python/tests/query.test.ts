@@ -339,17 +339,17 @@ describe('the view verbs', () => {
 });
 
 describe('refusals', () => {
-	it('a built node has no $query, and engine.query names the way through $commit()', () => {
+	it('a built node has no $query, and engine.query says to parse its text and query that', () => {
 		const built = py.build.parameters();
 		expect((built as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(built as never)).toThrow(/\$commit\(\)/);
+		expect(() => py.query(built as never)).toThrow('engine.parse(String(node)).$query()');
 	});
 
 	it('a $with draft has no $query, and engine.query refuses it', () => {
 		const fn = descendants().ofType(K.FunctionDefinition).find()!;
 		const draft = fn.$with.name(py.build.identifier('z'));
 		expect((draft as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(draft as never)).toThrow(/\$commit\(\)/);
+		expect(() => py.query(draft as never)).toThrow('engine.parse(String(node)).$query()');
 	});
 
 	describe.each(['object', 'arena'] as const)('a parsed leaf in %s storage', (nodeStorage) => {

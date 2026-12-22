@@ -5,15 +5,32 @@ import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript, { type TypescriptAPI } from '../../typescript/src/index.ts';
 import { ObjectNode, RecordNode } from '../src/stored-node.ts';
 import { openDraft } from '../src/create-engine.ts';
-import { DraftEdit, withDraft } from '../src/with-draft.ts';
+import { DraftEdit, updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
 
 const ENDED = 'this draft belongs to a callback that has ended';
-const edit = (node: unknown, callback: Callback): any => withDraft(node as never, callback);
+const places = new WeakMap<object, () => any>();
 
-describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorage) => {
+function placed(place: () => any): any {
+	const node = place();
+	places.set(node, place);
+	return node;
+}
+
+const editors = {
+	$with: (node: any, callback: Callback): any => withDraft(node, callback),
+	$update: (node: any, callback: Callback): any => {
+		expect(updateDraft(node, callback)).toBeUndefined();
+		const place = places.get(node);
+		return place === undefined ? node : placed(place);
+	}
+};
+const cases = (['object', 'arena'] as const).flatMap((nodeStorage) => (['$with', '$update'] as const).map((editor) => ({ nodeStorage, editor })));
+
+describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorage, editor }) => {
+	const edit = editors[editor];
 	let engine: Engine<RustAPI>;
 	let other: Engine<RustAPI>;
 	let py: Engine<PythonAPI>;
@@ -24,7 +41,11 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 	afterAll(() => [engine, other, py, ts].forEach((made) => made.dispose()));
 
 	const text = (node: unknown): string => String(engine.render(node as never));
-	const read = (source: string): any => (engine.parse(source) as any).statements()[0];
+	const readIn = (reading: { parse(source: string): unknown }, source: string, pick: (statement: any) => any = (statement) => statement): any => {
+		const root = reading.parse(source) as any;
+		return placed(() => pick(root.statements()[0]));
+	};
+	const read = (source: string, pick?: (statement: any) => any): any => readIn(engine, source, pick);
 	const x = (build: any): unknown => build.parameter({ name: 'x', type: 'X' });
 
 	describe.each(['read from source', 'built'] as const)('of a function %s', (origin) => {
@@ -57,7 +78,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 			const edited = edit(node, (draft, build) => void (result = operation(draft.parameters, build)));
 			expect(result).toEqual(returned);
 			expect(text(edited)).toBe(`fn foo(${parameters}) {}`);
-			expect(text(node)).toBe(source);
+			if (editor === '$with') expect(text(node)).toBe(source);
 			expect(edited.$engine()).toBe(engine);
 		});
 
@@ -75,15 +96,13 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		});
 
 		it('ignores what the callback returns', () => {
-			const node = fn();
-			expect(text(edit(node, (draft) => (draft.name = 'bar')))).toBe('fn bar(a: A, b: B, c: C) {}');
-			expect(text(edit(node, (draft) => draft.parameters.splice(0, 2)))).toBe('fn foo(c: C) {}');
-			expect(text(edit(node, (draft) => ((draft.name = 'bar'), engine.build.identifier('z'))))).toBe('fn bar(a: A, b: B, c: C) {}');
+			expect(text(edit(fn(), (draft) => (draft.name = 'bar')))).toBe('fn bar(a: A, b: B, c: C) {}');
+			expect(text(edit(fn(), (draft) => draft.parameters.splice(0, 2)))).toBe('fn foo(c: C) {}');
+			expect(text(edit(fn(), (draft) => ((draft.name = 'bar'), engine.build.identifier('z'))))).toBe('fn bar(a: A, b: B, c: C) {}');
 		});
 
 		it('edits an item through every place that holds it, and a saved item wherever it is put back', () => {
-			const node = fn();
-			const moved = edit(node, (draft) => {
+			const moved = edit(fn(), (draft) => {
 				const [first] = draft.parameters.splice(0, 1);
 				first.name = 'gone';
 				draft.parameters.push(first);
@@ -91,7 +110,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 				first.type = 'x'.length === 1 ? draft.parameters[0].type : undefined;
 			});
 			expect(text(moved)).toBe('fn foo(b: B, c: C, gone: B) {}');
-			const twice = edit(node, (draft) => {
+			const twice = edit(fn(), (draft) => {
 				draft.parameters.push(draft.parameters[0]);
 				draft.parameters[0].name = 'both';
 			});
@@ -121,14 +140,14 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		it('sets, clears and refuses to clear a slot', () => {
 			const typed = edit(fn(), (draft, build) => void (draft.returnType = build.identifier('R')));
 			expect(text(typed)).toBe('fn foo(a: A, b: B, c: C) -> R {}');
-			expect(text(edit(typed, (draft) => void (draft.returnType = undefined)))).toBe(source);
 			expect(() => edit(typed, (draft) => void (draft.name = undefined))).toThrow('function_item.name is required, so it cannot be cleared');
+			expect(text(edit(typed, (draft) => void (draft.returnType = undefined)))).toBe(source);
 		});
 
 		it('takes a text for a name alone, checked at once', () => {
-			const node = fn();
 			const seen: string[] = [];
-			expect(text(edit(node, (draft) => ((draft.name = 'bar'), seen.push(draft.name.text))))).toBe('fn bar(a: A, b: B, c: C) {}');
+			const node = edit(fn(), (draft) => ((draft.name = 'bar'), seen.push(draft.name.text)));
+			expect(text(node)).toBe('fn bar(a: A, b: B, c: C) {}');
 			expect(seen).toEqual(['bar']);
 			expect(() => edit(node, (draft) => void (draft.name = 'not a name'))).toThrow(/identifier/);
 			expect(() => edit(node, (draft) => void (draft.returnType = 'R'))).toThrow("function_item.returnType takes no text; pass what the callback's build returns");
@@ -147,17 +166,17 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 
 		it('takes a callback inside a callback, on this node, another and another engine', () => {
 			const node = fn();
-			const [here, there] = [read('fn inner() {}'), (other.parse('fn away() {}') as any).statements()[0]];
+			const [here, there] = [read('fn inner() {}'), readIn(other, 'fn away() {}')];
 			const made: string[] = [];
 			const outer = edit(node, (draft, build) => {
 				draft.name = 'outer';
-				const again = edit(node, (inner) => void (inner.name = 'again'));
+				const again = editors.$with(node, (inner) => void (inner.name = 'again'));
 				const near = edit(here, (inner, innerBuild) => {
 					inner.name = 'near';
 					expect(() => inner.parameters.push(x(build))).toThrow('a draft node is used outside the callback that built it');
 					inner.parameters.push(x(innerBuild));
 				});
-				const far = withDraft(there, (inner: any) => void (inner.name = 'far'));
+				const far = edit(there, (inner: any) => void (inner.name = 'far'));
 				made.push(text(again), text(near), String(other.render(far as never)));
 				draft.parameters.push(x(build));
 			});
@@ -169,7 +188,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 			const node = fn();
 			const foreign = (other.build as any).parameter({ name: 'z', type: other.build.identifier('Z') });
 			edit(node, (outer) => {
-				edit(node, (inner) => {
+				edit(fn(), (inner) => {
 					expect(() => inner.parameters.push(outer.parameters[0])).toThrow('parameters_elements.items takes no part of another draft');
 				});
 			});
@@ -182,7 +201,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 					return true;
 				}
 			};
-			expect(refuses(() => edit(node, (draft) => draft.parameters.push(foreign)))).toBe(refuses(() => node.$with.parameters(foreign)));
+			expect(refuses(() => edit(fn(), (draft) => draft.parameters.push(foreign)))).toBe(refuses(() => node.$with.parameters(foreign)));
 			for (const value of [undefined, null, 'x: X', {}, [[]]]) expect(() => edit(node, (draft) => draft.parameters.push(value)), String(value)).toThrow(TypeError);
 		});
 
@@ -248,27 +267,26 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		});
 
 		it('passes both arguments whatever the callback declares', () => {
-			const node = fn();
-			expect(text(edit(node, (draft, { identifier } = {} as any) => void (draft.name = identifier('bar'))))).toBe('fn bar(a: A, b: B, c: C) {}');
-			expect(text(edit(node, (...given: any[]) => void (given[0].name = given[1].identifier('baz'))))).toBe('fn baz(a: A, b: B, c: C) {}');
+			expect(text(edit(fn(), (draft, { identifier } = {} as any) => void (draft.name = identifier('bar'))))).toBe('fn bar(a: A, b: B, c: C) {}');
+			expect(text(edit(fn(), (...given: any[]) => void (given[0].name = given[1].identifier('baz'))))).toBe('fn baz(a: A, b: B, c: C) {}');
 		});
 	});
 
 	it('empties a list that may be empty with its wrapper, and refuses one that may not', () => {
 		expect(text(edit(read('fn foo<T>(a: A) {}'), (draft) => void ((draft.parameters.length = 0), draft.typeParameters.pop())))).toBe('fn foo() {}');
-		const bounded = read('impl<T> X where T: A + B {}').whereClause()[0];
-		expect(text(edit(bounded, (draft) => void (draft.bounds.length = 1)))).toBe('T: A');
+		const bounded = read('impl<T> X where T: A + B {}', (impl) => impl.whereClause()[0]);
 		expect(() => edit(bounded, (draft) => void (draft.bounds.length = 0))).toThrow('where_predicate.bounds requires at least one item');
+		expect(text(edit(bounded, (draft) => void (draft.bounds.length = 1)))).toBe('T: A');
 	});
 
 	it('swaps two slots by destructuring, in either order', () => {
-		const sum = (): any => read('fn f() { left + right }').body().trailingExpression();
+		const sum = (): any => read('fn f() { left + right }', (fn) => fn.body().trailingExpression());
 		const swapped: readonly Callback[] = [(draft) => void ([draft.left, draft.right] = [draft.right, draft.left]), (draft) => void ([draft.right, draft.left] = [draft.left, draft.right])];
 		for (const callback of swapped) expect(text(edit(sum(), callback))).toBe('right + left');
 	});
 
 	it('keeps a displaced view until the callback ends, its edits counting only where it is placed again', () => {
-		const call = (): any => read('fn f() { a.b + c }').body().trailingExpression();
+		const call = (): any => read('fn f() { a.b + c }', (fn) => fn.body().trailingExpression());
 		let kept: any;
 		const unplaced = edit(call(), (draft, build) => {
 			kept = draft.left;
@@ -287,7 +305,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 	});
 
 	it('refuses an item that is its own descendant', () => {
-		const nested = read('fn f() { ((a)) }').body().trailingExpression();
+		const nested = read('fn f() { ((a)) }', (fn) => fn.body().trailingExpression());
 		expect(() => edit(nested, (draft) => void (draft.expression.expression = draft.expression))).toThrow('a draft holds itself');
 	});
 
@@ -306,6 +324,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 			try {
 				const edited = edit(node, (draft, build) => {
 					const list = draft.parameters;
+					for (const spy of [items, views]) spy.mockClear();
 					operation(list, build);
 					seen = { items: items.mock.calls.map(([, at]) => at), views: views.mock.calls.length };
 				});
@@ -345,6 +364,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		try {
 			let read = -1;
 			const edited = edit(node, (draft) => {
+				slots.mockClear();
 				draft.name = 'bar';
 				read = slots.mock.calls.length;
 				expect(draft.name.text).toBe('bar');
@@ -357,27 +377,34 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 	});
 
 	it('refuses a reserved word as a name, and takes the word a builder made', () => {
-		const node = (ts.parse('function foo() {}') as any).statements()[0];
-		expect(() => edit(node, (draft) => void (draft.name = 'class'))).toThrow(/class/);
-		expect(String(ts.render(edit(node, (draft, build) => void (draft.name = build.identifier('class')))))).toBe('function class() {}\n');
-		expect(String(ts.render(edit(node, (draft) => void (draft.name = ts.build.identifier('class')))))).toBe('function class() {}\n');
+		const node = (): any => readIn(ts, 'function foo() {}');
+		expect(() => edit(node(), (draft) => void (draft.name = 'class'))).toThrow(/class/);
+		expect(String(ts.render(edit(node(), (draft, build) => void (draft.name = build.identifier('class')))))).toBe('function class() {}\n');
+		expect(String(ts.render(edit(node(), (draft) => void (draft.name = ts.build.identifier('class')))))).toBe('function class() {}\n');
 	});
 
-	it('edits one borrowed item alone, and reads none of its list', () => {
-		const node = read('fn foo(a: A, b: B, c: C) {}');
-		const item = node.parameters()[1];
+	it('edits one borrowed item alone, and reads no other of its list', () => {
+		const root = engine.parse('fn foo(a: A, b: B, c: C) {}') as any;
+		const node = root.statements()[0];
+		const item = placed(() => root.statements()[0].parameters()[1]);
 		const items = vi.spyOn(nodeStorage === 'arena' ? RecordNode.prototype : ObjectNode.prototype, 'item');
+		let seen: readonly unknown[] | undefined;
 		try {
-			expect(text(edit(item, (draft) => void (draft.name = 'z')))).toBe('z: B');
-			expect(items).not.toHaveBeenCalled();
+			const edited = edit(item, (draft) => {
+				draft.name = 'z';
+				seen = items.mock.calls.map(([, at]) => at);
+			});
+			expect(text(edited)).toBe('z: B');
+			expect(seen).toEqual(editor === '$with' ? [] : [0, 1]);
 		} finally {
 			vi.restoreAllMocks();
 		}
-		expect(text(node)).toBe('fn foo(a: A, b: B, c: C) {}');
+		if (editor === '$with') expect(text(node)).toBe('fn foo(a: A, b: B, c: C) {}');
+		else expect(text(root.statements()[0])).toBe('fn foo(a: A, z: B, c: C) {}');
 	});
 
 	it('keeps the separator and the trailing choice of a list whose items change', () => {
-		const members = (ts.parse('type A = { a: string; b: number; }') as any).statements()[0].value();
+		const members = readIn(ts, 'type A = { a: string; b: number; }', (alias) => alias.value());
 		expect(String(ts.render(edit(members, (draft) => draft.members.reverse())))).toBe(String(ts.render((ts.parse('type A = { b: number; a: string; }') as any).statements()[0].value().$with.members(...(ts.parse('type A = { b: number; a: string; }') as any).statements()[0].value().members()))));
 		const variants = read('enum E { A, B, }');
 		const reversed = text(edit(variants, (draft) => draft.body.reverse()));
@@ -385,7 +412,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 	});
 
 	it('takes the only item of a list that requires one out and back in', () => {
-		const bounded = read('impl<T> X where T: A {}').whereClause()[0];
+		const bounded = read('impl<T> X where T: A {}', (impl) => impl.whereClause()[0]);
 		expect(text(edit(bounded, (draft) => void draft.bounds.push(draft.bounds.pop())))).toBe('T: A');
 	});
 
@@ -418,7 +445,7 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		const donor = (): any => (engine.build as any).parameter({ name: 'x', type: engine.build.identifier('X') });
 		const [replaced, used] = [donor(), donor()];
 		const node = read('fn foo(a: A) {}');
-		const kept = edit(node, (draft, build) => {
+		const kept = edit(read('fn foo(a: A) {}'), (draft, build) => {
 			draft.parameters[0] = replaced;
 			draft.parameters[0] = x(build);
 			replaced[Symbol.dispose]();
@@ -429,15 +456,16 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 			used[Symbol.dispose]();
 		};
 		if (nodeStorage === 'arena') expect(() => edit(node, releasing)).toThrow('was released');
-		else expect(text(edit(node, releasing))).toBe('fn foo(x: X) {}');
+		else expect(text(edit(read('fn foo(a: A) {}'), releasing))).toBe('fn foo(x: X) {}');
 		expect(text(node)).toBe('fn foo(a: A) {}');
 	});
 
 	it('reads a text as the accessor spells it, and stores the text it is given', () => {
-		const start = (py.parse('Rb"a"\n') as any).statements()[0].statements()[0].content().stringStart();
+		const start = readIn(py, 'Rb"a"\n', (line) => line.statements()[0].content().stringStart());
+		const before = start.prefix();
 		let seen: unknown;
 		const edited = edit(start, (draft) => ((seen = draft.prefix), (draft.prefix = 'F')));
-		expect([start.prefix(), seen, edited.prefix(), String(py.render(edited))]).toEqual(['rb', 'rb', 'f', 'F"']);
+		expect([before, seen, edited.prefix(), String(py.render(edited))]).toEqual(['rb', 'rb', 'f', 'F"']);
 	});
 
 	describe('stages comments', () => {
@@ -454,21 +482,23 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 			});
 			expect(seen).toEqual([undefined, ['/* z */'], ['/* new */']]);
 			expect(text(edited)).toBe('fn foo(/* new */ a: A /* z */, b: B) {}');
-			expect(text(edit(node, (draft) => draft.parameters[0].$trivia.with({ leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
-			expect(text(node)).toBe(source);
+			expect(text(edit(read(source), (draft) => draft.parameters[0].$trivia.with({ leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
+			if (editor === '$with') expect(text(node)).toBe(source);
 		});
 
 		it('of a word, of a node made in the callback and of the receiver itself', () => {
-			const node = read(source);
-			expect(text(edit(node, (draft) => draft.parameters[1].name.$trivia.with({ leading: ['/* n */'] })))).toBe('fn foo(/* a */ a: A /* z */, /* n */ b: B) {}');
-			const made = edit(node, (draft, build) => {
+			expect(text(edit(read(source), (draft) => draft.parameters[1].name.$trivia.with({ leading: ['/* n */'] })))).toBe('fn foo(/* a */ a: A /* z */, /* n */ b: B) {}');
+			const made = edit(read(source), (draft, build) => {
 				draft.parameters.push(x(build));
 				draft.parameters[2].$trivia.with({ leading: [build.blockComment('made')] });
 				draft.parameters[2].name.$trivia.with({ trailing: ['/* word */'] });
 			});
 			expect(text(made)).toMatch(/, \/\*\s*made\s*\*\/ x \/\* word \*\/: X\) {}$/);
-			const root = edit(node, (draft) => draft.$trivia.with({ leading: ['// top'] }));
-			expect([comments(root.$trivia.leading()), node.$trivia.leading().length]).toEqual([['// top\n'], 0]);
+			const node = read(source);
+			const before = node.$trivia.leading().length;
+			const topped = edit(node, (draft) => draft.$trivia.with({ leading: ['// top'] }));
+			expect([before, comments(topped.$trivia.leading())]).toEqual([0, ['// top\n']]);
+			if (editor === '$with') expect(node.$trivia.leading()).toEqual([]);
 		});
 
 		it('of an item wherever it is placed again', () => {
@@ -527,9 +557,9 @@ describe.each(['object', 'arena'] as const)('a draft in %s storage', (nodeStorag
 		expect(reversed.indexOf('// one')).toBeLessThan(reversed.indexOf('a: A'));
 	});
 });
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
-describe.each(['object', 'arena'] as const)('a draft of an engine that checks structure at run time, in %s storage', (nodeStorage) => {
+describe.each(cases)('a draft of $editor of an engine that checks structure at run time, in $nodeStorage storage', ({ nodeStorage, editor }) => {
+	const edit = editors[editor];
 	let engine: Engine<RustAPI>;
 	beforeAll(async () => {
 		engine = await rust.createEngine({ nodeStorage, verifyStructure: 'runtime' });
@@ -538,7 +568,8 @@ describe.each(['object', 'arena'] as const)('a draft of an engine that checks st
 
 	it.each(['read from source', 'built'] as const)('refuses what the direct setter refuses, of a function %s', (origin) => {
 		const { build } = engine as any;
-		const node = origin === 'built' ? build.functionItem({ name: 'f', parameters: [build.parameter({ name: 'a', type: 'A' })] }) : (engine.parse('fn f(a: A) {}') as any).statements()[0];
+		const root = engine.parse('fn f(a: A) {}') as any;
+		const node = origin === 'built' ? build.functionItem({ name: 'f', parameters: [build.parameter({ name: 'a', type: 'A' })] }) : placed(() => root.statements()[0]);
 		for (const [slot, value] of [['name', build.block()], ['body', build.identifier('q')]] as const) {
 			expect(() => node.$with[slot](value)).toThrow(`FunctionItem.${slot}: a strict factory takes`);
 			expect(() => edit(node, (draft) => void (draft[slot] = value))).toThrow(`FunctionItem.${slot}: a strict factory takes`);
@@ -547,3 +578,4 @@ describe.each(['object', 'arena'] as const)('a draft of an engine that checks st
 		expect(String(engine.render(edit(node, (draft) => void (draft.name = 'g'))))).toBe('fn g(a: A) {}');
 	});
 });
+/* eslint-enable @typescript-eslint/no-explicit-any */

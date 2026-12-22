@@ -1,20 +1,20 @@
 import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate } from './node-data.ts';
+import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate, type SourceIdentity, standFor } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 import { carryTree, mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSides, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
-import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
-import { HANDLE, isLeafHandle, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, LINK, RELEASE_COUNT, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type Routed, type RoutedCoordinate } from './handle.ts';
+import { cacheOf, freedRecord, linkUnder, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
+import { HANDLE, heldRootOf, isExpired, isLeafHandle, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, LINK, OTHER_READ, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type ArenaOwner, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -300,10 +300,11 @@ function popcount(word: number): number {
 
 const sideHolds = new WeakMap<object, Map<string, readonly TreeToken[]>>();
 const NO_ERRORS: readonly unknown[] = Object.freeze([]);
-const BUILT_OWNER_START: Link = startOf({ read: undefined, noRead: 'a built owner' });
-const OTHER_READ_ROOT: RouteRoot = { read: undefined, noRead: "a side's record its holder's read did not leave" };
+const BUILT_OWNER_START: Link = Object.freeze(startOf(builtRoot()));
+const OTHER_READ_ROOT: RouteRoot = { read: undefined, noRead: OTHER_READ };
 const NO_HOLDER_SIDE: SideRoute = Object.freeze({ link: startOf({ read: undefined, noRead: 'a side entry reached with no holder' }), step: -1 });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
+const DISPOSED_ENGINE = 'engine disposed; write it through a live engine';
 
 function noLongerHolds(holder: number, node: string): string {
 	return `the record at ${holder} no longer holds ${node} where its route says`;
@@ -318,8 +319,19 @@ function noStep(at: number): string {
 }
 
 function startOf(root: RouteRoot): Link {
-	return Object.freeze({ link: null, word: -1, item: -1, at: -1, allocation: 0, root });
+	return { link: null, word: -1, item: -1, at: -1, allocation: 0, root };
 }
+
+function builtRoot(owner?: ArenaOwner): RouteRoot {
+	return { read: undefined, noRead: 'a built owner', owner, layout: undefined };
+}
+
+export interface OwnerRoute {
+	readonly start: Link;
+	readonly at: number;
+	readonly steps: readonly RouteStep[];
+}
+
 const RELEASED_WORDS = new Uint32Array(0);
 const RELEASED_BYTES = new Uint8Array(0);
 const EMPTY_ROW = new Uint32Array(0);
@@ -455,15 +467,17 @@ export class Arena {
 			slotLayouts,
 			slotSeparator,
 			isEmpty,
-			triviaSide: (at, side, link) => {
+			triviaSide: (at, side, holder) => {
 				const entries = this.readSide(at, side);
-				return entries === undefined ? undefined : readEntries(this.tree, entries, link === undefined ? undefined : { link, step: this.#sideStep(at, side) });
+				if (entries === undefined || entries.length === 0) return entries;
+				return readEntries(this.tree, entries, holder === undefined ? undefined : { link: linkUnder(holder, this), step: this.#sideStep(at, side) });
 			},
 			writeTriviaSide: (at, read, side, entries) => this.writeSide(at, side, entries, read),
-			unitSides: (at, link) => {
+			unitSides: (at, holder) => {
 				if (at >= 0) this.settle(at);
 				const units = this.readUnitSides(at);
-				if (link === undefined || units.length === 0) return readUnits(this.tree, units);
+				if (holder === undefined || units.length === 0) return readUnits(this.tree, units);
+				const link = linkUnder(holder, this);
 				const kind = this.kindAt(keyName(at, this.format.nodeId).node);
 				return readUnits(this.tree, units, (unit, side) => {
 					const { word, item } = this.#slotSite(kind, unit.slot, unit.item);
@@ -666,6 +680,10 @@ export class Arena {
 		this.#undosCount = from;
 	}
 
+	refuseUpdateInBuild(): void {
+		if (this.#scopes > 0) throw new Error('$update called while a build is running: update the tree before or after the build');
+	}
+
 	attempt<T>(build: () => T): T {
 		if (this.#scopes > 0) throw new Error('a build callback (render or create) called while a build is running: call it before or after the build');
 		const mark = this.#open();
@@ -705,10 +723,11 @@ export class Arena {
 		const arena = handleArenaOf(node);
 		if (arena === undefined) return node;
 		if (arena !== this) throw new Error('an engine keeps only the nodes its own builders returned');
-		const at = (node as { readonly $at?: unknown }).$at;
-		if (typeof at !== 'number') return node;
+		if (!isRecordPosition(node)) return node;
+		resolveRoot(node);
+		const at = node.$at;
 		if (this.parsed(at) && !this.isRoot(at)) return node;
-		this.refuseReleased(this.liveAt(node, at));
+		this.refuseReleased(this.liveAt(node));
 		if (!this.#ownedByHandle(at)) this.#giveBack(at);
 		mark.kept.add(at);
 		return node;
@@ -918,10 +937,11 @@ export class Arena {
 
 	/** Releases what the handle `node` holds: its record's count, the count of the parse's root a wrapper with no view of its record holds, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. A record handle also drops the views its reads cached, so a released view a caller still holds keeps none of its children. */
 	releaseHandle(node: object): void {
-		const at = (node as { readonly $at?: unknown }).$at;
-		if (typeof at === 'number') {
-			if ((node as RecordHandle).$words.length !== 0) this.release(at);
-			(node as Partial<RecordHandle>).$cache = undefined;
+		if (isRecordPosition(node)) {
+			const view = node as RecordHandle;
+			resolveRoot(view);
+			if (view.$words.length !== 0 && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
+			view.$cache = undefined;
 			return;
 		}
 		const root = this.#rootsWithoutView.get(node);
@@ -932,9 +952,13 @@ export class Arena {
 		}
 	}
 
-	liveAt(node: object, at: number): number {
-		this.refuseReleasedView(at, (node as RecordHandle).$words, (node as Partial<RecordHandle>).$cache);
-		return at;
+	liveAt(node: object): number {
+		const view = node as RecordHandle;
+		if (view.$cache?.[RELEASE_COUNT] !== this.#releaseCount) {
+			resolveRoot(view);
+			this.refuseReleasedView(view.$link, view.$at, view.$words, view.$cache);
+		}
+		return view.$at;
 	}
 
 	get releaseCount(): number {
@@ -958,11 +982,30 @@ export class Arena {
 		throw new Error(words.length === 0 ? freedRecord(at) : releasedRecord(at));
 	}
 
-	refuseReleasedView(at: number, words: ChunkWords, passed: { [RELEASE_COUNT]?: number } | undefined): void {
+	refuseReleasedView(link: Link | null | undefined, at: number, words: ChunkWords, passed: { [RELEASE_COUNT]?: number } | undefined): void {
 		if (passed !== undefined && passed[RELEASE_COUNT] === this.#releaseCount) return;
 		if (!isLive(this.#handle.current)) return;
+		refuseExpiredLink(link);
 		this.refuseReleasedRead(at, words);
 		if (passed !== undefined) passed[RELEASE_COUNT] = this.#releaseCount;
+	}
+
+	#follow(view: RecordHandle): void {
+		const { at, start } = view.$link!.root.owner!;
+		Object.assign(view, { $at: at, $words: this.#chunk(at, 1), $cache: undefined, $_layout: undefined, $link: start });
+		standFor(view, this.#sourceOfBuilt(at));
+	}
+
+	#sourceOfBuilt(at: number): SourceIdentity | undefined {
+		const { nodeId } = this.format;
+		const side = sideUnderRows(this, this.words(at, 2)[wordOf(at, this.format) + 1]!);
+		const named = side === 0 ? undefined : decodeSideSides(this.words(side, 1), wordOf(side, this.format), this.format);
+		if (named === undefined) return undefined;
+		const { holder, span } = named;
+		const site = named.site === 0 ? undefined : unpackedSite(named.site, nodeId);
+		const held = site === undefined ? undefined : this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), site[0]), site[1]);
+		const coordinate = { $node: holder, ...(site === undefined ? {} : { $site: site }) } as unknown as NodeCoordinate;
+		return { token: this.token, index: coordinateIndex(coordinate, nodeId), span, kind: held?.form === 'leaf' ? held.kind : this.kindAt(holder) } as SourceIdentity;
 	}
 
 	#heldIn(at: number, words: ChunkWords): boolean {
@@ -1975,7 +2018,13 @@ export class Arena {
 
 	linkOf(holder: RecordPosition): Link | null {
 		const link = holder.$link ?? null;
-		return link === null ? null : this.linkTo(link, holder.$cellWord ?? -1, holder.$item ?? -1, holder.$at);
+		return link === null ? null : this.linkTo(link === BUILT_OWNER_START ? this.#ownStart(holder) : link, holder.$cellWord ?? -1, holder.$item ?? -1, holder.$at);
+	}
+
+	#ownStart(root: RecordPosition): Link {
+		const start = startOf(builtRoot());
+		(root as { $link?: Link | null }).$link = start;
+		return start;
 	}
 
 	linkTo(link: Link, word: number, item: number, at: number): Link {
@@ -1987,28 +2036,48 @@ export class Arena {
 		return this.#allocations[chunkOf(at, this.format)]!;
 	}
 
+	#linkOfView(view: object): Link | null {
+		resolveRoot(view);
+		return (view as Routed).$link ?? (coordinateOf(view) as RoutedCoordinate | undefined)?.[LINK] ?? null;
+	}
+
 	readOfView(node: object): ReadIdentity | undefined {
-		const link = (node as Routed).$link ?? (coordinateOf(node) as RoutedCoordinate | undefined)?.[LINK] ?? null;
+		const link = this.#linkOfView(node);
 		if (link === null) throw new Error(UNROUTED_VIEW);
+		refuseExpiredLink(link);
 		return link.root.read;
 	}
 
-	refuseStaleRoute(view: object): void {
-		if (!isLive(this.#handle.current)) throw new Error('engine disposed; write it through a live engine');
-		this.#crossReleases();
-		if (!isRecordPosition(view)) return this.#refuseStaleLeaf(view);
-		if (view.$link == null) throw new Error(UNROUTED_VIEW);
-		this.refuseReleasedRead(view.$at, (view as RecordHandle).$words);
-		this.#refuseOtherKind(view.$at, view.$type);
-		this.#refuseStaleSteps(view.$at, view.$cellWord ?? -1, view.$item ?? -1, view.$link);
+	rootOfView(view: object): RouteRoot | undefined {
+		const link = this.#linkOfView(view);
+		if (link === BUILT_OWNER_START) return this.#ownStart(view as RecordPosition).root;
+		return link === null ? undefined : heldRootOf(link);
 	}
 
-	#refuseStaleLeaf(view: object): void {
+	refuseStaleRoute(view: object): void {
+		this.routeTo(view);
+	}
+
+	routeTo(view: object): OwnerRoute {
+		if (!isLive(this.#handle.current)) throw new Error(DISPOSED_ENGINE);
+		this.#crossReleases();
+		if (!isRecordPosition(view)) return this.#leafRoute(view);
+		resolveRoot(view);
+		if (view.$link == null) throw new Error(UNROUTED_VIEW);
+		refuseExpiredLink(view.$link);
+		this.refuseReleasedRead(view.$at, (view as RecordHandle).$words);
+		this.#refuseOtherKind(view.$at, view.$type);
+		const start = view.$link === BUILT_OWNER_START ? this.#ownStart(view) : view.$link;
+		return this.#routeUp(view.$at, view.$cellWord ?? -1, view.$item ?? -1, start, []);
+	}
+
+	#leafRoute(view: object): OwnerRoute {
 		const { $type: kind } = view as { readonly $type: number };
 		const built = isLeafHandle(view) ? view : undefined;
 		const named = coordinateOf(view) as (RoutedCoordinate & NodeCoordinate & { readonly $site?: CellSite }) | undefined;
 		const link = built?.$link ?? named?.[LINK] ?? null;
 		if (link === null) throw new Error(UNROUTED_VIEW);
+		refuseExpiredLink(link);
 		this.#refuseOtherHolder(link);
 		const site = built === undefined ? (named?.$site ?? this.#ownSite(link.at)) : built.$site === undefined ? undefined : siteOf(built.$site).slice(1);
 		if (site === undefined) this.#refuseOtherKind(link.at, kind);
@@ -2017,18 +2086,68 @@ export class Arena {
 			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.textRefSlice(cell.text).span, named!.$span) : cell.text === built.$textRef.at);
 			if (!holds) throw new Error(noLongerHolds(link.at, `the leaf of kind ${kind}`));
 		}
-		this.#refuseStaleSteps(link.at, link.word, link.item, link.link!);
+		return this.#routeUp(link.at, link.word, link.item, link.link!, site === undefined ? [] : [this.#stepsAt(link.at, site[0]!, site[1]!)]);
 	}
 
-	#refuseStaleSteps(at: number, word: number, item: number, link: Link): void {
+	#routeUp(from: number, step: number, place: number, under: Link, steps: (readonly RouteStep[])[]): OwnerRoute {
+		let [at, word, item, link] = [from, step, place, under];
 		while (link.link !== null) {
 			if (word === -1) throw new Error(noStep(at));
 			this.#refuseOtherHolder(link);
 			if (this.#recordAtStep(link.at, word, item) !== at) throw new Error(noLongerHolds(link.at, `the record at ${at}`));
+			steps.push(this.#stepsAt(link.at, word, item));
 			({ at, word, item, link } = link as Link & { readonly link: Link });
 		}
-		if (link.root === NO_HOLDER_SIDE.link!.root) throw new Error(noStep(at));
-		if (link.root.read !== undefined && this.#roots.get(at) !== link.root) throw new Error(`the record at ${at} is not the root its route starts at`);
+		const { root } = link;
+		if (root === NO_HOLDER_SIDE.link!.root) throw new Error(noStep(at));
+		if (root.owner === undefined ? root.read !== undefined && this.#roots.get(at) !== root : root.owner.at !== at) throw new Error(`the record at ${at} is not the root its route starts at`);
+		return { start: link, at, steps: steps.reverse().flat() };
+	}
+
+	#stepsAt(holder: number, word: number, item: number): readonly RouteStep[] {
+		if (word >= 0) return [{ key: this.#cellPlace(this.kindAt(holder), word)[2], item }];
+		const { site, side } = sideOfStep(word, this.format);
+		const entry: RouteStep = { side, item };
+		if (site === undefined) return [entry];
+		const { slot, item: unit } = this.#sitePlace(this.kindAt(holder), ...site);
+		return [{ key: slot, item: unit }, entry];
+	}
+
+	rootOf({ start, at }: OwnerRoute): object {
+		const root = this.node(at, start);
+		if (!this.parsed(at)) standFor(root, this.#sourceOfBuilt(at));
+		return root;
+	}
+
+	replaceRoot({ start, at }: OwnerRoute, made: RecordHandle): void {
+		const { root } = start;
+		const next = made.$link == null || made.$link === BUILT_OWNER_START ? this.#ownStart(made) : made.$link;
+		const owner: ArenaOwner = root.owner ?? { at, start, follow: (view) => this.#follow(view as RecordHandle) };
+		owner.at = made.$at;
+		owner.start = next;
+		next.root.owner = owner;
+		root.owner = owner;
+		if (root.layout !== undefined) root.layout.at = undefined;
+		this.#takeOverScope(at, made.$at);
+		this.release(at);
+		this.#releaseCount++;
+		this.#leafHolder = undefined;
+	}
+
+	#takeOverScope(from: number, to: number): void {
+		for (const { kept } of this.#commits) if (kept.delete(from)) kept.add(to);
+		const last = this.#mintedCount - 1;
+		const made = this.#minted.lastIndexOf(to, last);
+		if (made < 0) return;
+		const words = this.#mintedWords[made]!;
+		const held = this.#minted.lastIndexOf(from, last);
+		if (held >= 0 && this.#current(from, this.#mintedWords[held]!)) {
+			this.#minted[held] = to;
+			this.#mintedWords[held] = words;
+		}
+		this.#minted[made] = this.#minted[last]!;
+		this.#mintedWords[made] = this.#mintedWords[last];
+		this.#forgetMinted(last);
 	}
 
 	#refuseOtherHolder(link: Link): void {
@@ -2170,7 +2289,7 @@ export class Arena {
 	parse(source: string, options?: ParseOptions): object {
 		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		const start = startOf({ read: [read, allocation], noRead: undefined });
+		const start = startOf({ read: [read, allocation], noRead: undefined, owner: undefined, layout: undefined });
 		this.#roots.set(root, start.root);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
@@ -2181,6 +2300,7 @@ export class Arena {
 		const view = this.#readView(root, regions, start, -1, -1);
 		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
 		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);
+		else start.root.layout = view.$_layout;
 		return view;
 	}
 

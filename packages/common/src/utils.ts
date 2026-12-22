@@ -8,15 +8,16 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateWith, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
+import { hydrateWith, objectSlot, objectSlots, storedSlotRead, viewAt, type WrapNode } from './stored-slot.ts';
+import { linkOf } from './object-route.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
-import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
+import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
-import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { HANDLE, INPUT, isParsedPosition, isRecordPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, patchListOptions, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
@@ -69,6 +70,7 @@ export function handleQuery(this: Positioned): object {
 }
 
 export function handleSnapshot(this: object): unknown {
+	if (coordinateOf(this) === undefined) throw new Error('$snapshot: this node holds no parsed tree: it was changed after it was read');
 	return snapshotOf(this);
 }
 
@@ -291,7 +293,9 @@ function triviaWriter(target: object, handle: EngineHandle | undefined) {
 	const kind = (): string => facts.kindName(node.$type) ?? String(node.$type);
 	const read = (side: TriviaSideName): readonly TriviaEntry[] => {
 		const { entries, tree } = sideEntries(node, side);
-		return hydratedEntries(entries, tree);
+		const link = linkOf(node);
+		if (link === undefined) return hydratedEntries(entries, tree);
+		return entries.map((entry, item) => viewAt({ link, side, item, root: link.root }, entry, node, (held) => hydrateTriviaEntry(held, tree)) as TriviaEntry);
 	};
 	const write = (side: TriviaSideName, items: readonly unknown[]): AnyUntypedNode => {
 		writeTrivia(node, { [side]: scoped(() => items.map((item) => triviaEntryOf(item, handle.current))) });
@@ -380,7 +384,7 @@ function carryRebuiltSlots(read: Record<string, unknown>, result: Record<string,
 		if (!isStorageKey(key)) continue;
 		const fresh = result[key];
 		const held = read[key];
-		if (!carriesFrom(held, fresh, stands)) continue;
+		if (!replacesSameKind(held, fresh) || !takesOver(fresh, stands)) continue;
 		const place = placeOf(held as object);
 		if (place === undefined) {
 			carrySides(held as object, fresh);
@@ -449,9 +453,9 @@ export function carriedSlot(source: object, accessor: string, value: unknown): u
 		return value;
 	}
 	const facts = currentHandle()?.current.trivia;
-	if (facts === undefined || arenaRefOf(value)?.at === undefined) return value;
+	if (facts === undefined || !takesOver(value, standsIn(facts)) || arenaRefOf(value)?.at === undefined) return value;
 	const held = slotRead(source, accessor);
-	if (!carriesFrom(held, value, standsIn(facts))) return value;
+	if (!replacesSameKind(held, value)) return value;
 	const place = placeOf(held as object);
 	if (place !== undefined) return sourcedRecord(held as object, value, false, place);
 	carrySides(held as object, value);
@@ -468,10 +472,18 @@ function slotRead(source: object, accessor: string): unknown {
 	return (read as () => unknown).call(source);
 }
 
-function carriesFrom(held: unknown, fresh: unknown, stands: (kindId: number) => boolean): fresh is AnyUntypedNode {
-	if (fresh === null || typeof fresh !== 'object' || Array.isArray(fresh) || held === null || typeof held !== 'object' || Array.isArray(held) || fresh === held) return false;
-	const kind = (fresh as { readonly $type?: unknown }).$type;
-	return typeof kind === 'number' && kind === (held as { readonly $type?: unknown }).$type && stands(kind) && placeOf(fresh) === undefined;
+function nodeKind(value: unknown): number | undefined {
+	const kind = typeof value === 'object' && value !== null ? (value as { readonly $type?: unknown }).$type : undefined;
+	return typeof kind === 'number' ? kind : undefined;
+}
+
+function takesOver(fresh: unknown, stands: (kindId: number) => boolean): fresh is AnyUntypedNode {
+	const kind = nodeKind(fresh);
+	return kind !== undefined && stands(kind) && placeOf(fresh as object) === undefined;
+}
+
+function replacesSameKind(held: unknown, fresh: unknown): boolean {
+	return fresh !== held && nodeKind(fresh) !== undefined && nodeKind(fresh) === nodeKind(held);
 }
 
 function carrySides(held: object, fresh: object): void {
@@ -674,22 +686,31 @@ export interface OwnerView {
 export function ownerView(stored: unknown, count: string, hydrate?: (list: object) => unknown): OwnerView {
 	const list = stored as (object & Partial<AnyUntypedNode>) | null | undefined;
 	if (list == null) return { list: undefined, stored: [], length: 0 };
-	const source = !isCoordinate(list) && (count in list || isArenaNode(list) || isParsedNode(list) || recordOf(list) === undefined) ? list : hydrate?.(list);
+	const source = !isCoordinate(list) && (count in list || isArenaNode(list) || isParsedNode(list) || !isRecordPosition(list)) ? list : hydrate?.(list);
 	if (source === undefined) return { list: undefined, stored: undefined, length: undefined };
-	if (recordOf(source) !== undefined) return { list: source as Record<string, unknown>, stored: undefined, length: (source as { readonly length: number }).length };
-	const elements = (source as Record<string, unknown>)[count];
+	const held = source as Record<string, unknown>;
+	if (isRecordPosition(source)) return { list: held, stored: undefined, length: held.length as number };
+	const elements = held[count];
 	const items = Array.isArray(elements) ? elements : elements == null ? [] : [elements];
-	return { list: source as Record<string, unknown>, stored: items, length: items.length };
+	return { list: held, stored: items, length: items.length };
 }
 
 export function ownerRead<N extends object>(
 	view: OwnerView,
 	hydrate: (value: unknown) => unknown,
 	wrapper: ListViewWrapper | undefined,
-	read: (this: N) => readonly unknown[]
+	read: (this: N) => readonly unknown[],
+	storage: string,
+	count: string
 ): (this: N) => readonly unknown[] {
 	const stored = view.stored;
-	return stored === undefined ? read : () => listItems(stored.map(hydrate), wrapper);
+	if (stored === undefined) return read;
+	return function () {
+		const link = linkOf(this);
+		if (link === undefined) return listItems(stored.map(hydrate), wrapper);
+		const list: ObjectLink = { link, key: storage, item: -1, root: link.root };
+		return listItems(stored.map((entry, item) => viewAt({ link: list, key: count, item, root: link.root }, entry, this, hydrate)), wrapper);
+	};
 }
 
 /** The elements a list stores: its array, or the one element it holds, or none. */
@@ -715,7 +736,7 @@ export function listElementsHop(owner: string | undefined, reader: string): Hois
 /** A list option the owner reads from its list, or the option's default. */
 export function listOption(list: unknown, key: string, fallback: unknown): unknown {
 	const held = list as Record<string, unknown> | null | undefined;
-	return (recordOf(held) === undefined ? held?.[`_${key}`] : held?.[key]) ?? fallback;
+	return (isRecordPosition(held) ? (held as Record<string, unknown>)[key] : held?.[`_${key}`]) ?? fallback;
 }
 
 export function listSeparatorOf(node: object): unknown {
@@ -1053,6 +1074,7 @@ export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } fr
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
 import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';
 export { storedSlotRead } from './stored-slot.ts';
+export { takeRoute } from './object-route.ts';
 export { snapshotOf } from './snapshot.ts';
 export {
 	interiorPattern,

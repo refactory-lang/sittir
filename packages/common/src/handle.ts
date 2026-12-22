@@ -2,14 +2,33 @@ import type { NodeCoordinate } from '@sittir/types';
 import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
 import type { LeafLiteral } from './leaf-literal.ts';
-import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
+import type { SourceIdentity } from './node-data.ts';
+import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
+
+export type RouteStep = { readonly key: string; readonly item: number; readonly side?: undefined } | { readonly side: TriviaSideName; readonly item: number; readonly key?: undefined };
 
 export const LINK: unique symbol = Symbol('sittir.link');
 
 export const NO_READ_ROUTES = ['a built owner', "a side's record its holder's read did not leave", 'a side entry reached with no holder'] as const;
 export type NoReadRoute = (typeof NO_READ_ROUTES)[number];
+export const OTHER_READ: NoReadRoute = NO_READ_ROUTES[1];
 
-export type RouteRoot = { readonly read: ReadIdentity; readonly noRead: undefined } | { readonly read: undefined; readonly noRead: NoReadRoute };
+export interface TreeOwner<S> {
+	start: S;
+	follow(view: object): void;
+}
+
+export interface ArenaOwner extends TreeOwner<Link> {
+	at: number;
+}
+
+interface OwnedRoot<O> {
+	readonly noRead?: NoReadRoute | undefined;
+	owner?: O | undefined;
+	layout?: { at?: NodeCoordinate | undefined } | undefined;
+}
+
+export type RouteRoot = OwnedRoot<ArenaOwner> & ({ readonly read: ReadIdentity; readonly noRead: undefined } | { readonly read: undefined; readonly noRead: NoReadRoute });
 
 export interface Link {
 	readonly link: Link | null;
@@ -18,6 +37,67 @@ export interface Link {
 	readonly at: number;
 	readonly allocation: number;
 	readonly root: RouteRoot;
+}
+
+export interface ObjectRoot extends OwnedRoot<TreeOwner<ObjectLink>> {
+	held: object | undefined;
+	readonly tree: TreeHandle | undefined;
+	readonly place?: SourceIdentity | undefined;
+}
+
+export type ObjectLink = RouteStep & { readonly link: ObjectLink | null; readonly root: ObjectRoot };
+
+export interface LinkedObject {
+	readonly $link?: ObjectLink | null | undefined;
+}
+
+type Linkable = { -readonly [K in keyof LinkedObject]: LinkedObject[K] };
+
+export const ROOT: ObjectLink = Object.freeze({ link: null, key: '', item: -1, root: Object.freeze({ held: undefined, tree: undefined }) });
+
+export function standAlone<T>(made: T): T {
+	if (typeof made !== 'object' || made === null) return made;
+	const node = made as Linkable & { readonly $tree?: unknown; readonly length?: unknown; readonly [item: number]: unknown; readonly [READ_TREE]?: TreeHandle };
+	if (node.$link !== null || node.$tree !== undefined) return made;
+	node.$link = ROOT;
+	let root: ObjectRoot | undefined;
+	for (let item = 0; item < (typeof node.length === 'number' ? node.length : 0); item++) {
+		const held = node[item] as Linkable | null;
+		if (typeof held === 'object' && held?.$link === null) held.$link = { link: ROOT, key: '', item, root: (root ??= { held: undefined, tree: node[READ_TREE] }) };
+	}
+	return made;
+}
+
+const EXPIRED_VIEW = 'this node was read before $update changed its tree: read it again from its root';
+
+export function isReplaced(root: { readonly owner?: { readonly start: { readonly root: object } } | undefined }): boolean {
+	return root.owner !== undefined && root.owner.start.root !== root;
+}
+
+type AnyLink = Link | ObjectLink;
+
+export function heldRootOf<L extends AnyLink>(link: L): L['root'] {
+	let start: AnyLink = link;
+	if (link.root.noRead === OTHER_READ) while (start.link !== null) start = start.link;
+	return start.root;
+}
+
+export function isExpired(link: AnyLink): boolean {
+	return isReplaced(heldRootOf(link));
+}
+
+export function refuseExpiredLink(link: AnyLink | null | undefined): void {
+	if (link != null && isExpired(link)) throw new Error(EXPIRED_VIEW);
+}
+
+export function refuseExpired(view: object): void {
+	resolveRoot(view);
+	refuseExpiredLink((view as { readonly $link?: AnyLink | null }).$link);
+}
+
+export function resolveRoot(view: object): void {
+	const { $link: link } = view as { readonly $link?: AnyLink | null };
+	if (link != null && link.link === null && isReplaced(link.root)) link.root.owner!.follow(view);
 }
 
 export interface Routed {
@@ -64,9 +144,10 @@ export interface Received<T> {
 	readonly [RECEIVER]: T;
 }
 
-export function receiverOf<T>(members: Received<T> | undefined, member: string): T {
+export function receiverOf<T extends object>(members: Received<T> | undefined, member: string): T {
 	const node = members?.[RECEIVER];
 	if (node === undefined) throw new TypeError(`${member} was called without its node; call it on its node: node.${member}(…)`);
+	resolveRoot(node);
 	return node;
 }
 
@@ -77,7 +158,7 @@ export const OPTIONS: unique symbol = Symbol('options');
 export const READ_TREE: unique symbol = Symbol('read tree');
 export const WITH: unique symbol = Symbol('with');
 
-export interface Held {
+export interface Held extends LinkedObject {
 	readonly [HANDLE]: EngineHandle | undefined;
 	readonly [INPUT]?: unknown;
 	readonly [OPTIONS]?: unknown;
@@ -88,7 +169,7 @@ export type WithMembers = Received<Held & { readonly [WITH]: (node: Held, setter
 
 export function callSetter(members: WithMembers, setter: string, args: readonly unknown[]): unknown {
 	const node = receiverOf(members, `$with.${setter}`);
-	return node[WITH](node, setter, args);
+	return standAlone(node[WITH](node, setter, args));
 }
 
 /** The `$with` setter of `node` for `option`; throws when the node has none. */
@@ -126,5 +207,9 @@ export function isLeafLiteral(value: unknown): value is LeafLiteral {
 }
 
 export function isParsedPosition(value: unknown): value is RecordPosition {
-	return isRecordPosition(value) && (value.$tree.arena === undefined || value.$tree.arena.parsed(value.$at));
+	if (!isRecordPosition(value)) return false;
+	const { arena } = value.$tree;
+	if (arena === undefined) return true;
+	resolveRoot(value);
+	return arena.parsed(value.$at);
 }

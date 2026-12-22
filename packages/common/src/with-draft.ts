@@ -1,12 +1,14 @@
 import type { AnyUntypedNode, QuerySlotEntry, StructureRow } from '@sittir/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
+import type { Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';
-import { openDraft } from './create-engine.ts';
+import { openDraft, type OpenDraft } from './create-engine.ts';
 import { DraftNode, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, UNREAD } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, type TreeEngineHandle } from './engine-scope.ts';
-import { INPUT, READ_TREE, type Held } from './handle.ts';
+import { INPUT, READ_TREE, refuseExpired, refuseExpiredLink, resolveRoot, ROOT, standAlone, type Held, type ObjectLink, type RecordHandle, type RouteStep } from './handle.ts';
+import { dataOfRoot, linkOf, replaceHeld, takeMembers, takeNode } from './object-route.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
 import { isStorageKey, markEdited, nodeText } from './node-data.ts';
 import type { TriviaSideName } from './read.ts';
@@ -14,6 +16,7 @@ import { listSettingsOf } from './record-view.ts';
 import { spelledMember } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { storedSlotRead } from './stored-slot.ts';
+import { TREE } from './tree-token.ts';
 import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, withOptions, type SlotChange } from './utils.ts';
 import { checkArms, checkFilled } from './verify-structure.ts';
@@ -47,6 +50,14 @@ interface DraftSite {
 interface ListSite extends DraftSite {
 	readonly each: DraftSteps | undefined;
 	readonly wrapper: ListViewWrapper | undefined;
+}
+
+interface SideEntry {
+	readonly holder: DraftItem;
+	readonly side: TriviaSideName;
+	readonly at: number;
+	readonly entries: readonly unknown[];
+	readonly item: DraftItem;
 }
 
 class DraftToken {
@@ -157,16 +168,20 @@ export class DraftEdit {
 	readonly #items = new WeakMap<object, DraftItem>();
 	readonly #arrays = new WeakMap<DraftList, unknown[]>();
 	readonly #root: DraftItem;
+	readonly #receiver: DraftItem;
+	#entry: SideEntry | undefined;
 	#writes = 0;
 
-	constructor(handle: TreeEngineHandle, session: DraftSession, receiver: AnyUntypedNode) {
+	constructor(handle: TreeEngineHandle, session: DraftSession, root: AnyUntypedNode | StoredNode, steps: readonly RouteStep[] = []) {
 		this.#handle = handle;
 		this.#session = session;
-		this.#root = new DraftItem(receiver.$type, { form: 'node', stored: storedNodeOf(receiver) });
+		const stored = root instanceof StoredNode ? root : storedNodeOf(root);
+		this.#root = new DraftItem(stored.kind, { form: 'node', stored });
+		this.#receiver = steps.reduce((item, step) => this.#reached(item, step), this.#root);
 	}
 
 	get draft(): unknown {
-		return this.#exposed(this.#root);
+		return this.#exposed(this.#receiver);
 	}
 
 	get writes(): number {
@@ -215,6 +230,8 @@ export class DraftEdit {
 
 	published(): unknown {
 		const root = this.#root;
+		const entry = this.#entry;
+		if (entry !== undefined && this.#changed(entry.item)) entry.holder.sides = { ...entry.holder.sides, [entry.side]: entry.entries.toSpliced(entry.at, 1, this.#made(entry.item)) };
 		if (root.sides !== undefined && this.#isLeaf(root)) throw new TypeError(`${this.#kindName(root.kind)} holds no comments until it is placed; edit the node that holds it`);
 		const made = this.#node(root);
 		if (made === EMPTIED) throw new TypeError(`${this.#kindName(root.kind)} requires at least one item`);
@@ -225,6 +242,30 @@ export class DraftEdit {
 		this.#token.end();
 		for (const revoke of this.#revokes) revoke();
 		this.#session.end();
+	}
+
+	#reached(holder: DraftItem, step: RouteStep): DraftItem {
+		if (step.side !== undefined) return this.#entryAt(holder, step.side, step.item);
+		const { kind } = holder;
+		const slot = this.#rows(kind).find(([, , , key]) => key === step.key)?.[0];
+		if (slot === undefined || this.#kindOf(kind) === undefined) throw new TypeError(`${this.#kindName(kind)} has no builder, so nothing it holds can be updated`);
+		const held = this.#cell(holder, slot);
+		const reached = held instanceof DraftList ? held.at(step.item) : held;
+		if (!(reached instanceof DraftItem)) throw new TypeError(`${this.#label(kind, slot)} holds no node to update`);
+		return reached;
+	}
+
+	#entryAt(holder: DraftItem, side: TriviaSideName, at: number): DraftItem {
+		const entries = this.#storedSide(holder, side);
+		const entry = entries[at];
+		if (!isNode(entry)) throw new TypeError(`the ${side} side of ${this.#kindName(holder.kind)} holds no node at ${at} to update`);
+		const item = new DraftItem(entry.$type, { form: 'node', stored: storedNodeOf(entry) });
+		this.#entry = { holder, side, at, entries, item };
+		return item;
+	}
+
+	holdsItems(): boolean {
+		return this.#kindOf(this.#root.kind)?.list !== undefined;
 	}
 
 	#isLeaf(item: DraftItem): boolean {
@@ -633,10 +674,15 @@ export class DraftEdit {
 	#itemsMade(item: DraftItem, slot: string, list: DraftList): unknown[] {
 		return Array.from(list.places(), (place, at) => {
 			if (place === undefined) throw new TypeError(`${this.#label(item.kind, slot)} has no item at ${at}`);
-			const made = place.value === UNREAD ? this.#settled(this.#storedItem(item, slot, place.original!)) : this.#made(place.value);
+			const made = place.value === UNREAD ? this.#unread(item, slot, place.original!) : this.#made(place.value);
 			if (made === EMPTIED) throw new TypeError(`${this.#label(item.kind, slot)}: the item at ${at} requires at least one item`);
 			return made;
 		});
+	}
+
+	#unread(item: DraftItem, slot: string, at: number): unknown {
+		const { base } = item;
+		return base.form === 'node' ? base.stored.placed(this.#row(item.kind, slot), at) : this.#settled(this.#storedItem(item, slot, at));
 	}
 
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>): unknown {
@@ -644,6 +690,7 @@ export class DraftEdit {
 		if (base.form === 'leaf') return this.#session.literal(base, this.#handle);
 		if (base.form !== 'slots') {
 			const node = base.form === 'node' ? base.stored.node : this.#optioned(base);
+			refuseExpired(node);
 			if (item.sides === undefined) return changes.size === 0 ? node : this.#rewritten(node, item, changes);
 			if (this.#isLeaf(item)) return this.#session.literal({ form: 'leaf', kind, text: nodeText(node)! }, this.#handle);
 			return this.#sided(item, this.#rewritten(node, item, changes));
@@ -713,7 +760,9 @@ export class DraftEdit {
 
 	#settled(value: unknown): unknown {
 		if (value instanceof StoredNode) return value.node;
-		return value instanceof DraftNode ? this.#made(this.#held(value)) : value;
+		if (value instanceof DraftNode) return this.#made(this.#held(value));
+		if (isNodeValue(value)) refuseExpired(value);
+		return value;
 	}
 
 	#settledSlot(value: unknown): unknown {
@@ -787,19 +836,114 @@ function run(edit: DraftEdit, build: object, callback: DraftCallback): void {
 	if (typeof (result as { readonly then?: unknown }).then === 'function') throw new TypeError('a draft callback is synchronous; it returned a promise');
 }
 
-export function withDraft<N extends AnyUntypedNode>(node: N, callback: DraftCallback): N {
-	refuseReleased(node);
+function draftOf(node: AnyUntypedNode): OpenDraft {
+	resolveRoot(node);
 	const engine = engineOf(node);
 	if (engine === undefined) throw new Error('node has no engine; edit a node an engine parsed or built');
-	const { session, build, handle } = openDraft(engine);
+	return openDraft(engine);
+}
+
+const beingEdited: object[] = [];
+
+export function withDraft<N extends AnyUntypedNode>(node: N, callback: DraftCallback): N {
+	refuseReleased(node);
+	const { session, build, handle } = draftOf(node);
+	const { arena } = handle;
+	const key = (arena === undefined ? linkOf(node)?.root : arena.rootOfView(node)) ?? node;
 	const edit = new DraftEdit(handle, session, node);
+	beingEdited.push(key);
 	try {
 		run(edit, build, callback);
 		refuseReleased(node);
 		if (edit.writes === 0) return node;
-		const publish = (): N => edit.published() as N;
-		return handle.arena === undefined ? publish() : handle.arena.scope(publish);
+		const publish = (): N => standAlone(edit.published()) as N;
+		return arena === undefined ? publish() : arena.scope(publish);
 	} finally {
+		beingEdited.pop();
+		edit.end();
+	}
+}
+
+interface HeldTree {
+	readonly key: object;
+	readonly root: AnyUntypedNode | StoredNode;
+	readonly steps: readonly RouteStep[];
+	readonly check: () => void;
+	readonly replace: (made: object) => void;
+}
+
+function treeInArena(arena: Arena, node: AnyUntypedNode): HeldTree {
+	const route = arena.routeTo(node);
+	const whole = route.steps.length === 0;
+	return {
+		key: route.start.root,
+		root: whole ? node : (arena.rootOf(route) as AnyUntypedNode),
+		steps: route.steps,
+		check: () => arena.refuseStaleRoute(node),
+		replace: (made) => {
+			arena.settle();
+			arena.refuseStaleRoute(node);
+			arena.replaceRoot(route, made as RecordHandle);
+			if (!whole) return;
+			resolveRoot(node);
+			takeMembers(node, made);
+		}
+	};
+}
+
+function routeTo(link: ObjectLink): { readonly start: ObjectLink; readonly steps: readonly RouteStep[] } {
+	const steps: RouteStep[] = [];
+	let start = link;
+	for (; start.link !== null; start = start.link) steps.push(start);
+	return { start, steps: steps.reverse() };
+}
+
+function treeInObjects(node: AnyUntypedNode): HeldTree {
+	const link = linkOf(node);
+	if (link === undefined) {
+		if (TREE in node) throw new Error(UNROUTED_NODE);
+		return { key: node, root: node, steps: [], check: () => {}, replace: (made) => takeNode(node, made) };
+	}
+	const { root } = link;
+	const { start, steps } = routeTo(link);
+	const check = (): void => refuseExpiredLink(link);
+	check();
+	if (start === ROOT) throw new Error(LONE_LIST);
+	return {
+		key: root,
+		root: steps.length === 0 ? node : storedNodeOf(dataOfRoot(root), root.tree),
+		steps,
+		check,
+		replace: (made) => {
+			replaceHeld(root, made);
+			resolveRoot(node);
+		}
+	};
+}
+
+const LONE_LIST = '$update: this list stands alone, and its items have no way back to it: update the list, list.$update((draft) => …)';
+const UNROUTED_NODE = '$update: this node was reached by no route from the root of its tree, so nothing says what to change: read it from its root';
+
+const BEING_EDITED = '$update: a callback is editing this tree: make the change through its draft, or update the tree once the callback has ended';
+
+export function updateDraft(node: AnyUntypedNode, callback: DraftCallback): void {
+	const { session, build, handle } = draftOf(node);
+	const { arena } = handle;
+	arena?.refuseUpdateInBuild();
+	const tree = arena === undefined ? treeInObjects(node) : treeInArena(arena, node);
+	if (beingEdited.includes(tree.key)) throw new Error(BEING_EDITED);
+	const edit = new DraftEdit(handle, session, tree.root, tree.steps);
+	if (tree.steps.length > 0 && edit.holdsItems()) throw new Error(LONE_LIST);
+	beingEdited.push(tree.key);
+	try {
+		run(edit, build, callback);
+		tree.check();
+		if (edit.writes === 0) return;
+		const publish = (): void => tree.replace(edit.published() as object);
+		if (arena === undefined) publish();
+		else arena.scope(publish);
+	} finally {
+		beingEdited.pop();
 		edit.end();
 	}
 }

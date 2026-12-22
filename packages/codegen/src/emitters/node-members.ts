@@ -97,6 +97,7 @@ export function withHoists(setters: readonly SetterEntry[], node: { readonly kin
 	});
 }
 
+export const ROUTE_LINE = '  const route = takeRoute();';
 export const ROOT_ERRORS_LINE = '    $errors: (data as { readonly $errors?: unknown }).$errors,';
 export const ROOT_SAVE_LINE = '    $save: handleSave,';
 
@@ -205,7 +206,7 @@ export interface NodeMemberParts {
 export function nodeMemberParts(spec: NodeMemberSpec): NodeMemberParts {
 	const setters = spec.setters;
 	const sets = setters !== undefined && setters.entries.length > 0;
-	const lines: string[] = spec.parsed ? [] : ['    $_layout: undefined,'];
+	const lines: string[] = spec.parsed ? ['    $link: route,'] : ['    $_layout: undefined,', ...(spec.text === true ? [] : ['    $link: undefined,'])];
 	if (spec.setters !== undefined) lines.push('    $with: undefined as unknown as object,');
 	for (const accessor of spec.accessors) lines.push(`    ${accessor}: ${spec.members}$${accessor},`);
 	if (spec.text === true) lines.push('    $text: objectText,');
@@ -376,7 +377,7 @@ export function ownerViewParts(plan: ListViewPlan, storage: string, accessor: st
 				? '  holdListItems(node, heldItems(listView.list));'
 				: plan.hoisted
 					? listReadPostlude(prefix)
-					: `  holdReadItems(node, ownerRead(listView, (value) => hydrate(value, tree), ${wrapper.ref}, ${prefix}$listRead));`
+					: `  holdReadItems(node, ownerRead(listView, (value) => hydrate(value, tree), ${wrapper.ref}, ${prefix}$listRead, ${asciiJson(plan.owner!.storage)}, ${asciiJson(plan.count)}));`
 		]
 	};
 }

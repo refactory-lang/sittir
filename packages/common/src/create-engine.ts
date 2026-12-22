@@ -29,6 +29,7 @@ import { engineClosed, engineOpened } from './engine-census.ts';
 import { bindTree, engineOf, foreignEngine, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import { DraftSession } from './draft.ts';
 import { keepLayout } from './exemplars.ts';
+import { standAlone } from './handle.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, verifyStructure, type NamedMembership } from './verify-structure.ts';
@@ -421,7 +422,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 				}
 				const { root, tree } = readAndBind(source, parseOptions);
 				if (parseOptions?.errors === 'throw' && root.$errors.length > 0) throw new ParseErrors(root.$errors);
-				return hooks.wrap(root, tree) as API['root'];
+				return standAlone(hooks.wrap(root, tree)) as API['root'];
 			};
 			return parseChain === undefined ? run() : parseChain({ source }, run);
 		},

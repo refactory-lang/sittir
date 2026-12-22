@@ -1,6 +1,6 @@
 import type { TreeMember, TreeToken } from '@sittir/types';
 import type { TreeHandle } from './read.ts';
-import { isHandle } from './handle.ts';
+import { isHandle, resolveRoot } from './handle.ts';
 
 export type { TreeToken };
 
@@ -24,8 +24,10 @@ export function treeTokenOf(node: object): TreeToken | undefined {
 	if (own != null) return own;
 	const tree = (node as { readonly $tree?: TreeHandle }).$tree;
 	if (tree === undefined || !isHandle(node)) return undefined;
+	if (tree.arena === undefined) return tree.token;
+	resolveRoot(node);
 	const at = (node as { readonly $at?: unknown }).$at;
-	return tree.arena === undefined || (typeof at === 'number' && tree.arena.parsed(at)) ? tree.token : undefined;
+	return typeof at === 'number' && tree.arena.parsed(at) ? tree.token : undefined;
 }
 
 /**

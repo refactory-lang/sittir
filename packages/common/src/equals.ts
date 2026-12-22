@@ -1,6 +1,6 @@
 import type { NodeCoordinate, NodeLayout } from '@sittir/types';
 import { leafIsLive, sameLeafSite } from './built-ref.ts';
-import { SELF, type LeafSite } from './handle.ts';
+import { isExpired, LINK, resolveRoot, SELF, type LeafSite, type Link } from './handle.ts';
 import type { ChunkWords, TreeHandle } from './read.ts';
 import type { CellSite } from './record-cell.ts';
 import { treeOf, treeTokenOf } from './tree-token.ts';
@@ -12,10 +12,11 @@ interface Addressed {
 	readonly $site?: LeafSite;
 	readonly $words?: ChunkWords;
 	readonly $_layout?: NodeLayout;
+	readonly $link?: Link | null;
 	readonly [SELF]?: object;
 }
 
-type Named = NodeCoordinate & { readonly $node?: number; readonly $site?: CellSite };
+type Named = NodeCoordinate & { readonly $node?: number; readonly $site?: CellSite; readonly [LINK]?: Link | null };
 
 function sameCoordinate(at: Named, other: Named): boolean {
 	if (at.$node === undefined || other.$node === undefined) return at.$node === other.$node && at.$treeHandle === other.$treeHandle;
@@ -24,6 +25,11 @@ function sameCoordinate(at: Named, other: Named): boolean {
 	const otherSite = other.$site;
 	if (site === undefined || otherSite === undefined) return site === otherSite;
 	return site[0] === otherSite[0] && site[1] === otherSite[1];
+}
+
+function hasExpired(node: Addressed): boolean {
+	const link = (node.$tree === undefined ? undefined : node.$link) ?? (node.$_layout?.at as Named | undefined)?.[LINK];
+	return link != null && isExpired(link);
 }
 
 function liveView(node: Addressed, at: number | undefined, words: ChunkWords | undefined): boolean {
@@ -48,6 +54,12 @@ export function nodeEquals(this: object, other: unknown): boolean {
 	const self = this as Addressed;
 	const node = other as Addressed;
 	if (self[SELF] !== self || node[SELF] !== node) return false;
+	resolveRoot(self);
+	resolveRoot(node);
+	return isSameNode(self, node) && !hasExpired(self) && !hasExpired(node);
+}
+
+function isSameNode(self: Addressed, node: Addressed): boolean {
 	const tree = treeTokenOf(self) ?? self.$tree;
 	if (tree === undefined || self.$type !== node.$type || self.$words !== node.$words || tree !== (treeTokenOf(node) ?? node.$tree)) return false;
 	if (self.$at !== undefined || node.$at !== undefined) return self.$at === node.$at && liveView(self, self.$at, self.$words);

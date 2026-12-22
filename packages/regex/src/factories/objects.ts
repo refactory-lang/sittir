@@ -29,6 +29,7 @@ import {
 	Source,
 	HANDLE,
 	SELF,
+	takeRoute,
 	INPUT,
 	WITH,
 	callSetter,
@@ -94,6 +95,7 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 		$type: TSKindId.Pattern as const,
 		_content,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectPattern$content,
 		$render: objectRender,
@@ -148,6 +150,7 @@ export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 		$type: TSKindId.Alternation as const,
 		_terms,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		terms: objectAlternation$terms,
 		$render: objectRender,
@@ -201,6 +204,7 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 		$type: TSKindId.Term as const,
 		_term_group,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		termGroups: objectTerm$termGroups,
 		$render: objectRender,
@@ -267,6 +271,7 @@ export function buildLookaroundAssertion(
 		$type: TSKindId.LookaroundAssertion as const,
 		_content,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectLookaroundAssertion$content,
 		$render: objectRender,
@@ -317,6 +322,7 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 		_operator,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		operator: objectLookaheadAssertion$operator,
 		pattern: objectLookaheadAssertion$pattern,
@@ -399,6 +405,7 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 		_operator,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		operator: objectLookbehindAssertion$operator,
 		pattern: objectLookbehindAssertion$pattern,
@@ -480,6 +487,7 @@ export function objectPatternCharacter$view(literal: Held, holder: Held): T.Patt
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.PatternCharacter as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -521,6 +529,7 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 		_class_atoms,
 		_trailing,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		negation: objectCharacterClass$negation,
 		leading: objectCharacterClass$leading,
@@ -623,6 +632,7 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 		$type: TSKindId.PosixCharacterClass as const,
 		_posix_class_name,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		posixClassName: objectPosixCharacterClass$posixClassName,
 		$render: objectRender,
@@ -672,6 +682,7 @@ export function objectPosixClassName$view(literal: Held, holder: Held): T.PosixC
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.PosixClassName as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -706,6 +717,7 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 		_start,
 		_end,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		start: objectClassRange$start,
 		end: objectClassRange$end,
@@ -768,6 +780,7 @@ export function objectClassCharacter$view(literal: Held, holder: Held): T.ClassC
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ClassCharacter as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -830,6 +843,7 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 		$type: TSKindId.AnonymousCapturingGroup as const,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		pattern: objectAnonymousCapturingGroup$pattern,
 		$render: objectRender,
@@ -900,6 +914,7 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 		_group_name,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		operator: objectNamedCapturingGroup$operator,
 		groupName: objectNamedCapturingGroup$groupName,
@@ -1021,6 +1036,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 		$type: TSKindId.NonCapturingGroup as const,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		pattern: objectNonCapturingGroup$pattern,
 		$render: objectRender,
@@ -1083,6 +1099,7 @@ export function objectFlags$view(literal: Held, holder: Held): T.Flags.Bound {
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.Flags as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1112,6 +1129,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 		$type: TSKindId.ZeroOrMore as const,
 		_lazy,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		lazy: objectZeroOrMore$lazy,
 		$render: objectRender,
@@ -1160,6 +1178,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 		$type: TSKindId.OneOrMore as const,
 		_lazy,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		lazy: objectOneOrMore$lazy,
 		$render: objectRender,
@@ -1208,6 +1227,7 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 		$type: TSKindId.Optional as const,
 		_lazy,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		lazy: objectOptional$lazy,
 		$render: objectRender,
@@ -1260,6 +1280,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 		_content,
 		_lazy,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectCountQuantifier$content,
 		lazy: objectCountQuantifier$lazy,
@@ -1321,6 +1342,7 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 		$type: TSKindId.BackreferenceEscape as const,
 		_group_name,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		groupName: objectBackreferenceEscape$groupName,
 		$render: objectRender,
@@ -1369,6 +1391,7 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 		$type: TSKindId.NamedGroupBackreference as const,
 		_group_name,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		groupName: objectNamedGroupBackreference$groupName,
 		$render: objectRender,
@@ -1418,6 +1441,7 @@ export function objectDecimalEscape$view(literal: Held, holder: Held): T.Decimal
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.DecimalEscape as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1451,6 +1475,7 @@ export function buildCharacterClassEscape(
 		$type: TSKindId.CharacterClassEscape as const,
 		_content,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectCharacterClassEscape$content,
 		$render: objectRender,
@@ -1502,6 +1527,7 @@ export function objectCharacterClassEscapeText1$view(literal: Held, holder: Held
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText1 as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1534,6 +1560,7 @@ export function objectCharacterClassEscapeText2$view(literal: Held, holder: Held
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText2 as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1566,6 +1593,7 @@ export function objectUnicodeCharacterEscape$view(literal: Held, holder: Held): 
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodeCharacterEscape as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1616,6 +1644,7 @@ export function buildUnicodePropertyValueExpression(
 		_unicode_property_value_expression_group,
 		_unicode_property_value,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		unicodePropertyValueExpressionGroup: objectUnicodePropertyValueExpression$unicodePropertyValueExpressionGroup,
 		unicodePropertyValue: objectUnicodePropertyValueExpression$unicodePropertyValue,
@@ -1694,6 +1723,7 @@ export function objectUnicodePropertyValue$view(literal: Held, holder: Held): T.
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodePropertyValue as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1726,6 +1756,7 @@ export function objectControlEscape$view(literal: Held, holder: Held): T.Control
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ControlEscape as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1758,6 +1789,7 @@ export function objectControlLetterEscape$view(literal: Held, holder: Held): T.C
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.ControlLetterEscape as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1788,6 +1820,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 		$type: TSKindId.IdentityEscape as const,
 		_content,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectIdentityEscape$content,
 		$render: objectRender,
@@ -1835,6 +1868,7 @@ export function objectGroupName$view(literal: Held, holder: Held): T.GroupName.B
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.GroupName as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1870,6 +1904,7 @@ export function objectDecimalDigits$view(literal: Held, holder: Held): T.Decimal
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.DecimalDigits as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,
@@ -1906,6 +1941,7 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 		_content,
 		_quantifier,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		content: objectTermGroup$content,
 		quantifier: objectTermGroup$quantifier,
@@ -1967,6 +2003,7 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 		$type: TSKindId.CountQuantifierGroup as const,
 		_decimal_digits,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		decimalDigits: objectCountQuantifierGroup$decimalDigits,
 		$render: objectRender,
@@ -2027,6 +2064,7 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 		_decimal_digits,
 		_count_quantifier_group,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		decimalDigits: objectCountQuantifierArm$decimalDigits,
 		countQuantifierGroup: objectCountQuantifierArm$countQuantifierGroup,
@@ -2110,6 +2148,7 @@ export function buildCharacterClassEscapeArm(
 		_character_class_escape_text2,
 		_unicode_property_value_expression,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		characterClassEscapeText2: objectCharacterClassEscapeArm$characterClassEscapeText2,
 		unicodePropertyValueExpression: objectCharacterClassEscapeArm$unicodePropertyValueExpression,
@@ -2188,6 +2227,7 @@ export function buildUnicodePropertyValueExpressionGroup(
 		$type: TSKindId.UnicodePropertyValueExpressionGroup as const,
 		_unicode_property_name,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		unicodePropertyName: objectUnicodePropertyValueExpressionGroup$unicodePropertyName,
 		$render: objectRender,
@@ -2252,6 +2292,7 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 		_enabled,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		enabled: objectInlineFlagsGroupEnable$enabled,
 		pattern: objectInlineFlagsGroupEnable$pattern,
@@ -2343,6 +2384,7 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 		_disabled,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		enabled: objectInlineFlagsGroupToggle$enabled,
 		disabled: objectInlineFlagsGroupToggle$disabled,
@@ -2443,6 +2485,7 @@ export function buildInlineFlagsGroupDisable(
 		_disabled,
 		_pattern,
 		$_layout: undefined,
+		$link: undefined,
 		$with: undefined as unknown as object,
 		disabled: objectInlineFlagsGroupDisable$disabled,
 		pattern: objectInlineFlagsGroupDisable$pattern,
@@ -2532,6 +2575,7 @@ export function objectUnicodePropertyName$view(literal: Held, holder: Held): T.U
 	const handle = holder[HANDLE];
 	const node = {
 		$type: TSKindId.UnicodePropertyName as const,
+		$link: takeRoute(),
 		[LEAF_LITERAL]: literal,
 		[LEAF_HOLDER]: holder,
 		$_layout: undefined,

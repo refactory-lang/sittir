@@ -22,7 +22,7 @@ import {
 	type RecordCell
 } from './record-cell.ts';
 import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
-import { isRecordPosition, LINK, RELEASE_COUNT, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
+import { isRecordPosition, LINK, refuseExpired, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords {
 	const own = (position as Partial<RecordHandle>).$words;
@@ -32,7 +32,9 @@ export function positionWords(position: RecordPosition): ChunkWords {
 
 /** The address a record position or handle holds, `undefined` for any other value. */
 export function recordOf(value: unknown): number | undefined {
-	return isRecordPosition(value) ? value.$at : undefined;
+	if (!isRecordPosition(value)) return undefined;
+	resolveRoot(value);
+	return value.$at;
 }
 
 function recordsOf(tree: TreeHandle): Arena {
@@ -55,10 +57,13 @@ export function freedRecord(at: number): string {
 
 export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
 	const records = recordsOf(holder.$tree);
-	const words = (holder as Partial<RecordHandle>).$words ?? records.words(holder.$at, length);
-	const cache = (holder as Partial<RecordHandle>).$cache;
-	if (cache !== undefined && cache[RELEASE_COUNT] === records.releaseCount) return words;
+	const handle = holder as Partial<RecordHandle>;
+	const passed = handle.$cache;
+	if (passed !== undefined && passed[RELEASE_COUNT] === records.releaseCount) return handle.$words!;
+	refuseExpired(holder);
+	const words = handle.$words ?? records.words(holder.$at, length);
 	records.refuseReleasedRead(holder.$at, words);
+	const cache = handle.$cache;
 	if (cache !== undefined) cache[RELEASE_COUNT] = records.releaseCount;
 	return words;
 }
@@ -163,6 +168,7 @@ export function parsedLeaf(arena: Arena, holder: number, kind: number, span: Byt
 	const text = (): string => {
 		const count = arena.releaseCount;
 		if (at[RELEASE_COUNT] !== count) {
+			refuseExpiredLink(link);
 			arena.refuseReleasedRead(holder, words);
 			at[RELEASE_COUNT] = count;
 		}
@@ -185,7 +191,7 @@ export function linkUnder(node: object, arena: Arena): Link | null {
 
 export function carryRoute<T extends object>(from: object, to: T): T {
 	const route = from as Routed;
-	if (route.$link === undefined) return to;
+	if (route.$cellWord === undefined) return to;
 	return Object.assign(to, { $link: route.$link, $cellWord: route.$cellWord, $item: route.$item });
 }
 
@@ -384,7 +390,7 @@ export function storedSlotValues(
 	slotsOf: (kind: number) => readonly QuerySlotEntry[] = engineSlotsOf(node),
 	refused?: (slot: RefusedSlot) => void
 ): [storageKey: string, value: unknown][] {
-	if (recordOf(node) !== undefined) return slotValuesOf(node, slotsOf((node as { readonly $type: number }).$type), refused);
+	if (isRecordPosition(node)) return slotValuesOf(node, slotsOf((node as { readonly $type: number }).$type), refused);
 	const stored = Object.keys(node).filter(isStorageKey).map((key): [string, unknown] => [key, (node as Record<string, unknown>)[key]]);
 	const kind = (node as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number' || !stored.some(([, value]) => typeof value === 'string')) return stored;

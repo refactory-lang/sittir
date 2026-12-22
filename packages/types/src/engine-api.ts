@@ -483,8 +483,9 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
 	 * leaf has no `$query` member; its facet has no slots and nothing below it.
 	 *
-	 * @throws When `node` holds no parsed tree (a built node, a draft, or a copy that lost its tree):
-	 * `$commit()` it first. Also when its tree's engine is disposed.
+	 * @throws When `node` holds no parsed tree: it was built, changed after it was parsed, or copied
+	 * without its tree. Parse its text and query the root that gives. Also when its tree's engine is
+	 * disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	readonly read: (path: string, options?: ParseOptions) => Promise<API['root']>;

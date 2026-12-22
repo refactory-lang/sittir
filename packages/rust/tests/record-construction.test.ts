@@ -514,6 +514,28 @@ describe('record construction', () => {
 		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn f() {}');
 	});
 
+	it('reads the child a node setter replaces only when the new one is of a kind that takes over what the old one holds', async () => {
+		using rs = await rust.createEngine();
+		const b = rs.build;
+		const arena = arenaRefOf(b.block())!.arena;
+		const views = [vi.spyOn(arena, 'node'), vi.spyOn(arena, 'leafAt')];
+		const viewsMade = (edit: () => unknown): unknown[] => {
+			for (const view of views) view.mockClear();
+			edit();
+			return views.flatMap((view) => view.mock.calls.map((call: readonly unknown[]) => call[0]));
+		};
+		const made = build(rs);
+		expect(viewsMade(() => made.$with.body(b.block()))).toEqual([]);
+		expect(viewsMade(() => made.$with.name(b.identifier('other')))).toEqual([]);
+		const root = rs.parse('fn f(a: u8) { g(); }\n');
+		const replaced = recordOf(functionItemOf(rs, root).body());
+		const unread = root.$query().$descendants.ofType(rust.kinds.FunctionItem).at(0)!;
+		const carried = viewsMade(() => unread.$with.body(b.block()));
+		expect([carried.length > 0, carried.includes(replaced)]).toEqual([true, false]);
+		const called = b.callExpression({ function: b.identifier('f'), arguments: b.arguments(b.identifier('a')) });
+		expect(viewsMade(() => called.$with.arguments(b.identifier('b'))).length).toBeGreaterThan(0);
+	});
+
 	it('keeps the $type of a type name it places, as object storage does', () => {
 		const types = (engine: typeof objects): number[] => {
 			const content = typeNameOf(engine, 'type A = Foo;\n');
