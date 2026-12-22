@@ -504,6 +504,11 @@ The recipe, for:
 
 - **The coercer signatures.** The shared signature helpers (`refusingParam`, `declaredOverload`, `withEmptyOverload`, `seatFunction`) return a structured signature (name, type parameters, overloads, parameters, return type) that every caller prints: 37 calls (`from.ts` 12, `factories.ts` 14, `polymorphs.ts` 5, `shared.ts` 6). Each constraint, parameter type and return type a text helper writes is a `verbatimType` leaf until that helper is converted; a type that is already plain is structured at once. The none-remains test lists the coercer functions as text until they are converted, and counts the leaves by helper; the counts only fall, and Task 14 is done when they reach zero. The shared-function measurement below waits for the structured signatures.
 
+**Signature order of work** (each step token-identical in all eight grammars):
+1. `FactorySurface` holds parameter lists (label, optional, rest, type, initializer) in place of `params`, `looseParams`, `rowParams`, `rowLooseParams` and `args`, printed where they are written. `appendParam`, `withTrailingOptions`, `withLeadingOptions`, `declarationParams` and `relax` work on the lists, so their regular expressions go.
+2. `RefusingParams` holds its type parameters and parameter list as data, with the refusal as its own part of a parameter's type. `withTrailingParam` and `optionalRefusing` stop matching their own printed text (`OPTIONAL_REFUSING`, `REQUIRED_REFUSING`), and `plainParams` takes a list.
+3. `declaredOverload`, `withEmptyOverload` and `seatFunction` return signatures; `factories.ts`, `from.ts`, `polymorphs.ts` and `shared.ts` print them.
+
 May split into two PRs (objects and records, then raw) if the diff passes review size.
 
 ### Task 15: Wrap
