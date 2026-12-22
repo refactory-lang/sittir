@@ -465,21 +465,21 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[280, 'tuple_pattern_elements'],
 	[281, 'case_pattern_list'],
 	[282, 'tuple_elements'],
-	[283, 'except_clause_exception_as'],
-	[284, 'case_tuple_pattern'],
-	[285, 'case_list_pattern'],
-	[286, 'print_arguments'],
-	[287, 'print_chevron_arguments'],
-	[288, 'print_statement_chevron'],
-	[289, 'print_statement_plain'],
-	[290, 'wildcard_pattern'],
-	[291, 'comprehension_clauses'],
-	[292, 'integer_hex'],
-	[293, 'integer_octal'],
-	[294, 'integer_binary'],
-	[295, 'integer_legacy_octal'],
-	[296, 'integer_decimal'],
-	[297, 'simple_pattern_negative'],
+	[283, 'case_tuple_pattern'],
+	[284, 'case_list_pattern'],
+	[285, 'print_arguments'],
+	[286, 'print_chevron_arguments'],
+	[287, 'print_statement_chevron'],
+	[288, 'print_statement_plain'],
+	[289, 'wildcard_pattern'],
+	[290, 'comprehension_clauses'],
+	[291, 'integer_hex'],
+	[292, 'integer_octal'],
+	[293, 'integer_binary'],
+	[294, 'integer_legacy_octal'],
+	[295, 'integer_decimal'],
+	[296, 'simple_pattern_negative'],
+	[297, 'except_clause_exception_as'],
 	[298, 'except_clause_exception_list'],
 	[299, 'except_clause_exception'],
 	[300, 'parenthesized_import_list'],
@@ -832,21 +832,21 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[280, 'tuple_pattern_elements'],
 	[281, 'bare_tuple_pattern'],
 	[282, 'tuple_elements'],
-	[283, 'except_clause_exception_as'],
-	[284, 'case_tuple_pattern'],
-	[285, 'case_list_pattern'],
-	[286, 'print_arguments'],
-	[287, 'print_chevron_arguments'],
-	[288, 'print_statement_chevron'],
-	[289, 'print_statement_plain'],
-	[290, 'wildcard_pattern'],
-	[291, 'comprehension_clauses'],
-	[292, 'integer_hex'],
-	[293, 'integer_octal'],
-	[294, 'integer_binary'],
-	[295, 'integer_legacy_octal'],
-	[296, 'integer_decimal'],
-	[297, 'simple_pattern_negative'],
+	[283, 'case_tuple_pattern'],
+	[284, 'case_list_pattern'],
+	[285, 'print_arguments'],
+	[286, 'print_chevron_arguments'],
+	[287, 'print_statement_chevron'],
+	[288, 'print_statement_plain'],
+	[289, 'wildcard_pattern'],
+	[290, 'comprehension_clauses'],
+	[291, 'integer_hex'],
+	[292, 'integer_octal'],
+	[293, 'integer_binary'],
+	[294, 'integer_legacy_octal'],
+	[295, 'integer_decimal'],
+	[296, 'simple_pattern_negative'],
+	[297, 'except_clause_exception_as'],
 	[298, 'except_clause_exception_list'],
 	[299, 'except_clause_exception'],
 	[300, 'parenthesized_import_list'],
@@ -1482,8 +1482,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CasePatternList;
 		case 'tuple_elements':
 			return TSKindId.TupleElements;
-		case 'except_clause_exception_as':
-			return TSKindId.ExceptClauseExceptionAs;
 		case 'case_tuple_pattern':
 			return TSKindId.CaseTuplePattern;
 		case 'case_list_pattern':
@@ -1512,6 +1510,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.IntegerDecimal;
 		case 'simple_pattern_negative':
 			return TSKindId.SimplePatternNegative;
+		case 'except_clause_exception_as':
+			return TSKindId.ExceptClauseExceptionAs;
 		case 'except_clause_exception_list':
 			return TSKindId.ExceptClauseExceptionList;
 		case 'except_clause_exception':
@@ -5490,34 +5490,6 @@ export interface TupleElements {
 	readonly items: () => NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat>;
 }
 
-export interface ExceptClauseExceptionAs {
-	readonly $type: TSKindId.ExceptClauseExceptionAs;
-	readonly _value: Expression;
-	readonly _alias?: Expression;
-	readonly __slotNames__?: {
-		readonly _value: 'value';
-		readonly _alias: 'alias';
-	};
-	readonly __inputHints__?: {
-		readonly value:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
-			| Expression;
-		readonly alias?:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
-			| Expression;
-	};
-	readonly __refusedWords__?: {
-		readonly value: _W0;
-		readonly alias: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly value: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>;
-		readonly alias: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['alias'], true>;
-	};
-	readonly value: () => Expression;
-	readonly alias: () => Expression | undefined;
-}
-
 export interface CaseTuplePattern {
 	readonly $type: TSKindId.CaseTuplePattern;
 	readonly _elements?: ListPatternCasePatterns;
@@ -6035,6 +6007,34 @@ export interface SimplePatternNegative {
 		readonly value: SlotHint<T.Integer | T.Float>;
 	};
 	readonly value: () => Integer | Float;
+}
+
+export interface ExceptClauseExceptionAs {
+	readonly $type: TSKindId.ExceptClauseExceptionAs;
+	readonly _value: Expression;
+	readonly _alias?: Expression;
+	readonly __slotNames__?: {
+		readonly _value: 'value';
+		readonly _alias: 'alias';
+	};
+	readonly __inputHints__?: {
+		readonly value:
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| Expression;
+		readonly alias?:
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| Expression;
+	};
+	readonly __refusedWords__?: {
+		readonly value: _W0;
+		readonly alias: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly value: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>;
+		readonly alias: SlotHint<NonNullable<T.ExceptClauseExceptionAs.Config>['alias'], true>;
+	};
+	readonly value: () => Expression;
+	readonly alias: () => Expression | undefined;
 }
 
 export interface ExceptClauseExceptionList {
@@ -7462,7 +7462,6 @@ export interface OptionsHintMap {
 	typeParamsItems: TypeParamsItems.Hints;
 	tuplePatternElements: TuplePatternElements.Hints;
 	tupleElements: TupleElements.Hints;
-	exceptClauseExceptionAs: ExceptClauseExceptionAs.Hints;
 	caseTuplePattern: CaseTuplePattern.Hints;
 	caseListPattern: CaseListPattern.Hints;
 	printArguments: PrintArguments.Hints;
@@ -7471,6 +7470,7 @@ export interface OptionsHintMap {
 	printStatementPlain: PrintStatementPlain.Hints;
 	comprehensionClauses: ComprehensionClauses.Hints;
 	simplePatternNegative: SimplePatternNegative.Hints;
+	exceptClauseExceptionAs: ExceptClauseExceptionAs.Hints;
 	exceptClauseExceptionList: ExceptClauseExceptionList.Hints;
 	parenthesizedImportList: ParenthesizedImportList.Hints;
 	assignmentEq: AssignmentEq.Hints;
@@ -9076,16 +9076,6 @@ export namespace TupleElements {
 	}
 }
 
-export namespace ExceptClauseExceptionAs {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
-			readonly before?: WhitespaceKindId;
-		};
-	}
-}
-
 export namespace CaseTuplePattern {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -9230,6 +9220,16 @@ export namespace SimplePatternNegative {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly dash?: { readonly after?: WhitespaceKindId };
+		};
+	}
+}
+
+export namespace ExceptClauseExceptionAs {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly asKeyword?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly before?: WhitespaceKindId;
 		};
 	}
 }
@@ -11348,21 +11348,6 @@ export interface TupleElementsNs extends NodeNs<
 	readonly LooseArgs: TupleElements.LooseArgs;
 }
 
-export interface ExceptClauseExceptionAsNs extends NodeNs<
-	ExceptClauseExceptionAs,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	ExceptClauseExceptionAs.Bound,
-	never,
-	TSKindId.ExceptClauseExceptionAs,
-	ExceptClauseExceptionAs.Parsed,
-	never
-> {
-	readonly BuildArgs: ExceptClauseExceptionAs.BuildArgs;
-	readonly LooseArgs: ExceptClauseExceptionAs.LooseArgs;
-}
-
 export interface CaseTuplePatternNs extends NodeNs<
 	CaseTuplePattern,
 	LeafScalarMap,
@@ -11775,6 +11760,21 @@ export interface SimplePatternNegativeNs extends NodeNs<
 > {
 	readonly BuildArgs: SimplePatternNegative.BuildArgs;
 	readonly LooseArgs: SimplePatternNegative.LooseArgs;
+}
+
+export interface ExceptClauseExceptionAsNs extends NodeNs<
+	ExceptClauseExceptionAs,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ExceptClauseExceptionAs.Bound,
+	never,
+	TSKindId.ExceptClauseExceptionAs,
+	ExceptClauseExceptionAs.Parsed,
+	never
+> {
+	readonly BuildArgs: ExceptClauseExceptionAs.BuildArgs;
+	readonly LooseArgs: ExceptClauseExceptionAs.LooseArgs;
 }
 
 export interface ExceptClauseExceptionListNs extends NodeNs<
@@ -12461,7 +12461,6 @@ export interface NamespaceMap {
 	[TSKindId.TypeParamsItems]: TypeParamsItemsNs;
 	[TSKindId.TuplePatternElements]: TuplePatternElementsNs;
 	[TSKindId.TupleElements]: TupleElementsNs;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAsNs;
 	[TSKindId.CaseTuplePattern]: CaseTuplePatternNs;
 	[TSKindId.CaseListPattern]: CaseListPatternNs;
 	[TSKindId.PrintArguments]: PrintArgumentsNs;
@@ -12489,6 +12488,7 @@ export interface NamespaceMap {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimpleNs;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamedNs;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegativeNs;
+	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAsNs;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionListNs;
 	[TSKindId.ExceptClauseException]: ExceptClauseExceptionNs;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportListNs;
@@ -12670,7 +12670,6 @@ export interface BoundByKindId {
 	[TSKindId.TypeParamsItems]: TypeParamsItems.Bound;
 	[TSKindId.TuplePatternElements]: TuplePatternElements.Bound;
 	[TSKindId.TupleElements]: TupleElements.Bound;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Bound;
 	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Bound;
 	[TSKindId.CaseListPattern]: CaseListPattern.Bound;
 	[TSKindId.PrintArguments]: PrintArguments.Bound;
@@ -12698,6 +12697,7 @@ export interface BoundByKindId {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimple.Bound;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamed.Bound;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegative.Bound;
+	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Bound;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionList.Bound;
 	[TSKindId.ExceptClauseException]: ExceptClauseException.Bound;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportList.Bound;
@@ -12859,7 +12859,6 @@ export interface ParsedByKindId {
 	[TSKindId.TypeParamsItems]: TypeParamsItems.Parsed;
 	[TSKindId.TuplePatternElements]: TuplePatternElements.Parsed;
 	[TSKindId.TupleElements]: TupleElements.Parsed;
-	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Parsed;
 	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Parsed;
 	[TSKindId.CaseListPattern]: CaseListPattern.Parsed;
 	[TSKindId.PrintArguments]: PrintArguments.Parsed;
@@ -12887,6 +12886,7 @@ export interface ParsedByKindId {
 	[TSKindId.EscapeSequenceSimple]: EscapeSequenceSimple.Parsed;
 	[TSKindId.EscapeSequenceNamed]: EscapeSequenceNamed.Parsed;
 	[TSKindId.SimplePatternNegative]: SimplePatternNegative.Parsed;
+	[TSKindId.ExceptClauseExceptionAs]: ExceptClauseExceptionAs.Parsed;
 	[TSKindId.ExceptClauseExceptionList]: ExceptClauseExceptionList.Parsed;
 	[TSKindId.ExceptClauseException]: ExceptClauseException.Parsed;
 	[TSKindId.ParenthesizedImportList]: ParenthesizedImportList.Parsed;
@@ -13159,7 +13159,6 @@ export interface TypeKeyOf {
 	[TSKindId.TypeParamsItems]: 'typeParamsItems';
 	[TSKindId.TuplePatternElements]: 'tuplePatternElements';
 	[TSKindId.TupleElements]: 'tupleElements';
-	[TSKindId.ExceptClauseExceptionAs]: 'exceptClauseExceptionAs';
 	[TSKindId.CaseTuplePattern]: 'caseTuplePattern';
 	[TSKindId.CaseListPattern]: 'caseListPattern';
 	[TSKindId.PrintArguments]: 'printArguments';
@@ -13187,6 +13186,7 @@ export interface TypeKeyOf {
 	[TSKindId.EscapeSequenceSimple]: 'escapeSequenceSimple';
 	[TSKindId.EscapeSequenceNamed]: 'escapeSequenceNamed';
 	[TSKindId.SimplePatternNegative]: 'simplePatternNegative';
+	[TSKindId.ExceptClauseExceptionAs]: 'exceptClauseExceptionAs';
 	[TSKindId.ExceptClauseExceptionList]: 'exceptClauseExceptionList';
 	[TSKindId.ExceptClauseException]: 'exceptClauseException';
 	[TSKindId.ParenthesizedImportList]: 'parenthesizedImportList';
@@ -17211,32 +17211,6 @@ export namespace TupleElements {
 	>;
 }
 
-export namespace ExceptClauseExceptionAs {
-	export type Config = ConfigFor<TSKindId.ExceptClauseExceptionAs>;
-	export interface Bound extends BoundOf<T.ExceptClauseExceptionAs, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.ExceptClauseExceptionAs['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.ExceptClauseExceptionAs, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.ExceptClauseExceptionAs['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.ExceptClauseExceptionAs['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ExceptClauseExceptionAs>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ExceptClauseExceptionAs>;
-	export type BuildArgs = [config: ConfigOf<T.ExceptClauseExceptionAs>];
-	export type LooseArgs = [config: T.ExceptClauseExceptionAs.Loose];
-	export type Kind = TSKindId.ExceptClauseExceptionAs;
-}
-
 export namespace CaseTuplePattern {
 	export type Config = ConfigFor<TSKindId.CaseTuplePattern>;
 	export interface Bound extends BoundOf<T.CaseTuplePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -18214,6 +18188,32 @@ export namespace SimplePatternNegative {
 	export type BuildArgs = [value: Admit<T.Integer | T.Float>];
 	export type LooseArgs = [value: T.SimplePatternNegative.Loose];
 	export type Kind = TSKindId.SimplePatternNegative;
+}
+
+export namespace ExceptClauseExceptionAs {
+	export type Config = ConfigFor<TSKindId.ExceptClauseExceptionAs>;
+	export interface Bound extends BoundOf<T.ExceptClauseExceptionAs, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ExceptClauseExceptionAs['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.ExceptClauseExceptionAs, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ExceptClauseExceptionAs['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ExceptClauseExceptionAs['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ExceptClauseExceptionAs>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ExceptClauseExceptionAs>;
+	export type BuildArgs = [config: ConfigOf<T.ExceptClauseExceptionAs>];
+	export type LooseArgs = [config: T.ExceptClauseExceptionAs.Loose];
+	export type Kind = TSKindId.ExceptClauseExceptionAs;
 }
 
 export namespace ExceptClauseExceptionList {
