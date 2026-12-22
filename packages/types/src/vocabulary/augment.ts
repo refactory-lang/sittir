@@ -165,6 +165,7 @@ import type * as paramSpecs from './features/parametric-polymorphism/param-specs
 import type * as parametricPolymorphism from './features/parametric-polymorphism/index.ts';
 import type * as patternMatching from './features/pattern-matching/index.ts';
 import type * as postTestLoops from './features/post-test-loops/index.ts';
+import type * as primitiveTypes from './features/type-annotations/primitive-types/index.ts';
 import type * as printStatements from './features/print-statements/index.ts';
 import type * as pythonDeclarations from './features/python-declarations/index.ts';
 import type * as pythonDestructuring from './features/destructuring/python-destructuring/index.ts';
@@ -187,6 +188,7 @@ import type * as scopedVisibility from './features/visibility/scoped-visibility/
 import type * as selectionInitializers from './features/selection-initializers/index.ts';
 import type * as setLiterals from './features/set-literals/index.ts';
 import type * as singleInheritance from './features/methods/classes/single-inheritance/index.ts';
+import type * as sizedPrimitiveTypes from './features/type-annotations/primitive-types/sized-primitive-types/index.ts';
 import type * as sliceExpressions from './features/slice-expressions/index.ts';
 import type * as specialMethods from './features/methods/special-methods/index.ts';
 import type * as specialization from './features/methods/specialization/index.ts';
@@ -201,6 +203,7 @@ import type * as structs from './features/struct-patterns/structs/index.ts';
 import type * as structuralConformance from './features/type-annotations/structural-conformance/index.ts';
 import type * as switchPatterns from './features/switch-patterns/index.ts';
 import type * as syntacticMetaprogramming from './features/syntactic-metaprogramming/index.ts';
+import type * as systemsPrimitiveTypes from './features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts';
 import type * as systemsTypes from './features/type-annotations/systems-types/index.ts';
 import type * as taggedTemplates from './features/string-interpolation/tagged-templates/index.ts';
 import type * as traits from './features/interfaces/traits/index.ts';
@@ -6061,25 +6064,25 @@ declare module './type.ts' {
 		> extends typeAlgebra.Type.Predicate<G, K> {}
 		type Primitive<G extends GrammarMap> = staticTypes.Type.Primitive<G>;
 		namespace Primitive {
-			type Boolean<G extends GrammarMap> = staticTypes.Type.Primitive.Boolean<G>;
-			type Character<G extends GrammarMap> = characters.Type.Primitive.Character<G>;
-			type Floating<G extends GrammarMap> = staticTypes.Type.Primitive.Floating<G>;
+			type Boolean<G extends GrammarMap> = primitiveTypes.Type.Primitive.Boolean<G>;
+			type Character<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Character<G>;
+			type Floating<G extends GrammarMap> = primitiveTypes.Type.Primitive.Floating<G>;
 			namespace Floating {
-				type Float32<G extends GrammarMap> = systemsTypes.Type.Primitive.Floating.Float32<G>;
-				type Float64<G extends GrammarMap> = staticTypes.Type.Primitive.Floating.Float64<G>;
+				type Float32<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Floating.Float32<G>;
+				type Float64<G extends GrammarMap> = primitiveTypes.Type.Primitive.Floating.Float64<G>;
 				type Any<G extends GrammarMap> =
 					| V.Type.Primitive.Floating<G>
 					| V.Type.Primitive.Floating.Float32<G>
 					| V.Type.Primitive.Floating.Float64<G>;
 			}
-			type Integral<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral<G>;
+			type Integral<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Integral<G>;
 			namespace Integral {
-				type Int128<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Int128<G>;
-				type Int16<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Int16<G>;
-				type Int32<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Int32<G>;
-				type Int64<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Int64<G>;
-				type Int8<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Int8<G>;
-				type Size<G extends GrammarMap> = systemsTypes.Type.Primitive.Integral.Size<G>;
+				type Int128<G extends GrammarMap> = systemsPrimitiveTypes.Type.Primitive.Integral.Int128<G>;
+				type Int16<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Integral.Int16<G>;
+				type Int32<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Integral.Int32<G>;
+				type Int64<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Integral.Int64<G>;
+				type Int8<G extends GrammarMap> = sizedPrimitiveTypes.Type.Primitive.Integral.Int8<G>;
+				type Size<G extends GrammarMap> = systemsPrimitiveTypes.Type.Primitive.Integral.Size<G>;
 				type Any<G extends GrammarMap> =
 					| V.Type.Primitive.Integral<G>
 					| V.Type.Primitive.Integral.Int128<G>
@@ -6091,7 +6094,7 @@ declare module './type.ts' {
 			}
 			type Never<G extends GrammarMap> = staticTypes.Type.Primitive.Never<G>;
 			type Object<G extends GrammarMap> = typeAlgebra.Type.Primitive.Object<G>;
-			type String<G extends GrammarMap> = staticTypes.Type.Primitive.String<G>;
+			type String<G extends GrammarMap> = typescriptTypes.Type.Primitive.String<G>;
 			type Symbol<G extends GrammarMap> = typeAlgebra.Type.Primitive.Symbol<G>;
 			type Unchecked<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unchecked<G>;
 			type Unknown<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unknown<G>;
@@ -7949,21 +7952,53 @@ declare module './map.ts' {
 		readonly 'type.optional': gate.In<G, features.TypeAlgebra, V.Type.Optional<G>>;
 		readonly 'type.predicate': gate.In<G, features.TypeAlgebra, V.Type.Predicate<G>>;
 		readonly 'type.primitive': gate.In<G, features.StaticTypes, V.Type.Primitive<G>>;
-		readonly 'type.primitive.boolean': gate.In<G, features.StaticTypes, V.Type.Primitive.Boolean<G>>;
-		readonly 'type.primitive.character': gate.In<G, features.Characters, V.Type.Primitive.Character<G>>;
-		readonly 'type.primitive.floating': gate.In<G, features.StaticTypes, V.Type.Primitive.Floating<G>>;
-		readonly 'type.primitive.floating.float32': gate.In<G, features.SystemsTypes, V.Type.Primitive.Floating.Float32<G>>;
-		readonly 'type.primitive.floating.float64': gate.In<G, features.StaticTypes, V.Type.Primitive.Floating.Float64<G>>;
-		readonly 'type.primitive.integral': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral<G>>;
-		readonly 'type.primitive.integral.int128': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Int128<G>>;
-		readonly 'type.primitive.integral.int16': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Int16<G>>;
-		readonly 'type.primitive.integral.int32': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Int32<G>>;
-		readonly 'type.primitive.integral.int64': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Int64<G>>;
-		readonly 'type.primitive.integral.int8': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Int8<G>>;
-		readonly 'type.primitive.integral.size': gate.In<G, features.SystemsTypes, V.Type.Primitive.Integral.Size<G>>;
+		readonly 'type.primitive.boolean': gate.In<G, features.PrimitiveTypes, V.Type.Primitive.Boolean<G>>;
+		readonly 'type.primitive.character': gate.In<G, features.SizedPrimitiveTypes, V.Type.Primitive.Character<G>>;
+		readonly 'type.primitive.floating': gate.In<G, features.PrimitiveTypes, V.Type.Primitive.Floating<G>>;
+		readonly 'type.primitive.floating.float32': gate.In<
+			G,
+			features.SizedPrimitiveTypes,
+			V.Type.Primitive.Floating.Float32<G>
+		>;
+		readonly 'type.primitive.floating.float64': gate.In<
+			G,
+			features.PrimitiveTypes,
+			V.Type.Primitive.Floating.Float64<G>
+		>;
+		readonly 'type.primitive.integral': gate.In<G, features.SizedPrimitiveTypes, V.Type.Primitive.Integral<G>>;
+		readonly 'type.primitive.integral.int128': gate.In<
+			G,
+			features.SystemsPrimitiveTypes,
+			V.Type.Primitive.Integral.Int128<G>
+		>;
+		readonly 'type.primitive.integral.int16': gate.In<
+			G,
+			features.SizedPrimitiveTypes,
+			V.Type.Primitive.Integral.Int16<G>
+		>;
+		readonly 'type.primitive.integral.int32': gate.In<
+			G,
+			features.SizedPrimitiveTypes,
+			V.Type.Primitive.Integral.Int32<G>
+		>;
+		readonly 'type.primitive.integral.int64': gate.In<
+			G,
+			features.SizedPrimitiveTypes,
+			V.Type.Primitive.Integral.Int64<G>
+		>;
+		readonly 'type.primitive.integral.int8': gate.In<
+			G,
+			features.SizedPrimitiveTypes,
+			V.Type.Primitive.Integral.Int8<G>
+		>;
+		readonly 'type.primitive.integral.size': gate.In<
+			G,
+			features.SystemsPrimitiveTypes,
+			V.Type.Primitive.Integral.Size<G>
+		>;
 		readonly 'type.primitive.never': gate.In<G, features.StaticTypes, V.Type.Primitive.Never<G>>;
 		readonly 'type.primitive.object': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Object<G>>;
-		readonly 'type.primitive.string': gate.In<G, features.StaticTypes, V.Type.Primitive.String<G>>;
+		readonly 'type.primitive.string': gate.In<G, features.TypeScriptTypes, V.Type.Primitive.String<G>>;
 		readonly 'type.primitive.symbol': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Symbol<G>>;
 		readonly 'type.primitive.unchecked': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unchecked<G>>;
 		readonly 'type.primitive.unknown': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unknown<G>>;

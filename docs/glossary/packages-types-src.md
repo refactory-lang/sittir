@@ -1940,7 +1940,11 @@ An attribute's `expression`, held where the content is no name. A build writes t
 
 ### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
 
-The area feature of typescript's types beside the shared ones: a decorator's call's type arguments.
+The area feature of typescript's types beside the shared ones: `type.primitive.string`, a name typescript reserves and no other language with bindings does, and a decorator's call's type arguments.
+
+### `packages/types/src/vocabulary/features/typescript-types/type.ts::Type`
+
+The typescript-types type namespace: the string type's text path.
 
 ### `packages/types/src/vocabulary/features/typescript-types/attribute.ts::Attribute`
 
@@ -3313,6 +3317,42 @@ The generic-signatures type namespace: the type kinds the generic-signatures fea
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Expression::Function`
 
 A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes`
+
+The primitive-types vocabulary feature: the boolean and floating types a language reserves names for, `type.primitive.boolean`, `type.primitive.floating` and `type.primitive.floating.float64`. Typescript and java compose it. Rust and go don't, since `bool` and `f64` are predeclared names there: a declaration can shadow them, so they read as `identifier`. `type.primitive` itself and `type.primitive.never` belong to static types, because rust reserves `!`.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/index.ts::PrimitiveTypes::primitive-types`
+
+The `primitive-types` feature key of the primitive-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/type.ts::Type`
+
+The primitive-types type namespace: the text paths under `type.primitive` that every language composing the feature reserves.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/index.ts::SizedPrimitiveTypes`
+
+The sized-primitive-types vocabulary feature: the character type and the numbers of a stated size a language reserves names for, `type.primitive.character`, `type.primitive.floating.float32` and `type.primitive.integral` with its 8, 16, 32 and 64-bit refinements. It extends primitive types. Java composes it. Typescript doesn't, since its one number type states no size, and neither do rust and go, whose `i32` and `int32` are predeclared names.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/index.ts::SizedPrimitiveTypes::sized-primitive-types`
+
+The `sized-primitive-types` feature key of the sized-primitive-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/type.ts::Type`
+
+The sized-primitive-types type namespace. The character type sits here and not with character literals, because a language can write character literals and leave the type's name unreserved, as rust does with `char`.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts::SystemsPrimitiveTypes`
+
+The systems-primitive-types vocabulary feature: the 128-bit and pointer-sized integers a language reserves names for, `type.primitive.integral.int128` and `type.primitive.integral.size`. It extends sized primitive types. No grammar with bindings claims either path; both stay declared for a language that reserves them.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts::SystemsPrimitiveTypes::systems-primitive-types`
+
+The `systems-primitive-types` feature key of the systems-primitive-types vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/type.ts::Type`
+
+The systems-primitive-types type namespace: the integral refinements only a systems language names.
 
 ### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/index.ts::BareTraitObjects`
 

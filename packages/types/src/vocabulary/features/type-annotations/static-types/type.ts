@@ -35,15 +35,6 @@ export namespace Type {
 	export type Primitive<G extends GrammarMap> = Text<G, 'type.primitive'>;
 	export namespace Primitive {
 		// claimed by rt
-		export type Boolean<G extends GrammarMap> = Text<G, 'type.primitive.boolean'>;
-		export type Floating<G extends GrammarMap> = Text<G, 'type.primitive.floating'>;
-		export namespace Floating {
-			// claimed by rt
-			export type Float64<G extends GrammarMap> = Text<G, 'type.primitive.floating.float64'>;
-		}
-		// claimed by rt
 		export type Never<G extends GrammarMap> = Text<G, 'type.primitive.never'>;
-		// claimed by rt
-		export type String<G extends GrammarMap> = Text<G, 'type.primitive.string'>;
 	}
 }

@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { Modified, SubKindOf, Under } from '../../../utils.ts';
+import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export interface Abstract<G extends GrammarMap, K extends Under<'type.abstract'> = 'type.abstract'> extends SubKindOf<V.Type<G, K>> {
@@ -43,27 +43,6 @@ export namespace Type {
 		}
 		// claimed by r
 		export type Unit<G extends GrammarMap> = Text<G, 'type.expression.unit'>;
-	}
-	export namespace Primitive {
-		export namespace Floating {
-			// claimed by r
-			export type Float32<G extends GrammarMap> = Text<G, 'type.primitive.floating.float32'>;
-		}
-		export type Integral<G extends GrammarMap> = Modified<Text<G, 'type.primitive.integral'>, 'unsigned'>;
-		export namespace Integral {
-			// claimed by r
-			export type Int128<G extends GrammarMap> = Text<G, 'type.primitive.integral.int128'>;
-			// claimed by r
-			export type Int16<G extends GrammarMap> = Text<G, 'type.primitive.integral.int16'>;
-			// claimed by r
-			export type Int32<G extends GrammarMap> = Text<G, 'type.primitive.integral.int32'>;
-			// claimed by r
-			export type Int64<G extends GrammarMap> = Text<G, 'type.primitive.integral.int64'>;
-			// claimed by r
-			export type Int8<G extends GrammarMap> = Text<G, 'type.primitive.integral.int8'>;
-			// claimed by r
-			export type Size<G extends GrammarMap> = Text<G, 'type.primitive.integral.size'>;
-		}
 	}
 	export interface Qualified<G extends GrammarMap, K extends Under<'type.qualified'> = 'type.qualified'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by r

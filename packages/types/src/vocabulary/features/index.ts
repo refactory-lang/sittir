@@ -173,6 +173,7 @@ export type { ParamSpecs } from './parametric-polymorphism/param-specs/index.ts'
 export type { ParametricPolymorphism } from './parametric-polymorphism/index.ts';
 export type { PatternMatching } from './pattern-matching/index.ts';
 export type { PostTestLoops } from './post-test-loops/index.ts';
+export type { PrimitiveTypes } from './type-annotations/primitive-types/index.ts';
 export type { PrintStatements } from './print-statements/index.ts';
 export type { PythonDeclarations } from './python-declarations/index.ts';
 export type { PythonDestructuring } from './destructuring/python-destructuring/index.ts';
@@ -196,6 +197,7 @@ export type { ScopedVisibility } from './visibility/scoped-visibility/index.ts';
 export type { SelectionInitializers } from './selection-initializers/index.ts';
 export type { SetLiterals } from './set-literals/index.ts';
 export type { SingleInheritance } from './methods/classes/single-inheritance/index.ts';
+export type { SizedPrimitiveTypes } from './type-annotations/primitive-types/sized-primitive-types/index.ts';
 export type { SliceExpressions } from './slice-expressions/index.ts';
 export type { SpecialMethods } from './methods/special-methods/index.ts';
 export type { Specialization } from './methods/specialization/index.ts';
@@ -211,6 +213,7 @@ export type { StructuralConformance } from './type-annotations/structural-confor
 export type { SwitchExpressions } from './switch-expressions/index.ts';
 export type { SwitchPatterns } from './switch-patterns/index.ts';
 export type { SyntacticMetaprogramming } from './syntactic-metaprogramming/index.ts';
+export type { SystemsPrimitiveTypes } from './type-annotations/primitive-types/sized-primitive-types/systems-primitive-types/index.ts';
 export type { SystemsTypes } from './type-annotations/systems-types/index.ts';
 export type { TaggedTemplates } from './string-interpolation/tagged-templates/index.ts';
 export type { Traits } from './interfaces/traits/index.ts';
