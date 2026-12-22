@@ -11,12 +11,12 @@ import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpac
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, type ArenaRecordRef } from './built-ref.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
-import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, LINK, RELEASE_COUNT, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type Routed, type RoutedCoordinate } from './handle.ts';
+import { HANDLE, isLeafHandle, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, LINK, RELEASE_COUNT, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type Routed, type RoutedCoordinate } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
-import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.ts';
+import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
 import { sourceOf } from './source-stamp.ts';
 
@@ -304,6 +304,18 @@ const BUILT_OWNER_START: Link = startOf({ read: undefined, noRead: 'a built owne
 const OTHER_READ_ROOT: RouteRoot = { read: undefined, noRead: "a side's record its holder's read did not leave" };
 const NO_HOLDER_SIDE: SideRoute = Object.freeze({ link: startOf({ read: undefined, noRead: 'a side entry reached with no holder' }), step: -1 });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
+
+function noLongerHolds(holder: number, node: string): string {
+	return `the record at ${holder} no longer holds ${node} where its route says`;
+}
+
+function isSameSpan(one: ByteSpan, other: ByteSpan): boolean {
+	return one.start === other.start && one.end === other.end;
+}
+
+function noStep(at: number): string {
+	return `the route to the record at ${at} names no step from its holder, so nothing says which slot holds it`;
+}
 
 function startOf(root: RouteRoot): Link {
 	return Object.freeze({ link: null, word: -1, item: -1, at: -1, allocation: 0, root });
@@ -1407,7 +1419,7 @@ export class Arena {
 		if (this.parsed(at)) {
 			for (const { unit, word, item } of placed) {
 				const key = coordinateIndex({ $node: at, $site: [word, item] } as unknown as NodeCoordinate, this.format.nodeId);
-				for (const side of TRIVIA_SIDE_NAMES) {
+				for (const side of TRIVIA_SIDES) {
 					const entries = unit[side];
 					if (entries !== undefined) this.writeSide(key, side, entries, read);
 				}
@@ -1618,7 +1630,7 @@ export class Arena {
 		const words = this.#rowWords(rows);
 		const was = rowCells(old);
 		const now = rowCells(rows);
-		const sameFields = words.length === this.#rowWords(old).length && old.sites.length === rows.sites.length && old.sites.every(([key], n) => rows.sites[n]![0] === key) && (['leading', 'trailing', 'inner'] as const).every((name) => (old[name] === undefined) === (rows[name] === undefined));
+		const sameFields = words.length === this.#rowWords(old).length && old.sites.length === rows.sites.length && old.sites.every(([key], n) => rows.sites[n]![0] === key) && TRIVIA_SIDES.every((name) => (old[name] === undefined) === (rows[name] === undefined));
 		const heldOnce = this.#countOf(side) === 1;
 		if (sameFields && heldOnce) {
 			this.#chunk(side, words.length).set(words, wordOf(side, this.format));
@@ -1990,6 +2002,63 @@ export class Arena {
 		return link.root.read;
 	}
 
+	refuseStaleRoute(view: object): void {
+		if (!isLive(this.#handle.current)) throw new Error('engine disposed; write it through a live engine');
+		this.#crossReleases();
+		if (!isRecordPosition(view)) return this.#refuseStaleLeaf(view);
+		if (view.$link == null) throw new Error(UNROUTED_VIEW);
+		this.refuseReleasedRead(view.$at, (view as RecordHandle).$words);
+		this.#refuseOtherKind(view.$at, view.$type);
+		this.#refuseStaleSteps(view.$at, view.$cellWord ?? -1, view.$item ?? -1, view.$link);
+	}
+
+	#refuseStaleLeaf(view: object): void {
+		const { $type: kind } = view as { readonly $type: number };
+		const built = isLeafHandle(view) ? view : undefined;
+		const named = coordinateOf(view) as (RoutedCoordinate & NodeCoordinate & { readonly $site?: CellSite }) | undefined;
+		const link = built?.$link ?? named?.[LINK] ?? null;
+		if (link === null) throw new Error(UNROUTED_VIEW);
+		this.#refuseOtherHolder(link);
+		const site = built === undefined ? (named?.$site ?? this.#ownSite(link.at)) : built.$site === undefined ? undefined : siteOf(built.$site).slice(1);
+		if (site === undefined) this.#refuseOtherKind(link.at, kind);
+		else {
+			const cell = this.#cellAt(link.at, this.#cellPlace(this.kindAt(link.at), site[0]!), site[1]!);
+			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.textRefSlice(cell.text).span, named!.$span) : cell.text === built.$textRef.at);
+			if (!holds) throw new Error(noLongerHolds(link.at, `the leaf of kind ${kind}`));
+		}
+		this.#refuseStaleSteps(link.at, link.word, link.item, link.link!);
+	}
+
+	#refuseStaleSteps(at: number, word: number, item: number, link: Link): void {
+		while (link.link !== null) {
+			if (word === -1) throw new Error(noStep(at));
+			this.#refuseOtherHolder(link);
+			if (this.#recordAtStep(link.at, word, item) !== at) throw new Error(noLongerHolds(link.at, `the record at ${at}`));
+			({ at, word, item, link } = link as Link & { readonly link: Link });
+		}
+		if (link.root === NO_HOLDER_SIDE.link!.root) throw new Error(noStep(at));
+		if (link.root.read !== undefined && this.#roots.get(at) !== link.root) throw new Error(`the record at ${at} is not the root its route starts at`);
+	}
+
+	#refuseOtherHolder(link: Link): void {
+		if (this.#allocationOf(link.at) !== link.allocation) throw new Error(releasedRecord(link.at));
+		this.refuseReleasedRead(link.at, this.#chunk(link.at, 1));
+	}
+
+	#refuseOtherKind(at: number, kind: number): void {
+		if (this.kindAt(at) !== kind) throw new Error(`the record at ${at} is no longer of kind ${kind}`);
+	}
+
+	#recordAtStep(holder: number, word: number, item: number): number | undefined {
+		if (word >= 0) {
+			const cell = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), word), item);
+			return cell?.form === 'child' ? cell.at : undefined;
+		}
+		const { site, side } = sideOfStep(word, this.format);
+		const entry = this.readSide(coordinateIndex({ $node: holder, $site: site } as never, this.format.nodeId), side)?.[item];
+		return typeof entry === 'object' ? ((entry as Partial<RecordEntry>).$record ?? (entry as { readonly $node?: number }).$node) : undefined;
+	}
+
 	sideLink(holder: Link | null, entry: number): Link | null {
 		if (holder === null || holder.root.read === undefined || (this.parsed(entry) && this.readOf(entry) === holder.root.read[0])) return holder;
 		return { ...holder, root: OTHER_READ_ROOT };
@@ -2304,6 +2373,15 @@ function sideStep(key: number): number {
 	return -2 - key;
 }
 
+function sideOfStep(step: number, format: CellFormat): { readonly site: CellSite | undefined; readonly side: TriviaSideName } {
+	const key = -2 - step;
+	const { word, item, side } = siteOfKey(key, format);
+	if (word !== 0) return { site: [word, item], side };
+	const own = TRIVIA_SIDES.find((name) => format.sideCodes[name] === key);
+	if (own === undefined) throw new Error(`a route's step ${step} names no side`);
+	return { site: undefined, side: own };
+}
+
 type TextData = { readonly $type: number; readonly $text: string };
 
 function isTextData(entry: unknown): entry is TextData {
@@ -2378,7 +2456,6 @@ const NO_INSIDE = 'a record writer does not write an inner side on a node with n
 const READ_SIDE = "a record writer does not write a side of a read's node, which its read's list of replaced ranges holds";
 const NOT_EMPTY = 'a record writer does not write an inner side on a node that is not empty, whose trivia is its children\'s sides';
 const RECORD_ZERO = 'record address 0 is not one a record writer writes';
-const TRIVIA_SIDE_NAMES = ['leading', 'trailing', 'inner'] as const;
 const SITE_SIDE_NAMES = ['leading', 'trailing'] as const;
 
 /** How a side holds the wire `entry` (`Arena.#keptEntries`). */

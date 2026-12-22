@@ -5,6 +5,7 @@ import { recordOf, storeList } from '@sittir/common/utils';
 import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
+import type { Link } from '../../common/src/handle.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
 import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
 import { decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
@@ -466,6 +467,21 @@ describe('record construction', () => {
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
 		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
 		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own }]);
+	});
+
+	it("passes the route of a read record's own leaf, which its coordinate names by the record alone", async () => {
+		using rs = await rust.createEngine();
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder } = coordinateOf(item as never) as unknown as { readonly $node: number };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		nameOwnNode(arena, holder, site);
+		const { $link, $cellWord, $item } = item as unknown as { readonly $link: Link; readonly $cellWord: number; readonly $item: number };
+		const name = (arena.node(holder, $link, $cellWord, $item) as typeof item).name();
+		expect(coordinateOf(name as never)).toMatchObject({ $node: holder });
+		expect(coordinateOf(name as never)).not.toHaveProperty('$site');
+		expect(() => arena.refuseStaleRoute(name)).not.toThrow();
+		expect(() => arena.refuseStaleRoute({ ...name, $type: TSKindId.Metavariable })).toThrow('no longer holds');
 	});
 
 	it.each([

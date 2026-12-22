@@ -1599,6 +1599,14 @@ The link a record a side holds is reached through: its holder's, when the holder
 
 How the entries of one side are reached: the link of the side's holder, and the side as an entry's `$cellWord` encodes it (`Routed`); each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' root names no read.
 
+### `packages/common/src/built-arena.ts::Arena::refuseStaleRoute`
+
+Checks the route a view of this arena was reached by, and refuses a view an edit could not place. An edit runs it before any code of its caller, and then takes the locations the view saved as they are, with no second walk from the root.
+
+It reads from the view up to its owner. The view's record is live and of the kind the view gives. Each holder on the way is live under the allocation identity its link keeps, so an address handed out again to another record is refused, and the cell its link names still names the record below it: a child cell's address, or a side's entry at its index. A leaf is checked in its holder's cell by its kind and its text, a parsed one by its span and a built one by its TextRef. A parsed leaf whose coordinate names no site is either the holder's own node, whose cell the holder's side record gives (`#ownSite`), or a record whose kind has no view. The last record is the root its route starts at.
+
+It refuses a view no route reached, a route whose step to a holder was not recorded (a side entry reached with no holder in hand), and every view of a disposed engine. It reads one cell of each holder, whatever the length of its list, and all entries of a side.
+
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).

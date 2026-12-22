@@ -177,6 +177,8 @@ type Routed = { readonly $link?: Link | null; readonly $cellWord?: number; reado
 type RoutedArena = {
 	linkOf(holder: object): Link | null;
 	readOfView(node: object): unknown;
+	refuseStaleRoute(view: object): void;
+	words(at: number, length: number): unknown;
 	node(at: number): object;
 	readonly format: CellFormat;
 	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty' | 'writeTriviaSide' | 'writeUnitSides', (...args: unknown[]) => unknown>;
@@ -435,6 +437,131 @@ describe('the route a query gives a node, in arena storage', () => {
 	});
 });
 
+describe("the check of a view's route, in arena storage", () => {
+	const engine = engines.arena;
+	const source = '#[a] fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, x)]; // two\n    if v { k(|y| y + 1); }\n    ;\n    match v { Some(z) => z, _ => { w } }\n}\nfn e() {\n    // only\n}\nstruct S { a: i32, b: Vec<u8> }\n';
+	const arena = arenaOf(engine.parse('fn f() {}\n'));
+	const check = (view: unknown): void => arena.refuseStaleRoute(view as object);
+	const letIn = (root: ReturnType<typeof engine.parse>) => root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0)!;
+	const functionIn = (root: ReturnType<typeof engine.parse>) => {
+		const item = root.$query().$descendants.ofType(rust.kinds.FunctionItem).at(0);
+		if (item === undefined) throw new Error('expected a function');
+		return item;
+	};
+	const moved = (view: unknown, change: object): object => ({ ...(view as object), ...change });
+
+	it('passes every view its accessors, sides and queries give, of a parse and of a built owner', () => {
+		const root = engine.parse(source);
+		const item = functionIn(root);
+		const shared = item.$with.name(engine.build.identifier('g'));
+		for (const owner of [item, shared]) owner.name().$trivia.trailing(engine.build.lineComment(' n'));
+		const sided = new Set<string>();
+		let checked = 0;
+		const visit = (view: object): void => {
+			checked++;
+			expect(() => check(view)).not.toThrow();
+			for (const side of ['leading', 'trailing', 'inner'] as const) for (const entry of sideOf(view, side)) if (isNode(entry)) visit(sided.add(routeOf(entry).$cellWord! < -4 ? `${side} of a leaf` : side) && entry);
+			for (const key of Object.keys((view as { readonly $with?: object }).$with ?? {})) {
+				const accessor = (view as Record<string, unknown>)[key];
+				if (typeof accessor !== 'function' || accessor.length !== 0) continue;
+				const value: unknown = accessor.call(view);
+				for (const child of nodesOf(Array.isArray(value) ? value : [value])) visit(child);
+			}
+		};
+		visit(root);
+		visit(shared);
+		for (const hit of [...nodesOf(root.$query().$descendants), ...nodesOf(shared.body().$query().$descendants)]) visit(hit);
+		expect(checked).toBeGreaterThan(400);
+		expect([...sided].sort()).toEqual(['inner', 'leading', 'trailing', 'trailing of a leaf']);
+	});
+
+	it('refuses a view no route reached, and one whose last step was not recorded', () => {
+		const block = functionIn(engine.parse(source)).body();
+		expect(() => check(moved(block, { $link: null }))).toThrow(/reached by no route/);
+		expect(() => check(moved(block, { $cellWord: -1, $item: -1 }))).toThrow(/names no step/);
+		const copy = { $type: rust.kinds.LetDeclaration };
+		carryPlace(letIn(engine.parse(source)), copy);
+		expect(() => check(sideOf(copy, 'trailing')[0])).toThrow(/names no step/);
+	});
+
+	it("refuses every view of a parse once it is released, and of a holder whose allocation is another's", () => {
+		const root = engine.parse(source);
+		const block = functionIn(root).body();
+		const link = routeOf(block).$link!;
+		expect(() => check(moved(block, { $link: { ...link, allocation: link.allocation + 1 } }))).toThrow(/released/);
+		const views = [root, functionIn(root), block, letIn(root), functionIn(root).name()];
+		for (const view of views) expect(() => check(view)).not.toThrow();
+		engine.release(root);
+		for (const view of views) expect(() => check(view)).toThrow(/released/);
+	});
+
+	it('refuses every view of an engine once it is disposed', async () => {
+		const fresh = await rust.createEngine({ nodeStorage: 'arena' });
+		const root = fresh.parse(source);
+		const own = arenaOf(root);
+		const views = [root, root.statements()[1]];
+		for (const view of views) expect(() => own.refuseStaleRoute(view as object)).not.toThrow();
+		fresh.dispose();
+		for (const view of views) expect(() => own.refuseStaleRoute(view as object)).toThrow(/engine disposed/);
+	});
+
+	it('refuses a step to a cell that names another record, a leaf of another text, or nothing', () => {
+		const root = engine.parse('fn f() {\n    let a = b;\n    let a = c;\n}\n');
+		const statements = functionIn(root).body().statements();
+		const [one, two] = statements;
+		expect(() => check(moved(one, { $item: 1 }))).toThrow(/no longer holds/);
+		expect(() => check(moved(one, { $item: 2 }))).toThrow(/no longer holds/);
+		expect(() => check(moved(one, { $type: rust.kinds.Block }))).toThrow(/no longer/);
+		expect(() => check(moved(one, { $link: { ...routeOf(one).$link!, item: 7 } }))).toThrow(/no longer holds/);
+		if (!isNode(two) || !engine.is.letDeclaration(two)) throw new Error('expected a declaration');
+		const value = two.value()!;
+		const coordinate = (value as unknown as { readonly $_layout: { readonly at: { readonly $site: readonly [number, number]; readonly $span: { readonly start: number; readonly end: number } } } }).$_layout.at;
+		expect(() => check(value)).not.toThrow();
+		expect(() => check(moved(value, { $type: rust.kinds.Metavariable }))).toThrow(/no longer holds/);
+		for (const at of [{ ...coordinate, $site: [coordinate.$site[0], 1] }, { ...coordinate, $span: { ...coordinate.$span, start: coordinate.$span.start - 1 } }])
+			expect(() => check(moved(value, { $_layout: { at } }))).toThrow(/no longer holds/);
+	});
+
+	it('refuses a route that starts at another node than the root, and a built leaf whose cell names another text', () => {
+		const root = engine.parse(source);
+		const item = functionIn(root);
+		expect(() => check(moved(item, { $link: routeOf(root).$link, $cellWord: -1, $item: -1 }))).toThrow(/not the root/);
+		const name = item.$with.name(engine.build.identifier('g')).name();
+		const { $textRef } = name as unknown as { readonly $textRef: { readonly at: number } };
+		expect(() => check(name)).not.toThrow();
+		expect(() => check(moved(name, { $textRef: { ...$textRef, at: $textRef.at + 1 } }))).toThrow(/no longer holds/);
+	});
+
+	it('refuses an entry a write took out of its side, and passes it where a write placed it', () => {
+		const root = engine.parse('fn f() {\n    let a = b; // x\n}\n');
+		const holder = letIn(root);
+		const [comment] = holder.$trivia.trailing();
+		expect(() => check(comment)).not.toThrow();
+		holder.$trivia.leading(comment!);
+		holder.$trivia.trailing(engine.build.lineComment(' y'));
+		expect(() => check(comment)).toThrow(/no longer holds/);
+		for (const placed of [...holder.$trivia.leading(), ...holder.$trivia.trailing()]) expect(() => check(placed)).not.toThrow();
+	});
+
+	it('reads one cell of each holder on the way, wherever the view is in its list', () => {
+		const root = engine.parse(`fn f() { [${Array.from({ length: 6400 }, (_, n) => `g(${n})`).join(', ')}]; }\n`);
+		const items = root.$query().$descendants.ofType(rust.kinds.CallExpression);
+		const [first, last] = [items.at(0)!, items.at(6399)!];
+		const reads = vi.spyOn(arena, 'words');
+		const readsOf = (view: object): number => {
+			reads.mockClear();
+			check(view);
+			return reads.mock.calls.length;
+		};
+		try {
+			expect(readsOf(last)).toBe(readsOf(first));
+			expect(readsOf(last)).toBeLessThan(40);
+		} finally {
+			reads.mockRestore();
+		}
+	});
+});
+
 describe('the read a native entry is given, in arena storage', async () => {
 	const crossings = Object.keys({ ...READ_ARGUMENT, ...READS_ARGUMENT }).map((name) => vi.spyOn(addon, name));
 	const engine = await rust.createEngine({ nodeStorage: 'arena' });
@@ -582,7 +709,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(String(engine.render(own))).toBe(text);
 	});
 
-	it('keeps a held render from reading what a later read left at a released address', async () => {
+	it('keeps a held render and a released view from what a later read left at their address', async () => {
 		using fresh = await rust.createEngine({ nodeStorage: 'arena' });
 		const { root, item } = functionIn('fn first(a: i32) { one(); }\n', fresh);
 		const at = routeOf(root).$at;
@@ -597,6 +724,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		}
 		expect(landed).toBe(true);
 		expect(() => String(held)).toThrow(/released/);
+		for (const view of [root, item]) expect(() => arenaOf(root).refuseStaleRoute(view)).toThrow(/released/);
 	}, 120_000);
 
 	it("keeps a read alive while a side holds a record of it, for as long as the side does", () => {
