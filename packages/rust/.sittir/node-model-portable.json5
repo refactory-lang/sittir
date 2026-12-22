@@ -2158,17 +2158,10 @@
       "slots": []
     },
     "bool_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.boolean",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2557,17 +2550,10 @@
       ]
     },
     "char_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.character",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7409,17 +7395,10 @@
       }
     },
     "f32_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.floating.float32",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7429,17 +7408,10 @@
       "slots": []
     },
     "f64_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.floating.float64",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10581,17 +10553,10 @@
       ]
     },
     "i128_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int128",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10601,17 +10566,10 @@
       "slots": []
     },
     "i16_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int16",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10621,17 +10579,10 @@
       "slots": []
     },
     "i32_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int32",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10641,17 +10592,10 @@
       "slots": []
     },
     "i64_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int64",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10661,17 +10605,10 @@
       "slots": []
     },
     "i8_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int8",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11112,17 +11049,10 @@
       ]
     },
     "isize_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.size",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -18574,17 +18504,10 @@
       "slots": []
     },
     "str_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.string",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -22721,17 +22644,10 @@
       }
     },
     "u128_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int128",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -22741,17 +22657,10 @@
       "slots": []
     },
     "u16_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int16",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -22761,17 +22670,10 @@
       "slots": []
     },
     "u32_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int32",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -22781,17 +22683,10 @@
       "slots": []
     },
     "u64_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int64",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -22801,17 +22696,10 @@
       "slots": []
     },
     "u8_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.int8",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -24343,17 +24231,10 @@
       }
     },
     "usize_keyword": {
-      "vocab": "type.primitive",
+      "vocab": "identifier",
       "read": [
         {
-          "vocab": "type.primitive.integral.size",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.primitive",
+          "vocab": "identifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -24908,25 +24789,25 @@
       {
         "depth": 1,
         "paths": 14,
-        "kinds": 7,
+        "kinds": 24,
         "refinements": 0
       },
       {
         "depth": 2,
         "paths": 72,
-        "kinds": 95,
+        "kinds": 78,
         "refinements": 5
       },
       {
         "depth": 3,
-        "paths": 107,
-        "kinds": 121,
-        "refinements": 58
+        "paths": 102,
+        "kinds": 118,
+        "refinements": 52
       },
       {
         "depth": 4,
-        "paths": 111,
-        "kinds": 77,
+        "paths": 103,
+        "kinds": 63,
         "refinements": 73
       },
       {

@@ -14,14 +14,14 @@ rustEngine.trivia.kindName(777);
 // @ts-expect-error a kind name is no rust kind id
 rustEngine.trivia.kindName('function_item');
 
-rust.is.portable.type.primitive.boolean(rust.kinds.BoolKeyword);
+rust.is.portable.literal.boolean.true(rust.kinds.TrueKeyword);
 // @ts-expect-error a python kind id through rust's portable guard
-rust.is.portable.type.primitive.boolean(python.kinds.True);
+rust.is.portable.literal.boolean.true(python.kinds.True);
 // @ts-expect-error a literal that is no rust kind id
-rust.is.portable.type.primitive.boolean(777);
+rust.is.portable.literal.boolean.true(777);
 
-declare const id: typeof rust.kinds.BoolKeyword | typeof rust.kinds.FunctionItem;
-if (rust.is.portable.type.primitive.boolean(id)) {
-	const narrowed: typeof rust.kinds.BoolKeyword = id;
+declare const id: typeof rust.kinds.TrueKeyword | typeof rust.kinds.FunctionItem;
+if (rust.is.portable.literal.boolean.true(id)) {
+	const narrowed: typeof rust.kinds.TrueKeyword = id;
 	void narrowed;
 }

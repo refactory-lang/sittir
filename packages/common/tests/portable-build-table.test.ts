@@ -114,9 +114,9 @@ describe('the portable build table', () => {
 	});
 
 	it('picks a fixed literal by its text, and builds it as its kind id', () => {
-		const u8 = armOf('rust', 'type.primitive', rust.kinds.U8Keyword);
-		expect(u8.builder).toBeUndefined();
-		expect(u8.when).toEqual([{ text: 'u8' }]);
+		const number = armOf('typescript', 'type.primitive', typescript.kinds.NumberKeyword);
+		expect(number.builder).toBeUndefined();
+		expect(number.when).toEqual([{ text: 'number' }]);
 	});
 
 	it('picks a form that implies a modifier by the modifier', () => {

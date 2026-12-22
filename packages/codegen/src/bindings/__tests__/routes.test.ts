@@ -3,7 +3,7 @@ import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
-import { EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
+import { declaredVocabulary, EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
 	name,
@@ -213,13 +213,6 @@ const MODEL = [
 	node('suite_inl_x', [slot('items', ['inl_items_x'], { chain: { storage: ['inl_items_x'], slots: ['item'], list: true } })]),
 	node('inl_items_x', [slot('item', ['expr_x'], { multiple: true })], { modelType: 'list', elementKinds: ['expr_x'] })
 ];
-
-const vocabularySlot = (flag: boolean): VocabularySlot => ({ optional: true, modifier: flag });
-const vocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
-	const kinds = new Map(Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([n, flag]) => [n, vocabularySlot(flag)])), parent: undefined, refines: undefined }]));
-	const built: Vocabulary = { kinds, namespaces: new Set(), aliases: [], shortened: new Set(), subNamespaces: new Set(), modifiers: new Set(Object.values(own).flatMap((m) => Object.entries(m).flatMap(([n, flag]) => (flag ? [n] : [])))), synonyms: { levels: new Map(), modifiers: new Map() }, slots: (path) => kinds.get(path)?.own ?? new Map(), featuresOf: () => new Set(), composedAs: () => built };
-	return built;
-};
 
 const grammar = async (bindings: string): Promise<GrammarInput> => ({
 	grammar: 'g',
@@ -759,7 +752,7 @@ describe("a modifier claim on a presence slot's own path", () => {
 			node('identifier')
 		].map((n) => [n.kind, n])
 	);
-	const FLAG_VOCABULARY = vocabulary({ 'declaration.function': { async: true, default: true } });
+	const FLAG_VOCABULARY = declaredVocabulary({ 'declaration.function': { async: true, default: true } });
 	const flagged = async (bindings: string): Promise<GrammarInput> => ({
 		grammar: 'g',
 		bindings: resolveModifiers(await readBindings(bindings), FLAG_VOCABULARY, FLAG_MODEL),
@@ -1801,7 +1794,7 @@ describe('modifier captures', () => {
 		node('ref_expr_mut', [slot('value', ['identifier'])], { variantOf: 'ref_expr' }),
 		node('def', [slot('async', [], { required: false, storage: 'boolean', terminals: ['async'] }), slot('name', ['identifier'])])
 	];
-	const VOCABULARY = vocabulary({
+	const VOCABULARY = declaredVocabulary({
 		'declaration.method': { generator: true, privateName: true },
 		'declaration.method.getter': {},
 		'declaration.parameter': { mutable: true },
@@ -1904,7 +1897,7 @@ describe('modifier captures', () => {
 				node('binding_flag', [slot('pattern', ['identifier'])], { variantOf: 'binding' })
 			].map((n) => [n.kind, n])
 		);
-		const both = vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mutable: false } });
+		const both = declaredVocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mutable: false } });
 		const bindings = await readBindings(['(binding_flag) @declaration.parameter', '(binding_data) @declaration.variable', '(binding value: (_) @mutable)'].join('\n'));
 		const routes = resolveRoutes({ grammar: 'g', bindings: resolveModifiers(canonicalFacts(bindings, both, model), both, model), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
 		const data = routes.slots.get('binding_data')?.find((r) => r.name === 'mutable');
@@ -1937,7 +1930,7 @@ describe('modifier captures', () => {
 			].map((n) => [n.kind, n])
 		);
 		const refined: Vocabulary = {
-			...vocabulary({ 'declaration.parameter': {}, 'declaration.parameter.special': { mutable: true } }),
+			...declaredVocabulary({ 'declaration.parameter': {}, 'declaration.parameter.special': { mutable: true } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const of = async (name: string) =>
@@ -1966,7 +1959,7 @@ describe('modifier captures', () => {
 			].map((n) => [n.kind, n])
 		);
 		const anchored: Vocabulary = {
-			...vocabulary({ 'expression.container': { shared: false }, 'declaration.function': { shared: true } }),
+			...declaredVocabulary({ 'expression.container': { shared: false }, 'declaration.function': { shared: true } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['shared', ['static']]]) }
 		};
 		const of = async (name: string) =>
@@ -2002,7 +1995,7 @@ describe('modifier captures', () => {
 			].map((n) => [n.kind, n])
 		);
 		const disjoint: Vocabulary = {
-			...vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
+			...declaredVocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const of = async (name: string) =>
@@ -2032,7 +2025,7 @@ describe('modifier captures', () => {
 			].map((n) => [n.kind, n])
 		);
 		const scoped: Vocabulary = {
-			...vocabulary({ 'declaration.function': { shared: true }, 'declaration.parameter': { static: false } }),
+			...declaredVocabulary({ 'declaration.function': { shared: true }, 'declaration.parameter': { static: false } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['shared', ['static']]]) }
 		};
 		const of = async (name: string) =>
@@ -2062,7 +2055,7 @@ describe('modifier captures', () => {
 			].map((n) => [n.kind, n])
 		);
 		const scoped: Vocabulary = {
-			...vocabulary({ 'declaration.method': { static: true }, 'declaration.parameter': { shared: false } }),
+			...declaredVocabulary({ 'declaration.method': { static: true }, 'declaration.parameter': { shared: false } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['static', ['shared']]]) }
 		};
 		const of = async (name: string) =>
@@ -2087,7 +2080,7 @@ describe('modifier captures', () => {
 			[...FLAGGED_MODEL.values(), node('holder', [slot('item', ['entry'])]), node('entry', [slot('value', ['identifier'])])].map((n) => [n.kind, n])
 		);
 		const dual: Vocabulary = {
-			...vocabulary({ 'declaration.parameter': { default: false, optional: true }, 'declaration.method': { default: true } }),
+			...declaredVocabulary({ 'declaration.parameter': { default: false, optional: true }, 'declaration.method': { default: true } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['default', ['provided']]]) }
 		};
 		const of = async (name: string) =>
@@ -2110,7 +2103,7 @@ describe('modifier captures', () => {
 
 	it('refuses a capture whose word is a slot at one path its owner is claimed under and a modifier synonym at another', async () => {
 		const synonymous: Vocabulary = {
-			...vocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
+			...declaredVocabulary({ 'declaration.parameter': { mutable: true }, 'declaration.variable': { mut: false } }),
 			synonyms: { levels: new Map(), modifiers: new Map([['mutable', ['mut']]]) }
 		};
 		const bindings = await readBindings(['(param) @declaration.parameter', '((param) @declaration.variable (#eq? @declaration.variable "x"))', '(param (mutable_specifier) @mut)'].join('\n'));
@@ -2152,7 +2145,7 @@ describe('modifier captures', () => {
 	});
 
 	it('refuses a name that is a modifier on one claimed path and data on another', async () => {
-		const input = async () => resolveModifiers(await readBindings(['(param) @declaration.parameter', '(param) @statement.loop.for_each', '(param (mutable_specifier) @async)'].join('\n')), vocabulary({ 'declaration.parameter': { async: false }, 'statement.loop.for_each': { async: true } }), FLAGGED_MODEL);
+		const input = async () => resolveModifiers(await readBindings(['(param) @declaration.parameter', '(param) @statement.loop.for_each', '(param (mutable_specifier) @async)'].join('\n')), declaredVocabulary({ 'declaration.parameter': { async: false }, 'statement.loop.for_each': { async: true } }), FLAGGED_MODEL);
 		await expect(input()).rejects.toThrow(/async.*modifier.*data|one name/);
 	});
 });
@@ -2382,7 +2375,7 @@ describe('a selector no form of its owner holds', () => {
 			const model = new Map(input.model);
 			model.set('qualified_x', node('qualified_x', [slot('object', ['identifier'])], { spelledFields: { field: 'super_x' } }));
 			model.set('super_x', node('super_x', [], { modelType: 'keyword', unit: true, text: 'super' }));
-			return { ...input, model, vocabulary: vocabulary(declared) };
+			return { ...input, model, vocabulary: declaredVocabulary(declared) };
 		};
 
 		it('routes a capture on it as a member of that kind, spelled by the form', async () => {

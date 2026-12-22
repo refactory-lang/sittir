@@ -124,9 +124,9 @@ describe('an alias reads as its target in a language that holds it', async () =>
 describe('ofType selects an element by the kind it reads as', async () => {
 	const rs = await createEngine(rust);
 	const SOURCE = 'const X: bool = true; fn f(x: u8) -> bool { false }';
-	const constType = (): View => {
-		const item = [...descendants(rs, SOURCE).ofType(rs.kinds.ConstItem)][0] as unknown as { $query(): { readonly type: View } };
-		return item.$query().type;
+	const constSlot = (slot: 'type' | 'value'): View => {
+		const item = [...descendants(rs, SOURCE).ofType(rs.kinds.ConstItem)][0] as unknown as { $query(): Readonly<Record<'type' | 'value', View>> };
+		return item.$query()[slot];
 	};
 
 	it('selects a keyword leaf of a walk by its keyword id', () => {
@@ -135,9 +135,9 @@ describe('ofType selects an element by the kind it reads as', async () => {
 	});
 
 	it('selects a keyword leaf a slot holds', () => {
-		expect([...constType()]).toEqual([rs.kinds.BoolKeyword]);
-		expect([...constType().ofType(rs.kinds.BoolKeyword)]).toEqual([rs.kinds.BoolKeyword]);
-		expect([...constType().ofType(kinds.type.primitive.boolean)]).toEqual([rs.kinds.BoolKeyword]);
+		expect([...constSlot('type')]).toEqual([rs.kinds.BoolKeyword]);
+		expect([...constSlot('type').ofType(rs.kinds.BoolKeyword)]).toEqual([rs.kinds.BoolKeyword]);
+		expect([...constSlot('value').ofType(kinds.literal.boolean)]).toEqual([rs.kinds.TrueKeyword]);
 	});
 
 	it('selects an enum kind or a supertype by its members, as the guards hold for them', () => {

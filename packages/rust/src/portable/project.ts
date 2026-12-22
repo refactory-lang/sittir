@@ -13956,87 +13956,87 @@ const pathOf26 = (_node: any): any => {
 };
 const pathOf60 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int8';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf61 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int8';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf62 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int16';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf63 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int16';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf64 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int32';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf65 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int32';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf66 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int64';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf67 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int64';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf68 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int128';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf69 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.int128';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf70 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.size';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf71 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.integral.size';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf72 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.floating.float32';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf73 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.floating.float64';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf74 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.boolean';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf75 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.string';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf76 = (_node: any): any => {
 	const held0 = true;
-	if (held0) return 'type.primitive.character';
+	if (held0) return 'identifier';
 	return undefined;
 };
 const pathOf118 = (_node: any): any => {
@@ -35024,6 +35024,261 @@ const file$176 = (
 	if (erredHere) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
+const identifier$60 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$61 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$62 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$63 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$64 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$65 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$66 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$67 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$68 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$69 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$70 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$71 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$72 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$73 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$74 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$75 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const identifier$76 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
+	const structure0 = { $path: 'identifier' };
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
 const identifier$129 = (
 	node: any,
 	_held: any,
@@ -37480,525 +37735,6 @@ const type_expression_unit$241 = (
 		read(item, carried, 1)
 	);
 };
-const type_primitive$60 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$61 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$62 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$63 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$64 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$65 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$66 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$67 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$68 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$69 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$70 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$71 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$72 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$73 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$74 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$75 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive$76 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive', carried);
-	const structure0 = { $path: 'type.primitive' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_boolean$74 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.boolean', carried);
-	const structure0 = { $path: 'type.primitive.boolean' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_character$76 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.character', carried);
-	const structure0 = { $path: 'type.primitive.character' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_floating_float32$72 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.floating.float32', carried);
-	const structure0 = { $path: 'type.primitive.floating.float32' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_floating_float64$73 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.floating.float64', carried);
-	const structure0 = { $path: 'type.primitive.floating.float64' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int128$68 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int128', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.int128' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int128$69 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int128', carried);
-	const structure0 = { $path: 'type.primitive.integral.int128' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int16$62 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int16', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.int16' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int16$63 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int16', carried);
-	const structure0 = { $path: 'type.primitive.integral.int16' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int32$64 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int32', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.int32' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int32$65 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int32', carried);
-	const structure0 = { $path: 'type.primitive.integral.int32' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int64$66 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int64', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.int64' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int64$67 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int64', carried);
-	const structure0 = { $path: 'type.primitive.integral.int64' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int8$60 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int8', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.int8' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_int8$61 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.int8', carried);
-	const structure0 = { $path: 'type.primitive.integral.int8' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_size$70 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.size', carried);
-	const structure0 = { $path: 'type.primitive.integral.size' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_integral_size$71 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.integral.size', carried);
-	const unreadable = ['unsigned'];
-	if (unreadable.length > 0) return kept(node, { reason: 'modifiers', modifiers: unreadable }, carried);
-	const structure0 = { $path: 'type.primitive.integral.size' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
 const type_primitive_never$251 = (
 	node: any,
 	held: any,
@@ -38010,21 +37746,6 @@ const type_primitive_never$251 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.never', carried);
 	const structure0 = { $path: 'type.primitive.never' };
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
-};
-const type_primitive_string$75 = (
-	node: any,
-	held: any,
-	placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.primitive.string', carried);
-	const structure0 = { $path: 'type.primitive.string' };
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
 		read(item, carried, 1)
 	);
@@ -38503,10 +38224,8 @@ const read60 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf60(node)) {
-		case 'type.primitive':
-			return type_primitive$60(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int8':
-			return type_primitive_integral_int8$60(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$60(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38532,10 +38251,8 @@ const read61 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf61(node)) {
-		case 'type.primitive':
-			return type_primitive$61(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int8':
-			return type_primitive_integral_int8$61(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$61(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38561,10 +38278,8 @@ const read62 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf62(node)) {
-		case 'type.primitive':
-			return type_primitive$62(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int16':
-			return type_primitive_integral_int16$62(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$62(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38590,10 +38305,8 @@ const read63 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf63(node)) {
-		case 'type.primitive':
-			return type_primitive$63(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int16':
-			return type_primitive_integral_int16$63(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$63(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38619,10 +38332,8 @@ const read64 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf64(node)) {
-		case 'type.primitive':
-			return type_primitive$64(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int32':
-			return type_primitive_integral_int32$64(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$64(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38648,10 +38359,8 @@ const read65 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf65(node)) {
-		case 'type.primitive':
-			return type_primitive$65(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int32':
-			return type_primitive_integral_int32$65(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$65(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38677,10 +38386,8 @@ const read66 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf66(node)) {
-		case 'type.primitive':
-			return type_primitive$66(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int64':
-			return type_primitive_integral_int64$66(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$66(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38706,10 +38413,8 @@ const read67 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf67(node)) {
-		case 'type.primitive':
-			return type_primitive$67(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int64':
-			return type_primitive_integral_int64$67(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$67(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38735,10 +38440,8 @@ const read68 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf68(node)) {
-		case 'type.primitive':
-			return type_primitive$68(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int128':
-			return type_primitive_integral_int128$68(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$68(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38764,10 +38467,8 @@ const read69 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf69(node)) {
-		case 'type.primitive':
-			return type_primitive$69(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.int128':
-			return type_primitive_integral_int128$69(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$69(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38793,10 +38494,8 @@ const read70 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf70(node)) {
-		case 'type.primitive':
-			return type_primitive$70(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.size':
-			return type_primitive_integral_size$70(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$70(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38822,10 +38521,8 @@ const read71 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf71(node)) {
-		case 'type.primitive':
-			return type_primitive$71(node, held, placed, carried, mode, extra);
-		case 'type.primitive.integral.size':
-			return type_primitive_integral_size$71(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$71(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38851,10 +38548,8 @@ const read72 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf72(node)) {
-		case 'type.primitive':
-			return type_primitive$72(node, held, placed, carried, mode, extra);
-		case 'type.primitive.floating.float32':
-			return type_primitive_floating_float32$72(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$72(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38880,10 +38575,8 @@ const read73 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf73(node)) {
-		case 'type.primitive':
-			return type_primitive$73(node, held, placed, carried, mode, extra);
-		case 'type.primitive.floating.float64':
-			return type_primitive_floating_float64$73(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$73(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38909,10 +38602,8 @@ const read74 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf74(node)) {
-		case 'type.primitive':
-			return type_primitive$74(node, held, placed, carried, mode, extra);
-		case 'type.primitive.boolean':
-			return type_primitive_boolean$74(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$74(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38938,10 +38629,8 @@ const read75 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf75(node)) {
-		case 'type.primitive':
-			return type_primitive$75(node, held, placed, carried, mode, extra);
-		case 'type.primitive.string':
-			return type_primitive_string$75(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$75(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
@@ -38967,10 +38656,8 @@ const read76 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf76(node)) {
-		case 'type.primitive':
-			return type_primitive$76(node, held, placed, carried, mode, extra);
-		case 'type.primitive.character':
-			return type_primitive_character$76(node, held, placed, carried, mode, extra);
+		case 'identifier':
+			return identifier$76(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}

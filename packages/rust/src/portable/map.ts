@@ -266,18 +266,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1149,18 +1138,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1303,18 +1281,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1457,18 +1424,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1611,18 +1567,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1765,18 +1710,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -1926,18 +1860,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2186,18 +2109,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2247,18 +2159,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -2297,18 +2198,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -2655,18 +2545,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -2705,18 +2584,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3063,18 +2931,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -3113,18 +2970,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3471,18 +3317,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -3521,18 +3356,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -3879,18 +3703,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -3929,18 +3742,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4287,18 +4089,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4344,18 +4135,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4702,18 +4482,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4752,18 +4521,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4815,18 +4573,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4865,18 +4612,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -4928,18 +4664,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -4978,18 +4703,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5041,18 +4755,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -5091,18 +4794,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5154,18 +4846,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -5204,18 +4885,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -5267,18 +4937,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -5324,18 +4983,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7537,18 +7185,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7590,18 +7227,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7643,18 +7269,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7696,18 +7311,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7749,18 +7353,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7809,18 +7402,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -7866,18 +7448,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -7916,18 +7487,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -8274,18 +7834,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -8324,18 +7873,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -8682,18 +8220,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -8732,18 +8259,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9090,18 +8606,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -9140,18 +8645,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9498,18 +8992,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -9548,18 +9031,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -9906,18 +9378,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -9963,18 +9424,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10321,18 +9771,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10371,18 +9810,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10434,18 +9862,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10484,18 +9901,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10547,18 +9953,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10597,18 +9992,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10660,18 +10044,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10710,18 +10083,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10773,18 +10135,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10823,18 +10174,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -10886,18 +10226,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -10943,18 +10272,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11006,18 +10324,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11056,18 +10363,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11119,18 +10415,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11169,18 +10454,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11232,18 +10506,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11282,18 +10545,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11345,18 +10597,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11395,18 +10636,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11458,18 +10688,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11508,18 +10727,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11571,18 +10779,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11628,18 +10825,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -11691,18 +10877,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -11741,18 +10916,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12099,18 +11263,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12149,18 +11302,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12507,18 +11649,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12557,18 +11688,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -12915,18 +12035,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -12965,18 +12074,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13323,18 +12421,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13373,18 +12460,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -13731,18 +12807,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -13788,18 +12853,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14893,18 +13947,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -14949,18 +13992,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15231,18 +14263,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15397,18 +14418,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15563,18 +14573,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15729,18 +14728,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -15895,18 +14883,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16061,18 +15038,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16525,18 +15491,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16580,18 +15535,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16643,18 +15587,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16700,18 +15633,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16757,18 +15679,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16814,18 +15725,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -16878,18 +15778,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17035,18 +15924,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17083,18 +15961,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17138,18 +16005,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17224,18 +16080,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17325,18 +16170,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17480,18 +16314,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17635,18 +16458,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17790,18 +16602,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -17945,18 +16746,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -18107,18 +16897,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -18398,17 +17177,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -18545,17 +17313,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -18690,17 +17447,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -18833,17 +17579,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -18976,17 +17711,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19117,17 +17841,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19259,17 +17972,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19401,17 +18103,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19543,17 +18234,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19687,17 +18367,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19831,17 +18500,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -19975,17 +18633,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -20119,17 +18766,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -20263,17 +18899,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '!='
 				| '#'
@@ -20394,17 +19019,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.instantiation'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| 'bool'
 				| 'char'
 				| 'f32'
@@ -20441,18 +19055,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20499,18 +19102,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20789,18 +19381,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20852,18 +19433,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -20904,18 +19474,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -28019,18 +26578,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -28610,18 +27158,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36213,18 +34750,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36264,18 +34790,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36417,18 +34932,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36472,18 +34976,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| '_'
@@ -36521,18 +35014,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36596,18 +35078,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36662,18 +35133,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'type.expression.reference'>
 								| V.Read<RustMap, 'type.expression.reference.raw'>
 								| V.Text<RustMap, 'type.expression.unit'>
-								| V.Text<RustMap, 'type.primitive.boolean'>
-								| V.Text<RustMap, 'type.primitive.character'>
-								| V.Text<RustMap, 'type.primitive.floating.float32'>
-								| V.Text<RustMap, 'type.primitive.floating.float64'>
-								| V.Text<RustMap, 'type.primitive.integral.int128'>
-								| V.Text<RustMap, 'type.primitive.integral.int16'>
-								| V.Text<RustMap, 'type.primitive.integral.int32'>
-								| V.Text<RustMap, 'type.primitive.integral.int64'>
-								| V.Text<RustMap, 'type.primitive.integral.int8'>
-								| V.Text<RustMap, 'type.primitive.integral.size'>
 								| V.Text<RustMap, 'type.primitive.never'>
-								| V.Text<RustMap, 'type.primitive.string'>
 								| '!'
 								| '()'
 								| 'bool'
@@ -36715,18 +35175,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36766,18 +35215,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36802,44 +35240,8 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.unit': {
 			readonly $text: PortableTexts['type.expression.unit'];
 		};
-		readonly 'type.primitive': {
-			readonly $text: PortableTexts['type.primitive'];
-		};
-		readonly 'type.primitive.boolean': {
-			readonly $text: PortableTexts['type.primitive.boolean'];
-		};
-		readonly 'type.primitive.character': {
-			readonly $text: PortableTexts['type.primitive.character'];
-		};
-		readonly 'type.primitive.floating.float32': {
-			readonly $text: PortableTexts['type.primitive.floating.float32'];
-		};
-		readonly 'type.primitive.floating.float64': {
-			readonly $text: PortableTexts['type.primitive.floating.float64'];
-		};
-		readonly 'type.primitive.integral.int128': {
-			readonly $text: PortableTexts['type.primitive.integral.int128'];
-		};
-		readonly 'type.primitive.integral.int16': {
-			readonly $text: PortableTexts['type.primitive.integral.int16'];
-		};
-		readonly 'type.primitive.integral.int32': {
-			readonly $text: PortableTexts['type.primitive.integral.int32'];
-		};
-		readonly 'type.primitive.integral.int64': {
-			readonly $text: PortableTexts['type.primitive.integral.int64'];
-		};
-		readonly 'type.primitive.integral.int8': {
-			readonly $text: PortableTexts['type.primitive.integral.int8'];
-		};
-		readonly 'type.primitive.integral.size': {
-			readonly $text: PortableTexts['type.primitive.integral.size'];
-		};
 		readonly 'type.primitive.never': {
 			readonly $text: PortableTexts['type.primitive.never'];
-		};
-		readonly 'type.primitive.string': {
-			readonly $text: PortableTexts['type.primitive.string'];
 		};
 		readonly 'type.qualified': {
 			readonly trait:
@@ -36858,18 +35260,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -36906,18 +35297,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
 				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
 				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
 				| '!'
 				| '()'
 				| 'bool'
@@ -37222,7 +35602,28 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'expression.unit': TSKindId.UnitExpression;
 			readonly 'expression.yield': TSKindId.YieldExpression;
 			readonly file: TSKindId.SourceFile;
-			readonly identifier: TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
+			readonly identifier:
+				| TSKindId.BoolKeyword
+				| TSKindId.CharKeyword
+				| TSKindId.Crate
+				| TSKindId.F32Keyword
+				| TSKindId.F64Keyword
+				| TSKindId.I128Keyword
+				| TSKindId.I16Keyword
+				| TSKindId.I32Keyword
+				| TSKindId.I64Keyword
+				| TSKindId.I8Keyword
+				| TSKindId.Identifier
+				| TSKindId.IsizeKeyword
+				| TSKindId.SelfModule
+				| TSKindId.StrKeyword
+				| TSKindId.Super
+				| TSKindId.U128Keyword
+				| TSKindId.U16Keyword
+				| TSKindId.U32Keyword
+				| TSKindId.U64Keyword
+				| TSKindId.U8Keyword
+				| TSKindId.UsizeKeyword;
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
 			readonly 'identifier.metavariable': TSKindId.Metavariable;
@@ -37318,18 +35719,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.expression.reference': TSKindId.ReferenceType;
 			readonly 'type.expression.reference.raw': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 			readonly 'type.expression.unit': TSKindId.UnitType;
-			readonly 'type.primitive.boolean': TSKindId.BoolKeyword;
-			readonly 'type.primitive.character': TSKindId.CharKeyword;
-			readonly 'type.primitive.floating.float32': TSKindId.F32Keyword;
-			readonly 'type.primitive.floating.float64': TSKindId.F64Keyword;
-			readonly 'type.primitive.integral.int128': TSKindId.I128Keyword | TSKindId.U128Keyword;
-			readonly 'type.primitive.integral.int16': TSKindId.I16Keyword | TSKindId.U16Keyword;
-			readonly 'type.primitive.integral.int32': TSKindId.I32Keyword | TSKindId.U32Keyword;
-			readonly 'type.primitive.integral.int64': TSKindId.I64Keyword | TSKindId.U64Keyword;
-			readonly 'type.primitive.integral.int8': TSKindId.I8Keyword | TSKindId.U8Keyword;
-			readonly 'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 			readonly 'type.primitive.never': TSKindId.NeverType;
-			readonly 'type.primitive.string': TSKindId.StrKeyword;
 			readonly 'type.qualified': TSKindId.BracketedType;
 		},
 		T.BoundByKindId,
@@ -37659,19 +36049,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.reference': 'exclusive';
 		readonly 'type.expression.reference.raw': 'writable';
 		readonly 'type.expression.unit': never;
-		readonly 'type.primitive': never;
-		readonly 'type.primitive.boolean': never;
-		readonly 'type.primitive.character': never;
-		readonly 'type.primitive.floating.float32': never;
-		readonly 'type.primitive.floating.float64': never;
-		readonly 'type.primitive.integral.int128': never;
-		readonly 'type.primitive.integral.int16': never;
-		readonly 'type.primitive.integral.int32': never;
-		readonly 'type.primitive.integral.int64': never;
-		readonly 'type.primitive.integral.int8': never;
-		readonly 'type.primitive.integral.size': never;
 		readonly 'type.primitive.never': never;
-		readonly 'type.primitive.string': never;
 		readonly 'type.qualified': never;
 	};
 	readonly facts: {};
@@ -41041,18 +39419,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'clause.bounds.use': { readonly bounds: { readonly 'identifier.lifetime': 'lifetime' } };
@@ -41593,18 +39960,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -41707,18 +40063,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -41821,18 +40166,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -41935,18 +40269,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42049,18 +40372,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42164,18 +40476,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -42383,18 +40684,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -42422,18 +40712,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -42450,18 +40729,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -42747,18 +41015,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -42775,18 +41032,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -43072,18 +41318,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -43100,18 +41335,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -43397,18 +41621,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -43425,18 +41638,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -43722,18 +41924,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -43750,18 +41941,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -44047,18 +42227,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -44076,18 +42245,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -44373,18 +42531,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -44401,18 +42548,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -44440,18 +42576,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -44468,18 +42593,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -44507,18 +42621,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -44535,18 +42638,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -44574,18 +42666,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -44602,18 +42683,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -44641,18 +42711,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -44669,18 +42728,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -44708,18 +42756,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -44737,18 +42774,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -46480,18 +44506,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.private': {
@@ -46510,18 +44525,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public': {
@@ -46540,18 +44544,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.internal': {
@@ -46570,18 +44563,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.parent': {
@@ -46600,18 +44582,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
@@ -46631,18 +44602,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.member.method': {
@@ -46665,18 +44625,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -46693,18 +44642,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -46990,18 +44928,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47018,18 +44945,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -47315,18 +45231,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47343,18 +45248,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -47640,18 +45534,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47668,18 +45551,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -47965,18 +45837,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -47993,18 +45854,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -48290,18 +46140,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -48319,18 +46158,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -48616,18 +46444,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -48644,18 +46461,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -48683,18 +46489,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -48711,18 +46506,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -48750,18 +46534,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -48778,18 +46551,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -48817,18 +46579,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -48845,18 +46596,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -48884,18 +46624,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -48912,18 +46641,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -48951,18 +46669,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -48980,18 +46687,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49019,18 +46715,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49047,18 +46732,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49086,18 +46760,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49114,18 +46777,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49153,18 +46805,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49181,18 +46822,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49220,18 +46850,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49248,18 +46867,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49287,18 +46895,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49315,18 +46912,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49354,18 +46940,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -49383,18 +46958,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -49422,18 +46986,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49450,18 +47003,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -49747,18 +47289,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -49775,18 +47306,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50072,18 +47592,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50100,18 +47609,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50397,18 +47895,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50425,18 +47912,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -50722,18 +48198,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -50750,18 +48215,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -51047,18 +48501,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly path: { readonly 'identifier.qualified': 'qualified' };
 			readonly returnType: {
@@ -51076,18 +48519,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -52076,18 +49508,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -52106,18 +49527,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -52342,18 +49752,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -52486,18 +49885,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -52630,18 +50018,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -52774,18 +50151,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -52918,18 +50284,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -53062,18 +50417,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly members: {
 				readonly 'declaration.constant': 'constant';
@@ -53447,18 +50791,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.associated': {
@@ -53480,18 +50813,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -53521,18 +50843,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public': {
@@ -53557,18 +50868,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.internal': {
@@ -53593,18 +50893,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.parent': {
@@ -53629,18 +50918,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
@@ -53666,18 +50944,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type.union': {
@@ -53795,18 +51062,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
@@ -53823,18 +51079,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type_parameter.lifetime': {
@@ -53855,18 +51100,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.type_parameter.value': {
@@ -53903,18 +51137,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'declaration.variable': {
@@ -53966,18 +51189,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54080,18 +51292,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54194,18 +51395,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54308,18 +51498,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54422,18 +51601,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54537,18 +51705,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
@@ -54731,27 +51888,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_repetition.pattern': {
@@ -54765,27 +51913,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree': {
@@ -54798,27 +51937,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.brace': {
@@ -54831,27 +51961,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.bracket': {
@@ -54864,27 +51985,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.delimited': {
@@ -54895,27 +52007,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.delimited.brace': {
@@ -54926,27 +52029,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.delimited.bracket': {
@@ -54957,27 +52051,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.delimited.paren': {
@@ -54988,27 +52073,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.paren': {
@@ -55021,27 +52097,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.pattern': {
@@ -55055,27 +52122,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.pattern.brace': {
@@ -55089,27 +52147,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.pattern.bracket': {
@@ -55123,27 +52172,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.macro.token_tree.pattern.paren': {
@@ -55157,27 +52197,18 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 		};
 		readonly 'element.predicate': {
@@ -55190,17 +52221,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly bounds: {
 				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
@@ -55219,18 +52239,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
@@ -55256,18 +52265,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'element.struct.base': {
@@ -55455,11 +52453,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
 				readonly 'literal.number.float': 'float';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
 				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
 				readonly 'literal.string.c': 'c';
@@ -55479,18 +52479,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'reference.raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'primitive.character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'primitive.string';
 			};
 			readonly bounds: {
 				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
@@ -55509,18 +52498,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'element.type_binding': {
@@ -55539,18 +52517,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.assignment': {
@@ -61357,18 +58324,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'expression.collection.list': {
@@ -61828,18 +58784,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
@@ -67906,18 +64851,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.collection.list.repeat': {
@@ -67936,18 +64870,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly length: {
 				readonly 'expression.assignment': 'assignment';
@@ -68050,18 +64973,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.function': {
@@ -68083,18 +64995,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
@@ -68111,18 +65012,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly trait: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
@@ -68151,18 +65041,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.reference': {
@@ -68181,18 +65060,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.expression.reference.raw': {
@@ -68211,18 +65079,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 		readonly 'type.qualified': {
@@ -68240,18 +65097,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -68268,18 +65114,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.expression.unit': 'unit';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.character': 'character';
-				readonly 'type.primitive.floating.float32': 'float32';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.integral.int128': 'int128';
-				readonly 'type.primitive.integral.int16': 'int16';
-				readonly 'type.primitive.integral.int32': 'int32';
-				readonly 'type.primitive.integral.int64': 'int64';
-				readonly 'type.primitive.integral.int8': 'int8';
-				readonly 'type.primitive.integral.size': 'size';
 				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.string': 'string';
 			};
 		};
 	};
