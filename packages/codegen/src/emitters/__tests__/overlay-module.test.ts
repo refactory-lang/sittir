@@ -9,9 +9,9 @@ describe('builder namespace wiring helpers', () => {
 	});
 
 	it('spells a builder module entry, a module builder and a wiring local with their types', () => {
-		expect(keyedRef('buildX')).toEqual({ value: "$at('buildX')", type: "Builders['buildX']", usesBuilders: true });
-		expect(moduleRef('F', 'buildX')).toEqual({ value: 'F.buildX', type: 'typeof F.buildX', usesBuilders: false });
-		expect(localRef('x')).toEqual({ value: 'x', type: "Overlay.Routes<Builders>['x']", usesBuilders: true, local: 'x' });
+		expect(keyedRef('buildX')).toEqual({ value: "$at('buildX')", type: "Builders['buildX']", usesBuilders: true, refs: [] });
+		expect(moduleRef('F', 'buildX')).toEqual({ value: 'F.buildX', type: 'typeof F.buildX', usesBuilders: false, refs: [] });
+		expect(localRef('x')).toEqual({ value: 'x', type: "Overlay.Routes<Builders>['x']", usesBuilders: true, local: 'x', refs: ['x'] });
 	});
 
 	it('records whether a type names the builder module, through members and spreads', () => {
@@ -21,6 +21,12 @@ describe('builder namespace wiring helpers', () => {
 		expect(withMembers(undefined, false, [plain, { key: 'b', ref: keyedRef('buildB') }]).usesBuilders).toBe(true);
 		expect(withMembers(undefined, false, [{ spread: localRef('sub') }]).usesBuilders).toBe(true);
 		expect(withMembers(keyedRef('buildX'), false, [plain]).usesBuilders).toBe(true);
+	});
+
+	it('names the locals a value refers to, through members, spreads and the callable, once each', () => {
+		expect(objectOf([{ key: 'a', ref: localRef('x') }, { key: 'b', ref: moduleRef('F', 'buildB') }, { spread: localRef('y') }, { key: 'c', ref: localRef('x') }]).refs).toEqual(['x', 'y']);
+		expect(withMembers(localRef('host'), true, [{ key: 'a', ref: localRef('x') }, { key: 'b', ref: localRef('host') }]).refs).toEqual(['host', 'x']);
+		expect(withMembers(keyedRef('buildX'), false, [{ key: 'a', ref: moduleRef('F', 'buildA') }]).refs).toEqual([]);
 	});
 
 	it('returns a callable with no members as itself', () => {

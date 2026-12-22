@@ -23,7 +23,7 @@ import {
 	type Ref
 } from './module.ts';
 import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 
 interface BuilderNamespaceConfig {
@@ -45,23 +45,13 @@ export function builderNamespaceFiles(config: InnerSideCtx & { readonly wires: P
 	return { files: writeBuilderNamespaceFiles({ nodeMap, wires, chunks, refined }), entryRows };
 }
 
-function tokens(lines: readonly string[]): Set<string> {
-	const out = new Set<string>();
-	for (const line of lines) for (const [token] of line.matchAll(REFERENCE)) out.add(token);
-	return out;
-}
-
-function reached(
-	byToken: ReadonlyMap<string, WiringChunk>,
-	roots: readonly string[],
-	linesOf: (chunk: WiringChunk) => readonly string[]
-): Set<WiringChunk> {
+function reached(byName: ReadonlyMap<string, WiringChunk>, roots: readonly string[], chunkRefs: (chunk: WiringChunk) => readonly string[]): Set<WiringChunk> {
 	const kept = new Set<WiringChunk>();
 	let frontier = roots;
 	while (frontier.length > 0) {
-		const found = [...tokens(frontier)].map((token) => byToken.get(token)).filter((chunk) => chunk !== undefined && !kept.has(chunk)) as WiringChunk[];
+		const found = [...new Set(frontier)].map((name) => byName.get(name)).filter((chunk) => chunk !== undefined && !kept.has(chunk)) as WiringChunk[];
 		for (const chunk of found) kept.add(chunk);
-		frontier = found.flatMap(linesOf);
+		frontier = found.flatMap(chunkRefs);
 	}
 	return kept;
 }
@@ -75,7 +65,8 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 			name: key,
 			decls: [declOf(key, withMembers(keyedRefOf(node), false, members))],
 			combinators: [],
-			seated: { loose: [], strict: [] }
+			seated: { loose: [], strict: [] },
+			seatedRefs: { loose: [], strict: [] }
 		}));
 	const chunks = [...refinedOnly, ...config.chunks];
 	const locals = new Set(chunks.map((chunk) => chunk.name));
@@ -86,9 +77,9 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		return locals.has(member.factory) ? localRef(member.factory) : keyedRefOf(member.node);
 	};
 	const { ref: namespace, groups } = builderNamespaceOf(nodeMap, refOf);
-	const wired = reached(new Map(chunks.map((chunk) => [chunk.name, chunk])), [namespace.value], (chunk) => chunk.decls.map((decl) => decl.value));
-	const seatedRoots = [...wired].flatMap((chunk) => BUILDER_SURFACES.flatMap((surface) => chunk.seated[surface]));
-	const seats = reached(new Map(chunks.map((chunk) => [`${chunk.name}$seated`, chunk])), seatedRoots, (chunk) => chunk.seated.strict);
+	const wired = reached(new Map(chunks.map((chunk) => [chunk.name, chunk])), namespace.refs, (chunk) => chunk.decls.flatMap((decl) => decl.refs));
+	const seatedRoots = [...wired].flatMap((chunk) => BUILDER_SURFACES.flatMap((surface) => chunk.seatedRefs[surface]));
+	const seats = reached(new Map(chunks.map((chunk) => [`${chunk.name}$seated`, chunk])), seatedRoots, (chunk) => chunk.seatedRefs.strict);
 	const inModules = chunks.filter((chunk) => wired.has(chunk) || seats.has(chunk));
 	const decls: Decl[] = chunks.filter((chunk) => wired.has(chunk)).flatMap((chunk) => chunk.decls);
 	const generic = `<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}>`;

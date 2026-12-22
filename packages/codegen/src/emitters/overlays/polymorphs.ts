@@ -21,7 +21,7 @@ import {
 	type FlattenedSeat,
 	type SubFactory
 } from '../../compiler/model/sub-factories.ts';
-import { localRef, memberAt, moduleRef, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
+import { localRef, memberAt, moduleRef, refsOf, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import type { RefinedEntry } from './refines.ts';
 import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
@@ -144,6 +144,7 @@ interface OverlayChunk {
 	readonly decls: readonly Decl[];
 	readonly entry: Decl;
 	readonly seated: Readonly<Record<BuilderSurface, readonly string[]>>;
+	readonly seatedRefs: Readonly<Record<BuilderSurface, readonly string[]>>;
 	readonly uses: ReadonlySet<string>;
 }
 
@@ -173,12 +174,14 @@ export interface Decl {
 	readonly name: string;
 	readonly type: string;
 	readonly value: string;
+	readonly refs: readonly string[];
 }
 
 interface ChunkOut {
 	readonly combinators: string[];
 	readonly decls: Decl[];
 	readonly seated: Record<BuilderSurface, string[]>;
+	readonly seatedRefs: Record<BuilderSurface, string[]>;
 }
 
 interface ArmEntry {
@@ -187,13 +190,13 @@ interface ArmEntry {
 	readonly children: Map<string, ArmEntry>;
 }
 
-function declare(out: ChunkOut, name: string, type: string, value: string): Ref {
-	out.decls.push({ name, type, value });
+function declare(out: ChunkOut, name: string, type: string, value: string, refs: readonly string[]): Ref {
+	out.decls.push({ name, type, value, refs });
 	return localRef(name);
 }
 
 function armRef(emission: SubEmission, out: ChunkOut): Ref {
-	return declare(out, emission.name, emission.type, emission.apply);
+	return declare(out, emission.name, emission.type, emission.apply, emission.refs);
 }
 
 function renderArm(key: string, entry: ArmEntry): Member {
@@ -247,7 +250,7 @@ function composeAcrossSlots(
 			if (host.children.has(inner.name)) continue;
 			if (!named) {
 				if (applied.set !== undefined) uses.add(applied.set);
-				declare(out, appliedName, applied.type, applied.apply);
+				declare(out, appliedName, applied.type, applied.apply, applied.refs);
 				named = true;
 			}
 			out.combinators.push(...chained.method);
@@ -291,6 +294,8 @@ function composeSeats(
 	const seated = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, strictExpr));
 	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, coerceExpr));
+	out.seatedRefs.strict.push(...refsOf(p.strict.refs, ...seats.map((seat) => seat.seatedChildRefs)));
+	out.seatedRefs.loose.push(...refsOf(p.coerce.refs, ...seats.map((seat) => seat.seatedChildRefs)));
 	const ref = keyedRef(name);
 	return { refs: { strict: ref, coerce: ref }, callable: ref };
 }
@@ -337,6 +342,8 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 	const branched = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, `K.${m}(${p.strict.value})`));
 	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, `K.${m}(${p.coerce.value})`));
+	out.seatedRefs.strict.push(...p.strict.refs);
+	out.seatedRefs.loose.push(...p.coerce.refs);
 	const ref = keyedRef(name);
 	return { refs: { strict: ref, coerce: ref }, callable: ref };
 }
@@ -772,6 +779,7 @@ interface SeatEmission {
 	readonly typeFor?: (parentParamType: string, childArgsType: string, childConfigType: string, surface: 'strict' | 'loose') => string;
 	readonly groupTypeName: string;
 	readonly child: FlavorRefs<string>;
+	readonly seatedChildRefs: readonly string[];
 	readonly spread: boolean;
 }
 
@@ -847,6 +855,7 @@ function seatEmission(
 		...(s.typeFor === undefined ? {} : { typeFor: s.typeFor }),
 		groupTypeName: seat.group.typeName,
 		child,
+		seatedChildRefs: childKey !== undefined && seatBearing(wires, seat.group.kind, parent.kind) ? [seatedKeyOf(wires.byKind.get(seat.group.kind)!.parentKey)] : [],
 		spread: s.spread === true
 	};
 }
@@ -857,6 +866,7 @@ interface SubEmission {
 	readonly method: readonly string[];
 	readonly apply: string;
 	readonly type: string;
+	readonly refs: readonly string[];
 	readonly coercible: boolean;
 }
 
@@ -881,7 +891,7 @@ function emitSub(
 		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
 		const parent = p.coerce ?? p.strict;
 		const type = functionTypeOf(s.paramFor(parent.type, undefined), `ReturnType<${parent.type}>`);
-		return { name: m, method: s.method, apply: `K.${m}(${parent.value}, ${val})`, type, coercible: p.coerce !== undefined };
+		return { name: m, method: s.method, apply: `K.${m}(${parent.value}, ${val})`, type, refs: parent.refs, coercible: p.coerce !== undefined };
 	}
 
 	const c = childRefs(sub, wires, (kind) => seatBearing(wires, kind, parent.kind), paths);
@@ -896,7 +906,7 @@ function emitSub(
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
 	const type = functionTypeOf(s.paramFor(parentRef.type, childRef.type), `ReturnType<${parentRef.type}>`);
-	return { name: m, set: c.set, method: s.method, apply: `K.${m}(${parentRef.value}, ${childRef.value})`, type, coercible };
+	return { name: m, set: c.set, method: s.method, apply: `K.${m}(${parentRef.value}, ${childRef.value})`, type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
 }
 
 export interface WiringChunk {
@@ -904,6 +914,7 @@ export interface WiringChunk {
 	readonly decls: readonly Decl[];
 	readonly combinators: readonly string[];
 	readonly seated: Readonly<Record<BuilderSurface, readonly string[]>>;
+	readonly seatedRefs: Readonly<Record<BuilderSurface, readonly string[]>>;
 }
 
 export interface PolymorphsOverlay {
@@ -914,20 +925,19 @@ export interface PolymorphsOverlay {
 export const REFERENCE = /(?<![\w$])(?<!(?<!\.)\.)[A-Za-z_$][\w$]*/g;
 
 export function declOf(name: string, ref: Ref): Decl {
-	return { name, type: ref.type, value: ref.value };
+	return { name, type: ref.type, value: ref.value, refs: ref.refs };
 }
 
 const PATH_MARK = '\u0000';
 
 function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl[] {
-	const names = new Set(decls.map((decl) => decl.name));
+	const byName = new Map(decls.map((decl) => [decl.name, decl]));
 	const kept = new Set<string>();
-	let frontier: readonly string[] = roots;
+	let frontier = roots;
 	while (frontier.length > 0) {
-		const found = new Set<string>();
-		for (const line of frontier) for (const [token] of line.matchAll(REFERENCE)) if (names.has(token) && !kept.has(token)) found.add(token);
+		const found = [...new Set(frontier)].filter((name) => byName.has(name) && !kept.has(name));
 		for (const name of found) kept.add(name);
-		frontier = decls.filter((decl) => found.has(decl.name)).map((decl) => decl.value);
+		frontier = found.flatMap((name) => byName.get(name)!.refs);
 	}
 	return decls.filter((decl) => kept.has(decl.name));
 }
@@ -977,7 +987,7 @@ export function emitPolymorphsOverlay(
 		refAt: (name, path) => {
 			const key = String(pending.size);
 			pending.set(key, [name, ...path]);
-			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesBuilders: true };
+			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesBuilders: true, refs: [name] };
 		}
 	};
 	const chainedByKind = new Map<string, Map<string, string[]>>();
@@ -987,7 +997,7 @@ export function emitPolymorphsOverlay(
 	for (const kind of wires.order) {
 		const wireSet = wires.byKind.get(kind)!;
 		const uses = new Set<string>();
-		const out: ChunkOut = { combinators: [], decls: [], seated: { loose: [], strict: [] } };
+		const out: ChunkOut = { combinators: [], decls: [], seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] } };
 		const seats = seatsOf(wireSet, wires);
 		if (wireSet.branched === true && seats.length > 0) {
 			throw new Error(`[polymorphs] kind '${wireSet.node.kind}': an optional branch beside a seat is not typed`);
@@ -1057,7 +1067,7 @@ export function emitPolymorphsOverlay(
 		const entryRef = withMembers(callable, false, members);
 		locals.set(key, entryRef);
 		const entry = declOf(key, entryRef);
-		chunks.push({ kind, name: key, combinators: out.combinators, decls: out.decls, entry, seated: out.seated, uses });
+		chunks.push({ kind, name: key, combinators: out.combinators, decls: out.decls, entry, seated: out.seated, seatedRefs: out.seatedRefs, uses });
 	}
 
 	function variantRouteOf(child: AssembledNode, path: string): VariantRoute {
@@ -1094,7 +1104,7 @@ export function emitPolymorphsOverlay(
 			if (route.leaf === true) {
 				if (route.unbuildable === true) continue;
 				const id = kindDiscriminantExpr(child.kind, nodeMap, wires.kindEntries);
-				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesBuilders: false } });
+				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesBuilders: false, refs: [] } });
 				continue;
 			}
 			const target = nestedParentKey === undefined ? variantRouteOf(child, isBlankVariantName(route.name) ? parent.key : `${parent.key}.${name}`) : defaultRoutes.get(nestedParentKey);
@@ -1123,7 +1133,7 @@ export function emitPolymorphsOverlay(
 		const entryRef = withMembers(fallback?.callable, false, members);
 		locals.set(parent.key, entryRef);
 		const entry = declOf(parent.key, entryRef);
-		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, uses });
+		chunks.push({ kind: parent.node.kind, name: parent.key, combinators: [], decls: [], entry, seated: { loose: [], strict: [] }, seatedRefs: { loose: [], strict: [] }, uses });
 	}
 
 	const resolved = new Map(
@@ -1141,9 +1151,10 @@ export function emitPolymorphsOverlay(
 	return {
 		chunks: ordered.map((chunk) => ({
 			name: chunk.name,
-			decls: [...referencedDecls(chunk.decls, [chunk.entry.value]), chunk.entry].map(resolve),
+			decls: [...referencedDecls(chunk.decls, chunk.entry.refs), chunk.entry].map(resolve),
 			combinators: chunk.combinators,
-			seated: chunk.seated
+			seated: chunk.seated,
+			seatedRefs: chunk.seatedRefs
 		})),
 		entryRows: entryRowsByIrPath(rowKindByPath, sharedSetByPath, irKeyByRoot)
 	};

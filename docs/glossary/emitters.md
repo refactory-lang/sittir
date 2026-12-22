@@ -13947,6 +13947,10 @@ The type expression of the reference.
 
 Whether the type expression names the `Builders` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
 
+### `packages/codegen/src/emitters/overlays/module.ts::Ref::refs`
+
+The names of the wiring locals the value refers to, set where the value is decided and carried up through members, spreads and the callable, each once. A module reference and a builder-module entry name none. Reachability over the generated wiring follows these names, so no emitted text is scanned for identifiers.
+
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::local`
 
 The local binding name, when the reference is a local.
@@ -14019,6 +14023,10 @@ A reference to a local binding by name.
 
 The reference reached by following steps through a locals map, or undefined when a step is missing.
 
+### `packages/codegen/src/emitters/overlays/module.ts::refsOf`
+
+The names of several lists of references together, each once, in the order first met.
+
 ### `packages/codegen/src/emitters/overlays/module.ts::objectOf`
 
 An object literal reference with the given members.
@@ -14037,7 +14045,7 @@ A reference to a node's builder in the builder module.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl`
 
-A generated declaration: its name, type and value reference.
+A generated declaration: its name, type and value, and the names its value refers to.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl::name`
 
@@ -14050,6 +14058,10 @@ The declared type expression.
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl::value`
 
 The declaration's value reference.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl::refs`
+
+The names of the wiring locals the declaration's value refers to.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::ERASED_HELPERS`
 
@@ -14075,13 +14087,13 @@ The combinator names the chunk uses.
 
 The seated kinds the chunk covers.
 
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::WiringChunk::seatedRefs`
+
+The names each seated declaration refers to, by builder surface: the seated locals of the kinds it seats and the wiring locals of its parent.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::PolymorphsOverlay::chunks`
 
 The wiring chunks the overlay emits.
-
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::REFERENCE`
-
-The regular expression that finds identifier references in generated code.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::declOf`
 
