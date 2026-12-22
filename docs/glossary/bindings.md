@@ -2324,6 +2324,10 @@ The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`)
 
 The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
 
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::folds`
+
+The type name of each fold, by kind id. A fold's builder is overloaded, so a build function declares the fold's named built type rather than the builder's return type.
+
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::ownTextClaims`
 
 The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
@@ -2370,4 +2374,4 @@ The slots of a child's bag that its parent reads as accessors of its own, outsid
 
 ### `packages/codegen/src/bindings/read.ts::emitModule`
 
-Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. The file the request names is part of its input, not of its key: a run that writes to another folder recomputes the entry and does not add one.
+Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.

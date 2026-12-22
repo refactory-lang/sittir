@@ -8226,7 +8226,8 @@ function wrapListPattern$with(node: Held, setter: string, args: readonly unknown
 					kind: TSKindId.ParenthesizedVariableDesignation as const,
 					optional: true,
 					make: RAW.buildParenthesizedVariableDesignation,
-					forms: [TSKindId.Discard, TSKindId.Identifier]
+					forms: [TSKindId.Discard, TSKindId.Identifier],
+					units: [TSKindId.Discard]
 				},
 				handle,
 				args,

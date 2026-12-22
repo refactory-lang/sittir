@@ -22,7 +22,9 @@ import { foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionType
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { kindIdRef, kindDiscriminantExpr, findKindEntryForLiteral } from './kind-discriminant.ts';
+import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+import { literalType, objectType, printTypeExpression, qualifiedIdentifier, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { kindIdRef, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
 	type AssembledNode,
@@ -981,9 +983,11 @@ export interface BuiltTypeSurface {
 	readonly maxArgs: number | undefined;
 }
 
-export function withHoles(f: { values: readonly NodeOrTerminal[] }, elemType: string): string {
-	return hasOptionalElements(f) ? `${elemType} | null` : elemType;
+export function holedType(f: { values: readonly NodeOrTerminal[] }, element: TypeExpression): TypeExpression {
+	return hasOptionalElements(f) ? unionType([element, literalType(null)]) : element;
 }
+
+export const withHoles = (f: { values: readonly NodeOrTerminal[] }, elemType: string): string => printTypeExpression(holedType(f, verbatimType(elemType)));
 
 export function restSetterType(
 	f: AssembledNonterminal,
@@ -1269,12 +1273,19 @@ export function fieldElementType(
 	return [...new Set(parts)].join(' | ');
 }
 
-function delimiterUnionFor(list: {
+function delimiterType(list: {
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
-}): string {
-	return delimiterMembersFor(list).join(' | ');
+}): TypeExpression {
+	return unionType(
+		delimiterMembersFor(list).map((member) => {
+			const dot = member.lastIndexOf('.');
+			return qualifiedIdentifier(member.slice(0, dot), member.slice(dot + 1));
+		})
+	);
 }
+
+const delimiterUnionFor = (list: Parameters<typeof delimiterType>[0]): string => printTypeExpression(delimiterType(list));
 
 interface FactoryParam {
 	readonly label: string;
@@ -2119,7 +2130,7 @@ function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrow
 	return holdings;
 }
 
-function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [accessor: string, read: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly NarrowingRead[] {
+function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [accessor: string, read: unknown])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly NarrowingRead[] {
 	const fold = member.foldedInto;
 	if (fold === undefined) return [];
 	const memberStorage = storageNodeOf(member);
@@ -2952,8 +2963,8 @@ export function listOptionKeys(surface: {
 
 const LIST_OPTION_STORAGE_TYPE: Readonly<Record<string, string>> = { separator: 'number', delimiter: 'Delimiter' };
 
-export function listOptionStorageMembers(surface: Parameters<typeof listOptionKeys>[0]): readonly string[] {
-	return listOptionKeys(surface).map((key) => `  readonly _${key}?: ${LIST_OPTION_STORAGE_TYPE[key]};`);
+export function listOptionStorageSignatures(surface: Parameters<typeof listOptionKeys>[0]): readonly PropertySignature[] {
+	return listOptionKeys(surface).map((key) => ({ name: `_${key}`, readonly: true, optional: true, type: typeIdentifier(LIST_OPTION_STORAGE_TYPE[key]!) }));
 }
 
 export function listOptionDefaults(
@@ -2986,22 +2997,21 @@ function listOptionParts(
 		? node.separatorCandidateKindNames.filter((k) => hasCatalogEntry(kindEntries, k))
 		: [];
 	const hasDelimiterOption = node.leadingDelimiter === 'optional' || node.trailingDelimiter === 'optional';
-	const separatorKindUnion =
-		candidateKindNames.length > 0
-			? candidateKindNames.map((k) => kindDiscriminantExpr(k, nodeMap, kindEntries)).join(' | ')
-			: 'never';
-	const optionsTypeParts: string[] = [];
+	const separatorKind = unionType(candidateKindNames.map((k) => kindDiscriminantTypeExpression(k, nodeMap, kindEntries)));
 	const required = separatorRequired(node);
-	if (hasSeparatorKindOption) optionsTypeParts.push(`separator${required ? '' : '?'}: ${separatorKindUnion}`);
-	if (hasDelimiterOption) optionsTypeParts.push(`delimiter?: ${delimiterUnionFor(node)}`);
-	const optionsType = optionsTypeParts.length > 0 ? `{ ${optionsTypeParts.join('; ')} }` : undefined;
+	const optionMembers: PropertySignature[] = [
+		...(hasSeparatorKindOption ? [{ name: 'separator', optional: !required, type: separatorKind }] : []),
+		...(hasDelimiterOption ? [{ name: 'delimiter', optional: true, type: delimiterType(node) }] : [])
+	];
+	const optionsShape = optionMembers.length > 0 ? objectType(optionMembers) : undefined;
 	return {
-		separatorKindUnion,
+		separatorKindUnion: printTypeExpression(separatorKind),
 		candidateKindNames,
 		hasSeparatorKindOption,
 		separatorRequired: required,
 		hasDelimiterOption,
-		optionsType
+		optionsShape,
+		optionsType: optionsShape === undefined ? undefined : printTypeExpression(optionsShape)
 	};
 }
 
@@ -3108,7 +3118,7 @@ export interface ElementConfigFact {
 	readonly group: string;
 	readonly factory: string;
 	readonly keys: readonly string[];
-	readonly config: string;
+	readonly config: TypeExpression;
 }
 
 export function elementConfigsOf(node: AssembledNode, nodeMap: NodeMap): readonly ElementConfigFact[] {
@@ -3117,7 +3127,7 @@ export function elementConfigsOf(node: AssembledNode, nodeMap: NodeMap): readonl
 		group: seat.group.typeName,
 		factory: seat.group.rawFactoryName!,
 		keys: configKeysOf(seat.group),
-		config: `T.${seat.group.typeName}.Config`
+		config: qualifiedIdentifier(`T.${seat.group.typeName}`, 'Config')
 	}));
 }
 
@@ -3188,7 +3198,7 @@ function elementSeatSpecs(node: AssembledNode, nodeMap: NodeMap, kindEntries: re
 
 export interface ListViewFacts {
 	readonly element: string;
-	readonly options: string;
+	readonly options: TypeExpression;
 	readonly factory: string;
 	readonly accessors: readonly string[];
 }
@@ -3218,7 +3228,7 @@ export function listViewHint(
 	}
 	return {
 		element: surface.elemType,
-		options: surface.optionsType ?? '{}',
+		options: surface.optionsShape ?? objectType([]),
 		factory: target.list.rawFactoryName!,
 		accessors
 	};
@@ -3330,6 +3340,17 @@ export function listSlotHints(node: AssembledNode, nodeMap: NodeMap): readonly {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, empty }) => ({ slot: slot.propertyName, kind, empty }));
 }
 
+function formsSpecOf(forms: readonly AssembledNode[] | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	if (forms === undefined || forms.length === 0) return '';
+	const held = membershipKindsOf(forms.map((form) => form.kind), nodeMap);
+	const exprs = (kinds: readonly string[]): string => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)).join(', ');
+	const units = held.filter((kind) => {
+		const member = nodeMap.nodes.get(kind);
+		return member !== undefined && storageNodeOf(member).storage === 'kindId';
+	});
+	return `, forms: [${exprs(held)}]${units.length === 0 ? '' : `, units: [${exprs(units)}]`}`;
+}
+
 function listSlotSpecs(
 	node: AssembledNode,
 	nodeMap: NodeMap,
@@ -3338,7 +3359,7 @@ function listSlotSpecs(
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, wrappers, forms }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${forms === undefined || forms.length === 0 ? '' : `, forms: [${forms.map((form) => kindDiscriminantExpr(form.kind, nodeMap, kindEntries)).join(', ')}]`}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf(forms, nodeMap, kindEntries)}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }
@@ -3447,6 +3468,7 @@ export function separatedListSurface(
 	readonly hasSeparatorKindOption: boolean;
 	readonly separatorRequired: boolean;
 	readonly hasDelimiterOption: boolean;
+	readonly optionsShape: TypeExpression | undefined;
 	readonly optionsType: string | undefined;
 	readonly wrapper?: {
 		readonly kindId: string;

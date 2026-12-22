@@ -93,7 +93,7 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 }
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { predefinedType, printTypeExpression, unionType } from './type-expression.ts';
+import { arrayType, genericType, literalType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -380,11 +380,13 @@ export function parenthesizeUnion(elemType: string): string {
 	return hasTopLevelUnion(elemType) ? `(${elemType})` : elemType;
 }
 
-export function arrayTypeOf(minimum: 0 | 1 | 2, element: string, form: 'readonly' | 'mutable'): string {
-	if (minimum === 2) return `TwoOrMoreArray<${element}>`;
-	if (minimum === 1) return `NonEmptyArray<${element}>`;
-	return form === 'readonly' ? `readonly (${element})[]` : `${parenthesizeUnion(element)}[]`;
+export function arrayTypeExpression(minimum: 0 | 1 | 2, element: TypeExpression, form: 'readonly' | 'mutable'): TypeExpression {
+	if (minimum === 2) return genericType('TwoOrMoreArray', element);
+	if (minimum === 1) return genericType('NonEmptyArray', element);
+	return form === 'readonly' ? readonlyType(arrayType(element)) : arrayType(element);
 }
+
+export const arrayTypeOf = (minimum: 0 | 1 | 2, element: string, form: 'readonly' | 'mutable'): string => printTypeExpression(arrayTypeExpression(minimum, verbatimType(element), form));
 
 export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: AssembledNonterminal; readonly last: AssembledNonterminal } | undefined {
 	const last = slot.values.filter((v) => v.final === true);
@@ -401,12 +403,15 @@ export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: Asse
 	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
-export function slotListTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string {
+export function slotListType(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression, form: 'readonly' | 'mutable', armRequired: boolean = false): TypeExpression {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeOf(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
-	const rest = parenthesizeUnion(element(seat.rest));
-	return `${form === 'readonly' ? 'readonly ' : ''}[...${rest}[], ${element(seat.last)}]`;
+	if (seat === undefined) return arrayTypeExpression(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
+	const seated = tupleType([restType(arrayType(element(seat.rest))), element(seat.last)]);
+	return form === 'readonly' ? readonlyType(seated) : seated;
 }
+
+export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
+	printTypeExpression(slotListType(slot, (s) => verbatimType(element(s)), form, armRequired));
 
 export function listRestParamType(
 	minimum: 0 | 1 | 2,
@@ -637,10 +642,14 @@ export function spelledReadExpr(slot: AssembledNonterminal, expr: string): strin
 	return spelled === undefined ? expr : `spelledMember(${expr}, ${asciiJson(spelled.spellings)})`;
 }
 
+export function spelledReadTypeExpression(slot: AssembledNonterminal): TypeExpression | undefined {
+	const spelled = spelledReadOf(slot);
+	return spelled === undefined ? undefined : unionType(spelled.members.map((member) => literalType(member)));
+}
+
 export function spelledReadType(slot: AssembledNonterminal): string | undefined {
-	return spelledReadOf(slot)
-		?.members.map((member) => asciiJson(member))
-		.join(' | ');
+	const type = spelledReadTypeExpression(slot);
+	return type === undefined ? undefined : printTypeExpression(type);
 }
 
 export interface LeadingOptions {
@@ -854,19 +863,30 @@ export function supertypeCopyNarrowing(kind: string, nodeMap: NodeMap): Supertyp
 	return known.get(kind);
 }
 
+export type FoldMemberType = (member: AssembledNode) => TypeExpression;
+
 export type FoldMemberText = (member: AssembledNode) => string;
 
-export function narrowedTypeText(kind: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string | undefined {
+export const typeNamed = (prefix: string, name: string): TypeExpression => (prefix === '' ? typeIdentifier(name) : qualifiedIdentifier(prefix.slice(0, -1), name));
+
+export function narrowedType(kind: string, nodeMap: NodeMap, prefix: string, foldMemberType?: FoldMemberType): TypeExpression | undefined {
 	const narrowing = supertypeCopyNarrowing(kind, nodeMap);
 	if (narrowing === undefined) return undefined;
-	const named = (member: string): string => {
+	const named = (member: string): TypeExpression => {
 		const node = nodeMap.nodes.get(member)!;
-		if (!isFoldedCopy(node)) return `${prefix}${node.typeName}`;
-		return foldMemberText === undefined ? `${prefix}${node.foldedInto!.typeName}` : foldMemberText(node);
+		if (!isFoldedCopy(node)) return typeNamed(prefix, node.typeName);
+		return foldMemberType === undefined ? typeNamed(prefix, node.foldedInto!.typeName) : foldMemberType(node);
 	};
-	const kept = narrowing.excluding.length === 0 ? named(narrowing.source) : `Exclude<${named(narrowing.source)}, ${narrowing.excluding.map(named).join(' | ')}>`;
+	const kept = narrowing.excluding.length === 0 ? named(narrowing.source) : genericType('Exclude', named(narrowing.source), unionType(narrowing.excluding.map(named)));
 	const members = [kept, ...narrowing.including.map(named)];
-	return members.length === 1 ? kept : `(${members.join(' | ')})`;
+	return members.length === 1 ? kept : parenthesizedType(unionType(members));
+}
+
+const foldMemberTypeOf = (foldMemberText: FoldMemberText | undefined): FoldMemberType | undefined => (foldMemberText === undefined ? undefined : (member) => verbatimType(foldMemberText(member)));
+
+export function narrowedTypeText(kind: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string | undefined {
+	const narrowed = narrowedType(kind, nodeMap, prefix, foldMemberTypeOf(foldMemberText));
+	return narrowed === undefined ? undefined : printTypeExpression(narrowed);
 }
 
 export function subtypesThroughCopies(subtypeNames: readonly string[], nodeMap: NodeMap): string[] {
@@ -881,9 +901,12 @@ export function subtypesThroughCopies(subtypeNames: readonly string[], nodeMap: 
 	];
 }
 
-export function nodeTypeText(kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string {
-	return narrowedTypeText(kind, nodeMap, prefix, foldMemberText) ?? (isValidIdent(typeName) ? `${prefix}${typeName}` : asciiJson(kind));
+export function nodeType(kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberType?: FoldMemberType): TypeExpression {
+	return narrowedType(kind, nodeMap, prefix, foldMemberType) ?? (isValidIdent(typeName) ? typeNamed(prefix, typeName) : literalType(kind));
 }
+
+export const nodeTypeText = (kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string =>
+	printTypeExpression(nodeType(kind, typeName, nodeMap, prefix, foldMemberTypeOf(foldMemberText)));
 
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');

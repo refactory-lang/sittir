@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
+import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType } from '../../type-expression.ts';
 import { TypesLines } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -96,5 +97,78 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		for (const value of [-1, 1.5, 1e21, Number.NaN]) expect(() => literalType(value)).toThrow(/non-negative integer/);
 		expect(() => literalType(0)).not.toThrow();
 	});
-});
 
+	it('writes an interface whose members carry typed, verbatim and quoted-name signatures', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'interface',
+					name: 'Node',
+					members: [
+						{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'Foo') },
+						{ name: propertyName('a-b'), readonly: true, optional: true, type: verbatimType('readonly A[] | ((x: B) => C)') },
+						{ name: 'clears', readonly: true, type: objectType([{ name: 'a', readonly: true, type: literalType('b') }, { name: 'c', readonly: true, type: literalType('d') }]) },
+						{ name: 'hints', readonly: true, optional: true, type: objectType([{ name: propertyName('c'), readonly: true, type: verbatimType('() => number') }, { name: propertyName('c'), readonly: true, type: verbatimType('() => number') }]) }
+					]
+				}
+			]
+		};
+		expect(await written('src/types.ts', input)).toBe(
+			"export interface Node {\n\treadonly $type: TSKindId.Foo;\n\treadonly 'a-b'?: readonly A[] | ((x: B) => C);\n\treadonly clears: {\n\t\treadonly a: 'b';\n\t\treadonly c: 'd';\n\t};\n\treadonly hints?: {\n\t\treadonly c: () => number;\n\t\treadonly c: () => number;\n\t};\n}\n"
+		);
+	});
+
+	it('prints the verbatim type text as written', () => {
+		expect(printTypeExpression(verbatimType('A | B'))).toBe('A | B');
+	});
+
+	const listShapes = (): [string, TypeExpression, string, string?][] => {
+		const union = unionType([typeIdentifier('A'), typeIdentifier('B')]);
+		return [
+			['Plain', readonlyType(arrayType(typeIdentifier('A'))), 'readonly (A)[]', 'readonly A[]'],
+			['Union', arrayType(union), '(A | B)[]'],
+			['Verbatim', readonlyType(arrayType(verbatimType('A | null'))), 'readonly (A | null)[]'],
+			['Both', arrayType(intersectionType(typeIdentifier('A'), typeIdentifier('B'))), '(A & B)[]'],
+			['Holes', arrayType(unionType([typeIdentifier('A'), literalType(null)])), '(A | null)[]'],
+			['Reader', functionType(unionType([typeIdentifier('A'), predefinedType('undefined')])), '() => A | undefined'],
+			['Readers', unionType([functionType(typeIdentifier('A')), typeIdentifier('B')]), '(() => A) | B'],
+			['ReaderList', arrayType(functionType(typeIdentifier('A'))), '(() => A)[]'],
+			['Grouped', arrayType(parenthesizedType(union)), '(A | B)[]'],
+			['Looked', lookupType(qualifiedIdentifier('T', 'Node'), literalType('name')), 'T.Node["name"]', "T.Node['name']"],
+			['Nested', qualifiedIdentifier('T.Node', 'BuildArgs'), 'T.Node.BuildArgs'],
+			['NestedLists', arrayType(readonlyType(arrayType(typeIdentifier('A')))), '(readonly (A)[])[]', '(readonly A[])[]'],
+			['UnionLookup', lookupType(union, literalType('k')), '(A | B)["k"]', "(A | B)['k']"],
+			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
+		];
+	};
+
+	it('prints array, tuple, rest and readonly types, with parentheses around a union element', () => {
+		for (const [, type, text] of listShapes()) expect(printTypeExpression(type)).toBe(text);
+		expect(printTypeExpression(objectType([{ name: 'separator', optional: true, type: typeIdentifier('A') }, { name: 'delimiter', optional: true, type: qualifiedIdentifier('Delimiter', 'None') }]))).toBe('{ separator?: A; delimiter?: Delimiter.None }');
+		expect(verbatimTypeTexts(tupleType([restType(arrayType(verbatimType('A'))), readonlyType(arrayType(verbatimType('B')))]))).toEqual(['A', 'B']);
+	});
+
+	it('writes array, tuple, rest and readonly types through the pinned builders', async () => {
+		const shapes = listShapes();
+		const text = await written('src/types.ts', { items: shapes.map(([name, type]) => ({ kind: 'typeAlias', name, exported: true, type })) });
+		for (const [name, , printed, formatted] of shapes) expect(text).toContain(`export type ${name} = ${formatted ?? printed};`);
+	});
+
+	it('groups a verbatim operand by the kind the reader parsed it as', async () => {
+		const shapes: [string, TypeExpression, string][] = [
+			['FunctionInUnion', unionType([verbatimType('() => A'), typeIdentifier('B')]), '(() => A) | B'],
+			['IntersectionElement', arrayType(verbatimType('A & B')), '(A & B)[]'],
+			['ReadonlyElement', arrayType(verbatimType('readonly A[]')), '(readonly A[])[]'],
+			['UnionInIntersection', intersectionType(verbatimType('A | B'), typeIdentifier('C')), '(A | B) & C'],
+			['UnionElement', arrayType(verbatimType('A | B')), '(A | B)[]'],
+			['PlainElement', arrayType(verbatimType('A')), 'A[]'],
+			['UnionLookup', lookupType(verbatimType('A | B'), literalType('k')), "(A | B)['k']"]
+		];
+		const text = await written('src/types.ts', { items: shapes.map(([name, type]) => ({ kind: 'typeAlias', name, exported: true, type })) });
+		for (const [name, , expected] of shapes) expect(text).toContain(`export type ${name} = ${expected};`);
+	});
+
+	it('refuses a readonly type over anything but an array or a tuple', () => {
+		expect(() => readonlyType(typeIdentifier('A'))).toThrow(/array or a tuple/);
+	});
+});

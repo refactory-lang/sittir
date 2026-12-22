@@ -734,6 +734,16 @@ Throws when a `field()` patch lands on a repeat whose elements are an element su
  */
 ```
 
+The lift is located through `groupLiftOf`. Inside a copy, the result's `copy` is set and its body is the copy's.
+
+A lowering that takes such an arm over leaves the lift itself alone, because the source shares it:
+
+- `hoistWithinArms` does not blank it;
+- `buildHoistedVariants` and `renameEnrichLift` do not rename it;
+- `buildHoistedVariants` gives an arm that no `variant()` names its hoisted body through `editGroupLift`, which writes the copy's own lift.
+
+Each lowering still registers the rule it mints from the copy's body.
+
 ### `packages/codegen/src/dsl/transform/transform.ts::renameEnrichLift`
 
 ```text
@@ -760,6 +770,8 @@ on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertyp
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
 the lift once the lift is pruned. An authored body of that name is left as authored.
+
+Inside a copy (`GroupLift.copy`) the name is not recorded on the lift. The source shares the lift, so recording the name would make the source's reference follow it. The rule is still registered under `ruleName` from the copy's body, and the copy references it.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::variantBranchIsUnmaterializable`
@@ -1147,6 +1159,8 @@ A skip that reaches an entry's application (`transform.ts::appliedAtSite`) is th
 
 ### `packages/codegen/src/dsl/transform/transform.ts::unifyChoiceArmFieldNames`
 
+Each arm it relabels is recorded on the active patch sites (`wire.ts::wireRecordRenamedField`), so the site lists every name it replaced.
+
 ```text
 /**
  * When an override wraps a REAL (non-optional-shaped) CHOICE in a field —
@@ -1435,6 +1449,8 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::relabelUniformFieldSet`
 
+Where it relabels, it records the one name it replaced on the active patch sites (`wire.ts::wireRecordRenamedField`).
+
 ```text
 /**
  * When the subtree under an override's `field(name)` position carries
@@ -1455,7 +1471,7 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 ```text
 // Enrich group-lift symbols are transparent here the same way they are
 // to path addressing: the slot's fields live in the hoisted rule's body,
-// reached through the registered rule map and written back in place.
+// read through readGroupLift and rewritten through editGroupLift.
 ```
 
 #### body
@@ -1474,9 +1490,11 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 
 Only a HIDDEN group lift (`isHiddenKind`) is looked through. A visible lift is a node of its own — fielding it names that node, so the field wraps the reference like any other symbol; relabeling inside it would push the parent's field name onto the list's elements (rust `struct_pattern`'s `fields` became `structPatternElements` when lifts turned visible).
 
+Because the rewrite goes through `editGroupLift`, a relabel inside a copy writes the copy's own lift and puts the copy's reference in place of the source's. The source's lift keeps its fields, and no patch site claims it.
+
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveFieldPlaceholder`
 
-A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
+A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Where it relabels a field the site already holds, it records the old name on the active patch sites (`wire.ts::wireRecordRenamedField`). That holds for the site's own field, for an enrich-shaped field under transparent wrappers, for a uniform field set (`relabelUniformFieldSet`) and for each arm of a choice whose fields it unifies (`unifyChoiceArmFieldNames`). A two-argument `field()` entry supplies new content, never comes here, and records no rename. Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
 
 #### body
 
@@ -1864,6 +1882,10 @@ The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in pa
 
 Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
 
+### `packages/codegen/src/dsl/transform/transform.ts::EnrichLiftArm`
+
+A choice arm's enrich lift, as `enrichLiftArmOf` finds it: the arm's `GroupLift` with its body present, plus the symbol the arm references (the alias's content when the arm is an alias).
+
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 
 Rebuilds a precedence wrapper with its original precedence value and kind, then
@@ -1886,6 +1908,46 @@ The number of occurrences of a named field in a rule. It walks the rule and coun
 ### `packages/codegen/src/dsl/transform/transform-path.ts::blankSiteSkip`
 
 The `ApplyPathSkip` for a patch form that would read a `BLANK` site, naming the form and its name where it has one. A blank holds nothing to field, annotate, alias or narrow, and only a replacement or `rule()` puts something in its place, so an index naming a blank arm is `edit-site-missing` and a wildcard leaves it. Raised by `transform.ts::refuseBlankSite` for the edits forms and by `verbs/narrow.ts::applyNarrowEntry` for a narrow.
+
+### `packages/codegen/src/dsl/transform/transform-path.ts::GroupLift`
+
+Where the body of an enrich group-lift reference is, as the edit running now sees it.
+
+- `name`: the lift's name. It is the reference's own name unless the caller passes another (see `groupLiftOf`).
+- `scope`: the name the edit runs under (`wireWithLiftScope`).
+- `body`: the body read from there, or `undefined` when there is none.
+- `copy`: inside a copy, the request for the context's copy of the lift. `undefined` outside a copy.
+
+A copy shares the lift with its source. So while `copy` is set, nothing writes the lift by name (`wireSetLiftBody`, `wireRenameLift`): such a write would reach the source.
+
+### `packages/codegen/src/dsl/transform/transform-path.ts::groupLiftOf`
+
+The `GroupLift` of a group-lift reference, or `undefined` when the reference has no name.
+
+- Outside a copy, the body is the lift's own (`wireGetLiftBody`), and the scope is the lift's name.
+- Inside a copy, the body is the context's copy of the lift (`wireCopyBody` of `reachedRule`), and the scope is the kind the copy is entered as.
+
+This is the one place that says which body a reference names from where the edit runs. `editGroupLift`, `readGroupLift` and `enrichLiftArmOf` all go through it.
+
+`name` defaults to the reference's own name. Only `enrichLiftArmOf` passes another: the lift that a renamed arm resolves back to (`wireLiftRenamedTo`), so that `wireRenameLift`'s one-kind-one-name check sees the lift.
+
+A path edit does not map a renamed reference that way. The renamed reference names the rule registered under the new name, and the lift behind the old name is pruned. An edit written there would be lost, so the edit stays `edit-site-missing`.
+
+### `packages/codegen/src/dsl/transform/transform-path.ts::readGroupLift`
+
+Runs `read` on the body of a group-lift reference, in the lift's scope, as `editGroupLift` would see it, and returns true. When the reference has no name or no body, it runs nothing and returns false.
+
+It writes nothing. A caller can inspect a lift before deciding to edit it (`relabelUniformFieldSet` does) and read the same body the edit will later write.
+
+### `packages/codegen/src/dsl/transform/transform-path.ts::editGroupLift`
+
+Edits the body of a group-lift reference in the lift's scope and returns the reference to use in its place.
+
+- **Outside a copy**, a matched edit is stored under the lift's name (`wireSetLiftBody`, which credits the lift to the applying patch sites), and the reference comes back unchanged.
+- **Inside a copy**, a matched edit goes into the context's copy of the lift (`enteredCopy`). The reference comes back pointing at that copy, shown as the lift's kind (`asLiftReference`). The source keeps its lift, and no patch site claims it.
+- **An unmatched edit** writes nothing.
+
+Throws `ApplyPathSkip` when the reference has no name or its body is missing.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::peelPrecs`
 

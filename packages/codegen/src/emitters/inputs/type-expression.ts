@@ -5,14 +5,22 @@ export type TypeExpression =
 	| { readonly kind: 'typeIdentifier'; readonly name: string }
 	| { readonly kind: 'qualifiedIdentifier'; readonly qualifier: string; readonly name: string }
 	| { readonly kind: 'genericType'; readonly name: string; readonly typeArguments: readonly [TypeExpression, ...TypeExpression[]] }
-	| { readonly kind: 'literalType'; readonly value: string | number | boolean }
+	| { readonly kind: 'literalType'; readonly value: string | number | boolean | null }
 	| { readonly kind: 'unionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
 	| { readonly kind: 'intersectionType'; readonly members: readonly [TypeExpression, TypeExpression, ...TypeExpression[]] }
-	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[] };
+	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[] }
+	| { readonly kind: 'parenthesizedType'; readonly type: TypeExpression }
+	| { readonly kind: 'lookupType'; readonly type: TypeExpression; readonly indexType: TypeExpression }
+	| { readonly kind: 'functionType'; readonly returnType: TypeExpression }
+	| { readonly kind: 'arrayType'; readonly element: TypeExpression }
+	| { readonly kind: 'tupleType'; readonly elements: readonly TypeExpression[] }
+	| { readonly kind: 'restType'; readonly type: TypeExpression }
+	| { readonly kind: 'readonlyType'; readonly type: TypeExpression }
+	| { readonly kind: 'verbatimType'; readonly text: string };
 
 export type ComputedKey = Extract<TypeExpression, { readonly kind: 'qualifiedIdentifier' | 'literalType' }>;
 
-export type PropertyName = string | { readonly kind: 'computedPropertyName'; readonly key: ComputedKey };
+export type PropertyName = string | { readonly kind: 'stringPropertyName'; readonly value: string } | { readonly kind: 'computedPropertyName'; readonly key: ComputedKey };
 
 export interface PropertySignature {
 	readonly name: PropertyName;
