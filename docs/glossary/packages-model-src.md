@@ -2188,11 +2188,11 @@ never land on another kind's row resolves through `findOwnKindEntry`
 
 ### `packages/model/src/symbol-table.ts::isRenamedEntry`
 
-Whether a catalog row is a hidden rule the parser shows under another name: not an alias, anonymous or literal row, not declared in the grammar's `visibleExternals` (`visibleExternal`, so a declared whitespace external keeps its own kind), visible in the parser, not an alias fold (`parseId` unset, so its `symbolName` is its own symbol's), its `symbolName` differs from its grammar name, and exactly one visible row carries that tree name (`visibleTreeNameCount`). Such a row's model kind is its tree name.
+Whether a catalog row is a hidden rule the parser shows under another name: not an alias, anonymous or literal row, not declared in the grammar's `visibleExternals` (`visibleExternal`, so a declared whitespace external keeps its own kind), visible in the parser, not an alias fold (`parseId` unset, so its `symbolName` is its own symbol's), its `symbolName` differs from its grammar name, and every other visible row that carries that tree name (`visibleRowsNamed`) is a copy of it (`copyOf`). Such a row's model kind is its tree name. A copy shown under its source's shown name so leaves that name to the source, which is what lets the copy fold into it.
 
-### `packages/model/src/symbol-table.ts::visibleTreeNameCount`
+### `packages/model/src/symbol-table.ts::visibleRowsNamed`
 
-How many visible, named rows show a tree name, counted once per entry list (cached by list identity).
+The visible, named rows that show a tree name, grouped once per entry list (cached by list identity).
 
 ### `packages/model/src/symbol-table.ts::modelKindOfEntry`
 
@@ -2204,7 +2204,7 @@ The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then
 
 ### `packages/model/src/symbol-table.ts::modelKindOwner`
 
-The first catalog row whose `modelKindOfEntry` is `kind`, from an index built once per catalog array and cached in a WeakMap keyed by that array (the same scheme as `visibleTreeNameCount`).
+The first catalog row whose `modelKindOfEntry` is `kind`, from an index built once per catalog array and cached in a WeakMap keyed by that array (the same scheme as `visibleRowsNamed`).
 
 ### `packages/model/src/symbol-table.ts::treeNameOf`
 

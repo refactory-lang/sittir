@@ -2063,7 +2063,7 @@ The run-time half of a fold position: why a node of the fold `[fold, held]` name
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, a list of more items than the read's fifth element gives is refused, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
 ### `packages/common/src/verify-structure.ts::checkArms`
 

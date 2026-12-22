@@ -9265,7 +9265,7 @@ Predicts the parser's public symbol map (public id → its raw ids) from the gra
 
 ### `packages/codegen/src/dsl/symbol-table.ts::stampCopies`
 
-Stamps `copy` on the kind rows the grammar's copies name: each copy in `splitFrom`, and each of tree-sitter's repeat helpers of a copy (an `aux` row named `<copy>_repeat<n>`). `compiler/link.ts::link` applies it after `stampVisibleExternals`. A row stamped `copy` that the parser also marks `hidden` names a copy no node carries (`emitters/kind-discriminant.ts::isHiddenCopyEntry`).
+Stamps `copyOf` on the kind rows the grammar's copies name: each copy in `splitFrom`, and each of tree-sitter's repeat helpers of a copy (an `aux` row named `<copy>_repeat<n>`). It lists the kinds the copy was split from, nearest first, so a copy of a copy names both. `compiler/link.ts::link` applies it after `stampVisibleExternals`. A row that has it and that the parser also marks `hidden` names a copy no node carries (`emitters/kind-discriminant.ts::isHiddenCopyEntry`), and a rule shown under a name keeps that name when only its copies share it (`model/src/symbol-table.ts::isRenamedEntry`).
 
 ### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
 

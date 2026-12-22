@@ -3,7 +3,7 @@
 		"source": "276389160846eff2cc0adfb4de736231788a16decba6aaa29cee66e713af2ccc",
 		"wasm": "b68cbe6a089d3c74aba08e22da7f1f9126aa9b2a8b2d394b1459bb9faff04fae"
 	},
-	"inputs": "06221d72e8984aad88f8c8dce3f7d54177ddac8ac842777dc52c66c04b3aac45",
+	"inputs": "24b01e5d93c6f7d77ed5cf248481a8f3feee1c9458760416e4ac47b77c82b840",
 	"seams": [
 		{"seam":"_closure_parameters_optional1:members.0","previous":"proven"},
 		{"seam":"_closure_parameters_optional1:members.0/members.0","previous":"proven"},
