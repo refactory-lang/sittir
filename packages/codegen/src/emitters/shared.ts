@@ -1047,15 +1047,26 @@ function seatRefusalArgs(seat: ParamSeat, padded: boolean): string {
 	return seat.signed ? ', true' : '';
 }
 
-function seatOverloads(head: string, seat: ParamSeat, returnType: string): string[] {
-	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seat.words === undefined ? '' : ` | ${seat.words}`}${seatRefusalArgs(seat, false)}>`;
-	if (seat.generic === 'Seat') return [`${head}<const A extends ${seat.declared}>(...args: ${input('A')}): ${returnType};`];
-	if (seat.generic === 'ConfigSeat') return [`${head}<const I extends ${seat.declared}>(input: ${input('I')}): ${returnType};`];
-	return [`${head}<const I extends ${seat.declared} | undefined>(input: ${input('I')}): ${returnType};`, `${head}(input?: undefined): ${returnType};`];
+export interface Signature {
+	readonly typeParams: string;
+	readonly params: readonly Parameter[];
+	readonly returnType: string;
 }
 
-export function declaredOverload(head: string, refusing: RefusingParams, returnType: string): string {
-	return refusing.seat === undefined ? `${head}${refusing.typeParams}(${parameterListText(refusing.params)}): ${returnType};` : seatOverloads(head, refusing.seat, returnType).join('\n');
+export function signatureText(head: string, { typeParams, params, returnType }: Signature): string {
+	return `${head}${typeParams}(${parameterListText(params)}): ${returnType};`;
+}
+
+function seatOverloads(seat: ParamSeat, returnType: string): Signature[] {
+	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seat.words === undefined ? '' : ` | ${seat.words}`}${seatRefusalArgs(seat, false)}>`;
+	const taking = (typeParams: string, parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
+	if (seat.generic === 'Seat') return [taking(`<const A extends ${seat.declared}>`, { label: 'args', rest: true, type: input('A') })];
+	if (seat.generic === 'ConfigSeat') return [taking(`<const I extends ${seat.declared}>`, { label: 'input', type: input('I') })];
+	return [taking(`<const I extends ${seat.declared} | undefined>`, { label: 'input', type: input('I') }), taking('', { label: 'input', optional: true, type: 'undefined' })];
+}
+
+export function declaredOverload(refusing: RefusingParams, returnType: string): Signature[] {
+	return refusing.seat === undefined ? [{ typeParams: refusing.typeParams, params: refusing.params, returnType }] : seatOverloads(refusing.seat, returnType);
 }
 
 export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
@@ -1069,34 +1080,39 @@ export function functionTypeOf(refusing: RefusingParams, returnType: string, bra
 	return `${seat.generic}<${seat.declared}, ${returnType}${seatRefusalArgs(seat, branch !== undefined)}${branch === undefined ? '' : `, ${branch}`}>`;
 }
 
-export function withEmptyOverload(
-	ctx: InnerSideCtx,
-	kind: string,
-	head: string,
-	lines: readonly string[],
-	general?: string
-): string[] {
+export function emptyOverloads(ctx: InnerSideCtx, kind: string, general?: Signature): Signature[] {
 	const empty = emptyForms(ctx).get(kind);
-	if (empty === undefined) return [...lines];
-	return [`${head}(): T.${empty.typeName};`, ...(general === undefined ? [] : [general]), ...lines];
+	if (empty === undefined) return [];
+	const none: Signature = { typeParams: '', params: [], returnType: `T.${empty.typeName}` };
+	return general === undefined ? [none] : [none, general];
+}
+
+export interface FunctionDeclaration {
+	readonly name: string;
+	readonly overloads: readonly Signature[];
+	readonly implementation: Signature;
+	readonly body: readonly string[];
+}
+
+export function functionText({ name, overloads, implementation, body }: FunctionDeclaration): string {
+	const head = `export function ${name}`;
+	const { typeParams, params, returnType } = implementation;
+	return [...overloads.map((signature) => signatureText(head, signature)), `${head}${typeParams}(${parameterListText(params)}): ${returnType} {`, ...body, '}'].join('\n');
 }
 
 export interface Implementation {
-	readonly params: string;
+	readonly params: readonly Parameter[];
 	readonly returnType: string;
 	readonly body: readonly string[];
 }
 
-export function seatFunction(ctx: InnerSideCtx, kind: string, name: string, seats: readonly RefusingParams[], implementation: Implementation): string {
-	const head = `export function ${name}`;
-	return [
-		...withEmptyOverload(ctx, kind, head, [
-			...seats.map((seat) => declaredOverload(head, seat, implementation.returnType)),
-			`${head}(${implementation.params}): ${implementation.returnType} {`
-		]),
-		...implementation.body,
-		'}'
-	].join('\n');
+export function seatFunction(ctx: InnerSideCtx, kind: string, name: string, seats: readonly RefusingParams[], { params, returnType, body }: Implementation): FunctionDeclaration {
+	return {
+		name,
+		overloads: [...emptyOverloads(ctx, kind), ...seats.flatMap((seat) => declaredOverload(seat, returnType))],
+		implementation: { typeParams: '', params, returnType },
+		body
+	};
 }
 
 export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, type: string, expr: string): string {

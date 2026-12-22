@@ -1085,7 +1085,7 @@ parameterless form declared last would make the wrapper's parameter type
 `[]` for every consumer that reads it (python `buildSuiteEmpty` in the
 coerce layer).
 
-A kind with an empty form gets the zero-argument overload returning `T.Empty<TypeName>` (`withEmptyOverload`). On a forwarding factory it goes on the exported wrapper, ahead of the forwarded overloads, and never on the private `_build…`.
+A kind with an empty form gets the zero-argument overload returning `T.Empty<TypeName>` (`emptyOverloads`). On a forwarding factory it goes on the exported wrapper, ahead of the forwarded overloads, and never on the private `_build…`.
 
 ### `packages/codegen/src/emitters/factories.ts::renameUnusedConfigParam`
 
@@ -1553,7 +1553,7 @@ Fails generation when a kind's builder may omit a required slot that has no empt
 
 ### `packages/codegen/src/emitters/from.ts::emitBranchFrom`
 
-Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise the function emits one exported resolver per config slot (`fieldResolverName`), typed `T.<X>.LooseConfig[key]` (with `| undefined` when the input is optional and the field required), and then the coercer. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `withEmptyOverload` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is parsed by `spelledForm` or `spelledInterior`, or an object literal with each config slot resolved through its field resolver.
+Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise the function emits one exported resolver per config slot (`fieldResolverName`), typed `T.<X>.LooseConfig[key]` (with `| undefined` when the input is optional and the field required), and then the coercer. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `emptyOverloads` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is parsed by `spelledForm` or `spelledInterior`, or an object literal with each config slot resolved through its field resolver.
 
 /**
  * Emit a branch from() resolver — dispatches to the container calling
@@ -1579,7 +1579,7 @@ A delimiter that is a spelling choice goes through `spelledForm` instead, and th
 
 The coercer's signature carries the same facts as types. With a spelled delimiter it is generic over the input and options (`<const I, const O>`) and returns `spelledReturnType`, so `integer.hex('0XFF').prefix()` is `'0X'`. With sibling leads its input is `I & SiblingLeadRefusal<…>` (`siblingLeadRefusalType`), so `blockComment('/*! x */')` fails to compile, naming `ir.blockCommentDocInner`. A plain `string` input keeps today's types and is checked at runtime. Delimiters with no slot and no siblings leave the signature as it was.
 
-A kind with an empty form gets a zero-argument form annotated `EmptyForm<…>`, returning the empty type, ahead of its signature (`withEmptyOverload`), whichever of the three signatures it takes.
+A kind with an empty form gets a zero-argument form annotated `EmptyForm<…>`, returning the empty type, ahead of its signature (`emptyOverloads`), whichever of the three signatures it takes.
 
 A direct-value coercer whose kind has a `listSpreadTarget` also takes the list's spread: beside its single-value signature it declares `(...input: T.<Target>.LooseArgs)`, and a call with more than one argument hands every argument to the target's own coercer and wraps the result. `parameters(a, b, c)` is `parameters([a, b, c])`, each element resolved as the list resolves it. A spelled or sibling-refusing signature cannot also spread, and the emitter throws if one would.
 
@@ -1673,7 +1673,7 @@ Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<
 
 A separated list's rest parameter is its `LooseArgs` row, which `listBuiltTypeSurface` spells with `listRestParamType` from the list's own cardinality (`AssembledList.nonEmpty`, the same fact the raw builder's non-empty guard reads) and its options. The options object is a spelling only as the first argument, so a later one is a type error. Runtime is unchanged because the list builder already sniffs an options-shaped first argument.
 
-A kind with an empty form gets a zero-argument form annotated `EmptyForm<…>` ahead of the rest-parameter signature (`withEmptyOverload`).
+A kind with an empty form gets a zero-argument form annotated `EmptyForm<…>` ahead of the rest-parameter signature (`emptyOverloads`).
 
 With leading options (`leadingOptionsOf` for a spread kind, the list's option keys for a list), the coercer first splits a leading options object off `input` (`leadingOptionsSplit`) and resolves the rest, passing the options to the builder first. Given a node of its own kind, it sets each passed option over the node's own through `$with` (`withOptions`) and reads nothing from storage; options it was not given keep the node's values.
 
@@ -12413,9 +12413,9 @@ counts as an option.
 
 The argument tuples of a separated list, from one place: its `BuildArgs` / `LooseArgs` rows, its loose coercer's rest parameter and its seated overlay all spell them here. It is a union of labelled tuples, one per call form (`listRows`). The items come as rest arguments (`[...elements: E[]]`, or `NonEmptyArgs<E>` for a never-empty list, so the empty call is a type error, matching the non-empty guard the raw builder runs) or as one array (`[elements: ListItems<…>]`; its element type is given separately where the loose row leaves out the list's own node). With options there is also the options-first form of each; on an empty-capable list the options object alone is a valid call, on a never-empty list it is a type error. When the options are required (`separatorRequired`: a separator site with no declared default), only the options-first forms exist, so an elements-only call is a type error, matching the raw builder's throw.
 
-### `packages/codegen/src/emitters/shared.ts::withEmptyOverload`
+### `packages/codegen/src/emitters/shared.ts::emptyOverloads`
 
-Puts the zero-argument overload `head(): T.Empty<TypeName>` in front of a function's lines when the kind has an empty form, and leaves the lines unchanged otherwise. `general` is the declaration of the implementation's own signature. Pass it when the lines hold only the implementation, because once one overload exists the implementation signature is no longer callable. Omit it when the lines already begin with overload declarations. Factories, coercers and seated polymorph parents all get the empty overload here. It comes first because `ReturnType<typeof f>` reads the last overload, so the general signature has to stay last.
+The signatures that go in front of a function's declarations when the kind has an empty form: the zero-argument `(): T.Empty<TypeName>`, then `general` when given; none otherwise. `general` is the declaration of the implementation's own signature. Pass it when the function has no other overload, because once one overload exists the implementation signature is no longer callable. Factories, coercers and seated polymorph parents all get the empty overload here. It comes first because `ReturnType<typeof f>` reads the last overload, so the general signature has to stay last.
 
 ### `packages/codegen/src/emitters/interior.ts::interiorSlotGuards`
 
@@ -12778,7 +12778,7 @@ The optional form of a refusing parameter list, for a chain whose final construc
 
 ### `packages/codegen/src/emitters/shared.ts::declaredOverload`
 
-One overload declaration of a refusing signature, over a function's plain implementation. A parameter list that is a seat declares the seat's own signatures (`seatOverloads`), which is what makes a coercer's type its seat alias's. The implementation's own signature stays plain, so its body never reads a refused type.
+The overload signatures of a refusing parameter list over a function's plain implementation, as data. A parameter list that is a seat declares the seat's own signatures (`seatOverloads`), which is what makes a coercer's type its seat alias's. The implementation's own signature stays plain, so its body never reads a refused type.
 
 ### `packages/codegen/src/emitters/shared.ts::plainParams`
 
@@ -14397,11 +14397,27 @@ The arguments a seat's alias and its `RefusingInput` share after the declared in
 
 ### `packages/codegen/src/emitters/shared.ts::seatOverloads`
 
-A seat's signatures as overload declarations, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+
+### `packages/codegen/src/emitters/shared.ts::Signature`
+
+One signature of an emitted function: type parameters (text), parameters (`Parameter`) and return type (text), without the name.
+
+### `packages/codegen/src/emitters/shared.ts::signatureText`
+
+A signature printed after its head as a declaration ending in `;`.
+
+### `packages/codegen/src/emitters/shared.ts::FunctionDeclaration`
+
+An exported function as data: its name, overload signatures, implementation signature and body lines.
+
+### `packages/codegen/src/emitters/shared.ts::functionText`
+
+The text of a `FunctionDeclaration`.
 
 ### `packages/codegen/src/emitters/shared.ts::seatFunction`
 
-Prints a coercer declared by its seats: the zero-argument overload when the kind has an empty form (`withEmptyOverload`), each seat's signatures (`declaredOverload`), then the plain implementation and its body. It is the one place a seated coercer is written. A coercer is a function declaration and never a const typed by its seat: TypeScript checks a function against its overloads by a looser rule that never evaluates the refusal over the loose input, where a const assigns a plain implementation to the generic seat. That assignment costs type-check time and memory in every grammar, and for a loose input such as C#'s `global_statement` it fails as a union too complex to represent.
+A coercer declared by its seats, as a `FunctionDeclaration`: the zero-argument overload when the kind has an empty form (`emptyOverloads`), each seat's signatures (`declaredOverload`), then the plain implementation and its body. It is the one place a seated coercer is declared. A coercer is a function declaration and never a const typed by its seat: TypeScript checks a function against its overloads by a looser rule that never evaluates the refusal over the loose input, where a const assigns a plain implementation to the generic seat. That assignment costs type-check time and memory in every grammar, and for a loose input such as C#'s `global_statement` it fails as a union too complex to represent.
 
 ### `packages/codegen/src/emitters/shared.ts::Parameter`
 

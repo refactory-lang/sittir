@@ -31,7 +31,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, functionText, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -638,8 +638,8 @@ function emitBranchFrom(
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
 		config === undefined
-			? [...withEmptyOverload(ctx, node.kind, head, [...publicOverloads, signature]), ...body, '}']
-			: [seatFunction(ctx, node.kind, fn, [config], { params: `input${opt}: ${inputType}`, returnType, body })];
+			? [...emptyOverloads(ctx, node.kind).map((empty) => signatureText(head, empty)), ...publicOverloads, signature, ...body, '}']
+			: [functionText(seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: inputType }], returnType, body }))];
 	if (spreadTarget !== null) {
 		if (spelledType !== undefined || refusal !== undefined) {
 			throw emitShapeFailure({
@@ -657,21 +657,19 @@ function emitBranchFrom(
 		declare =
 			config === undefined
 				? (body) => [
-						...withEmptyOverload(ctx, node.kind, head, [
-							declaredOverload(head, row, returnType),
-							...publicOverloads,
-							`${head}(...args: unknown[]): ${returnType} {`,
-							...prelude
-						]),
+						...[...emptyOverloads(ctx, node.kind), ...declaredOverload(row, returnType)].map((signature) => signatureText(head, signature)),
+						...publicOverloads,
+						`${head}(...args: unknown[]): ${returnType} {`,
+						...prelude,
 						...body,
 						'}'
 					]
 				: (body) => [
-						seatFunction(ctx, node.kind, fn, [row, config], {
-							params: '...args: unknown[]',
+						functionText(seatFunction(ctx, node.kind, fn, [row, config], {
+							params: [{ label: 'args', rest: true, type: 'unknown[]' }],
 							returnType,
 							body: [...prelude, ...body]
-						})
+						}))
 					];
 	}
 	const body: string[] = [];
@@ -862,13 +860,14 @@ function emitRestParamFromResolver(
 			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
 	const seat = (body: readonly string[]): string =>
 		foldBuilt === undefined
-			? seatFunction(ctx, kind, fn, [refusing], { params: `...input: ${inputType}`, returnType, body })
-			: withEmptyOverload(ctx, kind, `export function ${fn}`, [
+			? functionText(seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: inputType }], returnType, body }))
+			: [
+					...emptyOverloads(ctx, kind).map((empty) => signatureText(`export function ${fn}`, empty)),
 					`export function ${fn}<const A extends ${inputType}>(...input: A & ${refuseUndeclared('A', inputType, looseRefusal(nodeMap))}): ${foldBuilt};`,
 					`export function ${fn}(...input: ${inputType}): ${returnType} {`,
 					...body,
 					'}'
-				]).join('\n');
+				].join('\n');
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
 		return seat([...admit, ...split, items, `  return ${buildCallExpr('_elems')};`]);
 	}
@@ -954,11 +953,11 @@ function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, inpu
 	const { nodeMap } = ctx;
 	const node = nodeMap.nodes.get(kind);
 	const words = node === undefined ? undefined : shadowedWordsAt(node, slot?.slot, nodeMap, slot?.kindEntries ?? [], false);
-	return seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
-		params: `input?: ${input}`,
+	return functionText(seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
+		params: [{ label: 'input', optional: true, type: input }],
 		returnType,
 		body
-	});
+	}));
 }
 
 function emitChildrenFrom(
@@ -1091,14 +1090,14 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 	const factory = `F.${node.rawFactoryName!}`;
 	const returnType = factoryReturnTypeExpr(factory);
 	const input = `T.${node.typeName}.Loose`;
-	return seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
-		params: `input: ${input}`,
+	return functionText(seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
+		params: [{ label: 'input', type: input }],
 		returnType,
 		body: [
 			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return input as unknown as ${returnType};`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
-	});
+	}));
 }
 
 function emitKeywordFrom(node: LeafFromNode): string {

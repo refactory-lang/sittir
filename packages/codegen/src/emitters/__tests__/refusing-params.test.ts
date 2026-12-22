@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { declaredOverload, optionalRefusing, plainParams, refusingParam, withTrailingParam, type Parameter, type RefusingParams } from '../shared.ts';
+import { declaredOverload, functionText, optionalRefusing, plainParams, refusingParam, signatureText, withTrailingParam, type Parameter, type RefusingParams } from '../shared.ts';
 
 const options: Parameter = { label: 'options', optional: true, type: 'T.X.Options' };
-const printed = (refusing: RefusingParams): string => declaredOverload('f', refusing, 'R');
+const printed = (refusing: RefusingParams): string => declaredOverload(refusing, 'R').map((signature) => signatureText('f', signature)).join('\n');
 
 describe('refusingParam', () => {
 	it('spells the refusal beside a required, a rest and an omittable parameter', () => {
@@ -44,5 +44,27 @@ describe('optionalRefusing', () => {
 	it('leaves a parameter list that already omits its first parameter as it is', () => {
 		const plain = plainParams([options]);
 		expect(optionalRefusing(plain)).toBe(plain);
+	});
+});
+
+describe('declaredOverload', () => {
+	it('declares an omittable loose seat as two signatures', () => {
+		const seat = refusingParam('input', 'T.X.Loose', { optional: true, loose: { signed: false } });
+		expect(declaredOverload(seat, 'R')).toEqual([
+			{ typeParams: '<const I extends T.X.Loose | undefined>', params: [{ label: 'input', type: 'RefusingInput<I, T.X.Loose>' }], returnType: 'R' },
+			{ typeParams: '', params: [{ label: 'input', optional: true, type: 'undefined' }], returnType: 'R' }
+		]);
+	});
+});
+
+describe('functionText', () => {
+	it('prints the overloads, the implementation and its body', () => {
+		const declaration = {
+			name: 'f',
+			overloads: [{ typeParams: '<V>', params: [{ label: 'value', type: 'V' }], returnType: 'R' }],
+			implementation: { typeParams: '', params: [{ label: 'value', type: 'unknown' }], returnType: 'R' },
+			body: ['  return value as R;']
+		};
+		expect(functionText(declaration)).toBe('export function f<V>(value: V): R;\nexport function f(value: unknown): R {\n  return value as R;\n}');
 	});
 });

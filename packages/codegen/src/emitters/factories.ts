@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -2348,6 +2348,7 @@ function fieldCarryingFactoryText(
 	const slotsToEmit = spreadFacts ? emittedSlots(slots, spreadFacts, registeredSet) : slots;
 	const preference = delimiterPreferenceOf(node);
 	const forwarded = forwardedConstruction(node, surface, nodeMap, kindEntries);
+	const overloadText = (signature: Signature): string => signatureText(`${exportKw}function ${fn}`, signature);
 	const forwardTarget = forwarded?.target ?? null;
 	const ownText = ownTextLeaf(node);
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
@@ -2601,10 +2602,10 @@ function fieldCarryingFactoryText(
 			.map((kind) => `(args[0] as { $type?: unknown }).$type === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`)
 			.join(' || ');
 		const prebuiltCheck = `(${prebuiltTest})`;
-		const wrapper = withEmptyOverload(ctx, node.kind, `${exportKw}function ${fn}`, [
-			...forwarded.overloads.map((declared) => declaredOverload(`${exportKw}function ${fn}`, declared, `ReturnType<typeof _${fn}>`)),
+		const wrapper = [
+			...[...emptyOverloads(ctx, node.kind), ...forwarded.overloads.flatMap((declared) => declaredOverload(declared, `ReturnType<typeof _${fn}>`))].map(overloadText),
 			`${exportKw}function ${fn}(...args: unknown[]) {`
-		]);
+		];
 		if (!forwardsTargetArguments(node, nodeMap)) {
 			if (optionsOnlyRoutes(node, forwarded, nodeMap)) {
 				wrapper.push(
@@ -2673,22 +2674,18 @@ function fieldCarryingFactoryText(
 	const array = itemsArrayForm(node, surface, nodeMap, kindEntries);
 	const forms = [{ params: declared, built: builtOf(foldReadsOf(storageNodeOf(node), surface, nodeMap)) }, ...(array === undefined ? [] : [{ params: array.declared, built: builtOf(array.reads) }])];
 	if (leadingOptions !== undefined) {
-		return renameUnusedConfigParam(
-			withEmptyOverload(ctx, node.kind, `${exportKw}function ${fn}`, [
-				...forms.flatMap((form) => [declaredOverload(`${exportKw}function ${fn}`, form.params, form.built), declaredOverload(`${exportKw}function ${fn}`, ledByOptions(leadingOptions.type, form.params), form.built)]),
-				...lines
-			])
-		);
+		const overloads = [
+			...emptyOverloads(ctx, node.kind),
+			...forms.flatMap((form) => [...declaredOverload(form.params, form.built), ...declaredOverload(ledByOptions(leadingOptions.type, form.params), form.built)])
+		];
+		return renameUnusedConfigParam([...overloads.map(overloadText), ...lines]);
 	}
-	return renameUnusedConfigParam(
-		withEmptyOverload(
-			ctx,
-			node.kind,
-			`${exportKw}function ${fn}`,
-			surface.generic === undefined && !takesItems ? lines : [...forms.map((form) => declaredOverload(`${exportKw}function ${fn}`, form.params, form.built)), ...lines],
-			surface.generic === undefined && !takesItems ? `${exportKw}function ${fn}(${parameterListText(declaredParameters(surface.params))}): ${builtName};` : undefined
-		)
-	);
+	const plainImplementation = surface.generic === undefined && !takesItems;
+	const overloads = [
+		...emptyOverloads(ctx, node.kind, plainImplementation ? { typeParams: '', params: declaredParameters(surface.params), returnType: builtName } : undefined),
+		...(plainImplementation ? [] : forms.flatMap((form) => declaredOverload(form.params, form.built)))
+	];
+	return renameUnusedConfigParam([...overloads.map(overloadText), ...lines]);
 }
 
 export function slotStoresKindIds(info: FieldStorageInfo | undefined): boolean {
@@ -3676,8 +3673,8 @@ function emitSeparatedListFactory(
 			lines.push(`export function ${fn}${elements.typeParams}(${parameterListText(elements.params)}): ${elementsBuilt};`);
 			lines.push(`export function ${fn}${elementsArray.typeParams}(${parameterListText(elementsArray.params)}): ${elementsArrayBuilt};`);
 		}
-		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elements), elementsBuilt));
-		lines.push(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elementsArray), elementsArrayBuilt));
+		const overloads = [...declaredOverload(ledByOptions(optionsType, elements), elementsBuilt), ...declaredOverload(ledByOptions(optionsType, elementsArray), elementsArrayBuilt)];
+		lines.push(...overloads.map((signature) => signatureText(`export function ${fn}`, signature)));
 		lines.push(`export function ${fn}(...args: unknown[]) {`);
 		lines.push(...leadingOptionsSplit({ type: optionsType, keys: listOptionKeys(surface) }, 'given', 'readonly unknown[]'));
 		lines.push(`  const elements = restItems(given) as unknown as ${elementsType};`);
