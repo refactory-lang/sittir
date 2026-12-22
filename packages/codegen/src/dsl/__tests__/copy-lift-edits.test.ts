@@ -92,3 +92,14 @@ describe('an edit inside a copy writes only the copy', () => {
 		expect(sites.map((site) => site.lifts)).toEqual([undefined]);
 	});
 });
+
+describe('a path edit through a lifted arm a variant() renamed', () => {
+	it('is edit-site-missing rather than an edit of the pruned lift body', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '', rules: `src: ($) => choice(seq($.a, ',', $.b), $.b), ${LEAVES}, c: () => 'c'` },
+			"edits: { src: [{ 0: variant('pair') }, { '0/2': ($) => $.c }] }"
+		);
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '0/2' }) })]);
+		expect(raw.patchSites?.find((site) => site.path === '0/2')?.lifts).toBeUndefined();
+	});
+});

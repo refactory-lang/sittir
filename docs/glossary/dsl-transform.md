@@ -1909,7 +1909,7 @@ The `ApplyPathSkip` for a patch form that would read a `BLANK` site, naming the 
 
 Where the body of an enrich group-lift reference is, as the edit running now sees it.
 
-- `name`: the lift. A reference that carries a name `wireRenameLift` gave the lift resolves back to the lift (`wireLiftRenamedTo`).
+- `name`: the lift's name. It is the reference's own name unless the caller passes another (see `groupLiftOf`).
 - `scope`: the name the edit runs under (`wireWithLiftScope`).
 - `body`: the body read from there, or `undefined` when there is none.
 - `copy`: inside a copy, the request for the context's copy of the lift. `undefined` outside a copy.
@@ -1924,6 +1924,10 @@ The `GroupLift` of a group-lift reference, or `undefined` when the reference has
 - Inside a copy, the body is the context's copy of the lift (`wireCopyBody` of `reachedRule`), and the scope is the kind the copy is entered as.
 
 This is the one place that says which body a reference names from where the edit runs. `editGroupLift`, `readGroupLift` and `enrichLiftArmOf` all go through it.
+
+`name` defaults to the reference's own name. Only `enrichLiftArmOf` passes another: the lift that a renamed arm resolves back to (`wireLiftRenamedTo`), so that `wireRenameLift`'s one-kind-one-name check sees the lift.
+
+A path edit does not map a renamed reference that way. The renamed reference names the rule registered under the new name, and the lift behind the old name is pruned. An edit written there would be lost, so the edit stays `edit-site-missing`.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::readGroupLift`
 

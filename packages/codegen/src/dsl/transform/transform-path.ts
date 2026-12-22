@@ -9,7 +9,7 @@ import {
 	isTokenWrapperType
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
-import { wireAtomic, wireCopy, wireCopyBody, wireCopyEdited, wireCopyOf, wireEnteringRule, wireGetLiftBody, wireIsInsideCopy, wireLiftRenamedTo, wireNoteCopyReference, wireSetLiftBody, wireWithLiftScope, withWireContext } from '../wire/wire.ts';
+import { wireAtomic, wireCopy, wireCopyBody, wireCopyEdited, wireCopyOf, wireEnteringRule, wireGetLiftBody, wireIsInsideCopy, wireNoteCopyReference, wireSetLiftBody, wireWithLiftScope, withWireContext } from '../wire/wire.ts';
 import type { WireCopyRequest } from '../wire/wire.ts';
 import { copyReference, reachedCopyReference } from '../primitives/copy.ts';
 import { annotationsOf, isVisibleGroupAlias, withAnnotations } from '../annotations.ts';
@@ -233,10 +233,8 @@ export interface GroupLift {
 	readonly copy: WireCopyRequest | undefined;
 }
 
-export function groupLiftOf(rule: RuntimeRule): GroupLift | undefined {
-	const reference = liftReferenceName(rule);
-	if (!reference) return undefined;
-	const name = wireLiftRenamedTo(reference) ?? reference;
+export function groupLiftOf(rule: RuntimeRule, name: string | undefined = liftReferenceName(rule)): GroupLift | undefined {
+	if (!name) return undefined;
 	if (!wireIsInsideCopy()) return { name, scope: name, body: wireGetLiftBody(name), copy: undefined };
 	const reached = reachedRule(name);
 	return { name, scope: reached.kind, body: wireCopyBody(reached.request), copy: reached.request };
