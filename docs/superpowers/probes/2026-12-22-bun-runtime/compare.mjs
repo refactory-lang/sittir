@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { cpus, tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const dir = fileURLToPath(new URL('.', import.meta.url))
+const [bunPath, binary, addon] = process.argv.slice(2)
+assert(bunPath && binary && addon, 'usage: node compare.mjs BUN STANDALONE LIFETIME_NODE')
+const hosts = { node: process.execPath, bun: resolve(bunPath), standalone: resolve(binary) }
+const storage = ['arena', 'object']
+const scratch = mkdtempSync(join(tmpdir(), 'sittir-compare-'))
+const temp = join(scratch, 'tmp')
+const env = { HOME: scratch, TMPDIR: temp, PATH: '/none', BUN_RUNTIME_TRANSPILER_CACHE_PATH: '0' }
+
+function run(host, args, input = '', status = 0) {
+  const start = performance.now()
+  const result = spawnSync(hosts[host], args, { cwd: scratch, encoding: 'utf8', timeout: 60000, env, input })
+  const ms = performance.now() - start
+  if (result.error) throw result.error
+  assert.equal(result.status, status, [host, ...args, result.signal, result.stderr.slice(0, 500)].join(' '))
+  if (!status) assert.equal(result.stderr, '')
+  if (host === 'standalone') assert.deepEqual(readdirSync(temp), [], 'launcher left temporary files')
+  return { ms: Number(ms.toFixed(2)), stdout: result.stdout, stderr: result.stderr }
+}
+
+const sample = 'fn greet( x: u32 ) {\n    // keep me α\n    log(x); run(x);\n}\n'
+const fixtures = [
+  [sample, 'pub ' + sample],
+  ['pub fn greet() {}', 'pub fn greet() {}'],
+  ['fn log() {}\nfn greet() { log(); }\n', 'fn log() {}\npub fn greet() { log(); }\n'],
+  ['fn greet() {}\r\n', 'pub fn greet() {}\r\n'],
+  ['fn greet() {}', 'pub fn greet() {}'],
+  ['fn greet() {', null, 'Rust parse diagnostics'],
+  ['pub(crate) fn greet() {}', null, 'restricted visibility'],
+  ['fn other() {}', null, 'expected exactly one matching top-level function'],
+  ['fn greet() {}\nfn greet() {}', null, 'expected exactly one matching top-level function'],
+  ['const S: &str = "fn greet() {}";\nfn greet() {}\n', null, 'cannot locate a unique verbatim function']
+]
+function cli(host, mode, [input, output, error]) {
+  const args = host === 'standalone' ? [] : [join(dir, 'expose.mjs')]
+  const result = run(host, [...args, 'greet', mode], input, error ? 1 : 0)
+  assert.equal(result.stdout, output ?? '')
+  assert.equal(result.stderr, error ? 'expose: ' + error + '\n' : '')
+  return result.ms
+}
+
+function median(values) {
+  const ordered = [...values].sort((a, b) => a - b)
+  return ordered[Math.floor(ordered.length / 2)]
+}
+
+function compare() {
+  const report = {
+    system: { platform: process.platform, arch: process.arch, cpu: cpus()[0].model, binaryBytes: statSync(hosts.standalone).size },
+    compat: {}, lifetime: {}, cliCasesPerStorage: fixtures.length, cliMs: {}, medians: {}, samples: []
+  }
+  const runtimes = ['node', 'bun']
+  const targets = Object.keys(hosts)
+  for (const host of runtimes) {
+    report.compat[host] = JSON.parse(run(host, [join(dir, 'compat.mjs')]).stdout)
+    report.lifetime[host] = JSON.parse(run(host, [join(dir, 'native/lifetime.mjs'), resolve(addon)]).stdout)
+    assert(report.lifetime[host].ok)
+  }
+  assert.deepEqual(report.compat.node, report.compat.bun, 'traversal differs between hosts')
+  for (const host of targets) {
+    for (const mode of storage) for (const fixture of fixtures) cli(host, mode, fixture)
+    report.cliMs[host] = []
+    console.error(host, 'CLI cases passed')
+  }
+  // Fresh processes, warm filesystem. Rotate who runs first.
+  for (let i = 0; i < 15; ++i) {
+    for (const host of targets) report.cliMs[host].push(cli(host, 'arena', fixtures[0]))
+    targets.push(targets.shift())
+  }
+  for (const host of targets) report.medians[host] = { cliMs: median(report.cliMs[host]) }
+  for (let i = 0; i < 5; ++i) {
+    for (const mode of i % 2 ? [...storage].reverse() : storage) {
+      for (const host of runtimes) {
+        const flags = host === 'node' ? ['--expose-gc'] : []
+        const result = JSON.parse(run(host, [...flags, join(dir, 'workload.mjs'), mode]).stdout)
+        assert.equal(result.storage, mode)
+        report.workload ??= result.workload
+        assert.deepEqual(result.workload, report.workload)
+        report.samples.push({ host, storage: mode, us: result.us, rssMiB: result.rssMiB })
+      }
+    }
+    runtimes.reverse()
+    console.error('workload round', i + 1)
+  }
+  for (const host of runtimes) {
+    for (const mode of storage) {
+      const samples = report.samples.filter(s => s.host === host && s.storage === mode)
+      const summarize = field => Object.fromEntries(Object.keys(samples[0][field])
+        .map(key => [key, median(samples.map(s => s[field][key]))]))
+      report.medians[host][mode] = { us: summarize('us'), rssMiB: summarize('rssMiB') }
+    }
+  }
+  return report
+}
+
+try {
+  mkdirSync(temp)
+  console.log(JSON.stringify(compare(), null, 2))
+} finally {
+  rmSync(scratch, { recursive: true, force: true })
+}

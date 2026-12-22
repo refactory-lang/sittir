@@ -1,0 +1,92 @@
+[
+  {
+    "system": {"platform": "linux", "arch": "x64", "cpu": "INTEL(R) XEON(R) PLATINUM 8573C", "binaryBytes": 190523920},
+    "compat": {
+      "node": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2},
+      "bun": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2}
+    },
+    "lifetime": {
+      "node": {"runtime": "node", "version": "24.24.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 0, "byGCCheckpoint": 128, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 1, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 1, "byWorkerExit": 1, "ok": true}], "ok": true},
+      "bun": {"runtime": "bun", "version": "1.5.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 128, "byGCCheckpoint": 128, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 0, "byWorkerExit": 1, "ok": true}], "ok": true}
+    },
+    "cliCasesPerStorage": 10,
+    "cliMs": {
+      "node": [283.26, 213.54, 194.83, 192.87, 303.8, 283.71, 308.44, 289.7, 332.04, 403.36, 270.72, 295.25, 211.95, 205.94, 285.67],
+      "bun": [330.76, 255.26, 191.78, 196.28, 309.57, 238.81, 267.33, 294.78, 171.59, 262.17, 238.02, 190.54, 254.47, 198.04, 202.89],
+      "standalone": [333.91, 272.15, 181.14, 178.89, 273.52, 250.86, 358, 239.63, 181.01, 258.54, 269.75, 303.62, 269.11, 178.69, 180.34]
+    },
+    "medians": {
+      "node": {"cliMs": 283.71, "arena": {"us": {"parse": 2253.72, "read": 675.92, "query": 1243.84, "buildRender": 65.05, "editRender": 383.41, "parseEditRender": 2781.15}, "rssMiB": {"afterWork": 112.1, "after200": 114.6}}, "object": {"us": {"parse": 1230.19, "read": 3199.69, "query": 2099.3, "buildRender": 108.61, "editRender": 2129.28, "parseEditRender": 3986.19}, "rssMiB": {"afterWork": 203.8, "after200": 204.2}}},
+      "bun": {"cliMs": 238.81, "arena": {"us": {"parse": 3050.59, "read": 891.75, "query": 1700.14, "buildRender": 173.75, "editRender": 469.57, "parseEditRender": 3441.52}, "rssMiB": {"afterWork": 92.6, "after200": 89.2}}, "object": {"us": {"parse": 1225.28, "read": 2513.43, "query": 2058.72, "buildRender": 101.56, "editRender": 1760.63, "parseEditRender": 3674.54}, "rssMiB": {"afterWork": 183.3, "after200": 180.4}}},
+      "standalone": {"cliMs": 258.54}
+    },
+    "samples": [
+      {"host": "node", "storage": "arena", "us": {"parse": 2065.98, "read": 645.18, "query": 1190.64, "buildRender": 54.67, "editRender": 403.95, "parseEditRender": 2599.42}, "rssMiB": {"afterWork": 112.2, "after200": 114.8}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 3347.12, "read": 1320.6, "query": 1988.89, "buildRender": 394.34, "editRender": 564.72, "parseEditRender": 4812.23}, "rssMiB": {"afterWork": 89.8, "after200": 89.2}},
+      {"host": "node", "storage": "object", "us": {"parse": 1230.19, "read": 3199.69, "query": 2789.03, "buildRender": 145.99, "editRender": 2884.39, "parseEditRender": 4764.23}, "rssMiB": {"afterWork": 210, "after200": 234.1}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1342.98, "read": 2689.73, "query": 2301.46, "buildRender": 150.47, "editRender": 2102.15, "parseEditRender": 2969.3}, "rssMiB": {"afterWork": 184.3, "after200": 180.3}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1225.28, "read": 2718.23, "query": 2058.72, "buildRender": 101.56, "editRender": 1917.49, "parseEditRender": 4174.69}, "rssMiB": {"afterWork": 183.3, "after200": 180.4}},
+      {"host": "node", "storage": "object", "us": {"parse": 1238.37, "read": 3260.55, "query": 2088.14, "buildRender": 72.71, "editRender": 1828.12, "parseEditRender": 3513.36}, "rssMiB": {"afterWork": 203.8, "after200": 205.7}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 3216.27, "read": 775.47, "query": 2612.07, "buildRender": 583.11, "editRender": 810.15, "parseEditRender": 4328.39}, "rssMiB": {"afterWork": 88.9, "after200": 84.7}},
+      {"host": "node", "storage": "arena", "us": {"parse": 3849.14, "read": 723.2, "query": 1585.84, "buildRender": 155.47, "editRender": 441.1, "parseEditRender": 3455.65}, "rssMiB": {"afterWork": 112.1, "after200": 112.5}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2255.01, "read": 650.93, "query": 1243.84, "buildRender": 63.77, "editRender": 376.84, "parseEditRender": 2801.94}, "rssMiB": {"afterWork": 112.1, "after200": 114.6}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 3050.59, "read": 891.75, "query": 1700.14, "buildRender": 173.75, "editRender": 450.73, "parseEditRender": 3441.52}, "rssMiB": {"afterWork": 92.6, "after200": 87.1}},
+      {"host": "node", "storage": "object", "us": {"parse": 1130.6, "read": 3059.29, "query": 2099.3, "buildRender": 94.17, "editRender": 2129.28, "parseEditRender": 5421.54}, "rssMiB": {"afterWork": 203.6, "after200": 203.8}},
+      {"host": "bun", "storage": "object", "us": {"parse": 870.05, "read": 2005.75, "query": 1580.49, "buildRender": 76.72, "editRender": 1497.45, "parseEditRender": 3486.03}, "rssMiB": {"afterWork": 183.1, "after200": 183.7}},
+      {"host": "bun", "storage": "object", "us": {"parse": 883.96, "read": 1929.73, "query": 1528.75, "buildRender": 90.68, "editRender": 1472.31, "parseEditRender": 3806.56}, "rssMiB": {"afterWork": 184.8, "after200": 182.2}},
+      {"host": "node", "storage": "object", "us": {"parse": 835.99, "read": 2293.28, "query": 1767.06, "buildRender": 108.61, "editRender": 1583.81, "parseEditRender": 2369.42}, "rssMiB": {"afterWork": 204.4, "after200": 204.2}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 2356.85, "read": 900.47, "query": 1682.03, "buildRender": 170.41, "editRender": 469.57, "parseEditRender": 2677.79}, "rssMiB": {"afterWork": 92.6, "after200": 90.7}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2253.72, "read": 732.8, "query": 1340.67, "buildRender": 65.05, "editRender": 383.41, "parseEditRender": 2781.15}, "rssMiB": {"afterWork": 112, "after200": 113.8}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2148.52, "read": 675.92, "query": 1196.59, "buildRender": 74.95, "editRender": 377.78, "parseEditRender": 2650.01}, "rssMiB": {"afterWork": 112.2, "after200": 119.4}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 2360.79, "read": 616.2, "query": 1351.82, "buildRender": 105.5, "editRender": 425.4, "parseEditRender": 2702.41}, "rssMiB": {"afterWork": 93.9, "after200": 90}},
+      {"host": "node", "storage": "object", "us": {"parse": 1331.1, "read": 3387.16, "query": 2701.58, "buildRender": 155.62, "editRender": 2780.33, "parseEditRender": 3986.19}, "rssMiB": {"afterWork": 203.3, "after200": 203.7}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1236.45, "read": 2513.43, "query": 2190.7, "buildRender": 145.4, "editRender": 1760.63, "parseEditRender": 3674.54}, "rssMiB": {"afterWork": 182.7, "after200": 179.8}}
+    ],
+    "workload": {"functions": 64, "bytes": 2486, "warmup": 15, "repetitions": 60}
+  },
+  {
+    "system": {"platform": "linux", "arch": "x64", "cpu": "INTEL(R) XEON(R) PLATINUM 8573C", "binaryBytes": 190523920},
+    "compat": {
+      "node": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2},
+      "bun": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2}
+    },
+    "lifetime": {
+      "node": {"runtime": "node", "version": "24.24.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 0, "byGCCheckpoint": 128, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 1, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 1, "byWorkerExit": 1, "ok": true}], "ok": true},
+      "bun": {"runtime": "bun", "version": "1.5.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 128, "byGCCheckpoint": 128, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 0, "byWorkerExit": 1, "ok": true}], "ok": true}
+    },
+    "cliCasesPerStorage": 10,
+    "cliMs": {
+      "node": [380.96, 197.66, 252.9, 296.99, 219.02, 289.38, 281.85, 198.42, 205.05, 194.89, 286.32, 306.99, 202.68, 294.21, 298.87],
+      "bun": [192.79, 239.81, 410.72, 341.95, 232.44, 251.86, 256.27, 258.91, 184.85, 178.3, 319.27, 322.37, 177.24, 330.73, 247.33],
+      "standalone": [249.37, 246.78, 255.36, 232.82, 203.39, 300.07, 297.99, 239.32, 167.06, 224.57, 245.28, 266.29, 166.22, 262.35, 246.71]
+    },
+    "medians": {
+      "node": {"cliMs": 281.85, "arena": {"us": {"parse": 2875.68, "read": 963.21, "query": 1601.93, "buildRender": 101.88, "editRender": 452.3, "parseEditRender": 3790.34}, "rssMiB": {"afterWork": 112.2, "after200": 114.1}}, "object": {"us": {"parse": 1124.76, "read": 3131.09, "query": 2393.26, "buildRender": 72.72, "editRender": 1699.33, "parseEditRender": 3041.85}, "rssMiB": {"afterWork": 203.7, "after200": 203.8}}},
+      "bun": {"cliMs": 251.86, "arena": {"us": {"parse": 2926.45, "read": 959.03, "query": 1767.76, "buildRender": 243.82, "editRender": 592.39, "parseEditRender": 3397.21}, "rssMiB": {"afterWork": 90.8, "after200": 89.3}}, "object": {"us": {"parse": 1276.12, "read": 2688.78, "query": 2054.88, "buildRender": 118.8, "editRender": 1927.19, "parseEditRender": 3333.03}, "rssMiB": {"afterWork": 183.7, "after200": 182}}},
+      "standalone": {"cliMs": 246.71}
+    },
+    "samples": [
+      {"host": "node", "storage": "arena", "us": {"parse": 3391.98, "read": 1092.17, "query": 1601.93, "buildRender": 95.28, "editRender": 430.03, "parseEditRender": 3851.49}, "rssMiB": {"afterWork": 112.2, "after200": 113.6}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 2396.03, "read": 959.03, "query": 1415.91, "buildRender": 173.53, "editRender": 489.19, "parseEditRender": 2758.63}, "rssMiB": {"afterWork": 94.6, "after200": 90.5}},
+      {"host": "node", "storage": "object", "us": {"parse": 1124.76, "read": 3131.09, "query": 2393.26, "buildRender": 99.94, "editRender": 1699.33, "parseEditRender": 2502.89}, "rssMiB": {"afterWork": 205, "after200": 206.3}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1326.4, "read": 2688.78, "query": 2054.88, "buildRender": 72.59, "editRender": 1927.19, "parseEditRender": 3211.94}, "rssMiB": {"afterWork": 185.1, "after200": 182.6}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1276.12, "read": 2724.95, "query": 2277.15, "buildRender": 225.5, "editRender": 1951.4, "parseEditRender": 3913.42}, "rssMiB": {"afterWork": 183.6, "after200": 182}},
+      {"host": "node", "storage": "object", "us": {"parse": 1972.12, "read": 3382.46, "query": 3311.05, "buildRender": 139.95, "editRender": 2197.33, "parseEditRender": 3290.09}, "rssMiB": {"afterWork": 202.9, "after200": 203.4}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 3221.63, "read": 972.07, "query": 1831.77, "buildRender": 270.65, "editRender": 582.12, "parseEditRender": 3660.09}, "rssMiB": {"afterWork": 90, "after200": 86}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2907.45, "read": 963.21, "query": 1724.36, "buildRender": 141.49, "editRender": 568.63, "parseEditRender": 3790.34}, "rssMiB": {"afterWork": 112.4, "after200": 113.8}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2875.68, "read": 878.85, "query": 2014.46, "buildRender": 143.09, "editRender": 462.62, "parseEditRender": 3504.67}, "rssMiB": {"afterWork": 111.3, "after200": 114.2}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 3939.98, "read": 774.4, "query": 1732.11, "buildRender": 111.9, "editRender": 592.39, "parseEditRender": 3397.21}, "rssMiB": {"afterWork": 92.6, "after200": 89.3}},
+      {"host": "node", "storage": "object", "us": {"parse": 1729.68, "read": 3288.34, "query": 2507.7, "buildRender": 63.95, "editRender": 1981.71, "parseEditRender": 4085.69}, "rssMiB": {"afterWork": 203.3, "after200": 205.2}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1159.68, "read": 2628.67, "query": 1890.66, "buildRender": 118.8, "editRender": 1936.69, "parseEditRender": 3333.03}, "rssMiB": {"afterWork": 183.7, "after200": 181.3}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1278.15, "read": 2279.58, "query": 1572.87, "buildRender": 77.94, "editRender": 1494.27, "parseEditRender": 3615.96}, "rssMiB": {"afterWork": 184.2, "after200": 185.4}},
+      {"host": "node", "storage": "object", "us": {"parse": 889.76, "read": 2533.15, "query": 1737.04, "buildRender": 72.72, "editRender": 1478.57, "parseEditRender": 2560.87}, "rssMiB": {"afterWork": 203.9, "after200": 203.7}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 2926.45, "read": 952.9, "query": 1801.61, "buildRender": 337.69, "editRender": 612.37, "parseEditRender": 3504.44}, "rssMiB": {"afterWork": 90.8, "after200": 89.5}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2629.76, "read": 1166.96, "query": 1438.55, "buildRender": 101.88, "editRender": 440.96, "parseEditRender": 4230.81}, "rssMiB": {"afterWork": 111.5, "after200": 114.3}},
+      {"host": "node", "storage": "arena", "us": {"parse": 2712.49, "read": 829.39, "query": 1599.22, "buildRender": 101.79, "editRender": 452.3, "parseEditRender": 3500.55}, "rssMiB": {"afterWork": 112.5, "after200": 114.1}},
+      {"host": "bun", "storage": "arena", "us": {"parse": 2844.66, "read": 1177.64, "query": 1767.76, "buildRender": 243.82, "editRender": 607.51, "parseEditRender": 3230.36}, "rssMiB": {"afterWork": 88.6, "after200": 86.7}},
+      {"host": "node", "storage": "object", "us": {"parse": 813.16, "read": 2354.51, "query": 2055.21, "buildRender": 61.25, "editRender": 1526.98, "parseEditRender": 3041.85}, "rssMiB": {"afterWork": 203.7, "after200": 203.8}},
+      {"host": "bun", "storage": "object", "us": {"parse": 1196.6, "read": 2808.2, "query": 2246.85, "buildRender": 252.8, "editRender": 1812.19, "parseEditRender": 3233.48}, "rssMiB": {"afterWork": 183.4, "after200": 181.8}}
+    ],
+    "workload": {"functions": 64, "bytes": 2486, "warmup": 15, "repetitions": 60}
+  }
+]
