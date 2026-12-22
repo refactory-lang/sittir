@@ -948,8 +948,21 @@ export function refuseUndeclared(typeParam: string, declared?: string, loose?: L
 
 export type SeatGeneric = 'Seat' | 'ConfigSeat' | 'OptionalConfigSeat';
 
+export interface TypeParameter {
+	readonly name: string;
+	readonly const?: boolean;
+	readonly constraint: string;
+	readonly default?: string;
+}
+
+export function typeParameterListText(typeParameters: readonly TypeParameter[]): string {
+	if (typeParameters.length === 0) return '';
+	const printed = typeParameters.map((parameter) => `${parameter.const ? 'const ' : ''}${parameter.name} extends ${parameter.constraint}${parameter.default === undefined ? '' : ` = ${parameter.default}`}`);
+	return `<${printed.join(', ')}>`;
+}
+
 export interface RefusingParams {
-	readonly typeParams: string;
+	readonly typeParams: readonly TypeParameter[];
 	readonly params: readonly Parameter[];
 	readonly optionsParam?: true;
 	readonly valueForm?: true;
@@ -957,7 +970,7 @@ export interface RefusingParams {
 }
 
 export function plainParams(params: readonly Parameter[]): RefusingParams {
-	return { typeParams: '', params };
+	return { typeParams: [], params };
 }
 
 export function refusingTypeParam(rest: boolean): string {
@@ -973,7 +986,7 @@ export function refusingParam(
 	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? shape.declared : type, shape.loose);
 	const generic: SeatGeneric = shape.rest ? 'Seat' : shape.optional ? 'OptionalConfigSeat' : 'ConfigSeat';
 	return {
-		typeParams: `<${shape.loose === undefined ? '' : 'const '}${typeParam} extends ${type}>`,
+		typeParams: [{ name: typeParam, ...(shape.loose === undefined ? {} : { const: true }), constraint: type }],
 		params: [
 			shape.rest
 				? { label, rest: true, type: typeParam, refusal }
@@ -1048,21 +1061,22 @@ function seatRefusalArgs(seat: ParamSeat, padded: boolean): string {
 }
 
 export interface Signature {
-	readonly typeParams: string;
+	readonly typeParams: readonly TypeParameter[];
 	readonly params: readonly Parameter[];
 	readonly returnType: string;
 }
 
 export function signatureText(head: string, { typeParams, params, returnType }: Signature): string {
-	return `${head}${typeParams}(${parameterListText(params)}): ${returnType};`;
+	return `${head}${typeParameterListText(typeParams)}(${parameterListText(params)}): ${returnType};`;
 }
 
 function seatOverloads(seat: ParamSeat, returnType: string): Signature[] {
 	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seat.words === undefined ? '' : ` | ${seat.words}`}${seatRefusalArgs(seat, false)}>`;
-	const taking = (typeParams: string, parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
-	if (seat.generic === 'Seat') return [taking(`<const A extends ${seat.declared}>`, { label: 'args', rest: true, type: input('A') })];
-	if (seat.generic === 'ConfigSeat') return [taking(`<const I extends ${seat.declared}>`, { label: 'input', type: input('I') })];
-	return [taking(`<const I extends ${seat.declared} | undefined>`, { label: 'input', type: input('I') }), taking('', { label: 'input', optional: true, type: 'undefined' })];
+	const taking = (typeParams: readonly TypeParameter[], parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
+	const bound = (name: string, constraint: string): TypeParameter[] => [{ name, const: true, constraint }];
+	if (seat.generic === 'Seat') return [taking(bound('A', seat.declared), { label: 'args', rest: true, type: input('A') })];
+	if (seat.generic === 'ConfigSeat') return [taking(bound('I', seat.declared), { label: 'input', type: input('I') })];
+	return [taking(bound('I', `${seat.declared} | undefined`), { label: 'input', type: input('I') }), taking([], { label: 'input', optional: true, type: 'undefined' })];
 }
 
 export function declaredOverload(refusing: RefusingParams, returnType: string): Signature[] {
@@ -1070,7 +1084,7 @@ export function declaredOverload(refusing: RefusingParams, returnType: string): 
 }
 
 export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
-	if (refusing.seat === undefined) return `${refusing.typeParams}(${parameterListText(refusing.params)}) => ${returnType}`;
+	if (refusing.seat === undefined) return `${typeParameterListText(refusing.typeParams)}(${parameterListText(refusing.params)}) => ${returnType}`;
 	const seat = refusing.seat;
 	if (seat.words !== undefined) {
 		return seat.generic === 'Seat'
@@ -1083,7 +1097,7 @@ export function functionTypeOf(refusing: RefusingParams, returnType: string, bra
 export function emptyOverloads(ctx: InnerSideCtx, kind: string, general?: Signature): Signature[] {
 	const empty = emptyForms(ctx).get(kind);
 	if (empty === undefined) return [];
-	const none: Signature = { typeParams: '', params: [], returnType: `T.${empty.typeName}` };
+	const none: Signature = { typeParams: [], params: [], returnType: `T.${empty.typeName}` };
 	return general === undefined ? [none] : [none, general];
 }
 
@@ -1097,7 +1111,7 @@ export interface FunctionDeclaration {
 export function functionText({ name, overloads, implementation, body }: FunctionDeclaration): string {
 	const head = `export function ${name}`;
 	const { typeParams, params, returnType } = implementation;
-	return [...overloads.map((signature) => signatureText(head, signature)), `${head}${typeParams}(${parameterListText(params)}): ${returnType} {`, ...body, '}'].join('\n');
+	return [...overloads.map((signature) => signatureText(head, signature)), `${head}${typeParameterListText(typeParams)}(${parameterListText(params)}): ${returnType} {`, ...body, '}'].join('\n');
 }
 
 export interface Implementation {
@@ -1110,7 +1124,7 @@ export function seatFunction(ctx: InnerSideCtx, kind: string, name: string, seat
 	return {
 		name,
 		overloads: [...emptyOverloads(ctx, kind), ...seats.flatMap((seat) => declaredOverload(seat, returnType))],
-		implementation: { typeParams: '', params, returnType },
+		implementation: { typeParams: [], params, returnType },
 		body
 	};
 }

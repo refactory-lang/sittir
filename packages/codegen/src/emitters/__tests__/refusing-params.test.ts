@@ -51,8 +51,8 @@ describe('declaredOverload', () => {
 	it('declares an omittable loose seat as two signatures', () => {
 		const seat = refusingParam('input', 'T.X.Loose', { optional: true, loose: { signed: false } });
 		expect(declaredOverload(seat, 'R')).toEqual([
-			{ typeParams: '<const I extends T.X.Loose | undefined>', params: [{ label: 'input', type: 'RefusingInput<I, T.X.Loose>' }], returnType: 'R' },
-			{ typeParams: '', params: [{ label: 'input', optional: true, type: 'undefined' }], returnType: 'R' }
+			{ typeParams: [{ name: 'I', const: true, constraint: 'T.X.Loose | undefined' }], params: [{ label: 'input', type: 'RefusingInput<I, T.X.Loose>' }], returnType: 'R' },
+			{ typeParams: [], params: [{ label: 'input', optional: true, type: 'undefined' }], returnType: 'R' }
 		]);
 	});
 });
@@ -61,10 +61,10 @@ describe('functionText', () => {
 	it('prints the overloads, the implementation and its body', () => {
 		const declaration = {
 			name: 'f',
-			overloads: [{ typeParams: '<V>', params: [{ label: 'value', type: 'V' }], returnType: 'R' }],
-			implementation: { typeParams: '', params: [{ label: 'value', type: 'unknown' }], returnType: 'R' },
+			overloads: [{ typeParams: [{ name: 'V', constraint: 'T.X' }, { name: 'W', const: true, constraint: 'V', default: 'undefined' }], params: [{ label: 'value', type: 'V' }], returnType: 'R' }],
+			implementation: { typeParams: [], params: [{ label: 'value', type: 'unknown' }], returnType: 'R' },
 			body: ['  return value as R;']
 		};
-		expect(functionText(declaration)).toBe('export function f<V>(value: V): R;\nexport function f(value: unknown): R {\n  return value as R;\n}');
+		expect(functionText(declaration)).toBe('export function f<V extends T.X, const W extends V = undefined>(value: V): R;\nexport function f(value: unknown): R {\n  return value as R;\n}');
 	});
 });

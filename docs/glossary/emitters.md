@@ -12760,9 +12760,17 @@ Whether a key can be written bare, as an object key or after a dot. `quoteKey` a
 
 `RefuseUndeclared<typeParam>`, with the declared input as its second argument when the caller passes one: a loose builder does, and a strict builder whose whole config is generic (`refusingSlots`), so the value's keys are checked against that input and a value typed as all of it is admitted unwalked.
 
+### `packages/codegen/src/emitters/shared.ts::TypeParameter`
+
+One type parameter of an emitted signature, held as data: name, `const` marker, constraint text and default text.
+
+### `packages/codegen/src/emitters/shared.ts::typeParameterListText`
+
+A type parameter list with its angle brackets; an empty list is empty text.
+
 ### `packages/codegen/src/emitters/shared.ts::RefusingParams`
 
-A refusing overload's type parameter list (text) and parameter list (`Parameter`): the two parts of a declaration that change when a parameter refuses an untyped node. The implementation keeps its plain parameters.
+A refusing overload's type parameter list (`TypeParameter`) and parameter list (`Parameter`): the two parts of a declaration that change when a parameter refuses an untyped node. The implementation keeps its plain parameters.
 
 ### `packages/codegen/src/emitters/shared.ts::refusingParam`
 
@@ -14401,7 +14409,7 @@ A seat's overload signatures, the same signatures in the same order as the seat'
 
 ### `packages/codegen/src/emitters/shared.ts::Signature`
 
-One signature of an emitted function: type parameters (text), parameters (`Parameter`) and return type (text), without the name.
+One signature of an emitted function: type parameters (`TypeParameter`), parameters (`Parameter`) and return type (text), without the name.
 
 ### `packages/codegen/src/emitters/shared.ts::signatureText`
 

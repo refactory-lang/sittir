@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, type TypeParameter, typeParameterListText, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -1396,7 +1396,7 @@ function refusingSlots(
 	param: FactoryParam,
 	nodeType: string,
 	configType: string,
-	numeric: { readonly typeParam: string; readonly type: string } | undefined,
+	numeric: { readonly typeParam: TypeParameter; readonly type: string } | undefined,
 	slots: readonly AssembledNonterminal[],
 	defaulted: boolean,
 	nodeMap: NodeMap,
@@ -1406,9 +1406,9 @@ function refusingSlots(
 	const slotParams = slots.map((slot) => ({ key: slot.propertyName, name: slotTypeParam(slot), constraint: `${configType}[${asciiJson(slot.propertyName)}]`, required: isRequired(slot) }));
 	const words = slots.some((slot) => wordSiteOf(slot, nodeMap, kindEntries) !== undefined) ? `, ${nodeType}` : '';
 	const refusing = `RefusingConfig<${param.strictType}, { ${slotParams.map(({ key, name }) => `${quoteKey(key)}: ${name}`).join('; ')} }${words}>`;
-	const defaultOf = (required: boolean, constraint: string): string => (!defaulted ? '' : ` = ${required ? constraint : 'undefined'}`);
+	const defaultOf = (required: boolean, constraint: string): { readonly default?: string } => (!defaulted ? {} : { default: required ? constraint : 'undefined' });
 	return {
-		typeParams: `<${[...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ name, constraint, required }) => `${name} extends ${constraint}${defaultOf(required, constraint)}`)].join(', ')}>`,
+		typeParams: [...(numeric === undefined ? [] : [numeric.typeParam]), ...slotParams.map(({ name, constraint, required }) => ({ name, constraint, ...defaultOf(required, constraint) }))],
 		params: [parameterOf(param, numeric === undefined ? refusing : slotParams.length === 0 ? numeric.type : `${numeric.type} & ${refusing}`)]
 	};
 }
@@ -1700,7 +1700,7 @@ function resolveConfigFactorySurface(
 				: {
 						...valueParam,
 						generic: {
-							typeParams: `<const N extends string | ${numberInputType(singleShape)}>`,
+							typeParams: [{ name: 'N', const: true, constraint: `string | ${numberInputType(singleShape)}` }],
 							params: [parameterOf(valueParam, admitNodes(`${baseType} | (N & NumericLiteral<N, ${singleShape.base === 'float' ? 'false' : 'true'}>)`))]
 						}
 					};
@@ -1745,7 +1745,7 @@ function resolveConfigFactorySurface(
 		configParam,
 		`T.${node.typeName}`,
 		configType,
-		numericSlots === undefined ? undefined : { typeParam: `const C extends ${strictType}`, type: `C & NumericConfig<C, ${numericSlots}> & ${refuseUndeclared('C', strictType)}` },
+		numericSlots === undefined ? undefined : { typeParam: { name: 'C', const: true, constraint: strictType }, type: `C & NumericConfig<C, ${numericSlots}> & ${refuseUndeclared('C', strictType)}` },
 		refusedConfigSlots(nodeStorage, nodeMap),
 		nodeStorage.foldedKinds !== undefined,
 		nodeMap,
@@ -2682,7 +2682,7 @@ function fieldCarryingFactoryText(
 	}
 	const plainImplementation = surface.generic === undefined && !takesItems;
 	const overloads = [
-		...emptyOverloads(ctx, node.kind, plainImplementation ? { typeParams: '', params: declaredParameters(surface.params), returnType: builtName } : undefined),
+		...emptyOverloads(ctx, node.kind, plainImplementation ? { typeParams: [], params: declaredParameters(surface.params), returnType: builtName } : undefined),
 		...(plainImplementation ? [] : forms.flatMap((form) => declaredOverload(form.params, form.built)))
 	];
 	return renameUnusedConfigParam([...overloads.map(overloadText), ...lines]);
@@ -2833,7 +2833,7 @@ function emitRefineFormFactory(
 		nodeMap,
 		kindEntries
 	);
-	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${parameterListText(formGeneric.params)}${optionsParam}): ${formBuiltName};`);
+	if (formGeneric !== undefined) lines.push(`export function ${formFn}${typeParameterListText(formGeneric.typeParams)}(${parameterListText(formGeneric.params)}${optionsParam}): ${formBuiltName};`);
 	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
 	lines.push(...admitStatement(node.kind, nodeMap, kindEntries, '[config]', slots.filter((slot) => !narrowed.has(slot.name)).map((slot) => slot.propertyName)));
 	for (const f of allSlots) {
@@ -3670,8 +3670,8 @@ function emitSeparatedListFactory(
 	const elementsArrayBuilt = elementsArrayNarrowed ?? `ReturnType<typeof _${fn}>`;
 	if (hasOptions) {
 		if (!surface.separatorRequired) {
-			lines.push(`export function ${fn}${elements.typeParams}(${parameterListText(elements.params)}): ${elementsBuilt};`);
-			lines.push(`export function ${fn}${elementsArray.typeParams}(${parameterListText(elementsArray.params)}): ${elementsArrayBuilt};`);
+			lines.push(`export function ${fn}${typeParameterListText(elements.typeParams)}(${parameterListText(elements.params)}): ${elementsBuilt};`);
+			lines.push(`export function ${fn}${typeParameterListText(elementsArray.typeParams)}(${parameterListText(elementsArray.params)}): ${elementsArrayBuilt};`);
 		}
 		const overloads = [...declaredOverload(ledByOptions(optionsType, elements), elementsBuilt), ...declaredOverload(ledByOptions(optionsType, elementsArray), elementsArrayBuilt)];
 		lines.push(...overloads.map((signature) => signatureText(`export function ${fn}`, signature)));
@@ -3682,8 +3682,8 @@ function emitSeparatedListFactory(
 		lines.push('}');
 		lines.push(`function _${fn}(elements: ${elementsType}, options: ${optionsType}): ${listBuiltName} {`);
 	} else {
-		lines.push(`export function ${fn}${elements.typeParams}(${parameterListText(elements.params)}): ${elementsNarrowed ?? listBuiltName};`);
-		lines.push(`export function ${fn}${elementsArray.typeParams}(${parameterListText(elementsArray.params)}): ${elementsArrayNarrowed ?? listBuiltName};`);
+		lines.push(`export function ${fn}${typeParameterListText(elements.typeParams)}(${parameterListText(elements.params)}): ${elementsNarrowed ?? listBuiltName};`);
+		lines.push(`export function ${fn}${typeParameterListText(elementsArray.typeParams)}(${parameterListText(elementsArray.params)}): ${elementsArrayNarrowed ?? listBuiltName};`);
 		lines.push(`export function ${fn}(...given: unknown[]): ${listBuiltName} {`);
 		lines.push(`  const elements = restItems(given) as unknown as ${elementsType};`);
 	}
