@@ -157,8 +157,12 @@ function applyPatchSet(rule: RuntimeRule, patches: PatchSet, variantKeys: readon
 }
 
 function appliedAtSite(key: string, apply: () => RuntimeRule): RuntimeRule | undefined {
+	return refusedAtSite(key, () => refuseSplitDisplays(apply()));
+}
+
+function refusedAtSite<T>(key: string, apply: () => T): T | undefined {
 	try {
-		return wireEntry(() => refuseSplitDisplays(apply()));
+		return wireEntry(apply);
 	} catch (error) {
 		const refusal = siteRefusalOf(error);
 		if (refusal === undefined) throw error;
@@ -511,7 +515,7 @@ function applyVariantPatches(
 	const admitted = admittedVariantEntries(original, authored);
 	const { rule, entries: variantEntries } = gatheredVariantArms(original, everyArmEntries(original, admitted, claimed));
 	const ordered = [...variantEntries].sort(([a], [b]) => parsePath(b).length - parsePath(a).length);
-	const hoisted = wireWithPatchSites(patchSitesOf(ordered), () => tryHoistSiblingVariants(rule, ordered));
+	const hoisted = hoistedAtSites(rule, ordered, () => tryHoistSiblingVariants(rule, ordered));
 	if (hoisted === null) {
 		const absent = ordered.find(([, v]) => v.absent === true);
 		if (absent !== undefined) {
@@ -543,7 +547,7 @@ function applyVariantPatches(
 	for (const entry of ordered) {
 		if (!hoisted?.consumed.has(entry[0]) && !deferred.has(entry[0])) applyEntry(entry);
 	}
-	const armHoist = inArms.length === 0 ? null : wireWithPatchSites(patchSitesOf(inArms), () => hoistWithinArms(result, inArms));
+	const armHoist = inArms.length === 0 ? null : hoistedAtSites(result, inArms, () => hoistWithinArms(result, inArms));
 	if (armHoist !== null) result = armHoist.rule;
 	for (const entry of inArms) {
 		if (!armHoist?.consumed.has(entry[0])) applyEntry(entry);
@@ -553,6 +557,16 @@ function applyVariantPatches(
 	}
 	registerIfPureVariantChoice(result);
 	return result;
+}
+
+function hoistedAtSites(
+	rule: RuntimeRule,
+	entries: ReadonlyArray<[string, VariantPlaceholder]>,
+	hoist: () => { rule: RuntimeRule; consumed: Set<string> } | null
+): { rule: RuntimeRule; consumed: Set<string> } | null {
+	const keys = entries.map(([key]) => key);
+	const hoisted = wireWithPatchSites(patchSitesOf(entries), () => refusedAtSite(keys.join(', '), hoist));
+	return hoisted === undefined ? { rule, consumed: new Set(keys) } : hoisted;
 }
 
 function keysAfterGathering(variantKeys: readonly string[], authored: ReadonlyArray<VariantEntry>, gathered: ReadonlyArray<VariantEntry>): readonly string[] {
@@ -896,7 +910,7 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		const name = polymorphVisibleName(parentKind, variantMintName(p.v));
 		const lift = enrichLiftArmOf(altMember);
 		if (lift !== null) wireRenameLift(lift.liftName, name, true);
-		wireRegisterMintedRule(name, name, hoist(lift === null ? altMember : lift.body));
+		wireWithPatchSites(patchSitesOf([[p.key, p.v]]), () => wireRegisterMintedRule(name, name, hoist(lift === null ? altMember : lift.body)));
 		refs.push({
 			altIdx: resolvedAlt,
 			ref: withEmptyChoices(withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)), plan.armErased.get(resolvedAlt) ?? []),

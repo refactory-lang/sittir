@@ -2477,27 +2477,26 @@ Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSynth
 
 **A name not yet minted in this layer** goes through these steps in order:
 
-1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs before the next step, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
-2. **An authored rule wins.** A name this layer's `rules:` authors (`WireContext::authoredRuleNames`) keeps its authored body, and nothing is deposited. That is how a shared arm gets a parent-neutral kind.
-3. **An alias over a rule it did not mint.** A name the layer already holds as a deposit, such as a named copy, is refused as `rule-name-taken`, as a copy over a minted name already is.
-4. **The mint.** The name is stamped with the site minting it (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and the body is deposited.
+1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs first, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
+2. **A rule the mint did not make.** A name the layer already holds as a deposit, such as a named copy, is refused as `rule-name-taken`, for an alias and a variant alike. A name this layer's `rules:` authors (`WireContext::authoredRuleNames`) is exempt: its authored body stays, and nothing is deposited over it. That is how a shared arm gets a parent-neutral kind.
+3. **The stamp.** The name is stamped with the site minting it (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and, unless `rules:` authors it, the body is deposited. An authored name is stamped too, so the proposals of two sites are still compared.
 
 **A name minted again in the layer** compares bodies with `rulesEqual` after `dsl/rule-patterns.ts::withBareSequencesSpliced`:
 
-- **An equal body is shared:** one name over one body is one kind, which is what an alias means. The rule keeps the deposit it already has, which may have been edited since the first mint. It gains every empty-choice record of the second body (`emptyChoicesWithin`, at any depth) that it lacks, so each site's empty choices are still reported.
-- **A different body throws `edit-site-conflict`** (`VerbRefusal`), naming both sites in the message and in `details.sites`.
+- **A different body throws `edit-site-conflict`** (`VerbRefusal`), naming both sites in the message and in `details.sites`, whether or not `rules:` authors the name.
+- **An equal body is shared:** one name over one body is one kind, which is what an alias means. An authored name stays as authored. Otherwise the rule keeps the deposit it already has, and gains the second body's empty-choice records that it lacks, each on the kept node at the same spliced position (`dsl/rule-patterns.ts::splicedCounterparts`, `annotations.ts::withEmptyChoicesWithin`), so each site's empty choices are reported where the rule holds them. An empty `choice()` of the second body adds nothing: the bodies are equal only if the kept rule holds an empty choice at the same position, and that one is reported.
 
 Each refusal is recorded by the entry machinery as a diagnostic, and the refused entry is dropped, so the rule already there keeps its body and its references. Without these checks, a second `alias()` of one name replaced the first rule's body without any diagnostic, and the first site parsed the second site's text.
 
-Every rule an edit entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for variants only the authored step can apply.
+Every rule an edit entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice, each under its own patch site, inside `transform.ts::hoistedAtSites`). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for a variant the steps that apply are the deposit check and the authored exemption.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::MintedRule`
 
-Where a rule a `variant()` or `alias()` entry mints was first minted, and with what body. `kind` is the rule being evaluated, `path` is the entry's path, and `body` is the deposited body. It is the stamp `wireRegisterMintedRule` compares a later mint of the same name against.
+Where a rule a `variant()` or `alias()` entry mints was first minted, and with what body. `kind` is the rule being evaluated, `path` is the entry's path, and `body` is the body the entry proposed, deposited unless the layer's `rules:` authors the name. It is the stamp `wireRegisterMintedRule` compares a later mint of the same name against.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::mintedRules`
 
-The rules this context's `variant()` and `alias()` entries minted, each with the `MintedRule` that first minted it. `wireRegisterMintedRule` is its only writer. Its role is `undone`, like `deposits`: when an entry is refused, its stamps roll back with its deposits.
+The rules this context's `variant()` and `alias()` entries minted, each with the `MintedRule` that first minted it, including a name `rules:` authors, where the stamp holds the first proposal without depositing it. `wireRegisterMintedRule` is its only writer. Its role is `undone`, like `deposits`: when an entry is refused, its stamps roll back with its deposits.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
 

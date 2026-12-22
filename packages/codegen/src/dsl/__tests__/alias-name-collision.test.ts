@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { withWireContext, wireRegisterMintedRule } from '../wire/wire.ts';
-import { emptyChoicesAt } from '../annotations.ts';
+import { emptyChoicesAt, emptyChoicesWithin } from '../annotations.ts';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
 
@@ -105,6 +105,66 @@ describe('an alias() mint that meets a rule it did not mint', () => {
 	});
 });
 
+describe('alias() mints of a name the layer authors in rules:', () => {
+	it.each([
+		['over a lifted arm', "src: ($) => choice(seq($.a, ';', $.b), $.b), src2: ($) => choice(seq($.a, ':', $.b), $.c)", '0'],
+		['over a member that is no lift', "src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq(':', $.a), $.c), ']')", '1/0']
+	])('refuse the second of two different bodies %s, and the authored body stays', async (_case, rules, path) => {
+		const { rules: out, codes } = await evaluatedWith(rules, `rules: { _shared: ($) => seq('~', $.a) }, edits: { src: { '${path}': alias('shared') }, src2: { '${path}': alias('shared') } }`);
+		expect(codes('edit-site-conflict')).toEqual([expect.objectContaining({ ownerKind: 'src2', details: expect.objectContaining({ rule: '_shared' }) })]);
+		expect(leavesOf(out._shared)).toEqual(['~', 'a']);
+	});
+
+	it('share it for equal bodies, and the authored body stays', async () => {
+		const { rules, codes } = await evaluatedWith(
+			"src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq(';', $.a), $.c), ']')",
+			"rules: { _shared: ($) => seq('~', $.a) }, edits: { src: { '1/0': alias('shared') }, src2: { '1/0': alias('shared') } }"
+		);
+		expect(codes('edit-site-conflict')).toEqual([]);
+		expect(leavesOf(rules._shared)).toEqual(['~', 'a']);
+	});
+});
+
+describe('a variant() mint that meets a rule it did not mint', () => {
+	const SEEDED = "src: ($) => choice(seq(';', $.a), $.b), _seed: ($) => seq($.a, '+', $.b), host: ($) => seq('[', $.a, ']')";
+	const COPY = "host: ($) => seq('[', copy('_seed', { name: 'src_v' }), ']')";
+	const VARIANT = "src: ($, previous) => edit(previous, { 0: variant('v') })";
+
+	it.each([
+		['the copy first', `rules: { ${COPY}, ${VARIANT} }`, 'src', ['a', '+', 'b']],
+		['the variant first', `rules: { ${VARIANT}, ${COPY} }`, 'host', [';', 'a']]
+	])('is rule-name-taken against a copy of that name, whichever comes second, with %s', async (_order, config, refusedOwner, kept) => {
+		const { rules, codes } = await evaluatedWith(SEEDED, config);
+		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: refusedOwner })]);
+		expect(leavesOf(rules.src_v)).toEqual(kept);
+	});
+
+	it('refuses a whole sibling hoist as a diagnostic, and rolls back the variants it had minted', async () => {
+		const { rules, codes } = await evaluatedWith(
+			"src: ($) => seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), _seed: ($) => seq($.a, '+', $.b), host: ($) => seq('[', $.a, ']')",
+			"rules: { host: ($) => seq('[', copy('_seed', { name: 'src_w' }), ']'), src: ($, previous) => edit(previous, { '1/0': variant('v'), '1/1': variant('w') }) }"
+		);
+		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: 'src', details: expect.objectContaining({ rule: 'src_w' }) })]);
+		expect(rules.src_v).toBeUndefined();
+		expect(leavesOf(rules.src_w)).toEqual(['a', '+', 'b']);
+		expect(leavesOf(rules.src)).toEqual(['[', ';', 'a', ':', 'b', ']']);
+	});
+});
+
+describe('two alias() mints of equal bodies that each hold an empty choice', () => {
+	it("report it once, where the shared rule holds it, not at the shared rule's root", async () => {
+		const { raw } = await evaluatedWith(
+			"src: ($) => seq('[', choice(seq('(', repeat(choice()), $.a), $.b), ']'), src2: ($) => seq('[', choice(seq('(', repeat(choice()), $.a), $.c), ']')",
+			"edits: { src: { '1/0': alias('shared') }, src2: { '1/0': alias('shared') } }"
+		);
+		const paths = emptyChoiceRecords(raw)
+			.filter((record) => record.ownerKind === '_shared')
+			.map((record) => (record.details as { path: string }).path);
+		expect(paths).toHaveLength(1);
+		expect(paths[0]).not.toBe('');
+	});
+});
+
 describe('two alias() mints whose bodies differ only by an empty choice', () => {
 	const EMPTY = "src: ($) => seq('[', choice(seq('(', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq('(', choice(), $.a), $.c), ']')";
 
@@ -132,5 +192,30 @@ describe('an equal mint of a name already minted', () => {
 			wireRegisterMintedRule('_shared', 'shared', body(second));
 		});
 		expect(emptyChoicesAt(ctx.deposits.get('_shared'))).toEqual(kept);
+	});
+
+	const leaf = (records: readonly string[]): RuntimeRule =>
+		({ type: 'SYMBOL', name: 'a', ...(records.length === 0 ? {} : { annotations: { emptyChoices: records } }) }) as unknown as RuntimeRule;
+	const open = { type: 'STRING', value: '(' };
+
+	it("puts the second body's records on the node that matches theirs, through bare nesting", () => {
+		const { ctx } = withWireContext('owner', () => {
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, leaf(['#0'])] } as unknown as RuntimeRule);
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [{ type: 'SEQ', members: [open] }, leaf(['#1'])] } as unknown as RuntimeRule);
+		});
+		const kept = ctx.deposits.get('_shared') as unknown as { members: readonly RuntimeRule[] };
+		expect(emptyChoicesAt(kept as unknown as RuntimeRule)).toEqual([]);
+		expect(emptyChoicesAt(kept.members[1])).toEqual(['#0', '#1']);
+	});
+
+	it('adds nothing for an empty choice the kept rule holds at the same position', () => {
+		const withEmpty = (): RuntimeRule => ({ type: 'SEQ', members: [open, { type: 'REPEAT', content: { type: 'CHOICE', members: [] } }] }) as unknown as RuntimeRule;
+		const { ctx } = withWireContext('owner', () => {
+			wireRegisterMintedRule('_shared', 'shared', withEmpty());
+			wireRegisterMintedRule('_shared', 'shared', withEmpty());
+		});
+		const kept = ctx.deposits.get('_shared');
+		expect(emptyChoicesAt(kept)).toEqual([]);
+		expect(emptyChoicesWithin(kept)).toHaveLength(1);
 	});
 });

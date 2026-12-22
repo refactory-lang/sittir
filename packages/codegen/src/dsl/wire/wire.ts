@@ -1,7 +1,7 @@
 import type { SittirRuleFn } from '@sittir/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
-import { emptyChoicesWithin, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
+import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoicesWithin, withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AnyRule } from '@sittir/model/rule';
@@ -38,7 +38,7 @@ import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName }
 import { divergeSharedLifts } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
-import { aliasOf, isBlank, isComplexBody, onlyAliasedSymbols, rulesEqual, withBareSequencesSpliced, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { aliasOf, isBlank, isComplexBody, isEmptyChoice, onlyAliasedSymbols, rulesEqual, splicedCounterparts, withBareSequencesSpliced, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
@@ -323,10 +323,12 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 		const alias = shown !== name;
 		const issue = alias ? wireAliasTargetIssue(name) : undefined;
 		if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
-		if (context.authoredRuleNames.has(name)) return;
-		if (alias && context.deposits.has(name)) throw new VerbRefusal('rule-name-taken', `alias '${shown}' mints '${name}', which the grammar already names`, { rule: name, to: shown });
+		const authored = context.authoredRuleNames.has(name);
+		if (!authored && context.deposits.has(name)) {
+			throw new VerbRefusal('rule-name-taken', `${alias ? `alias '${shown}' mints` : 'a variant mints'} '${name}', which the grammar already names`, { rule: name, to: shown });
+		}
 		context.mintedRules.set(name, { ...site, body });
-		wireRegisterSyntheticRule(name, body);
+		if (!authored) wireRegisterSyntheticRule(name, body);
 		return;
 	}
 	if (!rulesEqual(withBareSequencesSpliced(earlier.body), withBareSequencesSpliced(body))) {
@@ -335,9 +337,14 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 			sites: [{ kind: earlier.kind, path: earlier.path }, site]
 		});
 	}
+	if (context.authoredRuleNames.has(name)) return;
 	const kept = context.deposits.get(name) ?? earlier.body;
 	const held = emptyChoicesWithin(kept);
-	wireRegisterSyntheticRule(name, withEmptyChoices(kept, emptyChoicesWithin(body).filter((record) => !held.includes(record))));
+	const added = splicedCounterparts(kept, body).flatMap(([at, written]): [object, string[]][] => {
+		const records = written.filter((node) => !isEmptyChoice(node)).flatMap((node) => emptyChoicesAt(node).filter((record) => !held.includes(record)));
+		return records.length === 0 ? [] : [[at, records]];
+	});
+	wireRegisterSyntheticRule(name, withEmptyChoicesWithin(kept, new Map(added)));
 }
 
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {

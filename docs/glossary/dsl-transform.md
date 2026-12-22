@@ -759,7 +759,7 @@ A lift deposited under the patch-chosen name is stamped `annotations.hoisted`
 on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertype`):
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
-the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; otherwise an authored body of that name is left as authored; an alias onto a rule the layer already holds as a deposit is refused (`rule-name-taken`); and a second `alias()` that mints the same `ruleName` from a different body is refused (`edit-site-conflict`).
+the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; a mint onto a rule the layer already holds as a deposit is refused (`rule-name-taken`); an authored body of that name is left as authored; and a second mint of the same `ruleName` from a different body is refused (`edit-site-conflict`), the authored case included.
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::variantBranchIsUnmaterializable`
@@ -987,7 +987,7 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  */
 ```
 
-Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses an alias that collides with a rule already there (`edit-site-conflict`, `rule-name-taken`, `alias-target-invalid`) and leaves a body `rules:` authors as authored.
+Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses a mint that collides with a rule already there (`edit-site-conflict`, `rule-name-taken`, and for an alias `alias-target-invalid`) and leaves a body `rules:` authors as authored.
 
 The carved core carries the empty choices the carve erases (`factorOutEmptiness`) as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), relative to the member it was carved from, so the empty-choice diagnostic names them under the minted rule though the final rules no longer hold them.
 
@@ -1869,6 +1869,16 @@ The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in pa
 ### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
 
 Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
+
+### `packages/codegen/src/dsl/transform/transform.ts::refusedAtSite`
+
+Applies an edit entry inside `wire/wire.ts::wireEntry`, so everything the entry wrote under the role `undone` rolls back if it throws. A `VerbRefusal`, or an `ApplyPathSkip` read as `edit-site-missing`, becomes a diagnostic on the current rule naming `key`, and the result is `undefined`; any other error propagates. `appliedAtSite` is this with the split-display check on the edited rule, and `hoistedAtSites` runs a whole variant hoist through it.
+
+### `packages/codegen/src/dsl/transform/transform.ts::hoistedAtSites`
+
+Runs a variant hoist (`tryHoistSiblingVariants` or `hoistWithinArms`) over a set of variant entries as one refusable entry (`refusedAtSite`, under the entries' patch sites). A hoist mints one rule per variant, so a refusal at a later variant must not leave the earlier ones behind. On a refusal, every mint and lift edit the hoist made rolls back, the refusal is recorded as a diagnostic keyed by the entries, and the result marks every entry consumed with `rule` unchanged, so none of them is applied again in place. A hoist that does not apply (`null`) passes through, and its entries are applied one by one.
+
+Inside the hoist, `buildHoistedVariants` registers each variant under that variant's own patch site, so a refusal's `details.sites` names the arm that failed, not the first entry of the set.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

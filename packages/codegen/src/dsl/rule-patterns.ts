@@ -185,13 +185,50 @@ export function withoutBlankMembers<R extends RuleLike & { readonly members: rea
 
 type RuntimeNode = RuntimeRule & { readonly members?: readonly RuntimeNode[]; readonly content?: RuntimeNode };
 
+interface SplicedPosition {
+	readonly written: readonly RuntimeNode[];
+	readonly shape: RuntimeNode;
+	readonly members?: readonly SplicedPosition[];
+	readonly content?: SplicedPosition;
+}
+
+function splicedOf(rule: RuntimeNode): SplicedPosition {
+	const content = rule.content === undefined ? {} : { content: splicedOf(rule.content) };
+	if (rule.members === undefined || !isSeqType(rule.type)) return { written: [rule], shape: rule, ...(rule.members === undefined ? {} : { members: rule.members.map(splicedOf) }), ...content };
+	const absorbed: RuntimeNode[] = [];
+	const members = rule.members.map(splicedOf).flatMap((member) => {
+		if (!isSeqType(member.shape.type) && !isBlankArm(member.shape)) return [member];
+		absorbed.push(...member.written);
+		return member.members ?? [];
+	});
+	if (members.length === 1) return { ...members[0]!, written: [rule, ...absorbed, ...members[0]!.written] };
+	return { written: [rule, ...absorbed], shape: rule, members };
+}
+
+function shapedOf(position: SplicedPosition): RuntimeNode {
+	return {
+		...position.shape,
+		...(position.members === undefined ? {} : { members: position.members.map(shapedOf) }),
+		...(position.content === undefined ? {} : { content: shapedOf(position.content) })
+	};
+}
+
 export function withBareSequencesSpliced(rule: RuntimeNode): RuntimeNode {
-	const content = rule.content === undefined ? {} : { content: withBareSequencesSpliced(rule.content) };
-	if (rule.members === undefined) return { ...rule, ...content };
-	const members = rule.members.map(withBareSequencesSpliced);
-	if (!isSeqType(rule.type)) return { ...rule, members };
-	const spliced = withoutBlankMembers({ ...rule, members: members.flatMap((member) => (isSeqType(member.type) ? (member.members ?? []) : [member])) }, isBlankArm);
-	return spliced.members.length === 1 ? spliced.members[0]! : spliced;
+	return shapedOf(splicedOf(rule));
+}
+
+export function splicedCounterparts(rule: RuntimeNode, other: RuntimeNode): (readonly [RuntimeNode, readonly RuntimeNode[]])[] {
+	const pairs: (readonly [RuntimeNode, readonly RuntimeNode[]])[] = [];
+	const visit = (at: SplicedPosition, counterpart: SplicedPosition): void => {
+		pairs.push([at.written[0]!, counterpart.written]);
+		if (at.content !== undefined && counterpart.content !== undefined) visit(at.content, counterpart.content);
+		at.members?.forEach((member, i) => {
+			const twin = counterpart.members?.[i];
+			if (twin !== undefined) visit(member, twin);
+		});
+	};
+	visit(splicedOf(rule), splicedOf(other));
+	return pairs;
 }
 
 export function optionalContentOf<R extends RuleLike>(rule: R, blank: (rule: unknown) => boolean = isBlank): R | undefined {

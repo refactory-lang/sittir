@@ -9215,9 +9215,25 @@ The wrappers a minted body needs so that tree-sitter gives it the precedence its
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::withBareSequencesSpliced`
 
-A runtime rule with every bare nested sequence spliced into its parent sequence and every blank member dropped (`withoutBlankMembers` with `isBlankArm`); a sequence left with one member becomes that member. An empty `choice()` is not blank here and stays, because tree-sitter reads it as matching nothing. It applies at wire time the equivalence that `isSpliceableBareMember` applies in the IR, where a runtime `SEQ` inside a `SEQ` carries no field, separator or multiplicity of its own (those are `FIELD` and `REPEAT` wrappers). So `seq(seq('(', ':'), $.a)` and `seq('(', ':', $.a)` come out alike.
+The rendering of `splicedOf` (`shapedOf`): a runtime rule with every bare nested sequence spliced into its parent sequence and every blank member (`isBlankArm`) dropped; a sequence left with one member becomes that member. An empty `choice()` is not blank here and stays, because tree-sitter reads it as matching nothing. It applies at wire time the equivalence that `isSpliceableBareMember` applies in the IR, where a runtime `SEQ` inside a `SEQ` carries no field, separator or multiplicity of its own (those are `FIELD` and `REPEAT` wrappers). So `seq(seq('(', ':'), $.a)` and `seq('(', ':', $.a)` come out alike.
 
 It is a comparison form, not a rewrite: `wire/wire.ts::wireRegisterMintedRule` compares two mints of one name in this form and deposits the bodies as written.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SplicedPosition`
+
+One position of a rule's spliced form (`withBareSequencesSpliced`): `shape` is the written node whose type and fields the position takes, `members` and `content` are the positions under it, and `written` lists every written node that lands on it. `written[0]` is the outermost; after it come the bare sequences spliced into it, the blank members dropped from it, and, when a sequence collapsed to its one member, that member's own written nodes.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::splicedOf`
+
+The spliced form of a rule as a tree of `SplicedPosition`s. It is the one implementation of the splice: a `SEQ` member that is a sequence is spliced into its parent, a blank member (`isBlankArm`, so an empty `choice()` stays) is dropped, and a `SEQ` left with one member becomes that member. Each step records the written nodes it removed on the position that absorbs them. `withBareSequencesSpliced` renders the tree (`shapedOf`) and `splicedCounterparts` pairs two of them.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::shapedOf`
+
+Renders a `SplicedPosition` tree as a rule: each position's `shape` with its members and content replaced by theirs. Fields of the shape that are not members or content, annotations included, are kept as written.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::splicedCounterparts`
+
+For two rules whose spliced forms are equal (`rulesEqual` over `withBareSequencesSpliced`), each position of the first paired with the written nodes of the second at the same position: the first rule's outermost written node there (`SplicedPosition.written[0]`) and every written node of the second that lands there. It walks both spliced forms in step and pairs only positions both have, so it is meaningful only under that precondition. `wire/wire.ts::wireRegisterMintedRule` uses it to carry a second mint's empty-choice records onto the kept rule's matching nodes, through bare nesting the two bodies spell differently.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 
@@ -9297,3 +9313,7 @@ The rule without the provenance of its label, on the rule or on an alias's conte
 ### `packages/codegen/src/dsl/annotations.ts::withoutSelfVariant`
 
 A rule writer: returns the rule without a label naming `kind` as its own variant (`variantOf: kind` and the `definedBy` that goes with it), because a kind is not a variant of itself. Other annotations, such as `hoisted`, stay. Simplify's `flattenRules` calls it on each seq root, where the label arrives when arms labelled as that kind's variants factor into one seq. A SYMBOL or ALIAS root keeps its label, because `variantChildrenOf` reads it as a real variant child. It reads the bag inside the DSL layer and returns a rule, so the layering gate lists it with the writers, and the rule pass that calls it reads no bag.
+
+### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesWithin`
+
+A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
