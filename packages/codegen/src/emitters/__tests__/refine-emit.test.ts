@@ -471,10 +471,10 @@ describe('builder namespace — a refined kind carries its form factories', () =
 		]);
 		expect(wiring).toContain("import * as F from '../raw.js';");
 		expect(wiring).toContain(
-			"const ifaceBody: Overlay.Routes<Builders>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
+			"const ifaceBody: Overlay.Routes<Builders>[\"ifaceBody\"] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
 		);
 		expect(wiring).toContain(
-			"readonly ifaceBody: Builders['buildIfaceBody'] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"
+			"readonly ifaceBody: Builders[\"buildIfaceBody\"] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"
 		);
 		expect(wiring).toContain('ifaceBody: ifaceBody');
 	});

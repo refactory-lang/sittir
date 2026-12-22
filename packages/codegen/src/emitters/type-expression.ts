@@ -59,6 +59,8 @@ export function needsOperandParentheses(operand: TypeExpression): boolean {
 
 export const keyofType = (type: TypeExpression): TypeExpression => ({ kind: 'keyofType', type });
 
+export const typeofType = (name: string): TypeExpression => ({ kind: 'typeofType', name });
+
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
 
 export const stringPropertyName = (value: string): PropertyName => ({ kind: 'stringPropertyName', value });
@@ -107,8 +109,43 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
 		case 'literalType':
+		case 'typeofType':
 		case 'verbatimType':
 			return [];
+	}
+}
+
+export function replaceTypeIdentifiers(type: TypeExpression, replace: (name: string) => TypeExpression | undefined): TypeExpression {
+	const again = (inner: TypeExpression): TypeExpression => replaceTypeIdentifiers(inner, replace);
+	switch (type.kind) {
+		case 'typeIdentifier':
+			return replace(type.name) ?? type;
+		case 'genericType':
+			return { ...type, typeArguments: type.typeArguments.map(again) as [TypeExpression, ...TypeExpression[]] };
+		case 'unionType':
+		case 'intersectionType':
+			return { ...type, members: type.members.map(again) as [TypeExpression, TypeExpression, ...TypeExpression[]] };
+		case 'objectType':
+			return { ...type, members: type.members.map((member) => ({ ...member, type: again(member.type) })) };
+		case 'arrayType':
+			return { ...type, element: again(type.element) };
+		case 'tupleType':
+			return { ...type, elements: type.elements.map(again) };
+		case 'restType':
+		case 'readonlyType':
+		case 'parenthesizedType':
+		case 'keyofType':
+			return { ...type, type: again(type.type) };
+		case 'functionType':
+			return { ...type, returnType: again(type.returnType) };
+		case 'lookupType':
+			return { ...type, type: again(type.type), indexType: again(type.indexType) };
+		case 'predefinedType':
+		case 'qualifiedIdentifier':
+		case 'literalType':
+		case 'typeofType':
+		case 'verbatimType':
+			return type;
 	}
 }
 
@@ -128,6 +165,8 @@ export function referencedTypeNames(type: TypeExpression): string[] {
 				return [type.name];
 			case 'qualifiedIdentifier':
 				return [type.qualifier.split('.')[0]!];
+			case 'typeofType':
+				return [type.name.split('.')[0]!];
 			case 'verbatimType':
 				return wordsOf(type.text);
 			default:
@@ -168,6 +207,8 @@ export function printTypeExpression(type: TypeExpression): string {
 			return `...${printTypeExpression(type.type)}`;
 		case 'keyofType':
 			return `keyof ${grouped(type.type)}`;
+		case 'typeofType':
+			return `typeof ${type.name}`;
 		case 'readonlyType':
 			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
 		case 'objectType':

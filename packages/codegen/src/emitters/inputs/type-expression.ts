@@ -17,6 +17,7 @@ export type TypeExpression =
 	| { readonly kind: 'restType'; readonly type: TypeExpression }
 	| { readonly kind: 'readonlyType'; readonly type: TypeExpression }
 	| { readonly kind: 'keyofType'; readonly type: TypeExpression }
+	| { readonly kind: 'typeofType'; readonly name: string }
 	| { readonly kind: 'verbatimType'; readonly text: string };
 
 export type ComputedKey = Extract<TypeExpression, { readonly kind: 'qualifiedIdentifier' | 'literalType' }>;

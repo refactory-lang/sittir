@@ -1,6 +1,6 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import { needsOperandParentheses } from '../type-expression.ts';
-import { stringOf, type B, type TypeArgument } from './code.ts';
+import { codeKit, stringOf, type B, type TypeArgument } from './code.ts';
 
 export type OperandPosition = 'element' | 'union' | 'intersection';
 
@@ -84,6 +84,8 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.readonlyType(typeNodeOf(t, type.type, verbatim));
 		case 'keyofType':
 			return t.indexTypeQuery(operandOf(t, type.type, 'element', verbatim));
+		case 'typeofType':
+			return t.typeQuery({ expression: codeKit(t).queried(type.name.split('.')) });
 		case 'objectType':
 			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
 	}

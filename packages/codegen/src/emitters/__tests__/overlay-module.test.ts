@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { localRef, memberAt, moduleRef, objectOf, keyedRef, usedImports, withMembers, type Ref } from '../overlays/module.ts';
+import { printTypeExpression } from '../type-expression.ts';
+import { printValueExpression } from '../value-expression.ts';
+
+const shown = (ref: Ref): { value: string; type: string } => ({ value: printValueExpression(ref.value), type: printTypeExpression(ref.type) });
 
 describe('builder namespace wiring helpers', () => {
 	it('keeps only the imports the body names', () => {
@@ -9,9 +13,12 @@ describe('builder namespace wiring helpers', () => {
 	});
 
 	it('spells a builder module entry, a module builder and a wiring local with their types', () => {
-		expect(keyedRef('buildX')).toEqual({ value: "$at('buildX')", type: "Builders['buildX']", usesBuilders: true, refs: [] });
-		expect(moduleRef('F', 'buildX')).toEqual({ value: 'F.buildX', type: 'typeof F.buildX', usesBuilders: false, refs: [] });
-		expect(localRef('x')).toEqual({ value: 'x', type: "Overlay.Routes<Builders>['x']", usesBuilders: true, local: 'x', refs: ['x'] });
+		expect(shown(keyedRef('buildX'))).toEqual({ value: "$at('buildX')", type: 'Builders["buildX"]' });
+		expect(shown(moduleRef('F', 'buildX'))).toEqual({ value: 'F.buildX', type: 'typeof F.buildX' });
+		expect(shown(localRef('x'))).toEqual({ value: 'x', type: 'Overlay.Routes<Builders>["x"]' });
+		expect(localRef('x')).toMatchObject({ usesBuilders: true, local: 'x', refs: ['x'] });
+		expect(keyedRef('buildX')).toMatchObject({ usesBuilders: true, refs: [] });
+		expect(moduleRef('F', 'buildX')).toMatchObject({ usesBuilders: false, refs: [] });
 	});
 
 	it('records whether a type names the builder module, through members and spreads', () => {
@@ -37,22 +44,22 @@ describe('builder namespace wiring helpers', () => {
 	it('delegates a shared callable before attaching members, and attaches to an owned one', () => {
 		const members = [{ key: 'semi', ref: localRef('x$semi') }];
 		const shared = withMembers(keyedRef('buildX'), false, members);
-		expect(shared.value).toBe("Object.freeze(Object.assign(delegate($at('buildX')), { semi: x$semi } as const))");
-		expect(shared.type).toBe("Builders['buildX'] & { readonly semi: Overlay.Routes<Builders>['x$semi'] }");
+		expect(printValueExpression(shared.value)).toBe("Object.freeze(Object.assign(delegate($at('buildX')), { semi: x$semi } as const))");
+		expect(printTypeExpression(shared.type)).toBe('Builders["buildX"] & { readonly semi: Overlay.Routes<Builders>["x$semi"] }');
 		const owned = withMembers(localRef('x$arm'), true, members);
-		expect(owned.value).toBe('Object.freeze(Object.assign(x$arm, { semi: x$semi } as const))');
+		expect(printValueExpression(owned.value)).toBe('Object.freeze(Object.assign(x$arm, { semi: x$semi } as const))');
 	});
 
 	it('freezes members with no callable as a plain namespace', () => {
 		const namespace = withMembers(undefined, false, [{ key: 'a', ref: moduleRef('F', 'buildA') }]);
-		expect(namespace.value).toBe('Object.freeze({ a: F.buildA } as const)');
-		expect(namespace.type).toBe('{ readonly a: typeof F.buildA }');
+		expect(printValueExpression(namespace.value)).toBe('Object.freeze({ a: F.buildA } as const)');
+		expect(printTypeExpression(namespace.type)).toBe('{ readonly a: typeof F.buildA }');
 	});
 
 	it('types a spread member as the spread entry itself', () => {
 		const ref = withMembers(keyedRef('buildX'), false, [{ spread: localRef('sub') }]);
-		expect(ref.value).toBe("Object.freeze(Object.assign(delegate($at('buildX')), { ...sub } as const))");
-		expect(ref.type).toBe("Builders['buildX'] & Overlay.Routes<Builders>['sub']");
+		expect(printValueExpression(ref.value)).toBe("Object.freeze(Object.assign(delegate($at('buildX')), { ...sub } as const))");
+		expect(printTypeExpression(ref.type)).toBe('Builders["buildX"] & Overlay.Routes<Builders>["sub"]');
 	});
 
 	it('resolves a member path through members, locals and spreads', () => {
@@ -70,8 +77,8 @@ describe('builder namespace wiring helpers', () => {
 			['aliased', aliased]
 		]);
 		expect(memberAt(locals, host, ['arm'])).toBe(arm);
-		expect(memberAt(locals, host, ['alias', 'deep'])?.type).toBe("Overlay.Routes<Builders>['aliased$deep']");
-		expect(memberAt(locals, host, ['spread', 'inner'])?.type).toBe("Overlay.Routes<Builders>['sub$inner']");
+		expect(printTypeExpression(memberAt(locals, host, ['alias', 'deep'])!.type)).toBe('Overlay.Routes<Builders>["aliased$deep"]');
+		expect(printTypeExpression(memberAt(locals, host, ['spread', 'inner'])!.type)).toBe('Overlay.Routes<Builders>["sub$inner"]');
 		expect(memberAt(locals, host, ['missing'])).toBeUndefined();
 	});
 });

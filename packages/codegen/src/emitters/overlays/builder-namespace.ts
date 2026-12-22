@@ -25,6 +25,8 @@ import {
 import { refinedEntries, type RefinedEntry } from './refines.ts';
 import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
+import { printTypeExpression } from '../type-expression.ts';
+import { printValueExpression } from '../value-expression.ts';
 
 interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;
@@ -90,7 +92,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		`export type ${ANY_BUILDERS_TYPE} = ${BUILDER_SURFACES.map((surface) => `typeof ${buildersTypeOf(surface)}`).join(' | ')};`,
 		'',
 		`export interface ${ROUTES_TYPE}${generic} {`,
-		...decls.map((decl) => `\treadonly ${decl.name}: ${decl.type};`),
+		...decls.map((decl) => `\treadonly ${decl.name}: ${printTypeExpression(decl.type)};`),
 		'}',
 		'',
 		...combinatorBody
@@ -113,7 +115,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		`export type { ${ROUTES_TYPE} };`,
 		'',
 		`export interface ${GROUPS_TYPE}<${groupsUseBuilders ? '' : '_'}${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}> {`,
-		...[...groups].map(([key, members]) => `\treadonly ${propertyKey(key)}: ${members.type};`),
+		...[...groups].map(([key, members]) => `\treadonly ${propertyKey(key)}: ${printTypeExpression(members.type)};`),
 		'}',
 		'',
 		`export type ${GROUP_TYPE}<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}, K extends keyof ${GROUPS_TYPE}<${BUILDERS_TYPE}>> = ${GROUPS_TYPE}<${BUILDERS_TYPE}>[K];`
@@ -130,12 +132,12 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 	);
 
 	const irBody = [
-		`export interface ${IR_TYPE}${generic} ${namespace.type}`,
+		`export interface ${IR_TYPE}${generic} ${printTypeExpression(namespace.type)}`,
 		'',
 		`export function builderNamespace${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${IR_TYPE}<${BUILDERS_TYPE}> {`,
 		`\tconst ${BUILDERS_ACCESS} = <K extends keyof ${BUILDERS_TYPE}>(key: K): ${BUILDERS_TYPE}[K] => ${BUILDERS_PARAM}[key];`,
-		...decls.map((decl) => `\tconst ${decl.name}: ${localRef(decl.name).type} = ${decl.value};`),
-		`\treturn ${namespace.value};`,
+		...decls.map((decl) => `\tconst ${decl.name}: ${printTypeExpression(localRef(decl.name).type)} = ${printValueExpression(decl.value)};`),
+		`\treturn ${printValueExpression(namespace.value)};`,
 		'}'
 	];
 	const irFile = overlayFile(

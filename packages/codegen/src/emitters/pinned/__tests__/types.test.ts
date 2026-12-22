@@ -3,7 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType } from '../../type-expression.ts';
 import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -114,6 +114,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		lines.item({ kind: 'typeAlias', name: 'Named', exported: true, type: typeIdentifier('A') });
 		const text = await written('src/types.ts', { items: lines.items() });
 		expect(text).toBe('// Supertype unions\nexport type Named = A;\n');
+	});
+
+	it('writes the type of a module member, plain or dotted, and reads its names', async () => {
+		const text = await written('src/types.ts', {
+			items: [{ kind: 'interface', name: 'Ir', exported: true, members: [{ name: 'a', readonly: true, type: typeofType('F.buildA') }, { name: 'b', readonly: true, type: lookupType(typeofType('builders'), literalType('k')) }] }]
+		});
+		expect(text).toBe("export interface Ir {\n\treadonly a: typeof F.buildA;\n\treadonly b: (typeof builders)['k'];\n}\n");
+		expect(printTypeExpression(typeofType('F.buildA'))).toBe('typeof F.buildA');
 	});
 
 	it('refuses, at the model, a number literal the pinned decimal builder cannot write', () => {

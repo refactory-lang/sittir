@@ -254,6 +254,58 @@ A type-only export of everything a module exports.
 
 An item that brings names into a types module or passes them on: a named import, a namespace import or an export star. The module's imports open its item list, in the order the module lists them.
 
+### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
+
+The value a builder module computes, as data: a name, a member of a value, a call, a string, a non-negative integer, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces use, so the module's imports follow from what it names. Task 14 extends it with the forms the factory modules need.
+
+### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
+
+One member of an object value: a key with its value, or a spread of another value.
+
+### `packages/codegen/src/emitters/value-expression.ts::nameValue`
+
+A value that is a name in scope.
+
+### `packages/codegen/src/emitters/value-expression.ts::memberValue`
+
+The member of a value, read by name.
+
+### `packages/codegen/src/emitters/value-expression.ts::dottedValue`
+
+A member of a name, such as `F.buildX`.
+
+### `packages/codegen/src/emitters/value-expression.ts::callValue`
+
+A call of a value on argument values.
+
+### `packages/codegen/src/emitters/value-expression.ts::stringValue`
+
+A string value. It prints single-quoted and takes no escapes, since the strings a builder module holds are identifiers and kind names.
+
+### `packages/codegen/src/emitters/value-expression.ts::numberValue`
+
+A number value, a non-negative integer, so a kind id.
+
+### `packages/codegen/src/emitters/value-expression.ts::verbatimValue`
+
+A value held as text, for what a factory emitter writes as text. A test names each place one stays until the factory emitters build values.
+
+### `packages/codegen/src/emitters/value-expression.ts::objectValue`
+
+An object value with its members and whether it carries the `as const` assertion.
+
+### `packages/codegen/src/emitters/value-expression.ts::valueOfKindType`
+
+The value that spells the same kind as a kind discriminant type: the member of the kind enum, the string or the number.
+
+### `packages/codegen/src/emitters/value-expression.ts::printObjectKey`
+
+An object key as source: bare when an identifier, else quoted.
+
+### `packages/codegen/src/emitters/value-expression.ts::printValueExpression`
+
+A value expression as one line of source, for the places that still compose a module as text.
+
 ### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
 
 Builds a types module through the pinned builders: each item's statements, in order, as one program. Statements go in through the program's `statements` slot, because the variadic form places only its first argument.
@@ -7064,6 +7116,10 @@ The type expression of a rest element inside a tuple.
 
 The type expression of the keys of a type, `keyof T`. It takes parentheses as an array element or the object of a lookup.
 
+### `packages/codegen/src/emitters/type-expression.ts::typeofType`
+
+The type of a value named by a path, `typeof` that path: `typeof F.buildX`. The name is dotted; the first segment is the one the module imports.
+
 ### `packages/codegen/src/emitters/type-expression.ts::readonlyType`
 
 The readonly form of an array or a tuple. Anything else is refused, since TypeScript has no readonly form of it. Printed over an array it keeps the parentheses around the element, which is the text the list producers have always written.
@@ -7083,6 +7139,10 @@ The name of a property signature for a key: the key itself when it is an identif
 ### `packages/codegen/src/emitters/type-expression.ts::verbatimTypeTexts`
 
 The source text of every verbatim type inside a type expression, in the order the pinned builder consumes them.
+
+### `packages/codegen/src/emitters/type-expression.ts::replaceTypeIdentifiers`
+
+The type expression with each type identifier `replace` answers for swapped for what it returns, through every position. Text held by a verbatim type is not read; the caller handles it.
 
 ### `packages/codegen/src/emitters/type-expression.ts::childTypes`
 
@@ -13933,15 +13993,15 @@ The import lines the body uses, from the given import list.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref`
 
-A reference to a value in a generated module: its value and type expressions, and its local name or members.
+A reference to a value in a generated module: its value and type as expressions, and its local name or members.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::value`
 
-The value expression of the reference.
+The value of the reference, as a value expression.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::type`
 
-The type expression of the reference.
+The type of the reference, as a type expression.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesBuilders`
 

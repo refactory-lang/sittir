@@ -62,6 +62,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
 		case 'literalType':
+		case 'typeofType':
 			return [];
 	}
 }

@@ -11,7 +11,11 @@ import { classifyFactoryShape, ownTextLeaf, resolveDirectFactorySlot } from '../
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
 import { leadingOptionsSplit, listHasOptions, rowTuple, valueStorageExpr, type BuiltTypeSurface } from '../factories.ts';
 import { coOptionalBranchOfNode } from '../../compiler/model/factories.ts';
-import { kindDiscriminantExpr } from '../kind-discriminant.ts';
+import { kindDiscriminantExpr, kindDiscriminantType } from '../kind-discriminant.ts';
+import type { TypeExpression } from '../inputs/type-expression.ts';
+import type { ValueExpression } from '../inputs/value-expression.ts';
+import { genericType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, verbatimType } from '../type-expression.ts';
+import { callValue, dottedValue, memberValue, nameValue, printValueExpression, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import {
 	armConfigKeys,
 	mountCallOf,
@@ -172,8 +176,8 @@ function seatBearing(wires: PolymorphWires, kind: string, parentKind: string): b
 
 export interface Decl {
 	readonly name: string;
-	readonly type: string;
-	readonly value: string;
+	readonly type: TypeExpression;
+	readonly value: ValueExpression;
 	readonly refs: readonly string[];
 }
 
@@ -190,7 +194,7 @@ interface ArmEntry {
 	readonly children: Map<string, ArmEntry>;
 }
 
-function declare(out: ChunkOut, name: string, type: string, value: string, refs: readonly string[]): Ref {
+function declare(out: ChunkOut, name: string, type: TypeExpression, value: ValueExpression, refs: readonly string[]): Ref {
 	out.decls.push({ name, type, value, refs });
 	return localRef(name);
 }
@@ -275,8 +279,8 @@ function composeSeats(
 ): SeatedParent | undefined {
 	if (seats.length === 0) return undefined;
 	const p = seatParentRefs(wireSet.node, wires.coerceEmitted);
-	let strictExpr = p.strict.value;
-	let coerceExpr = p.coerce?.value;
+	let strictExpr: ValueExpression = p.strict.value;
+	let coerceExpr: ValueExpression | undefined = p.coerce?.value;
 	for (const seat of seats) {
 		out.combinators.push(...seat.method);
 		strictExpr = seat.apply(strictExpr, seat.child.strict);
@@ -292,8 +296,8 @@ function composeSeats(
 	}
 	const name = seatedKeyOf(wireSet.parentKey);
 	const seated = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
-	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, strictExpr));
-	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, coerceExpr));
+	out.seated.strict.push(seated('strict', `T.${wireSet.node.typeName}.BuildArgs`, returnTypeText(p.strict.type), printValueExpression(strictExpr)));
+	out.seated.loose.push(seated('loose', `T.${wireSet.node.typeName}.LooseArgs`, returnTypeText(p.coerce.type), printValueExpression(coerceExpr)));
 	out.seatedRefs.strict.push(...refsOf(p.strict.refs, ...seats.map((seat) => seat.seatedChildRefs)));
 	out.seatedRefs.loose.push(...refsOf(p.coerce.refs, ...seats.map((seat) => seat.seatedChildRefs)));
 	const ref = keyedRef(name);
@@ -340,8 +344,8 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 		'	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'
 	);
 	const branched = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
-	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, `ReturnType<${p.strict.type}>`, `K.${m}(${p.strict.value})`));
-	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, `ReturnType<${p.coerce.type}>`, `K.${m}(${p.coerce.value})`));
+	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, returnTypeText(p.strict.type), printValueExpression(combinatorCall(m, p.strict.value))));
+	out.seated.loose.push(branched('loose', `T.${wireSet.node.typeName}.LooseArgs`, returnTypeText(p.coerce.type), printValueExpression(combinatorCall(m, p.coerce.value))));
 	out.seatedRefs.strict.push(...p.strict.refs);
 	out.seatedRefs.loose.push(...p.coerce.refs);
 	const ref = keyedRef(name);
@@ -775,10 +779,10 @@ function tupleShape(k: string, m: string): SeatShape {
 
 interface SeatEmission {
 	readonly method: readonly string[];
-	readonly apply: (parentExpr: string, childRef: string) => string;
+	readonly apply: (parentExpr: ValueExpression, childRef: ValueExpression) => ValueExpression;
 	readonly typeFor?: (parentParamType: string, childArgsType: string, childConfigType: string, surface: 'strict' | 'loose') => string;
 	readonly groupTypeName: string;
-	readonly child: FlavorRefs<string>;
+	readonly child: FlavorRefs<ValueExpression>;
 	readonly seatedChildRefs: readonly string[];
 	readonly spread: boolean;
 }
@@ -811,15 +815,15 @@ function seatEmission(
 	const direct = resolveDirectFactorySlot(parent, nodeMap) !== undefined;
 	const parentStorage = storageNodeOf(parent);
 	const childKey = wires.keyByKind.get(seat.group.kind);
-	const child: FlavorRefs<string> =
+	const child: FlavorRefs<ValueExpression> =
 		childKey !== undefined && seatBearing(wires, seat.group.kind, parent.kind)
-			? { strict: seatedKeyOf(wires.byKind.get(seat.group.kind)!.parentKey), coerce: seatedKeyOf(wires.byKind.get(seat.group.kind)!.parentKey), set: seat.group.kind }
+			? { strict: nameValue(seatedKeyOf(wires.byKind.get(seat.group.kind)!.parentKey)), coerce: nameValue(seatedKeyOf(wires.byKind.get(seat.group.kind)!.parentKey)), set: seat.group.kind }
 			: {
-					strict: `F.${seat.group.rawFactoryName}`,
+					strict: dottedValue('F', seat.group.rawFactoryName!),
 					coerce: wires.coerceEmitted(seat.group)
-						? `C.${seat.group.fromFunctionName}`
+						? dottedValue('C', seat.group.fromFunctionName!)
 						: 'always' in seat && seat.always
-							? `F.${seat.group.rawFactoryName}`
+							? dottedValue('F', seat.group.rawFactoryName!)
 							: undefined
 				};
 	const s =
@@ -851,7 +855,7 @@ function seatEmission(
 				);
 	return {
 		method: s.method,
-		apply: (pe, c) => `K.${m}(${pe}, ${c})`,
+		apply: (pe, c) => combinatorCall(m, pe, c),
 		...(s.typeFor === undefined ? {} : { typeFor: s.typeFor }),
 		groupTypeName: seat.group.typeName,
 		child,
@@ -864,8 +868,8 @@ interface SubEmission {
 	readonly name: string;
 	readonly set?: string;
 	readonly method: readonly string[];
-	readonly apply: string;
-	readonly type: string;
+	readonly apply: ValueExpression;
+	readonly type: TypeExpression;
 	readonly refs: readonly string[];
 	readonly coercible: boolean;
 }
@@ -890,8 +894,8 @@ function emitSub(
 		const val = valueStorageExpr(sub.arm.storage, resolveFieldStorageInfo(sub.slot, nodeMap), wires.kindEntries);
 		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
 		const parent = p.coerce ?? p.strict;
-		const type = functionTypeOf(s.paramFor(parent.type, undefined), `ReturnType<${parent.type}>`);
-		return { name: m, method: s.method, apply: `K.${m}(${parent.value}, ${val})`, type, refs: parent.refs, coercible: p.coerce !== undefined };
+		const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parent.type), undefined), returnTypeText(parent.type)));
+		return { name: m, method: s.method, apply: combinatorCall(m, parent.value, verbatimValue(val)), type, refs: parent.refs, coercible: p.coerce !== undefined };
 	}
 
 	const c = childRefs(sub, wires, (kind) => seatBearing(wires, kind, parent.kind), paths);
@@ -905,8 +909,8 @@ function emitSub(
 	const coercible = wrap.coerce !== undefined && c.coerce !== undefined;
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
-	const type = functionTypeOf(s.paramFor(parentRef.type, childRef.type), `ReturnType<${parentRef.type}>`);
-	return { name: m, set: c.set, method: s.method, apply: `K.${m}(${parentRef.value}, ${childRef.value})`, type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
+	const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), printTypeExpression(childRef.type)), returnTypeText(parentRef.type)));
+	return { name: m, set: c.set, method: s.method, apply: combinatorCall(m, parentRef.value, childRef.value), type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
 }
 
 export interface WiringChunk {
@@ -922,13 +926,15 @@ export interface PolymorphsOverlay {
 	readonly entryRows: ReadonlyMap<string, string>;
 }
 
-export const REFERENCE = /(?<![\w$])(?<!(?<!\.)\.)[A-Za-z_$][\w$]*/g;
-
 export function declOf(name: string, ref: Ref): Decl {
 	return { name, type: ref.type, value: ref.value, refs: ref.refs };
 }
 
 const PATH_MARK = '\u0000';
+
+const returnTypeText = (type: TypeExpression): string => printTypeExpression(genericType('ReturnType', type));
+
+const combinatorCall = (method: string, ...args: ValueExpression[]): ValueExpression => callValue(dottedValue('K', method), ...args);
 
 function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl[] {
 	const byName = new Map(decls.map((decl) => [decl.name, decl]));
@@ -987,7 +993,7 @@ export function emitPolymorphsOverlay(
 		refAt: (name, path) => {
 			const key = String(pending.size);
 			pending.set(key, [name, ...path]);
-			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesBuilders: true, refs: [name] };
+			return { value: path.reduce<ValueExpression>((object, step) => memberValue(object, step), nameValue(name)), type: typeIdentifier(`${PATH_MARK}${key}${PATH_MARK}`), usesBuilders: true, refs: [name] };
 		}
 	};
 	const chainedByKind = new Map<string, Map<string, string[]>>();
@@ -1103,8 +1109,8 @@ export function emitPolymorphsOverlay(
 			const { name, child, nestedParentKey } = route;
 			if (route.leaf === true) {
 				if (route.unbuildable === true) continue;
-				const id = kindDiscriminantExpr(child.kind, nodeMap, wires.kindEntries);
-				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesBuilders: false, refs: [] } });
+				const id = kindDiscriminantType(child.kind, nodeMap, wires.kindEntries);
+				members.push({ key: name, ref: { value: valueOfKindType(id), type: typeofType(printTypeExpression(id)), usesBuilders: false, refs: [] } });
 				continue;
 			}
 			const target = nestedParentKey === undefined ? variantRouteOf(child, isBlankVariantName(route.name) ? parent.key : `${parent.key}.${name}`) : defaultRoutes.get(nestedParentKey);
@@ -1142,7 +1148,12 @@ export function emitPolymorphsOverlay(
 			return [key, (base === undefined ? undefined : memberAt(locals, base, path))?.type ?? routesType([name!, ...path])];
 		})
 	);
-	const resolve = (decl: Decl): Decl => ({ ...decl, type: decl.type.split(PATH_MARK).map((part, at) => (at % 2 === 1 ? resolved.get(part)! : part)).join('') });
+	const resolveText = (text: string): string => text.split(PATH_MARK).map((part, at) => (at % 2 === 1 ? printTypeExpression(resolved.get(part)!) : part)).join('');
+	const resolveType = (type: TypeExpression): TypeExpression =>
+		type.kind === 'verbatimType'
+			? verbatimType(resolveText(type.text))
+			: replaceTypeIdentifiers(type, (name) => (name.startsWith(PATH_MARK) ? resolved.get(name.split(PATH_MARK)[1]!) : undefined));
+	const resolve = (decl: Decl): Decl => ({ ...decl, type: resolveType(decl.type) });
 	const ordered = inDependencyOrder(chunks);
 	const irKeyByRoot = new Map<string, string>([
 		...bundleKeyedNodes(nodeMap).map((entry): [string, string] => [entry.exportName, entry.key]),
