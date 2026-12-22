@@ -397,8 +397,9 @@ Print the strict factory source that rebuilds a source file
 **Options**
 
 - `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
-- `-f, --file <path>` — Source file to rebuild
-- `-e, --export <name>` — Exported function name (default: rebuild<Basename>)
+- `-f, --file <path>` — Source file to rebuild; - reads standard input
+- `--source <text>` — Source text to rebuild, instead of --file
+- `-e, --export <name>` — Exported function name (default: rebuild<Basename>, or rebuildSource without a file name)
 - `-o, --out <path>` — Write the module here instead of stdout
 - `-s, --surface <strict|loose>` — Construction surface to spell: strict calls, or the loose contract (default: `strict`)
 - `-n, --nested <calls|configs>` — On the loose surface, nested compounds as builder calls or config objects (default: `calls`)

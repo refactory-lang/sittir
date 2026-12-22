@@ -1174,15 +1174,22 @@ export async function emitFactorySourceText(
 
 export interface EmitFactorySourceOptions extends EmitSurfaceOptions {
 	readonly grammar: string;
-	readonly file: string;
+	readonly file?: string;
+	readonly source?: string;
 	readonly exportName?: string;
 	readonly out?: string;
 }
 
+const STDIN_FILE = '-';
+const DEFAULT_EXPORT = 'rebuildSource';
+
 export async function run(opts: EmitFactorySourceOptions): Promise<number> {
-	const file = resolve(opts.file);
-	const source = readFileSync(file, 'utf8');
-	const exportName = opts.exportName ?? `rebuild${pascalCase(basename(file).replace(/\.[^.]+$/, ''))}`;
+	if ((opts.file === undefined) === (opts.source === undefined)) {
+		throw new Error('emit-factory-source: give exactly one of --file and --source');
+	}
+	const named = opts.file !== undefined && opts.file !== STDIN_FILE ? resolve(opts.file) : undefined;
+	const source = opts.source ?? readFileSync(named ?? 0, 'utf8');
+	const exportName = opts.exportName ?? (named ? `rebuild${pascalCase(basename(named).replace(/\.[^.]+$/, ''))}` : DEFAULT_EXPORT);
 	const printed = await emitFactorySourceText(opts.grammar, source, exportName, opts);
 	if (opts.out) writeFileSync(resolve(opts.out), printed);
 	else process.stdout.write(printed);
