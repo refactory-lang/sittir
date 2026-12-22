@@ -1891,9 +1891,9 @@ Applies an edit entry inside `wire/wire.ts::wireEntry`, so everything the entry 
 `refusedAtSite` for a set of entries applied together: it runs under the entries' patch sites, and a refusal is keyed by their keys joined. Each variant hoist goes through it as one refusable entry, because a hoist mints one rule per variant and a refusal at a later variant must not leave the earlier ones behind.
 
 - **The sibling hoist** (`tryHoistSiblingVariants` in `applyVariantPatches`) is one group: on a refusal its entries all count as consumed, with the rule unchanged, so none is applied again in place.
-- **The hoist within arms** (`hoistWithinArms`) runs one such entry per arm group. A refusal drops only that arm's entries, and the other arms still hoist or fall through to ordinary entry handling, with their own diagnostics.
+- **The hoist within arms** (`hoistWithinArms`) runs one such entry per arm group. A refusal drops only that arm's entries, and the other arms still hoist or fall through to ordinary entry handling, with their own diagnostics. An arm that hoists becomes several arms, so the arms after it move. `hoistWithinArms` returns `place`, which maps a path written against the arms before the hoist to the same arm after it, and `applyVariantPatches` uses it for the entries left over and for clearing sibling defaults.
 
-Inside a hoist, `buildHoistedVariants` registers each variant under that variant's own authored key (`tryHoistSiblingVariants`'s `authoredKey`, which maps a key relative to an arm back to the key as written), so a conflict's `details.sites` names the arm that failed by the path the author wrote.
+Inside a hoist, `buildHoistedVariants` registers each variant under that variant's own full key (`tryHoistSiblingVariants`'s `authoredKey`, which maps a key relative to an arm back to the full one), so a conflict's `details.sites` names the arm that failed. That key is not always the one the author wrote: gathering a choice's arms (`gatheredVariantArms`) rewrites keys first, and when two entries spell one arm differently (`0/1/0` and `-2/1/0`), the later spelling is reported for both. The entry is refused either way; only the path in the message is less exact.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::EnrichLiftArm`
 

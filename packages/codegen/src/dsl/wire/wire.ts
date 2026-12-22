@@ -319,32 +319,35 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 	if (context === null) throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
 	const site = { kind: context.currentRuleKind ?? '', path: context.activeEntryPath ?? '' };
 	const earlier = context.mintedRules.get(name);
+	const authored = context.authoredRuleNames.has(name);
+	const inherited = !authored && Object.hasOwn(context.baseRuleBodies, name) ? context.baseRuleBodies[name] : undefined;
+	const differs = (held: RuntimeRule): boolean => !rulesEqual(withBareSequencesSpliced(held), withBareSequencesSpliced(body));
 	if (earlier === undefined) {
 		const alias = shown !== name;
 		const issue = alias ? wireAliasTargetIssue(name) : undefined;
 		if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
-		const authored = context.authoredRuleNames.has(name);
-		if (!authored && context.deposits.has(name)) {
+		if (!authored && (context.deposits.has(name) || (inherited !== undefined && differs(inherited)))) {
 			throw new VerbRefusal('rule-name-taken', `${alias ? `alias '${shown}' mints` : 'a variant mints'} '${name}', which the grammar already names`, { rule: name, to: shown });
 		}
 		context.mintedRules.set(name, { ...site, body });
-		if (!authored) wireRegisterSyntheticRule(name, body);
+		if (!authored && inherited === undefined) wireRegisterSyntheticRule(name, body);
 		return;
 	}
-	if (!rulesEqual(withBareSequencesSpliced(earlier.body), withBareSequencesSpliced(body))) {
+	if (differs(earlier.body)) {
 		throw new VerbRefusal('edit-site-conflict', `'${earlier.kind}' at '${earlier.path}' and '${site.kind}' at '${site.path}' mint '${name}' two ways`, {
 			rule: name,
 			sites: [{ kind: earlier.kind, path: earlier.path }, site]
 		});
 	}
-	if (context.authoredRuleNames.has(name)) return;
+	if (authored || inherited !== undefined) return;
 	const kept = context.deposits.get(name) ?? earlier.body;
 	const held = emptyChoicesWithin(kept);
-	const added = splicedCounterparts(kept, body).flatMap(([at, written]): [object, string[]][] => {
+	const added = new Map<object, string[]>();
+	for (const [at, written] of splicedCounterparts(kept, body)) {
 		const records = written.filter((node) => !isEmptyChoice(node)).flatMap((node) => emptyChoicesAt(node).filter((record) => !held.includes(record)));
-		return records.length === 0 ? [] : [[at, records]];
-	});
-	wireRegisterSyntheticRule(name, withEmptyChoicesWithin(kept, new Map(added)));
+		if (records.length > 0) added.set(at, [...(added.get(at) ?? []), ...records]);
+	}
+	wireRegisterSyntheticRule(name, withEmptyChoicesWithin(kept, added));
 }
 
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {

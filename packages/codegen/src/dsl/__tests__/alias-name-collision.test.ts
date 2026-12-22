@@ -166,6 +166,16 @@ describe('variant() hoists within the arms of a choice', () => {
 		expect(leavesOf(rules.src_y)).toEqual(['(', ':', 'c', ')']);
 	});
 
+	it('apply an entry left over in a later arm to that arm, though an earlier arm hoisted into several', async () => {
+		const { rules, codes } = await evaluatedWith(
+			"src: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), seq('(', choice(seq(';', $.b), $.a), ')'), seq('{', choice(seq(';', $.c), $.b), '}')), source: ($) => repeat($.src)",
+			"edits: { src: { '0/1/0': variant('v'), '0/1/1': variant('w'), '2/1/0': variant('z', { default: true }) } }"
+		);
+		expect(codes('edit-site-missing')).toEqual([]);
+		expect(leavesOf(rules.src_z)).toEqual([';', 'c']);
+		expect(Object.values(rules).filter((rule) => JSON.stringify(rule).includes('"name":"src_z"')).map(leavesOf)).toEqual([['{', 'src_z', 'b', '}']]);
+	});
+
 	it('name the authored path of each site in a conflict', async () => {
 		const { codes } = await evaluatedWith(
 			"_s1: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), $.c), _s2: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.c)), ']'), $.b), host: ($) => seq($.a, $.b)",
@@ -174,6 +184,48 @@ describe('variant() hoists within the arms of a choice', () => {
 		expect(codes('edit-site-conflict')).toEqual([
 			expect.objectContaining({ details: expect.objectContaining({ rule: 'host_w', sites: [{ kind: 'host', path: '0/1/1' }, { kind: 'host', path: '0/1/1' }] }) })
 		]);
+	});
+});
+
+describe('alias() entries of one name over the same arm of two copies', () => {
+	it.each([
+		['refuse the second when that copy edited the arm', "edit(copy('src', { name: '_two' }), { '0/2': field('right') })", 1],
+		['share one rule when neither copy edited it', "copy('src', { name: '_two' })", 0]
+	])('%s, and leave the source its own arm', async (_case, second, conflicts) => {
+		const { rules, codes } = await evaluatedWith(
+			"src: ($) => choice(seq($.a, ',', $.b), $.b), host: ($) => seq($.a, $.c)",
+			`rules: { host: ($) => seq(edit(copy('src', { name: '_one' }), { 0: alias('shared') }), edit(${second}, { 0: alias('shared') })) }`
+		);
+		expect(codes('edit-site-missing')).toEqual([]);
+		expect(codes('edit-site-conflict')).toEqual(Array(conflicts).fill(expect.objectContaining({ ownerKind: 'host', details: expect.objectContaining({ rule: '_shared' }) })));
+		expect(leavesOf(rules._shared)).toEqual(['a', ',', 'b']);
+		expect(JSON.stringify(rules._shared)).not.toContain('"right"');
+		expect(JSON.stringify(rules._one)).toContain('"_shared"');
+		expect(JSON.stringify(rules._two).includes('"_shared"')).toBe(conflicts === 0);
+		expect(JSON.stringify(rules.src)).not.toContain('"_shared"');
+	});
+});
+
+describe('a mint of a name the base already has', () => {
+	it("is rule-name-taken for a hoisted variant with a different body, and the arm does not take the base rule's", async () => {
+		const { rules, codes } = await evaluatedWith(
+			"src: ($) => seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), src_w: ($) => seq('~', $.b)",
+			"edits: { src: { '1/0': variant('v'), '1/1': variant('w') } }"
+		);
+		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: 'src', details: expect.objectContaining({ rule: 'src_w' }) })]);
+		expect(rules.src_v).toBeUndefined();
+		expect(leavesOf(rules.src)).toEqual(['[', ';', 'a', ':', 'b', ']']);
+		expect(leavesOf(rules.src_w)).toEqual(['~', 'b']);
+	});
+
+	it.each([
+		['a different body', "seq('~', $.a)", 1, ['~', 'a']],
+		['an equal body', "seq(';', $.a)", 0, [';', 'a']]
+	])('is refused for an alias in the first layer only with a different body (%s)', async (_case, held, refusals, leaves) => {
+		const { rules, codes } = await evaluatedWith(`src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), _shared: ($) => ${held}, host: ($) => $._shared`, "edits: { src: { '1/0': alias('shared') } }");
+		expect(codes('rule-name-taken')).toHaveLength(refusals);
+		expect(leavesOf(rules._shared)).toEqual(leaves);
+		expect(JSON.stringify(rules.src).includes('"_shared"')).toBe(refusals === 0);
 	});
 });
 
@@ -257,6 +309,18 @@ describe('an equal mint of a name already minted', () => {
 		const kept = ctx.deposits.get('_shared') as unknown as { members: readonly { members: readonly RuntimeRule[] }[] };
 		expect(emptyChoicesAt(kept.members[1] as unknown as RuntimeRule)).toEqual(['#1']);
 		expect(kept.members[1]!.members.flatMap((arm) => emptyChoicesAt(arm))).toEqual([]);
+	});
+
+	it('keeps every record that lands on one node', () => {
+		const { ctx } = withWireContext('owner', () => {
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, { type: 'CHOICE', members: [] }] } as unknown as RuntimeRule);
+			wireRegisterMintedRule('_shared', 'shared', {
+				type: 'SEQ',
+				annotations: { emptyChoices: ['#1'] },
+				members: [open, { type: 'SEQ', annotations: { emptyChoices: ['#2'] }, members: [{ type: 'CHOICE', members: [] }] }]
+			} as unknown as RuntimeRule);
+		});
+		expect(emptyChoicesAt(ctx.deposits.get('_shared'))).toEqual(['#1', '#2']);
 	});
 
 	it('keeps a record whose position the kept deposit no longer has, on its nearest matching ancestor', () => {

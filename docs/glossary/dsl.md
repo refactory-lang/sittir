@@ -9239,7 +9239,13 @@ Maps every written node of `other` onto a node of `rule`, by walking both splice
 - **Unmatched children.** A child that has no equal counterpart, with everything under it (`everyWrittenAt`), lands on the current position's node. That covers an optional whose blank arms are spelled differently (equal as `OPTIONAL`, different by member index) and a kept rule rewritten since it was first proposed, so no node of `other` is dropped and none lands on an unrelated node.
 - **A position's node** is its outermost written node (`SplicedPosition.written[0]`), or the enclosing position's node when that is an empty `choice()`, whose diagnostic reads only its own identity.
 
+Several pairs may name one node, so a caller collects them rather than keeping the last. Nodes are compared by identity: a node object the kept rule holds at two positions is one target, and what lands on it shows at both. A rule that is itself an empty `choice()` has no enclosing node, so what lands there is not reported beside the choice's own record.
+
 `wire/wire.ts::wireRegisterMintedRule` uses it to carry a second mint's empty-choice records onto the kept rule, through bare nesting the two bodies spell differently.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::everyWrittenAt`
+
+Every written node at a `SplicedPosition` and under it: the position's own `written` nodes, then those of its members and its content. `splicedCounterparts` uses it for a child that has no equal counterpart, so everything under that child still lands on a node of the kept rule.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

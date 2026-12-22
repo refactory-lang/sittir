@@ -532,8 +532,9 @@ function applyVariantPatches(
 	const deferred = new Set(inArms.map(([key]) => key));
 	let result = hoisted ? hoisted.rule : rule;
 	const missed = new Set<string>();
+	let place = (path: readonly PathSegment[]): readonly PathSegment[] => path;
 	const applyEntry = ([key, value]: readonly [string, VariantPlaceholder]): void => {
-		const segments = parsePath(key);
+		const segments = place(parsePath(key));
 		const current = result;
 		try {
 			const applied = appliedAtSite(key, () =>
@@ -552,12 +553,12 @@ function applyVariantPatches(
 		if (!hoisted?.consumed.has(entry[0]) && !deferred.has(entry[0])) applyEntry(entry);
 	}
 	const armHoist = inArms.length === 0 ? null : wireWithPatchSites(patchSitesOf(inArms), () => hoistWithinArms(result, inArms));
-	if (armHoist !== null) result = armHoist.rule;
+	if (armHoist !== null) ({ rule: result, place } = armHoist);
 	for (const entry of inArms) {
 		if (!armHoist?.consumed.has(entry[0])) applyEntry(entry);
 	}
 	for (const [key, value] of variantEntries) {
-		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, parsePath(key));
+		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, place(parsePath(key)));
 	}
 	registerIfPureVariantChoice(result);
 	return result;
@@ -597,7 +598,7 @@ function entriesInUnnamedArms(
 function hoistWithinArms(
 	rule: RuntimeRule,
 	entries: ReadonlyArray<[string, VariantPlaceholder]>
-): { rule: RuntimeRule; consumed: Set<string> } | null {
+): { rule: RuntimeRule; consumed: Set<string>; place: (path: readonly PathSegment[]) => readonly PathSegment[] } | null {
 	const { precs: precStack, core } = peelPrecs(rule);
 	const arms = membersOf(core);
 	const byArm = new Map<number, [string, VariantPlaceholder][]>();
@@ -622,9 +623,15 @@ function hoistWithinArms(
 		erased.push(...emptyChoicesAt(hoisted.rule));
 		for (const [key] of armEntries) consumed.add(key);
 	}
-	if (hoistedArms.size === 0) return consumed.size === 0 ? null : { rule, consumed };
+	if (hoistedArms.size === 0) return consumed.size === 0 ? null : { rule, consumed, place: (path) => path };
+	const place = (path: readonly PathSegment[]): readonly PathSegment[] => {
+		const [head, ...rest] = path;
+		if (head?.kind !== 'index') return path;
+		const before = arms.slice(0, memberIndex(head.value, arms.length));
+		return [{ ...head, value: before.reduce((at, _arm, i) => at + (hoistedArms.get(i)?.length ?? 1), 0) }, ...rest];
+	};
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed, place };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
