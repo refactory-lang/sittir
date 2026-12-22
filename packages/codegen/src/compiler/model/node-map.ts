@@ -579,10 +579,6 @@ export function finalSeatValuesOf({ values, finalKinds }: { readonly values: rea
 	return sequencedValues([rest, values.map((v) => ({ ...v, multiplicity: 'single' as const }))]);
 }
 
-export function mergeArmValues(slots: readonly AssembledNonterminal[]): AssembledNonterminalInit['armValues'] {
-	return slots.every((slot) => slot.armValues === undefined) ? undefined : slots.flatMap((slot) => slot.armValues ?? [slot.values]);
-}
-
 function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNonterminal], ctx: SlotFoldCtx): AssembledNonterminal {
 	const values = sequenceValues([existing, f]);
 	return (existing.isUnnamed && !f.isUnnamed ? f : existing).with({
@@ -593,8 +589,7 @@ function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNont
 		trailingDelimiter: mergeDelimiterMode([existing.trailingDelimiter, f.trailingDelimiter]),
 		leadingDelimiter: mergeDelimiterMode([existing.leadingDelimiter, f.leadingDelimiter]),
 		sourceRuleIds: mergeSourceRuleIds(existing.sourceRuleIds, f.sourceRuleIds),
-		arms: mergeArmsHeld([existing.arms, f.arms]),
-		armValues: ctx.inSequence ? undefined : mergeArmValues([existing, f])
+		arms: mergeArmsHeld([existing.arms, f.arms])
 	});
 }
 
@@ -1161,7 +1156,13 @@ export function dedupeValues(values: NodeOrTerminal[]): NodeOrTerminal[] {
 		if (at === undefined) {
 			seen.set(key, result.length);
 			result.push(v);
-		} else result[at] = withUnitedWordFacts(result[at]!);
+		} else result[at] = withWidestCount(withUnitedWordFacts(result[at]!));
+		function withWidestCount(held: NodeOrTerminal): NodeOrTerminal {
+			const { minimum, maximum, ...rest } = held;
+			const least = minimum === undefined || v.minimum === undefined ? undefined : Math.min(minimum, v.minimum);
+			const most = maximum === undefined || v.maximum === undefined ? undefined : Math.max(maximum, v.maximum);
+			return least === minimum && most === maximum ? held : ({ ...rest, ...(least === undefined ? {} : { minimum: least }), ...(most === undefined ? {} : { maximum: most }) } as NodeOrTerminal);
+		}
 		function withUnitedWordFacts(held: NodeOrTerminal): NodeOrTerminal {
 			if (v.relaxedKeywords === undefined && v.reservedWordsets === undefined) return held;
 			const relaxed = new Set([...(held.relaxedKeywords ?? []), ...(v.relaxedKeywords ?? [])]);
@@ -1567,7 +1568,6 @@ export interface AssembledNonterminalInit {
 	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
-	readonly armValues?: readonly (readonly NodeOrTerminal[])[];
 	storageInfo?: FieldStorageInfo;
 }
 
@@ -1669,7 +1669,6 @@ export class AssembledNonterminal implements SlotShape {
 	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
-	readonly armValues?: readonly (readonly NodeOrTerminal[])[];
 	storageInfo?: FieldStorageInfo;
 	optionDefaultArm?: string;
 	optionDefaultKind?: string;
@@ -1739,7 +1738,6 @@ export class AssembledNonterminal implements SlotShape {
 		this.declaredRequired = init.declaredRequired;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
-		this.armValues = init.armValues;
 		this.storageInfo = init.storageInfo;
 	}
 
@@ -1757,7 +1755,6 @@ export class AssembledNonterminal implements SlotShape {
 			declaredRequired: this.declaredRequired,
 			coOptional: this.coOptional,
 			arms: this.arms,
-			armValues: this.armValues,
 			storageInfo: this.storageInfo,
 			...overrides
 		});

@@ -352,7 +352,13 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	for (const node of nodes.values()) {
 		markUserFacing(node, userFacingCtx);
 	}
-	linkFolds(nodes, new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })), normalized.generatedIdTables.folds);
+	linkFolds({
+		nodes,
+		rules: normalized.normalizedRules,
+		derive: { kindEntries, simplifiedRules: normalized.rules, displayLexemes: normalized.displayLexemes },
+		folds: new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })),
+		idFolds: normalized.generatedIdTables.folds
+	});
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}

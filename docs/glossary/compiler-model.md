@@ -284,6 +284,10 @@ sees no literal there; the slot types as `string` and its guard is the pattern.
  * The merge strategy for name-conflicts: if the same node name appears with
  * different multiplicities in different choice arms, keep BOTH entries — the
  * per-value shape is the point.
+ *
+ * Two entries that are one here may still differ in how many items they take: the
+ * one kept takes the fewest and the most of either, and no maximum where either
+ * has none, so the order they come in doesn't matter.
  */
 ```
 
@@ -5257,7 +5261,7 @@ Whether the list's separator also comes after its last item: the elements slot's
 
 ### `packages/codegen/src/compiler/model/node-map.ts::mergedSlot`
 
-One slot from two of the same name: the values sequenced and deduplicated by kind, the delimiter flags joined, the source rule ids and the arm stamps merged (`mergeArmsHeld`), and each arm's own values joined (`mergeArmValues`) or, in a sequence, dropped. The named one of the two is the merged slot's identity, whichever comes first. `mergeSlotsByName` folds same-named fields with it, and `mergeExclusiveSlots` folds same-named slots of exclusive arms.
+One slot from two of the same name: the values sequenced and deduplicated by kind, the delimiter flags joined, the source rule ids and the arm stamps merged (`mergeArmsHeld`). The named one of the two is the merged slot's identity, whichever comes first. `mergeSlotsByName` folds same-named fields with it, and `mergeExclusiveSlots` folds same-named slots of exclusive arms.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::ruleChildren`
 
@@ -7438,7 +7442,7 @@ A wrapper chain as a slot that holds copies reads through it: the same wrappers,
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotOf`
 
-The slot named as `inner` is on the kind `holder` holds (`node-map.ts::foldedKindOf`): `inner` itself where any value holds the whole kind, a copy's own slot where every value holds that copy, and the values of all of them where they hold different copies. A slot's loose input reads the items of the list it holds from here too (`emitters/types.ts::wrapChildrenListHint`).
+The slot named as `inner` is on the kind `holder` holds (`node-map.ts::foldedKindOf`): `inner` itself where any value holds the whole kind, a copy's own slot where every value holds that copy, and the values of all of them where they hold different copies, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first. A slot's loose input reads the items of the list it holds from here too (`emitters/types.ts::wrapChildrenListHint`).
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
 
@@ -8426,12 +8430,4 @@ The source of a copy folded into the display that shows its source, stamped by `
 ### `packages/codegen/src/compiler/model/node-map.ts::DisplayRef`
 
 The facts `displayRefOf` gives a reference that is shown as a display: the display's name, the kind id stored there, and the source of a copy held at a fold's display.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::armValues`
-
-What each arm of the slot's choice holds by itself, with that arm's own multiplicity and fewest and most items. The slot's `values` can't say it: a choice whose arms fill one slot gives every value the strongest arm's multiplicity (`collect-slots.ts::buildSlot`), so a kind one arm takes once reads as a list there. Absent where the slot is no choice of arms, and dropped where a sequence fills the slot twice (`mergedSlot`), since no one arm then says what the slot holds. `alias-envelopes.ts::admittedKinds` reads the item counts from it.
-
-### `packages/codegen/src/compiler/model/node-map.ts::mergeArmValues`
-
-The `armValues` of a slot merged from the slots of a choice's arms: each slot's own, or its values as one arm where it has none. Absent when none of them has any, since the merged values then keep each arm's multiplicity themselves.
 
