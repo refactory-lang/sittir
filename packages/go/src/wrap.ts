@@ -6066,7 +6066,8 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,
@@ -6154,7 +6155,8 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,

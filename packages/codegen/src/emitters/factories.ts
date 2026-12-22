@@ -3340,6 +3340,17 @@ export function listSlotHints(node: AssembledNode, nodeMap: NodeMap): readonly {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, empty }) => ({ slot: slot.propertyName, kind, empty }));
 }
 
+function formsSpecOf(forms: readonly AssembledNode[] | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	if (forms === undefined || forms.length === 0) return '';
+	const held = membershipKindsOf(forms.map((form) => form.kind), nodeMap);
+	const exprs = (kinds: readonly string[]): string => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)).join(', ');
+	const units = held.filter((kind) => {
+		const member = nodeMap.nodes.get(kind);
+		return member !== undefined && storageNodeOf(member).storage === 'kindId';
+	});
+	return `, forms: [${exprs(held)}]${units.length === 0 ? '' : `, units: [${exprs(units)}]`}`;
+}
+
 function listSlotSpecs(
 	node: AssembledNode,
 	nodeMap: NodeMap,
@@ -3348,7 +3359,7 @@ function listSlotSpecs(
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, wrappers, forms }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${forms === undefined || forms.length === 0 ? '' : `, forms: [${membershipKindsOf(forms.map((form) => form.kind), nodeMap).map((held) => kindDiscriminantExpr(held, nodeMap, kindEntries)).join(', ')}]`}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf(forms, nodeMap, kindEntries)}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }
