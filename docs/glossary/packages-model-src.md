@@ -335,7 +335,7 @@ What a slot's value holds that the record writes: its multiplicity, the storage 
 
 ### `packages/model/src/node-model.ts::SlotShape`
 
-What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it.
+What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
@@ -491,7 +491,7 @@ One step of a member's build path: a slot of an owning kind, narrowed to its fir
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot`
 
-A slot as the bindings read it and the portable node model writes it: the record's slot members the bindings keep (name, property name, required, multiple, chain) and the facts only the bindings derive: its storage under the portable file's own name (`storage`, the record's `storageInfo`: the two files keep two names until a part may change `node-model-portable.json5`), its kinds and terminals, contextual keywords, fixed tokens, the registered and value-source flags, mounts, flattens and tuples.
+A slot as the bindings read it and the portable node model writes it: the record's slot members the bindings keep (name, property name, required, multiple, minimum, chain) and the facts only the bindings derive: its storage under the portable file's own name (`storage`, the record's `storageInfo`: the two files keep two names until a part may change `node-model-portable.json5`), its kinds and terminals, contextual keywords, fixed tokens, the registered and value-source flags, mounts, flattens and tuples.
 
 ### `packages/model/src/node-model-portable.ts::ModelSlot::mounts`
 
@@ -627,7 +627,7 @@ Whether a route holds a whole list in one place: the route is repeated (`multipl
 
 ### `packages/model/src/portable-seats.ts::buildsOnlyItem`
 
-Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route `nonEmpty` and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `nonEmpty` stamp, and the generated build's emitter all read it here.
+Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route with a `minimum` of one and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `minimum` stamp, and the generated build's emitter all read it here.
 
 ### `packages/model/src/portable-seats.ts::reachApart`
 

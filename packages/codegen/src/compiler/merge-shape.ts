@@ -5,6 +5,7 @@ export interface MergeSlotShape {
 	readonly name: string;
 	readonly required: boolean;
 	readonly multiple: boolean;
+	readonly minimum?: 0 | 1 | 2;
 }
 
 export interface MergeShape {
@@ -50,13 +51,15 @@ export function leadsDiffer(first: MergeShape, other: MergeShape): boolean {
 
 function leadDifference(first: MergeShape, other: MergeShape): string | undefined {
 	const theirs = leadsOf(other.template);
+	const needsTwo = (shape: MergeShape, name: string): boolean => shape.slots.find((slot) => slot.name === name)?.minimum === 2;
 	const differing = leadsOf(first.template).flatMap((ours, at) => (ours.leading === theirs[at]!.leading ? [] : [{ ours, given: theirs[at]! }]));
 	if (differing.length > 1) return `'${first.kind}' and '${other.kind}' lead ${differing.length} lists with their separators differently, and a fold writes a separator by its item count for one list alone`;
 	for (const { ours, given } of differing) {
 		const modes = new Set([ours.leading ?? 'none', given.leading ?? 'none']);
-		const kinds = ours.slot === undefined ? undefined : first.slotKinds?.[ours.slot];
-		if (modes.has('mandatory') && modes.has('none') && kinds !== undefined && same(kinds, other.slotKinds?.[ours.slot!])) continue;
-		return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold writes that separator by its item count only where one leads with it, the other doesn't, and both lists hold the same kinds`;
+		const kinds = ours.slot === undefined ? undefined : first.slotKinds?.[ours.slot.at];
+		const [led, bare] = ours.leading === 'mandatory' ? [first, other] : [other, first];
+		if (modes.has('mandatory') && modes.has('none') && kinds !== undefined && same(kinds, other.slotKinds?.[ours.slot!.at]) && !needsTwo(led, ours.slot!.name) && needsTwo(bare, ours.slot!.name)) continue;
+		return `'${first.kind}' and '${other.kind}' lead a list with its separator differently, and a fold writes that separator by its item count only where one leads with it and takes one item, the other doesn't and needs two, and both lists hold the same kinds`;
 	}
 	return undefined;
 }
@@ -69,12 +72,17 @@ function visitLayout(layout: unknown, visit: (node: Readonly<Record<string, unkn
 	}
 }
 
-function leadsOf(layout: unknown): readonly { readonly leading: unknown; readonly slot: number | undefined }[] {
-	const leads: { readonly leading: unknown; readonly slot: number | undefined }[] = [];
+interface ListLead {
+	readonly leading: unknown;
+	readonly slot?: { readonly at: number; readonly name: string };
+}
+
+function leadsOf(layout: unknown): readonly ListLead[] {
+	const leads: ListLead[] = [];
 	let slots = 0;
 	visitLayout(layout, (node) => {
-		const slot = typeof node.slot === 'string' ? slots++ : undefined;
-		if ('separator' in node) leads.push({ leading: node.leading, slot });
+		const slot = typeof node.slot === 'string' ? { slot: { at: slots++, name: node.slot } } : {};
+		if ('separator' in node) leads.push({ leading: node.leading, ...slot });
 	});
 	return leads;
 }

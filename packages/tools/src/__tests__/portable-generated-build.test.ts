@@ -100,27 +100,27 @@ describe.each(GRAMMARS)('the generated portable build of %s, given a key no arm 
 type NonEmptyTable = {
 	readonly build: {
 		readonly paths: Readonly<
-			Record<string, { readonly root: boolean; readonly arms: readonly { readonly owners?: unknown; readonly slots: readonly { readonly name: string; readonly nonEmpty?: true }[] }[] }>
+			Record<string, { readonly root: boolean; readonly arms: readonly { readonly owners?: unknown; readonly slots: readonly { readonly name: string; readonly minimum?: 1 | 2 }[] }[] }>
 		>;
 	};
 };
 
 describe.each(GRAMMARS)('the portable builds of %s, given an empty list where every route holds at least one element', (grammar) => {
-	it('refuse it in both builds, the interpreter naming the slot', async () => {
+	it('refuse it in both builds, the interpreter naming the slot and the fewest items it takes', async () => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
 		const portableBuild = (await generatedBuild(grammar)) as object;
 		const { build: table } = (await import(`../../../${grammar}/src/portable/table.ts`)) as NonEmptyTable;
 		const generated = scopeBuilders(engine, portableBuild);
 		const render = (node: unknown): string => engine.render(node as never).toString();
-		const nonEmpty = new Set(
+		const minimums = new Map(
 			Object.entries(table.paths).flatMap(([path, row]) => {
 				if (!row.root) return [];
 				const names = new Set(row.arms.flatMap((arm) => arm.slots.map((route) => route.name)));
-				return [...names].flatMap((name) => {
+				return [...names].flatMap((name): readonly (readonly [string, number])[] => {
 					const routing = row.arms.filter((arm) => arm.slots.some((route) => route.name === name));
-					const filled = routing.every((arm) => arm.owners === undefined && arm.slots.every((route) => route.name !== name || route.nonEmpty === true));
-					return filled ? [`${path}.${name}`] : [];
+					const filled = routing.every((arm) => arm.owners === undefined && arm.slots.every((route) => route.name !== name || route.minimum !== undefined));
+					return filled ? [[`${path}.${name}`, Math.min(...routing.flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? [route.minimum!] : []))))]] : [];
 				});
 			})
 		);
@@ -130,11 +130,12 @@ describe.each(GRAMMARS)('the portable builds of %s, given an empty list where ev
 			for (const structure of structuresIn(runtime.read(engine.parse(source))))
 				for (const [name, value] of Object.entries(structure)) {
 					const slot = `${structure.$path}.${name}`;
-					if (!nonEmpty.has(slot) || seen.has(slot) || !Array.isArray(value) || value.length === 0) continue;
+					const minimum = minimums.get(slot);
+					if (minimum === undefined || seen.has(slot) || !Array.isArray(value) || value.length === 0) continue;
 					seen.add(slot);
 					const emptied = { ...structure, [name]: [] };
 					const interpreted = outcomeOf(() => render(runtime.build(emptied)));
-					if (!('error' in interpreted) || !interpreted.error.endsWith(`${structure.$path}: ${name} requires at least one element`)) differences.push(`${slot}: interpreter ${JSON.stringify(interpreted)}`);
+					if (!('error' in interpreted) || !interpreted.error.endsWith(`${structure.$path}: ${name} requires at least ${minimum === 1 ? 'one element' : 'two elements'}`)) differences.push(`${slot}: interpreter ${JSON.stringify(interpreted)}`);
 					const run = functionAt(generated, structure.$path);
 					if (typeof run !== 'function') continue;
 					const built = outcomeOf(() => render((run as PathFunction)(emptied)));
@@ -659,6 +660,28 @@ describe('a required list slot that holds one item', () => {
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		expect(() => render(runtime.build(emptied))).toThrow('portable build: clause.case.switch: labels requires at least one element');
 		expect(() => render((functionAt(generated, 'clause.case.switch') as PathFunction)(emptied))).toThrow(/^clause\.case\.switch: /);
+	});
+});
+
+describe('a list slot whose rule needs two items', () => {
+	it.each([
+		['python', { $path: 'pattern.expression.binary.logical.or', patterns: ['_', '_'] }, 'patterns', '_ | _'],
+		['python', { $path: 'type.expression.binary.logical.or', types: ['A', 'B'] }, 'types', 'A | B'],
+		['rust', { $path: 'pattern.expression.binary.logical.or', patterns: ['a', 'b'] }, 'patterns', 'a | b']
+	] as const)('%s: $path builds two and refuses one in both builds, naming the two it needs', async (grammar, structure, slot, rendered) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = functionAt(scopeBuilders(engine, (await generatedBuild(grammar)) as object), structure.$path) as PathFunction;
+		const render = (node: unknown): string => engine.render(node as never).toString();
+		const lone = { ...structure, [slot]: (structure as unknown as Record<string, readonly string[]>)[slot]!.slice(1) } as unknown as PortableStructure;
+		expect([render(runtime.build(structure as never)), render(generated(structure as never))]).toEqual([rendered, rendered]);
+		expect(() => runtime.build(lone)).toThrow(`portable build: ${structure.$path}: ${slot} requires at least two elements`);
+		expect(() => generated(lone)).toThrow(`${structure.$path}.${slot} requires at least two elements`);
+	});
+
+	it.each(['or', 'and'] as const)('typescript: a %s type takes one, since its fold has a form for one item', async (operator) => {
+		const [interpreted, generated] = await bothBuilds('typescript', { $path: `type.expression.binary.logical.${operator}`, types: ['B'] } as never);
+		expect([interpreted, generated]).toEqual(Array.from({ length: 2 }, () => (operator === 'or' ? '| B' : '& B')));
 	});
 });
 

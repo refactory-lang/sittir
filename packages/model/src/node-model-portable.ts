@@ -15,7 +15,7 @@ export interface SlotSelector {
 	readonly adjacent?: Adjacent;
 }
 
-export type ModelSlot = Pick<NodeModelSlot, 'name' | 'propertyName' | 'required' | 'multiple' | 'chain'> & {
+export type ModelSlot = Pick<NodeModelSlot, 'name' | 'propertyName' | 'required' | 'multiple' | 'minimum' | 'chain'> & {
 	readonly storage: string;
 	readonly kinds: readonly string[];
 	readonly terminals: readonly string[];

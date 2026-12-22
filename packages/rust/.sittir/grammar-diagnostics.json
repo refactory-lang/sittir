@@ -2237,13 +2237,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.expression.function: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:127938: TS2345 Argument of type '[number | GenericPattern.Bound | TuplePattern.Bound | SlicePattern.Bound | TupleStructPattern.Bound | StructPattern.Bound | MutPattern.Bound | RefPattern.Bound | CapturedPattern.Bound | ReferencePattern.Bound | NegativeLiteral.Bound | StringLiteral.Bound | ... 47 more ... | Parsed, ...(number | ... 58 more ... | Par...' is not assignable to parameter of type 'TwoOrMoreArgs<Admit<PatternNoTopAlt>>'."
   }
 ]

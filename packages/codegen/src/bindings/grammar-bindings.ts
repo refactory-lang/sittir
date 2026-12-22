@@ -327,7 +327,7 @@ function mergeShapeOf(model: SlotModel, kind: string, boundName: (slot: ModelSlo
 	};
 	return {
 		kind,
-		slots: node.slots.map((slot) => ({ name: boundName(slot)!, required: slot.required, multiple: slot.multiple })),
+		slots: node.slots.map((slot) => ({ name: boundName(slot)!, required: slot.required, multiple: slot.multiple, ...(slot.minimum === undefined ? {} : { minimum: slot.minimum }) })),
 		template: withSlotNames(node.templateLayout, (name) => {
 			const slot = slotNamed(name);
 			return slot === undefined ? name : boundName(slot)!;

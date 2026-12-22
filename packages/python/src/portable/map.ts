@@ -15053,7 +15053,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'patterns'>;
+			readonly $forms: V.Form<never, never, {}, never, 'patterns'>;
 		};
 		readonly 'pattern.expression.call.construct': {
 			readonly arguments:
@@ -18665,7 +18665,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'types'>;
+			readonly $forms: V.Form<never, never, {}, never, 'types'>;
 		};
 		readonly 'type.expression.instantiation': {
 			readonly type: V.Read<PythonMap, 'identifier'>;

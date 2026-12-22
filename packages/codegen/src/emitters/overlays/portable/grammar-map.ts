@@ -200,18 +200,22 @@ export function mapFormsOf(
 		if ([...absent].some((slot) => held.has(slot))) return null;
 		const stated = new Set(terms.flatMap((term) => term.required ?? []));
 		const slots = new Map(terms.flatMap((term) => (term.slot === undefined || absent.has(term.slot[0]) ? [] : [term.slot])));
-		const nonEmpty = new Set(
-			arm.owners !== undefined
-				? []
-				: arm.slots
-						.filter((route) => !absent.has(route.name) && listed(path, route.name) && arm.slots.every((other) => other.name !== route.name || other.nonEmpty === true))
-						.map((route) => route.name)
-		);
-		const required = new Set([...stated].filter((slot) => !slots.has(slot) && !nonEmpty.has(slot)));
+		const needing = (minimum: 1 | 2): ReadonlySet<string> =>
+			new Set(
+				arm.owners !== undefined
+					? []
+					: arm.slots
+							.filter((route) => !absent.has(route.name) && listed(path, route.name) && Math.min(...arm.slots.flatMap((other) => (other.name === route.name ? [other.minimum ?? 0] : []))) === minimum)
+							.map((route) => route.name)
+			);
+		const nonEmpty = needing(1);
+		const twoOrMore = needing(2);
+		const filled = new Set([...nonEmpty, ...twoOrMore]);
+		const required = new Set([...stated].filter((slot) => !slots.has(slot) && !filled.has(slot)));
 		const typed = [...slots]
 			.sort(([a], [b]) => byCodepoint(a, b))
-			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || nonEmpty.has(slot) ? '' : '?'}: ${type}`);
-		const args = [keys(required), keys(absent), typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`, keys(nonEmpty)];
+			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || filled.has(slot) ? '' : '?'}: ${type}`);
+		const args = [keys(required), keys(absent), typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`, keys(nonEmpty), keys(twoOrMore)];
 		while (args.length > 0 && (args.at(-1) === 'never' || (args.length === 3 && args.at(-1) === '{}'))) args.pop();
 		return args.length === 0 ? undefined : `V.Form<${args.join(', ')}>`;
 	};

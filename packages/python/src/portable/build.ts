@@ -16,7 +16,7 @@ import type {
 	LambdaExpression as Built$LambdaExpression,
 	MapSpreadPattern as Built$MapSpreadPattern
 } from '../types.js';
-import { decimalSpelling } from '@sittir/common/portable/utils';
+import { atLeast, decimalSpelling } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is PythonNode => isAnyNode(value);
@@ -117,11 +117,6 @@ const withSpelled = <T>(
 			held
 		)
 ];
-const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[]] => {
-	const first = items[0];
-	if (first === undefined) throw new Error(owner + ' requires at least one element');
-	return [first, ...items.slice(1)];
-};
 const noSpelling = (owner: string, spelling: string | undefined): never => {
 	throw new Error(owner + ' has no spelling ' + JSON.stringify(spelling));
 };
@@ -2770,8 +2765,9 @@ const clause_case_match$161_statements$item = (value: clause_case_match$Slots['s
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -2781,8 +2777,9 @@ const clause_case_match$161_statements$item = (value: clause_case_match$Slots['s
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -6740,8 +6737,9 @@ const declaration_function$170_statements$item = (value: declaration_function$Sl
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -6751,8 +6749,9 @@ const declaration_function$170_statements$item = (value: declaration_function$Sl
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -8221,8 +8220,9 @@ const declaration_member_accessor_getter$363_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -8232,8 +8232,9 @@ const declaration_member_accessor_getter$363_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -11498,8 +11499,9 @@ const declaration_member_constructor$319_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -11509,8 +11511,9 @@ const declaration_member_constructor$319_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -13699,8 +13702,9 @@ const declaration_member_method_static$363_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -13710,8 +13714,9 @@ const declaration_member_method_static$363_statements$item = (
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -18882,8 +18887,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 			if ((value.decorators ?? []).length === 0) return declaration_member_constructor$319(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_member_constructor$319(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.member.constructor.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_member_constructor$319_decorators)
 				)
 			});
@@ -18899,8 +18905,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -68742,8 +68749,9 @@ const file$133_statements = (value: file$Slots['statements']) => {
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -68753,8 +68761,9 @@ const file$133_statements = (value: file$Slots['statements']) => {
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -78284,8 +78293,9 @@ const statement_if$156_alternative$item = (value: statement_if$156_157$Slots['al
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -78295,8 +78305,9 @@ const statement_if$156_alternative$item = (value: statement_if$156_157$Slots['al
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -79986,8 +79997,9 @@ const statement_if$156_statements$item = (value: statement_if$156_157$Slots['sta
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -79997,8 +80009,9 @@ const statement_if$156_statements$item = (value: statement_if$156_157$Slots['sta
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -81067,8 +81080,9 @@ const statement_if$157_alternative$item = (value: statement_if$156_157$Slots['al
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -81078,8 +81092,9 @@ const statement_if$157_alternative$item = (value: statement_if$156_157$Slots['al
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -82769,8 +82784,9 @@ const statement_if$157_statements$item = (value: statement_if$156_157$Slots['sta
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -82780,8 +82796,9 @@ const statement_if$157_statements$item = (value: statement_if$156_157$Slots['sta
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -83906,8 +83923,9 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -83917,8 +83935,9 @@ const statement_loop_for_each$162_alternative$item = (value: statement_loop_for_
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -85596,8 +85615,9 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -85607,8 +85627,9 @@ const statement_loop_for_each$162_statements$item = (value: statement_loop_for_e
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -86749,8 +86770,9 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$S
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -86760,8 +86782,9 @@ const statement_loop_while$163_alternative$item = (value: statement_loop_while$S
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -88433,8 +88456,9 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$Sl
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -88444,8 +88468,9 @@ const statement_loop_while$163_statements$item = (value: statement_loop_while$Sl
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -90179,8 +90204,9 @@ const statement_resource$167_statements$item = (value: statement_resource$Slots[
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -90190,8 +90216,9 @@ const statement_resource$167_statements$item = (value: statement_resource$Slots[
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -93085,8 +93112,9 @@ const statement_try$164_alternative$item = (value: statement_try$Slots['alternat
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -93096,8 +93124,9 @@ const statement_try$164_alternative$item = (value: statement_try$Slots['alternat
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -94164,8 +94193,9 @@ const statement_try$164_finalizer$item = (value: statement_try$Slots['finalizer'
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -94175,8 +94205,9 @@ const statement_try$164_finalizer$item = (value: statement_try$Slots['finalizer'
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -95257,8 +95288,9 @@ const statement_try$164_statements$item = (value: statement_try$Slots['statement
 			if ((value.decorators ?? []).length === 0) return declaration_function$170(value);
 			return b.decoratedDefinition({
 				definition: declaration_function$170(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.function.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_function$170_decorators)
 				)
 			});
@@ -95268,8 +95300,9 @@ const statement_try$164_statements$item = (value: statement_try$Slots['statement
 			if ((value.decorators ?? []).length === 0) return declaration_type_class$179(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$179(value),
-				decorators: nonEmpty(
+				decorators: atLeast(
 					'declaration.type.class.decorators',
+					1,
 					(value.decorators ?? []).map(declaration_type_class$179_decorators)
 				)
 			});
@@ -98405,8 +98438,9 @@ const clause_comprehension_for$248 = (
 	return b.forInClause(
 		{
 			target: clause_comprehension_for$248_target(input.target),
-			iterables: nonEmpty(
+			iterables: atLeast(
 				'clause.comprehension.for.iterables',
+				1,
 				(input.iterables ?? []).map(clause_comprehension_for$248_iterables)
 			),
 			async: (input.$modifiers ?? []).includes('async')
@@ -99315,8 +99349,9 @@ const expression_binary_comparison_chain$217 = (
 			input.left === undefined
 				? missing('expression.binary.comparison.chain.left')
 				: expression_binary_comparison_chain$217_left(input.left),
-		comparators: nonEmpty(
+		comparators: atLeast(
 			'expression.binary.comparison.chain.comparators',
+			1,
 			(input.comparators ?? []).map(expression_binary_comparison_chain$217_comparators)
 		)
 	});
@@ -99480,8 +99515,9 @@ const expression_collection_set$238 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.set', unroutedSlot);
 	return b.set(
 		b.collectionElements(
-			...nonEmpty(
+			...atLeast(
 				'expression.collection.set.elements',
+				1,
 				(input.elements ?? []).map(expression_collection_set$238_elements$item)
 			)
 		)
@@ -99513,15 +99549,17 @@ const expression_collection_tuple_bare$186 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple.bare', unroutedSlot);
 	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.expressionList(
-				...nonEmpty(
+				...atLeast(
 					'expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(expression_collection_tuple_bare$186_elements)
 				)
 			)
 		: b.expressionList(
 				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
-				...nonEmpty(
+				...atLeast(
 					'expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(expression_collection_tuple_bare$186_elements)
 				)
 			);
@@ -99537,8 +99575,9 @@ const expression_comprehension_generator$245 = (
 	return b.generatorExpression({
 		body: expression_comprehension_generator$245_body(input.body),
 		clauses: b.comprehensionClauses(
-			...nonEmpty(
+			...atLeast(
 				'expression.comprehension.generator.clauses',
+				1,
 				(input.clauses ?? []).map(expression_comprehension_generator$245_clauses$item)
 			)
 		)
@@ -99555,8 +99594,9 @@ const expression_comprehension_list$242 = (
 	return b.listComprehension({
 		body: expression_comprehension_list$242_body(input.body),
 		clauses: b.comprehensionClauses(
-			...nonEmpty(
+			...atLeast(
 				'expression.comprehension.list.clauses',
+				1,
 				(input.clauses ?? []).map(expression_comprehension_list$242_clauses$item)
 			)
 		)
@@ -99573,8 +99613,9 @@ const expression_comprehension_map$243 = (
 	return b.dictionaryComprehension({
 		body: expression_comprehension_map$243_body(input.body),
 		clauses: b.comprehensionClauses(
-			...nonEmpty(
+			...atLeast(
 				'expression.comprehension.map.clauses',
+				1,
 				(input.clauses ?? []).map(expression_comprehension_map$243_clauses$item)
 			)
 		)
@@ -99591,8 +99632,9 @@ const expression_comprehension_set$244 = (
 	return b.setComprehension({
 		body: expression_comprehension_set$244_body(input.body),
 		clauses: b.comprehensionClauses(
-			...nonEmpty(
+			...atLeast(
 				'expression.comprehension.set.clauses',
+				1,
 				(input.clauses ?? []).map(expression_comprehension_set$244_clauses$item)
 			)
 		)
@@ -99974,8 +100016,9 @@ const literal_string_concatenated$251 = (
 	const unroutedSlot = unroutedIn(input, ['strings']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.concatenated', unroutedSlot);
 	return b.concatenatedString(
-		...nonEmpty(
+		...atLeast(
 			'literal.string.concatenated.strings',
+			1,
 			(input.strings ?? []).map(literal_string_concatenated$251_strings)
 		)
 	);
@@ -100201,8 +100244,9 @@ const pattern_expression_binary_logical_or$191 = (
 	const unroutedSlot = unroutedIn(input, ['patterns']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.logical.or', unroutedSlot);
 	return b.unionPattern(
-		...nonEmpty(
+		...atLeast(
 			'pattern.expression.binary.logical.or.patterns',
+			2,
 			(input.patterns ?? []).map(pattern_expression_binary_logical_or$191_patterns)
 		)
 	);
@@ -100312,15 +100356,17 @@ const pattern_expression_collection_tuple_bare$222 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple.bare', unroutedSlot);
 	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.bareTuplePattern(
-				...nonEmpty(
+				...atLeast(
 					'pattern.expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(pattern_expression_collection_tuple_bare$222_elements)
 				)
 			)
 		: b.bareTuplePattern(
 				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
-				...nonEmpty(
+				...atLeast(
 					'pattern.expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(pattern_expression_collection_tuple_bare$222_elements)
 				)
 			);
@@ -100335,15 +100381,17 @@ const pattern_expression_collection_tuple_bare$281 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.expression.collection.tuple.bare', unroutedSlot);
 	return ((input.$modifiers ?? []).includes('trailingComma') ? 2 : 0) === 0
 		? b.bareTuplePattern(
-				...nonEmpty(
+				...atLeast(
 					'pattern.expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(pattern_expression_collection_tuple_bare$281_elements)
 				)
 			)
 		: b.bareTuplePattern(
 				{ delimiter: (input.$modifiers ?? []).includes('trailingComma') ? 2 : 0 },
-				...nonEmpty(
+				...atLeast(
 					'pattern.expression.collection.tuple.bare.elements',
+					1,
 					(input.elements ?? []).map(pattern_expression_collection_tuple_bare$281_elements)
 				)
 			);
@@ -100405,7 +100453,9 @@ const statement_global$175 = (
 ): ReturnType<typeof b.globalStatement> => {
 	const unroutedSlot = unroutedIn(input, ['names']);
 	if (unroutedSlot !== undefined) return unrouted('statement.global', unroutedSlot);
-	return b.globalStatement(...nonEmpty('statement.global.names', (input.names ?? []).map(statement_global$175_names)));
+	return b.globalStatement(
+		...atLeast('statement.global.names', 1, (input.names ?? []).map(statement_global$175_names))
+	);
 };
 const statement_if$156 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$156_157$Slots>
@@ -100513,7 +100563,7 @@ const statement_import$136 = (
 	const unroutedSlot = unroutedIn(input, ['names']);
 	if (unroutedSlot !== undefined) return unrouted('statement.import', unroutedSlot);
 	return b.importStatement(
-		b.names(...nonEmpty('statement.import.names', (input.names ?? []).map(statement_import$136_names$item)))
+		b.names(...atLeast('statement.import.names', 1, (input.names ?? []).map(statement_import$136_names$item)))
 	);
 };
 const statement_import_future$139 = (
@@ -100523,7 +100573,7 @@ const statement_import_future$139 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.import.future', unroutedSlot);
 	return b.futureImportStatement(
 		b.importList(
-			...nonEmpty('statement.import.future.names', (input.names ?? []).map(statement_import_future$139_names$item))
+			...atLeast('statement.import.future.names', 1, (input.names ?? []).map(statement_import_future$139_names$item))
 		)
 	);
 };
@@ -100623,7 +100673,7 @@ const statement_nonlocal$176 = (
 	const unroutedSlot = unroutedIn(input, ['names']);
 	if (unroutedSlot !== undefined) return unrouted('statement.nonlocal', unroutedSlot);
 	return b.nonlocalStatement(
-		...nonEmpty('statement.nonlocal.names', (input.names ?? []).map(statement_nonlocal$176_names))
+		...atLeast('statement.nonlocal.names', 1, (input.names ?? []).map(statement_nonlocal$176_names))
 	);
 };
 const statement_resource$167 = (
@@ -100635,7 +100685,7 @@ const statement_resource$167 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.withStatement({
 		resources: b.withClauseBare(
-			...nonEmpty('statement.resource.resources', (input.resources ?? []).map(statement_resource$167_resources$item))
+			...atLeast('statement.resource.resources', 1, (input.resources ?? []).map(statement_resource$167_resources$item))
 		),
 		body:
 			statements$first === undefined
@@ -100730,8 +100780,9 @@ const type_expression_binary_logical_or$233 = (
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
 	return b.unionType(
-		...nonEmpty(
+		...atLeast(
 			'type.expression.binary.logical.or.types',
+			2,
 			(input.types ?? []).map(type_expression_binary_logical_or$233_types)
 		)
 	);
@@ -100751,8 +100802,9 @@ const type_expression_instantiation$232 = (
 				: type_expression_instantiation$232_type(input.type),
 		typeParameter: b.typeParameter(
 			b.types(
-				...nonEmpty(
+				...atLeast(
 					'type.expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(type_expression_instantiation$232_typeArguments$item)
 				)
 			)
@@ -100809,8 +100861,9 @@ const declaration_member_accessor_getter = (
 ) => {
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_accessor_getter$363(input),
-		decorators: nonEmpty(
+		decorators: atLeast(
 			'declaration.member.accessor.getter.decorators',
+			1,
 			withSpelled(
 				[],
 				[
@@ -100856,8 +100909,9 @@ const declaration_member_method_static = (
 ) => {
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_static$363(input),
-		decorators: nonEmpty(
+		decorators: atLeast(
 			'declaration.member.method.static.decorators',
+			1,
 			withSpelled((input.decorators ?? []).map(declaration_member_method_static$363_decorators), [
 				{
 					index: input.$at?.static?.index,

@@ -30027,7 +30027,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'patterns'>;
+			readonly $forms: V.Form<never, never, {}, never, 'patterns'>;
 		};
 		readonly 'pattern.expression.call.construct': {
 			readonly arguments:

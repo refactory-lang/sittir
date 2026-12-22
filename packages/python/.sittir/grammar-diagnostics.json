@@ -902,21 +902,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.expression.instantiation.nullable: a preset at typeParameter.types.items that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:100204: TS2345 Argument of type '[number | DottedName.Bound | SimplePattern.Bound | UnionPattern.Bound | DictPattern.Bound | ClassPattern.Bound | ComplexPattern.Bound | ConcatenatedString.Bound | CaseTuplePattern.Bound | CaseListPattern.Bound | IntegerHexLong.Bound | IntegerHexPlain.Bound | ... 37 more ... | (ParsedSurface & ... 2 more ... & ...), ...' is not assignable to parameter of type 'TwoOrMoreArgs<Admit<TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.WildcardPattern | CaseListPattern | CaseTuplePattern | ClassPattern | ... 9 more ... | (... & NodeMarker)>>'."
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:100733: TS2345 Argument of type '[Bound, ...Bound[]]' is not assignable to parameter of type 'TwoOrMoreArgs<{ readonly $type: TSKindId.Type; } & NodeMarker>'."
   }
 ]

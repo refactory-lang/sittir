@@ -4,7 +4,7 @@ import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/t
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
 import type { PointerType as Built$PointerType } from '../types.js';
-import { literalValueIs, partIs } from '@sittir/common/portable/utils';
+import { atLeast, literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
@@ -79,11 +79,6 @@ const untexted = (owner: string, value: string): never => {
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
-};
-const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[]] => {
-	const first = items[0];
-	if (first === undefined) throw new Error(owner + ' requires at least one element');
-	return [first, ...items.slice(1)];
 };
 type clause_import_wildcard$135_path$Item =
 	| PathInput<GoMap, 'literal.string'>
@@ -2120,8 +2115,9 @@ const declaration_type_parameter$147 = (
 	const bounds$only = declaration_type_parameter$147_bounds$only(input.bounds);
 	if (bounds$only !== undefined)
 		return b.typeParameterDeclaration({
-			names: nonEmpty(
+			names: atLeast(
 				'declaration.type_parameter.names',
+				1,
 				(input.names ?? []).map(declaration_type_parameter$147_names)
 			),
 			bounds: bounds$only
@@ -2362,8 +2358,9 @@ const type_expression_instantiation$157 = (
 				: type_expression_instantiation$157_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeElems(
-				...nonEmpty(
+				...atLeast(
 					'type.expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(type_expression_instantiation$157_typeArguments$item)
 				)
 			)

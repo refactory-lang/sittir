@@ -348,7 +348,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [262, 'types'],
@@ -488,7 +488,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [201, 'switchLabels'],
@@ -712,7 +712,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [281, 'typeList'],
@@ -977,7 +977,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1061,7 +1061,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1159,7 +1159,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1344,7 +1344,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1514,7 +1514,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1698,7 +1698,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1882,7 +1882,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2168,7 +2168,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2273,7 +2273,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2392,7 +2392,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2511,7 +2511,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2698,7 +2698,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2987,7 +2987,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3290,7 +3290,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3593,7 +3593,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3897,7 +3897,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -4171,7 +4171,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -4458,7 +4458,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -4761,7 +4761,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -5077,7 +5077,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -5393,7 +5393,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -7259,7 +7259,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -7440,7 +7440,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -11401,7 +11401,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [177, 'parameters'],
@@ -13631,7 +13631,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [259, 'elements'],
@@ -15191,7 +15191,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{

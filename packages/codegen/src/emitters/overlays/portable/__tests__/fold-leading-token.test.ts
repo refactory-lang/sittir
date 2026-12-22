@@ -48,7 +48,20 @@ describe('the arms of a fold', () => {
 		expect(path.root).toBe(true);
 		expect(path.arms).toHaveLength(1);
 		expect(path.arms[0]!.holders).toBeUndefined();
+		expect(path.arms[0]!.slots.map(({ name, minimum }) => [name, minimum])).toEqual([['items', 1]]);
 		expect(undecided).toEqual([]);
+	});
+
+	it('need the two items their fold needs when every form does', async () => {
+		const { path } = await unionBuild(
+			[
+				['words', listOf('$.word')],
+				['digits', listOf('$.digit')]
+			],
+			ITEMS,
+			ITEM_CLAIMS
+		);
+		expect(path.arms.flatMap(({ slots }) => slots.map(({ minimum }) => minimum))).toEqual([2, 2]);
 	});
 
 	it('stay two at the root when the kinds their slots hold tell them apart', async () => {

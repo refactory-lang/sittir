@@ -1636,7 +1636,7 @@ Set on a keyword preset whose slot is a presence slot: the keyword alone in that
 
 ### `packages/types/src/portable-build.ts::PortableSlotRoute::emptyContainer`
 
-Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; both builds make the empty container for `[]` and leave it out for an absent slot. Where the arm cannot leave the container out, both refuse an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is never stamped, since a present container then always holds an element: it reads `[]` when absent and leaves the container out for `[]`, as every unstamped list does. Codegen stamps it in the walk that stamps `nonEmpty` (`build.ts::emitPortableBuild`).
+Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; both builds make the empty container for `[]` and leave it out for an absent slot. Where the arm cannot leave the container out, both refuse an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is never stamped, since a present container then always holds an element: it reads `[]` when absent and leaves the container out for `[]`, as every unstamped list does. Codegen stamps it in the walk that stamps `minimum` (`build.ts::emitPortableBuild`).
 
 ### `packages/types/src/portable-build.ts::PortableBuildArm::readOnly`
 
@@ -2452,15 +2452,23 @@ For a type `D` shaped `{ $path; $value: string }`, the text input of that path. 
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 
-One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, and `N` the list members it requires to hold at least one item. `Formed` applies a path's forms to its read and its input, so a member in `N` is a `NonEmptyArray` on both.
+One build arm's form of a path, as a grammar map's `$forms` states it: `R` the members the arm requires present, `A` those it requires absent, `M` members it narrows to the types the arm admits, `N` the list members it requires to hold at least one item, and `T` those it requires to hold at least two. `Formed` applies a path's forms to its read and its input, so on both a member in `N` is a `NonEmptyArray` and one in `T` a `TwoOrMoreArray`.
 
 ### `packages/types/src/vocabulary/map.ts::NonEmptyOf`
 
 A list type as a `NonEmptyArray` of its items; any other type unchanged. A union keeps its single-value arms, so a slot that holds one value or a list refuses only the empty list.
 
-### `packages/types/src/vocabulary/map.ts::NonEmptyMembers`
+### `packages/types/src/vocabulary/map.ts::TwoOrMoreOf`
 
-The members a form names in `N`, each required and typed `NonEmptyOf` its type: the form's own narrowed type where the form narrows the member in `M`, else the read's. A form with no `N` leaves its members as they are.
+A list type as a `TwoOrMoreArray` of its items; any other type unchanged, as `NonEmptyOf` leaves it.
+
+### `packages/types/src/vocabulary/map.ts::MemberOf`
+
+The type a form gives a member before its item count is applied: the form's own narrowed type where the form narrows the member in `M`, else the read's, without `undefined`.
+
+### `packages/types/src/vocabulary/map.ts::FilledMembers`
+
+The members a form names in `N` or `T`, each required and typed `NonEmptyOf` or `TwoOrMoreOf` its type (`MemberOf`). A form with neither leaves its members as they are.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 

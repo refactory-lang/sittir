@@ -9,7 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
+import { atLeast, literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -95,11 +95,6 @@ const untexted = (owner: string, value: string): never => {
 };
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
-};
-const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[]] => {
-	const first = items[0];
-	if (first === undefined) throw new Error(owner + ' requires at least one element');
-	return [first, ...items.slice(1)];
 };
 type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
@@ -126253,8 +126248,9 @@ const element_attributed$368 = (
 	const unroutedSlot = unroutedIn(input, ['attributes', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('element.attributed', unroutedSlot);
 	return b.attributedElement({
-		attributes: nonEmpty(
+		attributes: atLeast(
 			'element.attributed.attributes',
+			1,
 			(input.attributes ?? []).map(element_attributed$368_attributes)
 		),
 		expression: element_attributed$368_value(input.value)
@@ -126506,8 +126502,9 @@ const element_predicate_lifetime$387 = (
 	return b.wherePredicateLifetime({
 		bounded: element_predicate_lifetime$387_bounded(input.bounded),
 		bounds: b.traitBounds(
-			...nonEmpty(
+			...atLeast(
 				'element.predicate.lifetime.bounds',
+				1,
 				(input.bounds ?? []).map(element_predicate_lifetime$387_bounds$item)
 			)
 		)
@@ -127148,8 +127145,9 @@ const expression_collection_tuple$277 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.tuple', unroutedSlot);
 	return b.tupleExpression(
 		b.tupleExpressionElements(
-			...nonEmpty(
+			...atLeast(
 				'expression.collection.tuple.elements',
+				1,
 				(input.elements ?? []).map(expression_collection_tuple$277_elements$item)
 			)
 		)
@@ -127164,8 +127162,9 @@ const expression_instantiation$242 = (
 		function: expression_instantiation$242_function(input.function),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
-				...nonEmpty(
+				...atLeast(
 					'expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(expression_instantiation$242_typeArguments$item)
 				)
 			)
@@ -127935,8 +127934,9 @@ const pattern_expression_binary_logical_or$440 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.expression.binary.logical.or', unroutedSlot);
 	return b.orPatternList(
 		b.orPatternElements(
-			...nonEmpty(
+			...atLeast(
 				'pattern.expression.binary.logical.or.patterns',
+				2,
 				(input.patterns ?? []).map(pattern_expression_binary_logical_or$440_patterns$item)
 			)
 		)
@@ -128050,8 +128050,9 @@ const pattern_expression_instantiation$312 = (
 		type: pattern_expression_instantiation$312_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
-				...nonEmpty(
+				...atLeast(
 					'pattern.expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(pattern_expression_instantiation$312_typeArguments$item)
 				)
 			)
@@ -128432,7 +128433,9 @@ const type_abstract$252 = (
 	const unroutedSlot = unroutedIn(input, ['bounds']);
 	if (unroutedSlot !== undefined) return unrouted('type.abstract', unroutedSlot);
 	return b.abstractType(
-		b.abstractTypeElements(...nonEmpty('type.abstract.bounds', (input.bounds ?? []).map(type_abstract$252_bounds$item)))
+		b.abstractTypeElements(
+			...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$252_bounds$item))
+		)
 	);
 };
 const type_dynamic$253 = (
@@ -128441,7 +128444,7 @@ const type_dynamic$253 = (
 	const unroutedSlot = unroutedIn(input, ['bounds']);
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic', unroutedSlot);
 	return b.dynamicType(
-		b.dynamicTypeElements(...nonEmpty('type.dynamic.bounds', (input.bounds ?? []).map(type_dynamic$253_bounds$item)))
+		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$253_bounds$item)))
 	);
 };
 const type_dynamic_bare$245 = (
@@ -128451,7 +128454,7 @@ const type_dynamic_bare$245 = (
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic.bare', unroutedSlot);
 	return b.boundedType(
 		b.boundedTypeElements(
-			...nonEmpty('type.dynamic.bare.bounds', (input.bounds ?? []).map(type_dynamic_bare$245_bounds$item))
+			...atLeast('type.dynamic.bare.bounds', 1, (input.bounds ?? []).map(type_dynamic_bare$245_bounds$item))
 		)
 	);
 };
@@ -128502,8 +128505,9 @@ const type_expression_collection_tuple$240 = (
 	if (unroutedSlot !== undefined) return unrouted('type.expression.collection.tuple', unroutedSlot);
 	return b.tupleType(
 		b.tupleTypeElements(
-			...nonEmpty(
+			...atLeast(
 				'type.expression.collection.tuple.elements',
+				1,
 				(input.elements ?? []).map(type_expression_collection_tuple$240_elements$item)
 			)
 		)
@@ -128524,8 +128528,9 @@ const type_expression_instantiation$243 = (
 				: type_expression_instantiation$243_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
-				...nonEmpty(
+				...atLeast(
 					'type.expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(type_expression_instantiation$243_typeArguments$item)
 				)
 			)
@@ -128544,8 +128549,9 @@ const type_expression_instantiation_turbofish$244 = (
 		type: type_expression_instantiation_turbofish$244_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
-				...nonEmpty(
+				...atLeast(
 					'type.expression.instantiation.turbofish.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(type_expression_instantiation_turbofish$244_typeArguments$item)
 				)
 			)

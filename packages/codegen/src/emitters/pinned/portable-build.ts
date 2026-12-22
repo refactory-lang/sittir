@@ -313,19 +313,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			)
 		})
 	);
-	const nonEmptyHelper = constant(
-		'nonEmpty',
-		t.arrowFunction.callSignature({
-			typeParameters: t.typeParameters(t.typeParametersElements(t.typeParameter({ name: 'T' }))),
-			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'owner', type: t.typeAnnotation('string') }), t.requiredParameter({ name: 'items', type: t.typeAnnotation(spelledItems) }))),
-			returnType: t.typeAnnotation(t.readonlyType(t.tupleType('T', t.restType(t.arrayType('T'))))),
-			body: block(
-				constant('first', t.subscriptExpression({ object: id('items'), index: num(0) })),
-				when(binary(id('first'), '===', id('undefined')), raise(binary(id('owner'), '+', str(' requires at least one element')))),
-				ret(t.array(id('first'), t.spreadElement(call(dot(id('items'), 'slice'), num(1)))))
-			)
-		})
-	);
 	const noSpellingHelper = constant(
 		'noSpelling',
 		arrow('owner', 'string', block(raise(binary(binary(id('owner'), '+', str(' has no spelling ')), '+', call(dot(id('JSON'), 'stringify'), id('spelling'))))), 'never', [['spelling', union(['string', 'undefined'])]])
@@ -590,7 +577,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		]);
 		return fact.modifier === undefined ? entry : t.spreadElement(paren(ternary(flagged(value, fact.modifier), t.array(entry), t.array())));
 	};
-	const nonEmptyOf = (owner: string, route: PortableSlotRoute, items: Expression): Expression => call(id(uses('nonEmpty')), str(`${owner}.${route.name}`), items);
+	const filledOf = (owner: string, route: PortableSlotRoute, items: Expression): Expression => (route.minimum === undefined ? items : call(id(uses('atLeast')), str(`${owner}.${route.name}`), num(route.minimum), items));
 	const ownedEntries = (container: PortableContainer, { owner, arm, value }: Held): (readonly [string, Expression])[] =>
 		(container.slots ?? []).flatMap((route) => {
 			const facts = factsIn(arm, route.name);
@@ -598,12 +585,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (!stated && facts.length === 0) return [];
 			if (route.steps.length !== 1) return fail(`${route.name} sits ${route.steps.length} steps into ${container.builder}`);
 			if (arm.slots.some((slot) => slot.name === route.name)) return fail(`arm ${arm.kind} routes ${route.name} itself and through its container ${container.builder}`);
-			if ((facts.length > 0 || route.nonEmpty === true) && !route.multiple) return fail(`${route.name} is spelled with facts or never empty, but holds one item`);
+			if ((facts.length > 0 || route.minimum !== undefined) && !route.multiple) return fail(`${route.name} is spelled with facts or never empty, but holds one item`);
 			const held = stated ? slotValue(owner, arm, route, value, true) : t.array();
 			const spelled = facts.length === 0 ? held : call(id(uses('withSpelled')), held, t.array(...facts.map((fact) => factEntryOf(owner, fact, value, slotFunction(owner, arm, route, 0)))));
-			return [[route.steps[0]!.key, route.nonEmpty === true ? nonEmptyOf(owner, route, spelled) : spelled] as const];
+			return [[route.steps[0]!.key, filledOf(owner, route, spelled)] as const];
 		});
-	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.nonEmpty === true));
+	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.minimum !== undefined));
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
 	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));
@@ -1139,7 +1126,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		plainRoute(route);
 		if (route.requires !== undefined) return fail(`${route.name} requires other slots`);
 		if (buildsOnlyItem(route)) return id(onlyItemName(route));
-		const guarded = (items: Expression): Expression => (route.nonEmpty === true && !owned ? nonEmptyOf(owner, route, items) : items);
+		const guarded = (items: Expression): Expression => (owned ? items : filledOf(owner, route, items));
 		const slot = throughSteps(route);
 		const step = slot.steps[0]!;
 		const given = dot(value, slot.name);
@@ -1291,7 +1278,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const flag = (rowOf(path)?.modifiers ?? []).includes(name) ? [flagged(value, name)] : [];
 		const given = dot(value, name);
 		const stated = binary(given, '!==', id('undefined'));
-		const filled = routes.every((route) => route.nonEmpty === true) ? and([stated, not(paren(and([call(dot(id('Array'), 'isArray'), given), binary(dot(given, 'length'), '===', num(0))])!))])! : stated;
+		const filled = routes.every((route) => route.minimum !== undefined) ? and([stated, not(paren(and([call(dot(id('Array'), 'isArray'), given), binary(dot(given, 'length'), '===', num(0))])!))])! : stated;
 		return or([...(routes.length === 0 ? [] : [paren(filled)]), ...flag]) ?? t.false;
 	};
 	const requiresMet = (path: string, arm: PortableBuildArm, route: PortableSlotRoute, value: Primary): Operand =>
@@ -1758,7 +1745,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		['unnumbered', unnumberedHelper],
 		['unspelled', unspelledHelper],
 		['withSpelled', withSpelledHelper],
-		['nonEmpty', nonEmptyHelper],
 		['noSpelling', noSpellingHelper]
 	];
 
@@ -1778,6 +1764,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
 	const foldNames = [...new Set(Object.values(input.folds ?? {}))].filter((name) => live.has(foldAlias(name))).sort();
 	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
+	const utilNames = ['atLeast', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name));
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });
@@ -1795,9 +1782,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(foldNames.length === 0
 							? []
 							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
-						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
-							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
-							: []),
+						...(utilNames.length === 0 ? [] : [valueImport(utilNames, input.imports.utils)]),
 						...(live.has('isNode')
 							? [
 									typeImport([input.node], input.imports.types),

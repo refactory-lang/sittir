@@ -1,4 +1,4 @@
-import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import type { NonEmptyArray, PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat, TwoOrMoreArray } from '@sittir/types';
 import { setsOn } from '@sittir/model/portable-seats';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
@@ -13,6 +13,14 @@ export const partIs = (value: unknown, part: string): value is { readonly $path:
 	typeof value === 'object' && value !== null && (value as { readonly $path?: unknown }).$path === part && typeof (value as { readonly $value?: unknown }).$value === 'string';
 
 export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
+
+export const tooFewError = (owner: string, minimum: number): Error => new Error(`${owner} requires at least ${minimum === 1 ? 'one element' : 'two elements'}`);
+
+export function atLeast<N extends 1 | 2, T>(owner: string, minimum: N, items: readonly T[]): N extends 2 ? TwoOrMoreArray<T> : NonEmptyArray<T>;
+export function atLeast<T>(owner: string, minimum: number, items: readonly T[]): readonly T[] {
+	if (items.length < minimum) throw tooFewError(owner, minimum);
+	return items;
+}
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '@sittir/model/rule';
 import { foldDifference, layoutOf, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from '../merge-shape.ts';
 
-const slot = (name: string, required = true, multiple = false) => ({ name, required, multiple });
+const slot = (name: string, required = true, multiple = false, minimum?: 2) => ({ name, required, multiple, ...(minimum === undefined ? {} : { minimum }) });
 const shape = (kind: string, slots: ReturnType<typeof slot>[], extra: Partial<MergeShape> = {}): MergeShape => ({ kind, slots, ...extra });
 
 describe('mergeDifference', () => {
@@ -33,7 +33,8 @@ describe('mergeDifference', () => {
 	describe('a list one kind leads with its separator and the other does not', () => {
 		const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
 		const items = [slot('items', true, true)];
-		const bare = shape('list', items, { template: list(), slotKinds: [['type']] });
+		const twoItems = [slot('items', true, true, 2)];
+		const bare = shape('list', twoItems, { template: list(), slotKinds: [['type']] });
 		const LEADS = "'list' and 'prefix' lead a list with its separator differently";
 
 		it('agrees when both lists hold the same kinds, since a fold writes the separator for one item', () => {
@@ -41,6 +42,14 @@ describe('mergeDifference', () => {
 			expect(mergeDifference(bare, prefix)).toBeUndefined();
 			expect(leadsDiffer(bare, prefix)).toBe(true);
 			expect(leadsDiffer(bare, bare)).toBe(false);
+		});
+
+		it('differs when the list without the separator takes one item, or the list led by it needs two, since a fold tells the two apart by one item', () => {
+			const prefix = (slots: ReturnType<typeof slot>[]) => shape('prefix', slots, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] });
+			expect(mergeDifference(shape('list', items, { template: list(), slotKinds: [['type']] }), prefix(items))).toContain(LEADS);
+			expect(mergeDifference(bare, prefix(twoItems))).toContain(LEADS);
+			expect(mergeDifference(prefix(twoItems), bare)).toContain('lead a list with its separator differently');
+			expect(mergeDifference(prefix(items), bare)).toBeUndefined();
 		});
 
 		it('differs when the lists hold other kinds, or the lead is optional, or one list also ends with the separator', () => {
@@ -56,7 +65,7 @@ describe('mergeDifference', () => {
 
 		it('differs in a group when two of its kinds differ, though each agrees with the first', () => {
 			const prefix = shape('prefix', items, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] });
-			const digits = shape('digits', items, { template: list(), slotKinds: [['digit']] });
+			const digits = shape('digits', twoItems, { template: list(), slotKinds: [['digit']] });
 			expect([mergeDifference(bare, prefix), mergeDifference(bare, digits)]).toEqual([undefined, undefined]);
 			expect(foldDifference([bare, prefix, digits])).toContain("'prefix' and 'digits' lead a list with its separator differently");
 			expect(foldDifference([bare, prefix])).toBeUndefined();

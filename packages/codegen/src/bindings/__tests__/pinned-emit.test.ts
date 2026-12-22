@@ -1140,6 +1140,43 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("throw new Error('declaration.function: no form of arm 1 takes the slots it states together');");
 	}, 60_000);
 
+	it.each([
+		[1, 'one element'],
+		[2, 'two elements']
+	] as const)('hands a list that needs %i to its builder as a list of that many, and refuses one shorter, naming what it needs', async (minimum, needed) => {
+		const set = { paths: ['literal.one'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] };
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: './utils.ts', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { either: 'spread', one: 'nullary' },
+				paths: {
+					'pattern.either': { root: true, arms: [{ kind: 1, builder: 'either', when: [], slots: [{ name: 'patterns', steps: [{ key: 'patterns' }], multiple: true, minimum, list: true, seats: [{ at: [1, 'patterns'], kinds: [20], many: true }] }], presets: [], modifiers: {} }] },
+					'literal.one': { root: false, arms: [{ kind: 20, builder: 'one', when: [], slots: [], presets: [], modifiers: {} }] }
+				}
+			},
+			slots: { 'pattern.either': { patterns: set } },
+			viewed: ['literal.one'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(`atLeast('pattern.either.patterns', ${minimum}, `);
+		const { pattern } = (await imported(text)) as unknown as { readonly pattern: { readonly either: (input: object) => unknown } };
+		const holding = (count: number) => () => pattern.either({ $path: 'pattern.either', patterns: Array.from({ length: count }, () => ({ $path: 'literal.one' })) });
+		expect(holding(minimum - 1)).toThrow(`pattern.either.patterns requires at least ${needed}`);
+		expect(holding(minimum)).not.toThrow();
+	}, 60_000);
+
 	it("builds a slot reached in several steps through each step's builder as its seat's containers, and leaves out an optional first step whose list is empty", async () => {
 		const parameters: PortableSlotRoute = {
 			name: 'parameters',
@@ -1171,6 +1208,7 @@ describe('the pinned child emits a portable build module', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'portable-module-'));
 		writeFileSync(join(dir, 'builders.js'), 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n');
 		writeFileSync(join(dir, 'nodes.js'), 'export const isNode = () => false;\n');
+		writeFileSync(join(dir, 'utils.ts'), `export * from ${JSON.stringify(join(import.meta.dirname, '../../../../common/src/portable/utils.ts'))};\n`);
 		writeFileSync(join(dir, 'build.ts'), module);
 		return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
 	};
@@ -1547,7 +1585,7 @@ describe('the pinned child emits a portable build module', () => {
 			name: 'decorators',
 			steps: [{ key: 'decorators' }],
 			multiple: true,
-			nonEmpty: true,
+			minimum: 1,
 			list: true,
 			seats: [
 				{ at: [320, 'decorators'], kinds: [], many: true },

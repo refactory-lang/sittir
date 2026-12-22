@@ -135,7 +135,7 @@ function copyRefusal({ copy, source, reason }: { readonly copy: AssembledNode; r
 export function shapeOf(node: StorageNode | AbstractAssembledCompound, ctx: NodesCtx): MergeShape {
 	return {
 		kind: node.kind,
-		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
+		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot), minimum: slotMinimum(slot) })),
 		...(node instanceof AbstractAssembledCompound
 			? { template: node.templateLayout, slotKinds: slotKindsInLayout(node.templateLayout, (name) => heldKindsOf(node.slots.find((slot) => slot.name === name), ctx)) }
 			: {})

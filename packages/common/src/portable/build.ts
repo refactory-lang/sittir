@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind, tooFewError } from './facts.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, modifierContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -713,7 +713,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			throw new Error(`portable build: ${path}: ${named}`);
 		};
 		const fitsShape = (route: PortableSlotRoute, value: unknown): boolean =>
-			Array.isArray(value) ? (value.length > 0 || route.nonEmpty !== true) && listFits(route, value) : !route.multiple && seatsIn(route.seats.filter((seat) => seat.many !== true || route.list === false), value);
+			Array.isArray(value) ? value.length >= (route.minimum ?? 0) && listFits(route, value) : !route.multiple && seatsIn(route.seats.filter((seat) => seat.many !== true || route.list === false), value);
 		const onlyItemFits = (route: PortableSlotRoute, value: unknown): boolean => {
 			if (!Array.isArray(value) || value.length !== 1) return false;
 			const [item] = value;
@@ -890,7 +890,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				values.delete(name);
 				return [];
 			});
-			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.nonEmpty === true);
+			const unfilled = (name: string): boolean => emptyList(values.get(name)) && routesOf(arm, name).every((route) => route.minimum !== undefined);
 			const present = (other: string): boolean => !unfilled(other) && (structure[other] !== undefined || values.has(other) || (structure.$modifiers ?? []).includes(other));
 			const unmet = (route: PortableSlotRoute): readonly (readonly string[])[] => (route.requires ?? []).filter((group) => !group.some(present));
 			const owner = ownerFor(arm, values, unmet, structure.$path, structure.$modifiers ?? []);
@@ -902,7 +902,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;
 				if (routes.length === 0) refuseUnmet(structure.$path, name, all, unmet);
-				if (emptyList(value) && routes.every((route) => route.nonEmpty === true)) throw new Error(`portable build: ${structure.$path}: ${name} requires at least one element`);
+				if (Array.isArray(value) && routes.every((route) => value.length < (route.minimum ?? 0))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
 				const open = routes.flatMap((candidate) => {
 					const reach = descend(frame, candidate.steps.slice(0, -1), false);
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];

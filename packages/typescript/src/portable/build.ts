@@ -7,7 +7,7 @@ import type {
 	OrTypeExpression as Built$OrTypeExpression,
 	QualifiedIdentifier as Built$QualifiedIdentifier
 } from '../types.js';
-import { decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
+import { atLeast, decimalSpelling, noFormBuildsError, spelledValueIs } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
@@ -96,11 +96,6 @@ const unnumbered = (owner: string, scalar: string): never => {
 };
 const unspelled = (owner: string, value: number | bigint): never => {
 	throw new Error(owner + ' cannot spell ' + value);
-};
-const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[]] => {
-	const first = items[0];
-	if (first === undefined) throw new Error(owner + ' requires at least one element');
-	return [first, ...items.slice(1)];
 };
 type attribute$Slots = {
 	readonly arguments: attribute$283_arguments$item$Item;
@@ -164181,7 +164176,7 @@ const clause_export_specifier$192 = (
 const clause_extends$307 = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('clause.extends', unroutedSlot);
-	return b.extendsClause(...nonEmpty('clause.extends.types', (input.types ?? []).map(clause_extends$307_types)));
+	return b.extendsClause(...atLeast('clause.extends.types', 1, (input.types ?? []).map(clause_extends$307_types)));
 };
 const clause_extends_type$318 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.extends.type'>, clause_extends_type$Slots>
@@ -164189,7 +164184,7 @@ const clause_extends_type$318 = (
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('clause.extends.type', unroutedSlot);
 	return b.extendsTypeClause(
-		...nonEmpty('clause.extends.type.types', (input.types ?? []).map(clause_extends_type$318_types))
+		...atLeast('clause.extends.type.types', 1, (input.types ?? []).map(clause_extends_type$318_types))
 	);
 };
 const clause_implements$309 = (
@@ -164198,7 +164193,7 @@ const clause_implements$309 = (
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('clause.implements', unroutedSlot);
 	return b.implementsClause(
-		...nonEmpty('clause.implements.types', (input.types ?? []).map(clause_implements$309_types))
+		...atLeast('clause.implements.types', 1, (input.types ?? []).map(clause_implements$309_types))
 	);
 };
 const clause_import_attributes$389 = (
@@ -164822,8 +164817,9 @@ const declaration_variable$207 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.usingDeclaration({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable$207_declarators)
 		),
 		async: (input.$modifiers ?? []).includes('async')
@@ -164888,8 +164884,9 @@ const declaration_variable$449 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('definite')) return unflagged('declaration.variable', 'definite');
 	return b.forInitializerUsingKind({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable$449_declarators)
 		),
 		async: (input.$modifiers ?? []).includes('async')
@@ -164905,8 +164902,9 @@ const declaration_variable_constant$206 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	return b.lexicalDeclaration({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.constant.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_constant$206_declarators)
 		),
 		kind: 109
@@ -164935,8 +164933,9 @@ const declaration_variable_constant$447 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.constant', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.constant', 'ambient');
 	return b.forInitializerLetConstKind({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.constant.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_constant$447_declarators)
 		),
 		kind: 109
@@ -164976,8 +164975,9 @@ const declaration_variable_reassignable$206 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	return b.lexicalDeclaration({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.reassignable.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_reassignable$206_declarators)
 		),
 		kind: 51
@@ -165006,8 +165006,9 @@ const declaration_variable_reassignable$447 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.variable.reassignable', unroutedSlot);
 	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.variable.reassignable', 'ambient');
 	return b.forInitializerLetConstKind({
-		declarators: nonEmpty(
+		declarators: atLeast(
 			'declaration.variable.reassignable.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_reassignable$447_declarators)
 		),
 		kind: 51
@@ -165024,8 +165025,9 @@ const declaration_variable_reassignable_function_scoped$205 = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	return b.variableDeclaration(
-		...nonEmpty(
+		...atLeast(
 			'declaration.variable.reassignable.function_scoped.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_reassignable_function_scoped$205_declarators)
 		)
 	);
@@ -165057,8 +165059,9 @@ const declaration_variable_reassignable_function_scoped$448 = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return unflagged('declaration.variable.reassignable.function_scoped', 'ambient');
 	return b.forInitializerVarKind(
-		...nonEmpty(
+		...atLeast(
 			'declaration.variable.reassignable.function_scoped.declarators',
+			1,
 			(input.declarators ?? []).map(declaration_variable_reassignable_function_scoped$448_declarators)
 		)
 	);
@@ -166031,8 +166034,9 @@ const expression_instantiation$305 = (
 		function: expression_instantiation$305_function(input.function),
 		typeArguments: b.typeArguments(
 			b.types(
-				...nonEmpty(
+				...atLeast(
 					'expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(expression_instantiation$305_typeArguments$item)
 				)
 			)
@@ -166051,8 +166055,9 @@ const expression_instantiation$348 = (
 		function: expression_instantiation$348_function(input.function),
 		typeArguments: b.typeArguments(
 			b.types(
-				...nonEmpty(
+				...atLeast(
 					'expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(expression_instantiation$348_typeArguments$item)
 				)
 			)
@@ -166103,7 +166108,7 @@ const expression_sequence$270 = (
 	const unroutedSlot = unroutedIn(input, ['expressions']);
 	if (unroutedSlot !== undefined) return unrouted('expression.sequence', unroutedSlot);
 	return b.sequenceExpression(
-		...nonEmpty('expression.sequence.expressions', (input.expressions ?? []).map(expression_sequence$270_expressions))
+		...atLeast('expression.sequence.expressions', 1, (input.expressions ?? []).map(expression_sequence$270_expressions))
 	);
 };
 const expression_subscript$258 = (
@@ -166976,8 +166981,9 @@ const type_expression_binary_logical_and$452 = (
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.and', unroutedSlot);
 	return b.andTypeExpression(
-		...nonEmpty(
+		...atLeast(
 			'type.expression.binary.logical.and.types',
+			1,
 			(input.types ?? []).map(type_expression_binary_logical_and$452_types)
 		)
 	);
@@ -166991,8 +166997,9 @@ const type_expression_binary_logical_or$450 = (
 	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.expression.binary.logical.or', unroutedSlot);
 	return b.orTypeExpression(
-		...nonEmpty(
+		...atLeast(
 			'type.expression.binary.logical.or.types',
+			1,
 			(input.types ?? []).map(type_expression_binary_logical_or$450_types)
 		)
 	);
@@ -167105,8 +167112,9 @@ const type_expression_instantiation$343 = (
 				: type_expression_instantiation$343_type(input.type),
 		typeArguments: b.typeArguments(
 			b.types(
-				...nonEmpty(
+				...atLeast(
 					'type.expression.instantiation.typeArguments',
+					1,
 					(input.typeArguments ?? []).map(type_expression_instantiation$343_typeArguments$item)
 				)
 			)

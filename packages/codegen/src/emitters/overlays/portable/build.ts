@@ -42,7 +42,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -774,21 +774,25 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const sharing = same.flatMap(({ path: other }) => (other !== undefined && other.length > i && prefix.every((at, j) => sameStep(at, other[j]!)) ? [other] : []));
 			return !sharing.some((other) => other.length === i + 1) && !holdsOnlyForms(guaranteed?.present(prefix) ?? admitted(slot), sharing.map((other) => other[i + 1]!.owner));
 		});
+	const shownSlotOf = ({ holder, slot }: Seat): AssembledNonterminal => {
+		const { foldedInto } = holder;
+		return foldedInto === undefined || !storageNodeOf(holder).slots.includes(slot) ? slot : (storageNodeOf(foldedInto).slots.find(({ name }) => name === slot.name) ?? slot);
+	};
 	const emptinessOf = (
 		path: readonly SlotStep[],
 		seats: readonly Seat[],
 		same: readonly SlotRoute[],
 		guaranteed: Guaranteed | undefined,
 		onlyItem: boolean
-	): Pick<PortableSlotRoute, 'nonEmpty' | 'emptyContainer'> => {
+	): Pick<PortableSlotRoute, 'minimum' | 'emptyContainer'> => {
 		const required = (step: SlotStep): boolean => {
 			const slot = slotOf(step.owner, step.slot);
 			return slot !== undefined && isRequired(slot);
 		};
 		const filled = (held: readonly Seat[]): boolean => held.every((seat) => seat.within.every((container) => container.optional !== true)) && path.every(required);
 		const lists = seats.filter((seat) => seat.many);
-		if (lists.length === 0) return onlyItem && filled(seats) ? { nonEmpty: true } : {};
-		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { nonEmpty: true } : {};
+		if (lists.length === 0) return onlyItem && filled(seats) ? { minimum: 1 } : {};
+		if (lists.every((seat) => isNonEmpty(seat.slot))) return filled(lists) ? { minimum: lists.every((seat) => slotMinimum(shownSlotOf(seat)) === 2) ? 2 : 1 } : {};
 		if (lists.some((seat) => isNonEmpty(seat.slot) || (seat.final && isRequired(seat.slot)))) return {};
 		const leftOut = (seat: Seat): boolean => seat.within.slice(0, -1).some((container) => container.optional === true) || path.some((step) => slotOf(step.owner, step.slot) !== seat.slot && !required(step));
 		return otherFormHoldsNoRoute(path, same, guaranteed) || lists.every(leftOut) ? { emptyContainer: true } : {};

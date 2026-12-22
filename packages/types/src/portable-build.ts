@@ -117,8 +117,9 @@ export interface PortableSeat {
  * takes as one value or a list, or does not declare: such a slot builds a list only through a seat that holds many, and refuses one elsewhere. A route that enters a kind the arm does not make `requires` other slots to fill that kind's required grammar slots: each group
  * names the slots any one of which fills one grammar slot, so the route is taken only when every group has a slot present. `reads` lists
  * the kinds the route reads from its grammar slot where its binding captures only some of what that slot holds; a read keeps only values of those
- * kinds. A `nonEmpty` route's grammar slot holds at least one element, so an empty list neither builds through it nor fills a slot it `requires`;
- * where every route an arm with no `owners` gives a slot is `nonEmpty`, a build refuses an empty list for it. An `emptyContainer` route reaches
+ * kinds. A route's `minimum` is the fewest items its grammar slot holds, one or two; it is absent where the slot may be empty. An empty list
+ * neither builds through a route with a minimum nor fills a slot it `requires`, and where every route an arm with no `owners` gives a slot has
+ * one, a build refuses a list shorter than all of them. A kind under a fold builds through the fold, so its routes hold the fold's minimum. An `emptyContainer` route reaches
  * its list through a container that may be left out, and the list may be empty there: the read leaves the slot absent when the container is
  * absent and reads `[]` when it is present and empty, and a build makes the empty container for `[]` and leaves it out for an absent slot.
  * `takers` names, for each scalar type, the path a bare number of that type builds through here: of the paths whose `builds` arm for that
@@ -132,7 +133,7 @@ export interface PortableSlotRoute {
 	readonly name: string;
 	readonly steps: readonly PortableSlotStep[];
 	readonly multiple: boolean;
-	readonly nonEmpty?: true;
+	readonly minimum?: 1 | 2;
 	readonly emptyContainer?: true;
 	readonly list?: boolean;
 	readonly seats: readonly PortableSeat[];

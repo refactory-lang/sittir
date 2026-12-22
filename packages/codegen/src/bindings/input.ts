@@ -145,6 +145,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				propertyName: s.propertyName,
 				required: s.required,
 				multiple: isListStorage(s),
+				...(s.minimum === undefined ? {} : { minimum: s.minimum }),
 				storage: s.storageInfo ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: valuesOf(s).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),

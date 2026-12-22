@@ -381,12 +381,12 @@ describe('deriveGrammarBindings', () => {
 		});
 
 		it('folds two kinds whose lists differ only in a separator one leads with, over the same kinds, and keeps them apart over other kinds or a separator one ends with', () => {
-			const items = (kinds: readonly string[]): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, storage: 'verbatim', kinds, terminals: [] });
+			const items = (kinds: readonly string[], minimum: 1 | 2): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, minimum, storage: 'verbatim', kinds, terminals: [] });
 			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
 			const modelOf = (letKinds: readonly string[], letModes: Readonly<Record<string, string>>): SlotModel =>
 				new Map([
-					['call', node('call', { slots: [items(['word'])], templateLayout: list() })],
-					['let_item', node('let_item', { slots: [items(letKinds)], templateLayout: list(letModes) })]
+					['call', node('call', { slots: [items(['word'], 2)], templateLayout: list() })],
+					['let_item', node('let_item', { slots: [items(letKinds, 1)], templateLayout: list(letModes) })]
 				]);
 			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory' })).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 			expect(derive(sharing([]), routed([], []), modelOf(['digit'], { leading: 'mandatory' })).bindings.merges).toEqual([]);
@@ -394,13 +394,13 @@ describe('deriveGrammarBindings', () => {
 		});
 
 		it('folds a kind into a group only when it agrees with every kind already there, as the compile checks every pair', () => {
-			const items = (kinds: readonly string[]): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, storage: 'verbatim', kinds, terminals: [] });
+			const items = (kinds: readonly string[], minimum: 1 | 2): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, minimum, storage: 'verbatim', kinds, terminals: [] });
 			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
 			const KINDS = ['call', 'let_item', 'new_item'];
 			const model: SlotModel = new Map([
-				['call', node('call', { slots: [items(['word'])], templateLayout: list() })],
-				['let_item', node('let_item', { slots: [items(['word'])], templateLayout: list({ leading: 'mandatory' }) })],
-				['new_item', node('new_item', { slots: [items(['digit'])], templateLayout: list() })]
+				['call', node('call', { slots: [items(['word'], 2)], templateLayout: list() })],
+				['let_item', node('let_item', { slots: [items(['word'], 1)], templateLayout: list({ leading: 'mandatory' }) })],
+				['new_item', node('new_item', { slots: [items(['digit'], 2)], templateLayout: list() })]
 			]);
 			const facts: BindingFacts = { ...FACTS, claims: KINDS.map((kind) => claim('expression.call', kind)), slots: [] };
 			const routes = { slots: new Map(KINDS.map((kind) => [kind, named()] as const)), vocabOf: new Map(KINDS.map((kind) => [kind, 'expression.call'] as const)) };
