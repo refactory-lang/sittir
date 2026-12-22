@@ -94,6 +94,7 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 		case 'restType':
 		case 'readonlyType':
 		case 'parenthesizedType':
+		case 'keyofType':
 			return verbatimTypeTexts(type.type);
 		case 'functionType':
 			return verbatimTypeTexts(type.returnType);
@@ -104,7 +105,10 @@ export function verbatimTypeTexts(type: TypeExpression): string[] {
 			return type.members.flatMap(verbatimTypeTexts);
 		case 'objectType':
 			return type.members.flatMap((member) => verbatimTypeTexts(member.type));
-		default:
+		case 'predefinedType':
+		case 'typeIdentifier':
+		case 'qualifiedIdentifier':
+		case 'literalType':
 			return [];
 	}
 }

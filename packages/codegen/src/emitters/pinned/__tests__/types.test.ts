@@ -190,6 +190,29 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(printItem(input.items[0]!)).toBe("export type ConfigFor<K extends keyof NamespaceMap> = NamespaceMap[K][\"Config\"];");
 	});
 
+	it('reads a verbatim operand beneath keyof, in a heritage argument', async () => {
+		const input: TypesEmitInput = { items: [{ kind: 'interface', name: 'I', exported: true, extends: [genericType('Base', keyofType(verbatimType('A | B')))], members: [] }] };
+		expect(await written('src/types.ts', input)).toContain('export interface I extends Base<keyof (A | B)> {}');
+	});
+
+	it('keeps the doc comment of a top-level alias, interface and namespace beside its heading', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{ kind: 'typeAlias', name: 'A', exported: true, doc: '@deprecated alias', comment: ['heading a'], type: typeIdentifier('X') },
+				{ kind: 'interface', name: 'I', exported: true, doc: '@deprecated interface', comment: ['heading i'], members: [] },
+				{ kind: 'namespace', name: 'N', exported: true, doc: '@deprecated namespace', comment: ['heading n'], members: [] }
+			]
+		};
+		const text = await written('src/types.ts', input);
+		for (const word of ['alias', 'interface', 'namespace']) expect(text).toContain(`/** @deprecated ${word} */`);
+		expect(text).toMatch(/\/\/ heading a\n(?:\/\*\* @deprecated alias \*\/ )?export type A/);
+	});
+
+	it('refuses member text that parses to no member', () => {
+		const run = () => emitThroughPin('src/types.ts', { items: [{ kind: 'interface', name: 'I', exported: true, members: [], verbatimMembers: ['// only a comment'] }] });
+		expect(run).toThrow(/no member/);
+	});
+
 	it('prints the verbatim type text as written', () => {
 		expect(printTypeExpression(verbatimType('A | B'))).toBe('A | B');
 	});
