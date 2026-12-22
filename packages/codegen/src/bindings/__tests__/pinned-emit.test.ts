@@ -8,7 +8,7 @@ import type { EmitInputs } from '../../emitters/inputs/index.ts';
 import { GENERATED_HEADER } from '../../util/generated-source.ts';
 
 const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
-	const { text, diagnostics } = await runPinned('emit', { module: 'src/portable/build.ts', file: 'packages/probe/src/portable/build.ts', input });
+	const { text, diagnostics } = await runPinned('emit', { module: 'src/portable/build.ts', input });
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
 

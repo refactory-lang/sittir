@@ -14790,7 +14790,7 @@ A module a pinned emitter writes: a key of `EmitInputs`.
 
 ### `packages/codegen/src/emitters/inputs/index.ts::EmitRequest`
 
-One emit: the module, the repo-relative path of the file it is written to, and the module's input. All of it is plain data, sent to the pinned child as JSON.
+One emit: the module and the module's input. All of it is plain data, sent to the pinned child as JSON.
 
 ### `packages/codegen/src/emitters/inputs/index.ts::EmitCode`
 

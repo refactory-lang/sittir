@@ -7252,7 +7252,8 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,
@@ -7335,7 +7336,8 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,

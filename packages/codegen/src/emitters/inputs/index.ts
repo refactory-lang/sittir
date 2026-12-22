@@ -30,7 +30,6 @@ export type EmitModule = keyof EmitInputs;
 
 export interface EmitRequest<M extends EmitModule = EmitModule> {
 	readonly module: M;
-	readonly file: string;
 	readonly input: EmitInputs[M];
 }
 
