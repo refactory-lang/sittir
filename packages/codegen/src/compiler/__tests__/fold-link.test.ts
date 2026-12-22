@@ -17,7 +17,8 @@ import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
-import { emitTypesModules, printTypesInput } from '../../emitters/types.ts';
+import { foldMemberType, foldNarrowingsOf, emitTypesModules, printTypesInput } from '../../emitters/types.ts';
+import { functionType, objectType, qualifiedIdentifier, typeIdentifier } from '../../emitters/type-expression.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -404,6 +405,12 @@ describe('a copy shown as its source', () => {
 			expect([copy.foldedInto, copy.userFacing, dotted.foldedKinds?.includes(copy), copy.irKey]).toEqual([dotted, false, true, undefined]);
 			expect(types).not.toMatch(/\bDottedNameMappingKey\b/);
 			expect(keys).toContain('{ readonly $type: TSKindId.DottedName; readonly qualifier: () => Word }');
+			expect(foldMemberType(copy, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), '')).toEqual(
+				objectType([
+					{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'DottedName') },
+					{ name: 'qualifier', readonly: true, type: functionType(typeIdentifier('Word')) }
+				])
+			);
 			const word = nodeMap.nodes.get('word')!.kindId!;
 			expect(compoundStructureRow(dotted as never, nodeMap, kindEntries)?.narrowings).toEqual([[expect.any(String), [['qualifier', [word], true]]]]);
 		});

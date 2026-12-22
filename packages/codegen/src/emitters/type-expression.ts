@@ -1,4 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
+import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
 import type { PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
 const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
@@ -11,7 +12,7 @@ export const qualifiedIdentifier = (qualifier: string, name: string): TypeExpres
 
 export const genericType = (name: string, first: TypeExpression, ...rest: TypeExpression[]): TypeExpression => ({ kind: 'genericType', name, typeArguments: [first, ...rest] });
 
-export function literalType(value: string | number | boolean): TypeExpression {
+export function literalType(value: string | number | boolean | null): TypeExpression {
 	if (typeof value === 'number' && !Number.isSafeInteger(value)) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
 	if (typeof value === 'number' && value < 0) throw new Error(`a literal type holds a non-negative integer, not ${value}`);
 	return { kind: 'literalType', value };
@@ -30,17 +31,79 @@ export function intersectionType(first: TypeExpression, second: TypeExpression, 
 
 export const objectType = (members: readonly PropertySignature[]): TypeExpression => ({ kind: 'objectType', members });
 
+export const parenthesizedType = (type: TypeExpression): TypeExpression => ({ kind: 'parenthesizedType', type });
+
+export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] {
+	return [...new Map(types.map((type) => [printTypeExpression(type), type])).values()];
+}
+
+export const lookupType = (type: TypeExpression, indexType: TypeExpression): TypeExpression => ({ kind: 'lookupType', type, indexType });
+
+export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
+
+export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
+
+export const tupleType = (elements: readonly TypeExpression[]): TypeExpression => ({ kind: 'tupleType', elements });
+
+export const restType = (type: TypeExpression): TypeExpression => ({ kind: 'restType', type });
+
+export function readonlyType(type: TypeExpression): TypeExpression {
+	if (type.kind !== 'arrayType' && type.kind !== 'tupleType') throw new Error(`a readonly type holds an array or a tuple, not a ${type.kind}`);
+	return { kind: 'readonlyType', type };
+}
+
+export function needsOperandParentheses(operand: TypeExpression): boolean {
+	if (operand.kind === 'unionType' || operand.kind === 'intersectionType' || operand.kind === 'functionType' || operand.kind === 'readonlyType') return true;
+	return operand.kind === 'verbatimType' && parenthesizeUnion(operand.text) !== operand.text;
+}
+
+export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
+
+export const propertyName = (key: string): PropertyName => (isIdentifierKey(key) ? key : { kind: 'stringPropertyName', value: key });
+
 export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));
 
-const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : `[${printTypeExpression(name.key)}]`);
+export const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : name.kind === 'stringPropertyName' ? asciiJson(name.value) : `[${printTypeExpression(name.key)}]`);
 
 export function computedPropertyName(key: TypeExpression): PropertyName {
 	if (key.kind !== 'qualifiedIdentifier' && key.kind !== 'literalType') throw new Error(`a computed property name is a qualified identifier or a literal, not a ${key.kind}`);
-	if (key.kind === 'literalType' && typeof key.value === 'boolean') throw new Error('a computed property name is not a boolean literal');
+	if (key.kind === 'literalType' && (typeof key.value === 'boolean' || key.value === null)) throw new Error('a computed property name is not a boolean or null literal');
 	return { kind: 'computedPropertyName', key };
 }
 
-const operand = (type: TypeExpression): string => (type.kind === 'unionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+const grouped = (operand: TypeExpression): string => (needsOperandParentheses(operand) ? `(${printTypeExpression(operand)})` : printTypeExpression(operand));
+
+const unionMember = (type: TypeExpression): string => (type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+
+const operand = (type: TypeExpression): string => (type.kind === 'unionType' || type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
+
+export function verbatimTypeTexts(type: TypeExpression): string[] {
+	switch (type.kind) {
+		case 'verbatimType':
+			return [type.text];
+		case 'genericType':
+			return type.typeArguments.flatMap(verbatimTypeTexts);
+		case 'arrayType':
+			return verbatimTypeTexts(type.element);
+		case 'tupleType':
+			return type.elements.flatMap(verbatimTypeTexts);
+		case 'restType':
+		case 'readonlyType':
+		case 'parenthesizedType':
+			return verbatimTypeTexts(type.type);
+		case 'functionType':
+			return verbatimTypeTexts(type.returnType);
+		case 'lookupType':
+			return [type.type, type.indexType].flatMap(verbatimTypeTexts);
+		case 'unionType':
+		case 'intersectionType':
+			return type.members.flatMap(verbatimTypeTexts);
+		case 'objectType':
+			return type.members.flatMap((member) => verbatimTypeTexts(member.type));
+		default:
+			return [];
+	}
+}
 
 export function printTypeExpression(type: TypeExpression): string {
 	switch (type.kind) {
@@ -54,10 +117,26 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'literalType':
 			return typeof type.value === 'string' ? asciiJson(type.value) : String(type.value);
 		case 'unionType':
-			return type.members.map(printTypeExpression).join(' | ');
+			return type.members.map(unionMember).join(' | ');
 		case 'intersectionType':
 			return type.members.map(operand).join(' & ');
+		case 'verbatimType':
+			return type.text;
+		case 'lookupType':
+			return `${grouped(type.type)}[${printTypeExpression(type.indexType)}]`;
+		case 'parenthesizedType':
+			return `(${printTypeExpression(type.type)})`;
+		case 'functionType':
+			return `() => ${printTypeExpression(type.returnType)}`;
+		case 'arrayType':
+			return `${grouped(type.element)}[]`;
+		case 'tupleType':
+			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
+		case 'restType':
+			return `...${printTypeExpression(type.type)}`;
+		case 'readonlyType':
+			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
 		case 'objectType':
-			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)};`).join(' ')} }`;
+			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`).join('; ')} }`;
 	}
 }

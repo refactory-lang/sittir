@@ -5137,28 +5137,6 @@ Builds `src/kinds.ts` through the pinned builders: the type import of `ERROR_KIN
 
 `TSKindId` is frozen right after its declaration.
 
-### `packages/codegen/src/emitters/types.ts::makeInliningLookupUnion`
-
-```text
-/**
- * Return a no-op `LookupUnion` that always returns `undefined`, forcing the
- * emitter to inline every field and child union directly.
- *
- * @remarks
- * Field and child unions are always inlined: an alias per union would need
- * an auto-generated name, and inlining makes each field type
- * self-describing.
- *
- * @returns A `LookupUnion` function that unconditionally returns `undefined`.
- */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// LookupUnion factory
-// ---------------------------------------------------------------------------
-```
-
 ### `packages/codegen/src/emitters/types.ts::emitLeafTerminalAliases`
 
 ```text
@@ -5491,39 +5469,6 @@ A slot's type parts, one per distinct component in the order `fieldTypeComponent
 ### `packages/codegen/src/emitters/types.ts::LiteralComponent`
 
 The literal component of a slot's type, as `fieldTypeComponents` gives it: its text and the kind id it resolves to, if any.
-
-### `packages/codegen/src/emitters/types.ts::fieldTypeExpr`
-
-```text
-/**
- * Format a field's type expression for the types.ts surface — bare
- * identifiers unless `prefix` names the module's type names (a folded
- * copy's narrowing written inline in a factory module takes `T.`), and
- * missing kinds registered via
- * {@link missingKindTypes} for stub emission.
- *
- * Delegates to the shared {@link fieldTypeComponents} walker so the node-ref /
- * literal / alias-source / hidden-keyword logic lives in one place
- * (factories.ts::fieldElementType is the same walk with a `T.` prefix).
- */
-```
-
-#### body
-
-```text
-// Pure-literal slot (no node refs) — emit as a string-literal union.
-```
-
-```text
-// defensive; current callers always pass nodeMap
-```
-
-#### body
-
-```text
-// missing kind — register for stub emission and use the
-// PascalCase fallback name (bare, no prefix).
-```
 
 ### `packages/codegen/src/emitters/types.ts::stringUnion`
 
@@ -7034,7 +6979,7 @@ The names of the built-in types a type expression can be: `string`, `number`, `b
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::TypeExpression`
 
-A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection or an object type. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
+A TypeScript type as plain data, named by the words of the TypeScript syntax tree: a predefined type, a type identifier, a qualified identifier, a generic type with its type arguments, a literal type, a union, an intersection, an object type, a function type, a lookup type, an array, a tuple, a rest element or a readonly array or tuple. It is what a types module's declarations carry in place of type text; `printTypeExpression` and the pinned renderer each read it and agree on what it says.
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::ComputedKey`
 
@@ -7080,9 +7025,77 @@ The type expression of a dotted name, such as `TSKindId.Program`.
 
 The type expression of a generic type applied to at least one type argument.
 
+### `packages/codegen/src/emitters/type-expression.ts::parenthesizedType`
+
+A type kept in parentheses. The kind-name producers write them around a union of kinds, and the string producers that read their text expect them.
+
+### `packages/codegen/src/emitters/type-expression.ts::uniqueTypes`
+
+The types with each printed form kept once, in first-seen order: two expressions that print alike say the same thing.
+
+### `packages/codegen/src/emitters/type-expression.ts::lookupType`
+
+The type expression of one member of a type, read by an index type, as in `T.Node['name']`.
+
+### `packages/codegen/src/emitters/type-expression.ts::functionType`
+
+The type expression of a function that takes no parameters and returns the given type, which is the shape of a node accessor. As a union member, an intersection operand or an array element it is parenthesized, since its return type would otherwise take what follows.
+
+### `packages/codegen/src/emitters/type-expression.ts::arrayType`
+
+The type expression of an array of an element type.
+
+### `packages/codegen/src/emitters/type-expression.ts::tupleType`
+
+The type expression of a tuple of element types, in order.
+
+### `packages/codegen/src/emitters/type-expression.ts::restType`
+
+The type expression of a rest element inside a tuple.
+
+### `packages/codegen/src/emitters/type-expression.ts::readonlyType`
+
+The readonly form of an array or a tuple. Anything else is refused, since TypeScript has no readonly form of it. Printed over an array it keeps the parentheses around the element, which is the text the list producers have always written.
+
+### `packages/codegen/src/emitters/type-expression.ts::needsOperandParentheses`
+
+Whether a type takes parentheses as the element of an array or the object of a lookup: a union, an intersection, a function type, a readonly type (which would otherwise apply to the whole array), or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
+
+### `packages/codegen/src/emitters/type-expression.ts::verbatimType`
+
+A type written as source text, which the pinned reader turns into nodes where the types module is emitted. It carries a type that a text producer still writes, so each producer can become a type expression one at a time. No emitter input other than the types module's carries one: a string producer that wraps another's text in one prints it at once.
+
+### `packages/codegen/src/emitters/type-expression.ts::propertyName`
+
+The name of a property signature for a key: the key itself when it is an identifier, a string name when it is not.
+
+### `packages/codegen/src/emitters/type-expression.ts::verbatimTypeTexts`
+
+The source text of every verbatim type inside a type expression, in the order the pinned builder consumes them.
+
+### `packages/codegen/src/emitters/type-expression.ts::printPropertyName`
+
+The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
+
+### `packages/codegen/src/emitters/inputs/types.ts::InterfaceItem`
+
+An `export interface` declaration of a types module: its name, its member signatures, and the line comments that open it.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
+
+What the renderer needs to place a verbatim type: `read` takes its source text and returns the node the pinned reader made for it, and `groups` says whether that node, by the kind the reader parsed it as, needs parentheses at an operand position. The kind decides, not the text, so a verbatim function in a union or an intersection in an array keeps its meaning.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::OperandPosition`
+
+Where a type stands as an operand: the element of an array or the object of a lookup (`element`), a member of a union, or a member of an intersection. Each takes parentheses around a different set of kinds.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::signatureOf`
+
+Builds one property signature of an object type or interface through the pinned builders.
+
 ### `packages/codegen/src/emitters/type-expression.ts::literalType`
 
-The type expression of a string, number or boolean literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
+The type expression of a string, number, boolean or `null` literal. A number is a non-negative integer, since that is all the pinned builders write as a literal type; any other number is refused here.
 
 ### `packages/codegen/src/emitters/type-expression.ts::unionType`
 
@@ -7411,25 +7424,11 @@ After the namespaces, one `Empty<TypeName>` interface per empty form. It extends
 // ---------------------------------------------------------------------------
 ```
 
-### `packages/codegen/src/emitters/types.ts::LookupUnion`
-
-```text
-// ---------------------------------------------------------------------------
-// Interface emitters
-// ---------------------------------------------------------------------------
-```
-
-```text
-// `fieldsOf` → `nodeFields(node)` (getter on AssembledNodeBase +
-// subclass overrides). One source: each class owns the semantics for
-// its own interface surface.
-```
-
 ### `packages/codegen/src/emitters/types.ts::emitInterface`
 
 A storage key is optional exactly when its slot is a single optional value: a list's key never is, a possibly-empty list storing `readonly (X)[]` (`[]` when empty) and a `repeat1` list `NonEmptyArray<X>`. A builder input still omits a possibly-empty list: `ConfigOf` and `LooseConfigOf` take input optionality from `RequiredKeys`, which leaves such a list out, and the factory stores `[]`.
 
-A separated list's interface also declares its option storage (`listOptionStorageMembers`), optional, so a `$with` option setter can write it into the list's data and every surface over the interface inherits it.
+A separated list's interface also declares its option storage (`listOptionStorageSignatures`), optional, so a `$with` option setter can write it into the list's data and every surface over the interface inherits it.
 
 `__slotNames__` maps each storage key to its slot's model name (`propertyName`). It is the only place the type level learns a slot's name: `SlotKey` reads it, and through it `ConfigOf`, `LooseConfigOf` and the accessor keys of `WrappedNode`, so the type level never camel-cases, pluralizes or escapes a storage key itself.
 
@@ -7480,13 +7479,13 @@ Every member of a node interface is `readonly`, its slot getters included: a get
 // Multiple accessor returns the array type (same as storage type).
 ```
 
-A kind with setters, or that owns a list, stamps `__slotHints__` (`emitSlotHints`) after its input hints; the accessors are unchanged.
+A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembers`) after its input hints; the accessors are unchanged.
 
-### `packages/codegen/src/emitters/types.ts::emitSlotHints`
+### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
-### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantExpr`
+### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
 #### body
 
@@ -7498,30 +7497,6 @@ Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` 
 // covers catalog-less construction (fixtures). Must stay consistent
 // with factories.ts's kindEnumTextMapExpr or the declared Config
 // type and the runtime stamp diverge.
-```
-
-### `packages/codegen/src/emitters/types.ts::fieldInputHintTypeExpr`
-
-#### body
-
-```text
-// A separated list whose element kind is a transparent wrapper (one
-// required slot plus optional extras) is BUILT from the wrapper's content
-// as readily as from the wrapper: the strict builder maps a bare content
-// node into the wrapper (`separatedListSurface().wrapper`). That is an
-// input-side fact about the element slot, so it is stamped as the slot's
-// input hint from the same `elemType` the builder's parameter is spelled
-// from — every projection that reads the slot (Config, Loose, a slot's
-// bare arm) then admits the content without a second derivation.
-```
-
-#### body
-
-```text
-// See storageFieldTypeExpr's matching branch — a single-member
-// kindEnum can also be auto-stamp-eligible; brand its hint the same
-// way so FieldInputType (which prefers this hint over raw storage)
-// stays consistent with the (now-excluded) Config/Loose key.
 ```
 
 ### `packages/codegen/src/emitters/types.ts::wrapChildrenListHint`
@@ -9237,6 +9212,10 @@ The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are 
 ### `packages/codegen/src/emitters/factories.ts::slotSetter`
 
 What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike. A slot every arm that holds it needs (`armRequired`, from `armRequiredSlot`) takes a setter that is not optional: one value is `NonNullable`, as for a slot required on its own, and a rest setter takes a non-empty list (`restSetterType`).
+
+### `packages/codegen/src/emitters/factories.ts::holedType`
+
+The type expression behind `withHoles`: the element type, in a union with `null` when the slot's positions may be individually blank. The types module takes the expression; `withHoles` prints it for the setters.
 
 ### `packages/codegen/src/emitters/factories.ts::withHoles`
 
@@ -12388,7 +12367,7 @@ The keys a list's options object may carry, `separator` and/or `delimiter`,
 derived once from the surface flags. The strict factory's options-first test,
 the coercer's options split, the list's `$with` option setters
 (`listOptionSetters`) and the base list type's option storage
-(`listOptionStorageMembers`) all read it, so they never disagree on what
+(`listOptionStorageSignatures`) all read it, so they never disagree on what
 counts as an option.
 
 ### `packages/codegen/src/emitters/shared.ts::listRestParamType`
@@ -12586,7 +12565,7 @@ The slots of a node that hold a list: each single-valued slot whose one kind bui
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `emitSlotHints` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 
@@ -12982,9 +12961,9 @@ A declared parameter list with the list options leading it, keeping its type par
 
 The one place a text guard's type refusal is worded: `<label>: text must be a string: <value>`, with the value written through `describeValue` so the refusal shows what was passed. The leaf guard (`buildLeafGuards`) and the per-slot interior guard (`emitFieldCarryingFactory`) both emit it ahead of any pattern test, and an own-text builder emits it ahead of removing the affixes of text given with `affix: false` (`ownTextArgs`), so a non-string is refused with this one message wherever it is passed, and the pattern message is left to a string the pattern rejects.
 
-### `packages/codegen/src/emitters/factories.ts::listOptionStorageMembers`
+### `packages/codegen/src/emitters/factories.ts::listOptionStorageSignatures`
 
-The storage members a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
+The storage signatures a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
 
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 
@@ -13469,17 +13448,21 @@ The fold positions among a slot's values: for each fold the values reference, th
 
 The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind whose reads all equal the display's has none. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as an internal type named for the kind (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
 
+### `packages/codegen/src/emitters/types.ts::foldMemberType`
+
+The type expression of one kind under a fold at a position that holds it narrowed: a folded copy is the object of its fold's kind id and the accessors it narrows, and any other kind is its type name. `foldMemberTypeText` prints it for the producers that hold text.
+
 ### `packages/codegen/src/emitters/types.ts::foldMemberTypeText`
 
 The type text of one kind under a fold at a position that holds it narrowed, written for a module whose type names take `prefix` (empty in `types.ts` and `types-internal.ts`, `T.` in the factory, coerce and wrap modules). A `merge` member is its internal alias (`${prefix}${typeName}`, declared by `emitFoldNarrowings`), since its narrowing can refer to itself. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) gets no type of its own: its narrowing is written inline (`narrowingTypeText` over `narrowedSlotsOf` read with the same prefix), so go's embedded field reads `{ readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType } | Identifier | …`. Inline always ends, because the fold check refuses a copy that holds itself or another copy (`compiler/alias-envelopes.ts::decideCopyFolds`).
 
-### `packages/codegen/src/emitters/types.ts::narrowingTypeText`
+### `packages/codegen/src/emitters/types.ts::narrowingType`
 
 The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
 
-### `packages/codegen/src/emitters/types.ts::emitFieldInputHints`
+### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 
-Writes an interface's input-hint members, each present only when some slot has one:
+Returns an interface's input-hint members, each present only when some slot has one:
 - `__inputHints__`: the strict config input, keyed by raw field name.
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening.
@@ -14293,9 +14276,29 @@ The runtime helpers a generated module imports for blank arms: `blankArmRead` an
 
 The read expression for a slot value: `blankArmRead(expr)` when the slot has a blank arm, and the expression unchanged otherwise.
 
+### `packages/codegen/src/emitters/shared.ts::typeNamed`
+
+A type named by a module's type names: a plain identifier, or one qualified by the prefix (`T.`) under which a factory module imports them.
+
+### `packages/codegen/src/emitters/shared.ts::narrowedType`
+
+The type expression behind `narrowedTypeText`: a supertype copy narrowed from its source, or nothing for a kind that is no narrowing.
+
+### `packages/codegen/src/emitters/shared.ts::nodeType`
+
+The type expression behind `nodeTypeText`: a narrowed supertype copy, else the kind's type name under the prefix, else the kind as a literal where it has no type name.
+
+### `packages/codegen/src/emitters/shared.ts::FoldMemberType`
+
+`FoldMemberText` for the producers that hold type expressions.
+
 ### `packages/codegen/src/emitters/shared.ts::arrayTypeOf`
 
 The array type of a list's elements for its minimum item count: `TwoOrMoreArray` when its rule needs two items, `NonEmptyArray` when it needs one, otherwise a readonly or mutable array of the element, parenthesized when it is a union.
+
+### `packages/codegen/src/emitters/shared.ts::arrayTypeExpression`
+
+The type expression behind `arrayTypeOf`: the same choice by minimum item count and form, over an element that is already a type expression. `arrayTypeOf` is its printer for the producers that hold element text.
 
 ### `packages/codegen/src/emitters/shared.ts::finalSeatOf`
 
@@ -14305,6 +14308,10 @@ The rest and last seats of a slot whose values end in a final value, or undefine
 
 The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value. The array is non-empty (`NonEmptyArray`) when the slot is, and when the caller passes `armRequired` (`factories.ts::armRequiredSlot`): every arm of the kind's choice that holds the slot needs it, so an empty list would leave a build no arm admits. The factory setters (`factories.ts::restSetterType`) and the wrap's rest setters pass the same fact.
 
+### `packages/codegen/src/emitters/shared.ts::slotListType`
+
+The type expression behind `slotListTypeOf`: the same choice between an array and a tuple with a final value, over elements that are already type expressions. `slotListTypeOf` is its printer for the producers that hold element text.
+
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 
 The expression that reads a spelled slot: a `spelledMember` call over the expression with the slot's spellings, or the bare expression when the slot has no spelled read.
@@ -14312,6 +14319,10 @@ The expression that reads a spelled slot: a `spelledMember` call over the expres
 ### `packages/codegen/src/emitters/shared.ts::spelledReadImports`
 
 The imports a file needs for spelled reads: `spelledMember` when any slot of the node map has a spelled read, otherwise none.
+
+### `packages/codegen/src/emitters/shared.ts::spelledReadTypeExpression`
+
+The type expression behind `spelledReadType`: the union of the literals a slot's read is spelled as, or nothing for a slot with no spelled read. `spelledReadType` prints it for the producers that hold text.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadType`
 
@@ -14743,7 +14754,7 @@ A module a pinned emitter writes: a key of `EmitInputs`.
 
 ### `packages/codegen/src/emitters/inputs/index.ts::EmitRequest`
 
-One emit: the module, the repo-relative path of the file it is written to, and the module's input. All of it is plain data, sent to the pinned child as JSON.
+One emit: the module and the module's input. All of it is plain data, sent to the pinned child as JSON.
 
 ### `packages/codegen/src/emitters/inputs/index.ts::EmitCode`
 

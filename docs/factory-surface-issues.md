@@ -193,8 +193,13 @@ Rule 2 (a bare scalar guessed into a keyword or enum member) is retired:
 an enum member is given by its kind id, which spares the caller the target
 language's spelling, and nothing looks a member up by its text at run time
 (the user, 2026-12-15: "take the enum values (kindIds) only - no runtime
-lookup"). Numbering below is kept stable for the open rows that cite rules
-3/4/5/7 by number.
+lookup"). The ruling reaches every slot that holds enum members, including a
+slot holding nothing else, where a member's spelling is unambiguous: the
+member is given by its kind id there too, and its spelling is refused at the
+type level and at run time. A slot holding keyword or punctuation tokens that
+are not enum members, an operator slot for instance, keeps taking the token's
+spelling (the user, 2026-12-22: "Enum members only"). Numbering below is kept
+stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
 slot chooses, the caller names it, or the grammar declares a default. Every
