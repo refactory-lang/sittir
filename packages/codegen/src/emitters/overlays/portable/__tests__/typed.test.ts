@@ -143,3 +143,16 @@ describe('emitPortableTyped, typescript', () => {
 		expect(body).toContain('listed(read(of(stored<T.ElseClause.Parsed | undefined>(this[low], "_alternative")?.body(), TSKindId.IfStatement)))');
 	});
 });
+
+describe.each(['python', 'rust', 'typescript'])('corpus validation — generator produces usable output, %s', (grammar) => {
+	it(
+		'generate emits all files + sane NodeMap',
+		async () => {
+			const { generated } = await portableTypedOf(grammar);
+			expect(generated.factoriesHoldFactoryMap).toBe(true);
+			expect(generated.fromHoldsFromMap).toBe(true);
+			expect(generated.nodeCount).toBeGreaterThan(0);
+		},
+		SHARED_HOOK_MS
+	);
+});
