@@ -11321,28 +11321,18 @@ type element_macro_token_repetition$188_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -11352,21 +11342,14 @@ type element_macro_token_repetition$188_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -11376,17 +11359,6 @@ type element_macro_token_repetition$188_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -11414,6 +11386,7 @@ type element_macro_token_repetition$188_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -11431,6 +11404,7 @@ type element_macro_token_repetition$188_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -11540,12 +11514,8 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -11556,32 +11526,16 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -11600,8 +11554,6 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -11610,24 +11562,12 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -11663,10 +11603,9 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -11699,6 +11638,7 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -11747,6 +11687,7 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -11862,28 +11803,18 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -11893,21 +11824,14 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -11917,17 +11841,6 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -11958,6 +11871,7 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -11975,6 +11889,7 @@ type element_macro_token_repetition_pattern$185_tokenPatterns$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -12086,12 +12001,8 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -12102,32 +12013,16 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -12146,8 +12041,6 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -12156,24 +12049,12 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -12209,10 +12090,9 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -12248,6 +12128,7 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -12296,6 +12177,7 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -12363,28 +12245,18 @@ type element_macro_token_tree$411_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -12394,21 +12266,14 @@ type element_macro_token_tree$411_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -12418,17 +12283,6 @@ type element_macro_token_tree$411_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -12456,6 +12310,7 @@ type element_macro_token_tree$411_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -12473,6 +12328,7 @@ type element_macro_token_tree$411_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -12582,12 +12438,8 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -12598,32 +12450,16 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -12642,8 +12478,6 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -12652,24 +12486,12 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -12705,10 +12527,9 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -12741,6 +12562,7 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -12789,6 +12611,7 @@ const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -12856,28 +12679,18 @@ type element_macro_token_tree$412_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -12887,21 +12700,14 @@ type element_macro_token_tree$412_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -12911,17 +12717,6 @@ type element_macro_token_tree$412_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -12949,6 +12744,7 @@ type element_macro_token_tree$412_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -12966,6 +12762,7 @@ type element_macro_token_tree$412_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -13075,12 +12872,8 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -13091,32 +12884,16 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -13135,8 +12912,6 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -13145,24 +12920,12 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -13198,10 +12961,9 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -13234,6 +12996,7 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -13282,6 +13045,7 @@ const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -13349,28 +13113,18 @@ type element_macro_token_tree$413_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -13380,21 +13134,14 @@ type element_macro_token_tree$413_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -13404,17 +13151,6 @@ type element_macro_token_tree$413_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -13442,6 +13178,7 @@ type element_macro_token_tree$413_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -13459,6 +13196,7 @@ type element_macro_token_tree$413_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -13568,12 +13306,8 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -13584,32 +13318,16 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -13628,8 +13346,6 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -13638,24 +13354,12 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -13691,10 +13395,9 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -13727,6 +13430,7 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -13775,6 +13479,7 @@ const element_macro_token_tree$413_tokens = (value: element_macro_token_tree$413
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -13842,28 +13547,18 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -13873,21 +13568,14 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -13897,17 +13585,6 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -13935,6 +13612,7 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -13952,6 +13630,7 @@ type element_macro_token_tree_brace$413_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -14061,12 +13740,8 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -14077,32 +13752,16 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -14121,8 +13780,6 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -14131,24 +13788,12 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -14184,10 +13829,9 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -14220,6 +13864,7 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -14268,6 +13913,7 @@ const element_macro_token_tree_brace$413_tokens = (value: element_macro_token_tr
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -14335,28 +13981,18 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -14366,21 +14002,14 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -14390,17 +14019,6 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -14428,6 +14046,7 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -14445,6 +14064,7 @@ type element_macro_token_tree_bracket$412_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -14554,12 +14174,8 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -14570,32 +14186,16 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -14614,8 +14214,6 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -14624,24 +14222,12 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -14677,10 +14263,9 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -14713,6 +14298,7 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -14761,6 +14347,7 @@ const element_macro_token_tree_bracket$412_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -14829,28 +14416,18 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -14860,21 +14437,14 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -14884,17 +14454,6 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -14916,6 +14475,7 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -14933,6 +14493,7 @@ type element_macro_token_tree_delimited$414_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -15044,12 +14605,8 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -15060,32 +14617,16 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -15104,8 +14645,6 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -15114,24 +14653,12 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -15167,10 +14694,9 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -15197,6 +14723,7 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -15245,6 +14772,7 @@ const element_macro_token_tree_delimited$414_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -15313,28 +14841,18 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -15344,21 +14862,14 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -15368,17 +14879,6 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -15400,6 +14900,7 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -15417,6 +14918,7 @@ type element_macro_token_tree_delimited$415_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -15528,12 +15030,8 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -15544,32 +15042,16 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -15588,8 +15070,6 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -15598,24 +15078,12 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -15651,10 +15119,9 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -15681,6 +15148,7 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -15729,6 +15197,7 @@ const element_macro_token_tree_delimited$415_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -15797,28 +15266,18 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -15828,21 +15287,14 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -15852,17 +15304,6 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -15884,6 +15325,7 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -15901,6 +15343,7 @@ type element_macro_token_tree_delimited$416_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -16012,12 +15455,8 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -16028,32 +15467,16 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -16072,8 +15495,6 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -16082,24 +15503,12 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -16135,10 +15544,9 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -16165,6 +15573,7 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -16213,6 +15622,7 @@ const element_macro_token_tree_delimited$416_tokens = (value: element_macro_toke
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -16281,28 +15691,18 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -16312,21 +15712,14 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -16336,17 +15729,6 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -16368,6 +15750,7 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -16385,6 +15768,7 @@ type element_macro_token_tree_delimited_brace$416_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -16498,12 +15882,8 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -16514,32 +15894,16 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -16558,8 +15922,6 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -16568,24 +15930,12 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -16621,10 +15971,9 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -16651,6 +16000,7 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -16699,6 +16049,7 @@ const element_macro_token_tree_delimited_brace$416_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -16767,28 +16118,18 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -16798,21 +16139,14 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -16822,17 +16156,6 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -16854,6 +16177,7 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -16871,6 +16195,7 @@ type element_macro_token_tree_delimited_bracket$415_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -16984,12 +16309,8 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -17000,32 +16321,16 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -17044,8 +16349,6 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -17054,24 +16357,12 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -17107,10 +16398,9 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -17137,6 +16427,7 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -17185,6 +16476,7 @@ const element_macro_token_tree_delimited_bracket$415_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -17253,28 +16545,18 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -17284,21 +16566,14 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -17308,17 +16583,6 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -17340,6 +16604,7 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -17357,6 +16622,7 @@ type element_macro_token_tree_delimited_paren$414_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -17470,12 +16736,8 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -17486,32 +16748,16 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -17530,8 +16776,6 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -17540,24 +16784,12 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -17593,10 +16825,9 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -17623,6 +16854,7 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -17671,6 +16903,7 @@ const element_macro_token_tree_delimited_paren$414_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -17738,28 +16971,18 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -17769,21 +16992,14 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -17793,17 +17009,6 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -17831,6 +17036,7 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -17848,6 +17054,7 @@ type element_macro_token_tree_paren$411_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -17957,12 +17164,8 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -17973,32 +17176,16 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -18017,8 +17204,6 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -18027,24 +17212,12 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -18080,10 +17253,9 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -18116,6 +17288,7 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -18164,6 +17337,7 @@ const element_macro_token_tree_paren$411_tokens = (value: element_macro_token_tr
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -18231,28 +17405,18 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -18262,21 +17426,14 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -18286,17 +17443,6 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -18327,6 +17473,7 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -18344,6 +17491,7 @@ type element_macro_token_tree_pattern$408_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -18453,12 +17601,8 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -18469,32 +17613,16 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -18513,8 +17641,6 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -18523,24 +17649,12 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -18576,10 +17690,9 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -18615,6 +17728,7 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -18663,6 +17777,7 @@ const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -18730,28 +17845,18 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -18761,21 +17866,14 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -18785,17 +17883,6 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -18826,6 +17913,7 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -18843,6 +17931,7 @@ type element_macro_token_tree_pattern$409_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -18952,12 +18041,8 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -18968,32 +18053,16 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -19012,8 +18081,6 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -19022,24 +18089,12 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -19075,10 +18130,9 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -19114,6 +18168,7 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -19162,6 +18217,7 @@ const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -19229,28 +18285,18 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -19260,21 +18306,14 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -19284,17 +18323,6 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -19325,6 +18353,7 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -19342,6 +18371,7 @@ type element_macro_token_tree_pattern$410_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -19451,12 +18481,8 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -19467,32 +18493,16 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -19511,8 +18521,6 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -19521,24 +18529,12 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -19574,10 +18570,9 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -19613,6 +18608,7 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -19661,6 +18657,7 @@ const element_macro_token_tree_pattern$410_tokens = (value: element_macro_token_
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -19728,28 +18725,18 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -19759,21 +18746,14 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -19783,17 +18763,6 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -19824,6 +18793,7 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -19841,6 +18811,7 @@ type element_macro_token_tree_pattern_brace$410_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -19952,12 +18923,8 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -19968,32 +18935,16 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -20012,8 +18963,6 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -20022,24 +18971,12 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -20075,10 +19012,9 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -20114,6 +19050,7 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -20162,6 +19099,7 @@ const element_macro_token_tree_pattern_brace$410_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -20229,28 +19167,18 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -20260,21 +19188,14 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -20284,17 +19205,6 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -20325,6 +19235,7 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -20342,6 +19253,7 @@ type element_macro_token_tree_pattern_bracket$409_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -20453,12 +19365,8 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -20469,32 +19377,16 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -20513,8 +19405,6 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -20523,24 +19413,12 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -20576,10 +19454,9 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -20615,6 +19492,7 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -20663,6 +19541,7 @@ const element_macro_token_tree_pattern_bracket$409_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -20730,28 +19609,18 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| 'as'
 	| 'async'
 	| 'await'
-	| 'bool'
 	| 'break'
-	| 'char'
 	| 'const'
 	| 'continue'
 	| 'crate'
 	| 'default'
 	| 'enum'
-	| 'f32'
-	| 'f64'
 	| 'false'
 	| 'fn'
 	| 'for'
 	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
 	| 'if'
 	| 'impl'
-	| 'isize'
 	| 'let'
 	| 'loop'
 	| 'match'
@@ -20761,21 +19630,14 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| 'return'
 	| 'self'
 	| 'static'
-	| 'str'
 	| 'struct'
 	| 'super'
 	| 'trait'
 	| 'true'
 	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
 	| 'union'
 	| 'unsafe'
 	| 'use'
-	| 'usize'
 	| 'where'
 	| 'while'
 	| '|'
@@ -20785,17 +19647,6 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'literal.character'>
 	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
 	| false
 	| number
 	| true
@@ -20826,6 +19677,7 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
 	| RustMap['nodes']['literal.boolean.true']
 	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
 	| RustMap['nodes']['literal.character']
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
@@ -20843,6 +19695,7 @@ type element_macro_token_tree_pattern_paren$408_tokens$Item =
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
 	| RustMap['nodes']['literal.number.integer.octal']
 	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
@@ -20954,12 +19807,8 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 				return b.nonSpecialToken(114);
 			case 'await':
 				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
 			case 'break':
 				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
 			case 'const':
 				return b.nonSpecialToken(36);
 			case 'continue':
@@ -20970,32 +19819,16 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 				return b.nonSpecialToken(53);
 			case 'enum':
 				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
 			case 'fn':
 				return b.nonSpecialToken(39);
 			case 'for':
 				return b.nonSpecialToken(43);
 			case 'gen':
 				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
 			case 'if':
 				return b.nonSpecialToken(103);
 			case 'impl':
 				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
 			case 'let':
 				return b.nonSpecialToken(46);
 			case 'loop':
@@ -21014,8 +19847,6 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 				return b.nonSpecialToken(128);
 			case 'static':
 				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
 			case 'struct':
 				return b.nonSpecialToken(140);
 			case 'super':
@@ -21024,24 +19855,12 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 				return b.nonSpecialToken(42);
 			case 'type':
 				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
 			case 'union':
 				return b.nonSpecialToken(33);
 			case 'unsafe':
 				return b.nonSpecialToken(113);
 			case 'use':
 				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
 			case 'where':
 				return b.nonSpecialToken(40);
 			case 'while':
@@ -21077,10 +19896,9 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 				value,
 				[
 					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 365, 366, 372
+					54, 57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+					102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138,
+					139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 365, 366, 372
 				]
 			)
 		)
@@ -21116,6 +19934,7 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 		case 'true':
 		case 'literal.boolean.true':
 			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
 		case 'literal.character':
 			if (
 				(typeof value.content !== 'string'
@@ -21164,6 +19983,7 @@ const element_macro_token_tree_pattern_paren$408_tokens = (
 		case 'octal':
 		case 'literal.number.integer.octal':
 			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'string':
 		case 'literal.string':
 			return b.nonSpecialToken(literal_string$329(value));
 		case 'bytes':
@@ -128610,27 +127430,17 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -128640,20 +127450,13 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',
@@ -128714,27 +127517,17 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -128744,20 +127537,13 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',
@@ -128828,27 +127614,17 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -128858,20 +127634,13 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',
@@ -128933,27 +127702,17 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -128963,20 +127722,13 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',
@@ -129058,27 +127810,17 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -129088,20 +127830,13 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',
@@ -129162,27 +127897,17 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 					'as',
 					'async',
 					'await',
-					'bool',
 					'break',
-					'char',
 					'const',
 					'continue',
 					'crate',
 					'default',
 					'enum',
-					'f32',
-					'f64',
 					'fn',
 					'for',
 					'gen',
-					'i128',
-					'i16',
-					'i32',
-					'i64',
-					'i8',
 					'if',
 					'impl',
-					'isize',
 					'let',
 					'loop',
 					'match',
@@ -129192,20 +127917,13 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 					'return',
 					'self',
 					'static',
-					'str',
 					'struct',
 					'super',
 					'trait',
 					'type',
-					'u128',
-					'u16',
-					'u32',
-					'u64',
-					'u8',
 					'union',
 					'unsafe',
 					'use',
-					'usize',
 					'where',
 					'while',
 					'|',

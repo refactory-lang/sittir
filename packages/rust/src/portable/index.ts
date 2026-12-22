@@ -10850,12 +10850,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	179: { content: { move: { types: [], kinds: [307, 308] } } },
-	189: {
-		content: {
-			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
-			unsigned: { types: [60, 62, 64, 66, 68, 71], kinds: [] }
-		}
-	},
+	189: { content: { byte: { types: [], kinds: [145, 147, 148, 149, 150] } } },
 	195: {
 		declarations: {
 			async: { types: [], kinds: [208, 209] },
@@ -11982,7 +11977,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly content: 'move' };
 	}
 	interface NonSpecialToken {
-		readonly __slotModifiers__?: { readonly content: 'byte' | 'unsigned' };
+		readonly __slotModifiers__?: { readonly content: 'byte' };
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {

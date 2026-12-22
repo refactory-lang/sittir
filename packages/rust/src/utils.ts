@@ -1034,7 +1034,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_content', 'content']],
 		single: [['_content', 'NonSpecialToken.content']],
 		nodeOnly: [
-			['_content', 'NonSpecialToken.content', 'buildIdentifier(\u2026)', [1, 59, 128, 129, 130, 325, 338, 365, 366]]
+			['_content', 'NonSpecialToken.content', 'buildIdentifier(\u2026)', [1, 59, 128, 129, 130, 325, 365, 366]]
 		],
 		config: ['content']
 	},

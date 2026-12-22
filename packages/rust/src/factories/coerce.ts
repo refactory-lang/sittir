@@ -454,10 +454,9 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	non_special_token: new Set([
 		1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-		57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86,
-		87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116,
-		118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162,
-		329, 330, 333, 338, 365, 366
+		57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103,
+		105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141,
+		142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 329, 330, 333, 365, 366
 	]),
 	attribute_item: new Set([192]),
 	inner_attribute_item: new Set([192]),
@@ -1706,7 +1705,6 @@ const _K6: readonly string[] = [
 	'self',
 	'super',
 	'crate',
-	'primitive_type',
 	'token_tree_punctuation',
 	'_token_keywords'
 ];
@@ -2494,23 +2492,6 @@ const _S0: ReadonlyMap<string, string> = new Map([
 	['self', "is this slot's keyword"],
 	['super', "is this slot's keyword"],
 	['crate', "is this slot's keyword"],
-	['u8', "is this slot's keyword"],
-	['i8', "is this slot's keyword"],
-	['u16', "is this slot's keyword"],
-	['i16', "is this slot's keyword"],
-	['u32', "is this slot's keyword"],
-	['i32', "is this slot's keyword"],
-	['u64', "is this slot's keyword"],
-	['i64', "is this slot's keyword"],
-	['u128', "is this slot's keyword"],
-	['i128', "is this slot's keyword"],
-	['isize', "is this slot's keyword"],
-	['usize', "is this slot's keyword"],
-	['f32', "is this slot's keyword"],
-	['f64', "is this slot's keyword"],
-	['bool', "is this slot's keyword"],
-	['str', "is this slot's keyword"],
-	['char', "is this slot's keyword"],
 	['_', "is this slot's keyword"],
 	['as', "is this slot's keyword"],
 	['async', "is this slot's keyword"],
@@ -3057,23 +3038,6 @@ export function resolveNonSpecialToken_content(
 			['self', TSKindId.Self] as const,
 			['super', TSKindId.Super] as const,
 			['crate', TSKindId.Crate] as const,
-			['u8', TSKindId.U8Keyword] as const,
-			['i8', TSKindId.I8Keyword] as const,
-			['u16', TSKindId.U16Keyword] as const,
-			['i16', TSKindId.I16Keyword] as const,
-			['u32', TSKindId.U32Keyword] as const,
-			['i32', TSKindId.I32Keyword] as const,
-			['u64', TSKindId.U64Keyword] as const,
-			['i64', TSKindId.I64Keyword] as const,
-			['u128', TSKindId.U128Keyword] as const,
-			['i128', TSKindId.I128Keyword] as const,
-			['isize', TSKindId.IsizeKeyword] as const,
-			['usize', TSKindId.UsizeKeyword] as const,
-			['f32', TSKindId.F32Keyword] as const,
-			['f64', TSKindId.F64Keyword] as const,
-			['bool', TSKindId.BoolKeyword] as const,
-			['str', TSKindId.StrKeyword] as const,
-			['char', TSKindId.CharKeyword] as const,
 			['_', TSKindId.Underscore] as const,
 			['as', TSKindId.AsKeyword] as const,
 			['async', TSKindId.AsyncKeyword] as const,
@@ -3113,23 +3077,6 @@ export function resolveNonSpecialToken_content(
 						TSKindId.Self,
 						TSKindId.Super,
 						TSKindId.Crate,
-						TSKindId.U8Keyword,
-						TSKindId.I8Keyword,
-						TSKindId.U16Keyword,
-						TSKindId.I16Keyword,
-						TSKindId.U32Keyword,
-						TSKindId.I32Keyword,
-						TSKindId.U64Keyword,
-						TSKindId.I64Keyword,
-						TSKindId.U128Keyword,
-						TSKindId.I128Keyword,
-						TSKindId.IsizeKeyword,
-						TSKindId.UsizeKeyword,
-						TSKindId.F32Keyword,
-						TSKindId.F64Keyword,
-						TSKindId.BoolKeyword,
-						TSKindId.StrKeyword,
-						TSKindId.CharKeyword,
 						TSKindId.Plus,
 						TSKindId.Dash,
 						TSKindId.Star,
@@ -3212,23 +3159,6 @@ export function resolveNonSpecialToken_content(
 							| TSKindId.Self
 							| TSKindId.Super
 							| TSKindId.Crate
-							| TSKindId.U8Keyword
-							| TSKindId.I8Keyword
-							| TSKindId.U16Keyword
-							| TSKindId.I16Keyword
-							| TSKindId.U32Keyword
-							| TSKindId.I32Keyword
-							| TSKindId.U64Keyword
-							| TSKindId.I64Keyword
-							| TSKindId.U128Keyword
-							| TSKindId.I128Keyword
-							| TSKindId.IsizeKeyword
-							| TSKindId.UsizeKeyword
-							| TSKindId.F32Keyword
-							| TSKindId.F64Keyword
-							| TSKindId.BoolKeyword
-							| TSKindId.StrKeyword
-							| TSKindId.CharKeyword
 							| TSKindId.Plus
 							| TSKindId.Dash
 							| TSKindId.Star
@@ -3309,23 +3239,6 @@ export function resolveNonSpecialToken_content(
 					['self', TSKindId.Self] as const,
 					['super', TSKindId.Super] as const,
 					['crate', TSKindId.Crate] as const,
-					['u8', TSKindId.U8Keyword] as const,
-					['i8', TSKindId.I8Keyword] as const,
-					['u16', TSKindId.U16Keyword] as const,
-					['i16', TSKindId.I16Keyword] as const,
-					['u32', TSKindId.U32Keyword] as const,
-					['i32', TSKindId.I32Keyword] as const,
-					['u64', TSKindId.U64Keyword] as const,
-					['i64', TSKindId.I64Keyword] as const,
-					['u128', TSKindId.U128Keyword] as const,
-					['i128', TSKindId.I128Keyword] as const,
-					['isize', TSKindId.IsizeKeyword] as const,
-					['usize', TSKindId.UsizeKeyword] as const,
-					['f32', TSKindId.F32Keyword] as const,
-					['f64', TSKindId.F64Keyword] as const,
-					['bool', TSKindId.BoolKeyword] as const,
-					['str', TSKindId.StrKeyword] as const,
-					['char', TSKindId.CharKeyword] as const,
 					['+', TSKindId.Plus] as const,
 					['-', TSKindId.Dash] as const,
 					['*', TSKindId.Star] as const,
@@ -3425,23 +3338,6 @@ export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnT
 				['self', TSKindId.Self] as const,
 				['super', TSKindId.Super] as const,
 				['crate', TSKindId.Crate] as const,
-				['u8', TSKindId.U8Keyword] as const,
-				['i8', TSKindId.I8Keyword] as const,
-				['u16', TSKindId.U16Keyword] as const,
-				['i16', TSKindId.I16Keyword] as const,
-				['u32', TSKindId.U32Keyword] as const,
-				['i32', TSKindId.I32Keyword] as const,
-				['u64', TSKindId.U64Keyword] as const,
-				['i64', TSKindId.I64Keyword] as const,
-				['u128', TSKindId.U128Keyword] as const,
-				['i128', TSKindId.I128Keyword] as const,
-				['isize', TSKindId.IsizeKeyword] as const,
-				['usize', TSKindId.UsizeKeyword] as const,
-				['f32', TSKindId.F32Keyword] as const,
-				['f64', TSKindId.F64Keyword] as const,
-				['bool', TSKindId.BoolKeyword] as const,
-				['str', TSKindId.StrKeyword] as const,
-				['char', TSKindId.CharKeyword] as const,
 				['_', TSKindId.Underscore] as const,
 				['as', TSKindId.AsKeyword] as const,
 				['async', TSKindId.AsyncKeyword] as const,
@@ -3481,23 +3377,6 @@ export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnT
 							TSKindId.Self,
 							TSKindId.Super,
 							TSKindId.Crate,
-							TSKindId.U8Keyword,
-							TSKindId.I8Keyword,
-							TSKindId.U16Keyword,
-							TSKindId.I16Keyword,
-							TSKindId.U32Keyword,
-							TSKindId.I32Keyword,
-							TSKindId.U64Keyword,
-							TSKindId.I64Keyword,
-							TSKindId.U128Keyword,
-							TSKindId.I128Keyword,
-							TSKindId.IsizeKeyword,
-							TSKindId.UsizeKeyword,
-							TSKindId.F32Keyword,
-							TSKindId.F64Keyword,
-							TSKindId.BoolKeyword,
-							TSKindId.StrKeyword,
-							TSKindId.CharKeyword,
 							TSKindId.Plus,
 							TSKindId.Dash,
 							TSKindId.Star,
@@ -3580,23 +3459,6 @@ export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnT
 								| TSKindId.Self
 								| TSKindId.Super
 								| TSKindId.Crate
-								| TSKindId.U8Keyword
-								| TSKindId.I8Keyword
-								| TSKindId.U16Keyword
-								| TSKindId.I16Keyword
-								| TSKindId.U32Keyword
-								| TSKindId.I32Keyword
-								| TSKindId.U64Keyword
-								| TSKindId.I64Keyword
-								| TSKindId.U128Keyword
-								| TSKindId.I128Keyword
-								| TSKindId.IsizeKeyword
-								| TSKindId.UsizeKeyword
-								| TSKindId.F32Keyword
-								| TSKindId.F64Keyword
-								| TSKindId.BoolKeyword
-								| TSKindId.StrKeyword
-								| TSKindId.CharKeyword
 								| TSKindId.Plus
 								| TSKindId.Dash
 								| TSKindId.Star
@@ -3684,23 +3546,6 @@ export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnT
 						['self', TSKindId.Self] as const,
 						['super', TSKindId.Super] as const,
 						['crate', TSKindId.Crate] as const,
-						['u8', TSKindId.U8Keyword] as const,
-						['i8', TSKindId.I8Keyword] as const,
-						['u16', TSKindId.U16Keyword] as const,
-						['i16', TSKindId.I16Keyword] as const,
-						['u32', TSKindId.U32Keyword] as const,
-						['i32', TSKindId.I32Keyword] as const,
-						['u64', TSKindId.U64Keyword] as const,
-						['i64', TSKindId.I64Keyword] as const,
-						['u128', TSKindId.U128Keyword] as const,
-						['i128', TSKindId.I128Keyword] as const,
-						['isize', TSKindId.IsizeKeyword] as const,
-						['usize', TSKindId.UsizeKeyword] as const,
-						['f32', TSKindId.F32Keyword] as const,
-						['f64', TSKindId.F64Keyword] as const,
-						['bool', TSKindId.BoolKeyword] as const,
-						['str', TSKindId.StrKeyword] as const,
-						['char', TSKindId.CharKeyword] as const,
 						['+', TSKindId.Plus] as const,
 						['-', TSKindId.Dash] as const,
 						['*', TSKindId.Star] as const,

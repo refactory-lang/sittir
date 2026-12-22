@@ -7250,8 +7250,6 @@ pub enum NonSpecialTokenContentNodeSlot {
     FloatLiteral(FloatLiteralNode),
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
-    #[kind(kind::_PRIMITIVE_TYPE, kind::U8_KEYWORD, kind::I8_KEYWORD, kind::U16_KEYWORD, kind::I16_KEYWORD, kind::U32_KEYWORD, kind::I32_KEYWORD, kind::U64_KEYWORD, kind::I64_KEYWORD, kind::U128_KEYWORD, kind::I128_KEYWORD, kind::ISIZE_KEYWORD, kind::USIZE_KEYWORD, kind::F32_KEYWORD, kind::F64_KEYWORD, kind::BOOL_KEYWORD, kind::STR_KEYWORD, kind::CHAR_KEYWORD)]
-    PrimitiveType(PrimitiveTypeEnum),
     #[kind(kind::_TOKEN_TREE_PUNCTUATION, kind::PLUS, kind::DASH, kind::STAR, kind::SLASH, kind::PERCENT, kind::CARET, kind::BANG, kind::AMP, kind::PIPE, kind::AMP_AMP, kind::PIPE_PIPE, kind::LT_LT, kind::GT_GT, kind::PLUS_EQ, kind::DASH_EQ, kind::STAR_EQ, kind::SLASH_EQ, kind::PERCENT_EQ, kind::CARET_EQ, kind::AMP_EQ, kind::PIPE_EQ, kind::LT_LT_EQ, kind::GT_GT_EQ, kind::EQ, kind::EQ_EQ, kind::BANG_EQ, kind::GT, kind::LT, kind::GT_EQ, kind::LT_EQ, kind::AT, kind::UNDERSCORE, kind::DOT, kind::DOT_DOT, kind::DOT_DOT_DOT, kind::DOT_DOT_EQ, kind::COMMA, kind::SEMI, kind::COLON, kind::COLON_COLON, kind::DASH_GT, kind::EQ_GT, kind::POUND, kind::QMARK)]
     TokenTreePunctuation(TokenTreePunctuationEnum),
     #[kind(kind::_TOKEN_KEYWORDS, kind::SQUOTE, kind::AS_KEYWORD, kind::ASYNC_KEYWORD, kind::AWAIT_KEYWORD, kind::BREAK_KEYWORD, kind::CONST_KEYWORD, kind::CONTINUE_KEYWORD, kind::DEFAULT_KEYWORD, kind::ENUM_KEYWORD, kind::FN_KEYWORD, kind::FOR_KEYWORD, kind::GEN_KEYWORD, kind::IF_KEYWORD, kind::IMPL_KEYWORD, kind::LET_KEYWORD, kind::LOOP_KEYWORD, kind::MATCH_KEYWORD, kind::MOD_KEYWORD, kind::PUB_KEYWORD, kind::RETURN_KEYWORD, kind::STATIC_KEYWORD, kind::STRUCT_KEYWORD, kind::TRAIT_KEYWORD, kind::TYPE_KEYWORD, kind::UNION_KEYWORD, kind::UNSAFE_KEYWORD, kind::USE_KEYWORD, kind::WHERE_KEYWORD, kind::WHILE_KEYWORD)]
@@ -7289,7 +7287,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(t) => t.prepare(ctx),
             NonSpecialTokenContentNodeSlot::FloatLiteral(t) => t.prepare(ctx),
             NonSpecialTokenContentNodeSlot::Identifier(t) => t.prepare(ctx),
-            NonSpecialTokenContentNodeSlot::PrimitiveType(t) => t.prepare(ctx),
             NonSpecialTokenContentNodeSlot::TokenTreePunctuation(t) => t.prepare(ctx),
             NonSpecialTokenContentNodeSlot::TokenKeywords(t) => t.prepare(ctx),
             NonSpecialTokenContentNodeSlot::MutableSpecifier => Ok(()),
@@ -7316,7 +7313,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
             NonSpecialTokenContentNodeSlot::FloatLiteral(t) => t.gap_edges(),
             NonSpecialTokenContentNodeSlot::Identifier(t) => t.gap_edges(),
-            NonSpecialTokenContentNodeSlot::PrimitiveType(t) => t.gap_edges(),
             NonSpecialTokenContentNodeSlot::TokenTreePunctuation(t) => t.gap_edges(),
             NonSpecialTokenContentNodeSlot::TokenKeywords(t) => t.gap_edges(),
             NonSpecialTokenContentNodeSlot::MutableSpecifier => None,
@@ -7343,7 +7339,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
             NonSpecialTokenContentNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
             NonSpecialTokenContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            NonSpecialTokenContentNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
             NonSpecialTokenContentNodeSlot::TokenTreePunctuation(t) => t.snapshot_edge(),
             NonSpecialTokenContentNodeSlot::TokenKeywords(t) => t.snapshot_edge(),
             NonSpecialTokenContentNodeSlot::MutableSpecifier => None,
@@ -7370,7 +7365,6 @@ impl ::sittir_core::prepare::Prepare for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(t) => t.source_coordinate(),
             NonSpecialTokenContentNodeSlot::FloatLiteral(t) => t.source_coordinate(),
             NonSpecialTokenContentNodeSlot::Identifier(t) => t.source_coordinate(),
-            NonSpecialTokenContentNodeSlot::PrimitiveType(t) => t.source_coordinate(),
             NonSpecialTokenContentNodeSlot::TokenTreePunctuation(t) => t.source_coordinate(),
             NonSpecialTokenContentNodeSlot::TokenKeywords(t) => t.source_coordinate(),
             NonSpecialTokenContentNodeSlot::MutableSpecifier => None,
@@ -7406,7 +7400,6 @@ impl ::sittir_core::view::KindOf for NonSpecialTokenContentNodeSlot {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::PrimitiveType(inner) => inner.kind_in(kinds),
             Self::TokenTreePunctuation(inner) => inner.kind_in(kinds),
             Self::TokenKeywords(inner) => inner.kind_in(kinds),
             Self::MutableSpecifier => [::sittir_core::types::KindId(59)].iter().any(|k| kinds.contains(k)),
@@ -7436,7 +7429,6 @@ impl ::sittir_core::render::Render for NonSpecialTokenContentNodeSlot {
             NonSpecialTokenContentNodeSlot::IntegerLiteralOctal(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlot::FloatLiteral(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlot::Identifier(inner) => inner.render(w),
-            NonSpecialTokenContentNodeSlot::PrimitiveType(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlot::TokenTreePunctuation(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlot::TokenKeywords(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlot::MutableSpecifier => render_mutable_specifier(w),
@@ -7467,7 +7459,6 @@ impl ::sittir_core::view::KindOf for NonSpecialTokenContentNodeSlotRecord<'_> {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::PrimitiveType(inner) => inner.kind_in(kinds),
             Self::TokenTreePunctuation(inner) => inner.kind_in(kinds),
             Self::TokenKeywords(inner) => inner.kind_in(kinds),
             Self::MutableSpecifier => [::sittir_core::types::KindId(59)].iter().any(|k| kinds.contains(k)),
@@ -7497,7 +7488,6 @@ impl ::sittir_core::render::Render for NonSpecialTokenContentNodeSlotRecord<'_> 
             NonSpecialTokenContentNodeSlotRecord::IntegerLiteralOctal(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlotRecord::FloatLiteral(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlotRecord::Identifier(inner) => inner.render(w),
-            NonSpecialTokenContentNodeSlotRecord::PrimitiveType(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlotRecord::TokenTreePunctuation(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlotRecord::TokenKeywords(inner) => inner.render(w),
             NonSpecialTokenContentNodeSlotRecord::MutableSpecifier => render_mutable_specifier(w),
@@ -44658,7 +44648,7 @@ impl ::sittir_core::prepare::SeatTarget for NonSpecialTokenContentNodeSlot {
             Self::Self_(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(128)).map(|site| (edges, site)),
             Self::Super(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(129)).map(|site| (edges, site)),
             Self::Crate(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(130)).map(|site| (edges, site)),
-            Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::BooleanLiteral { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::FloatLiteral { .. } | Self::Identifier { .. } | Self::PrimitiveType { .. } | Self::TokenTreePunctuation { .. } | Self::TokenKeywords { .. } | Self::MutableSpecifier { .. } | Self::Verbatim { .. } => None,
+            Self::CharLiteralEscapedSimple { .. } | Self::CharLiteralEscapedUnicodeFixed { .. } | Self::CharLiteralEscapedUnicodeBraced { .. } | Self::CharLiteralEscapedHex { .. } | Self::CharLiteralPlain { .. } | Self::CharLiteralEmpty { .. } | Self::BooleanLiteral { .. } | Self::IntegerLiteralDecimal { .. } | Self::IntegerLiteralHex { .. } | Self::IntegerLiteralBinary { .. } | Self::IntegerLiteralOctal { .. } | Self::FloatLiteral { .. } | Self::Identifier { .. } | Self::TokenTreePunctuation { .. } | Self::TokenKeywords { .. } | Self::MutableSpecifier { .. } | Self::Verbatim { .. } => None,
         }
     }
 }

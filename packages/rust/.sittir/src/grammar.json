@@ -882,20 +882,6 @@
           }
         },
         {
-          "type": "ALIAS",
-          "named": true,
-          "value": "primitive_type",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_primitive_type",
-            "annotations": {
-              "variant": "primitive_type",
-              "variantOf": "_non_special_token",
-              "definedBy": "enrich"
-            }
-          }
-        },
-        {
           "type": "PREC_RIGHT",
           "value": 0,
           "content": {

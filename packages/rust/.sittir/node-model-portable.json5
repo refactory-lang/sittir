@@ -14866,7 +14866,6 @@
           "self",
           "super",
           "crate",
-          "primitive_type",
           "token_tree_punctuation",
           "_token_keywords"
         ],

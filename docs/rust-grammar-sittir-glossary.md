@@ -792,9 +792,16 @@ merge-branches path that leaves the external-token branch unextracted.
 
 ### `_non_special_token` (`packages/rust/grammar.sittir.ts`)
 
-Rewritten in `rules:` as `choice(...original.members.slice(0, 7),
-prec.right(0, alias($._token_tree_punctuation, $.token_tree_punctuation)),
-$._token_keywords)`.
+Rewritten in `rules:` as a choice of the base's first six alternatives, the
+second under the empty `tokens` reserved set,
+`prec.right(0, alias($._token_tree_punctuation, $.token_tree_punctuation))` and
+`$._token_keywords`.
+
+Position 6 of the base, a primitive type's name, goes. rustc reads `i32` in a
+token tree as an identifier, and `identifier` takes any word there, so without
+the arm the parser gives one. Aliasing the arm to `identifier` instead would not
+do: the lifted `_primitive_type` is a rule, so the parser would hold a second
+symbol named `identifier`, and enrich splits such a display off.
 
 Position 7 of the base's 37 alternatives is the punctuation run inside a token
 tree (`,`, `::`, `->`, …): a bare anonymous `prec.right(repeat1(choice(...)))`

@@ -1202,16 +1202,17 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		// The first seven base alternatives stay, the identifier taking any
-		// word (a token tree holds keywords as words); the punctuation choice
-		// becomes a reference to the `_token_tree_punctuation` rule shown
-		// as `token_tree_punctuation`, and the keyword literals become one
+		// The first six base alternatives stay. The identifier takes any word,
+		// since a token tree holds keywords as words, so the seventh, a primitive
+		// type's name, needs no arm of its own; the punctuation choice becomes a
+		// reference to the `_token_tree_punctuation` rule shown as
+		// `token_tree_punctuation`, and the keyword literals become one
 		// `_token_keywords` reference.
 		_non_special_token: reauthored('alias-shape', ($, original) =>
 			choice(
 				original.members[0],
 				reserved('tokens', original.members[1]),
-				...original.members.slice(2, 7),
+				...original.members.slice(2, 6),
 				prec.right(0, alias($._token_tree_punctuation, $.token_tree_punctuation)),
 				$._token_keywords
 			)
