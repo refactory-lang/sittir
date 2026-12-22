@@ -11,7 +11,7 @@ const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
 const STORAGES = ['object', 'arena'] as const;
 
-const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.property.getter', 'declaration.member.method.static'] };
+const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.property.getter', 'declaration.member.method', 'declaration.member.method.static'] };
 
 const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 607, typescript: 542 };
 

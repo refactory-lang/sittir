@@ -602,6 +602,9 @@ type expression_update_increment$Slots = {
 type expression_yield$Slots = {
 	readonly expression: expression_yield$238_expression$Item;
 };
+type file$Slots = {
+	readonly statements: file$191_statements$Item;
+};
 type identifier_qualified$245$Slots = {
 	readonly qualifier: identifier_qualified$245_qualifier$Item;
 };
@@ -123627,6 +123630,1157 @@ const expression_yield$238_expression = (value: expression_yield$Slots['expressi
 			return unbuilt('expression.yield.expression', value);
 	}
 };
+type file$191_shebang$Item = string;
+const file$191_shebang = (value: file$191_shebang$Item) => {
+	if (typeof value === 'string') {
+		return b.hashBangLine(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('file.shebang', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		return unseated('file.shebang', value);
+	}
+	throw new Error('file.shebang takes no structure');
+};
+type file$191_statements$Item =
+	| ';'
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'statement.empty'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
+	| TypeScriptMap['nodes']['declaration.ambient']
+	| BuildInput<TypeScriptMap, 'declaration.function'>
+	| TypeScriptMap['nodes']['declaration.function']
+	| BuildInput<TypeScriptMap, 'declaration.function.signature'>
+	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
+	| TypeScriptMap['nodes']['declaration.function.signature']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
+	| TypeScriptMap['nodes']['declaration.module']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
+	| TypeScriptMap['nodes']['declaration.module.external']
+	| BuildInput<TypeScriptMap, 'declaration.type.class'>
+	| TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>
+	| TypeScriptMap['nodes']['declaration.type.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+	| TypeScriptMap['nodes']['declaration.type.enum']
+	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
+	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| TypeScriptMap['nodes']['declaration.type.interface']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable'>, declaration_variable$210$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$210$Slots>
+	| TypeScriptMap['nodes']['declaration.variable']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>, declaration_variable_constant$Slots>
+	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable'>,
+			declaration_variable_reassignable$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| BuildInput<TypeScriptMap, 'expression.call.member'>
+	| TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| BuildInput<TypeScriptMap, 'expression.class'>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| BuildInput<TypeScriptMap, 'expression.function'>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| BuildInput<TypeScriptMap, 'expression.lambda'>
+	| TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| BuildInput<TypeScriptMap, 'expression.member'>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
+	| TypeScriptMap['nodes']['expression.sequence']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'unary.typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| BuildInput<TypeScriptMap, 'expression.yield.delegate'>
+	| TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
+	| TypeScriptMap['nodes']['statement.block']
+	| BuildInput<TypeScriptMap, 'statement.break'>
+	| TailInput<TypeScriptMap, 'statement.break', 'break'>
+	| TypeScriptMap['nodes']['statement.break']
+	| BuildInput<TypeScriptMap, 'statement.continue'>
+	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
+	| TypeScriptMap['nodes']['statement.continue']
+	| BuildInput<TypeScriptMap, 'statement.debugger'>
+	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
+	| TypeScriptMap['nodes']['statement.debugger']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
+	| TypeScriptMap['nodes']['statement.export']
+	| BuildInput<TypeScriptMap, 'statement.export.all'>
+	| TailInput<TypeScriptMap, 'statement.export.all', 'all'>
+	| TypeScriptMap['nodes']['statement.export.all']
+	| BuildInput<TypeScriptMap, 'statement.export.default'>
+	| TailInput<TypeScriptMap, 'statement.export.default', 'default'>
+	| TypeScriptMap['nodes']['statement.export.default']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
+	| TypeScriptMap['nodes']['statement.if']
+	| BuildInput<TypeScriptMap, 'statement.import'>
+	| TailInput<TypeScriptMap, 'statement.import', 'import'>
+	| TypeScriptMap['nodes']['statement.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.import.alias'>, statement_import_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.import.alias', 'alias'>, statement_import_alias$Slots>
+	| TypeScriptMap['nodes']['statement.import.alias']
+	| BuildInput<TypeScriptMap, 'statement.import.typeof'>
+	| TailInput<TypeScriptMap, 'statement.import.typeof', 'import.typeof'>
+	| TypeScriptMap['nodes']['statement.import.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+	| TypeScriptMap['nodes']['statement.labeled']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
+	| TypeScriptMap['nodes']['statement.loop.counted']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
+			statement_loop_for_each_enumerate$Slots
+	  >
+	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
+	| TypeScriptMap['nodes']['statement.return']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
+	| TypeScriptMap['nodes']['statement.scope']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+	| TypeScriptMap['nodes']['statement.switch']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
+	| TypeScriptMap['nodes']['statement.throw']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
+	| TypeScriptMap['nodes']['statement.try']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const file$191_statements = (value: file$Slots['statements']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 228;
+			case 'import.meta':
+				return b.expressionStatement(446);
+			case 'new.target':
+				return b.expressionStatement(445);
+			case 'super':
+				return b.expressionStatement(281);
+			case 'this':
+				return b.expressionStatement(280);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.expressionStatement(b.identifier(value));
+				return b.expressionStatement(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.expressionStatement(literal_number$150({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.expressionStatement(literal_number$144({ $path: 'literal.number', $value: value }));
+		}
+		return b.expressionStatement(literal_number$140({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.expressionStatement(literal_boolean_true$282({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.expressionStatement(literal_boolean_false$283({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					192, 197, 199, 206, 208, 209, 210, 212, 214, 215, 216, 217, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228,
+					229, 247, 250, 252, 304, 314, 315, 316, 317, 319, 321, 323, 326, 423, 424, 425, 436, 437
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[
+					1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 235, 236, 237, 238, 239, 243, 246, 249,
+					251, 253, 257, 258, 259, 260, 261, 263, 265, 269, 270, 271, 272, 273, 274, 275, 277, 278, 279, 280, 281, 282,
+					283, 284, 301, 306, 307, 308, 309, 406, 407, 408, 421, 422, 426, 427, 428, 429, 430, 431, 432, 445, 446
+				]
+			)
+		)
+			return b.expressionStatement(value);
+		return unseated('file.statements', value);
+	}
+	switch (value.$path) {
+		case 'ambient':
+		case 'declaration.ambient':
+			return declaration_ambient$314(value);
+		case 'declaration.function':
+			return unbuilt('file.statements', value);
+		case 'signature':
+		case 'declaration.function.signature':
+			return unbuilt('file.statements', value);
+		case 'module':
+		case 'declaration.module':
+			return declaration_module$317(value);
+		case 'external':
+		case 'declaration.module.external':
+			return declaration_module_external$316(value);
+		case 'type.class':
+		case 'declaration.type.class':
+			return unbuilt('file.statements', value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return declaration_type_enum$323(value);
+		case 'interface':
+		case 'declaration.type.interface':
+			return unbuilt('file.statements', value);
+		case 'type_alias':
+		case 'declaration.type.type_alias':
+			return declaration_type_type_alias$326(value);
+		case 'variable':
+		case 'declaration.variable':
+			return declaration_variable$210(value);
+		case 'constant':
+		case 'declaration.variable.constant':
+			return declaration_variable_constant$209(value);
+		case 'reassignable':
+		case 'declaration.variable.reassignable':
+			return declaration_variable_reassignable$209(value);
+		case 'function_scoped':
+		case 'declaration.variable.reassignable.function_scoped':
+			return declaration_variable_reassignable_function_scoped$208(value);
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement(expression_assignment$263(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement(expression_assignment_compound_add$265(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.expressionStatement(expression_assignment_compound_and$265(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement(expression_assignment_compound_bitwise_and$265(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement(expression_assignment_compound_bitwise_or$265(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement(expression_assignment_compound_bitwise_xor$265(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.expressionStatement(expression_assignment_compound_coalesce$265(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement(expression_assignment_compound_divide$265(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.expressionStatement(expression_assignment_compound_exponent$265(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement(expression_assignment_compound_modulo$265(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement(expression_assignment_compound_multiply$265(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.expressionStatement(expression_assignment_compound_or$265(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement(expression_assignment_compound_shift_left$265(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement(expression_assignment_compound_shift_right$265(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.expressionStatement(expression_assignment_compound_shift_right_unsigned$265(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement(expression_assignment_compound_subtract$265(value));
+		case 'await':
+		case 'expression.await':
+			return b.expressionStatement(expression_await$259(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.expressionStatement(expression_binary_arithmetic_add$408(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.expressionStatement(expression_binary_arithmetic_divide$408(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.expressionStatement(expression_binary_arithmetic_exponent$408(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.expressionStatement(expression_binary_arithmetic_modulo$408(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.expressionStatement(expression_binary_arithmetic_multiply$408(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.expressionStatement(expression_binary_arithmetic_subtract$408(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.expressionStatement(expression_binary_bitwise_and$408(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.expressionStatement(expression_binary_bitwise_or$408(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.expressionStatement(expression_binary_bitwise_xor$408(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.expressionStatement(expression_binary_coalesce$408(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.expressionStatement(expression_binary_comparison_equal$408(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.expressionStatement(expression_binary_comparison_greater$408(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.expressionStatement(expression_binary_comparison_greater_equal$408(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.expressionStatement(expression_binary_comparison_less$408(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.expressionStatement(expression_binary_comparison_less_equal$408(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.expressionStatement(expression_binary_comparison_loose_equal$408(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.expressionStatement(expression_binary_comparison_loose_not_equal$408(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.expressionStatement(expression_binary_comparison_not_equal$408(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.expressionStatement(expression_binary_logical_and$408(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.expressionStatement(expression_binary_logical_or$408(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.expressionStatement(expression_binary_membership_in$407(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.expressionStatement(expression_binary_membership_instanceof$408(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.expressionStatement(expression_binary_shift_left$408(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.expressionStatement(expression_binary_shift_right$408(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.expressionStatement(expression_binary_shift_right_unsigned$408(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$flags ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.function !== undefined
+			)
+				return b.expressionStatement(expression_call$428(value));
+			return b.expressionStatement(expression_call$426(value));
+		case 'construct':
+		case 'expression.call.construct':
+			return b.expressionStatement(expression_call_construct$258(value));
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.expressionStatement(expression_call_construct_bare$258(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('file.statements', value);
+		case 'template':
+		case 'expression.call.template':
+			return b.expressionStatement(expression_call_template$427(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.expressionStatement(expression_cast_assertion$307(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.expressionStatement(expression_cast_assertion_angle_bracket$306(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.expressionStatement(expression_cast_non_null$301(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.expressionStatement(expression_cast_satisfies$308(value));
+		case 'expression.class':
+			return unbuilt('file.statements', value);
+		case 'list':
+		case 'expression.collection.list':
+			return b.expressionStatement(expression_collection_list$243(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.expressionStatement(expression_collection_object$239(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.expressionStatement(expression_conditional$269(value));
+		case 'expression.function':
+			return unbuilt('file.statements', value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.expressionStatement(expression_instantiation$309(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return unbuilt('file.statements', value);
+		case 'expression.member':
+			return unbuilt('file.statements', value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			if (
+				(value.expression === undefined ||
+					[273].includes(expression_parenthesized$422_expression$kind(value.expression) ?? -1)) &&
+				value.expression !== undefined &&
+				value.type === undefined
+			)
+				return b.expressionStatement(expression_parenthesized$422(value));
+			return b.expressionStatement(expression_parenthesized$421(value));
+		case 'sequence':
+		case 'expression.sequence':
+			return b.expressionStatement(expression_sequence$273(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.expressionStatement(expression_subscript$261(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.expressionStatement(expression_unary_bitwise_not$271(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.expressionStatement(expression_unary_delete$271(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.expressionStatement(expression_unary_negation$271(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.expressionStatement(expression_unary_not$271(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.expressionStatement(expression_unary_plus$271(value));
+		case 'unary.typeof':
+		case 'expression.unary.typeof':
+			return b.expressionStatement(expression_unary_typeof$271(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.expressionStatement(expression_unary_void$271(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_decrement$432(value));
+			return b.expressionStatement(expression_update_decrement$431(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$flags ?? []).includes('prefix') && value.argument !== undefined)
+				return b.expressionStatement(expression_update_increment$432(value));
+			return b.expressionStatement(expression_update_increment$431(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.expressionStatement(expression_yield$238(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return unbuilt('file.statements', value);
+		case 'identifier':
+			return b.expressionStatement(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.expressionStatement(literal_boolean_false$283(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.expressionStatement(literal_boolean_true$282(value));
+		case 'null':
+		case 'literal.null':
+			return b.expressionStatement(literal_null$284(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.expressionStatement(literal_null_undefined$109(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.expressionStatement(literal_number_float$140(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.expressionStatement(literal_number_float_leading_point$141(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.expressionStatement(literal_number_float_scientific$142(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.expressionStatement(literal_number_integer$144(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.expressionStatement(literal_number_integer_big$150(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.expressionStatement(literal_number_integer_big_binary$148(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.expressionStatement(literal_number_integer_big_hex$147(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.expressionStatement(literal_number_integer_big_octal$149(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.expressionStatement(literal_number_integer_binary$145(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.expressionStatement(literal_number_integer_hex$139(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.expressionStatement(literal_number_integer_octal$146(value));
+		case 'regex':
+		case 'literal.regex':
+			return b.expressionStatement(literal_regex$277(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.expressionStatement(literal_string$429(value));
+			return b.expressionStatement(literal_string$430(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.expressionStatement(literal_string_interpolated$275(value));
+		case 'block':
+		case 'statement.block': {
+			if (value.label === undefined) return statement_block$212(value);
+			return b.labeledStatement({
+				body: statement_block$212(value),
+				label: value.label === undefined ? missing('statement.block.label') : statement_block$212_label(value.label)
+			});
+		}
+		case 'break':
+		case 'statement.break':
+			return statement_break$223(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$224(value);
+		case 'debugger':
+		case 'statement.debugger':
+			return statement_debugger$225(value);
+		case 'export':
+		case 'statement.export':
+			if (
+				value.value !== undefined &&
+				value.declaration === undefined &&
+				value.decorators === undefined &&
+				value.exportClause === undefined &&
+				value.name === undefined &&
+				value.source === undefined
+			)
+				return statement_export$424(value);
+			if (
+				value.name !== undefined &&
+				value.declaration === undefined &&
+				value.decorators === undefined &&
+				value.exportClause === undefined &&
+				value.source === undefined &&
+				value.value === undefined
+			)
+				return statement_export$425(value);
+			if (
+				value.declaration !== undefined &&
+				value.exportClause === undefined &&
+				value.name === undefined &&
+				value.source === undefined &&
+				value.value === undefined
+			)
+				return statement_export$437(value);
+			return unbuilt('file.statements', value);
+		case 'all':
+		case 'statement.export.all':
+			return unbuilt('file.statements', value);
+		case 'default':
+		case 'statement.export.default':
+			return unbuilt('file.statements', value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$214(value);
+		case 'import':
+		case 'statement.import':
+			return unbuilt('file.statements', value);
+		case 'alias':
+		case 'statement.import.alias':
+			return statement_import_alias$319(value);
+		case 'import.typeof':
+		case 'statement.import.typeof':
+			return unbuilt('file.statements', value);
+		case 'labeled':
+		case 'statement.labeled':
+			return statement_labeled$229(value);
+		case 'counted':
+		case 'statement.loop.counted': {
+			if (value.label === undefined) return statement_loop_counted$216(value);
+			return b.labeledStatement({
+				body: statement_loop_counted$216(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.counted.label')
+						: statement_loop_counted$216_label(value.label)
+			});
+		}
+		case 'do_while':
+		case 'statement.loop.do_while': {
+			if (value.label === undefined) return statement_loop_do_while$220(value);
+			return b.labeledStatement({
+				body: statement_loop_do_while$220(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.do_while.label')
+						: statement_loop_do_while$220_label(value.label)
+			});
+		}
+		case 'for_each':
+		case 'statement.loop.for_each': {
+			if (value.label === undefined) return statement_loop_for_each$217(value);
+			return b.labeledStatement({
+				body: statement_loop_for_each$217(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.for_each.label')
+						: statement_loop_for_each$217_label(value.label)
+			});
+		}
+		case 'enumerate':
+		case 'statement.loop.for_each.enumerate': {
+			if (value.label === undefined) return statement_loop_for_each_enumerate$217(value);
+			return b.labeledStatement({
+				body: statement_loop_for_each_enumerate$217(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.for_each.enumerate.label')
+						: statement_loop_for_each_enumerate$217_label(value.label)
+			});
+		}
+		case 'while':
+		case 'statement.loop.while': {
+			if (value.label === undefined) return statement_loop_while$219(value);
+			return b.labeledStatement({
+				body: statement_loop_while$219(value),
+				label:
+					value.label === undefined
+						? missing('statement.loop.while.label')
+						: statement_loop_while$219_label(value.label)
+			});
+		}
+		case 'return':
+		case 'statement.return':
+			return statement_return$226(value);
+		case 'scope':
+		case 'statement.scope':
+			return statement_scope$222(value);
+		case 'switch':
+		case 'statement.switch':
+			return statement_switch$215(value);
+		case 'throw':
+		case 'statement.throw':
+			return statement_throw$227(value);
+		case 'try':
+		case 'statement.try':
+			return statement_try$221(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.expressionStatement(literal_number$150({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.expressionStatement(literal_number$144({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.expressionStatement(literal_number$140({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('file.statements', value);
+		default:
+			return unbuilt('file.statements', value);
+	}
+};
 type identifier_qualified$245_name$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
@@ -155658,6 +156812,14 @@ const expression_yield$238 = (
 		input.expression === undefined ? undefined : expression_yield$238_expression(input.expression)
 	);
 };
+const file$191 = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): ReturnType<typeof b.program> => {
+	const unroutedSlot = unroutedIn(input, ['shebang', 'statements']);
+	if (unroutedSlot !== undefined) return unrouted('file', unroutedSlot);
+	return b.program({
+		shebang: input.shebang === undefined ? undefined : file$191_shebang(input.shebang),
+		statements: (input.statements ?? []).map(file$191_statements)
+	});
+};
 const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
@@ -157365,6 +158527,9 @@ const expression_update_increment = (
 const expression_yield = (input: ArmInput<PathInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>) => {
 	return expression_yield$238(input);
 };
+const file = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>) => {
+	return file$191(input);
+};
 const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 	return identifier$1(input);
 };
@@ -157810,6 +158975,7 @@ export const portableBuild = {
 		update: { decrement: expression_update_decrement, increment: expression_update_increment },
 		yield: expression_yield
 	},
+	file: file,
 	identifier: Object.assign(identifier, { receiver: identifier_receiver, super: identifier_super }),
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },

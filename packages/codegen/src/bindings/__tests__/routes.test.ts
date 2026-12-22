@@ -806,17 +806,19 @@ describe('guaranteedBy', () => {
 		expect(open.children.filter((child) => 'exactly' in child)).toEqual([]);
 	});
 
-	it('counts no parameter-list marker as the one item, which no slot admits', async () => {
+	it('counts a second item the slot admits, like a splat, and no parameter-list marker, which no slot admits', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
-		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr', 'marker'], { multiple: true })]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'splat', 'marker'], { multiple: true })]));
+		model.set('splat', node('splat', []));
 		model.set('marker', node('marker', []));
 		const input = {
 			...(await grammar('((method parameters: (mixed_list . (identifier) @_self . (_) @parameters .)) @declaration.function.receiver (#eq? @_self "self"))\n((marker) @unclaimed (#set! reason "a marker"))')),
 			model
 		};
 		const receiver = resolveRoutes(input).readEntries.get('method')!.find((entry) => entry.vocab === 'declaration.function.receiver')!;
-		expect(receiver.children.flatMap((child) => ('excludes' in child && child.subject.down.at(-1)?.field === 'items' ? [child.excludes] : []))).toContainEqual(['marker']);
+		expect(receiver.children.flatMap((child) => ('excludes' in child && child.subject.down.at(-1)?.field === 'items' ? [child.excludes] : []))).toEqual([['marker']]);
+		expect(receiver.children.flatMap((child) => ('exactly' in child ? [[child.exactly, [...child.held].sort()]] : []))).toEqual([[2, ['identifier', 'marker', 'splat']]]);
 	});
 
 	it("keeps a flag's own capture to the flag, so a refinement under the flag's path reads the rest route and its test", async () => {
