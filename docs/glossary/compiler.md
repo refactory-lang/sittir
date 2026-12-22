@@ -7504,7 +7504,10 @@ The variants of `parentKind` in `rule`, in tree-walk order and listed once each.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::ownedVariants`
 
-`{variant kind -> owner}` for each variant kind whose owner is the only rule that references it, once, from the rule references. A kind several rules reference is shared and has no owner.
+`{variant kind -> owner}` for each variant kind that is a form of one owner.
+
+- A kind an authored label names (`definedBy: 'override'`) was minted for that label: `variant()` and enrich's token forms make a kind of the owner's own, and never label a kind the grammar already declares. The label is the fact, so the owner stays however many other rules name the kind. A kind two owners mint alike has no owner.
+- A kind only enrich's automatic labels name may be any kind the grammar declares, so it is a form of its owner only when that owner is the one rule that references it, once. A kind several rules reference is shared and has no owner.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::provenanceStamped`
 
