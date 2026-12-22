@@ -32,6 +32,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	memberStorage,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -2715,7 +2716,7 @@ export function resolveTokenBindingPattern_name(
 export function resolveTokenBindingPattern_fragment(
 	value: T.TokenBindingPattern.LooseConfig['fragment']
 ): Admit<T.TokenBindingPattern['_fragment']> {
-	return coerceKindEnumStorage<
+	return memberStorage<
 		| TSKindId.BlockKeyword
 		| TSKindId.ExprKeyword
 		| TSKindId.Expr2021Keyword
@@ -2751,23 +2752,7 @@ export function resolveTokenBindingPattern_fragment(
 				| TSKindId.VisKeyword
 			>(value, 'fragment_specifier')
 		),
-		[
-			['block', TSKindId.BlockKeyword] as const,
-			['expr', TSKindId.ExprKeyword] as const,
-			['expr_2021', TSKindId.Expr2021Keyword] as const,
-			['ident', TSKindId.IdentKeyword] as const,
-			['item', TSKindId.ItemKeyword] as const,
-			['lifetime', TSKindId.LifetimeKeyword] as const,
-			['literal', TSKindId.LiteralKeyword] as const,
-			['meta', TSKindId.MetaKeyword] as const,
-			['pat', TSKindId.PatKeyword] as const,
-			['pat_param', TSKindId.PatParamKeyword] as const,
-			['path', TSKindId.PathKeyword] as const,
-			['stmt', TSKindId.StmtKeyword] as const,
-			['tt', TSKindId.TtKeyword] as const,
-			['ty', TSKindId.TyKeyword] as const,
-			['vis', TSKindId.VisKeyword] as const
-		]
+		'TokenBindingPattern.fragment'
 	);
 }
 

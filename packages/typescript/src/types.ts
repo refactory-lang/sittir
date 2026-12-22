@@ -6550,7 +6550,7 @@ export interface RequiredParameter {
 			| DecoratorParenthesizedExpression
 		)[];
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -6639,7 +6639,7 @@ export interface OptionalParameter {
 			| DecoratorParenthesizedExpression
 		)[];
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -8445,7 +8445,7 @@ export interface PropertySignature {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11074,7 +11074,7 @@ export interface SetterParameter {
 			| DecoratorParenthesizedExpression
 		)[];
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -11152,7 +11152,7 @@ export interface MethodDefinitionPlain {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11236,7 +11236,7 @@ export interface MethodDefinitionGetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11290,7 +11290,7 @@ export interface MethodDefinitionSetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11359,7 +11359,7 @@ export interface MethodSignaturePlain {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11434,7 +11434,7 @@ export interface MethodSignatureGetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11480,7 +11480,7 @@ export interface MethodSignatureSetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11537,7 +11537,7 @@ export interface AbstractMethodSignaturePlain {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -11604,7 +11604,7 @@ export interface AbstractMethodSignatureGetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -11645,7 +11645,7 @@ export interface AbstractMethodSignatureSetter {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
@@ -11712,7 +11712,7 @@ export interface PublicFieldDefinitionPlain {
 		)[];
 		readonly declare?: BaseBooleanKeyword<'declare'>;
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11820,7 +11820,7 @@ export interface PublicFieldDefinitionAccessor {
 			| DecoratorParenthesizedExpression
 		)[];
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
@@ -11904,7 +11904,7 @@ export interface ConstructorDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly parameters: FormalParametersElements | FormalParametersElementsReceiver | readonly never[] | undefined;
@@ -11961,7 +11961,7 @@ export interface ReceiverParameterDeclaration {
 			| DecoratorParenthesizedExpression
 		)[];
 		readonly accessibility_modifier?: KindEnum<
-			'public' | 'private' | 'protected',
+			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;

@@ -28,6 +28,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	memberStorage,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -3434,53 +3435,55 @@ export function resolveClassDeclaration_modifiers(
 	value: T.ClassDeclaration.LooseConfig['modifiers']
 ): Admit<T.ClassDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'ClassDeclaration.modifiers')
 	);
 }
 
@@ -3540,53 +3543,55 @@ export function resolveStructDeclaration_modifiers(
 	value: T.StructDeclaration.LooseConfig['modifiers']
 ): Admit<T.StructDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'StructDeclaration.modifiers')
 	);
 }
 
@@ -3743,53 +3748,55 @@ export function resolveInterfaceDeclaration_modifiers(
 	value: T.InterfaceDeclaration.LooseConfig['modifiers']
 ): Admit<T.InterfaceDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'InterfaceDeclaration.modifiers')
 	);
 }
 
@@ -3865,53 +3872,55 @@ export function resolveDelegateDeclaration_modifiers(
 	value: T.DelegateDeclaration.LooseConfig['modifiers']
 ): Admit<T.DelegateDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'DelegateDeclaration.modifiers')
 	);
 }
 
@@ -3994,53 +4003,55 @@ export function resolveRecordDeclaration_modifiers(
 	value: T.RecordDeclaration.LooseConfig['modifiers']
 ): Admit<T.RecordDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'RecordDeclaration.modifiers')
 	);
 }
 
@@ -4274,53 +4285,55 @@ export function resolveOperatorDeclaration_modifiers(
 	value: T.OperatorDeclaration.LooseConfig['modifiers']
 ): Admit<T.OperatorDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'OperatorDeclaration.modifiers')
 	);
 }
 
@@ -4483,53 +4496,55 @@ export function resolveConversionOperatorDeclaration_modifiers(
 	value: T.ConversionOperatorDeclaration.LooseConfig['modifiers']
 ): Admit<T.ConversionOperatorDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'ConversionOperatorDeclaration.modifiers')
 	);
 }
 
@@ -4639,53 +4654,55 @@ export function resolveFieldDeclaration_modifiers(
 	value: T.FieldDeclaration.LooseConfig['modifiers']
 ): Admit<T.FieldDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'FieldDeclaration.modifiers')
 	);
 }
 
@@ -4719,53 +4736,55 @@ export function resolveConstructorDeclaration_modifiers(
 	value: T.ConstructorDeclaration.LooseConfig['modifiers']
 ): Admit<T.ConstructorDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'ConstructorDeclaration.modifiers')
 	);
 }
 
@@ -4880,53 +4899,55 @@ export function resolveMethodDeclaration_modifiers(
 	value: T.MethodDeclaration.LooseConfig['modifiers']
 ): Admit<T.MethodDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'MethodDeclaration.modifiers')
 	);
 }
 
@@ -5028,53 +5049,55 @@ export function resolveEventDeclaration_modifiers(
 	value: T.EventDeclaration.LooseConfig['modifiers']
 ): Admit<T.EventDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'EventDeclaration.modifiers')
 	);
 }
 
@@ -5137,53 +5160,55 @@ export function resolveEventFieldDeclaration_modifiers(
 	value: T.EventFieldDeclaration.LooseConfig['modifiers']
 ): Admit<T.EventFieldDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'EventFieldDeclaration.modifiers')
 	);
 }
 
@@ -5235,53 +5260,55 @@ export function resolveAccessorDeclaration_modifiers(
 	value: T.AccessorDeclaration.LooseConfig['modifiers']
 ): Admit<T.AccessorDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'AccessorDeclaration.modifiers')
 	);
 }
 
@@ -5356,53 +5383,55 @@ export function resolveIndexerDeclaration_modifiers(
 	value: T.IndexerDeclaration.LooseConfig['modifiers']
 ): Admit<T.IndexerDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'IndexerDeclaration.modifiers')
 	);
 }
 
@@ -5504,53 +5533,55 @@ export function resolvePropertyDeclaration_modifiers(
 	value: T.PropertyDeclaration.LooseConfig['modifiers']
 ): Admit<T.PropertyDeclaration['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'PropertyDeclaration.modifiers')
 	);
 }
 
@@ -7948,53 +7979,55 @@ export function resolveLocalDeclarationStatement_modifiers(
 	value: T.LocalDeclarationStatement.LooseConfig['modifiers']
 ): Admit<T.LocalDeclarationStatement['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'LocalDeclarationStatement.modifiers')
 	);
 }
 
@@ -8031,53 +8064,55 @@ export function resolveLocalFunctionStatement_modifiers(
 	value: T.LocalFunctionStatement.LooseConfig['modifiers']
 ): Admit<T.LocalFunctionStatement['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'LocalFunctionStatement.modifiers')
 	);
 }
 
@@ -14684,53 +14719,55 @@ export function resolveEnumDeclarationWithBody_modifiers(
 	value: T.EnumDeclarationWithBody.LooseConfig['modifiers']
 ): Admit<T.EnumDeclarationWithBody['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'EnumDeclarationWithBody.modifiers')
 	);
 }
 
@@ -14789,53 +14826,55 @@ export function resolveEnumDeclarationWithoutBody_modifiers(
 	value: T.EnumDeclarationWithoutBody.LooseConfig['modifiers']
 ): Admit<T.EnumDeclarationWithoutBody['_modifier']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<
-				| TSKindId.AbstractKeyword
-				| TSKindId.AsyncKeyword
-				| TSKindId.ConstKeyword
-				| TSKindId.ExternKeyword
-				| TSKindId.FileKeyword
-				| TSKindId.FixedKeyword
-				| TSKindId.InternalKeyword
-				| TSKindId.NewKeyword
-				| TSKindId.OverrideKeyword
-				| TSKindId.PartialKeyword
-				| TSKindId.PrivateKeyword
-				| TSKindId.ProtectedKeyword
-				| TSKindId.PublicKeyword
-				| TSKindId.ReadonlyKeyword
-				| TSKindId.RequiredKeyword
-				| TSKindId.SealedKeyword
-				| TSKindId.StaticKeyword
-				| TSKindId.UnsafeKeyword
-				| TSKindId.VirtualKeyword
-				| TSKindId.VolatileKeyword
-			>(value, 'modifier')
+		_resolveKindEnumItems(
+			value,
+			[
+				TSKindId.AbstractKeyword,
+				TSKindId.AsyncKeyword,
+				TSKindId.ConstKeyword,
+				TSKindId.ExternKeyword,
+				TSKindId.FileKeyword,
+				TSKindId.FixedKeyword,
+				TSKindId.InternalKeyword,
+				TSKindId.NewKeyword,
+				TSKindId.OverrideKeyword,
+				TSKindId.PartialKeyword,
+				TSKindId.PrivateKeyword,
+				TSKindId.ProtectedKeyword,
+				TSKindId.PublicKeyword,
+				TSKindId.ReadonlyKeyword,
+				TSKindId.RequiredKeyword,
+				TSKindId.SealedKeyword,
+				TSKindId.StaticKeyword,
+				TSKindId.UnsafeKeyword,
+				TSKindId.VirtualKeyword,
+				TSKindId.VolatileKeyword
+			],
+			(_v) =>
+				_resolveManyLeaf<
+					| TSKindId.AbstractKeyword
+					| TSKindId.AsyncKeyword
+					| TSKindId.ConstKeyword
+					| TSKindId.ExternKeyword
+					| TSKindId.FileKeyword
+					| TSKindId.FixedKeyword
+					| TSKindId.InternalKeyword
+					| TSKindId.NewKeyword
+					| TSKindId.OverrideKeyword
+					| TSKindId.PartialKeyword
+					| TSKindId.PrivateKeyword
+					| TSKindId.ProtectedKeyword
+					| TSKindId.PublicKeyword
+					| TSKindId.ReadonlyKeyword
+					| TSKindId.RequiredKeyword
+					| TSKindId.SealedKeyword
+					| TSKindId.StaticKeyword
+					| TSKindId.UnsafeKeyword
+					| TSKindId.VirtualKeyword
+					| TSKindId.VolatileKeyword
+				>(_v, 'modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['abstract', TSKindId.AbstractKeyword] as const,
-				['async', TSKindId.AsyncKeyword] as const,
-				['const', TSKindId.ConstKeyword] as const,
-				['extern', TSKindId.ExternKeyword] as const,
-				['file', TSKindId.FileKeyword] as const,
-				['fixed', TSKindId.FixedKeyword] as const,
-				['internal', TSKindId.InternalKeyword] as const,
-				['new', TSKindId.NewKeyword] as const,
-				['override', TSKindId.OverrideKeyword] as const,
-				['partial', TSKindId.PartialKeyword] as const,
-				['private', TSKindId.PrivateKeyword] as const,
-				['protected', TSKindId.ProtectedKeyword] as const,
-				['public', TSKindId.PublicKeyword] as const,
-				['readonly', TSKindId.ReadonlyKeyword] as const,
-				['required', TSKindId.RequiredKeyword] as const,
-				['sealed', TSKindId.SealedKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const,
-				['unsafe', TSKindId.UnsafeKeyword] as const,
-				['virtual', TSKindId.VirtualKeyword] as const,
-				['volatile', TSKindId.VolatileKeyword] as const
-			])
+		(item) => memberStorage(item, 'EnumDeclarationWithoutBody.modifiers')
 	);
 }
 

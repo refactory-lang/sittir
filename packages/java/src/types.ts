@@ -4338,10 +4338,7 @@ export interface RequiresModuleDirective {
 		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
-		readonly modifiers?: readonly KindEnum<
-			'transitive' | 'static',
-			TSKindId.TransitiveKeyword | TSKindId.StaticKeyword
-		>[];
+		readonly modifiers?: readonly KindEnum<never, TSKindId.TransitiveKeyword | TSKindId.StaticKeyword>[];
 	};
 	readonly __refusedWords__?: {
 		readonly module: _W0;

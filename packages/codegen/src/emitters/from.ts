@@ -143,7 +143,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, memberStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -1182,15 +1182,17 @@ function storedFieldCall(
 		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap), site);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
-	const coercion = slotStorageCoercion(field as AssembledNonterminal, nodeMap, kindEntries, true, storageInfo);
+	const coercion =
+		storageInfo.kind === 'kindEnum' && !storageInfo.spelled
+			? { helper: 'memberStorage', args: `, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)}`, typed: true }
+			: slotStorageCoercion(field as AssembledNonterminal, nodeMap, kindEntries, true, storageInfo);
 	const tokenIds = takesNumber([...leafKinds, ...branchKinds], nodeMap) ? [] : altKindDiscriminants(tokenKinds, field.values, nodeMap, kindEntries);
 	const stored = `[${[...new Set([...kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries), ...tokenIds])].join(', ')}]`;
-	const resolved =
-		storageInfo.kind === 'kindEnum'
+	const resolved = fieldMultiple
+		? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
+		: storageInfo.kind === 'kindEnum'
 			? `_resolveKindEnumScalar(${prop}, () => ${baseCall})`
-			: fieldMultiple
-				? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
-				: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
+			: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
 	const storedKind =
 		storageInfo.kind === 'kindEnum' && !fieldMultiple ? kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries).join(' | ') : undefined;
 	return storageCallExpr(resolved, coercion, fieldMultiple, storedKind, fieldMultiple && hasOptionalElements(field));

@@ -3021,21 +3021,7 @@ export interface TokenBindingPattern {
 	};
 	readonly __inputHints__?: {
 		readonly fragment: KindEnum<
-			| 'block'
-			| 'expr'
-			| 'expr_2021'
-			| 'ident'
-			| 'item'
-			| 'lifetime'
-			| 'literal'
-			| 'meta'
-			| 'pat'
-			| 'pat_param'
-			| 'path'
-			| 'stmt'
-			| 'tt'
-			| 'ty'
-			| 'vis',
+			never,
 			| TSKindId.BlockKeyword
 			| TSKindId.ExprKeyword
 			| TSKindId.Expr2021Keyword

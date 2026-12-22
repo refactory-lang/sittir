@@ -29,6 +29,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	memberStorage,
 	numberRefusal,
 	restItems,
 	withOptions

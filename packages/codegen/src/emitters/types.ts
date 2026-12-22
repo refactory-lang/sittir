@@ -1265,6 +1265,10 @@ function stringUnion(values: readonly string[]): string {
 	return values.length === 0 ? 'never' : values.map((value) => asciiJson(value)).join(' | ');
 }
 
+function spelledTextsOf(storageInfo: ReturnType<typeof resolveFieldStorageInfo>): readonly string[] {
+	return storageInfo.spelled ? storageInfo.texts : [];
+}
+
 function enumStorageDiscriminantType(
 	storageInfo: ReturnType<typeof resolveFieldStorageInfo>,
 	nodeMap: NodeMap,
@@ -1358,10 +1362,10 @@ function fieldInputHintType(
 	}
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
-		return unionType([genericType('KindEnum', stringUnionType(storageInfo.texts), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries)), ...nodeParts]);
+		return unionType([genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries)), ...nodeParts]);
 	}
 	if (storageInfo.kind === 'kindEnum') {
-		return genericType('KindEnum', stringUnionType(storageInfo.texts), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries));
+		return genericType('KindEnum', stringUnionType(spelledTextsOf(storageInfo)), enumStorageDiscriminantType(storageInfo, nodeMap, kindEntries));
 	}
 	return undefined;
 }

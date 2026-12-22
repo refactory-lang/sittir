@@ -186,7 +186,7 @@ describe('emitRule — kind-gated literal', () => {
 
 describe('emitRule — count slot', () => {
 	const counted = (name: string, text: string): AssembledNonterminal =>
-		makeSlot({ name, storageName: name, propertyName: name, storageInfo: { kind: 'count', texts: [text], enumKinds: [], enumKindsById: new Map(), collapsesMultiplicity: true } } as Partial<AssembledNonterminal>);
+		makeSlot({ name, storageName: name, propertyName: name, storageInfo: { kind: 'count', texts: [text], spelled: true, enumKinds: [], enumKindsById: new Map(), collapsesMultiplicity: true } } as Partial<AssembledNonterminal>);
 
 	it('repeats an unnamed literal by its count', () => {
 		const rule = { type: STRING, value: ',', id: 'comma', multiplicity: 'array' } as StringRule;

@@ -151,6 +151,7 @@ export class AssembleDiagnosticsCollector {
 export interface FieldStorageInfo {
 	readonly kind: FieldStorageKind;
 	readonly texts: readonly string[];
+	readonly spelled: boolean;
 	readonly enumKinds: readonly string[];
 	readonly enumKindsById: ReadonlyMap<string, number>;
 	readonly collapsesMultiplicity: boolean;

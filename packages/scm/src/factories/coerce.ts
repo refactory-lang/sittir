@@ -15,6 +15,7 @@ import {
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
+	memberStorage,
 	restItems
 } from '@sittir/common/utils';
 
@@ -957,9 +958,9 @@ export function resolvePredicate_name(value: T.Predicate.LooseConfig['name']): A
 }
 
 export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): Admit<T.Predicate['_type']> {
-	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
+	return memberStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')),
-		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
+		'Predicate.type'
 	);
 }
 
@@ -993,11 +994,11 @@ export function coerceToPredicate(input: T.Predicate.Loose): ReturnType<typeof F
 export function resolveListElementQuantifier_quantifier(
 	value: T.ListElementQuantifier.LooseConfig['quantifier']
 ): Admit<T.ListElementQuantifier['_quantifier']> {
-	return coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
+	return memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(value, 'quantifier')
 		),
-		[['*', TSKindId.Star] as const, ['+', TSKindId.Plus] as const, ['?', TSKindId.Qmark] as const]
+		'ListElementQuantifier.quantifier'
 	);
 }
 
@@ -1012,7 +1013,7 @@ export function coerceToListElementQuantifier(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
 		currentHandle()?.admit?.(TSKindId.ListElementQuantifier, [input], undefined, true);
 	return F.buildListElementQuantifier(
-		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
+		memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
 				configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
 				() =>
@@ -1021,7 +1022,7 @@ export function coerceToListElementQuantifier(
 						'quantifier'
 					)
 			),
-			[['*', TSKindId.Star] as const, ['+', TSKindId.Plus] as const, ['?', TSKindId.Qmark] as const]
+			'ListElementQuantifier.quantifier'
 		)
 	);
 }
