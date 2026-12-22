@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { classifierOf } from '@sittir/common/portable';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import type { PortableCondition, PortableRows, QueryPlan, StepAnchor } from '@sittir/types';
 import typescript from '../src/index.ts';
 import { rows } from '../src/portable/index.ts';
@@ -23,7 +24,7 @@ const readsThrough = (anchor: StepAnchor, node: ReturnType<typeof arrayIn>): boo
 };
 
 const holdsNatively = (anchor: StepAnchor, node: ReturnType<typeof arrayIn>): boolean | undefined =>
-	treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], { op: 'child', ...elements, anchor, of: PROPERTIES })[0];
+	treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], { op: 'child', ...elements, anchor, of: PROPERTIES }, routeReadOf(node))[0];
 
 describe('an anchored step over a list with holes', () => {
 	it.each([

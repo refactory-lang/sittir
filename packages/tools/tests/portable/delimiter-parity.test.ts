@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 import { requireGrammarModule } from '../../src/grammar-internals.ts';
 import { createEngine } from '@sittir/common';
@@ -20,8 +21,8 @@ interface Walked {
 const nodesOf = (root: Walked): readonly Walked[] => [root, ...root.$query().$descendants].filter((node): node is Walked => typeof node !== 'number');
 
 const holdsOn = (node: Walked, plan: QueryPlan): boolean | undefined => {
-	const { $tree } = node as unknown as { $tree?: { query?: { planHolds(addresses: unknown[], plan: QueryPlan): readonly boolean[] } } };
-	return (treeOf(node) ?? $tree)?.query?.planHolds([nodeAddressOf(node)!], plan)[0];
+	const { $tree } = node as unknown as { $tree?: { query?: { planHolds(addresses: unknown[], plan: QueryPlan, read: unknown): readonly boolean[] } } };
+	return (treeOf(node) ?? $tree)?.query?.planHolds([nodeAddressOf(node)!], plan, routeReadOf(node))[0];
 };
 
 const CASES = ['python', 'rust', 'typescript'].flatMap((grammar) => (['object', 'arena'] as const).map((nodeStorage) => [grammar, nodeStorage] as const));

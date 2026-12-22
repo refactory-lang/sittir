@@ -15,6 +15,7 @@
 //! written record changes.
 
 mod admit;
+mod batch_routes;
 mod borrowed;
 mod built;
 pub mod count;
@@ -45,6 +46,8 @@ use std::sync::Arc;
 
 use crate::types::KindId;
 
+pub use batch_routes::BatchRoutes;
+pub(crate) use batch_routes::RouteWriter;
 pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};
 pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_layout, set_side_of, side_of};
@@ -971,7 +974,7 @@ impl ArenaChunks {
     /// What `live_read` refuses, and what reading the read's spans refuses.
     pub fn read_wrote(&self, read: ReadIdentity, record: Address) -> Result<bool, ArenaError> {
         self.live_read(read)?;
-        Ok(crate::arena::read_spans(self, read.at)?.iter().any(|span| span.contains(&record)))
+        side::read_holds(self, read.at, record)
     }
 
     fn opened(&mut self, form: usize, chunk: u32, shared: bool) -> Result<Option<u32>, ArenaError> {

@@ -17,11 +17,13 @@ import type {
 } from '@sittir/types';
 import { inTreeEngine } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
-import type { TreeHandle } from './read.ts';
+import type { ReadIdentity, TreeHandle } from './read.ts';
+import type { Arena } from './built-arena.ts';
+import type { Link } from './handle.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
-import { linkUnder } from './record-view.ts';
+import { linkUnder, routeReadOf } from './record-view.ts';
 import { nodeEquals } from './equals.ts';
 import { refuse, slotItems } from './query-holds.ts';
 import { portablePathOf, readsAs } from './portable/classify.ts';
@@ -42,15 +44,20 @@ export interface NamedLeaf {
 	readonly $textRef: number;
 }
 
-export interface DescendantBatch {
+export interface DescendantBatch extends Partial<BatchRoutes> {
 	readonly items: readonly (NodeCoordinate | NamedLeaf | number)[];
 	readonly resume: readonly number[] | null;
 	readonly origin: NodeAddress;
 }
 
+export interface BatchRoutes {
+	readonly prefixes: readonly number[];
+	readonly routes: readonly number[];
+}
+
 export interface TreeQuery {
-	descendants(walk: DescendantWalk): DescendantBatch;
-	planHolds(addresses: readonly NodeAddress[], plan: QueryPlan): readonly boolean[];
+	descendants(walk: DescendantWalk, read: ReadIdentity | undefined): DescendantBatch;
+	planHolds(addresses: readonly NodeAddress[], plan: QueryPlan, read: ReadIdentity | undefined): readonly boolean[];
 }
 
 export interface QueryHooks {
@@ -74,7 +81,7 @@ export function queryFacet(node: object, hooks: QueryHooks): object {
 	const from = nodeAddressOf(node as AnyUntypedNode);
 	if (tree?.query === undefined || from === undefined) throw new Error(NO_TREE);
 	const kind = (node as AnyUntypedNode).$type;
-	const context: Context = { tree, query: tree.query, hooks, receiver: node };
+	const context: Context = { tree, query: tree.query, hooks, receiver: node, read: routeReadOf(node) };
 	return new Proxy<Facet>({ node, kind: typeof kind === 'number' ? kind : -1, from, context }, FACET);
 }
 
@@ -83,6 +90,7 @@ interface Context {
 	readonly query: TreeQuery;
 	readonly hooks: QueryHooks;
 	readonly receiver: object;
+	readonly read: ReadIdentity | undefined;
 }
 
 interface Facet {
@@ -255,6 +263,7 @@ export function splitPlan(steps: readonly Step[]): {
 interface Entry {
 	readonly kind: number | undefined;
 	readonly address: NodeAddress | undefined;
+	readonly node: object | undefined;
 	readonly hydrate: () => unknown;
 }
 
@@ -393,15 +402,18 @@ function* batches(
 	let resume: readonly number[] | undefined;
 	for (let call = 0; ; call++) {
 		const limit = BATCH_LIMITS[Math.min(call, BATCH_LIMITS.length - 1)]!;
-		const batch = query.descendants({
-			from,
-			limit,
-			...(kinds.length > 0 ? { kinds } : {}),
-			...(plan === undefined ? {} : { plan }),
-			...(resume === undefined ? {} : { resume }),
-			...(source.depth === undefined ? {} : { depth: source.depth })
-		});
-		yield batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : '$textRef' in item ? entryOfLeaf(item, context) : entryOfCoordinate(item, context)));
+		const batch = query.descendants(
+			{
+				from,
+				limit,
+				...(kinds.length > 0 ? { kinds } : {}),
+				...(plan === undefined ? {} : { plan }),
+				...(resume === undefined ? {} : { resume }),
+				...(source.depth === undefined ? {} : { depth: source.depth })
+			},
+			context.read
+		);
+		yield entriesOf(batch, context);
 		if (batch.resume === null) return;
 		from = batch.origin;
 		resume = batch.resume;
@@ -466,28 +478,62 @@ function entryOfItem(item: unknown): Entry {
 	return {
 		kind: kindOf(item),
 		address: node === undefined ? undefined : nodeAddressOf(node),
+		node,
 		hydrate: () => item
 	};
 }
 
-function entryOfCoordinate(coordinate: NodeCoordinate, { tree, hooks, receiver }: Context): Entry {
-	const arena = tree.arena;
-	const named = arena !== undefined && '$node' in coordinate;
-	return {
-		kind: coordinate.$type,
-		address: coordinateAddress(coordinate),
-		hydrate: () => inTreeEngine(tree, () => hydrateWith(named ? arena.named(coordinate as never, linkUnder(receiver, arena)) : coordinate, tree, hooks.wrap))
+function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
+	const { tree, hooks } = context;
+	const { arena } = tree;
+	if (arena === undefined)
+		return batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : entryOfCoordinate(item as NodeCoordinate, context)));
+	const { prefixes, routes } = batch;
+	const start = linkUnder(context.receiver, arena);
+	if (prefixes === undefined || routes === undefined || routes.length !== batch.items.length || start === null) throw new Error('a query over an arena answered nodes with no route to them');
+	const linkOf = routeLinks(arena, start, prefixes);
+	return batch.items.map((item, index) => {
+		if (typeof item === 'number') return entryOfItem(item);
+		const route = routes[index]!;
+		const named = item as Parameters<Arena['named']>[0];
+		const address = { $node: named.$node, $site: named.$site };
+		const kind = '$textRef' in named ? arena.textRefSlice(named.$textRef).kind : named.$type;
+		if (named.$site !== undefined) {
+			const link = linkOf(route);
+			return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.wrap)) };
+		}
+		const from = route * PREFIX_LENGTH;
+		const link = linkOf(prefixes[from]!);
+		const word = prefixes[from + 2]!;
+		const place = prefixes[from + 3]!;
+		return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link, word, place), tree, hooks.wrap)) };
+	});
+}
+
+const PREFIX_LENGTH = 4;
+
+function routeLinks(arena: Arena, start: Link, prefixes: readonly number[]): (entry: number) => Link {
+	const links: (Link | undefined)[] = [];
+	return (entry) => {
+		const known = entry < 0 ? start : links[entry];
+		if (known !== undefined) return known;
+		const climbed: number[] = [];
+		let at = entry;
+		while (at >= 0 && links[at] === undefined) {
+			climbed.push(at);
+			at = prefixes[at * PREFIX_LENGTH]!;
+		}
+		let link = at < 0 ? start : links[at]!;
+		for (let next = climbed.pop(); next !== undefined; next = climbed.pop()) {
+			const from = next * PREFIX_LENGTH;
+			link = links[next] = arena.linkTo(link, prefixes[from + 2]!, prefixes[from + 3]!, prefixes[from + 1]!);
+		}
+		return link;
 	};
 }
 
-function entryOfLeaf(leaf: NamedLeaf, { tree, hooks, receiver }: Context): Entry {
-	const arena = tree.arena;
-	if (arena === undefined) throw new Error(`a query named the leaf at word ${leaf.$site[0]} of the record at ${leaf.$node} by its TextRef, but its tree has no arena`);
-	return {
-		kind: arena.textRefSlice(leaf.$textRef).kind,
-		address: { $node: leaf.$node, $site: leaf.$site },
-		hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(leaf, linkUnder(receiver, arena)), tree, hooks.wrap))
-	};
+function entryOfCoordinate(coordinate: NodeCoordinate, { tree, hooks }: Context): Entry {
+	return { kind: coordinate.$type, address: coordinateAddress(coordinate), node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(coordinate, tree, hooks.wrap)) };
 }
 
 function* hydrated(batches: Iterable<readonly Entry[]>): Iterable<unknown> {
@@ -549,21 +595,24 @@ function* sliceBatches(
 }
 
 function whereHolds(batch: readonly Entry[], condition: Where, context: Context): readonly Entry[] {
-	const byKind = new Map<number, Entry[]>();
+	const groups: { readonly kind: number; readonly read: ReadIdentity | undefined; readonly entries: Entry[] }[] = [];
 	for (const entry of batch) {
-		if (entry.kind === undefined || entry.address === undefined)
+		const { kind } = entry;
+		if (kind === undefined || entry.address === undefined)
 			refuse('query: where reads the slots of parsed nodes only');
-		const group = byKind.get(entry.kind) ?? [];
-		group.push(entry);
-		byKind.set(entry.kind, group);
+		const read = entry.node === undefined ? context.read : routeReadOf(entry.node);
+		const known = groups.find((group) => group.kind === kind && group.read === read);
+		if (known === undefined) groups.push({ kind, read, entries: [entry] });
+		else known.entries.push(entry);
 	}
 	const kept = new Set<Entry>();
-	for (const [kind, group] of byKind) {
+	for (const { kind, read, entries } of groups) {
 		const holds = context.query.planHolds(
-			group.map((entry) => entry.address!),
-			compileFor(context, condition, kind)
+			entries.map((entry) => entry.address!),
+			compileFor(context, condition, kind),
+			read
 		);
-		group.forEach((entry, index) => holds[index] && kept.add(entry));
+		entries.forEach((entry, index) => holds[index] && kept.add(entry));
 	}
 	return batch.filter((entry) => kept.has(entry));
 }

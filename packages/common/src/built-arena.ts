@@ -1972,7 +1972,16 @@ export class Arena {
 
 	linkOf(holder: RecordPosition): Link | null {
 		const link = holder.$link ?? null;
-		return link === null ? null : { link, word: holder.$cellWord ?? -1, item: holder.$item ?? -1, at: holder.$at, allocation: this.#allocations[chunkOf(holder.$at, this.format)] ?? 0, root: link.root };
+		return link === null ? null : this.linkTo(link, holder.$cellWord ?? -1, holder.$item ?? -1, holder.$at);
+	}
+
+	linkTo(link: Link, word: number, item: number, at: number): Link {
+		return { link, word, item, at, allocation: this.#allocationOf(at), root: link.root };
+	}
+
+	#allocationOf(at: number): number {
+		this.#chunk(at, 1);
+		return this.#allocations[chunkOf(at, this.format)]!;
 	}
 
 	readOfView(node: object): ReadIdentity | undefined {
@@ -2129,7 +2138,7 @@ export class Arena {
 		if (this.#errors.size === 0) return NO_ERRORS;
 		const at = read === undefined ? this.readOf(keyName(node, this.format.nodeId).node) : read[0];
 		const held = this.#errors.get(at);
-		return held !== undefined && held.allocation === (read === undefined ? this.#allocations[chunkOf(at, this.format)] : read[1]) ? held.regions : NO_ERRORS;
+		return held !== undefined && held.allocation === (read === undefined ? this.#allocationOf(at) : read[1]) ? held.regions : NO_ERRORS;
 	}
 
 	withOf(kind: number): BuiltWith | undefined {

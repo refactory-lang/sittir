@@ -1197,13 +1197,20 @@ impl SideRecord {
     /// The spans the side record at `at` holds (`SideRecord::spans`); none
     /// at `Address::NONE`.
     pub(super) fn spans_at(arena: &dyn ArenaRead, at: Address) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
-        Self::read_parts(arena, at, false, false)?.1.spans.map_or(Ok(Vec::new()), |spans| spans.spans(arena))
+        Self::lists_at(arena, at)?.spans.map_or(Ok(Vec::new()), |spans| spans.spans(arena)?.collect())
+    }
+
+    /// Whether `address` lies in one of the spans the side record at `at`
+    /// holds, each read and refused as `spans_at` reads it.
+    fn spans_hold(arena: &dyn ArenaRead, at: Address, address: Address) -> Result<bool, ArenaError> {
+        let Some(spans) = Self::lists_at(arena, at)?.spans else { return Ok(false) };
+        spans.spans(arena)?.try_fold(false, |held, span| Ok(held | span?.contains(&address)))
     }
 
     /// The starts the side record at `at` holds (`SideRecord::starts`);
     /// none at `Address::NONE`.
     pub(super) fn starts_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<&[u32]>, ArenaError> {
-        Self::read_parts(arena, at, false, false)?.1.starts.map(|starts| starts.starts(arena)).transpose()
+        Self::lists_at(arena, at)?.starts.map(|starts| starts.starts(arena)).transpose()
     }
 
     /// A read's own side record as the read opens: its source's entry
@@ -1238,7 +1245,19 @@ impl SideRecord {
     ///
     /// What reading the read's side record refuses.
     pub(super) fn spans_and_starts_of(arena: &dyn ArenaRead, read: Address) -> Result<Address, ArenaError> {
-        Ok(Self::read_parts(arena, read, false, false)?.0.spans_and_starts.unwrap_or(Address::NONE))
+        Ok(Self::lists_at(arena, read)?.spans_and_starts.unwrap_or(Address::NONE))
+    }
+
+    /// Where the lists of the side record at `at` lie, stepping over every
+    /// field before them undecoded.
+    fn lists_at(arena: &dyn ArenaRead, at: Address) -> Result<ListsAt, ArenaError> {
+        let mut found = ListsAt::default();
+        let Some((mut fields, at, flags)) = SideFacts::fields_at(arena, at)? else { return Ok(found) };
+        each_field(&mut fields, at, flags, #[inline(always)] |field| {
+            found.keep(&field);
+            Ok(())
+        })?;
+        Ok(found)
     }
 
     fn read_parts(arena: &dyn ArenaRead, at: Address, slots: bool, entries: bool) -> Result<(SideRecord, ListsAt), ArenaError> {
@@ -1273,6 +1292,7 @@ impl SideRecord {
         record.breaks_lf = has(mask::BREAKS_LF);
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
+            found.keep(&field);
             match field {
                 Field::Replaced(list) => record.replaced = Some(CellWord(list)),
                 Field::At(words) => record.at = Some(read_span(words)?),
@@ -1314,11 +1334,9 @@ impl SideRecord {
                             record.run.push(entry?);
                         }
                     }
-                    found.run = Some(run);
                 }
                 Field::AtSite(word) => record.at_site = Some(read_site(word)?),
-                Field::Spans(spans) => found.spans = Some(spans),
-                Field::Starts(starts) => found.starts = Some(starts),
+                Field::Spans(_) | Field::Starts(_) => {}
                 Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
                 Field::TextRefs(chunks) => record.text_refs = chunks.to_vec(),
             }
@@ -1819,12 +1837,29 @@ fn read_depth(word: u32) -> Result<i32, ArenaError> {
     Ok(word.cast_signed())
 }
 
-/// Where a side record's lists lie, as a read of its facts finds them.
+/// Where a side record's lists lie, as a read of its facts finds them:
+/// `spans_and_starts` is the side record that holds a read's, which only a
+/// read's own side record names.
 #[derive(Default)]
 struct ListsAt {
     run: Option<RunAt>,
     spans: Option<SpansAt>,
     starts: Option<StartsAt>,
+    spans_and_starts: Option<Address>,
+}
+
+impl ListsAt {
+    /// Keeps where `field` says a list lies; nothing for any other field.
+    #[inline]
+    fn keep(&mut self, field: &Field<'_>) {
+        match *field {
+            Field::Run(run) => self.run = Some(run),
+            Field::Spans(spans) => self.spans = Some(spans),
+            Field::Starts(starts) => self.starts = Some(starts),
+            Field::SpansAndStarts(at) => self.spans_and_starts = Some(Address(at)),
+            _ => {}
+        }
+    }
 }
 
 /// Where a side record's spans lie: the record, and the words of it they
@@ -1840,18 +1875,15 @@ struct SpansAt {
 impl SpansAt {
     /// The spans, each refused unless both its words carry the span bit and
     /// it starts before it ends.
-    fn spans(self, arena: &dyn ArenaRead) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
+    fn spans(self, arena: &dyn ArenaRead) -> Result<impl Iterator<Item = Result<std::ops::Range<Address>, ArenaError>> + '_, ArenaError> {
         let words = arena.words(self.record, self.end)?.get(self.start as usize..).ok_or(ArenaError::OutOfBounds { chunk: self.record.chunk(), word: self.record.word(), len: self.end })?;
         let (spans, _) = words.as_chunks::<2>();
-        spans
-            .iter()
-            .map(|&[start, end]| {
-                if start & end & SPAN_WORD == 0 || start >= end {
-                    return Err(malformed("side record span", end));
-                }
-                Ok(Address(start & !SPAN_WORD)..Address(end & !SPAN_WORD))
-            })
-            .collect()
+        Ok(spans.iter().map(|&[start, end]| {
+            if start & end & SPAN_WORD == 0 || start >= end {
+                return Err(malformed("side record span", end));
+            }
+            Ok(Address(start & !SPAN_WORD)..Address(end & !SPAN_WORD))
+        }))
     }
 }
 
@@ -1916,6 +1948,16 @@ pub fn read_entry_starts(arena: &dyn ArenaRead, read: Address) -> Result<Option<
 /// What reading the read's side records refuses.
 pub fn read_spans(arena: &dyn ArenaRead, read: Address) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
     SideRecord::spans_at(arena, SideRecord::spans_and_starts_of(arena, read)?)
+}
+
+/// Whether `address` lies in one of the spans of the read whose own side
+/// record is at `read` (`read_spans`).
+///
+/// # Errors
+///
+/// What `read_spans` refuses.
+pub(super) fn read_holds(arena: &dyn ArenaRead, read: Address, address: Address) -> Result<bool, ArenaError> {
+    SideRecord::spans_hold(arena, SideRecord::spans_and_starts_of(arena, read)?, address)
 }
 
 #[cfg(any(test, feature = "read-counts"))]
@@ -2123,9 +2165,11 @@ mod tests {
         let read = SideRecord::of_read(Address(12), true).write_in(&mut arena).expect("written");
         assert_eq!(SideRecord::spans_and_starts_of(&arena, read), Ok(Address::NONE));
         assert_eq!((read_spans(&arena, read), read_entry_starts(&arena, read)), (Ok(Vec::new()), Ok(None)), "none before the read's end");
+        assert_eq!(read_holds(&arena, read, Address(4)), Ok(false), "nothing before the read's end");
         let written = SideRecord { spans: vec![Address(4)..Address(9)], starts: Some(vec![3]), ..SideRecord::default() }.write_in(&mut arena).expect("written");
         SideRecord::fill_spans_and_starts(&mut arena, read, written).expect("filled");
         assert_eq!(read_spans(&arena, read), Ok(vec![Address(4)..Address(9)]));
+        assert_eq!([3, 4, 8, 9].map(|at| read_holds(&arena, read, Address(at))), [Ok(false), Ok(true), Ok(true), Ok(false)], "a span holds its start and not its end");
         assert_eq!(read_entry_starts(&arena, read), Ok(Some(&[3][..])));
         assert_eq!(read_source(&arena, read), Ok(Address(12)));
         assert!(SideRecord::fill_spans_and_starts(&mut arena, read, written).is_err(), "a read's end fills it once");
@@ -2420,6 +2464,7 @@ mod tests {
             assert!(SideRecord::read_facts(&arena, at).is_ok(), "{words:?}");
             assert!(SideRecord::read_facts(&arena, at).is_ok(), "{words:?}");
             assert!(SideRecord::spans_at(&arena, at).is_err(), "{words:?}");
+            assert!(SideRecord::spans_hold(&arena, at, Address(1)).is_err(), "{words:?}");
         }
     }
 
@@ -2432,6 +2477,7 @@ mod tests {
             assert!(SideRecord::read_facts(&arena, at).is_err(), "{words:?}");
             assert!(SideRecord::read_facts(&arena, at).is_err(), "{words:?}");
             assert!(SideRecord::spans_at(&arena, at).is_err(), "{words:?}");
+            assert!(SideRecord::spans_hold(&arena, at, Address(1)).is_err(), "{words:?}");
         }
     }
 

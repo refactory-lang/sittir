@@ -594,18 +594,27 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
 /// A plan call reads the nodes of one read: a name of another read is
 /// refused, whichever comes first, and never read against the first's text.
 #[test]
-fn a_plan_call_refuses_a_name_of_another_read() {
+fn a_query_call_refuses_a_name_of_another_read() {
     use sittir_core::query::{NamedAddress, Plan, PlanSpec};
     use sittir_core::types::{ChildPosition, NodeId};
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let mut read = |source: &str| engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root record");
-    let (first, second) = (read("fn a() {}\n"), read("\n\n// a source of other bytes\nfn second() {}\n"));
+    let mut read = |source: &str| {
+        let parsed = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
+        (parsed.identity(), parsed.root.expect("a root record"))
+    };
+    let ((of_first, first), (of_second, second)) = (read("fn a() {}\n"), read("\n\n// a source of other bytes\nfn second() {}\n"));
     let plan = Plan::compile(PlanSpec::And { of: Vec::new() }).expect("a plan");
     let own = |at: sittir_core::arena::Address| NamedAddress::Own(NodeId::record(at.0));
-    assert_eq!(engine.plan_holds_of(&[own(first), own(first)], &plan), Ok(vec![true, true]), "names of one source answer");
+    assert_eq!(engine.plan_holds_of(of_first, &[own(first), own(first)], &plan), Ok(vec![true, true]), "names of one read answer");
     let child = NamedAddress::Child { parent: NodeId::record(second.0), index: ChildPosition::new(0) };
-    for names in [[own(first), own(second)], [own(second), own(first)], [own(first), child]] {
-        let refused = engine.plan_holds_of(&names, &plan).expect_err("a name of another source");
+    for (read, names) in [(of_first, [own(first), own(second)]), (of_second, [own(second), own(first)]), (of_first, [own(first), child])] {
+        let refused = engine.plan_holds_of(read, &names, &plan).expect_err("a name of another read");
         assert!(refused.contains("another read"), "{refused}");
+    }
+    let walk = |read, from| engine.descendants_of(read, own(from), &[], None, None, 256, None).map(|batch| batch.items.len());
+    assert!(walk(of_first, first).is_ok_and(|items| items > 0), "a walk from a node of its read");
+    let refusals = [engine.plan_holds_of(of_second, &[own(first)], &plan).map(|_| ()), walk(of_second, first).map(|_| ())];
+    for refused in refusals.map(|refused| refused.expect_err("the first name is another read's")) {
+        assert!(refused.contains("names no record the read"), "{refused}");
     }
 }

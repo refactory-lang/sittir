@@ -140,15 +140,18 @@ export declare function arenaBytes(engine: object, least: number): { chunk: numb
  * r" `descendants` for a node a read left records of in the built
  * r" arena: `from` names it past the call (JSON, see
  * r" `query::NamedAddress`), and the batch names each node it
- * r" finds and its start the same way (`query::NamedBatch`), as
- * r" JSON `{ items, resume, origin }`. Refuses an engine already
- * r" disposed, a name no read's record holds, and a plan whose
- * r" pattern the native matcher cannot compile.
+ * r" finds and its start the same way (`query::NamedBatch`), with
+ * r" the route from the start to each (`arena::BatchRoutes`), as
+ * r" JSON `{ items, resume, origin, prefixes, routes }`. `read` is
+ * r" the read the node's route starts at (`supplied_read`).
+ * r" Refuses an engine already disposed, a read no longer live, a
+ * r" name of a record it did not leave, and a plan whose pattern
+ * r" the native matcher cannot compile.
  */
-export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
+export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
 /** r" `isEmpty` for the node a read left that the key `node` names. */
-export declare function arenaIsEmpty(engine: object, node: number, read?: readonly [number, number] | undefined | null): boolean
+export declare function arenaIsEmpty(engine: object, node: number, read: readonly [number, number] | undefined): boolean
 
 /**
  * r" The bytes the built arena's chunks take, and of them the
@@ -158,12 +161,14 @@ export declare function arenaMemory(engine: object): { chunks: number; counts: n
 
 /**
  * r" `planHolds` for nodes a read left records of in the built
- * r" arena: `addresses` (a JSON array of `query::NamedAddress`,
- * r" all of one source) names each past the call. Refuses an
- * r" engine already disposed, a name no read's record holds, and
- * r" a plan whose pattern the native matcher cannot compile.
+ * r" arena: `addresses` (a JSON array of `query::NamedAddress`)
+ * r" names each past the call, all in `read`, the read their
+ * r" routes start at (`supplied_read`). Refuses an engine already
+ * r" disposed, a read no longer live, a name of a record it did
+ * r" not leave, and a plan whose pattern the native matcher cannot
+ * r" compile.
  */
-export declare function arenaPlanHolds(engine: object, addresses: string, plan: string): Array<boolean>
+export declare function arenaPlanHolds(engine: object, addresses: string, plan: string, read: readonly [number, number] | undefined): Array<boolean>
 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,
@@ -190,40 +195,38 @@ export declare function arenaRelease(engine: object, batch: Float64Array): Array
  * r" arena alone (`Engine::render_at`), with the sides `owner`
  * r" holds: the engine that built the arena, which its records'
  * r" side writes went to. Its options are `options` over this
- * r" engine's. Its line endings
- * r" are spelled. `read` is the read the record's route starts at
- * r" (`read_key`), absent for a route that names none. Refuses an
- * r" address naming no record its words admit, a read that did not
- * r" write the record (`refuse_other_read`), a `source` no read
- * r" wrote, and a record whose render refuses.
+ * r" engine's. Its line endings are spelled. `read` is the read the
+ * r" record's route starts at (`RouteRead`). Refuses an address
+ * r" naming no record its words admit, a read that did not write
+ * r" the record (`refuse_other_read`), a `source` no read wrote,
+ * r" and a record whose render refuses.
  */
-export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options?: object | undefined | null, read?: readonly [number, number] | undefined | null): string
+export declare function arenaRender(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
  * r" `renderAt` for the node a read left in the built arena that
  * r" the key `node` names: rendered as a render root whose
  * r" `leading` and `trailing` edges have no neighbour, under
- * r" `options` over the engine's, from the arena alone; `templates` as `renderAt`.
- * r" `read` is the read the node's route starts at, as
- * r" `read_unit_span` takes it, absent for a route from a built
- * r" owner. Refuses an engine already disposed, a number that is
- * r" no key, a read no longer the one named or that did not write
- * r" the name's record, a name no read's record holds, and a node
- * r" whose render refuses.
+ * r" `options` over the engine's, from the arena alone; `templates`
+ * r" as `renderAt`. `read` is the read the node's route starts at
+ * r" (`RouteRead`). Refuses an engine already disposed, a number
+ * r" that is no key, a read no longer the one named or that did not
+ * r" write the name's record, a name no read's record holds, and a
+ * r" node whose render refuses.
  */
-export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null, read?: readonly [number, number] | undefined | null): string
+export declare function arenaRenderAt(engine: object, node: number, leading: boolean, trailing: boolean, options: object | undefined | null, templates: boolean | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
  * r" `arena_render`'s text written to `path` (`save_rendered`),
  * r" answering whether it wrote.
  */
-export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null, read?: readonly [number, number] | undefined | null): boolean
+export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined | null, read: readonly [number, number] | undefined): boolean
 
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
-export declare function arenaSlotLayouts(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('@sittir/types').SlotLayoutWire[]
+export declare function arenaSlotLayouts(engine: object, node: number, read: readonly [number, number] | undefined): import('@sittir/types').SlotLayoutWire[]
 
 /** r" `slotSeparator` for the node a read left that the key `node` names. */
-export declare function arenaSlotSeparator(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('../src/types.ts').TSKindId | null
+export declare function arenaSlotSeparator(engine: object, node: number, read: readonly [number, number] | undefined): import('../src/types.ts').TSKindId | null
 
 /**
  * r" `snapshotLayouts` for the node a read left that the key
@@ -231,13 +234,13 @@ export declare function arenaSlotSeparator(engine: object, node: number, read?: 
  * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
  * r" `with_read_node` and as `snapshotLayouts`.
  */
-export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null, read?: readonly [number, number] | undefined | null): [number, object][]
+export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte: number | undefined | null, read: readonly [number, number] | undefined): [number, object][]
 
 /**
  * r" `storedLayout` for the records of the source of the node a read
  * r" left that the key `node` names: `{ slots }`. A diagnostic.
  */
-export declare function arenaStoredLayout(engine: object, node: number, read?: readonly [number, number] | undefined | null): { slots: number }
+export declare function arenaStoredLayout(engine: object, node: number, read: readonly [number, number] | undefined): { slots: number }
 
 /**
  * r" The `TextRef` chunk builders append their leaves' whole
@@ -522,7 +525,7 @@ export declare function readEntryText(engine: object, entry: number): string
  * r" the one named, a name whose record lies outside it, and a site
  * r" the source's parse finds no unit at.
  */
-export declare function readUnitSpan(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('@sittir/types').ByteSpan
+export declare function readUnitSpan(engine: object, node: number, read: readonly [number, number] | undefined): import('@sittir/types').ByteSpan
 
 /**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with

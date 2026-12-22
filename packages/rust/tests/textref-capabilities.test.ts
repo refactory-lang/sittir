@@ -325,7 +325,9 @@ describe('the route a view carries, in arena storage', () => {
 
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, (...args: unknown[]) => unknown>;
 const READ_ARGUMENT: Readonly<Record<string, number>> = {
+	arenaDescendants: 7,
 	arenaIsEmpty: 2,
+	arenaPlanHolds: 3,
 	arenaRender: 6,
 	arenaRenderAt: 6,
 	arenaRenderToFile: 8,
@@ -336,6 +338,102 @@ const READ_ARGUMENT: Readonly<Record<string, number>> = {
 	readUnitSpan: 2
 };
 const READS_ARGUMENT: Readonly<Record<string, number>> = { render: 3, renderToFile: 5 };
+
+type Step = readonly [at: number, allocation: number, word: number, item: number];
+const stepsTo = (link: Link | null | undefined): Step[] => {
+	const steps: Step[] = [];
+	for (let at = link; at !== null && at !== undefined; at = at.link) steps.push([at.at, at.allocation, at.word, at.item]);
+	return steps;
+};
+const isRecordView = (node: object): boolean => routeOf(node).$at !== undefined;
+const nameOf = (node: object): string => {
+	if (isRecordView(node)) return String(routeOf(node).$at);
+	const { $node, $site } = (node as { readonly $_layout: { readonly at: { readonly $node: number; readonly $site?: readonly number[] } } }).$_layout.at;
+	return `${$node}:${$site?.join('.') ?? ''}`;
+};
+const routeTo = (node: object) =>
+	isRecordView(node) ? { root: routeOf(node).$link?.root, step: [routeOf(node).$cellWord, routeOf(node).$item], holders: stepsTo(routeOf(node).$link) } : { root: leafLinkOf(node)?.root, step: [], holders: stepsTo(leafLinkOf(node)) };
+const isNode = (value: unknown): value is object => typeof value === 'object' && value !== null && typeof (value as { readonly $type?: unknown }).$type === 'number';
+const nodesOf = (hits: Iterable<unknown>): object[] => Array.from(hits).filter(isNode);
+const routesByAccessors = (root: object): Map<string, ReturnType<typeof routeTo>> => {
+	const routes = new Map<string, ReturnType<typeof routeTo>>();
+	const visit = (node: object): void => {
+		for (const key of Object.keys((node as { readonly $with?: object }).$with ?? {})) {
+			const accessor = (node as Record<string, unknown>)[key];
+			if (typeof accessor !== 'function' || accessor.length !== 0) continue;
+			const value: unknown = accessor.call(node);
+			for (const child of nodesOf(Array.isArray(value) ? value : [value])) {
+				routes.set(nameOf(child), routeTo(child));
+				for (let at = isRecordView(child) ? routeOf(child).$link : leafLinkOf(child); at !== null && at !== undefined; at = at.link)
+					routes.set(String(at.at), { root: at.root, step: [at.word, at.item], holders: stepsTo(at.link) });
+				visit(child);
+			}
+		}
+	};
+	visit(root);
+	return routes;
+};
+
+describe('the route a query gives a node, in arena storage', () => {
+	const engine = engines.arena;
+	const statements = Array.from({ length: 90 }, (_, n) => `    let v${n} = [g(${n}), h(${n}, x)]; // c${n}\n`).join('');
+	const source = `#[a] fn f<T>(a: i32,  b: u8) -> T {\n    // one\n${statements}    if v { k(|y| y + 1); }\n    ;\n    match v { Some(z) => z, _ => { w } }\n}\nstruct S { a: i32, b: Vec<u8> }\n`;
+
+	it("is the route the node's accessors give it, on every batch of the walk", () => {
+		const root = engine.parse(source);
+		const hits = nodesOf(root.$query().$descendants).map((hit) => [nameOf(hit), routeTo(hit)] as const);
+		const routes = routesByAccessors(root);
+		expect(hits.length).toBeGreaterThan(341);
+		for (const [name, route] of hits) expect([name, route]).toEqual([name, routes.get(name)]);
+	});
+
+	it('starts at the receiver, through a query on a hit and on what an accessor gave', () => {
+		const root = engine.parse(source);
+		const whole = new Map(nodesOf(root.$query().$descendants).map((hit) => [nameOf(hit), hit]));
+		const [block] = root.$query().$descendants.ofType(rust.kinds.Block);
+		const [, item] = root.statements();
+		if (block === undefined || item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function with a block');
+		for (const hits of [block.$query(), item.body().$query(), item.$query()].map(({ $descendants }) => nodesOf($descendants))) {
+			expect(hits.length).toBeGreaterThan(341);
+			for (const hit of hits) expect([nameOf(hit), routeTo(hit)]).toEqual([nameOf(hit), routeTo(whole.get(nameOf(hit))!)]);
+		}
+	});
+
+	it('names the item a filtered hit has in its slot, not its place among the hits', () => {
+		const root = engine.parse(source);
+		const lets = Array.from(root.$query().$descendants.ofType(rust.kinds.LetDeclaration));
+		const [, item] = root.statements();
+		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
+		const items = item.body().statements();
+		expect(lets.length).toBe(90);
+		expect(lets.map((hit) => routeOf(hit).$item)).toEqual(lets.map((hit) => items.findIndex((each) => typeof each === 'object' && routeOf(each).$at === routeOf(hit).$at)));
+		const last = root.$query().$descendants.ofType(rust.kinds.LetDeclaration).where((slots) => slots.name.eq('v89')).at(0)!;
+		expect([nameOf(last), routeTo(last)]).toEqual([nameOf(lets[89]!), routeTo(lets[89]!)]);
+	});
+
+	it("keeps the receiver's root when that names no read", () => {
+		const [, item] = engine.parse(source).statements();
+		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
+		const shared = item.$with.name(engine.build.identifier('g')).body();
+		const [first] = nodesOf(shared.$query().$children);
+		expect([routeTo(first!).root, stepsTo(routeOf(first).$link).length]).toEqual([{ read: undefined, noRead: 'a built owner' }, 3]);
+	});
+
+	it('shares one link among the hits of a batch that one holder holds', () => {
+		const root = engine.parse('fn f() {\n    a;\n    b;\n    c;\n    d;\n    e;\n    g;\n}\n');
+		const hits = Array.from(root.$query().$descendants.ofType(rust.kinds.ExpressionStatement));
+		const links = hits.map((hit) => routeOf(hit).$link);
+		expect(hits.length).toBe(6);
+		expect(new Set(links.slice(1, 5)).size).toBe(1);
+	});
+
+	it('asks a condition of hits from two reads of each read in turn', () => {
+		const [one, other] = ['let a = 1;', 'let a = 2; let b = 3;'].map((body) => engine.parse(`fn f() { ${body} }\n`));
+		const lets = (root: typeof one) => root!.$query().$descendants.ofType(rust.kinds.LetDeclaration);
+		const both = lets(one).flatMap((hit) => [hit, ...lets(other)]).where((slots) => slots.name.eq('a'));
+		expect(Array.from(both).map(String)).toEqual(['let a = 1;', 'let a = 2;']);
+	});
+});
 
 describe('the read a native entry is given, in arena storage', async () => {
 	const crossings = Object.keys({ ...READ_ARGUMENT, ...READS_ARGUMENT }).map((name) => vi.spyOn(addon, name));
@@ -364,17 +462,18 @@ describe('the read a native entry is given, in arena storage', async () => {
 	const letIn = (root: ReturnType<typeof engine.parse>) => root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0)!;
 	const dataOf = (item: ReturnType<typeof functionIn>['item']) => ({ $type: item.$type, _name: item.name(), _parameters: item.parameters(), _body: item.body() }) as never;
 	const askEach = (view: object): void => {
-		const node = view as { $render(): unknown; $snapshot(): unknown };
+		const node = view as { $render(): unknown; $snapshot(): unknown; $query(): { readonly $children: { ofType(kind: number): { where(condition: (slots: never) => unknown): Iterable<unknown> } } & Iterable<unknown> } };
 		String(node.$render());
 		node.$snapshot();
+		Array.from(node.$query().$children);
 		engine.diagnostics.renderTemplates(view as never);
 	};
 
 	it('is an argument of every native function whose typing takes one', () => {
 		const typings = readFileSync(new URL('../native/index.d.ts', import.meta.url), 'utf8');
-		const taking = (parameter: string): string[] => Array.from(typings.matchAll(/^export declare function (\w+)\((.*)$/gm)).flatMap(([, name, rest]) => (rest!.includes(` ${parameter}?: `) ? [name!] : [])).sort();
+		const taking = (parameter: string): string[] => Array.from(typings.matchAll(/^export declare function (\w+)\((.*)$/gm)).flatMap(([, name, rest]) => (rest!.includes(` ${parameter}: `) ? [name!] : [])).sort();
 		expect(taking('read')).toEqual(Object.keys(READ_ARGUMENT));
-		expect(taking('reads')).toEqual(Object.keys(READS_ARGUMENT));
+		expect(taking('reads?')).toEqual(Object.keys(READS_ARGUMENT));
 	});
 
 	it('is missing for the three routes that name no read, and for no other', () => {
@@ -424,6 +523,38 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(asked).toBeGreaterThan(10);
 		expect(reads.length).toBeGreaterThan(asked * 2);
 		expect(reads.filter((given) => given !== read)).toEqual([]);
+	});
+
+	it("goes on with a query's routes after a write to its start and to a node ahead, between two batches", () => {
+		const lines = Array.from({ length: 90 }, (_, n) => `    let v${n} = [g(${n}), h(${n}, x)];\n`).join('');
+		const { item } = functionIn(`fn f() {\n${lines}}\n`);
+		const whole = nodesOf(item.$query().$descendants).map((hit) => [nameOf(hit), routeTo(hit)]);
+		const lets = Array.from(item.$query().$descendants.ofType(rust.kinds.LetDeclaration));
+		const batches = vi.mocked(addon.arenaDescendants!);
+		batches.mockClear();
+		const hits: object[] = [];
+		let before = 0;
+		for (const hit of item.$query().$descendants) {
+			if (!isNode(hit) || hits.push(hit) !== 3) continue;
+			before = batches.mock.calls.length;
+			item.$trivia.leading(engine.build.lineComment(' start'));
+			lets[40]!.$trivia.trailing(engine.build.lineComment(' ahead'));
+		}
+		expect([before > 0, batches.mock.calls.length > before + 1]).toEqual([true, true]);
+		expect(hits.map((hit) => [nameOf(hit), routeTo(hit)])).toEqual(whole);
+		expect([String(item).startsWith('// start\n'), String(lets[40])]).toEqual([true, 'let v40 = [g(40), h(40, x)]; // ahead\n']);
+	});
+
+	it('refuses a batch that names a node with no route to it', () => {
+		const { root } = functionIn('fn f() { g(); }\n');
+		const batches = vi.mocked(addon.arenaDescendants!);
+		batches.mockClear();
+		expect(nodesOf(root.$query().$descendants).length).toBeGreaterThan(3);
+		const { items, resume, origin, prefixes, routes } = JSON.parse(batches.mock.results[0]!.value as string) as Record<string, readonly number[]>;
+		for (const batch of [{ items, resume, origin }, { items, resume, origin, routes }, { items, resume, origin, prefixes }, { items, resume, origin, prefixes, routes: routes!.slice(1) }]) {
+			batches.mockImplementationOnce(() => JSON.stringify(batch));
+			expect(() => Array.from(root.$query().$descendants)).toThrow(/no route to them/);
+		}
 	});
 
 	it('names, for a render of node data, each read whose records the data holds, and none of a built record', () => {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
@@ -75,7 +76,7 @@ describe('the separator and trailing-comma plans, natively, on 1, 1 + trailing, 
 	const separated: QueryPlan = { op: 'or', of: [{ op: 'count', min: 2, ...items }, { op: 'delimiter', delimiter: 2 }] };
 	const trailingComma: QueryPlan = { op: 'and', of: [{ op: 'delimiter', delimiter: 2 }, { op: 'count', min: 2, ...items }] };
 	const lists = [...py.parse(SOURCE).$query().$descendants.ofType(py.kinds.ArgumentListElements)];
-	const holds = (plan: QueryPlan) => lists.map((node) => treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], plan)[0]);
+	const holds = (plan: QueryPlan) => lists.map((node) => treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], plan, routeReadOf(node))[0]);
 
 	it('reads the four lists', () => {
 		expect(lists.map(textIn(SOURCE))).toEqual(['a', 'a,', 'a, b', 'a, b,']);

@@ -90,12 +90,18 @@ impl NamedAddress {
 }
 
 /// A `DescendantBatch` whose nodes are named past the call: each item's
-/// coordinate and the walk's start by name (`NodeId`).
+/// coordinate and the walk's start by name (`NodeId`), with the route from
+/// the start to each item (`crate::arena::BatchRoutes`). The walk of a later
+/// batch lists the holders on its resume path again, so its routes come from
+/// the cells it reads there, never from the path.
+#[cfg(feature = "arena")]
 #[derive(serde::Serialize)]
 pub struct NamedBatch {
     pub items: Vec<NamedItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::NodeId,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
 }
 
 /// A `QueryItem` whose node is named past the call.

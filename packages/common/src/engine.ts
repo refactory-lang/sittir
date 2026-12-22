@@ -222,10 +222,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	readEntryText?(entry: number): string;
 	/** `renderAt` for the node the key `node` names in the read `read`, from the arena alone; with no read, for a node reached from a built owner, the read its record names. Present when the addon carries the record codec. */
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined): string;
-	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
-	arenaDescendants?: NativeEngineLike['descendants'];
-	/** `planHolds` for nodes a read left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
-	arenaPlanHolds?: NativeEngineLike['planHolds'];
+	/** `descendants` for a node the read `read` left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`, and the batch answers the route from `from` to each. Present when the addon carries the record codec. */
+	arenaDescendants?(from: string, kinds: number[] | undefined | null, resume: number[] | undefined | null, limit: number, plan: string | undefined, depth: number | undefined, read: ReadIdentity | undefined): string;
+	/** `planHolds` for nodes the read `read` left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
+	arenaPlanHolds?(addresses: string, plan: string, read: ReadIdentity | undefined): boolean[];
 	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
 	arenaSnapshotLayouts?(node: number, holderByte: number | undefined, read: ReadIdentity | undefined): [number, object][];
 	/** The bytes in its source of the unit the key `node` names, a site of a record the read `read` left in the built arena. Present when the addon carries the record codec. */
@@ -812,9 +812,9 @@ export function createNativeEngine<
 	}
 }
 
-function queryOver(descendants: NativeEngineLike['descendants'], planHolds: NativeEngineLike['planHolds']): TreeQuery {
+function queryOver(descendants: NonNullable<NativeEngineLike['arenaDescendants']>, planHolds: NonNullable<NativeEngineLike['arenaPlanHolds']>): TreeQuery {
 	return {
-		descendants: (walk) => {
+		descendants: (walk, read) => {
 			const batch = JSON.parse(
 				descendants(
 					JSON.stringify(walk.from),
@@ -822,12 +822,13 @@ function queryOver(descendants: NativeEngineLike['descendants'], planHolds: Nati
 					walk.resume === undefined ? undefined : [...walk.resume],
 					walk.limit,
 					walk.plan === undefined ? undefined : JSON.stringify(walk.plan),
-					walk.depth
+					walk.depth,
+					read
 				)
 			) as Omit<DescendantBatch, 'origin'> & { readonly origin: number | NodeAddress };
 			return { ...batch, origin: typeof batch.origin === 'number' ? { handle: batch.origin } : batch.origin };
 		},
-		planHolds: (addresses, plan) => planHolds(JSON.stringify(addresses), JSON.stringify(plan))
+		planHolds: (addresses, plan, read) => planHolds(JSON.stringify(addresses), JSON.stringify(plan), read)
 	};
 }
 

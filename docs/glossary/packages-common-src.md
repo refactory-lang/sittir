@@ -138,7 +138,11 @@ Makes a parsed node's query facet, for a node with structure and for a leaf alik
 
 ### `packages/common/src/query.ts::TreeQuery`
 
-The two native query calls a tree handle carries: a batch of a descendant walk, and a plan evaluated over a list of addresses. `createNativeEngine` fills it on each parse's tree handle.
+The two native query calls a tree handle carries: a batch of a descendant walk, and a plan evaluated over a list of addresses. Each takes the read the nodes' routes start at, `undefined` for a route that names none (`NO_READ_ROUTES`) and in object storage, which ignores it. `createNativeEngine` fills it on each parse's tree handle.
+
+### `packages/common/src/query.ts::BatchRoutes`
+
+The routes from a walk's start to the nodes of one batch, as an arena's native walk writes them (`arena::BatchRoutes`), so a hit carries the same route its accessors would give it. `prefixes` holds `PREFIX_LENGTH` numbers for each record on the way: the entry of the record that holds it, its address, and the word and item of the cell naming it there. `routes` holds one entry for each item of the batch: a record's own, or for a leaf the one of the record that holds it. -1 stands for the walk's start, and -2 for an item that is no node. Every holder is there, those an accessor flattens too.
 
 ### `packages/common/src/query.ts::BATCH_LIMITS`
 
@@ -196,7 +200,15 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, with batch sizes growing along `BATCH_LIMITS`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each item of a batch becomes an entry by its shape: a coordinate through `entryOfCoordinate`, and the bare id of a node its read stores as a unit through `entryOfItem`, as a slot's item does.
+Calls the native walk repeatedly, with batch sizes growing along `BATCH_LIMITS`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`.
+
+### `packages/common/src/query.ts::entriesOf`
+
+The entries of one batch: the bare id of a node its read stores as a unit through `entryOfItem`, as a slot's item is; in object storage a coordinate through `entryOfCoordinate`. In arena storage each node's entry holds its kind, its address and the last step of its route (`BatchRoutes`) from the receiver's link (`linkUnder`), and its `hydrate` makes the view through `Arena.named` under the tree's engine (`inTreeEngine`), so a match is read only when the caller asks for it. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps its own link alone, never the batch, so a view that outlives the query keeps no other hit's route. Refuses an arena's batch that names nodes and no routes.
+
+### `packages/common/src/query.ts::routeLinks`
+
+The link of each entry of a batch's `prefixes`, made when first asked for and shared by every hit under that record, from the link of the entry that holds it up to `start`, the receiver's.
 
 ### `packages/common/src/query.ts::find`
 
@@ -220,7 +232,7 @@ The `at` terminal. A non-negative index stops at that item; a negative one must 
 
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind, the condition is compiled for each kind (`compileFor`) and evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
+Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the condition is compiled for each kind (`compileFor`) and evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::compileFor`
 
@@ -739,7 +751,7 @@ Refuses a delimited composite whose content would not read back inside its own d
 
 ### `packages/common/src/query.ts::entryOfCoordinate`
 
-A query result the native matcher returned as a coordinate, as a query entry: its kind and handle, and a `hydrate` that resolves the coordinate through `hydrateWith` under that tree's engine (`inTreeEngine`), so a match is read only when the caller asks for the node. Each call makes a new view, `$equals` the one its parent's accessor returns. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
+A node an object-storage walk returned as a coordinate, as a query entry: its kind and handle, and a `hydrate` that resolves the coordinate through `hydrateWith` under that tree's engine (`inTreeEngine`), so a match is read only when the caller asks for the node. Each call makes a new view, `$equals` the one its parent's accessor returns. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
 
 ### `packages/common/src/query.ts::portablePathArgument`
 
@@ -747,11 +759,7 @@ The vocabulary path an `ofType` argument names: a portable kind's `$path`, or a 
 
 ### `packages/common/src/query.ts::NamedLeaf`
 
-How the native query names a leaf it found whose holder's cell names a read's `TextRef`: its holder and site, as any name past a call (`$node`, `$site`), and the address of that `TextRef` (`$textRef`) in place of a span and a kind. The `TextRef` gives the leaf's kind, span and source entry (`Arena.textRefSlice`), so neither its query entry (`entryOfLeaf`) nor its text looks up its holder. A sited unit, which names no `TextRef`, still crosses as a coordinate.
-
-### `packages/common/src/query.ts::entryOfLeaf`
-
-A query result the native matcher named as a leaf by its `TextRef` (`NamedLeaf`), as a query entry: its kind, the `TextRef`'s (`Arena.textRefSlice`); its address, its holder and site; and a `hydrate` that turns the name into the leaf through `Arena.named` and `hydrateWith` under the tree's engine (`inTreeEngine`), so the leaf is made only when the caller asks for it. Refuses a tree with no arena, since only an arena's query names a leaf this way.
+How the native query names a leaf it found whose holder's cell names a read's `TextRef`: its holder and site, as any name past a call (`$node`, `$site`), and the address of that `TextRef` (`$textRef`) in place of a span and a kind. The `TextRef` gives the leaf's kind, span and source entry (`Arena.textRefSlice`), so neither its query entry (`entriesOf`) nor its text looks up its holder. A sited unit, which names no `TextRef`, still crosses as a coordinate.
 
 ### `packages/common/src/language.ts::kindOf`
 
@@ -1253,6 +1261,14 @@ Bound as `ArenaRecords.entryText`. The addon's `read_entry_text` reads the entry
 
 Crosses the releases and holds waiting in JavaScript to native now, keeping a refusal one of them met for the next engine function to throw instead of throwing it: the crossing the end of the microtask runs, for a caller that must not throw (`Arena::holdsView`). Present when the addon carries the record codec.
 
+### `packages/common/src/engine.ts::NativeEngineLike::arenaDescendants`
+
+An arena's descendant walk. Its batch also answers the route from the walk's start to each node (`BatchRoutes`). The walk reads the records of the read it is given and refuses one no longer live, or a start that read did not leave. A walk that resumes lists the holders on its resume path again, so its routes come from the cells it reads there, not from the path.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaPlanHolds`
+
+Whether each node addressed satisfies a `where` plan, all of them nodes of the one read given. A plan answers booleans, so nothing it finds inside a node carries a route.
+
 ### `packages/common/src/built-arena.ts::Arena::node`
 
 The view of the record at `at` that a child cell names, minted on each call: a read's record's through its parsed position, a built record's with its chunk's words view, as every built view is minted, so the views a slot read returns are the one record-view shape `Arena::liveAt` tests. It carries the route it was reached by (the holder's link, the cell word and the item its caller passes), none for a caller with no holder. It is not the handle the record's builder returned; the two are `$equals`, though their routes differ.
@@ -1565,7 +1581,11 @@ Whether the record at `at`, in the chunk `words` is the words view of, is still 
 
 ### `packages/common/src/built-arena.ts::Arena::linkOf`
 
-Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity the arena noted when its chunk's words arrived, and its route's root. `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
+Makes the link the record view `holder` gives its children: its own last step, its address, the allocation identity of the chunk it lies in, and its route's root. `null` for a holder no route reached, whose children no route reaches either. `holderLink` keeps what it answers.
+
+### `packages/common/src/built-arena.ts::Arena::linkTo`
+
+The link of the record at `at` as a holder, reached under `link` by the cell word and item naming it: with `link`'s root and the allocation identity of the chunk the record lies in. That identity crosses with the chunk's words, so naming a record of a chunk no view has read yet reads the chunk first, and naming a released record is refused; no link holds an identity the arena does not know. `linkOf` makes a record view's own, and a query makes one for each record on its hits' routes (`routeLinks`), where no view of the record exists.
 
 ### `packages/common/src/built-arena.ts::Arena::readOfView`
 
@@ -2216,8 +2236,8 @@ What a route starts at. A parse's root holds its read's identity (`read`), stamp
 The members a view's route occupies.
 
 - `$link`: the link its holder made (`Link`). A root holds a start link (`at` -1, no `link`), which carries the route's root. `null` marks a view no route reached, which `Arena::readOfView` refuses. A parsed leaf holds its link in its coordinate instead (`RoutedCoordinate`).
-- `$cellWord`: the word of the cell its holder names it by. `-1` for a root and for a step no caller recorded, such as a query hit's. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
-- `$item`: its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root and for a step no caller recorded.
+- `$cellWord`: the word of the cell its holder names it by. `-1` for a root. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
+- `$item`: its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root.
 
 They are string keys, declared beside `$at` in every view literal, because V8 defines each member of a literal after its first computed key one at a time: symbol keys made a deep read 15 to 27% slower. `HANDLE_FIELDS` keeps them out of a node's data. An arena view holds `null` or `-1` in one with nothing to say, never `undefined`, so views reached alike have equal members.
 

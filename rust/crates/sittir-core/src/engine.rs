@@ -1601,6 +1601,12 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
         }
     }
 
+    /// The routes from the node `start` names to `items` items this call met
+    /// below it, none written yet.
+    pub(crate) fn routes_from(&self, start: crate::types::NodeId, items: usize) -> crate::arena::RouteWriter<'_> {
+        crate::arena::RouteWriter::new(self.built, &self.table, self.shape, start, items)
+    }
+
     /// The arena the records lie in.
     #[must_use]
     pub fn records_arena(&self) -> &'a dyn crate::arena::ArenaRead {

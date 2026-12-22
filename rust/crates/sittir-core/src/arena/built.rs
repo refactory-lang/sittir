@@ -120,14 +120,18 @@ impl<G: RecordGrammar> Engine<G> {
 
 impl<G: RecordGrammar> Engine<G> {
     /// One batch of the walk `ParsedTree::descendants` makes under the node
-    /// `from` names among the records reads left in the engine's built
-    /// arena, each node it finds and its start named past the call.
+    /// `from` names among the records the read `read` left in the engine's
+    /// built arena, each node it finds and its start named past the call,
+    /// with the route from the start to each (`super::BatchRoutes`).
     ///
     /// # Errors
     ///
-    /// A name no read's record holds, and what the walk refuses.
+    /// A read no longer live, a name of a record it did not leave, and what
+    /// the walk refuses.
+    #[allow(clippy::too_many_arguments, reason = "the read and the walk's start, then its filters, then where it stops")]
     pub fn descendants_of(
         &self,
+        read: crate::arena::ReadIdentity,
         from: crate::query::NamedAddress,
         kinds: &[KindId],
         plan: Option<&crate::query::Plan>,
@@ -138,41 +142,56 @@ impl<G: RecordGrammar> Engine<G> {
         use crate::query::{NamedBatch, NamedCoordinate, NamedItem, NamedLeaf};
         let built = self.written().built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = crate::engine::Records::over(self, &built, Address(from.name().address())).map_err(|e| e.to_string())?;
+        let tree = self.records_of(&built, read, from.name())?;
         let mut nodes = crate::engine::Backing::nodes(&tree);
         let index = tree.address_index(&mut nodes, from)?;
         let (found, resume) = crate::engine::Backing::descendants_under(&tree, &mut nodes, index, kinds, plan, resume, limit, depth)?;
         let named = |index: NodeIndex| tree.name_at(index).ok_or_else(|| format!("the walk found node {}, which its records do not name", index.0));
         let ctx = crate::engine::Backing::read_ctx(&tree);
+        let origin = named(index)?;
+        let mut routes = tree.routes_from(origin, found.len());
         let items = found
             .into_iter()
             .map(|item| match item {
                 crate::engine::Descendant::Node(kid) => {
                     let name = named(kid.index)?;
+                    routes.node(kid.index, name).map_err(|e| e.to_string())?;
                     Ok(match super::cell::site_text_ref(&*built, name).map_err(|e| e.to_string())? {
                         Some(text) => NamedItem::Leaf(NamedLeaf { name, text_ref: text.0 }),
                         None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind: ctx.stamped_kind(kid.grammar, kid.display) }),
                     })
                 }
-                crate::engine::Descendant::Unit(kind) => Ok(NamedItem::Unit(kind)),
+                crate::engine::Descendant::Unit(kind) => {
+                    routes.unit();
+                    Ok(NamedItem::Unit(kind))
+                }
             })
             .collect::<Result<_, String>>()?;
-        Ok(NamedBatch { items, resume, origin: named(index)? })
+        let crate::arena::BatchRoutes { prefixes, routes } = routes.finish();
+        Ok(NamedBatch { items, resume, origin, prefixes, routes })
     }
 
-    /// Whether each node `addresses` names among the records reads left in
-    /// the engine's built arena, all of one source, satisfies `plan`, in
-    /// order (`ParsedTree::plan_holds`).
+    /// The records of the read `read` in `built`, as one call over the node
+    /// `name` names reads them.
+    fn records_of<'a>(&'a self, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, name: crate::types::NodeId) -> Result<crate::engine::Records<'a, G>, String> {
+        crate::engine::Records::in_read(self, built, read, Address(name.address()))
+            .map_err(|e| e.to_string())?
+            .ok_or_else(|| format!("{name:?} names no record the read at {} left", read.at.0))
+    }
+
+    /// Whether each node `addresses` names among the records the read `read`
+    /// left in the engine's built arena satisfies `plan`, in order
+    /// (`ParsedTree::plan_holds`).
     ///
     /// # Errors
     ///
-    /// A name no read's record holds, and a name of another source than the
-    /// first's (`Records::address_index`).
-    pub fn plan_holds_of(&self, addresses: &[crate::query::NamedAddress], plan: &crate::query::Plan) -> Result<Vec<bool>, String> {
+    /// A read no longer live, and a name of a record it did not leave
+    /// (`Records::address_index`).
+    pub fn plan_holds_of(&self, read: crate::arena::ReadIdentity, addresses: &[crate::query::NamedAddress], plan: &crate::query::Plan) -> Result<Vec<bool>, String> {
         let Some(first) = addresses.first() else { return Ok(Vec::new()) };
         let built = self.written().built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = crate::engine::Records::over(self, &built, Address(first.name().address())).map_err(|e| e.to_string())?;
+        let tree = self.records_of(&built, read, first.name())?;
         crate::engine::Backing::plan_holds_over(&tree, addresses, |nodes, address| tree.address_index(nodes, address), plan)
     }
 

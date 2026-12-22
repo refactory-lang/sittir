@@ -48,6 +48,25 @@ struct Met {
     kids: Option<Kids>,
     /// Whether a record met with no count has children, once a reader asked.
     children: Option<bool>,
+    /// The cell of its holder that names a record, once a listing of the
+    /// holder met the record by it.
+    step: Option<CellSite>,
+    /// A record's entry in the routes of the batch being written
+    /// (`super::batch_routes`), once one passes it.
+    entry: Option<u32>,
+}
+
+/// What a table knows of a node a navigation met, for the route to it
+/// (`super::batch_routes`): where it is kept, its parent where a listing met
+/// it under one, and for a record the cell of its holder that names it
+/// where the listing took it from that cell, and its entry among the routes
+/// written.
+#[derive(Clone, Copy)]
+pub(super) struct MetNode {
+    pub site: NodeSite,
+    pub parent: Option<NodeIndex>,
+    pub step: Option<CellSite>,
+    pub entry: Option<u32>,
 }
 
 #[derive(Default)]
@@ -90,6 +109,31 @@ impl RunTable {
     #[must_use]
     pub fn site(&self, index: NodeIndex) -> Option<NodeSite> {
         self.0.with(|table| table.met.get(index.0 as usize).map(|met| met.site))
+    }
+
+    /// What the table knows of the node `index` names; none for an id no
+    /// navigation gave.
+    pub(super) fn met(&self, index: NodeIndex) -> Option<MetNode> {
+        self.0.with(|table| {
+            table.met.get(index.0 as usize).map(|met| MetNode {
+                site: met.site,
+                parent: match met.parent {
+                    Parent::Node(parent) => Some(parent),
+                    Parent::Root | Parent::Unknown => None,
+                },
+                step: met.step,
+                entry: met.entry,
+            })
+        })
+    }
+
+    /// Keeps `entry` as the route entry of the record's node `index` names.
+    pub(super) fn keep_entry(&self, index: NodeIndex, entry: u32) {
+        self.0.with(|table| {
+            if let Some(met) = table.met.get_mut(index.0 as usize) {
+                met.entry = Some(entry);
+            }
+        });
     }
 
     /// Forgets what the last answer met, so a render's table holds one
@@ -146,15 +190,15 @@ struct Walk<'a> {
 }
 
 /// A child as its holder's body lists it: a record, named by a cell or by
-/// its holder's run, with the slot of the cell that names it where the
-/// listing knows it; a row of a run, with the record whose run holds it and
+/// its holder's run, with the slot of the cell that names it and the item
+/// there where the listing knows them; a row of a run, with the record whose run holds it and
 /// the word it starts at there; a leaf a cell names that no row describes,
 /// by its site, with its `TextRef`'s kind and span, its slot's field and
 /// whether its slot shows it named; or a unit or flag with no row, by its
 /// site and kind.
 #[derive(Clone, Copy)]
 enum Listed {
-    Record { at: Address, cell: Option<CellShape> },
+    Record { at: Address, cell: Option<(CellShape, u32)> },
     Row { holder: Address, word: u32, facts: NodeFacts, span: Span, inner: u32 },
     Leaf { site: crate::trivia_store::Site<Address>, kind: KindId, span: Span, field: Option<FieldId>, named: bool },
     Unit { site: NodeSite, kind: KindId, alias: Option<KindId>, field: Option<FieldId>, listed: bool },
@@ -482,11 +526,28 @@ impl<'t> RunNodes<'t> {
 }
 
 /// The record a node kept at `site` lies in: its own, or its holder.
-fn holder_of(site: NodeSite) -> Address {
+pub(super) fn holder_of(site: NodeSite) -> Address {
     match site {
         NodeSite::Record(at) | NodeSite::Row { holder: at, .. } | NodeSite::Flag { holder: at, .. } | NodeSite::Count { holder: at, .. } => at,
         NodeSite::Leaf(site) | NodeSite::Unit(site) => site.holder,
     }
+}
+
+/// The slot of the cell of the record at `holder` that names the record at
+/// `at`, and its item there; none for a holder of a kind with no shape and
+/// for a record no cell of it names.
+pub(super) fn cell_naming(arena: &dyn ArenaRead, (shape_of, _): super::ReadShape, holder: Address, at: Address) -> Result<Option<(CellShape, u32)>, ArenaError> {
+    let Some(shape) = shape_of(arena.header_kind(holder)?) else { return Ok(None) };
+    let mut found = None;
+    super::cell::parsed_cell_walk(arena, holder, shape, |walked| {
+        if let super::cell::ParsedCell::Cell(cell, item, Cell::Child { at: child, .. }) = walked {
+            if child == at {
+                found = Some((cell, item));
+            }
+        }
+        Ok(())
+    })?;
+    Ok(found)
 }
 
 /// The next of `items` from its edge on `side`: its first left for
@@ -743,7 +804,7 @@ impl<'a> Walk<'a> {
         }
         let index = NodeIndex(crate::types::narrow(table.met.len()));
         let kid = Kid { index, start: span.start, end: span.end, count, grammar: facts.kind, display: facts.stamped_kind(), field: facts.field, named: facts.named, extra: facts.extra };
-        table.met.push(Met { site, kid, facts, parent, kids: None, children: None });
+        table.met.push(Met { site, kid, facts, parent, kids: None, children: None, step: None, entry: None });
         table.ids.insert(site, index);
         index
     }
@@ -751,10 +812,11 @@ impl<'a> Walk<'a> {
     /// The id of the node whose record is at `at`, met under `parent`: its
     /// side record's node facts, or, for a record that keeps none, its
     /// header's kind, named as its kind is, with the field of `cell`, the
-    /// slot naming it, or else of its holder's cell naming it, for a record
-    /// met as a child. A record named on its own has no field until a
-    /// listing of its holder meets it.
-    fn record(&mut self, at: Address, parent: Parent, cell: Option<CellShape>) -> Result<NodeIndex, ArenaError> {
+    /// slot naming it at its item there, or else of its holder's cell naming
+    /// it, for a record met as a child. A record named on its own has no
+    /// field until a listing of its holder meets it. The cell stays its step
+    /// from its holder (`Met::step`).
+    fn record(&mut self, at: Address, parent: Parent, mut cell: Option<(CellShape, u32)>) -> Result<NodeIndex, ArenaError> {
         let side = self.side(at)?;
         let (stored, span) = (side.node, side.at.and_then(super::text_span).ok_or(malformed("parsed record span", at))?);
         let (facts, listed) = if let Some(facts) = stored {
@@ -763,37 +825,30 @@ impl<'a> Walk<'a> {
             let (_, named) = self.shape;
             let kind = self.arena.header_kind(at)?;
             let (field, listed) = match (cell, parent) {
-                (Some(cell), _) => (cell.field, true),
-                (None, Parent::Node(holder)) => (self.naming_cell(holder, at)?.and_then(|cell| cell.field), true),
+                (Some((cell, _)), _) => (cell.field, true),
+                (None, Parent::Node(holder)) => {
+                    cell = self.naming_cell(holder, at)?;
+                    (cell.and_then(|(cell, _)| cell.field), true)
+                }
                 (None, Parent::Root | Parent::Unknown) => (None, false),
             };
             (NodeFacts { kind, field, alias: None, named: named(kind), extra: false, missing: false, holds_error: false, abuts_next: false }, listed)
         };
         let index = self.meet(NodeSite::Record(at), facts, span, UNCOUNTED, parent);
+        let met = &mut self.table.met[index.0 as usize];
         if listed {
-            let met = &mut self.table.met[index.0 as usize];
             (met.facts.field, met.kid.field) = (facts.field, facts.field);
         }
+        met.step = cell.map(|(cell, item)| CellSite { word: cell.word, item }).or(met.step);
         Ok(index)
     }
 
     /// The slot of the cell of the record holding the node at `holder`, its
-    /// own record or its row's holder, that names the record at `at`.
-    fn naming_cell(&self, holder: NodeIndex, at: Address) -> Result<Option<CellShape>, ArenaError> {
+    /// own record or its row's holder, that names the record at `at`, and
+    /// its item there.
+    fn naming_cell(&self, holder: NodeIndex, at: Address) -> Result<Option<(CellShape, u32)>, ArenaError> {
         let Some(site) = self.site(holder) else { return Ok(None) };
-        let record = holder_of(site);
-        let (shape_of, _) = self.shape;
-        let Some(shape) = shape_of(self.arena.header_kind(record)?) else { return Ok(None) };
-        let mut found = None;
-        super::cell::parsed_cell_walk(self.arena, record, shape, |walked| {
-            if let super::cell::ParsedCell::Cell(cell, _, Cell::Child { at: child, .. }) = walked {
-                if child == at {
-                    found = Some(cell);
-                }
-            }
-            Ok(())
-        })?;
-        Ok(found)
+        cell_naming(self.arena, self.shape, holder_of(site), at)
     }
 
     /// The span of the record at `at`, read from its side record alone: the
@@ -880,7 +935,7 @@ impl<'a> Walk<'a> {
             let item = crate::types::narrow(item);
             Ok(match held {
                 Cell::Leaf { kind, text, .. } if own != Some(CellSite { word: cell.word, item }) => Some(Listed::leaf(at, cell, item, kind, Self::leaf_span(arena, text)?, named)),
-                Cell::Child { at: child, .. } => Some(Listed::Record { at: child, cell: Some(cell) }),
+                Cell::Child { at: child, .. } => Some(Listed::Record { at: child, cell: Some((cell, item)) }),
                 _ => None,
             })
         };
@@ -947,7 +1002,7 @@ impl<'a> Walk<'a> {
                     let word = ahead.word();
                     let Some(entry) = ahead.next().transpose()? else { break };
                     if matches!(entry, RunEntry::Record { at: listed } if listed == child) {
-                        return Self::list_through_naming(at, word, rest, seen, Some((child, cell)), visit);
+                        return Self::list_through_naming(at, word, rest, seen, Some((child, cell, item)), visit);
                     }
                     let span = match span {
                         Some(span) => span,
@@ -966,7 +1021,7 @@ impl<'a> Walk<'a> {
                 if seen.records.contains(&child) {
                     return Ok(true);
                 }
-                visit(Listed::Record { at: child, cell: Some(cell) })
+                visit(Listed::Record { at: child, cell: Some((cell, item)) })
             }
             _ => Ok(true),
         }
@@ -1000,8 +1055,8 @@ impl<'a> Walk<'a> {
     }
 
     /// `list_through`, listing the record `named` names with the slot of the
-    /// cell that names it.
-    fn list_through_naming(at: Address, last: u32, rest: &mut RunEntries<'a>, seen: &mut Seen, named: Option<(Address, CellShape)>, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
+    /// cell that names it and its item there.
+    fn list_through_naming(at: Address, last: u32, rest: &mut RunEntries<'a>, seen: &mut Seen, named: Option<(Address, CellShape, u32)>, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
         while rest.word() <= last {
             let word = rest.word();
             let Some(found) = rest.next().transpose()? else { break };
@@ -1015,7 +1070,7 @@ impl<'a> Walk<'a> {
                 RunEntry::Record { at: record } => seen.records.push(record),
             }
             let listed = match (Listed::of_entry(at, word, found), named) {
-                (Listed::Record { at: record, .. }, Some((child, cell))) if record == child => Listed::Record { at: record, cell: Some(cell) },
+                (Listed::Record { at: record, .. }, Some((child, cell, item))) if record == child => Listed::Record { at: record, cell: Some((cell, item)) },
                 (listed, _) => listed,
             };
             if !visit(listed)? {
