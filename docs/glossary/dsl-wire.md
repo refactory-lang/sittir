@@ -2473,15 +2473,23 @@ A patch value that puts its map in path mode: a function, or a placeholder whose
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRegisterMintedRule`
 
-Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It first checks the name against the rules this context has already minted (`WireContext::mintedRules`):
+Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It is the one place that decides whether a minted name may be registered. A mint is an alias's when its `shown` name differs from the rule's name.
 
-- **A name not yet minted in this layer** is stamped with the site minting it (the rule being evaluated and the active entry path) and its body. When the mint is an alias's (its `shown` name differs from the rule's name), `wireAliasTargetIssue` is asked about the rule's name first. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body, so a layer never replaces an inherited rule through an alias.
-- **A name minted again with an equal body** is shared: one name over one body is one kind, which is what an alias means. Bodies are compared with `rulesEqual` after `dsl/rule-patterns.ts::withBareSequencesSpliced`, so a bare nested sequence matches its spliced form. The shared rule keeps the deposit it already has, which may have been edited since the first mint, and gains only the second mint's empty-choice records it lacks (`emptyChoicesAt`, `withEmptyChoices`). Each site's erased empty choices are still reported under the rule.
-- **A name minted again with a different body** throws `edit-site-conflict` (`VerbRefusal`), naming both sites in its message and in `details.sites`. The entry machinery records that as a diagnostic and drops the second entry, so the first rule keeps its body.
+**A name not yet minted in this layer** goes through these steps in order:
 
-Without the check, a second `alias()` of one name would silently replace the first rule's body, so the first site would parse the second site's text.
+1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs before the next step, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
+2. **An authored rule wins.** A name this layer's `rules:` authors (`WireContext::authoredRuleNames`) keeps its authored body, and nothing is deposited. That is how a shared arm gets a parent-neutral kind.
+3. **An alias over a rule it did not mint.** A name the layer already holds as a deposit, such as a named copy, is refused as `rule-name-taken`, as a copy over a minted name already is.
+4. **The mint.** The name is stamped with the site minting it (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and the body is deposited.
 
-It is reached from `renameEnrichLift` (an arm enrich lifted) and `registerAliasedVariant` (any other arm). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for variants the check never fires.
+**A name minted again in the layer** compares bodies with `rulesEqual` after `dsl/rule-patterns.ts::withBareSequencesSpliced`:
+
+- **An equal body is shared:** one name over one body is one kind, which is what an alias means. The rule keeps the deposit it already has, which may have been edited since the first mint. It gains every empty-choice record of the second body (`emptyChoicesWithin`, at any depth) that it lacks, so each site's empty choices are still reported.
+- **A different body throws `edit-site-conflict`** (`VerbRefusal`), naming both sites in the message and in `details.sites`.
+
+Each refusal is recorded by the entry machinery as a diagnostic, and the refused entry is dropped, so the rule already there keeps its body and its references. Without these checks, a second `alias()` of one name replaced the first rule's body without any diagnostic, and the first site parsed the second site's text.
+
+Every rule an edit entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so for variants only the authored step can apply.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::MintedRule`
 

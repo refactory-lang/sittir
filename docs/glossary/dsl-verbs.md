@@ -225,7 +225,7 @@ A layer's renames as one map, each source to the name it ends as. A rename of a 
 
 ### `packages/codegen/src/dsl/verbs/copy.ts::VerbRefusalCode`
 
-The blocking codes a verb refuses with: `edit-site-missing` (an entry names no rule), `edit-entry-invalid` (the entry cannot apply to what it names), `narrow-invalid` (a narrowing cannot divide its site as asked), `rename-invalid` (a rename cannot apply, `rename.ts::applyRename`), `edit-site-conflict` (two edits disagree about one rule), `rule-name-taken` (a copy's name is already another rule's), and `alias-target-invalid` (in a layer above the first, an alias would mint a rule the base already has, `wire/wire.ts::wireRegisterMintedRule`).
+The blocking codes a verb refuses with: `edit-site-missing` (an entry names no rule), `edit-entry-invalid` (the entry cannot apply to what it names), `narrow-invalid` (a narrowing cannot divide its site as asked), `rename-invalid` (a rename cannot apply, `rename.ts::applyRename`), `edit-site-conflict` (two edits disagree about one rule), `rule-name-taken` (a copy's name is already another rule's, or an alias would mint a rule the layer already holds as a deposit), and `alias-target-invalid` (in a layer above the first, an alias would mint a rule the base already has, `wire/wire.ts::wireRegisterMintedRule`).
 
 ### `packages/codegen/src/dsl/verbs/copy.ts::VerbRefusal`
 

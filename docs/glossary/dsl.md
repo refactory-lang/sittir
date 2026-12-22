@@ -9215,7 +9215,7 @@ The wrappers a minted body needs so that tree-sitter gives it the precedence its
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::withBareSequencesSpliced`
 
-A runtime rule with every bare nested sequence spliced into its parent sequence and every blank member dropped (`withoutBlankMembers`); a sequence left with one member becomes that member. It applies at wire time the equivalence that `isSpliceableBareMember` applies in the IR, where a runtime `SEQ` inside a `SEQ` carries no field, separator or multiplicity of its own (those are `FIELD` and `REPEAT` wrappers). So `seq(seq('(', ':'), $.a)` and `seq('(', ':', $.a)` come out alike.
+A runtime rule with every bare nested sequence spliced into its parent sequence and every blank member dropped (`withoutBlankMembers` with `isBlankArm`); a sequence left with one member becomes that member. An empty `choice()` is not blank here and stays, because tree-sitter reads it as matching nothing. It applies at wire time the equivalence that `isSpliceableBareMember` applies in the IR, where a runtime `SEQ` inside a `SEQ` carries no field, separator or multiplicity of its own (those are `FIELD` and `REPEAT` wrappers). So `seq(seq('(', ':'), $.a)` and `seq('(', ':', $.a)` come out alike.
 
 It is a comparison form, not a rewrite: `wire/wire.ts::wireRegisterMintedRule` compares two mints of one name in this form and deposits the bodies as written.
 

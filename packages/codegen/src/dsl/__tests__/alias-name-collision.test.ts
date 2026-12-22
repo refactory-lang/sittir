@@ -3,6 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { withWireContext, wireRegisterMintedRule } from '../wire/wire.ts';
 import { emptyChoicesAt } from '../annotations.ts';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
 
 type Rule = { readonly type?: string; readonly name?: string; readonly value?: string; readonly content?: Rule; readonly members?: readonly Rule[] };
 
@@ -71,6 +72,49 @@ describe("an alias() in a layer above the first whose rule '_<name>' the base al
 		expect(leavesOf(rules._shared)).toEqual(kept);
 		expect(JSON.stringify(rules.src)).toContain('"_shared"');
 		expect(JSON.stringify(rules.src2).includes('"_shared"')).toBe(liftShared);
+	});
+});
+
+async function evaluatedWith(rules: string, config: string, bindings?: string) {
+	const raw = await evaluateTempGrammar({ extras: '', rules: `${rules}, ${LEAVES}` }, config, bindings === undefined ? {} : { bindings });
+	const codes = (code: string) => (raw.layerDiagnostics ?? []).filter((diagnostic) => diagnostic.code === code);
+	return { raw, rules: raw.rules as Readonly<Record<string, Rule>>, codes };
+}
+
+describe('an alias() mint that meets a rule it did not mint', () => {
+	const TWO = "src: ($) => choice(seq($.a, ',', $.b), $.b), src2: ($) => choice(seq($.a, ',', $.c), $.c)";
+
+	it('is alias-target-invalid above the first layer even where the layer authors the inherited rule', async () => {
+		const { rules, codes } = await evaluatedWith(TWO, "edits: { src: { 0: alias('shared') } }", "rules: { _shared: ($, previous) => previous }, edits: { src2: { 0: alias('shared') } }");
+		expect(codes('alias-target-invalid')).toEqual([expect.objectContaining({ ownerKind: 'src2', details: expect.objectContaining({ rule: '_shared', to: 'shared' }) })]);
+		expect(leavesOf(rules._shared)).toEqual(['a', ',', 'b']);
+		expect(JSON.stringify(rules.src2)).not.toContain('"_shared"');
+	});
+
+	const SEEDED = "src: ($) => seq('[', choice(seq(';', $.a), $.b), ']'), _seed: ($) => seq($.a, '+', $.b), host: ($) => seq('[', $.a, ']')";
+	const COPY = "host: ($) => seq('[', copy('_seed', { name: '_shared' }), ']')";
+	const ALIAS = "src: ($, previous) => edit(previous, { '1/0': alias('shared') })";
+
+	it.each([
+		['the copy first', `rules: { ${COPY}, ${ALIAS} }`, 'src', ['a', '+', 'b']],
+		['the alias first', `rules: { ${ALIAS}, ${COPY} }`, 'host', [';', 'a']]
+	])('is rule-name-taken against a copy of that name, whichever comes second, with %s', async (_order, config, refusedOwner, kept) => {
+		const { rules, codes } = await evaluatedWith(SEEDED, config);
+		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: refusedOwner })]);
+		expect(leavesOf(rules._shared)).toEqual(kept);
+	});
+});
+
+describe('two alias() mints whose bodies differ only by an empty choice', () => {
+	const EMPTY = "src: ($) => seq('[', choice(seq('(', $.a), $.b), ']'), src2: ($) => seq('[', choice(seq('(', choice(), $.a), $.c), ']')";
+
+	it.each([
+		['the plain body first', "edits: { src: { '1/0': alias('shared') }, src2: { '1/0': alias('shared') } }", 'src2', 0],
+		['the empty choice first', "edits: { src2: { '1/0': alias('shared') }, src: { '1/0': alias('shared') } }", 'src', 1]
+	])('refuse the second, since tree-sitter reads choice() as matching nothing, with %s', async (_order, config, refusedOwner, emptyChoicesUnderShared) => {
+		const { raw, codes } = await evaluatedWith(EMPTY, config);
+		expect(codes('edit-site-conflict')).toEqual([expect.objectContaining({ ownerKind: refusedOwner })]);
+		expect(emptyChoiceRecords(raw).filter((record) => record.ownerKind === '_shared')).toHaveLength(emptyChoicesUnderShared);
 	});
 });
 

@@ -190,7 +190,7 @@ export function withBareSequencesSpliced(rule: RuntimeNode): RuntimeNode {
 	if (rule.members === undefined) return { ...rule, ...content };
 	const members = rule.members.map(withBareSequencesSpliced);
 	if (!isSeqType(rule.type)) return { ...rule, members };
-	const spliced = withoutBlankMembers({ ...rule, members: members.flatMap((member) => (isSeqType(member.type) ? (member.members ?? []) : [member])) });
+	const spliced = withoutBlankMembers({ ...rule, members: members.flatMap((member) => (isSeqType(member.type) ? (member.members ?? []) : [member])) }, isBlankArm);
 	return spliced.members.length === 1 ? spliced.members[0]! : spliced;
 }
 

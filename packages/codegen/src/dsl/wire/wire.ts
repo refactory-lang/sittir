@@ -1,7 +1,7 @@
 import type { SittirRuleFn } from '@sittir/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
-import { emptyChoicesAt, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
+import { emptyChoicesWithin, withEmptyChoices, withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AnyRule } from '@sittir/model/rule';
@@ -320,8 +320,11 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 	const site = { kind: context.currentRuleKind ?? '', path: context.activeEntryPath ?? '' };
 	const earlier = context.mintedRules.get(name);
 	if (earlier === undefined) {
-		const issue = shown === name ? undefined : wireAliasTargetIssue(name);
+		const alias = shown !== name;
+		const issue = alias ? wireAliasTargetIssue(name) : undefined;
 		if (issue !== undefined) throw new VerbRefusal('alias-target-invalid', `alias '${shown}' mints '${name}': ${issue}`, { rule: name, to: shown });
+		if (context.authoredRuleNames.has(name)) return;
+		if (alias && context.deposits.has(name)) throw new VerbRefusal('rule-name-taken', `alias '${shown}' mints '${name}', which the grammar already names`, { rule: name, to: shown });
 		context.mintedRules.set(name, { ...site, body });
 		wireRegisterSyntheticRule(name, body);
 		return;
@@ -333,8 +336,8 @@ export function wireRegisterMintedRule(name: string, shown: string, body: Runtim
 		});
 	}
 	const kept = context.deposits.get(name) ?? earlier.body;
-	const held = emptyChoicesAt(kept);
-	wireRegisterSyntheticRule(name, withEmptyChoices(kept, emptyChoicesAt(body).filter((record) => !held.includes(record))));
+	const held = emptyChoicesWithin(kept);
+	wireRegisterSyntheticRule(name, withEmptyChoices(kept, emptyChoicesWithin(body).filter((record) => !held.includes(record))));
 }
 
 export function wireRegisterSyntheticRule(name: string, content: RuntimeRule): boolean {

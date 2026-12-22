@@ -759,7 +759,7 @@ A lift deposited under the patch-chosen name is stamped `annotations.hoisted`
 on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertype`):
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
-the lift once the lift is pruned. An authored body of that name is left as authored. The deposit goes through `wireRegisterMintedRule`, so a second `alias()` that mints the same `ruleName` from a different body is refused as `edit-site-conflict`.
+the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; otherwise an authored body of that name is left as authored; an alias onto a rule the layer already holds as a deposit is refused (`rule-name-taken`); and a second `alias()` that mints the same `ruleName` from a different body is refused (`edit-site-conflict`).
 
 
 ### `packages/codegen/src/dsl/transform/transform.ts::variantBranchIsUnmaterializable`
@@ -987,7 +987,7 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  */
 ```
 
-A body it mints is registered through `wireRegisterMintedRule`, so a second `alias()` that mints the same `ruleName` from a different body is refused as `edit-site-conflict`.
+Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses an alias that collides with a rule already there (`edit-site-conflict`, `rule-name-taken`, `alias-target-invalid`) and leaves a body `rules:` authors as authored.
 
 The carved core carries the empty choices the carve erases (`factorOutEmptiness`) as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), relative to the member it was carved from, so the empty-choice diagnostic names them under the minted rule though the final rules no longer hold them.
 
