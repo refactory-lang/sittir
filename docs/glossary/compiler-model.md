@@ -5486,7 +5486,7 @@ Whether a node is the display of a `merge`: it stands for its folded kinds and i
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
-The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId` (`storedFoldKindOf`), or that kind's source when it is a copy that folds whole (`AssembledNodeBase::foldsWhole`). A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to; a copy that admits just what its source does narrows nothing, so its place holds the source. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
 
@@ -6362,7 +6362,7 @@ Whether a node is a copy folded into its own source: split from a kind (`splitFr
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storageKindOfValue`
 
-The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
+The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`storedFoldKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet), a copy that folds whole included, since its own rule is what the parser runs there; any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 
 
 ### `packages/codegen/src/compiler/model/delimited.ts::RenderTable`
@@ -8395,4 +8395,12 @@ Stamps how a slot derives its bare routes, once. A second stamp throws.
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
 
 The member texts a bare string at this slot reaches a wrapper kind with, each mapped to that kind. Throws before the surface pass.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldsWhole`
+
+Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::storedFoldKindOf`
+
+The kind under a fold whose rule the parser runs at a place: the fold's kind whose kind id is the reference's `storageKindId`. `foldedKindOf` reads what the place is narrowed to from it, and `storageKindOfValue` what the place is stored as.
 

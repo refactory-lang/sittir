@@ -272,6 +272,69 @@ describe('a copy shown as its source', () => {
 		expect(compoundStructureRow(nodeMap.nodes.get('holder') as never, nodeMap, kindEntries)?.folds).toEqual([[expect.any(String), 'holder.pair', pairId, [holder]]]);
 	});
 
+	const DOTTED = "seq(field('object', choice($.word, $.dotted)), '.', field('property', choice($.word, alias('default', $.word))))";
+	const plainWords = (copy: string) => `replace(replace(copy($.dotted), 'object:', choice($.word, ${copy})), 'property:', $.word)`;
+	const dottedRowsWith = async (rules: string, dotted = DOTTED) => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: `source: ($) => repeat(choice($.holder, $.other)), holder: ($) => seq('h', field('name', $.dotted)), dotted: ($) => ${dotted}, num: () => /[0-9]+/, other: ($) => seq('o', field('name', $.dotted), $.num)`
+		};
+		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { ${rules} }`));
+		hydrateSlotRefs(nodeMap);
+		return { nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
+	};
+	const expectWhole = ({ nodeMap, kindEntries }: Awaited<ReturnType<typeof dottedRowsWith>>, copies: readonly string[]): void => {
+		const dotted = nodeMap.nodes.get('dotted')!;
+		expect(dotted.foldedKinds?.map((kind) => kind.kind).sort()).toEqual([...copies, 'dotted'].sort());
+		for (const kind of copies) {
+			const copy = nodeMap.nodes.get(kind)!;
+			expect([copy.foldedInto, copy.userFacing, copy.irKey]).toEqual([dotted, false, undefined]);
+		}
+		expect(heldBy(nodeMap, 'holder', 'name')).toEqual([['dotted', 'dotted']]);
+		expect([...foldNarrowingsOf(nodeMap, kindEntries).keys()].map((kind) => kind.kind)).toEqual([]);
+		expect(compoundStructureRow(dotted as never, nodeMap, kindEntries)?.narrowings ?? []).toEqual([]);
+		expect(compoundStructureRow(nodeMap.nodes.get('holder') as never, nodeMap, kindEntries)?.folds ?? []).toEqual([]);
+	};
+
+	it('folds when it holds itself and only its words are fewer: no kind differs, so it has no narrowing and its holder holds the whole source', async () => {
+		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', ${plainWords('copy($.dotted)')}))`);
+		expectWhole(rows, ['_dotted_holder']);
+		expect(heldBy(rows.nodeMap, '_dotted_holder', 'object')).toContainEqual(['dotted', 'dotted']);
+	});
+
+	it('folds when one slot holds both itself and its source, which are one kind there', async () => {
+		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', ${plainWords('copy($.dotted), $.dotted')}))`);
+		expectWhole(rows, ['_dotted_holder']);
+	});
+
+	it('folds when it narrows one slot, and in another holds the whole of a kind its source holds a copy of that admits as much', async () => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: `source: ($) => repeat(choice($.outer, $.user)), user: ($) => seq('u', $.outer), outer: ($) => seq('o', $.dotted, field('tail', choice($.word, $.num))), dotted: ($) => ${DOTTED}, num: () => /[0-9]+/`
+		};
+		const tail = "field('tail', choice($.word, $.num))";
+		const rules = `outer: ($) => seq('o', field('inner', ${plainWords('copy($.dotted)')}), ${tail}), user: ($) => seq('u', field('outer', replace(replace(copy($.outer), 'inner:', $.dotted), 'tail:', $.word)))`;
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { ${rules} }`));
+		const [outer, copy] = ['outer', '_outer_user'].map((kind) => nodeMap.nodes.get(kind)!);
+		expect([copy!.foldedInto, copy!.foldsWhole]).toEqual([outer, false]);
+	});
+
+	it('folds when it holds itself through another copy, where neither admits fewer kinds', async () => {
+		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', ${plainWords('$._inner')})), _inner: ($) => ${plainWords('$._outer')}, _outer: ($) => ${plainWords('$._inner')}`);
+		expect(rows.nodeMap.nodes.get('dotted')!.foldedKinds!.length).toBeGreaterThan(2);
+		expect([...foldNarrowingsOf(rows.nodeMap, rows.kindEntries).keys()].map((kind) => kind.kind)).toEqual([]);
+	});
+
+	it.each([
+		['admits fewer kinds', "choice($.word, $.dotted, $.num)", 'choice($.word, copy($.dotted))'],
+		['requires a slot its source does not', 'optional(choice($.word, $.dotted))', 'choice($.word, copy($.dotted))']
+	])('is refused when it holds itself and %s, since its narrowing would name itself', async (_label, object, own) => {
+		const dotted = DOTTED.replace('choice($.word, $.dotted)', object);
+		await expect(dottedRowsWith(`holder: ($) => seq('h', field('name', replace(copy($.dotted), 'object:', ${own})))`, dotted)).rejects.toThrow(
+			/shown-copy-not-narrowing: _dotted_holder is shown as dotted but does not narrow it: object admits _dotted_holder, which the source slot does not/
+		);
+	});
+
 	it('is refused when it holds another kind of a fold than its source slot holds', async () => {
 		const upstream = {
 			extras: '/\\s/',

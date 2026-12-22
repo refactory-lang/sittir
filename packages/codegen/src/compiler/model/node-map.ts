@@ -703,8 +703,13 @@ export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { r
 	return node.foldedKinds !== undefined && !node.foldedKinds.includes(node);
 }
 
-export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+function storedFoldKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
 	return nodeOfRef(ref, ctx)?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+}
+
+export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	const stored = storedFoldKindOf(ref, ctx);
+	return stored?.foldsWhole === true ? stored.foldedInto : stored;
 }
 
 export function sourceKindOfRef(ref: NodeBackedRef): string {
@@ -724,7 +729,7 @@ export function storageKindOfValue(value: NodeBackedRef, ctx?: NodesCtx): string
 export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined;
 export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined {
 	if (isNodeRef(value)) {
-		return foldedKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
+		return storedFoldKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
 	}
 	return value.resolvedKind ?? value.value;
 }
@@ -1449,6 +1454,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 	userFacing: boolean = true;
 
 	foldedInto?: AssembledNode;
+
+	foldsWhole?: boolean;
 
 	foldedKinds?: readonly AssembledNode[];
 
@@ -3289,6 +3296,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	externalRole: ExternalRole['role'] | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];
 	readonly foldedInto: undefined = undefined;
+	readonly foldsWhole: undefined = undefined;
 	readonly foldedKinds: undefined = undefined;
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;
