@@ -49,6 +49,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentLine,

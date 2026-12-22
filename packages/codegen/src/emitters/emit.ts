@@ -63,6 +63,7 @@ export interface EmitAllResult {
 	factories: string;
 	factoriesRecords: string;
 	factoriesData: string;
+	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	from: string;
@@ -195,6 +196,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factories = collector.guard(() => factoryEmitter.finalize());
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
+	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
 	const wrap = collector.guard(() => wrapEmitter.finalize());
@@ -230,6 +232,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factories === undefined ||
 		factoriesRecords === undefined ||
 		factoriesData === undefined ||
+		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
 		wrap === undefined ||
@@ -250,6 +253,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factories,
 		factoriesRecords,
 		factoriesData,
+		factoriesDrafts,
 		factoriesDispatch,
 		builderNamespaceFiles: namespaceFiles.files,
 		from,

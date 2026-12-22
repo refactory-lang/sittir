@@ -777,6 +777,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string): EmitBuil
 			)
 		),
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
+		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
 		pair('trivia', trivia),
 		pair('rootKinds', freeze(t.array(...input.rootKinds.map(num)))),
 		'querySlots',

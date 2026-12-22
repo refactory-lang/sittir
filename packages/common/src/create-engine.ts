@@ -27,6 +27,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { bindTree, engineOf, foreignEngine, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { DraftSession } from './draft.ts';
 import { keepLayout } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
@@ -90,13 +91,15 @@ async function loadNamespace<API extends LanguageAPI, M extends BuilderMode>(
 	}
 }
 
-async function loadRecords<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>): Promise<object> {
+async function loadBuilders<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, module: keyof typeof BUILDER_MODULES): Promise<object> {
 	try {
-		return await hooks.records();
+		return await hooks[module]();
 	} catch (cause) {
-		throw new Error(`failed to load the record builders of language "${language.name}"`, { cause });
+		throw new Error(`failed to load the ${BUILDER_MODULES[module]} builders of language "${language.name}"`, { cause });
 	}
 }
+
+const BUILDER_MODULES = { records: 'record', draftBuilders: 'draft' } as const;
 
 function nativeEngineOptions<API extends LanguageAPI>(
 	options: EngineOptions<API, BuilderMode> | undefined,
@@ -117,7 +120,19 @@ function attempting<T>(handle: EngineHandle, run: () => T): T {
 	return handle.arena === undefined ? run() : handle.arena.attempt(run);
 }
 
-function scopedBuild<B>(build: B, handle: EngineHandle): B {
+type Builder = (...args: never[]) => unknown;
+
+type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[]) => unknown;
+
+function engineCall(handle: EngineHandle): BuilderCall {
+	return (builder, self, args) =>
+		inEngine(handle, () => {
+			const built = (): unknown => handle.settle(Reflect.apply(builder, self, args));
+			return handle.arena === undefined ? built() : handle.arena.scope(built);
+		});
+}
+
+function scopedBuild<B>(build: B, call: BuilderCall): B {
 	const proxies = new WeakMap<object, unknown>();
 	const scope = (value: unknown): unknown => {
 		if (value === null || (typeof value !== 'function' && typeof value !== 'object')) return value;
@@ -137,12 +152,10 @@ function scopedBuild<B>(build: B, handle: EngineHandle): B {
 				return 'value' in descriptor ? { ...descriptor, value: scope(descriptor.value), configurable: true } : { ...descriptor, configurable: true };
 			},
 			getPrototypeOf: () => Reflect.getPrototypeOf(value),
-			apply: (_, self, args) =>
-				inEngine(handle, () => {
-					if (typeof value !== 'function') throw new TypeError('builder is not callable');
-					const built = (): unknown => handle.settle(Reflect.apply(value, self, args));
-					return handle.arena === undefined ? built() : handle.arena.scope(built);
-				}),
+			apply: (_, self, args: unknown[]) => {
+				if (typeof value !== 'function') throw new TypeError('builder is not callable');
+				return call(value as Builder, self, args);
+			},
 			set: refuseWrite,
 			defineProperty: refuseWrite,
 			deleteProperty: refuseWrite,
@@ -184,6 +197,19 @@ export function scopeBuilders<T extends object>(engine: object, table: T): T {
 	const scope = builderScopes.get(engine);
 	if (scope === undefined) throw new Error('scopeBuilders: the engine was not made by createEngine');
 	return scope(table);
+}
+
+export interface OpenDraft {
+	readonly build: object;
+	readonly session: DraftSession;
+}
+
+const draftOpeners = new WeakMap<object, () => OpenDraft>();
+
+export function openDraft(engine: object): OpenDraft {
+	const open = draftOpeners.get(engine);
+	if (open === undefined) throw new Error('openDraft: the engine was not made by createEngine');
+	return open();
 }
 
 function storedVerifierOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['verifyStored'] {
@@ -240,7 +266,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	table: API['build'][M],
 	options: EngineOptions<API, M> | undefined,
 	storage: NodeStorage,
-	records: object | undefined
+	records: object | undefined,
+	draftBuilders: object
 ): Engine<API, M> {
 	const native = hooks.createNative(nativeEngineOptions(options, storage));
 	let open = true;
@@ -269,7 +296,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const parseChain = interceptorChain(interceptors.map((hook) => hook.parse?.bind(hook)));
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
-	const build = scopedBuild(table, handle) as BuildSurface<API, M>;
+	const call = engineCall(handle);
+	const build = scopedBuild(table, call) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -438,7 +466,11 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedBuild(table, handle));
+	builderScopes.set(frozen, (table) => scopedBuild(table, call));
+	draftOpeners.set(frozen, () => {
+		const session = new DraftSession(handle, draftBuilders);
+		return { session, build: scopedBuild(table, (builder, self, args) => session.build(builder, self, args)) };
+	});
 	if (records !== undefined) {
 		const built = nativeArenaRecords(native);
 		if (built === undefined) throw new Error(ARENA_FEATURE_REFUSED);
@@ -501,9 +533,10 @@ export async function createEngine<API extends LanguageAPI>(
 	const hooks = await loadLanguage(language);
 	const mode = options?.api ?? 'default';
 	const storage = nodeStorageOf(options);
-	const [table, records] = await Promise.all([
+	const [table, records, draftBuilders] = await Promise.all([
 		loadNamespace(language, hooks, mode),
-		storage === 'arena' ? loadRecords(language, hooks) : undefined
+		storage === 'arena' ? loadBuilders(language, hooks, 'records') : undefined,
+		loadBuilders(language, hooks, 'draftBuilders')
 	]);
-	return assembleEngine(language, hooks, table, options, storage, records);
+	return assembleEngine(language, hooks, table, options, storage, records, draftBuilders);
 }

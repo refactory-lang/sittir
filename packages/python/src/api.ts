@@ -48,6 +48,7 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([133]),
 	querySlots,

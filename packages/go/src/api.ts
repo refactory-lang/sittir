@@ -49,6 +49,7 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentArm1,

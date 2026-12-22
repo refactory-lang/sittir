@@ -43,6 +43,7 @@ function fakeLanguage(name: string) {
 			}),
 			strict: async () => ({})
 		},
+		draftBuilders: async () => ({}),
 		trivia,
 		createNative: (opts?: { options?: Options }) => {
 			const label = String.fromCharCode(65 + engines++);

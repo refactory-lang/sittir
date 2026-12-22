@@ -1,10 +1,11 @@
 //! Navigation over parsed records alone (`Nodes`): a node's facts from its
 //! record's side record or its row in its holder's run, its children from
-//! that run, in document order, and its parent from its record's parent
-//! word. No table of the tree's nodes is kept: a node is known to one
-//! navigation by the id the navigation gives it when it first meets it, and
-//! the ids go with the navigation. The source's root is id 0; an id says
-//! nothing of where its node lies among the others.
+//! that run, in document order, and its parent from the listing that met it.
+//! A record's parent word only says whether the record is its source's root:
+//! the address in it is not followed. No table of the tree's nodes is kept: a
+//! node is known to one navigation by the id the navigation gives it when it
+//! first meets it, and the ids go with the navigation. The source's root is
+//! id 0; an id says nothing of where its node lies among the others.
 
 use std::collections::HashMap;
 

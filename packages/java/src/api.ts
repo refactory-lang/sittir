@@ -47,6 +47,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([159]),
 	querySlots,

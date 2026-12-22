@@ -289,6 +289,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly namespaces: { readonly [M in BuilderMode]: () => Promise<API['build'][M]> };
 	/** Loads the record builders, which an engine with record construction builds through. */
 	readonly records: () => Promise<object>;
+	/** Loads the draft builders, which a callback's `build` builds through. */
+	readonly draftBuilders: () => Promise<object>;
 	readonly trivia: TriviaFacts<API['kindId']>;
 	/** The kinds of the grammar's root, stamped at generation. */
 	readonly rootKinds: readonly number[];
@@ -496,7 +498,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * scope's close releases the records it did not keep. What a build callback throws, and, in arena storage, a
 	 * build callback called while a build is running.
 	 */
-	readonly render: RenderCall<API, Draft<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
+	readonly render: RenderCall<API, NodeInput<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
 	/**
 	 * Builds a root with `fn`, a node of the grammar's root kind, built, parsed or edited, and returns the pending
 	 * creation of `path` holding its render. `fn` runs now, so a builder that throws throws from `create`. Nothing is
@@ -583,7 +585,7 @@ export type RenderCall<API extends LanguageAPI, Input> = <const R extends API['o
  */
 export type Renderable<Kind extends number> = Admit<{ readonly $type: Kind }>;
 
-type Draft<API extends LanguageAPI> = Renderable<Extract<API['node']['$type'], number>>;
+type NodeInput<API extends LanguageAPI> = Renderable<Extract<API['node']['$type'], number>>;
 
 type StoredInput<API extends LanguageAPI> = API['node'] | API['fixedTextKindId'];
 
@@ -593,7 +595,7 @@ type RenderBuilder<API extends LanguageAPI, M extends ApiSurface = 'default'> = 
 
 type SnapshotInput<API extends LanguageAPI> = Snapshot<Extract<API['node']['$type'], number>>;
 
-type RenderInput<API extends LanguageAPI> = StoredInput<API> | Draft<API> | SnapshotInput<API>;
+type RenderInput<API extends LanguageAPI> = StoredInput<API> | NodeInput<API> | SnapshotInput<API>;
 
 export type RenderArgument<API extends LanguageAPI, M extends ApiSurface = 'default'> = RenderInput<API> | RenderBuilder<API, M>;
 

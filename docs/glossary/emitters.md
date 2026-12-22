@@ -1223,7 +1223,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
-The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) whose name has no `\b` use in the body is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior` / `TokenInterior` / `TOKEN_INTERIORS`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
+The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) that the body does not use as a whole identifier, `$` counting as part of one, is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior` / `TokenInterior` / `TOKEN_INTERIORS`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
@@ -13186,7 +13186,23 @@ The store a slot's place takes: a count writes its word, a presence bit sets its
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 
-Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), or `records`, the record stores (`factories/records.ts`). Both modules come from one pass over the node map, and both backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to.
+Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`factories/draft.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to.
+
+### `packages/codegen/src/emitters/factories.ts::DraftOptions`
+
+The function a draft builder stages beside its slots to build the kind again with an option replaced: its name and its lines.
+
+### `packages/codegen/src/emitters/factories.ts::draftOptionsLines`
+
+The `<builder>$withOptions` function of a draft builder whose kind takes options beside its one value or its elements: it calls the builder with the stored value and the stored options, the given ones over them. `undefined` for a kind with no option.
+
+### `packages/codegen/src/emitters/factories.ts::stageLine`
+
+The return of a compound's or list's draft builder: its kind and the slots its data constructor filled, staged and typed as the object builder's result.
+
+### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
+
+Fails generation when a kind's builder sets an option on the child it is given (a string its quote on its start) and that child's draft builder would stage no `withOptions` to do it with.
 
 ### `packages/codegen/src/emitters/factories.ts::BuilderModule`
 
@@ -13251,6 +13267,10 @@ The functions declared so far, in the order the builders were emitted: the body 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeRecords`
 
 The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Only an engine that builds records loads it (`useRecordConstruction`).
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDrafts`
+
+The text of `factories/draft.ts`: each builder with the object builder's parameters and data constructor, ending in `stageNode` or `stageLeaf`. It has no overloads and no factory map, since nothing names it but the dispatch of `factories/raw.ts`, which types it by the object module, and a callback's `build` is typed from the engine's own namespace.
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeData`
 

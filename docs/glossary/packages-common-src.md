@@ -4,6 +4,10 @@
 
 Loads a language's hooks once per descriptor object: later engines for the same descriptor reuse the same promise. A failed load is not cached, so a later call retries; it rejects with `failed to load language "<name>"`, carrying the original error as its `cause`. When the hooks carry portable rows, it records them against the descriptor's `load` (`registerPortableRows`) before resolving, so the language's portable guards read bare kind ids from then on.
 
+### `packages/common/src/create-engine.ts::loadBuilders`
+
+Loads one of a language's builder modules an engine needs beside its namespace: the record builders for an engine storing records, and the draft builders for every engine, since a callback's `build` cannot wait for a load. A failure names the module and the language and carries the original error as its `cause`.
+
 ### `packages/common/src/create-engine.ts::nativeEngineOptions`
 
 The one mapping from an engine's options to its native engine's: `format` passes through, and `render` becomes the native `options`. Absent keys stay absent.
@@ -26,6 +30,14 @@ The engine object and its `EngineIdentity` are frozen, so no member can be reass
 
 A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
 
+### `packages/common/src/create-engine.ts::OpenDraft`
+
+A callback's builders while it runs: the namespace bound to its session, and the session itself.
+
+### `packages/common/src/create-engine.ts::openDraft`
+
+Opens the builders of one callback on an engine: a new `DraftSession` and the engine's own builder namespace, with every call made in that session. The namespace is the engine's selected one, strict or loose, so the callback's builders have its paths and take its arguments. The caller ends the session. It throws for an object `createEngine` did not make.
+
 ### `packages/common/src/create-engine.ts::settlerOf`
 
 The handle's `settle`, chosen once when the engine is assembled: the identity in the default `'compileTimeOnly'` mode, or, in `'runtime'` mode, `verifyStructure` over the language's structure table with one `seen` set for the engine. So no build or rebuild tests the mode; two engines in one process keep their own. A refusal is raised when the outermost call returns, and its message names the kind and the slot.
@@ -36,11 +48,23 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder namespace with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
 When build middleware is active, the wrapper caches by object and access path, so aliases of one callable report the path actually used. Repeated accesses through the same path retain their identity; with no build hooks, aliases keep their original shared wrapper identity. The hook receives the path and arguments and can observe, replace the result or throw. Raw generated builders invoked internally remain under the scope without generating duplicate public-call events.
 
 The builders are read-only: the namespaces they wrap are frozen where they are built, and a write, definition or deletion through the scoped namespace throws `the build table of an engine is read-only`. The wrapper's target is an empty stand-in that forwards every trap to the real table, because a proxy may not return a different value for a non-writable, non-configurable property of its own target, and the scoped value is different from the frozen one.
+
+### `packages/common/src/create-engine.ts::Builder`
+
+Any builder of a namespace, as a scoped call reaches it: its arguments are the caller's, checked by the builder.
+
+### `packages/common/src/create-engine.ts::BuilderCall`
+
+How a scoped builder namespace makes one call: the builder it reached, the `this` it was called on and its arguments. `scopedBuild` walks a namespace the same way for the engine's own builders and for a callback's, and only this differs.
+
+### `packages/common/src/create-engine.ts::engineCall`
+
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, inside the arena's scope when the engine builds records.
 
 ### `packages/common/src/create-engine.ts::interceptorChain`
 
@@ -1665,7 +1689,11 @@ A view of a node's owner.
 
 ### `packages/common/src/utils.ts::preferredFacet`
 
-The token with the facet its preference names, or the token unchanged when no preference is given.
+The token with the facet its preference names, set through `withOptions`, or the token unchanged when no preference is given or it already has that one.
+
+### `packages/common/src/utils.ts::withOptions`
+
+A node with options set through its `$with` setters, one after the other. In a callback's builder the session sets them instead (`DraftSession.withOptions`): a setter of an ordinary node would build an ordinary node, which a draft must not make while it stages.
 
 ### `packages/common/src/utils.ts::handleSave`
 
@@ -2480,3 +2508,91 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/project-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/draft.ts::DraftNode`
+
+What a callback's builder returns: a construction of a kind that is no node yet. It is empty and frozen. Its kind, text and slots are in the session that made it, so one kept after the callback reaches nothing. Builders and coercers read a child they are given: its kind, its text, a slot by its accessor and whether it was built. The members on the prototype answer those reads from the session whose builder is running. With no engine in scope they answer `undefined`. In the scope of an engine's own handle, or of another session, they throw, which is what refuses the value to an ordinary builder, setter, render or query. `$engine` always throws, since those ask it whose node this is.
+
+### `packages/common/src/draft.ts::DraftNode::$type`
+
+The kind of the construction, read from the session whose builder is running.
+
+### `packages/common/src/draft.ts::DraftNode::$text`
+
+The checked text of a leaf; `undefined` for a compound or a list.
+
+### `packages/common/src/draft.ts::DraftNode::$engine`
+
+Always throws: whatever asks a node for its engine is about to use it as a node.
+
+### `packages/common/src/draft.ts::DraftData`
+
+What a session keeps for one draft node, told apart by `form`: a leaf (`DraftLeafData`), a compound or list with its slots (`DraftSlotsData`), or an ordinary node with options set over it (`DraftOptionsData`).
+
+### `packages/common/src/draft.ts::DraftLeafData`
+
+A leaf's kind and its checked text.
+
+### `packages/common/src/draft.ts::DraftSlotsData`
+
+A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `withOptions` is there for a kind whose builder takes options beside its one value or its elements.
+
+### `packages/common/src/draft.ts::DraftOptionsData`
+
+An ordinary node a builder was given and set options on. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node.
+
+### `packages/common/src/draft.ts::WithOptions`
+
+Builds a kind again from its stored slots with some of its options replaced.
+
+### `packages/common/src/draft.ts::draftInScope`
+
+The session whose builder is running, or `undefined`: what a helper that ordinary and draft builds share asks before it would make a node (`withOptions` in `utils.ts`).
+
+### `packages/common/src/draft.ts::DraftSession`
+
+The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware, admission or `settle`, which take finished nodes. It reads the engine through the engine's own handle, so disposal reaches it.
+
+### `packages/common/src/draft.ts::DraftSession::constructor`
+
+Opens a session on an engine's handle with its language's draft builders. It allocates nothing for constructions.
+
+### `packages/common/src/draft.ts::DraftSession::build`
+
+Runs one builder call with the session's handle in scope and restores the previous one when it returns or throws. Nothing stays in scope between two calls, and a call the caller's own code makes to `engine.build` meanwhile, from a getter or an iterator, runs under that engine's handle and makes an ordinary node.
+
+### `packages/common/src/draft.ts::DraftSession::leaf`
+
+Keeps a leaf and returns the draft node that stands for it.
+
+### `packages/common/src/draft.ts::DraftSession::node`
+
+Keeps a compound's or list's construction and returns the draft node that stands for it. The slots and each list in them are copied and frozen, so a caller who changes the array it passed changes nothing here. A draft node given as a child is checked to be this session's, and an ordinary one to be of an engine whose nodes the draft can hold (`admitEngines`), named by its slot's accessor as an ordinary build names it.
+
+### `packages/common/src/draft.ts::DraftSession::withOptions`
+
+`value` with options set. A value this session made is built again with them (`WithOptions`). For an ordinary node the node and the options are kept together (`DraftOptionsData`), since its own setter would make a node. An option the value has no setter for is refused at once, and the option's own value when the node is made.
+
+### `packages/common/src/draft.ts::DraftSession::dataOf`
+
+The data of a draft node this session made. It throws for one of another session, and for any once the session has ended.
+
+### `packages/common/src/draft.ts::DraftSession::memberOf`
+
+The accessor `name` of a draft node, by the kind's slot table, or `undefined` when the kind has no such slot. For an ordinary node with options set, the option, else the node's own accessor. A coercer that reads a child's slot reads a draft node's stored one through it.
+
+### `packages/common/src/draft.ts::DraftSession::end`
+
+Drops the engine and every draft node's data. A builder kept past it throws, and a draft node kept past it reaches nothing.
+
+### `packages/common/src/handle.ts::optionSetter`
+
+The setter of a node's `$with` that sets one option, bound to the node. It throws, naming the option, for a value with no such setter.
+
+### `packages/common/src/draft.ts::stageNode`
+
+The ending of a draft builder of a compound or list: stages the kind and its stored slots in the session whose builder is running.
+
+### `packages/common/src/draft.ts::stageLeaf`
+
+The ending of a draft builder of a leaf: stages the kind and its checked text.

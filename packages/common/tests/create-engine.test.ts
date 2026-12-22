@@ -33,6 +33,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			default: loaders.default ?? (async () => loose),
 			strict: loaders.strict ?? (async () => strict)
 		},
+		draftBuilders: async () => ({}),
 		trivia: { kindName: () => undefined, kinds: new Set<string>(), innerGaps: {} },
 		rootKinds: [1],
 		createNative: (opts?: { options?: FakeRenderOptions }) => {

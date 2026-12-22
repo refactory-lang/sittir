@@ -15,7 +15,8 @@ import { spelledForm } from './interior.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
-import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { draftInScope } from './draft.ts';
+import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
@@ -848,16 +849,15 @@ export function isNodeOfKind(v: unknown, kind: number): boolean {
 	return isNodeValue(v) && v.$type === kind;
 }
 
-/** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
+/**
+ * `node` with each defined option set through its `$with` setter, or, for a callback's builder, staged with them; throws
+ * when the node has no setter for one.
+ */
 export function withOptions<N>(node: N, options: object): N {
+	const draft = draftInScope();
+	if (draft !== undefined) return draft.withOptions(node, options) as N;
 	let out: unknown = node;
-	for (const [key, value] of Object.entries(options)) {
-		if (value === undefined) continue;
-		const setters = (out as { readonly $with?: Readonly<Record<string, ((v: unknown) => unknown) | undefined>> }).$with;
-		const set = setters?.[key];
-		if (set === undefined) throw new Error(`cannot set the option '${key}': the node has no $with setter for it`);
-		out = set.call(setters, value);
-	}
+	for (const [key, value] of Object.entries(options)) if (value !== undefined) out = optionSetter(out, key)(value);
 	return out as N;
 }
 
@@ -867,10 +867,9 @@ export function orDefault<V>(value: V | undefined, make: () => NoInfer<V>): V {
 
 export function preferredFacet<V>(token: V, facet: string, preference: string | undefined): V {
 	if (preference === undefined) return token;
-	const faceted = token as { readonly $with: Readonly<Record<string, (value: string) => V>> } & Readonly<Record<string, unknown>>;
-	const read = faceted[facet];
+	const read = (token as Readonly<Record<string, unknown>>)[facet];
 	if (typeof read === 'function' && (read as () => unknown).call(token) === preference) return token;
-	return faceted.$with[facet]!(preference);
+	return withOptions(token, { [facet]: preference });
 }
 
 export function isWrapperConfig(
@@ -1018,6 +1017,7 @@ export { metricsEnabled, recordFfi } from './metrics.ts';
 export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
+export { stageLeaf, stageNode } from './draft.ts';
 export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
 export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
 import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';

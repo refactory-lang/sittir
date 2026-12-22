@@ -128,6 +128,10 @@ What a language's `load()` resolves to: the builder namespaces, guards, kind ids
 
 The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow child read from its own tree. Generated languages supply it so factories can consume parsed list stubs without duplicating the grammar's depth or envelope normalization.
 
+### `packages/types/src/engine-api.ts::LanguageHooks::draftBuilders`
+
+The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
+
 ### `packages/types/src/engine-api.ts::NativeLanguageEngine`
 
 One native engine instance: renders a node lazily, resolving the call's render options over the ones it was created with; applies edits to source text; parses and reads a source; reports whether a tree handle belongs to it; and releases its native state on `dispose`.
@@ -3229,3 +3233,23 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
+
+### `packages/types/src/draft-surface.ts::DraftNode`
+
+The type of a callback's construction, by its kind. Its one member is keyed by a symbol nothing exports, so it is no node, no node is it, and a construction of one kind does not pass for another.
+
+### `packages/types/src/draft-surface.ts::DraftOf`
+
+A builder's result as a callback's builder returns it: a draft node of the kind in place of a node, and a constant unchanged.
+
+### `packages/types/src/draft-surface.ts::WithDrafts`
+
+A builder's argument with a draft node admitted wherever a node is: beside each node type, and inside a config, a list and a nested group. Every other type stays as it is, so a key or a kind the builder refuses is still refused.
+
+### `packages/types/src/draft-surface.ts::TextSeat`
+
+A leaf's builder as a callback's `build` offers it. Reading a generic builder's parameters loses its type parameter, and with it the reserved words it refuses, so the arguments are checked against the builder itself: assigning it to a function of those arguments fills the parameter in with the literal text, and a refused one leaves `never`.
+
+### `packages/types/src/draft-surface.ts::DraftBuilders`
+
+A callback's builder namespace, derived from the engine's own rather than generated, so its paths, aliases and argument forms cannot differ from the engine's. Each builder is read as its arguments and its result (`ArgsOf`, `Seat`). A builder of a text alone keeps what it refuses of a literal text: the engine's own builder is tried on the literal arguments (`TextSeat`), so a reserved word is refused by the compiler as it is outside a callback.

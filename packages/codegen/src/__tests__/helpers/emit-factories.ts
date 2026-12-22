@@ -9,6 +9,7 @@ export interface FactoryModules {
 	readonly objects: string;
 	readonly records: string;
 	readonly data: string;
+	readonly drafts: string;
 }
 
 /** The object builders' module followed by the data module they take their slots from. */
@@ -22,5 +23,5 @@ export function emitFactoryModules(config: EmitFactoriesConfig): FactoryModules 
 	for (const [kind, node] of config.nodeMap.nodes) {
 		factoryEmitter.dispatchNode(kind, node);
 	}
-	return { objects: factoryEmitter.finalize(), records: factoryEmitter.finalizeRecords(), data: factoryEmitter.finalizeData() };
+	return { objects: factoryEmitter.finalize(), records: factoryEmitter.finalizeRecords(), data: factoryEmitter.finalizeData(), drafts: factoryEmitter.finalizeDrafts() };
 }

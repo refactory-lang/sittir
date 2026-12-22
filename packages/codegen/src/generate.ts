@@ -58,6 +58,7 @@ export interface GeneratedFiles {
 	factories: string;
 	factoriesRecords: string;
 	factoriesData: string;
+	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	wrap: string;
@@ -310,6 +311,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesData: emitted.factoriesData,
+			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,

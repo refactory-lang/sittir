@@ -910,7 +910,7 @@ export const nodeTypeText = (kind: string, typeName: string, nodeMap: NodeMap, p
 
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
-	const unused = new Set(names.filter((name) => !new RegExp(`\\b${name}\\b`).test(body)));
+	const unused = new Set(names.filter((name) => !new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(body)));
 	if (unused.size === 0) return [...lines];
 	return lines.flatMap((l) => {
 		const namespace = NAMESPACE_IMPORT.exec(l);

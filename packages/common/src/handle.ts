@@ -91,6 +91,14 @@ export function callSetter(members: WithMembers, setter: string, args: readonly 
 	return node[WITH](node, setter, args);
 }
 
+/** The `$with` setter of `node` for `option`; throws when the node has none. */
+export function optionSetter(node: unknown, option: string): (value: unknown) => unknown {
+	const setters = (node as { readonly $with?: Readonly<Record<string, ((value: unknown) => unknown) | undefined>> }).$with;
+	const set = setters?.[option];
+	if (set === undefined) throw new Error(`cannot set the option '${option}': the node has no $with setter for it`);
+	return (value) => set.call(setters, value);
+}
+
 export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
 
 export function handleDispose(this: { readonly $tree: TreeHandle; readonly $at?: number }): void {
