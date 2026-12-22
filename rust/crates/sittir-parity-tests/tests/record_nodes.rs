@@ -38,8 +38,9 @@ struct Held {
 /// root has no record.
 fn over_records<G: RecordGrammar, N: HydrateNode + RecordCells, R>(name: &str, grammar: G, options: ResolvedOptions, source: &str, f: impl FnOnce(&mut Navigation<'_>, NodeIndex) -> R) -> Option<R> {
     let mut engine = Engine::new(grammar, options).expect("an engine");
-    let root = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root?;
-    Some(engine.read_node(root, |parsed, at| f(&mut parsed.nodes(), at)).expect("the records read").expect("a read wrote the root's record"))
+    let parsed = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
+    let root = parsed.root?;
+    Some(engine.read_node(parsed.identity(), root, |parsed, at| f(&mut parsed.nodes(), at)).expect("the records read").expect("a read wrote the root's record"))
 }
 
 /// Every node of `source` answered by the records a read of it leaves as
@@ -343,9 +344,10 @@ fn lists_inside_entries<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(n
     let (mut inside, mut named) = (0, Vec::new());
     for source in read_fixtures(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root else { continue };
+        let read = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
+        let Some(root) = read.root else { continue };
         engine
-            .read_node(root, |parsed, at| {
+            .read_node(read.identity(), root, |parsed, at| {
                 let names = parsed.node_names().expect("a read names its nodes");
                 let mut entries = Vec::new();
                 parsed.nodes().walk(at, &mut |step, kid| {

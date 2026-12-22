@@ -1008,22 +1008,26 @@ macro_rules! napi_engine {
                 Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
             }
 
-            /// Runs `f` on the node a read left that the key `node` names
-            /// (`NodeId::key`): the tree over its source's records, made
-            /// for this call, and the id the call gives the node. Refuses an
-            /// engine already disposed, a number that is no key, and a name
-            /// no read's record holds.
+            /// Runs `f` on the node the key `node` names (`NodeId::key`) in
+            /// the read `read` (`read_key`), or, for a caller that supplies
+            /// none, the read its record names (`Engine::read_holding`): the
+            /// tree over the read's records, made for this call, and the id
+            /// the call gives the node. Refuses an engine already disposed, a
+            /// number that is no key, a read no longer the one named, and a
+            /// name the read holds no record of.
             fn with_read_node<R>(
                 engine: &::napi::bindgen_prelude::External<EngineCell>,
                 node: f64,
+                read: Option<Vec<f64>>,
                 f: impl FnOnce(&$crate::engine::Records<'_, $grammar>, $crate::types::NodeIndex) -> ::napi::Result<R>,
             ) -> ::napi::Result<R> {
                 let engine = engine_of(engine)?;
                 let name = $crate::napi_engine::named_key(node)?;
+                let read = $crate::napi_engine::supplied_read(&engine, name, read)?;
                 engine
-                    .read_named(name, f)
+                    .read_named(read, name, f)
                     .map_err(|e| ::napi::Error::from_reason(e.to_string()))?
-                    .ok_or_else(|| ::napi::Error::from_reason(format!("no read wrote the record at {}", name.address())))?
+                    .ok_or_else(|| ::napi::Error::from_reason(format!("the read at {} wrote no record at {}", read.at.0, name.address())))?
             }
 
             /// `renderAt` for the node a read left in the built arena that
@@ -1066,9 +1070,9 @@ macro_rules! napi_engine {
             /// node a record or a slot names by its key (`NodeId::key`). Refuses as
             /// `with_read_node` and as `snapshotLayouts`.
             #[::napi_derive::napi(ts_return_type = "[number, object][]")]
-            pub fn arena_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, holder_byte: Option<f64>) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
+            pub fn arena_snapshot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, holder_byte: Option<f64>, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<Vec<(f64, Box<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>>)>> {
                 let holder_byte = holder_byte.map(|byte| $crate::napi_engine::checked_whole::<u32>(byte, "holderByte")).transpose()?;
-                with_read_node(engine, node, |tree, index| {
+                with_read_node(engine, node, read, |tree, index| {
                     Ok($crate::napi_engine::answered(tree, index, "snapshot panicked", || tree.snapshot_layouts(index, holder_byte))?
                         .into_iter()
                         .filter_map(|(index, layout)| $crate::napi_engine::node_key(tree, index).map(|key| (key, layout)))
@@ -1077,39 +1081,42 @@ macro_rules! napi_engine {
             }
 
             /// The bytes of the unit the key `node` names, a site of a
-            /// record a read left, in that read's source, as `{ start, end }`.
-            /// Refuses an engine already disposed, a number that is no key,
-            /// a name whose record names no source, and a site the source's
-            /// parse finds no unit at.
+            /// record the read `read` left (as `with_read_node` takes it), in
+            /// that read's source, as `{ start, end }`. Refuses an engine
+            /// already disposed, a number that is no key, a read no longer
+            /// the one named, a name whose record lies outside it, and a site
+            /// the source's parse finds no unit at.
             #[::napi_derive::napi(ts_return_type = "import('@sittir/types').ByteSpan")]
-            pub fn read_unit_span(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<$crate::types::Span> {
+            pub fn read_unit_span(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<$crate::types::Span> {
                 let engine = engine_of(engine)?;
-                engine.read_unit_span($crate::napi_engine::named_key(node)?).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+                let name = $crate::napi_engine::named_key(node)?;
+                let read = $crate::napi_engine::supplied_read(&engine, name, read)?;
+                engine.read_unit_span(read, name).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// `slotLayouts` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('@sittir/types').SlotLayoutWire[]")]
-            pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
-                with_read_node(engine, node, |tree, index| Ok(tree.slot_layouts(index)))
+            pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
+                with_read_node(engine, node, read, |tree, index| Ok(tree.slot_layouts(index)))
             }
 
             /// `storedLayout` for the records of the source of the node a read
             /// left that the key `node` names: `{ slots }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ slots: number }")]
-            pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<$crate::layout::StoredLayout> {
-                with_read_node(engine, node, |tree, _| Ok(tree.stored_layout()))
+            pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<$crate::layout::StoredLayout> {
+                with_read_node(engine, node, read, |tree, _| Ok(tree.stored_layout()))
             }
 
             /// `slotSeparator` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('../src/types.ts').TSKindId | null")]
-            pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<Option<$crate::types::KindId>> {
-                with_read_node(engine, node, |tree, index| Ok(tree.slot_separator(index)))
+            pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<Option<$crate::types::KindId>> {
+                with_read_node(engine, node, read, |tree, index| Ok(tree.slot_separator(index)))
             }
 
             /// `isEmpty` for the node a read left that the key `node` names.
             #[::napi_derive::napi]
-            pub fn arena_is_empty(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<bool> {
-                with_read_node(engine, node, |tree, index| Ok(tree.is_empty(index)))
+            pub fn arena_is_empty(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined | null")] read: Option<Vec<f64>>) -> ::napi::Result<bool> {
+                with_read_node(engine, node, read, |tree, index| Ok(tree.is_empty(index)))
             }
 
             /// `descendants` for a node a read left records of in the built
@@ -1218,6 +1225,7 @@ macro_rules! napi_engine {
                     "source": parsed.source.0,
                     "length": source.len(),
                     "read": parsed.read.0,
+                    "allocation": parsed.allocation.0,
                     "errors": parsed.errors,
                 })
                 .to_string())
@@ -2306,6 +2314,27 @@ pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
 #[cfg(feature = "arena")]
 pub fn named_key(key: f64) -> napi::Result<crate::types::NodeId> {
     crate::types::NodeId::from_key(key).ok_or_else(|| napi::Error::from_reason(format!("{key} names no node a read left")))
+}
+
+/// The read a call over `name` reads: the one its caller supplies as
+/// `[address of its own side record, allocation identity]`, or, for a
+/// caller that supplies none, the one `name`'s record names
+/// (`Engine::read_holding`).
+///
+/// # Errors
+///
+/// A supplied read that is not two whole numbers, and a name whose record
+/// names no read.
+#[cfg(feature = "arena")]
+pub fn supplied_read<G: crate::arena::RecordGrammar>(engine: &crate::engine::Engine<G>, name: crate::types::NodeId, read: Option<Vec<f64>>) -> napi::Result<crate::arena::ReadIdentity> {
+    match read.as_deref() {
+        Some(&[at, allocation]) => Ok(crate::arena::ReadIdentity { at: crate::arena::Address(checked_whole(at, "read")?), allocation: crate::arena::AllocationIdentity(checked_whole(allocation, "allocation")?) }),
+        Some(other) => Err(napi::Error::from_reason(format!("a read is its address and its allocation identity, not {other:?}"))),
+        None => engine
+            .read_holding(name)
+            .map_err(|e| napi::Error::from_reason(e.to_string()))?
+            .ok_or_else(|| napi::Error::from_reason(format!("no read wrote the record at {}", name.address()))),
+    }
 }
 
 /// The key of the node `tree`, made for one call over a source's records,

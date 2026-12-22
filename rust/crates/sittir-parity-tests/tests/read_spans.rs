@@ -12,7 +12,7 @@ use sittir_core::arena::{read_breaks_lf, read_entry_starts, read_spans, Address,
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
 use sittir_core::trivia_store::Place;
-use sittir_core::types::NodeIndex;
+use sittir_core::types::{NodeId, NodeIndex};
 use sittir_parity_tests::fixture_sources;
 use sittir_rust::render::AnyNode;
 use sittir_rust::RustGrammar;
@@ -187,4 +187,74 @@ fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
     engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse");
     let allocated = engine.written().built().allocated_bytes();
     assert!(allocated < sittir_core::arena::CHUNK_WORDS as usize * 4, "{allocated} bytes for one small read");
+}
+
+/// Reads and releases one source after another until a read's directory
+/// lands at `read`, and answers that read, left live: every chunk number
+/// comes back once the fresh ones run out, so a later read can take a
+/// released read's addresses.
+fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core::engine::ParsedRecords {
+    use sittir_core::arena::count::Held;
+    for n in 0..200_000 {
+        let next = engine.parse_records::<AnyNode>(&format!("fn h{n}() {{\n    k({n});\n}}\n")).expect("a parse");
+        if next.read == read {
+            return next;
+        }
+        engine.written().release(Held::Record(next.root.expect("a root")), true).expect("a release");
+    }
+    panic!("no read landed at {read:?}");
+}
+
+/// A read answers a name it wrote while it lives, refuses once released,
+/// and still refuses once another read's records sit at its addresses,
+/// whose read answers the same name as its own.
+#[test]
+fn a_released_read_s_name_refuses_even_once_another_read_sits_at_its_address() {
+    use sittir_core::arena::count::Held;
+    use sittir_core::arena::ArenaError;
+    let mut engine = engine();
+    let one = engine.parse_records::<AnyNode>("fn f() {\n    g(1);\n}\n").expect("a parse");
+    let (read, root) = (one.identity(), one.root.expect("a root"));
+    let name = NodeId::record(root.0);
+    assert_eq!(engine.read_named(read, name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "live");
+    engine.written().release(Held::Record(root), true).expect("the root's release");
+    assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released");
+    let two = read_until_at(&mut engine, one.read);
+    assert_eq!(two.root, Some(root), "the later read's root sits at the released root's address");
+    assert_ne!(two.identity(), read, "the later read's directory lies in a new allocation");
+    assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released, its addresses taken");
+    assert_eq!(engine.read_named(two.identity(), name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the later read's own");
+}
+
+/// A live read reads no name another live read wrote: the name is checked
+/// against the read its caller supplies, and never chooses the read.
+#[test]
+fn a_live_read_reads_no_name_another_read_wrote() {
+    let mut engine = engine();
+    let (one, two) = (engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse"), engine.parse_records::<AnyNode>("fn g() {}\n").expect("a parse"));
+    let name = NodeId::record(two.root.expect("a root").0);
+    assert_eq!(engine.read_named(one.identity(), name, |_, index| index), Ok(None), "the first read wrote no record there");
+    assert_eq!(engine.read_named(two.identity(), name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "the second read's own");
+}
+
+/// Two reads whose directories share a chunk: releasing either, in either
+/// order, refuses its own name while the chunk lives and leaves the other's
+/// answering. The directory's count tells them apart, which holds while no
+/// step hands a released place inside a live chunk to another record.
+#[test]
+fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
+    use sittir_core::arena::count::Held;
+    use sittir_core::arena::ArenaError;
+    for first in [0, 1] {
+        let mut engine = engine();
+        let reads = [engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse"), engine.parse_records::<AnyNode>("fn g() {}\n").expect("a parse")];
+        assert_eq!(reads[0].read.chunk(), reads[1].read.chunk(), "both directories lie in one chunk");
+        let named = |engine: &Engine<RustGrammar>, n: usize| engine.read_named(reads[n].identity(), NodeId::record(reads[n].root.expect("a root").0), |_, index| index);
+        let second = 1 - first;
+        engine.written().release(Held::Record(reads[first].root.expect("a root")), true).expect("a release");
+        assert_eq!(named(&engine, first), Err(ArenaError::Released(reads[first].read)), "released first: read {first}");
+        assert_eq!(named(&engine, second), Ok(Some(NodeIndex::ROOT)), "the other, read {second}, still answers");
+        engine.written().release(Held::Record(reads[second].root.expect("a root")), true).expect("a release");
+        assert_eq!(named(&engine, second), Err(ArenaError::Released(reads[second].read)), "released second: read {second}");
+    }
 }

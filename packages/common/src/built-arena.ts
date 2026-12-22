@@ -107,7 +107,13 @@ export interface ParsedRecords {
 	readonly source: number;
 	readonly length: number;
 	readonly read: number;
+	readonly allocation: number;
 	readonly errors: readonly unknown[];
+}
+
+interface ReadIdentity {
+	readonly at: number;
+	readonly allocation: number;
 }
 
 const STRINGS_WRITTEN_WORD = 1;
@@ -373,7 +379,7 @@ export class Arena {
 	readonly #entryText: ArenaRecords['entryText'];
 	readonly #parse: ArenaRecords['parse'];
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
-	readonly #roots = new Map<number, number>();
+	readonly #roots = new Map<number, ReadIdentity>();
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -862,7 +868,7 @@ export class Arena {
 		const read = this.#roots.get(at);
 		if (read !== undefined && this.#ownedByHandle(at)) {
 			this.#roots.delete(at);
-			this.#errors.delete(read);
+			this.#errors.delete(read.at);
 		}
 		const counted = this.#countedAt(at);
 		if (counted === undefined) return;
@@ -2058,9 +2064,9 @@ export class Arena {
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
 	parse(source: string, options?: ParseOptions): object {
-		const { root, errors, source: entry, length, read } = this.#parse(source, options);
+		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		this.#roots.set(root, read);
+		this.#roots.set(root, { at: read, allocation });
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
 		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length });

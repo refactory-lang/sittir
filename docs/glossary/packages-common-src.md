@@ -1283,7 +1283,7 @@ Turns a node's name back into the node: with no site, a record's view (`node`); 
 
 ### `packages/common/src/built-arena.ts::Arena::parse`
 
-Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by the read's own side record for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
+Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root, with its read's identity (the read's own side record and its allocation identity), for `isRoot` and keeps the error regions by the read's own side record for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
 
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
@@ -1311,7 +1311,7 @@ Opens a `TextRef` chunk for the arena's builders to write whole `TextRef`s into 
 
 ### `packages/common/src/built-arena.ts::ParsedRecords`
 
-What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the bytes its text takes (`length`), which every span of it is checked against, the address of the read's own side record, which it keeps the root and the error regions by, and the source's error regions.
+What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the bytes its text takes (`length`), which every span of it is checked against, the address of the read's own side record, which it keeps the root and the error regions by, the allocation identity of the chunk that holds that side record, which with its address names the read to the calls that take one, and the source's error regions.
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 

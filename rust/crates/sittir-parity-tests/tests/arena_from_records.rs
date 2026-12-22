@@ -284,7 +284,7 @@ fn a_list_item_is_numbered_once() {
     assert_eq!(items(tree.unit_sides(array)), typed, "through the tree, the units around the hole");
     let from_records = over
         .engine
-        .read_named(over.name(array).expect("an array has a record"), |parsed, at| items(parsed.unit_sides(at)))
+        .read_named(over.read, over.name(array).expect("an array has a record"), |parsed, at| items(parsed.unit_sides(at)))
         .expect("the records read")
         .expect("a read wrote the record");
     assert_eq!(from_records, typed, "from the records");

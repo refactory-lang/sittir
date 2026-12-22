@@ -148,7 +148,7 @@ export declare function arenaBytes(engine: object, least: number): { chunk: numb
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
 
 /** r" `isEmpty` for the node a read left that the key `node` names. */
-export declare function arenaIsEmpty(engine: object, node: number): boolean
+export declare function arenaIsEmpty(engine: object, node: number, read?: readonly [number, number] | undefined | null): boolean
 
 /**
  * r" The bytes the built arena's chunks take, and of them the
@@ -215,10 +215,10 @@ export declare function arenaRenderAt(engine: object, node: number, leading: boo
 export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
-export declare function arenaSlotLayouts(engine: object, node: number): import('@sittir/types').SlotLayoutWire[]
+export declare function arenaSlotLayouts(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('@sittir/types').SlotLayoutWire[]
 
 /** r" `slotSeparator` for the node a read left that the key `node` names. */
-export declare function arenaSlotSeparator(engine: object, node: number): import('../src/types.ts').TSKindId | null
+export declare function arenaSlotSeparator(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('../src/types.ts').TSKindId | null
 
 /**
  * r" `snapshotLayouts` for the node a read left that the key
@@ -226,13 +226,13 @@ export declare function arenaSlotSeparator(engine: object, node: number): import
  * r" node a record or a slot names by its key (`NodeId::key`). Refuses as
  * r" `with_read_node` and as `snapshotLayouts`.
  */
-export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null): [number, object][]
+export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte?: number | undefined | null, read?: readonly [number, number] | undefined | null): [number, object][]
 
 /**
  * r" `storedLayout` for the records of the source of the node a read
  * r" left that the key `node` names: `{ slots }`. A diagnostic.
  */
-export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
+export declare function arenaStoredLayout(engine: object, node: number, read?: readonly [number, number] | undefined | null): { slots: number }
 
 /**
  * r" The `TextRef` chunk builders append their leaves' whole
@@ -510,12 +510,13 @@ export declare function readEntryText(engine: object, entry: number): string
 
 /**
  * r" The bytes of the unit the key `node` names, a site of a
- * r" record a read left, in that read's source, as `{ start, end }`.
- * r" Refuses an engine already disposed, a number that is no key,
- * r" a name whose record names no source, and a site the source's
- * r" parse finds no unit at.
+ * r" record the read `read` left (as `with_read_node` takes it), in
+ * r" that read's source, as `{ start, end }`. Refuses an engine
+ * r" already disposed, a number that is no key, a read no longer
+ * r" the one named, a name whose record lies outside it, and a site
+ * r" the source's parse finds no unit at.
  */
-export declare function readUnitSpan(engine: object, node: number): import('@sittir/types').ByteSpan
+export declare function readUnitSpan(engine: object, node: number, read?: readonly [number, number] | undefined | null): import('@sittir/types').ByteSpan
 
 /**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with

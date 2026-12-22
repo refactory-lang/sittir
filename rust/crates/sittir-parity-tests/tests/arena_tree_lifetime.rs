@@ -356,8 +356,9 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
     use sittir_core::trivia_table::TriviaSide;
     let source = "fn f() {\n    // why\n    a;\n}\n";
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
-    let side_of = |at: Address, side: TriviaSide| engine.read_node(at, |tree, index| tree.trivia_side(index, side)).expect("a read").expect("the record's node");
+    let parsed = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
+    let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
+    let side_of = |at: Address, side: TriviaSide| engine.read_node(read, at, |tree, index| tree.trivia_side(index, side)).expect("a read").expect("the record's node");
     let (at, side, assigned): (Address, TriviaSide, Vec<Option<(Address, sittir_core::types::Span)>>) = {
         let built = engine.written().built();
         let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");

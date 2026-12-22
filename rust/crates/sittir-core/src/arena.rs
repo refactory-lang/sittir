@@ -166,6 +166,21 @@ impl HeapBytes for Address {
     }
 }
 
+/// What a chunk number names while it is handed out: each hand-out of a
+/// number, a fresh one or one that came back, takes the arena's next, so an
+/// address in a chunk whose number came back names a new allocation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct AllocationIdentity(pub u32);
+
+/// A read as the one who holds it names it: the address of its own side
+/// record, its directory, and the allocation identity of the chunk that
+/// holds it. A name never gives it; the caller supplies it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct ReadIdentity {
+    pub at: Address,
+    pub allocation: AllocationIdentity,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ArenaError {
     /// The arena holds `MAX_CHUNKS` chunks already, or a chunk was asked
@@ -585,13 +600,18 @@ pub struct ArenaChunks {
     /// Whether JavaScript opens every chunk builders write in
     /// (`open_builder_chunks_in_javascript`).
     javascript_opens_builder_chunks: bool,
+    /// The allocation identity each chunk number took when it was last
+    /// handed out, by number.
+    allocations: Vec<AllocationIdentity>,
+    /// The allocation identity the next number handed out takes.
+    next_allocation: u32,
 }
 
 impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), pool_hasher: std::hash::RandomState::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1 }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -900,13 +920,50 @@ impl ArenaChunks {
         if len == 0 || len > MOST_CHUNK_UNITS {
             return Err(ArenaError::Full);
         }
-        match u32::try_from(self.chunks.len()).ok().filter(|&n| n < MAX_BUILT_CHUNKS) {
+        let allocation = AllocationIdentity(self.next_allocation);
+        let next = self.next_allocation.checked_add(1).ok_or(ArenaError::Full)?;
+        let chunk = match u32::try_from(self.chunks.len()).ok().filter(|&n| n < MAX_BUILT_CHUNKS) {
             Some(chunk) => {
                 self.chunks.push(None);
-                Ok(chunk)
+                self.allocations.push(allocation);
+                chunk
             }
-            None => self.free.pop_front().ok_or(ArenaError::Full),
+            None => {
+                let chunk = self.free.pop_front().ok_or(ArenaError::Full)?;
+                self.allocations[chunk as usize] = allocation;
+                chunk
+            }
+        };
+        self.next_allocation = next;
+        Ok(chunk)
+    }
+
+    /// The allocation identity of live chunk `chunk`; `None` for a chunk
+    /// freed or never handed out.
+    #[must_use]
+    pub fn allocation(&self, chunk: u32) -> Option<AllocationIdentity> {
+        self.chunks.get(chunk as usize).and_then(Option::as_ref).and(self.allocations.get(chunk as usize).copied())
+    }
+
+    /// The read whose own side record is at `read`, as its holder names it
+    /// now; `None` when the chunk that holds it is not live.
+    #[must_use]
+    pub fn read_identity(&self, read: Address) -> Option<ReadIdentity> {
+        self.allocation(read.chunk()).map(|allocation| ReadIdentity { at: read, allocation })
+    }
+
+    /// Refuses a read that is no longer the one its holder named: the chunk
+    /// that holds its directory was freed or handed out again, or the
+    /// directory was released while the chunk stays live.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Released` naming the directory.
+    pub fn live_read(&self, read: ReadIdentity) -> Result<(), ArenaError> {
+        if self.allocation(read.at.chunk()) == Some(read.allocation) && ArenaRead::read_entry(self, read.at) {
+            return Ok(());
         }
+        Err(ArenaError::Released(read.at))
     }
 
     fn opened(&mut self, form: usize, chunk: u32, shared: bool) -> Result<Option<u32>, ArenaError> {

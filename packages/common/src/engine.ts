@@ -113,6 +113,8 @@ export interface LayoutWork {
 	readonly treeReads: number;
 }
 
+type ReadKey = readonly [number, number] | null;
+
 export interface NativeEngineLike<TNode = unknown> {
 	/** The handle of the engine's state its module's engine functions take. */
 	readonly handle: EngineHandle;
@@ -225,16 +227,16 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaDescendants?: NativeEngineLike['descendants'];
 	/** `planHolds` for nodes a read left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaPlanHolds?: NativeEngineLike['planHolds'];
-	/** `snapshotLayouts` for the node a read left in the built arena that the key `node` names, each pair's node by its key. Present when the addon carries the record codec. */
-	arenaSnapshotLayouts?(node: number, holderByte?: number): [number, object][];
-	/** The bytes in its source of the unit the key `node` names, a site of a record a read left in the built arena. Present when the addon carries the record codec. */
-	readUnitSpan?(node: number): ByteSpan;
-	/** `slotLayouts` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	arenaSlotLayouts?(node: number): SlotLayoutWire[];
-	/** `slotSeparator` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	arenaSlotSeparator?(node: number): number | null;
-	/** `isEmpty` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
-	arenaIsEmpty?(node: number): boolean;
+	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
+	arenaSnapshotLayouts?(node: number, holderByte?: number, read?: ReadKey): [number, object][];
+	/** The bytes in its source of the unit the key `node` names, a site of a record the read `read` left in the built arena. Present when the addon carries the record codec. */
+	readUnitSpan?(node: number, read?: ReadKey): ByteSpan;
+	/** `slotLayouts` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
+	arenaSlotLayouts?(node: number, read?: ReadKey): SlotLayoutWire[];
+	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
+	arenaSlotSeparator?(node: number, read?: ReadKey): number | null;
+	/** `isEmpty` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
+	arenaIsEmpty?(node: number, read?: ReadKey): boolean;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
 	arenaMemory?(): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
@@ -293,7 +295,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	 *
 	 * @throws when the engine is disposed, or no read's record holds `node`.
 	 */
-	arenaStoredLayout?(node: number): StoredLayout;
+	arenaStoredLayout?(node: number, read?: ReadKey): StoredLayout;
 	descendants(
 		from: string,
 		kinds: number[] | undefined | null,

@@ -382,7 +382,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         let parsed = engine.parse_records::<N>(source).expect("a read");
         if let Some(root) = parsed.root {
             engine
-                .read_node(root, |tree, at| stage_one(grammar, tree, at, source, label, &model, &mut tally.stage_one))
+                .read_node(parsed.identity(), root, |tree, at| stage_one(grammar, tree, at, source, label, &model, &mut tally.stage_one))
                 .expect("the records read")
                 .expect("a read wrote the root's record");
         }

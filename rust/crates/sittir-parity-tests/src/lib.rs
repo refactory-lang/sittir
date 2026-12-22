@@ -914,12 +914,14 @@ pub fn probe_input(name: &str) -> String {
     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-/// An engine that read a tree's source and kept no tree, the record its
-/// read left for the root, and the record it left for each of the tree's
-/// nodes that has one, by the node's index in the tree.
+/// An engine that read a tree's source and kept no tree, the read as its
+/// holder names it, the record the read left for the root, and the record
+/// it left for each of the tree's nodes that has one, by the node's index in
+/// the tree.
 #[cfg(feature = "arena")]
 pub struct OverRead<G: sittir_core::arena::RecordGrammar> {
     pub engine: sittir_core::engine::Engine<G>,
+    pub read: sittir_core::arena::ReadIdentity,
     pub root: sittir_core::arena::Address,
     pub records: std::collections::HashMap<sittir_core::types::NodeIndex, sittir_core::arena::Address>,
     /// The tree's nodes the read holds as units, by index.
@@ -977,7 +979,8 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         use sittir_core::trivia_store::Place;
         use sittir_core::types::NodeIndex;
         let mut engine = sittir_core::engine::Engine::new(grammar, options.clone()).expect("an engine");
-        let root = engine.parse_records::<N>(source_str(tree)).expect("a parse").root.expect("a root");
+        let parsed = engine.parse_records::<N>(source_str(tree)).expect("a parse");
+        let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
         let mut units = Vec::new();
         let records = {
             let built = engine.written().built();
@@ -999,7 +1002,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             }
             records
         };
-        Self { engine, root, records, units }
+        Self { engine, read, root, records, units }
     }
 
     /// Whether `written` is `spelled` less what lies between the tokens of a

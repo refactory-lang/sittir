@@ -1515,6 +1515,26 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
         Ok(records)
     }
 
+    /// The records the read `read` left in `built`, as `over` reads them
+    /// from the record at `record`, once `read` is still the read its holder
+    /// named and `record` lies in its spans; `None` for a record outside
+    /// them, which the read did not write.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Released` for a read released, or whose directory's
+    /// chunk was freed or handed out again, and what reading the read
+    /// refuses.
+    pub fn in_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
+        built.live_read(read)?;
+        if !crate::arena::read_spans(built, read.at)?.iter().any(|span| span.contains(&record)) {
+            return Ok(None);
+        }
+        let records = Self::of_read(engine, built, read.at)?;
+        crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
+        Ok(Some(records))
+    }
+
     /// The records the read whose own side record is at `read` left in
     /// `built`, as one call reads them through `engine`, no node named yet.
     ///
@@ -3197,6 +3217,9 @@ impl<G: EngineGrammar> Engine<G> {
             Ok(read) => read,
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
         };
+        let Some(allocation) = writer.chunks_mut().allocation(read.chunk()) else {
+            return Err(Self::given_back("the read's own side record lies in no live chunk".to_owned(), writer.abandon(entry)));
+        };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
@@ -3221,7 +3244,7 @@ impl<G: EngineGrammar> Engine<G> {
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
-        Ok(ParsedRecords { root, source: entry, read, errors })
+        Ok(ParsedRecords { root, source: entry, read, allocation, errors })
     }
 
     /// Parses `source` twice, as a tree and as the records a read of it
@@ -3242,12 +3265,12 @@ impl<G: EngineGrammar> Engine<G> {
         N: crate::arena::HydrateNode + crate::arena::RecordCells,
     {
         let tree = self.parser.parse(source, None).ok_or("parse failed")?;
-        let root = self.parse_records::<N>(source)?.root;
+        let parsed = self.parse_records::<N>(source)?;
         let work = crate::layout::LayoutWorkCounter::default();
         let kinds = self.grammar.surface_kinds();
-        let answer = match root {
+        let answer = match parsed.root {
             Some(root) => self
-                .read_node(root, |parsed, at| crate::arena::runs_agree::<G, N>(parsed, at, &mut TreeNodes::new(&tree, source.as_bytes(), &work), kinds))
+                .read_node(parsed.identity(), root, |parsed, at| crate::arena::runs_agree::<G, N>(parsed, at, &mut TreeNodes::new(&tree, source.as_bytes(), &work), kinds))
                 .map_err(|refusal| refusal.to_string())?
                 .ok_or("the read left no record at its root")?,
             None => Ok(crate::arena::BackerParity::default()),
@@ -3263,15 +3286,25 @@ impl<G: EngineGrammar> Engine<G> {
 
 /// What an arena parse leaves: the root's record, none for a root its
 /// reader writes none for, the source's entry, the read's own side record,
-/// which every record of the read names, and the parse's `ERROR` and
-/// `MISSING` regions.
+/// which every record of the read names, the allocation identity of the
+/// chunk that holds it, and the parse's `ERROR` and `MISSING` regions.
 #[cfg(feature = "arena")]
 #[derive(Debug)]
 pub struct ParsedRecords {
     pub root: Option<crate::arena::Address>,
     pub source: crate::arena::Address,
     pub read: crate::arena::Address,
+    pub allocation: crate::arena::AllocationIdentity,
     pub errors: Vec<ErrorRegion>,
+}
+
+#[cfg(feature = "arena")]
+impl ParsedRecords {
+    /// The read as its holder names it to the calls that take one.
+    #[must_use]
+    pub fn identity(&self) -> crate::arena::ReadIdentity {
+        crate::arena::ReadIdentity { at: self.read, allocation: self.allocation }
+    }
 }
 
 /// `trees`, borrowed to change: refused by name while a read holds them,
