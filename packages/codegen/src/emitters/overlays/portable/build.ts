@@ -966,12 +966,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const forms = Object.keys(slot.mounts).map(storageName);
 			if (claimed.some((site) => formAt(site, kind, slot.name, forms) !== undefined)) return [];
 			const at = [{ owner: kind, slot: slot.name }];
+			const requiredThrough = (form: string, steps: readonly { readonly owner: string; readonly slot: string | undefined }[]): boolean =>
+				steps.length > 0 && storageName(steps[0]!.owner) === form && steps.every(({ owner, slot }) => slot !== undefined && requiredSlot(owner, slot));
 			const givenBy = (form: string): boolean =>
 				routed.some(({ site, seats }) => {
 					if (!samePath(site.path.slice(0, 1), at)) return false;
-					const next = site.path[1];
-					const entered = next === undefined ? seats.flatMap(({ entered: [owner] }) => (owner === undefined ? [] : [{ owner, slot: routes.containers.get(owner)?.slot }])) : [next];
-					return entered.some(({ owner, slot }) => slot !== undefined && storageName(owner) === form && requiredSlot(owner, slot));
+					const below = site.path.slice(1);
+					if (below.length > 0) return requiredThrough(form, below);
+					return seats.some(({ entered }) => requiredThrough(form, entered.map((owner) => ({ owner, slot: routes.containers.get(owner)?.slot }))));
 				});
 			const bare = forms.filter((form) => !givenBy(form) && fillersOf({ prefix: at, owner: form }, [], claimed) !== undefined);
 			return bare.length === 0 ? [] : [{ slot: slot.name, forms, bare }];

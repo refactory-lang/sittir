@@ -1,17 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { portableRuntime } from '@sittir/common/engine';
+import { portableRuntime, scopeBuilders } from '@sittir/common/engine';
 import { sharedEngine } from '@sittir/common/testing';
+import { recordOf } from '@sittir/common/utils';
 import typescript from '../src/index.ts';
 import { portableBuild } from '../src/portable/build.ts';
 
 type Structure = { readonly $path: string } & Readonly<Record<string, unknown>>;
-
-const generated = (structure: Structure): unknown => {
-	const build = structure.$path.split('.').reduce<unknown>((at, key) => (at as Readonly<Record<string, unknown>> | undefined)?.[key], portableBuild);
-	if (typeof build !== 'function') throw new Error(`${structure.$path} is not generated`);
-	return (build as (input: Structure) => unknown)(structure);
-};
 
 const DECLARATIONS = [
 	['declare global { let x: number; }', 'declare global {\n  let x: number;\n}'],
@@ -33,7 +28,17 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 	const runtime = await portableRuntime(engine);
 	const render = (node: unknown): string => String(runtime.engine.render(node as never));
 	const read = (source: string): Structure => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Structure[] }).statements[0]!;
-	const interpreted = (structure: Structure): unknown => runtime.build(structure as never);
+	const inThisStorage = (node: unknown): unknown => {
+		expect(typeof recordOf(node)).toBe(nodeStorage === 'arena' ? 'number' : 'undefined');
+		return node;
+	};
+	const interpreted = (structure: Structure): unknown => inThisStorage(runtime.build(structure as never));
+	const scoped: unknown = scopeBuilders(engine, portableBuild);
+	const generated = (structure: Structure): unknown => {
+		const build = structure.$path.split('.').reduce<unknown>((at, key) => (at as Readonly<Record<string, unknown>> | undefined)?.[key], scoped);
+		if (typeof build !== 'function') throw new Error(`${structure.$path} is not generated`);
+		return inThisStorage((build as (input: Structure) => unknown)(structure));
+	};
 
 	const buildsAloneAndInABlock = (build: (structure: Structure) => unknown, source: string, text: string): void => {
 		const structure = read(source);
