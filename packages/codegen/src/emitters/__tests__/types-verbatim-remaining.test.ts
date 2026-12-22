@@ -39,7 +39,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'lookupType':
 			return [type.type, type.indexType].flatMap((part) => locations(part, top, context));
 		case 'functionType':
-			return isBlankArmRead(type.returnType) ? ['accessor/blank-arm'] : locations(type.returnType, top, 'function');
+			return isBlankArmRead(type.returnType) ? [`${top}/blank-arm`] : locations(type.returnType, top, 'function');
 		default:
 			return [];
 	}
@@ -100,6 +100,9 @@ describe('the verbatim type walker', () => {
 	it('allows an accessor only as the blank arm read, and refuses any other verbatim function return', () => {
 		const blank = functionType(unionType([verbatimType('Input'), predefinedType('undefined')]));
 		const other = functionType(verbatimType('Input'));
+		const inAlias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: blank };
+		const inNamespace: TypesItem = { kind: 'namespace', name: 'Node', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: blank }] };
+		expect(verbatimSites([inAlias, inNamespace]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['alias Choice/blank-arm', 'namespace Node/blank-arm']);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: blank }])]).every((site) => FACTORY_TEXT_SITES.has(site))).toBe(true);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: other }])]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor/function']);
 		expect(verbatimSites([interfaceOf([{ name: '__slotHints__', type: objectType([{ name: 'a', type: genericType('SlotHint', arrayType(verbatimType('X'))) }]) }])])).toEqual(['__slotHints__/SlotHint#0']);
