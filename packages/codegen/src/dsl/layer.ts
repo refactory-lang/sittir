@@ -691,8 +691,9 @@ export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRec
 	const patchSites = [...wire.patchSites]
 		.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 		.map(([key, site]) => {
+			const renames = wire.renamedFields.get(key)?.map((rename) => rename.from);
 			const lifts = wire.liftClaims.get(key);
-			return lifts === undefined ? site : { ...site, lifts: [...lifts].sort() };
+			return { ...site, ...(renames === undefined ? {} : { renames }), ...(lifts === undefined ? {} : { lifts: [...lifts].sort() }) };
 		});
 	return {
 		options: nonEmpty(wire.options),

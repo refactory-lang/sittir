@@ -52,6 +52,7 @@ describe('an edit inside a copy writes only the copy', () => {
 		const lift = copied._mint?.members?.[1]?.content?.content?.name ?? copied._mint?.members?.[1]?.content?.name;
 		expect([...fieldNames(copied[lift!])]).toEqual(['bounded']);
 		expect(sites.map((site) => site.lifts)).toEqual([undefined]);
+		expect(sites.map((site) => site.renames)).toEqual([['left']]);
 	});
 
 	it('hoists variants over every arm of a lifted choice without renaming the source arm', async () => {

@@ -44,7 +44,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '@sittir/model/annotations';
-import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireLiftRenamedTo, wireRuleBody, wireElementSlotOf, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireRecordRenamedField, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireLiftRenamedTo, wireRuleBody, wireElementSlotOf, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -1392,6 +1392,7 @@ function unifyChoiceArmFieldNames(content: unknown, unifiedName: string): unknow
 	const newMembers = members.map((m) => {
 		if (isFieldLike(m) && m.name !== unifiedName) {
 			anyChanged = true;
+			wireRecordRenamedField(m.name, unifiedName);
 			return withOwnAnnotations({ ...m, name: unifiedName }, { fieldSource: 'override' });
 		}
 		return m;
@@ -1444,7 +1445,9 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 		if (r.content && typeof r.content === 'object') return { ...(n as object), content: rewrite(r.content) };
 		return n;
 	};
-	return rewrite(content);
+	const relabeled = rewrite(content);
+	wireRecordRenamedField([...names][0]!, newName);
+	return relabeled;
 }
 
 function resolveFieldPlaceholder(
@@ -1459,6 +1462,7 @@ function resolveFieldPlaceholder(
 		const overrideName = patch.name;
 		const existingName = (content as { name?: string }).name ?? '(unknown)';
 		const isEnrichShaped = isEnrichShapedFieldWrapper(content);
+		if (overrideName !== existingName) wireRecordRenamedField(existingName, overrideName);
 		if (overrideName === existingName && !process.env.SITTIR_QUIET) {
 			const parentKind = wireGetCurrentRuleKind() ?? '(unknown)';
 			const label = isEnrichShaped ? 'an enrich-labeled FIELD' : 'an existing FIELD';
@@ -1473,6 +1477,7 @@ function resolveFieldPlaceholder(
 		const nested = findEnrichShapedFieldThroughTransparentWrappers(originalMember);
 		if (nested !== null) {
 			const overrideName = patch.name;
+			if (nested.found.name !== overrideName) wireRecordRenamedField(nested.found.name, overrideName);
 			const renamedField = {
 				...nested.found,
 				name: overrideName,
