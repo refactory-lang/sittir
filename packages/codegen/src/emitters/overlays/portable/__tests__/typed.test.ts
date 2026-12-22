@@ -1,11 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SHARED_HOOK_MS } from './shared-generated.ts';
 import { portableTypedOf, type SharedTyped } from './shared-typed.ts';
 
 let typed: SharedTyped;
 
 beforeAll(async () => {
 	typed = await portableTypedOf('rust');
-}, 120_000);
+}, SHARED_HOOK_MS);
 
 const factoryOf = (source: string, name: string): readonly string[] => {
 	const body = new RegExp(`function ${name}\\(n: T\\.FunctionItem\\.Parsed, set: readonly string\\[\\] = \\[\\]\\): VocabViews\\["declaration\\.function"\\] \\{\\n\\treturn \\{ (.*) \\};\\n\\}`).exec(source);
@@ -116,7 +117,7 @@ describe('emitPortableTyped, python', () => {
 
 	beforeAll(async () => {
 		python = await portableTypedOf('python');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it.each(['VK_Subscripts', 'VK_Subjects'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
 		const type = new RegExp(`type ${alias} = (.*);`).exec(python.source)?.[1];
@@ -135,7 +136,7 @@ describe('emitPortableTyped, typescript', () => {
 
 	beforeAll(async () => {
 		typescript = await portableTypedOf('typescript');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("reads a nested capture that names one kind in a list slot as a list of that kind: an else-if is the if's alternative of one if", () => {
 		const body = /function IfStatementAsStatementIf\d*\$alternative\(this: Held<T\.IfStatement\.Parsed>\) \{\n([^]*?)\n\}/.exec(typescript.source)?.[1];

@@ -17,7 +17,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import type { TestProject } from 'vitest/node';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SHARED_GENERATED_ENV } from './packages/codegen/src/emitters/overlays/portable/__tests__/shared-generated-env.ts';
+import { SHARED_GENERATED_ENV } from './packages/codegen/src/emitters/overlays/portable/__tests__/shared-generated.ts';
 
 let sharedGenerated: string | undefined;
 

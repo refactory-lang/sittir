@@ -68,3 +68,9 @@ compaction = true
 # scip-python yields no usable output on them. tree-sitter still indexes them.
 [scip]
 disable = ["python", "cpp", "yaml"]
+
+# Re-run the SCIP indexers (rust-analyzer, scip-tsrs, ...) only after this many
+# index writes since the last run; the default is 50, about one run an hour here
+# (every worktree's build and test churn counts), and each run re-indexes the
+# whole project. 300 is about one run in six hours.
+index_staleness_threshold = 300

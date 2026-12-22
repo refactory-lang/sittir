@@ -44,7 +44,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '@sittir/model/annotations';
-import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireRecordRenamedField, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireLiftRenamedTo, wireRuleBody, wireElementSlotOf, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterMintedRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite, wireRecordRenamedField } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -160,8 +160,12 @@ function applyPatchSet(rule: RuntimeRule, patches: PatchSet, variantKeys: readon
 }
 
 function appliedAtSite(key: string, apply: () => RuntimeRule): RuntimeRule | undefined {
+	return refusedAtSite(key, () => refuseSplitDisplays(apply()));
+}
+
+function refusedAtSite<T>(key: string, apply: () => T): T | undefined {
 	try {
-		return wireEntry(() => refuseSplitDisplays(apply()));
+		return wireEntry(apply);
 	} catch (error) {
 		const refusal = siteRefusalOf(error);
 		if (refusal === undefined) throw error;
@@ -514,7 +518,8 @@ function applyVariantPatches(
 	const admitted = admittedVariantEntries(original, authored);
 	const { rule, entries: variantEntries } = gatheredVariantArms(original, everyArmEntries(original, admitted, claimed));
 	const ordered = [...variantEntries].sort(([a], [b]) => parsePath(b).length - parsePath(a).length);
-	const hoisted = wireWithPatchSites(patchSitesOf(ordered), () => tryHoistSiblingVariants(rule, ordered));
+	const sibling = refusedAtSites(ordered, () => tryHoistSiblingVariants(rule, ordered));
+	const hoisted = sibling === undefined ? { rule, consumed: new Set(ordered.map(([key]) => key)) } : sibling;
 	if (hoisted === null) {
 		const absent = ordered.find(([, v]) => v.absent === true);
 		if (absent !== undefined) {
@@ -527,8 +532,9 @@ function applyVariantPatches(
 	const deferred = new Set(inArms.map(([key]) => key));
 	let result = hoisted ? hoisted.rule : rule;
 	const missed = new Set<string>();
+	let place = (path: readonly PathSegment[]): readonly PathSegment[] => path;
 	const applyEntry = ([key, value]: readonly [string, VariantPlaceholder]): void => {
-		const segments = parsePath(key);
+		const segments = place(parsePath(key));
 		const current = result;
 		try {
 			const applied = appliedAtSite(key, () =>
@@ -547,15 +553,19 @@ function applyVariantPatches(
 		if (!hoisted?.consumed.has(entry[0]) && !deferred.has(entry[0])) applyEntry(entry);
 	}
 	const armHoist = inArms.length === 0 ? null : wireWithPatchSites(patchSitesOf(inArms), () => hoistWithinArms(result, inArms));
-	if (armHoist !== null) result = armHoist.rule;
+	if (armHoist !== null) ({ rule: result, place } = armHoist);
 	for (const entry of inArms) {
 		if (!armHoist?.consumed.has(entry[0])) applyEntry(entry);
 	}
 	for (const [key, value] of variantEntries) {
-		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, parsePath(key));
+		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, place(parsePath(key)));
 	}
 	registerIfPureVariantChoice(result);
 	return result;
+}
+
+function refusedAtSites<T>(entries: ReadonlyArray<readonly [string, PatchValue]>, apply: () => T): T | undefined {
+	return wireWithPatchSites(patchSitesOf(entries), () => refusedAtSite(entries.map(([key]) => key).join(', '), apply));
 }
 
 function keysAfterGathering(variantKeys: readonly string[], authored: ReadonlyArray<VariantEntry>, gathered: ReadonlyArray<VariantEntry>): readonly string[] {
@@ -588,7 +598,7 @@ function entriesInUnnamedArms(
 function hoistWithinArms(
 	rule: RuntimeRule,
 	entries: ReadonlyArray<[string, VariantPlaceholder]>
-): { rule: RuntimeRule; consumed: Set<string> } | null {
+): { rule: RuntimeRule; consumed: Set<string>; place: (path: readonly PathSegment[]) => readonly PathSegment[] } | null {
 	const { precs: precStack, core } = peelPrecs(rule);
 	const arms = membersOf(core);
 	const byArm = new Map<number, [string, VariantPlaceholder][]>();
@@ -604,16 +614,24 @@ function hoistWithinArms(
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
 		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.name);
-		const hoisted = tryHoistSiblingVariants(wrapMintedBody(body, precStack), within, true);
-		if (hoisted === null) continue;
+		const authored = new Map(within.map(([key], i) => [key, armEntries[i]![0]]));
+		const hoisted = refusedAtSites(armEntries, () => tryHoistSiblingVariants(wrapMintedBody(body, precStack), within, true, (key) => authored.get(key) ?? key));
+		if (hoisted === undefined) for (const [key] of armEntries) consumed.add(key);
+		if (hoisted === undefined || hoisted === null) continue;
 		if (lift !== null && lift.copy === undefined) wireSetLiftBody(lift.name, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
 		erased.push(...emptyChoicesAt(hoisted.rule));
 		for (const [key] of armEntries) consumed.add(key);
 	}
-	if (hoistedArms.size === 0) return null;
+	if (hoistedArms.size === 0) return consumed.size === 0 ? null : { rule, consumed, place: (path) => path };
+	const place = (path: readonly PathSegment[]): readonly PathSegment[] => {
+		const [head, ...rest] = path;
+		if (head?.kind !== 'index') return path;
+		const before = arms.slice(0, memberIndex(head.value, arms.length));
+		return [{ ...head, value: before.reduce((at, _arm, i) => at + (hoistedArms.get(i)?.length ?? 1), 0) }, ...rest];
+	};
 	const flat = reconstructContainer(core, arms.flatMap((member, i) => hoistedArms.get(i) ?? [member]));
-	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed };
+	return { rule: wrapInPrec(withEmptyChoices(flat, erased), precStack), consumed, place };
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
@@ -824,7 +842,8 @@ function optionalContentAt(rule: RuntimeRule, step: number): RuntimeRule | undef
 function tryHoistSiblingVariants(
 	rule: RuntimeRule,
 	variantEntries: ReadonlyArray<[string, VariantPlaceholder]>,
-	spliceSequences: boolean = false
+	spliceSequences: boolean = false,
+	authoredKey: (key: string) => string = (key) => key
 ): { rule: RuntimeRule; consumed: Set<string> } | null {
 	const { bail } = peelPrecWrappersFromRule(rule);
 	const parentKind = wireGetCurrentRuleKind();
@@ -834,7 +853,7 @@ function tryHoistSiblingVariants(
 	if (wireIsExtraRule(parentKind)) return bail(`'${parentKind}' is an extra; a non-token rule may not appear inside an extra`);
 	const authored = plan.parsed.map((p) => polymorphVisibleName(parentKind, variantMintName(p.v))).find((name) => wireHasAuthoredRule(name));
 	if (authored !== undefined) return bail(`'${authored}' is an authored rule and would not carry the hoisted scaffolding`);
-	const hoisted = buildHoistedVariants(plan, parentKind);
+	const hoisted = buildHoistedVariants(plan, parentKind, authoredKey);
 	return { ...hoisted, rule: withEmptyChoices(clearedEmptyChoices(hoisted.rule), plan.erased) };
 }
 
@@ -888,7 +907,7 @@ function hoistPathOf(key: string, v: VariantPlaceholder, segs: readonly PathSegm
 	return { key, v, site: { through: 'index', at: indices.slice(0, -1) }, altIdx: indices[indices.length - 1]! };
 }
 
-function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string): { rule: RuntimeRule; consumed: Set<string> } {
+function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string, authoredKey: (key: string) => string): { rule: RuntimeRule; consumed: Set<string> } {
 	const { precStack, body, choice, choiceMembers, parsed, lifted } = plan;
 	const hoist = (altContent: RuntimeRule): RuntimeRule => wrapVariantBodyInParentPrec(withHoistedAnnotation(body(altContent)), precStack);
 	const refs: { altIdx: number; ref: RuntimeRule; name: string; declaredDefault: boolean }[] = [];
@@ -899,9 +918,7 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		const name = polymorphVisibleName(parentKind, variantMintName(p.v));
 		const lift = enrichLiftArmOf(altMember);
 		if (lift !== null && lift.copy === undefined) wireRenameLift(lift.name, name, true);
-		if (!wireRegisterSyntheticRule(name, hoist(lift === null ? altMember : lift.body))) {
-			throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
-		}
+		wireWithPatchSites(patchSitesOf([[authoredKey(p.key), p.v]]), () => wireRegisterMintedRule(name, name, hoist(lift === null ? altMember : lift.body)));
 		refs.push({
 			altIdx: resolvedAlt,
 			ref: withEmptyChoices(withVariantAnnotation(symbolRef(name), p.v.name, variantOwnerKind(parentKind, p.v), p.v.default === true || isDefaultArm(altMember)), plan.armErased.get(resolvedAlt) ?? []),
@@ -973,9 +990,7 @@ function renameEnrichLift(
 	ruleName: string,
 	nodeName: string
 ): RuntimeRule {
-	if (!wireHasAuthoredRule(ruleName)) {
-		wireRegisterSyntheticRule(ruleName, wireIsBaseSupertype(lift.name) ? lift.body : withHoistedAnnotation(lift.body));
-	}
+	wireRegisterMintedRule(ruleName, nodeName, wireIsBaseSupertype(lift.name) ? lift.body : withHoistedAnnotation(lift.body));
 	if (lift.copy === undefined) wireRenameLift(lift.name, ruleName);
 	if (ruleName === nodeName) return { ...lift.symbol, name: nodeName } as unknown as RuntimeRule;
 	if ((member as { type?: string }).type !== 'ALIAS') return ruleRef(ruleName, nodeName);
@@ -1312,9 +1327,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		if (lift !== null) return annotated(renameEnrichLift(originalMember, lift, name, name));
 		const hidden = hiddenSymbolOf(originalMember);
 		if (hidden !== undefined) {
-			if (!wireRegisterSyntheticRule(name, withHoistedAnnotation(hidden))) {
-				throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
-			}
+			wireRegisterMintedRule(name, name, withHoistedAnnotation(hidden));
 			return annotated(symbolRef(name));
 		}
 		if ((originalMember as { type?: string }).type === 'ALIAS') return annotated({ ...(originalMember as object), value: name });
@@ -1541,9 +1554,7 @@ export function registerAliasedVariant(
 	const single = originalMember as { type?: string; name?: string };
 	if (single.type === 'SYMBOL' && typeof single.name === 'string') {
 		if (ruleName === nodeName && single.name.startsWith('_')) {
-			if (!wireRegisterSyntheticRule(ruleName, withHoistedAnnotation(originalMember))) {
-				throw new Error(`registerSyntheticRule('${ruleName}'): no active wire() context`);
-			}
+			wireRegisterMintedRule(ruleName, nodeName, withHoistedAnnotation(originalMember));
 			return symbolRef(nodeName);
 		}
 		const alias = nativeRuleFn<(content: unknown, value: unknown) => RuntimeRule>('alias');
@@ -1560,9 +1571,7 @@ export function registerAliasedVariant(
 	const carved = factored ? withEmptyChoices(factored.nonEmpty, factored.erased) : originalMember;
 	const symbols = wireSymbols();
 	const body = symbols === undefined ? carved : flattenedListBody(carved, symbols);
-	if (!wireRegisterSyntheticRule(ruleName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)))) {
-		throw new Error(`registerSyntheticRule('${ruleName}'): no active wire() context`);
-	}
+	wireRegisterMintedRule(ruleName, nodeName, bodyWrapper(hoistedUnlessToken(body as RuntimeRule)));
 	const aliasNode = ruleRef(ruleName, nodeName);
 	if (factored) {
 		const optional = (globalThis as { optional?: (c: unknown) => unknown }).optional;

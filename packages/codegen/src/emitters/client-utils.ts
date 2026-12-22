@@ -8,6 +8,8 @@ import { AssembledSupertype, spelledReadOf, storageNodeOf, valueParseKindsOf, va
 import { storageKeyOf } from '@sittir/model/node-map';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { grammarTypeMapName } from './engine.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { typeIdentifier, unionType } from './type-expression.ts';
 import { nodeSlotNumbers } from './render-module.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { layoutTriviaKindIds, listKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
@@ -150,6 +152,6 @@ export function resolveTriviaTypeNames(triviaKinds: readonly string[], nodeMap: 
 	return [...new Set(names)].sort();
 }
 
-export function buildTriviaNodeType(triviaTypeNames: readonly string[]): string {
-	return triviaTypeNames.length > 0 ? triviaTypeNames.join(' | ') : 'AnyUntypedNode';
+export function buildTriviaNodeType(triviaTypeNames: readonly string[]): TypeExpression {
+	return triviaTypeNames.length > 0 ? unionType(triviaTypeNames.map((name) => typeIdentifier(name))) : typeIdentifier('AnyUntypedNode');
 }

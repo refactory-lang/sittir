@@ -2123,9 +2123,10 @@ export function liftSeparators(rule: Rule<'link'>, ctx: LinkCtx): Rule<'link'> {
 		}
 		case OPTIONAL:
 		case FIELD:
-		case TOKEN:
 		case ALIAS:
 			return { ...rule, content: liftSeparators(rule.content, ctx) };
+		case TOKEN:
+			return rule;
 		default:
 			return rule;
 	}

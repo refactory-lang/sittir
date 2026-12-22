@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SHARED_HOOK_MS } from './shared-generated.ts';
 import { portableTypedOf as typedOf } from './shared-typed.ts';
 
 const mapOf = async (grammar: string): Promise<string> => (await typedOf(grammar)).map;
@@ -31,7 +32,7 @@ describe('emitGrammarMap, rust', () => {
 
 	beforeAll(async () => {
 		({ map, fits } = await typedOf('rust'));
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("types a flag a container's own token sets on what it holds: an inner attribute item sets inner on its attribute", () => {
 		expect(flagsAt(map, 'attribute')).toBe('"inner"');
@@ -100,7 +101,7 @@ describe('emitGrammarMap, python', () => {
 
 	beforeAll(async () => {
 		map = await mapOf('python');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("overrides a slot holding a token claimed as a path with the text it reads as, not the path's view", () => {
 		const names = armsAt(map, 'statement.import.from', 'names');
@@ -181,7 +182,7 @@ describe('emitGrammarMap, typescript', () => {
 
 	beforeAll(async () => {
 		map = await mapOf('typescript');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it('overrides no slot of a path the vocabulary declares as text', () => {
 		expect(entryOf(map, 'expression.call.import')?.split('\n').slice(1)).toEqual(['\t\t\treadonly $text: PortableTexts["expression.call.import"];']);
@@ -193,7 +194,7 @@ describe('emitGrammarMap, typescript', () => {
 
 	beforeAll(async () => {
 		map = await mapOf('typescript');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("admits a number path's own scalar, and a root path that builds by its value's type at each path it builds through, with that value's type", () => {
 		const inputs = map.slice(map.indexOf('\treadonly inputs: {\n'), map.indexOf('\n\t};\n', map.indexOf('\treadonly inputs: {\n')));

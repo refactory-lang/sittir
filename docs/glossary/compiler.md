@@ -5865,6 +5865,11 @@ A seq is the exception to bottom-up: its lists are read from its unlifted
 members (`liftTerminatedList`, then `liftSeq`), and each list's element is
 lifted afterwards.
 
+A token's rule is left as authored. The lift records a list's separator and
+modes but drops what the matcher needs to rebuild the token's language (a
+minimum count, a singleton rule, which side a terminator sits on), so the token
+interior composes its text pattern from the authored seq and repeat instead.
+
 #### body
 
 ```text
