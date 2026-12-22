@@ -312,7 +312,6 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	unicode_property_value_expression_group: new Set([90])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
-
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],

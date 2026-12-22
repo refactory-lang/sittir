@@ -227,7 +227,6 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	4: ['quantifier', 'predicate_type'],
 	19: ['predicate_type']
 };
-
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],

@@ -26,7 +26,7 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 		case 'verbatimValue':
 			return verbatim.read(value.text);
 		case 'objectValue': {
-			const object = t.object(...value.members.map((member) => ('spread' in member ? t.spreadElement(again(member.spread)) : t.pair({ key: key(member.key), value: again(member.value) }))));
+			const object = t.object(...value.members.map((member) => ('spread' in member ? t.spreadElement(again(member.spread)) : t.pair({ key: /^\d+$/.test(member.key) ? num(Number(member.key)) : key(member.key), value: again(member.value) }))));
 			return value.asConst ? t.asExpression({ expression: object, type: 'const' }) : object;
 		}
 	}

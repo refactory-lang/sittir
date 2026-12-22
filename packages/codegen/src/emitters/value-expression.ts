@@ -35,7 +35,7 @@ export const valueOfKindType = (type: TypeExpression): ValueExpression => {
 
 const IDENTIFIER_KEY = /^[A-Za-z_$][\w$]*$/;
 
-export const printObjectKey = (key: string): string => (IDENTIFIER_KEY.test(key) ? key : asciiJson(key));
+export const printObjectKey = (key: string): string => (IDENTIFIER_KEY.test(key) || /^\d+$/.test(key) ? key : asciiJson(key));
 
 export function verbatimValueTexts(value: ValueExpression): string[] {
 	switch (value.kind) {

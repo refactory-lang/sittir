@@ -90,14 +90,13 @@ describe('a wrapper over an enum-bearing slot accepts the enum members bare (rul
 
 	it('the emitted _BARE_ACCEPTS row carries the member ids', () => {
 		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('"type_annotation": new Set([1,2,3,5])');
+		expect(emitted).toContain('type_annotation: new Set([1, 2, 3, 5])');
 	});
 
 	it("the _ENUMS_OF_MEMBER table names each member id's enums, so a member id is admitted where one of them is", () => {
 		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
-		expect(emitted).toContain('const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {');
-		expect(emitted).toContain('  1: ["predefined_type"],');
-		expect(emitted).toContain('  2: ["predefined_type"],');
+		expect(emitted).toContain('const _ENUMS_OF_MEMBER: Record<number, readonly (string)[] | undefined> = {');
+		expect(emitted).toContain("1: ['predefined_type'], 2: ['predefined_type']");
 		expect(emitted).toContain('(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e))');
 	});
 

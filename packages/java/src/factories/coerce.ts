@@ -517,7 +517,6 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	107: ['floating_point_type'],
 	108: ['floating_point_type']
 };
-
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],

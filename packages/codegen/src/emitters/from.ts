@@ -1,6 +1,8 @@
-import type { ConstantItem, TypesEmitInput } from './inputs/types.ts';
-import { arrayValue, nameValue, newValue, stringValue } from './value-expression.ts';
-import { arrayType, genericType, predefinedType, readonlyType } from './type-expression.ts';
+import type { ConstantItem, TypesEmitInput, TypesItem } from './inputs/types.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import type { ValueExpression } from './inputs/value-expression.ts';
+import { arrayValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
+import { arrayType, genericType, predefinedType, readonlyType, unionType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -264,6 +266,33 @@ const KIND_LIST_TYPE = readonlyType(arrayType(predefinedType('string')));
 const SITE_MAP_TYPE = genericType('ReadonlyMap', predefinedType('string'), predefinedType('string'));
 
 const stringList = (texts: readonly string[]) => arrayValue(texts.map(stringValue));
+
+class TableMarks {
+	readonly #groups: (readonly ConstantItem[])[] = [];
+
+	mark(group: readonly ConstantItem[]): string {
+		return `\u0000${this.#groups.push(group) - 1}`;
+	}
+
+	items(lines: readonly string[]): TypesItem[] {
+		const items: TypesItem[] = [];
+		let text: string[] = [];
+		const flush = () => {
+			if (text.some((line) => line !== '')) items.push({ kind: 'text', site: 'coercer text', text: text.join('\n') });
+			text = [];
+		};
+		for (const line of lines) {
+			if (!line.startsWith('\u0000')) {
+				text.push(line);
+				continue;
+			}
+			flush();
+			items.push(...this.#groups[Number(line.slice(1))]!);
+		}
+		flush();
+		return items;
+	}
+}
 
 function internedKindTables(tables: InternedKindTables): ConstantItem[] {
 	const table = (name: string, type: typeof KIND_LIST_TYPE, value: ReturnType<typeof stringList>, comment?: readonly string[]): ConstantItem => ({
@@ -1363,11 +1392,7 @@ function scalarResolutionOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntr
 	};
 }
 
-function emitBareRoutingTables(
-	lines: string[],
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): void {
+function bareRoutingTables(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ConstantItem[] {
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
@@ -1391,16 +1416,19 @@ function emitBareRoutingTables(
 		});
 		if (ids.length > 0) accepts.push([kind, [...new Set(ids)].sort((a, b) => a - b)]);
 	}
-	lines.push(
-		`const _KIND_ID_STORED: ReadonlySet<number> = new Set(${asciiJson(idStored.sort((a, b) => a - b))});`
-	);
-	lines.push('const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {');
-	for (const [kind, ids] of accepts) lines.push(`  ${asciiJson(kind)}: new Set(${asciiJson(ids)}),`);
-	lines.push('};');
-	lines.push('const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {');
-	for (const [id, kinds] of [...enumsOfMember].sort((a, b) => a[0] - b[0]))
-		lines.push(`  ${id}: ${asciiJson(kinds)},`);
-	lines.push('};');
+	const table = (name: string, type: TypeExpression, value: ValueExpression): ConstantItem => ({ kind: 'constant', name, exported: false, type, value });
+	const setOf = (ids: readonly number[]) => newValue(nameValue('Set'), arrayValue(ids.map(numberValue)));
+	const recordType = (keyType: 'string' | 'number', valueType: TypeExpression) => genericType('Record', predefinedType(keyType), unionType([valueType, predefinedType('undefined')]));
+	const idSet = genericType('ReadonlySet', predefinedType('number'));
+	return [
+		table('_KIND_ID_STORED', idSet, setOf(idStored.sort((a, b) => a - b))),
+		table('_BARE_ACCEPTS', recordType('string', idSet), objectValue(accepts.map(([kind, ids]) => ({ key: kind, value: setOf(ids) })), false)),
+		table(
+			'_ENUMS_OF_MEMBER',
+			recordType('number', KIND_LIST_TYPE),
+			objectValue([...enumsOfMember].sort((a, b) => a[0] - b[0]).map(([id, kinds]) => ({ key: String(id), value: stringList(kinds) })), false)
+		)
+	];
 }
 
 const UNRESOLVED_VALUE = 'typeof v === "object" || typeof v === "number" || typeof v === "bigint" || typeof v === "boolean"';
@@ -1670,7 +1698,8 @@ function emitWrapWithChildrenTable(
 function emitResolverHelpers(
 	lines: string[],
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	marks: TableMarks
 ): void {
 	const { entries: registryEntries, textChecks } = buildLeafRegistryEntries(nodeMap, kindEntries);
 
@@ -1808,7 +1837,7 @@ function emitResolverHelpers(
 	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
 	lines.push('};');
 	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(tables.stringCapable)});`);
-	emitBareRoutingTables(lines, nodeMap, kindEntries);
+	lines.push(marks.mark(bareRoutingTables(nodeMap, kindEntries)));
 	lines.push('');
 
 	emitResolveOneHelper(lines, scalar.resolves);
@@ -2016,7 +2045,8 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 
 	finalize(): TypesEmitInput {
 		const lines = [...this.#preambleLines];
-		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries);
+		const tables = new TableMarks();
+		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries, tables);
 		lines.push('');
 		const tail: string[] = [];
 		for (const block of this.#output) {
@@ -2054,14 +2084,8 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 			}
 			return [l];
 		});
-		const kept = pruneUnusedImports([...pruned, ...tail], ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
-		const [, ...preamble] = kept.slice(0, kept.length - tail.length);
-		return {
-			items: [
-				{ kind: 'text', site: 'coercer preamble and helpers', text: preamble.join('\n') },
-				...internedKindTables(this.#kindTables),
-				{ kind: 'text', site: 'coercers and maps', text: tail.join('\n') }
-			]
-		};
+		const kept = pruneUnusedImports([...pruned, tables.mark(internedKindTables(this.#kindTables)), ...tail], ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]);
+		const [, ...module] = kept;
+		return { items: tables.items(module) };
 	}
 }
