@@ -95,7 +95,7 @@ export interface TypesModules {
 }
 
 export function printTypesInput(input: TypesEmitInput): string {
-	return [...input.items.map(printItem), ...(input.combinators ?? [])].join('\n');
+	return input.items.map(printItem).join('\n');
 }
 
 export function emitTypes(config: EmitTypesConfig): string {

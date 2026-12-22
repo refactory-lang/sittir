@@ -1,12 +1,12 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
-import type { BuilderNamespaceItem, ImportItem, ImportSpecifierInput, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
+import type { BuilderNamespaceItem, ImportItem, ImportSpecifierInput, InterfaceItem, KindNameReaderItem, ModuleImport, TextBlockItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
 import { printValueExpression } from './value-expression.ts';
 import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from './overlays/module.ts';
 
-export type DeclaredItem = Exclude<TypesItem, ModuleImport>;
+export type DeclaredItem = Exclude<TypesItem, ModuleImport | TextBlockItem>;
 
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
@@ -89,6 +89,8 @@ export function printItem(item: TypesItem): string {
 			return `import ${item.typeOnly ? 'type ' : ''}* as ${item.name} from ${asciiJson(item.source)};`;
 		case 'builderNamespace':
 			return `${commentOf(item)}${printBuilderNamespace(item)}`;
+		case 'text':
+			return item.text;
 		case 'exportFrom':
 			return `export { ${item.specifiers.map(printSpecifier).join(', ')} } from ${asciiJson(item.source)};`;
 		case 'constant':

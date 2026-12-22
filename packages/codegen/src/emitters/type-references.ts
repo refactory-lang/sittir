@@ -6,7 +6,7 @@ import { ANY_BUILDERS_TYPE } from './overlays/module.ts';
 
 type Declared = Exclude<TypesItem, ModuleImport> | NamespaceMember;
 
-export function referencedNames(items: readonly Declared[], text: readonly string[] = []): ReadonlySet<string> {
+export function referencedNames(items: readonly Declared[]): ReadonlySet<string> {
 	const names = new Set<string>();
 	const visit = (item: Declared): void => {
 		switch (item.kind) {
@@ -35,6 +35,9 @@ export function referencedNames(items: readonly Declared[], text: readonly strin
 				}
 				referencedValueNames(item.returns).forEach((name) => names.add(name));
 				return;
+			case 'text':
+				wordsOf(item.text).forEach((name) => names.add(name));
+				return;
 			case 'constant':
 				referencedTypeNames(item.type).forEach((name) => names.add(name));
 				referencedValueNames(item.value).forEach((name) => names.add(name));
@@ -45,7 +48,6 @@ export function referencedNames(items: readonly Declared[], text: readonly strin
 		}
 	};
 	items.forEach(visit);
-	for (const line of text) wordsOf(line).forEach((name) => names.add(name));
 	return names;
 }
 

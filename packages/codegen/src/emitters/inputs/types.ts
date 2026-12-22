@@ -136,9 +136,14 @@ export interface BuilderNamespaceItem {
 	readonly comment?: readonly string[];
 }
 
-export type TypesItem = ModuleImport | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem;
+export interface TextBlockItem {
+	readonly kind: 'text';
+	readonly site: string;
+	readonly text: string;
+}
+
+export type TypesItem = ModuleImport | TextBlockItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem | BuilderNamespaceItem | ConstantItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];
-	readonly combinators?: readonly string[];
 }

@@ -251,6 +251,10 @@ A value export of names another module declares, each optionally under another n
 
 A constant with its type and its value expression, exported or not, and the comment that leads it: `export const ir: Ir<typeof builders> = builderNamespace(builders)`. The names its type and value reference decide which imports the module keeps.
 
+### `packages/codegen/src/emitters/inputs/types.ts::TextBlockItem`
+
+Source text a module still carries as text, at the position it takes in the module, under the name of the site that produces it. Each site is listed in its module's none-remains test, and the task that converts it removes it. Imports derive from the names its text refers to.
+
 ### `packages/codegen/src/emitters/inputs/types.ts::BuilderNamespaceDecl`
 
 One local of the builder namespace function: its name, its type and the value it is bound to.

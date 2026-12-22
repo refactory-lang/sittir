@@ -149,9 +149,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 						{ name: 'y', type: lookupType(typeIdentifier('Builders'), literalType('y')), value: objectValue([{ key: 'a', value: nameValue('x') }, { key: 'a-b', value: nameValue('x') }, { spread: nameValue('rest') }], true) }
 					],
 					returns: callValue(dottedValue('Object', 'freeze'), nameValue('y'))
-				}
-			],
-			combinators: ['export const make = 1;']
+				},
+				{ kind: 'text', site: 'combinators', text: 'export const make = 1;' }
+			]
 		});
 		expect(text).toBe(
 			"export interface Ir<Builders extends AnyBuilders> {\n\treadonly a: Builders['buildA'];\n}\n\nexport function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {\n\tconst $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];\n\tconst x: typeof F.buildX = K.make($at('buildA'), TSKindId.Foo, 'text');\n\tconst y: Builders['y'] = { a: x, 'a-b': x, ...rest } as const;\n\treturn Object.freeze(y);\n}\n\nexport const make = 1;\n"

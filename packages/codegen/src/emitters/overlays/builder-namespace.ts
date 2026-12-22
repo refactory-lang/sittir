@@ -22,7 +22,7 @@ import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, builderKey
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { genericType, keyofType, lookupType, propertyName, typeIdentifier, typeofType, unionType } from '../type-expression.ts';
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
-import type { ImportSpecifierInput, ModuleImport, TypeParameter, TypesEmitInput } from '../inputs/types.ts';
+import type { ImportSpecifierInput, ModuleImport, TextBlockItem, TypeParameter, TypesEmitInput } from '../inputs/types.ts';
 import type { DeclaredItem } from '../type-items.ts';
 import { referencedNames, usedImports as usedModuleImports } from '../type-references.ts';
 
@@ -96,10 +96,10 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 		typeOnly,
 		specifiers: names.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]]
 	});
-	const moduleOf = (candidates: readonly ModuleImport[], items: readonly DeclaredItem[], combinators?: readonly string[]): TypesEmitInput => ({
-		items: [...usedModuleImports(candidates, referencedNames(items, combinators)), ...items],
-		...(combinators === undefined || combinators.length === 0 ? {} : { combinators })
-	});
+	const moduleOf = (candidates: readonly ModuleImport[], items: readonly DeclaredItem[], text?: { readonly site: string; readonly lines: readonly string[] }): TypesEmitInput => {
+		const all: (DeclaredItem | TextBlockItem)[] = text === undefined || text.lines.length === 0 ? [...items] : [...items, { kind: 'text', site: text.site, text: text.lines.join('\n') }];
+		return { items: [...usedModuleImports(candidates, referencedNames(all)), ...all] };
+	};
 	const builderParameter = (constrained = true): TypeParameter => ({ name: BUILDERS_TYPE, ...(constrained ? { constraint: typeIdentifier(ANY_BUILDERS_TYPE) } : {}) });
 	const members = (rows: readonly { readonly name: string; readonly type: TypeExpression }[]): PropertySignature[] => rows.map((row) => ({ name: propertyName(row.name), readonly: true, type: row.type }));
 
@@ -117,7 +117,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			{ kind: 'typeAlias', name: ANY_BUILDERS_TYPE, exported: true, type: unionType(BUILDER_SURFACES.map((surface) => typeofType(buildersTypeOf(surface)))) },
 			{ kind: 'interface', name: ROUTES_TYPE, exported: true, typeParameters: [builderParameter()], members: members(decls.map((decl) => ({ name: decl.name, type: decl.type }))) }
 		],
-		combinatorBody
+		{ site: 'combinators', lines: combinatorBody }
 	);
 
 	const groupsUseBuilders = [...groups.values()].some((groupMembers) => groupMembers.usesBuilders);
@@ -174,7 +174,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			surface === 'loose'
 				? { kind: 'exportFrom', source: './coerce.js', specifiers: keyed.map((node) => ({ name: node.fromFunctionName, local: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }
 				: { kind: 'exportFrom', source: './raw.js', specifiers: keyed.map((node) => ({ name: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
-		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namespaceOf('T', '../types.js'), exported], [], seated);
+		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namespaceOf('T', '../types.js'), exported], [], { site: 'seated builders', lines: seated });
 	};
 
 	return {

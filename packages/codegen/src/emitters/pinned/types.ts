@@ -177,6 +177,10 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return [leading(exportStarOf(item) as never, undefined, undefined, preface)];
 			case 'exportTypes':
 				return [leading(exportTypesOf(item) as never, undefined, undefined, preface)];
+			case 'text': {
+				const [first, ...rest] = read(item.text) as readonly unknown[];
+				return first === undefined ? [] : [leading(first as never, undefined, undefined, preface), ...rest];
+			}
 			case 'exportFrom':
 				return [leading(exportFromOf(item) as never, undefined, undefined, preface)];
 			case 'constant':
@@ -197,6 +201,6 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return [leading(namespaceFunction(item) as never, item.comment, undefined, preface)];
 		}
 	};
-	const statements = [...input.items.flatMap((item, index) => statementsOf(item, index === 0 ? [header()] : [])), ...(input.combinators === undefined ? [] : read(input.combinators.join('\n')))];
+	const statements = input.items.flatMap((item, index) => statementsOf(item, index === 0 ? [header()] : []));
 	return { root: t.program({ statements: statements as Statements }), diagnostics: [] };
 }
