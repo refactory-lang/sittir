@@ -277,7 +277,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.predicate({
 				prefix: '#',
 				name: { $type: TSKindId.ImmediateIdentifier, text: 'test' } as never,
-				type: '?'
+				type: TSKindId.Qmark
 			});
 			expect(node.$type).toBe(TSKindId.Predicate);
 			expectBuiltNode(node);
@@ -286,7 +286,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.predicate({
 				prefix: '#',
 				name: { $type: TSKindId.ImmediateIdentifier, text: 'test' } as never,
-				type: '?'
+				type: TSKindId.Qmark
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -295,12 +295,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('list_element_quantifier', () => {
 		it('factory produces correct type', () => {
-			const node = ir.listElementQuantifier({ quantifier: '*' });
+			const node = ir.listElementQuantifier({ quantifier: TSKindId.Star });
 			expect(node.$type).toBe(TSKindId.ListElementQuantifier);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.listElementQuantifier({ quantifier: '*' });
+			const node = ir.listElementQuantifier({ quantifier: TSKindId.Star });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

@@ -2851,6 +2851,7 @@ export interface UnqualifiedObjectCreationExpression {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 		readonly type: _W1;
 	};
 	readonly __slotHints__?: {
@@ -3071,6 +3072,7 @@ export interface MethodReference {
 	};
 	readonly __shadowedTexts__?: {
 		readonly content: _W1;
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.MethodReference.Config>['content']>;
@@ -4335,10 +4337,7 @@ export interface RequiresModuleDirective {
 		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
-		readonly modifiers?: readonly KindEnum<
-			'transitive' | 'static',
-			TSKindId.TransitiveKeyword | TSKindId.StaticKeyword
-		>[];
+		readonly modifiers?: readonly KindEnum<never, TSKindId.TransitiveKeyword | TSKindId.StaticKeyword>[];
 	};
 	readonly __refusedWords__?: {
 		readonly module: _W0;
@@ -6970,6 +6969,9 @@ export interface ExplicitConstructorInvocationArm1 {
 	readonly __looseHints__?: {
 		readonly type_arguments?: readonly (Type | Wildcard)[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
 		readonly constructor_: SlotHint<NonNullable<T.ExplicitConstructorInvocationArm1.Config>['constructor_']>;
@@ -7002,6 +7004,9 @@ export interface ExplicitConstructorInvocationArm2 {
 	};
 	readonly __refusedWords__?: {
 		readonly object: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.ExplicitConstructorInvocationArm2.Config>['object']>;
@@ -7145,6 +7150,7 @@ export interface ObjectCreationExpressionArm {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 		readonly type: _W1;
 	};
 	readonly __slotHints__?: {
@@ -7193,6 +7199,9 @@ export interface MethodInvocationArm {
 	readonly __refusedWords__?: {
 		readonly object: _W0;
 		readonly property: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.MethodInvocationArm.Config>['object']>;
@@ -8240,9 +8249,6 @@ export interface OptionsHintMap {
 	tryStatementFinally: TryStatementFinally.Hints;
 	updateExpressionPostfix: UpdateExpressionPostfix.Hints;
 	updateExpressionPrefix: UpdateExpressionPrefix.Hints;
-	decimalFloatingPointLiteralArm4Arm1: DecimalFloatingPointLiteralArm4Arm1.Hints;
-	decimalFloatingPointLiteralArm4Arm2: DecimalFloatingPointLiteralArm4Arm2.Hints;
-	hexFloatingPointLiteralArm1: HexFloatingPointLiteralArm1.Hints;
 }
 
 export namespace Program {
@@ -12055,51 +12061,6 @@ export namespace UpdateExpressionPrefix {
 			readonly before?: LayoutKindId;
 			readonly operator?: {
 				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace DecimalFloatingPointLiteralArm4Arm1 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace DecimalFloatingPointLiteralArm4Arm2 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace HexFloatingPointLiteralArm1 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
 			};
 		};
 	}

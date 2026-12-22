@@ -3020,21 +3020,7 @@ export interface TokenBindingPattern {
 	};
 	readonly __inputHints__?: {
 		readonly fragment: KindEnum<
-			| 'block'
-			| 'expr'
-			| 'expr_2021'
-			| 'ident'
-			| 'item'
-			| 'lifetime'
-			| 'literal'
-			| 'meta'
-			| 'pat'
-			| 'pat_param'
-			| 'path'
-			| 'stmt'
-			| 'tt'
-			| 'ty'
-			| 'vis',
+			never,
 			| TSKindId.BlockKeyword
 			| TSKindId.ExprKeyword
 			| TSKindId.Expr2021Keyword
@@ -13116,7 +13102,6 @@ export interface OptionsHintMap {
 	unitExpression: UnitExpression.Hints;
 	tokenTreePunctuation: TokenTreePunctuation.Hints;
 	tokenKeywords: TokenKeywords.Hints;
-	charLiteralEmpty: CharLiteralEmpty.Hints;
 }
 
 export namespace SourceFile {
@@ -18335,17 +18320,6 @@ export namespace TokenKeywords {
 				readonly before?: LayoutKindId;
 			};
 			readonly whileKeyword?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace CharLiteralEmpty {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly squote?: {
 				readonly after?: LayoutKindId;
 				readonly before?: LayoutKindId;
 			};

@@ -7,7 +7,7 @@ import { listEntryName, nodelessNamesOf, rulesEqual, supertypesOf } from '../rul
 import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import type { CopyEffect, CopyOrigin, Effect, NarrowingOrigin } from './effects.ts';
 
-export type VerbRefusalCode = 'edit-site-missing' | 'edit-entry-invalid' | 'narrow-invalid' | 'rename-invalid' | 'merge-invalid' | 'edit-site-conflict' | 'rule-name-taken';
+export type VerbRefusalCode = 'edit-site-missing' | 'edit-entry-invalid' | 'narrow-invalid' | 'rename-invalid' | 'merge-invalid' | 'edit-site-conflict' | 'rule-name-taken' | 'alias-target-invalid';
 
 export class VerbRefusal extends Error {
 	readonly code: VerbRefusalCode;

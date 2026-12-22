@@ -5561,7 +5561,6 @@ export interface OptionsHintMap {
 	channelTypeBidirectional: ChannelTypeBidirectional.Hints;
 	channelTypeSendOnly: ChannelTypeSendOnly.Hints;
 	channelTypeReceiveOnly: ChannelTypeReceiveOnly.Hints;
-	floatLiteralArm2: FloatLiteralArm2.Hints;
 }
 
 export namespace SourceFile {
@@ -7788,21 +7787,6 @@ export namespace ChannelTypeReceiveOnly {
 			};
 			readonly ltDash?: {
 				readonly after?: LayoutKindId;
-			};
-		};
-	}
-}
-
-export namespace FloatLiteralArm2 {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly dash?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
-			};
-			readonly plus?: {
-				readonly after?: LayoutKindId;
-				readonly before?: LayoutKindId;
 			};
 		};
 	}

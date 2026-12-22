@@ -32,6 +32,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	memberStorage,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -427,7 +428,7 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	92, 93, 94, 95, 96, 97, 98, 102, 103, 104, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
 	124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160,
 	161, 162, 163, 164, 165, 166, 168, 170, 171, 172, 173, 174, 179, 181, 182, 183, 184, 185, 186, 187, 188, 198, 228,
-	256, 280, 281, 282, 283, 284, 327, 328, 365, 368, 409, 410, 418, 445, 446, 454, 517
+	256, 280, 281, 282, 283, 284, 328, 365, 409, 410, 418, 445, 446, 454, 517
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	namespace_export: new Set([1, 429, 430]),
@@ -515,39 +516,39 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	omitting_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	adding_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	opting_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	asserts: new Set([1, 280, 353]),
 	asserts_annotation: new Set([1, 280, 338, 353]),
 	optional_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	rest_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	template_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	type_predicate_annotation: new Set([353]),
 	type_query_call_expression: new Set([285]),
@@ -555,7 +556,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	index_type_query: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	literal_type: new Set([
 		109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 282, 283, 284, 405, 429, 430
@@ -563,43 +564,43 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	flow_maybe_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	parenthesized_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	type_arguments: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 392, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 392, 394, 405, 429, 430, 517
 	]),
 	type_parameters: new Set([1, 374, 393]),
 	default_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	constraint: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	array_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	tuple_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	readonly_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	export_specifiers: new Set([1, 195, 429, 430]),
 	import_specifiers: new Set([419, 420]),
@@ -617,13 +618,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	types: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	type_parameters_elements: new Set([1, 374]),
 	tuple_type_members: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		245, 280, 282, 283, 284, 336, 337, 341, 342, 343, 344, 346, 349, 350, 351, 352, 355, 356, 357, 358, 359, 360, 361,
-		363, 365, 366, 367, 368, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
+		363, 365, 366, 367, 370, 379, 380, 381, 382, 383, 384, 394, 405, 429, 430, 517
 	]),
 	import_clause_group: new Set([1, 202, 203, 386, 419, 420]),
 	ambient_declaration_global: new Set([212]),
@@ -6948,18 +6949,14 @@ export function resolveRequiredParameter_decorators(
 export function resolveRequiredParameter_accessibilityModifier(
 	value: T.RequiredParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.RequiredParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'RequiredParameter.accessibilityModifier'
 	);
 }
 
@@ -7033,18 +7030,14 @@ export function resolveOptionalParameter_decorators(
 export function resolveOptionalParameter_accessibilityModifier(
 	value: T.OptionalParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.OptionalParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'OptionalParameter.accessibilityModifier'
 	);
 }
 
@@ -8632,18 +8625,14 @@ export function coerceToCallSignature(input?: T.CallSignature.Loose): ReturnType
 export function resolvePropertySignature_accessibilityModifier(
 	value: T.PropertySignature.LooseConfig['accessibilityModifier']
 ): Admit<T.PropertySignature['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'PropertySignature.accessibilityModifier'
 	);
 }
 
@@ -12274,18 +12263,14 @@ export function resolveSetterParameter_decorators(
 export function resolveSetterParameter_accessibilityModifier(
 	value: T.SetterParameter.LooseConfig['accessibilityModifier']
 ): Admit<T.SetterParameter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'SetterParameter.accessibilityModifier'
 	);
 }
 
@@ -12344,18 +12329,14 @@ export function coerceToSetterParameter(input: T.SetterParameter.Loose): ReturnT
 export function resolveMethodDefinitionPlain_accessibilityModifier(
 	value: T.MethodDefinitionPlain.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionPlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodDefinitionPlain.accessibilityModifier'
 	);
 }
 
@@ -12475,18 +12456,14 @@ export function coerceToMethodDefinitionPlain(
 export function resolveMethodDefinitionGetter_accessibilityModifier(
 	value: T.MethodDefinitionGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodDefinitionGetter.accessibilityModifier'
 	);
 }
 
@@ -12548,18 +12525,14 @@ export function coerceToMethodDefinitionGetter(
 export function resolveMethodDefinitionSetter_accessibilityModifier(
 	value: T.MethodDefinitionSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodDefinitionSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodDefinitionSetter.accessibilityModifier'
 	);
 }
 
@@ -12624,18 +12597,14 @@ export function coerceToMethodDefinitionSetter(
 export function resolveMethodSignaturePlain_accessibilityModifier(
 	value: T.MethodSignaturePlain.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignaturePlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodSignaturePlain.accessibilityModifier'
 	);
 }
 
@@ -12748,18 +12717,14 @@ export function coerceToMethodSignaturePlain(
 export function resolveMethodSignatureGetter_accessibilityModifier(
 	value: T.MethodSignatureGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignatureGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodSignatureGetter.accessibilityModifier'
 	);
 }
 
@@ -12814,18 +12779,14 @@ export function coerceToMethodSignatureGetter(
 export function resolveMethodSignatureSetter_accessibilityModifier(
 	value: T.MethodSignatureSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.MethodSignatureSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'MethodSignatureSetter.accessibilityModifier'
 	);
 }
 
@@ -12883,18 +12844,14 @@ export function coerceToMethodSignatureSetter(
 export function resolveAbstractMethodSignaturePlain_accessibilityModifier(
 	value: T.AbstractMethodSignaturePlain.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignaturePlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'AbstractMethodSignaturePlain.accessibilityModifier'
 	);
 }
 
@@ -12986,18 +12943,14 @@ export function coerceToAbstractMethodSignaturePlain(
 export function resolveAbstractMethodSignatureGetter_accessibilityModifier(
 	value: T.AbstractMethodSignatureGetter.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignatureGetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'AbstractMethodSignatureGetter.accessibilityModifier'
 	);
 }
 
@@ -13045,18 +12998,14 @@ export function coerceToAbstractMethodSignatureGetter(
 export function resolveAbstractMethodSignatureSetter_accessibilityModifier(
 	value: T.AbstractMethodSignatureSetter.LooseConfig['accessibilityModifier']
 ): Admit<T.AbstractMethodSignatureSetter['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'AbstractMethodSignatureSetter.accessibilityModifier'
 	);
 }
 
@@ -13122,18 +13071,14 @@ export function resolvePublicFieldDefinitionPlain_declare(
 export function resolvePublicFieldDefinitionPlain_accessibilityModifier(
 	value: T.PublicFieldDefinitionPlain.LooseConfig['accessibilityModifier']
 ): Admit<T.PublicFieldDefinitionPlain['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'PublicFieldDefinitionPlain.accessibilityModifier'
 	);
 }
 
@@ -13240,18 +13185,14 @@ export function resolvePublicFieldDefinitionAccessor_decorators(
 export function resolvePublicFieldDefinitionAccessor_accessibilityModifier(
 	value: T.PublicFieldDefinitionAccessor.LooseConfig['accessibilityModifier']
 ): Admit<T.PublicFieldDefinitionAccessor['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'PublicFieldDefinitionAccessor.accessibilityModifier'
 	);
 }
 
@@ -13400,18 +13341,14 @@ export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 export function resolveConstructorDeclaration_accessibilityModifier(
 	value: T.ConstructorDeclaration.LooseConfig['accessibilityModifier']
 ): Admit<T.ConstructorDeclaration['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'ConstructorDeclaration.accessibilityModifier'
 	);
 }
 
@@ -13465,18 +13402,14 @@ export function resolveReceiverParameterDeclaration_decorators(
 export function resolveReceiverParameterDeclaration_accessibilityModifier(
 	value: T.ReceiverParameterDeclaration.LooseConfig['accessibilityModifier']
 ): Admit<T.ReceiverParameterDeclaration['_accessibility_modifier']> {
-	return coerceKindEnumStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
+	return memberStorage<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword>(
 				value,
 				'accessibility_modifier'
 			)
 		),
-		[
-			['public', TSKindId.PublicKeyword] as const,
-			['private', TSKindId.PrivateKeyword] as const,
-			['protected', TSKindId.ProtectedKeyword] as const
-		]
+		'ReceiverParameterDeclaration.accessibilityModifier'
 	);
 }
 

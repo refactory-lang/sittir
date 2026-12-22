@@ -902,6 +902,7 @@ function dummyValueForField(
 		const enumKind = depth === 0 ? undefined : storageInfo.enumKinds[0];
 		if (enumKind !== undefined && hasCatalogEntry(kindEntries, enumKind)) return kindDiscriminantExpr(enumKind, nodeMap, kindEntries);
 		const text = storageInfo.texts[0];
+		if (text !== undefined && !storageInfo.spelled) return kindEnumTextExpr(text, kindEntries);
 		if (text !== undefined) options?.texts?.push(text);
 		return text !== undefined ? asciiJson(text) : "'test' as any";
 	}
