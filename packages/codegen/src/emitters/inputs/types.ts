@@ -1,5 +1,5 @@
 import type { KindRefInput } from './guards.ts';
-import type { TypeExpression } from './type-expression.ts';
+import type { PropertySignature, TypeExpression } from './type-expression.ts';
 
 export interface VerbatimItem {
 	readonly kind: 'verbatim';
@@ -11,6 +11,13 @@ export interface TypeAliasItem {
 	readonly name: string;
 	readonly exported: boolean;
 	readonly type: TypeExpression;
+	readonly comment?: readonly string[];
+}
+
+export interface InterfaceItem {
+	readonly kind: 'interface';
+	readonly name: string;
+	readonly members: readonly PropertySignature[];
 	readonly comment?: readonly string[];
 }
 
@@ -54,7 +61,7 @@ export interface KindNameReaderItem {
 	readonly comment?: readonly string[];
 }
 
-export type TypesItem = VerbatimItem | TypeAliasItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
+export type TypesItem = VerbatimItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];

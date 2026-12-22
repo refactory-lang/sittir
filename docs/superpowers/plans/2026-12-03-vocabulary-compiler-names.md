@@ -572,7 +572,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('a declaration tsc refuses after declare')`, in the file's `errorsOf` form.
     - It rejects the ten witness texts. All are red at 6a56399a6.
     - It accepts the sixteen texts under "What stays accepted". tsc accepts all sixteen, `declare module 'm' {}` in a script (checked).
-  - **Placement:** on the rule-library branch, its own commit after V7's: the grammar, the tests and the regenerated outputs.
+  - **Placement:** the vocabulary branch refuses `declare declare` and `declare using`. The other three arms go in one PR with V10 and V11, after the vocabulary PR: the grammar, the tests and the regenerated outputs.
   - **Not in this row:**
     - A body inside `declare namespace`, `declare global` or `declare module`. tsc refuses `using`, statements and implementations there, and a namespace nested inside inherits the refusal. That proposal goes to brainstorm separately.
     - `declare module.exports: T`, Flow's form and `ambient_declaration`'s `module` arm, which tsc refuses (TS1005, checked). It's V9's.
@@ -607,7 +607,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - `ambient_declaration` loses its `module` variant;
     - the portable path `declaration.module_property` goes, with `declaration.ambient`'s `body` arm for it.
   - **Tests, red first.** `packages/typescript/tests/acceptance.test.ts`'s V8 `describe` also rejects `declare module.exports: number;\n`, which is red at 6a56399a6. It accepts the five texts above that tsc takes, which is all of them except `declare module M {}`.
-  - **Placement:** on the rule-library branch, its own commit after V8's: the grammar, the bindings line, the vocabulary path, the tests and the regenerated outputs.
+  - **Placement:** on the vocabulary branch, its own commit beside § M and before the final gate: the grammar, the bindings line, the vocabulary path, the tests and the regenerated outputs.
 - **V10:** an ambient body holds declarations only. tsc calls everything under `declare` an ambient context: the body of `declare namespace`, `declare module` or `declare global`, and of a namespace or module nested in one. Upstream holds `statement_block` in each body, and that block holds any `statement`. The user picked this tier (2026-12-07): the statement level only, measured at 3.2% with no conflict.
   - **What this row refuses** in an ambient body. tsc 7.1.0-beta strict, 7.1.0-beta sloppy script and 6.0.3 strict give the same codes (checked, 2026-12-07):
     - any statement that isn't a declaration (TS1036): `declare namespace N { f(); }`, `declare global { if (x) {} }`, `declare module 'm' { f(); }`, `declare namespace N { ; }`, and `export declare namespace N { f(); }` through V8's site;
@@ -732,7 +732,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
     - It rejects the thirteen witness texts, red at 6a56399a6.
     - It accepts the five texts under "What stays accepted", and also `declare namespace N { export const y: number; export function g(): void; export namespace B { let z: number; } }` and `declare module 'm' { export default M; export = M; export * from 'x'; export { a } from 'b'; }`, which keep the export forms the copy leaves unchanged (measured).
     - The two local corpus entries above.
-  - **Placement:** on the rule-library branch, its own commit after V9's and after item 24 of the rule-library plan's tooling list: the grammar, the tests, the corpus entries and the regenerated outputs.
+  - **Placement:** in the PR after the vocabulary PR, its own commit after V8's three remaining arms. `ambient_declaration_global` is written as an edit on the minted rule, since an authored rule can't share a minted name with another body: the grammar, the tests, the corpus entries and the regenerated outputs.
 - **V11:** `module` takes only a string name. TypeScript spells an internal module `namespace`. tsc 7.1.0-beta and 6.0.3 refuse `module` with an identifier or qualified name as an error, TS1540: "A 'namespace' declaration should not be declared using the 'module' keyword". It does so in strict, sloppy and module code, and `--ignoreDeprecations 6.0` doesn't silence it (checked, 2026-12-07). Not checked: tsc 5.x, which isn't installed here. The user ruled to refuse it (2026-12-07, "refuse it").
   - **What this row refuses** (TS1540 in every mode above): `module M {}`, `declare module M {}`, `declare module Foo.Bar {}`, `export module M {}`, and `declare namespace A { module B {} }` through V10's ambient copy.
   - **What stays accepted** (checked): `declare module 'm' {}`, `namespace N {}`, `declare namespace N.M {}` and `module.exports = 1;`.
@@ -766,7 +766,7 @@ Each removes the arm with a grammar edit: a member-level edit for V1–V4 and V9
   - **Parser size and states,** against the V10 scratch build: `STATE_COUNT` 8057 (+10, 0.12%), `LARGE_STATE_COUNT` 1034, `SYMBOL_COUNT` 529 (+2) and `SUPERTYPE_COUNT` 42, with `parser.c` +0.14% and `parser.wasm` +0.33%. No conflict is added. The regen measures against V10's commit, and a rise of more than 10% in `STATE_COUNT` is a stop.
   - **API rows:** no kind or path changes. `module`'s `name` slot narrows from a string, identifier or qualified name to a string, in read and build. So `declaration.module.external`'s `name` takes a string only, and `ir.module({ name })` with an identifier is a type error.
   - **Tests, red first:** `packages/typescript/tests/acceptance.test.ts` gains `describe('module takes a string name')`. It rejects the five witness texts, red at 6a56399a6, and accepts the four texts above. The five corpus entries above.
-  - **Placement:** on the rule-library branch, its own commit after V10's: the grammar, the tests, the corpus entries and the regenerated outputs.
+  - **Placement:** in the same PR, its own commit after V10's: the grammar, the tests, the corpus entries and the regenerated outputs.
 
 ### E: a comma with no meaning to name
 

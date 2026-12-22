@@ -38,7 +38,7 @@ describe('__slotHints__', () => {
 	});
 	it('the ordinary list stamps its admitted items and delimiter options', () => {
 		const list = interfaceBlock(rustTypes(), 'ParametersElements').replace(/\s+/g, ' ');
-		expect(list).toContain('$listView: ListViewHint< T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } >');
+		expect(list).toContain('$listView: ListViewHint< T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken; } >');
 	});
 	it('a list slot reads as the stored list node', () => {
 		const ps = interfaceBlock(rustTypes(), 'Parameters').replace(/\s+/g, ' ');
