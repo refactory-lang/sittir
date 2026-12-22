@@ -1789,7 +1789,7 @@ An arm's text pick, or `undefined` for an arm chosen without one.
 
 ### `packages/common/src/portable/facts.ts::armsHeld`
 
-The arms of one kind on one path that a node is read through, when some are picked by a slot's text and others are not: the picked arms whose test holds, and otherwise the rest. Arms that disagree on a slot's route or preset must not be read together; a combined `__len__` would take the whole parameter list beside the arm that writes `self` itself. Where no arm is picked, or every one is, all of them are returned.
+The arms of one kind on one path that a node is read through, when some are picked by a slot's text and others are not: the picked arms whose test holds, and otherwise the rest. Arms that disagree on a slot's route or preset must not be read together; a combined `__len__` would take the whole parameter list beside the arm that writes `self` itself. Where no arm is picked, or every one is and no test holds, all of them are returned.
 
 ### `packages/common/src/portable/facts.ts::respelledFlags`
 
