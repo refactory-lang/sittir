@@ -68,6 +68,15 @@ export function clearedEmptyChoicesWithin<T>(rule: T, records: readonly string[]
 	return withEmptyChoices(rebuilt, kept) as T;
 }
 
+export function withEmptyChoicesWithin<T>(rule: T, records: ReadonlyMap<object, readonly string[]>): T {
+	if (!isRuleNode(rule) || records.size === 0) return rule;
+	const members = Array.isArray(rule.members) ? rule.members.map((member: unknown) => withEmptyChoicesWithin(member, records)) : undefined;
+	const content = withEmptyChoicesWithin(rule.content, records);
+	const unchanged = content === rule.content && (members === undefined || members.every((member, i) => member === (rule.members as unknown[])[i]));
+	const rebuilt = unchanged ? rule : { ...rule, ...(members === undefined ? {} : { members }), ...(rule.content === undefined ? {} : { content }) };
+	return withEmptyChoices(rebuilt, records.get(rule) ?? []) as T;
+}
+
 export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {
 	if (records.length === 0) return rule;
 	const node = rule as { annotations?: RuleAnnotationsShape };

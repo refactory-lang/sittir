@@ -3,6 +3,7 @@ import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableTypedInput } from '../typed.ts';
 import { tmpdir } from 'node:os';
+import { SHARED_HOOK_MS } from './shared-generated.ts';
 
 const typedInputs = new Map<string, PortableTypedInput>();
 
@@ -15,7 +16,7 @@ let exact: ExactSlots;
 
 beforeAll(async () => {
 	exact = await exactOf('rust');
-}, 120_000);
+}, SHARED_HOOK_MS);
 
 const setIn = (slots: ExactSlots, path: string, slot: string) => {
 	const set = slots.get(path)?.get(slot);
@@ -110,7 +111,7 @@ describe('exactSlotsOf, python', () => {
 
 	beforeAll(async () => {
 		python = await exactOf('python');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("gives no preset reason to a name its read entry tests with eq: __init__ reads as a constructor", () => {
 		expect(setIn(python, 'statement.block', 'statements').raw.map((arm) => arm.kind)).not.toContain('method_declaration');
@@ -136,7 +137,7 @@ describe('exactSlotsOf, typescript', () => {
 
 	beforeAll(async () => {
 		typescript = await exactOf('typescript');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it('gives no preset reason to a keyword its read entry pins: let or const, export default', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
