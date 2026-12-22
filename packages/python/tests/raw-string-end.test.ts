@@ -11,19 +11,26 @@ const bytes = (hex: string): string => String.fromCharCode(...hex.split(' ').map
 const PREFIXES = ['r', 'R', 'rb', 'rB', 'Rb', 'RB', 'br', 'bR', 'Br', 'BR', 'rf', 'rF', 'Rf', 'RF', 'fr'] as const;
 const BREAKS = ['\r\n', '\r', '\n'] as const;
 
-const ENDS = ['"', "'", '"""', "'''"].flatMap((quote) => BREAKS.flatMap((lineBreak) => [`\\${lineBreak}`, `\\\\${lineBreak}`, `\\\\\\${lineBreak}`].map((content) => ({ quote, content }))));
+const SINGLE = ['"', "'"] as const;
+const TRIPLE = ['"""', "'''"] as const;
+
+const ENDS = [
+	...SINGLE.flatMap((quote) => BREAKS.flatMap((lineBreak) => [`\\${lineBreak}`, `\\\\\\${lineBreak}`].map((content) => ({ quote, content })))),
+	...TRIPLE.flatMap((quote) => BREAKS.flatMap((lineBreak) => [`\\${lineBreak}`, `\\\\${lineBreak}`, `\\\\\\${lineBreak}`].map((content) => ({ quote, content }))))
+];
 
 describe.each([
 	['arena records', {}],
 	['objects', { nodeStorage: 'object' }]
 ] as const)('a raw string end the scanner closes after a line break, under %s', (_storage, storage) => {
 	const open = () => createEngine(python, { api: 'strict', ...storage });
-	const readEnd = async (engine: Awaited<ReturnType<typeof open>>, source: string): Promise<{ read: Read; carried: string[] }> => {
+	const readEnd = async (engine: Awaited<ReturnType<typeof open>>, source: string): Promise<{ read: Read; carried: string[]; value: unknown; errors: unknown }> => {
 		const runtime = await portableRuntime(engine);
 		const carried: string[] = [];
-		runtime.read(engine.parse(source) as never, (node, carry) => carried.push(`${engine.trivia.kindName(node.$type)}:${carry.reason}`));
+		const parsed = engine.parse(source) as unknown as { readonly $errors: unknown };
+		const portable = runtime.read(parsed as never, (node, carry) => carried.push(`${engine.trivia.kindName(node.$type)}:${carry.reason}`)) as { readonly statements: readonly unknown[] };
 		const statements = (engine.parse(source) as unknown as { statements(): readonly { statements(): readonly { content(): Read }[] }[] }).statements();
-		return { read: statements[0]!.statements()[0]!.content(), carried };
+		return { read: statements[0]!.statements()[0]!.content(), carried, value: portable.statements[0], errors: parsed.$errors };
 	};
 
 	it.each([
@@ -33,8 +40,10 @@ describe.each([
 		['72 22 5c 0a 22', '5c 0a', '22']
 	])('reads the end of %s as content %s and quote %s, with no opaque carry', async (source, content, quote) => {
 		using engine = await open();
-		const { read, carried } = await readEnd(engine, `${bytes(source)}\n`);
+		const { read, carried, value, errors } = await readEnd(engine, `${bytes(source)}\n`);
+		expect(errors).toEqual([]);
 		expect(carried).toEqual([]);
+		expect(value).toMatchObject({ $value: bytes(content) });
 		expect(read.stringEnd().content()).toBe(bytes(content));
 		expect(read.stringEnd().quote()).toBe(bytes(quote));
 		expect(read.contents().map(String).join('')).toBe('');
@@ -46,9 +55,10 @@ describe.each([
 		for (const prefix of PREFIXES) {
 			for (const { quote, content } of ENDS) {
 				const source = `${prefix}${quote}${content}${quote}\n`;
-				const { read, carried } = await readEnd(engine, source);
+				const { read, carried, value, errors } = await readEnd(engine, source);
 				const held = read.stringEnd().content();
-				if (carried.length > 0 || held !== content || read.stringEnd().quote() !== quote || read.contents().length > 0) failures.push(`${JSON.stringify(source)} -> ${JSON.stringify(held)} ${JSON.stringify(carried)}`);
+				const projected = (value as { readonly $value?: unknown }).$value;
+				if (JSON.stringify(errors) !== '[]' || (!/f/i.test(prefix) && projected !== content) || carried.length > 0 || held !== content || read.stringEnd().quote() !== quote || read.contents().length > 0) failures.push(`${JSON.stringify(source)} -> ${JSON.stringify(held)} ${JSON.stringify(carried)}`);
 			}
 		}
 		expect(failures).toEqual([]);
