@@ -142,13 +142,30 @@ describe('alias() mints of a name the layer authors in rules:', () => {
 		for (const rule of [rules.src, rules.src2]) expect(JSON.stringify(rule)).toContain('"_shared"');
 	});
 
-	it('are compared with the body an authored rule copies under its own name', async () => {
+	it.each([
+		['another body', "seq($.a, '+', $.b)", ['a', '+', 'b']],
+		['an equal body', "seq(';', $.a)", [';', 'a']]
+	])('are refused where the authored rule is a copy under its own name, with %s', async (_case, seed, kept) => {
 		const { rules, codes } = await evaluatedWith(
-			`${ARMS}, _seed: ($) => seq($.a, '+', $.b)`,
-			"rules: { _shared: ($) => copy('_seed', { name: '_shared' }), src: ($, previous) => edit(previous, { '1/0': alias('shared') }) }"
+			`${ARMS}, _seed: ($) => ${seed}`,
+			"rules: { _shared: ($) => copy('_seed', { name: '_shared' }), use: ($) => seq('u', $._shared), src: ($, previous) => edit(previous, { '1/0': alias('shared') }) }"
 		);
 		expect(codes('rule-name-taken')).toEqual([taken('src')]);
-		expect(leavesOf(rules._shared)).toEqual(['a', '+', 'b']);
+		expect(leavesOf(rules._shared)).toEqual(kept);
+	});
+
+	it('report nothing for the authored rule they evaluated early, which reports for itself when it runs', async () => {
+		const ORIGIN = "_origin: ($) => edit(seq('[', choice(seq(';', $.a), $.b), ']'), { '1/0': alias('shared') })";
+		const { raw, codes } = await evaluatedWith('src: ($) => $.a', `rules: { src: ($) => $._origin, ${ORIGIN}, _shared: () => seq('s', copy('_origin', { name: '_other' })) }`);
+		expect(codes('rule-name-taken')).toEqual([taken('_origin')]);
+		expect(codes('edit-site-missing')).toEqual([]);
+		expect(Object.keys(raw.rules)).toContain('_origin');
+	});
+
+	it('leave one report of an entry the authored rule itself has refused', async () => {
+		const { codes } = await evaluatedWith(ARMS, `rules: { ${SRC}, _shared: ($) => edit(seq('~', $.a), { 7: field('x') }), use: ($) => seq('u', $._shared) }`);
+		expect(codes('rule-name-taken')).toEqual([taken('src')]);
+		expect(codes('edit-site-missing')).toEqual([expect.objectContaining({ ownerKind: '_shared' })]);
 	});
 
 	const INHERITED = `${ARMS}, use: ($) => seq('u', $._shared), _shared: ($) => seq(';', $.a)`;

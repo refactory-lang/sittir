@@ -421,11 +421,11 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
   - The declared families, read from the layer's alias effects, are an input to enrich and to the completion check (§1.3), so a declared merge passes the fixpoint check.
   - Layer 1 is exempt, because it writes tree-sitter's own aliases. The exemption covers showing a member under a name the base has. It never covers replacing that name's rule.
   - **A minted name.** An `alias` over structure, a `variant`, a `field` over a text and a `groups:` entry each mint a rule, and a mint never replaces another rule, nor does another rule silently replace a mint:
-    - two `alias` or `variant` entries of one layer that mint one name share the rule when their bodies are equal, and are `edit-site-conflict` when they differ;
+    - two `alias` or `variant` entries of one layer that mint one name share the rule when their bodies are equal, and are `edit-site-conflict` when they differ. Two `field` texts that spell one name differ, and the second is `rule-name-taken`;
     - a name that the layer authors in `rules:`, or that the base has, is shared when the bodies are equal and is `rule-name-taken` when they differ, in layer 1 too. The body compared is the one that rule has in this layer, with the layer's own edits;
-    - an `alias` or a `variant` that meets a copy of that name is `rule-name-taken`, whatever the body;
-    - a `field` text or a `groups:` entry that meets another mint or a copy of its name shares it when the bodies are equal, and is `rule-name-taken` when they differ;
-    - in each refusal the rule already there stays, also where a `groups:` entry meets it;
+    - a `groups:` entry is compared with those rules first, before any rule of the layer runs. One that is refused mints nothing and matches nothing. One that stands has its name like an authored rule, so an `alias`, a `variant` or a `field` that mints the name with another body is refused at its own site;
+    - a mint and a copy of one layer never share a name, whatever the bodies: the later one is `rule-name-taken`;
+    - in each refusal the rule already there stays, and the refused entry is dropped;
     - above layer 1, an `alias` that would mint a rule the base already has is `alias-target-invalid`, whatever the body, as the check above says.
   - Today this is `checkBindingPatches`, run on the bindings layer only.
 - **`variant`.**

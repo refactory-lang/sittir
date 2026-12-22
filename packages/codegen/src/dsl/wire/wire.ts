@@ -119,6 +119,7 @@ export interface WireContext {
 	readonly refineForms: Map<string, RefineForm[]>;
 	readonly refineDefaults: Map<string, string>;
 	readonly groups?: GroupsConfig;
+	readonly groupRules: Map<string, DeclaredPattern>;
 	readonly renderAs?: Readonly<Record<string, unknown>>;
 	visibleAs?: Readonly<Record<string, string>>;
 	renderAsProblems?: readonly RenderAsAliasProblem[];
@@ -175,6 +176,7 @@ export interface WireContext {
 	evaluatedBodies?: ReadonlyMap<string, unknown>;
 	readonly layerBodies: Map<string, unknown>;
 	readonly pendingRules: Map<string, RuleFn>;
+	readonly ruleDiagnostics: Map<string, readonly GrammarDiagnostic[]>;
 	readonly layer: WireLayer | undefined;
 }
 
@@ -200,6 +202,7 @@ export const WIRE_ENTRY_ROLES = {
 	refineForms: 'undone',
 	refineDefaults: 'undone',
 	groups: 'outside',
+	groupRules: 'outside',
 	renderAs: 'outside',
 	visibleAs: 'outside',
 	renderAsProblems: 'outside',
@@ -256,6 +259,7 @@ export const WIRE_ENTRY_ROLES = {
 	evaluatedBodies: 'outside',
 	layerBodies: 'undone',
 	pendingRules: 'undone',
+	ruleDiagnostics: 'kept',
 	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone', merges: 'undone', enrichedUpstream: 'outside' } satisfies WireEntryRoles<WireLayer>
 } as const satisfies { readonly [K in keyof WireContext]-?: WireEntryRole | Readonly<Record<string, WireEntryRole>> };
 
@@ -304,13 +308,16 @@ export function wireMintKeyword(fieldName: string, text: string, body: RuntimeRu
 	if (!context) return undefined;
 	const name = spelledKeywordRuleName(fieldName, text);
 	const content = withoutLabel(body) as RuntimeRule;
-	const held = heldRuleOf(context, name);
+	const named = namedRuleOf(context, name);
+	const deposit = context.deposits.get(name);
+	const held = named ?? (deposit === undefined ? undefined : { body: context.copies.has(name) ? undefined : deposit });
 	if (held !== undefined && !holdsBody(held, content)) {
 		throw new VerbRefusal('rule-name-taken', `field '${fieldName}' mints '${name}' for ${JSON.stringify(text)}, which already holds another body`, { rule: name, field: fieldName, text });
 	}
-	context.deposits.set(name, content);
 	context.keywordMints.set(name, fieldName);
-	if (!context.authoredRuleNames.has(name)) context.syntheticInline.add(name);
+	if (named !== undefined) return name;
+	context.deposits.set(name, content);
+	context.syntheticInline.add(name);
 	return name;
 }
 
@@ -475,9 +482,11 @@ export function wireAtomic<T>(fn: () => T): T {
 	const context = currentContext;
 	if (!context) return fn();
 	const restores = keysWithRole(context, WIRE_ENTRY_ROLES, 'undone').map(({ holder, key }) => restorerOf(key, holder[key]));
+	const evaluated = new Set(context.layerBodies.keys());
 	try {
 		return fn();
 	} catch (error) {
+		discardRuleDiagnostics(context, evaluated);
 		for (const restore of restores) restore();
 		throw error;
 	}
@@ -518,6 +527,15 @@ function refuseOutsideWrites(marks: readonly OutsideMark[]): void {
 	for (const { holder, key, path, value, size } of marks) {
 		const now = holder[key];
 		if (now !== value || sizeOf(now) !== size) throw new Error(`wire: an edits entry wrote ${path}, which WIRE_ENTRY_ROLES classifies outside`);
+	}
+}
+
+function discardRuleDiagnostics({ layer, ruleDiagnostics }: WireContext, evaluated: ReadonlySet<string>): void {
+	if (layer === undefined) return;
+	for (const [name, raised] of ruleDiagnostics) {
+		if (evaluated.has(name)) continue;
+		layer.diagnostics.splice(0, layer.diagnostics.length, ...layer.diagnostics.filter((diagnostic) => !raised.includes(diagnostic)));
+		ruleDiagnostics.delete(name);
 	}
 }
 
@@ -719,16 +737,15 @@ interface HeldRule {
 	readonly body: unknown;
 }
 
-function namedRuleOf(context: WireContext, name: string, $: unknown = context.currentDollar): HeldRule | undefined {
+function namedRuleOf(context: WireContext, name: string): HeldRule | undefined {
+	return context.groupRules.get(name) ?? grammarRuleOf(context, name, context.currentDollar);
+}
+
+function grammarRuleOf(context: WireContext, name: string, $: unknown): HeldRule | undefined {
 	if (!context.authoredRuleNames.has(name) && !Object.hasOwn(context.baseRuleBodies, name)) return undefined;
 	const running = !context.layerBodies.has(name) && !context.pendingRules.has(name);
 	if (!running) evaluateLayerRule(context, name, $, context.baseRuleBodies[name]);
-	return { body: running ? undefined : sourceBodyOf(context, name) };
-}
-
-function heldRuleOf(context: WireContext, name: string, $?: unknown): HeldRule | undefined {
-	const deposit = context.deposits.get(name);
-	return namedRuleOf(context, name, $) ?? (deposit === undefined ? undefined : { body: deposit });
+	return { body: running || context.copies.has(name) ? undefined : sourceBodyOf(context, name) };
 }
 
 function holdsBody({ body }: HeldRule, minted: RuntimeRule): boolean {
@@ -740,7 +757,8 @@ function evaluateLayerRule(context: WireContext, name: string, $: unknown, previ
 	const evaluate = context.pendingRules.get(name);
 	if (evaluate === undefined) return undefined;
 	context.pendingRules.delete(name);
-	const { entry, applyingEntries, activePatchSites, activeEntryPath, editing } = context;
+	const { entry, applyingEntries, activePatchSites, activeEntryPath, editing, layer } = context;
+	const raisedBefore = layer?.diagnostics.length ?? 0;
 	context.entry = null;
 	context.applyingEntries = false;
 	context.activePatchSites = [];
@@ -752,6 +770,7 @@ function evaluateLayerRule(context: WireContext, name: string, $: unknown, previ
 		return body;
 	} finally {
 		Object.assign(context, { entry, applyingEntries, activePatchSites, activeEntryPath, editing });
+		context.ruleDiagnostics.set(name, layer?.diagnostics.slice(raisedBefore) ?? []);
 	}
 }
 
@@ -780,7 +799,7 @@ function refuseForeignCopy(owner: string, copy: string): void {
 }
 
 function freshCopyBody(context: WireContext, request: WireCopyRequest, name: string, owner: string): RuntimeRule | undefined {
-	if (Object.hasOwn(context.baseRuleBodies, name) || (context.authoredRuleNames.has(name) && name !== owner) || context.deposits.has(name)) {
+	if (Object.hasOwn(context.baseRuleBodies, name) || (context.authoredRuleNames.has(name) && name !== owner) || context.groupRules.has(name) || context.deposits.has(name)) {
 		refuseCopyName(owner, request, name);
 		return undefined;
 	}
@@ -1083,6 +1102,8 @@ export function withWireContext<T>(
 		entering: new Set(),
 		layerBodies: new Map(),
 		pendingRules: new Map(),
+		ruleDiagnostics: new Map(),
+		groupRules: new Map(),
 		copies: new Map(),
 		copyReferences: new WeakMap(),
 		entry: null,
@@ -1374,6 +1395,8 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		entering: new Set(),
 		layerBodies: new Map(),
 		pendingRules: new Map(),
+		ruleDiagnostics: new Map(),
+		groupRules: new Map(),
 		copies: new Map(),
 		copyReferences: new WeakMap(),
 		entry: null,
@@ -1423,8 +1446,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 			}),
 		(bodies) => resolveLiftNames(bodies, context.liftNames, getEnrichMints(base), context.evaluatedExternals),
 		(bodies) => resolveKeywordNames(bodies, context),
-		(bodies) => refuseFoldedDisplays(bodies, context),
-		(bodies, symbols) => refuseTakenGroups(bodies, declared.patterns, { grammar: cfg.name, context, symbols })
+		(bodies) => refuseFoldedDisplays(bodies, context)
 	]);
 	returnEvaluatedBodies(outRules, context);
 
@@ -1553,7 +1575,7 @@ function evaluatingExternals(
 	rules: Readonly<Record<string, RuleFn>>,
 	ctx: WireEntryCtx,
 	settleVisibility: (externals: ReadonlySet<string>) => void,
-	operations: readonly ((bodies: Map<string, unknown>, symbols: unknown) => void)[]
+	operations: readonly ((bodies: Map<string, unknown>) => void)[]
 ): DollarFn<unknown> {
 	const { context } = ctx;
 	const user = cfg.externals as DollarFn<unknown> | undefined;
@@ -1568,6 +1590,7 @@ function evaluatingExternals(
 			new Set([...callbacks.map(([name]) => name), ...Object.keys(context.baseRuleBodies), ...context.evaluatedExternals])
 		);
 		evaluateWireLists(cfg, { ...ctx, symbols });
+		settleGroups(context, cfg.name, symbols);
 		const bodies = new Map<string, unknown>();
 		for (const [name, callback] of callbacks) {
 			if (context.editedMints.has(name) && context.deposits.get(name) === undefined) refuseEditSite(name, cfg, ctx);
@@ -1577,7 +1600,7 @@ function evaluatingExternals(
 			}
 		}
 		for (const [name, body] of context.deposits) if (!bodies.has(name) && !Object.hasOwn(context.baseRuleBodies, name)) bodies.set(name, body);
-		for (const operation of operations) operation(bodies, symbols);
+		for (const operation of operations) operation(bodies);
 		context.evaluatedBodies = bodies;
 		return value;
 	};
@@ -1984,22 +2007,23 @@ function declaredGroupMintName(key: string): string {
 	return `_${key}`;
 }
 
-function refuseTakenGroups(
-	bodies: Map<string, unknown>,
-	patterns: readonly DeclaredPattern[],
-	{ grammar, context, symbols }: { readonly grammar: string; readonly context: WireContext; readonly symbols: unknown }
-): void {
-	for (const { key, body } of patterns) {
-		const name = declaredGroupMintName(key);
-		const held = heldRuleOf(context, name, symbols);
-		if (held === undefined || holdsBody(held, body)) continue;
+function settleGroups(context: WireContext, grammar: string, symbols: unknown): void {
+	const { groupRules } = context;
+	const names = [...groupRules.keys()];
+	for (const name of names) {
+		const group = groupRules.get(name)!;
+		groupRules.delete(name);
+		const held = grammarRuleOf(context, name, symbols);
+		if (held === undefined || holdsBody(held, group.body)) {
+			groupRules.set(name, group);
+			continue;
+		}
 		recordRefusal(context, grammar, {
 			code: 'rule-name-taken',
-			ownerKind: key,
-			message: `groups: '${key}' mints '${name}', which already holds another body`,
-			details: { rule: name, to: key }
+			ownerKind: group.key,
+			message: `groups: '${group.key}' mints '${name}', which the grammar already names`,
+			details: { rule: name, to: group.key }
 		});
-		bodies.set(name, held.body);
 	}
 }
 
@@ -2649,6 +2673,12 @@ export function unmatchedGroupPatterns(
 	return groups.filter((name) => !held.has(name));
 }
 
+function groupRuleFn(name: string, mint: RuleFn, held: RuleFn | undefined, context: WireContext): RuleFn {
+	return function groupRule($, previous) {
+		return held === undefined || context.groupRules.has(name) ? mint($, previous) : held($, previous);
+	};
+}
+
 function declaredBody(body: RuntimeRule): RuleFn {
 	return function declaredBodyFn($) {
 		for (const name of symbolNames(body)) {
@@ -2668,14 +2698,14 @@ export function applyWirePatternReplacement(
 	const declared: WirePatternCandidate[] = [];
 	for (const { key, body } of patterns) {
 		const hiddenName = declaredGroupMintName(key);
+		context.groupRules.set(hiddenName, { key, body });
 		declared.push({ name: hiddenName, body, aliasAs: key });
-		rules[hiddenName] = stampHoistedFn(wrapOneRuleFn(hiddenName, declaredBody(body), context));
+		rules[hiddenName] = groupRuleFn(hiddenName, stampHoistedFn(wrapOneRuleFn(hiddenName, declaredBody(body), context)), rules[hiddenName], context);
 	}
 
 	const originals = new Map(Object.entries(rules));
 	const authored = [...authoredRuleNames].filter((name) => originals.has(name));
 	const evaluationOrder = [...authored.filter((name) => name.startsWith('_')), ...authored.filter((name) => !name.startsWith('_'))];
-	const declaredNames = new Set(declared.map((c) => c.name));
 	const bodies = new Map<string, unknown>();
 	let folding:
 		| { readonly names: ReadonlySet<string>; readonly candidates: readonly WirePatternCandidate[] }
@@ -2683,13 +2713,15 @@ export function applyWirePatternReplacement(
 	const fold = (runtime$: Parameters<RuleFn>[0]): NonNullable<typeof folding> => {
 		if (folding === undefined) {
 			const detected: WirePatternCandidate[] = [];
+			const minted = declared.filter((c) => context.groupRules.has(c.name));
+			const mintedNames = new Set(minted.map((c) => c.name));
 			for (const name of evaluationOrder) {
 				const body = originals.get(name)!(runtime$, context.baseRuleBodies[name]);
 				bodies.set(name, body);
-				if (name.startsWith('_') && !declaredNames.has(name) && isComplexBody(body as RuntimeRule)) detected.push({ name, body: body as RuntimeRule });
+				if (name.startsWith('_') && !mintedNames.has(name) && isComplexBody(body as RuntimeRule)) detected.push({ name, body: body as RuntimeRule });
 			}
-			const all = [...detected, ...declared];
-			const aliasOnly = onlyAliasedSymbols([...bodies.values(), ...declared.map((c) => c.body)]);
+			const all = [...detected, ...minted];
+			const aliasOnly = onlyAliasedSymbols([...bodies.values(), ...minted.map((c) => c.body)]);
 			folding = {
 				names: new Set(all.map((c) => c.name)),
 				candidates: all.filter((c) => c.aliasAs !== undefined || !aliasOnly.has(c.name))
@@ -2698,7 +2730,6 @@ export function applyWirePatternReplacement(
 		return folding;
 	};
 	for (const [name, fn] of originals) {
-		if (declaredNames.has(name)) continue;
 		rules[name] = function patternReplacingRuleFn($, previous) {
 			const { names, candidates } = fold($);
 			const body = bodies.has(name) ? bodies.get(name) : fn($, previous);

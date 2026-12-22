@@ -5,6 +5,7 @@ import { renameRule } from './symbol-renames.ts';
 
 export interface KeywordMintHolder {
 	readonly keywordMints: ReadonlyMap<string, string>;
+	readonly authoredRuleNames: ReadonlySet<string>;
 	readonly baseRuleBodies: Readonly<Record<string, RuntimeRule>>;
 	readonly deposits: Map<string, RuntimeRule>;
 	readonly syntheticInline: Set<string>;
@@ -55,12 +56,14 @@ function renameMember(members: Set<string>, from: string, to: string): void {
 function keywordRenames(bodies: ReadonlyMap<string, unknown>, holder: KeywordMintHolder): ReadonlyMap<string, string> {
 	const mintsByField = new Map<string, string[]>();
 	for (const [mint, fieldName] of holder.keywordMints) mintsByField.set(fieldName, [...(mintsByField.get(fieldName) ?? []), mint]);
+	const named = (name: string): boolean => holder.authoredRuleNames.has(name) || Object.hasOwn(holder.baseRuleBodies, name);
 	const renames = new Map<string, string>();
 	for (const [fieldName, [mint, ...others]] of mintsByField) {
-		if (mint === undefined || others.length > 0) continue;
+		if (mint === undefined || others.length > 0 || named(mint)) continue;
 		const bare = keywordRuleName(fieldName);
 		const held = (bodies.get(bare) ?? holder.baseRuleBodies[bare]) as RuntimeRule | undefined;
-		if (held === undefined || isBlank(held) || rulesEqual(held, bodies.get(mint) as RuntimeRule)) renames.set(mint, bare);
+		const vacant = held === undefined || (isBlank(held) && !holder.authoredRuleNames.has(bare));
+		if (vacant || rulesEqual(held, bodies.get(mint) as RuntimeRule)) renames.set(mint, bare);
 	}
 	return renames;
 }

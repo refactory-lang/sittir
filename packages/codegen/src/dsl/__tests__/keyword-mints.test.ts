@@ -110,6 +110,26 @@ describe('a field text whose keyword rule the grammar already names', () => {
 	}, 60_000);
 });
 
+describe('a keyword rule keeps the name the grammar gives it', () => {
+	const BASE = "k1: ($) => $.word, use: ($) => seq('u', $.word)";
+	const own = (rules: string, bindings?: string) => evaluateTempGrammar({ extras: '', rules: BASE }, `rules: { k1: ($) => seq(field('k', 'get'), $.word), ${rules} }`, bindings === undefined ? {} : { bindings });
+
+	it('under its spelled name, which a layer above can still address', async () => {
+		const raw = await own("_kw_k_get: () => 'get', use: ($) => seq('u', $._kw_k_get)", "edits: { _kw_k_get: { '.': 'post' } }");
+		const rules = raw.rules as Rules;
+		expect((raw.layerDiagnostics ?? []).filter((diagnostic) => diagnostic.code === 'edit-site-missing')).toEqual([]);
+		expect(rules).not.toHaveProperty('_kw_k');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'post' });
+	}, 60_000);
+
+	it('under the bare name, where the layer authors a blank there', async () => {
+		const rules = (await own("_kw_k: () => blank(), use: ($) => seq('u', optional($._kw_k))")).rules as Rules;
+		expect(siteName(rules, 'k1')).toBe('_kw_k_get');
+		expect(rules._kw_k_get).toMatchObject({ type: 'STRING', value: 'get' });
+		expect(rules._kw_k).not.toMatchObject({ value: 'get' });
+	}, 60_000);
+});
+
 describe('a one-argument field in an edits entry over a STRING inside prec keeps the PREC on its rule', () => {
 	beforeAll(() => {
 		installFakeDsl();
