@@ -154,6 +154,20 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		for (const [name, , printed, formatted] of shapes) expect(text).toContain(`export type ${name} = ${formatted ?? printed};`);
 	});
 
+	it('groups a verbatim operand by the kind the reader parsed it as', async () => {
+		const shapes: [string, TypeExpression, string][] = [
+			['FunctionInUnion', unionType([verbatimType('() => A'), typeIdentifier('B')]), '(() => A) | B'],
+			['IntersectionElement', arrayType(verbatimType('A & B')), '(A & B)[]'],
+			['ReadonlyElement', arrayType(verbatimType('readonly A[]')), '(readonly A[])[]'],
+			['UnionInIntersection', intersectionType(verbatimType('A | B'), typeIdentifier('C')), '(A | B) & C'],
+			['UnionElement', arrayType(verbatimType('A | B')), '(A | B)[]'],
+			['PlainElement', arrayType(verbatimType('A')), 'A[]'],
+			['UnionLookup', lookupType(verbatimType('A | B'), literalType('k')), "(A | B)['k']"]
+		];
+		const text = await written('src/types.ts', { items: shapes.map(([name, type]) => ({ kind: 'typeAlias', name, exported: true, type })) });
+		for (const [name, , expected] of shapes) expect(text).toContain(`export type ${name} = ${expected};`);
+	});
+
 	it('refuses a readonly type over anything but an array or a tuple', () => {
 		expect(() => readonlyType(typeIdentifier('A'))).toThrow(/array or a tuple/);
 	});

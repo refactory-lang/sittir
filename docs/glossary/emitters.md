@@ -7083,7 +7083,11 @@ An `export interface` declaration of a types module: its name, its member signat
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
 
-Takes the source text of a verbatim type and returns the node the pinned reader made for it.
+What the renderer needs to place a verbatim type: `read` takes its source text and returns the node the pinned reader made for it, and `groups` says whether that node, by the kind the reader parsed it as, needs parentheses at an operand position. The kind decides, not the text, so a verbatim function in a union or an intersection in an array keeps its meaning.
+
+### `packages/codegen/src/emitters/pinned/type-expression.ts::OperandPosition`
+
+Where a type stands as an operand: the element of an array or the object of a lookup (`element`), a member of a union, or a member of an intersection. Each takes parentheses around a different set of kinds.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::signatureOf`
 

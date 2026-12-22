@@ -2,7 +2,24 @@ import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/
 import { needsOperandParentheses } from '../type-expression.ts';
 import { stringOf, type B, type TypeArgument } from './code.ts';
 
-export type VerbatimTypes = (text: string) => TypeArgument;
+export type OperandPosition = 'element' | 'union' | 'intersection';
+
+export interface VerbatimTypes {
+	readonly read: (text: string) => TypeArgument;
+	readonly groups: (node: TypeArgument, position: OperandPosition) => boolean;
+}
+
+const structuralGroups = (type: TypeExpression, position: OperandPosition): boolean => {
+	if (position === 'element') return needsOperandParentheses(type);
+	if (position === 'union') return type.kind === 'functionType';
+	return type.kind === 'unionType' || type.kind === 'functionType';
+};
+
+const operandOf = (t: B, type: TypeExpression, position: OperandPosition, verbatim: VerbatimTypes | undefined): TypeArgument => {
+	const node = typeNodeOf(t, type, verbatim);
+	const grouped = type.kind === 'verbatimType' ? verbatim!.groups(node, position) : structuralGroups(type, position);
+	return grouped ? t.parenthesizedType(node) : node;
+};
 
 const propertyNameOf = (t: B, name: PropertyName) => {
 	if (typeof name === 'string') return name;
@@ -42,22 +59,20 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			if (typeof type.value === 'number') return t.literalType(t.number.decimal(String(type.value)));
 			return t.literalType(type.value ? t.true : t.false);
 		case 'unionType':
-			return type.members.map((member) => (member.kind === 'functionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.unionType({ left, right }));
+			return type.members.map((member) => operandOf(t, member, 'union', verbatim)).reduce((left, right) => t.unionType({ left, right }));
 		case 'intersectionType':
-			return type.members.map((member) => (member.kind === 'unionType' || member.kind === 'functionType' ? t.parenthesizedType(typeNodeOf(t, member, verbatim)) : typeNodeOf(t, member, verbatim))).reduce((left, right) => t.intersectionType({ left, right }));
+			return type.members.map((member) => operandOf(t, member, 'intersection', verbatim)).reduce((left, right) => t.intersectionType({ left, right }));
 		case 'verbatimType':
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
-			return verbatim(type.text);
+			return verbatim.read(type.text);
 		case 'lookupType':
-			const object = typeNodeOf(t, type.type, verbatim);
-			return t.lookupType({ type: needsOperandParentheses(type.type) ? t.parenthesizedType(object) : object, indexType: typeNodeOf(t, type.indexType, verbatim) });
+			return t.lookupType({ type: operandOf(t, type.type, 'element', verbatim), indexType: typeNodeOf(t, type.indexType, verbatim) });
 		case 'parenthesizedType':
 			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
 		case 'functionType':
 			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
 		case 'arrayType': {
-			const element = typeNodeOf(t, type.element, verbatim);
-			return t.arrayType(needsOperandParentheses(type.element) ? t.parenthesizedType(element) : element);
+			return t.arrayType(operandOf(t, type.element, 'element', verbatim));
 		}
 		case 'tupleType': {
 			const [first, ...rest] = type.elements.map((element) => typeNodeOf(t, element, verbatim));

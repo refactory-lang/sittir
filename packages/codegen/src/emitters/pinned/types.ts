@@ -1,14 +1,14 @@
 import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, TypeAliasItem, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
-import type { PinnedRead } from './engine.ts';
+import type { PinnedKinds, PinnedRead } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 import { literalType, objectType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
-import { signatureOf, typeNodeOf, type VerbatimTypes } from './type-expression.ts';
+import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 
-export function emitTypes(builders: B, input: TypesEmitInput, pin: string, _kinds: unknown, read: PinnedRead): EmitBuilt {
+export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds: PinnedKinds, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const pending = new Map<string, unknown[]>();
 	const texts = input.items.flatMap((item) => (item.kind === 'typeAlias' ? verbatimTypeTexts(item.type) : item.kind === 'interface' ? verbatimTypeTexts(objectType(item.members)) : item.kind === 'namespace' ? item.members.flatMap((member) => verbatimTypeTexts(member.type)) : []));
@@ -16,7 +16,15 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, _kind
 		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
 		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
 	}
-	const verbatim: VerbatimTypes = (text) => pending.get(text)!.shift() as ReturnType<VerbatimTypes>;
+	const groupedKinds: Record<OperandPosition, ReadonlySet<number>> = {
+		element: new Set([kinds.UnionType, kinds.IntersectionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType, kinds.ReadonlyType]),
+		union: new Set([kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType]),
+		intersection: new Set([kinds.UnionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType])
+	};
+	const verbatim: VerbatimTypes = {
+		read: (text) => pending.get(text)!.shift() as ReturnType<VerbatimTypes['read']>,
+		groups: (node, position) => typeof node !== 'string' && groupedKinds[position].has(node.$type)
+	};
 	const comment = (node: { readonly $trivia: { leading(...comments: ReturnType<B['comment']['line']>[]): unknown } }, lines: readonly string[] | undefined) =>
 		lines === undefined || lines.length === 0 ? node : (node.$trivia.leading(...lines.map((line) => t.comment.line(` ${line}`))) as typeof node);
 	const alias = (item: TypeAliasItem) => {
