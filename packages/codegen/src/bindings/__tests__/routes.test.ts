@@ -728,7 +728,12 @@ describe('guaranteedBy', () => {
 		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
 		const input = {
 			...(await grammar(`(method) @declaration.function\n((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))\n${refinement}`)),
-			model
+			model,
+			vocabulary: {
+				...EMPTY_VOCABULARY,
+				kinds: new Map(['', '.private', '.special'].map((suffix) => [`declaration.function.receiver${suffix}`, {} as never])),
+				slots: () => new Map([['parameters', {} as never]])
+			}
 		};
 		return resolveRoutes(input).readEntries.get('method') ?? [];
 	};
@@ -747,6 +752,24 @@ describe('guaranteedBy', () => {
 		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
 		expect(own.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path)).toEqual([[{ owner: 'method', slot: 'parameters' }]]);
 		expect(selfTests(own)).toBe(0);
+	});
+
+	it("keeps a refinement's own capture to itself, so a sibling that inherits reads the rest route alone", async () => {
+		const entries = await receiverEntries(
+			[
+				'((method name: (identifier) @name) @declaration.function.receiver.private (#match? @name "^__"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.special (#eq? @name "__len__"))',
+				'((method name: (identifier) @name parameters: (_) @parameters) @declaration.function.receiver.special (#eq? @name "__new__"))'
+			].join('\n')
+		);
+		const paths = (vocab: string) => entries.find((entry) => entry.vocab === vocab)!.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path?.at(-1)?.slot);
+		expect(paths('declaration.function.receiver.private')).toEqual(['items']);
+		expect(paths('declaration.function.receiver')).toEqual(['items']);
+		const specials = entries.filter((entry) => entry.vocab === 'declaration.function.receiver.special');
+		expect(specials.map((entry) => [selfTests(entry), entry.slots.filter((slot) => slot.name === 'parameters').map((slot) => slot.path?.at(-1)?.slot)]).sort()).toEqual([
+			[0, ['parameters']],
+			[1, ['items']]
+		]);
 	});
 
 	it('still refuses the items after a tested item that no anchor puts first', async () => {

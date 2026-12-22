@@ -650,19 +650,23 @@ const unconditional = (entry: ReadEntry): boolean =>
 
 const attaches = (slot: SlotFact, inherited: ReadonlySet<number>): boolean => slot.claims === undefined || slot.claims.some((index) => inherited.has(index));
 
-const ownCaptures = (facts: readonly SlotFact[], index: number): ReadonlySet<string> =>
-	new Set(facts.flatMap((m) => (m.route !== 'dropped' && m.claims?.includes(index) === true ? [m.name] : [])));
-
 const afterFirst = (slot: SlotFact): slot is Extract<SlotFact, { readonly route: 'nested' }> => slot.route === 'nested' && slot.after?.anchor === 'first';
 
-const replacedByOwn = (slot: SlotFact, index: number, own: ReadonlySet<string>): boolean => afterFirst(slot) && slot.claims?.includes(index) !== true && own.has(slot.name);
+function firstItemRoutesFor(facts: readonly SlotFact[], entries: readonly ReadEntry[], entry: ReadEntry): (slot: SlotFact) => boolean {
+	const rest = new Set(facts.flatMap((slot) => (afterFirst(slot) ? [slot.name] : [])));
+	const competes = (slot: SlotFact): boolean => slot.route !== 'dropped' && !afterFirst(slot) && rest.has(slot.name);
+	const ownHere = (slot: SlotFact): boolean =>
+		slot.claims?.some((index) => index === entry.index || entries.some((other) => other.index === index && other.vocab !== entry.vocab && atOrUnder(entry.vocab, other.vocab))) === true;
+	const replaced = new Set(facts.flatMap((slot) => (competes(slot) && slot.route !== 'dropped' && ownHere(slot) ? [slot.name] : [])));
+	return (slot) => (afterFirst(slot) ? !replaced.has(slot.name) : !competes(slot) || ownHere(slot));
+}
 
 function guardedByBase(input: GrammarInput, kind: string, entries: readonly ReadEntry[]): ReadEntry[] {
 	return entries.map((entry) => {
 		const inherited = inheritedClaims(entry, entries);
-		const own = ownCaptures(input.bindings.slots, entry.index);
+		const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
 		const bases = input.bindings.slots.flatMap((m) =>
-			afterFirst(m) && m.claims !== undefined && !m.claims.includes(entry.index) && attaches(m, inherited) && !own.has(m.name) ? m.claims : []
+			afterFirst(m) && routed(m) && m.claims !== undefined && !m.claims.includes(entry.index) && attaches(m, inherited) ? m.claims : []
 		);
 		const guards = [...new Set(bases)]
 			.flatMap((index) => input.bindings.claims[index]?.predicates ?? [])
@@ -1023,8 +1027,8 @@ function slotsOf(
 	const identifier = entries.some((entry) => isIdentifierPath(entry.vocab));
 	const textual = !identifier && textValued(input.vocabulary, entry.vocab);
 	const scalarValued = input.vocabulary.kinds.has(entry.vocab) && input.vocabulary.slots(entry.vocab).get(VALUE)?.scalar !== undefined;
-	const own = ownCaptures(input.bindings.slots, entry.index);
-	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped' && !replacedByOwn(m, entry.index, own));
+	const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
+	const shaping = input.bindings.slots.filter((m) => routesHere(m) && m.route !== 'rename' && m.route !== 'dropped' && routed(m));
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
@@ -1043,11 +1047,11 @@ function slotsOf(
 				(entered.get(`${step.slot} ${next.owner}`) ?? entered.set(`${step.slot} ${next.owner}`, new Set<string>()).get(`${step.slot} ${next.owner}`)!).add(route.name);
 		});
 	const captures: readonly Extract<SlotFact, { readonly route: 'rename' }>[] = input.bindings.slots.flatMap((m) =>
-		m.route === 'rename' && attaches(m, inherited) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
+		m.route === 'rename' && routed(m) && attaches(m, inherited) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
 	const declares = declaredBy(input.vocabulary);
 	const named = input.bindings.slots.flatMap((m) =>
-		m.route === 'rename' && m.flag !== true && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
+		m.route === 'rename' && m.flag !== true && routed(m) && names(m, entry, inherited, declares) && (captureReaches(input.model, m, kind) || (claims !== kind && captureReaches(input.model, m, claims))) ? [m] : []
 	);
 	const precedence = (m: SlotFact): number => (!attaches(m, inherited) ? 0 : m.claims === undefined ? 1 : m.claims.includes(entry.index) ? 3 : 2);
 	const byPrecedence = [...named].sort((a, b) => precedence(a) - precedence(b));
