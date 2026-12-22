@@ -2089,6 +2089,14 @@ One grammar's raw-node arms, by group. `kind` and `value` count the claimed kind
 
 The vocabulary's source directory. A probe written outside the workspace packages imports the vocabulary from it by path, since a package specifier resolves only from inside one.
 
+### `packages/tools/src/portable/feature-guard.ts::guardRows`
+
+The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does.
+
+### `packages/tools/src/portable/feature-guard.ts::heldBy`
+
+What a grammar's bindings hold: the paths they claim, and the slots they capture, route, imply by a modifier or read as a hole. A split count, the number of a list's items that sit in its first place, is held where the generated build table stamps one, since it is counted from the list's two routes and no capture names it.
+
 ### `packages/tools/src/portable/feature-guard.ts::UNHELD_SLOTS`
 
 The slots of a composed feature that the guard doesn't require a grammar's bindings to hold, as `path.slot` keys. Every other slot a composed feature owns is a `composed-not-claimed` row when the bindings hold none of it.

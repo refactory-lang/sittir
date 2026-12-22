@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readVocabulary, readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { readVocabulary, readVocabularySource, VOCABULARY_DIR, type Vocabulary } from '@sittir/codegen/bindings';
 import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src/portable/feature-guard.ts';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
@@ -7,15 +7,19 @@ const CEILINGS: Readonly<Record<string, number>> = { python: 0, rust: 0, typescr
 
 describe('feature guard', () => {
 	let p: Plan;
+	let vocabulary: Vocabulary;
 	let python: ReadonlySet<string>;
+	let rust: ReadonlySet<string>;
 
 	beforeAll(async () => {
 		p = plan(await readVocabularySource(VOCABULARY_DIR));
-		python = (await readVocabulary(VOCABULARY_DIR)).featuresOf('PythonFeatures');
+		vocabulary = await readVocabulary(VOCABULARY_DIR);
+		python = vocabulary.featuresOf('PythonFeatures');
+		rust = vocabulary.featuresOf('RustFeatures');
 	});
 
 	it('gives one row to a slot claimed from a feature the grammar does not compose', () => {
-		const rows = guardRows(p, python, { paths: new Set(), slots: new Set(['type.expression.reference.lifetime']) });
+		const rows = guardRows(p, vocabulary, python, { paths: new Set(), slots: new Set(['type.expression.reference.lifetime']) });
 		expect(rows.filter((row) => row.side === 'claimed-not-composed')).toEqual([
 			{ feature: 'Lifetimes', path: 'type.expression.reference', slot: 'lifetime', side: 'claimed-not-composed' }
 		]);
@@ -25,10 +29,26 @@ describe('feature guard', () => {
 		const contentless = [...p.features.keys()].filter(
 			(name) => ![...p.kinds.values()].some((kind) => kind.feature?.name === name) && !p.aliases.some((alias) => alias.feature === name) && ![...p.owned.values()].some((slots) => [...slots.values()].some((o) => o.feature.name === name))
 		);
-		const rows = guardRows(p, new Set(contentless), { paths: new Set(), slots: new Set() });
+		const rows = guardRows(p, vocabulary, new Set(contentless), { paths: new Set(), slots: new Set() });
 		expect(contentless.length).toBeGreaterThan(0);
 		expect(rows).toEqual([]);
 	});
+
+	it('asks no claim for a slot a path declares never, and still asks one on the paths that take the slot', () => {
+		const rows = guardRows(p, vocabulary, rust, { paths: new Set(['type.expression.reference', 'type.expression.reference.raw']), slots: new Set() });
+		const pathsMissing = (slot: string) => rows.filter((row) => row.slot === slot && row.path.startsWith('type.expression.reference')).map(({ path }) => path);
+		expect(pathsMissing('exclusive')).toEqual(['type.expression.reference']);
+		expect(pathsMissing('lifetime')).toEqual(['type.expression.reference']);
+		expect(pathsMissing('writable')).toEqual(['type.expression.reference.raw']);
+	});
+
+	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
+		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
+		expect(await splits('rust')).toContain('declaration.type.type_alias.split');
+		expect(await splits('python')).toEqual([]);
+		const missing = guardRows(p, vocabulary, rust, { paths: new Set(['declaration.type.type_alias']), slots: new Set(['declaration.type.type_alias.bounds']) });
+		expect(missing.filter(({ path, slot }) => path === 'declaration.type.type_alias' && slot === 'split')).toHaveLength(1);
+	}, 600_000);
 
 	it('exempts only owned slots that no grammar holds', async () => {
 		const owned = new Set([...p.owned].flatMap(([path, slots]) => [...slots.keys()].map((slot) => `${path}.${slot}`)));
