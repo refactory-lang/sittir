@@ -1,5 +1,5 @@
 /** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
-export type StepAnchor = 'first' | 'last' | 'only';
+export type StepAnchor = 'first' | 'last' | 'only' | 'rest';
 
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */
 export interface PortablePlace {

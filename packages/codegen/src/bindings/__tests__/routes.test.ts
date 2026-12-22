@@ -699,8 +699,11 @@ describe('guaranteedBy', () => {
 		};
 		const entries = resolveRoutes(input).readEntries.get('method') ?? [];
 		const receiver = entries.find((entry) => entry.vocab === 'declaration.function.receiver')!;
-		expect(receiver.slots.map((slot) => slot.name)).toContain('parameters');
-		expect(entries.find((entry) => entry.vocab === 'declaration.function')!.slots.map((slot) => slot.name)).toContain('parameters');
+		expect(receiver.slots.find((slot) => slot.name === 'parameters')?.path).toEqual([
+			{ owner: 'method', slot: 'parameters' },
+			{ owner: 'mixed_list', slot: 'items', anchor: 'rest' }
+		]);
+		expect(entries.find((entry) => entry.vocab === 'declaration.function')!.slots.map((slot) => slot.name)).not.toContain('parameters');
 	});
 
 	it('still refuses the items after a tested item that no anchor puts first', async () => {

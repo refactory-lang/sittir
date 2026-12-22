@@ -211,12 +211,14 @@ export function slotFor(model: SlotModel, slots: readonly ModelSlot[], n: SlotSe
 	if (n.field !== null) return slotByField(slots, n.field);
 	if (n.kind !== null) return slotByKind(model, slots, n.kind);
 	const previous = n.after === null ? undefined : slotFor(model, slots, n.after);
+	if (previous?.multiple === true && n.after?.anchor === 'first') return previous;
 	return slots.slice(previous === undefined ? 0 : slots.indexOf(previous) + 1).find(holdsNodes);
 }
 
 export function slotAnchor(model: SlotModel, holder: string, selector: SlotSelector): Anchor | null {
 	const slots = shownSlots(model, holder);
 	const own = slotFor(model, slots, selector);
+	if (own?.multiple === true && selector.field === null && selector.kind === null && selector.after?.anchor === 'first' && slotFor(model, slots, selector.after) === own) return 'rest';
 	const crosses = (neighbour: SlotSelector | undefined): boolean => neighbour !== undefined && slotFor(model, slots, neighbour) !== own;
 	const first = selector.anchor === 'first' || selector.anchor === 'only' || crosses(selector.adjacent?.previous);
 	const last = selector.anchor === 'last' || selector.anchor === 'only' || crosses(selector.adjacent?.next);
@@ -591,6 +593,7 @@ function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: { 
 		const shared = placed.filter((p) => p.slot === slot);
 		if (shared.length < 2) continue;
 		if (!slot.multiple) never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
+		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') continue;
 		const held = concreteKinds(model, slot.kinds);
 		const guaranteed = ({ bare, selector: { kind } }: Sibling): boolean => bare && (kind === null || held.every((k) => matchedKinds(model, [kind]).includes(k)));
 		if (shared.length > 2 || !shared.every(guaranteed))
