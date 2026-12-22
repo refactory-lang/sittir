@@ -31166,19 +31166,6 @@ export interface RustMap extends V.GrammarMap {
 								| V.Text<RustMap, 'identifier'>
 								| V.Read<RustMap, 'identifier.qualified'>
 								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
-								| 'crate'
-								| 'super';
-						}
-				  >
-				| V.Form<
-						'name',
-						never,
-						{
-							readonly qualifier?:
-								| V.Read<RustMap, 'identifier'>
-								| V.Text<RustMap, 'identifier'>
-								| V.Read<RustMap, 'identifier.qualified'>
-								| V.Read<RustMap, 'type.expression.instantiation.turbofish'>
 								| V.Read<RustMap, 'type.qualified'>
 								| 'crate'
 								| 'super';
@@ -40326,11 +40313,11 @@ export interface RustMap extends V.GrammarMap {
 								readonly $type: ScopedIdentifier['$type'];
 								readonly name: () => Extract<
 									ReturnType<T.QualifiedIdentifier['name']>,
-									ReturnType<ScopedTypeIdentifier['name']>
+									ReturnType<ScopedTypeIdentifierInExpressionPosition['name']>
 								>;
 								readonly qualifier: () => Extract<
 									ReturnType<ScopedIdentifier['qualifier']>,
-									ReturnType<ScopedTypeIdentifier['qualifier']>
+									ReturnType<ScopedTypeIdentifierInExpressionPosition['qualifier']>
 								>;
 							},
 							T.BoundByKindId
@@ -40340,11 +40327,11 @@ export interface RustMap extends V.GrammarMap {
 								readonly $type: ScopedIdentifier['$type'];
 								readonly name: () => Extract<
 									ReturnType<T.QualifiedIdentifier['name']>,
-									ReturnType<ScopedTypeIdentifier['name']>
+									ReturnType<ScopedTypeIdentifierInExpressionPosition['name']>
 								>;
 								readonly qualifier: () => Extract<
 									ReturnType<ScopedIdentifier['qualifier']>,
-									ReturnType<ScopedTypeIdentifier['qualifier']>
+									ReturnType<ScopedTypeIdentifierInExpressionPosition['qualifier']>
 								>;
 							},
 							T.ParsedByKindId

@@ -24693,7 +24693,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 }
 
 function viewStructPattern$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>(this, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(this, 2);
 }
 function viewStructPattern$fields(this: RecordHandle) {
 	return hoistRead(viewSlot<T.StructPatternElements | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);

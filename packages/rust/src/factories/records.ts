@@ -14695,8 +14695,10 @@ function withStructPattern(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>) =>
-				rebuilt(node, handle, () => buildStructPattern$set(node, 'type', { type: value }))
+			return applySetter(
+				args,
+				(value: Admit<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>) =>
+					rebuilt(node, handle, () => buildStructPattern$set(node, 'type', { type: value }))
 			);
 		case 'fields':
 			return hoistedWith(

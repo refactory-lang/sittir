@@ -1052,7 +1052,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "type",
-    "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifier"
+    "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifierInExpressionPosition"
   },
   {
     "scope": "grammar",

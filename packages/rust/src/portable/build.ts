@@ -81016,7 +81016,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 244, 260, 494])) return value;
+		if (seated(value, [1, 129, 130, 236, 244, 260, 494])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
@@ -81034,7 +81034,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 		case 'type.expression.instantiation.turbofish':
 			return type_expression_instantiation_turbofish$244(value);
 		case 'type.qualified':
-			return unbuilt('identifier.qualified.qualifier', value);
+			return type_qualified$236(value);
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -83395,7 +83395,7 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 		return unnumbered('pattern.expression.call.construct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 244, 262])) return value;
+		if (seated(value, [1, 244, 261])) return value;
 		return unseated('pattern.expression.call.construct.type', value);
 	}
 	switch (value.$path) {
@@ -83403,7 +83403,7 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
-			return identifier_qualified$262(value);
+			return identifier_qualified$261(value);
 		case 'turbofish':
 		case 'type.expression.instantiation.turbofish':
 			return type_expression_instantiation_turbofish$244(value);

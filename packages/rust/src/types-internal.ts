@@ -193,6 +193,7 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 		| Identifier
 		| ScopedIdentifier
 		| GenericTypeWithTurbofish
+		| BracketedType
 		| undefined;
 	readonly name: () => Identifier;
 };

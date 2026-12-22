@@ -8100,7 +8100,7 @@ export interface TupleStructPattern {
 
 export interface StructPattern {
 	readonly $type: TSKindId.StructPattern;
-	readonly _type: Identifier | ScopedTypeIdentifier | GenericTypeWithTurbofish;
+	readonly _type: Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
 	readonly _fields?: StructPatternElements;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
@@ -8119,7 +8119,7 @@ export interface StructPattern {
 		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifier | T.GenericTypeWithTurbofish>;
+		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>;
 		readonly fields: SlotHint<
 			| Exclude<NonNullable<T.StructPattern.Config>['fields'], readonly unknown[]>
 			| ReturnType<T.StructPattern['fields']>,
@@ -8129,7 +8129,7 @@ export interface StructPattern {
 			readonly fields: ListSlotHint<T.StructPatternElements.BuildArgs>;
 		};
 	};
-	readonly type: () => Identifier | ScopedTypeIdentifier | GenericTypeWithTurbofish;
+	readonly type: () => Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
 	readonly fields: () => NonEmptyArray<FieldPattern | TSKindId.RemainingFieldPattern> | undefined;
 }
 

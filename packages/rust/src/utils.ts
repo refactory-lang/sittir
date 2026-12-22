@@ -2009,7 +2009,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'scoped_type_identifier_in_expression_position',
 				[
-					['qualifier', [1, 129, 130, 244, 260, 494], false],
+					['qualifier', [1, 129, 130, 236, 244, 260, 494], false],
 					['name', [1], true]
 				]
 			],
@@ -2643,7 +2643,7 @@ export const structure: StructureTable = Object.freeze({
 			['_fields', 'StructPattern.fields', 'a built StructPatternElements', [352]]
 		],
 		hoisted: [['fields', 'StructPattern.fields', 'a built StructPatternElements', [317, 352]]],
-		folds: [['_type', 'struct_pattern.type', 260, ['scoped_type_identifier']]],
+		folds: [['_type', 'struct_pattern.type', 260, ['scoped_type_identifier_in_expression_position']]],
 		config: ['type', 'fields']
 	},
 	319: {

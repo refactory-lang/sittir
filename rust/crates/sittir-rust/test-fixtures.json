@@ -17765,8 +17765,8 @@
     "kind": "roundtrip",
     "pattern": "qualified_identifier",
     "sourceIn": "Foo::Bar",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = Foo::Bar<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = Foo::Bar { val: 1 }; }"
   },
   {
     "expectedOutput": "texts, values,",
@@ -133845,8 +133845,8 @@
     "kind": "roundtrip",
     "pattern": "qualified_identifier",
     "sourceIn": "D::E",
-    "wrappedOffset": 10,
-    "wrappedText": "type _X = D::E<K>;"
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = D::E { val: 1 }; }"
   },
   {
     "expectedOutput": "f: g, ..",

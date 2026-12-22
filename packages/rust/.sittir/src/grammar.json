@@ -5178,6 +5178,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "generic_type_with_turbofish"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "bracketed_type"
                     }
                   ]
                 },
@@ -7657,7 +7661,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "scoped_type_identifier"
+                  "name": "scoped_type_identifier_in_expression_position"
                 },
                 "named": true,
                 "value": "qualified_identifier"

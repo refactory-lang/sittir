@@ -67,6 +67,26 @@ const STRUCT_PATTERN_TURBOFISH_WITNESSES = [
 	}
 ] as const;
 
+const STRUCT_PATH_PRODUCTION =
+	'Rust reference StructPattern: PathInExpression `{` StructPatternElements? `}`, and PathExprSegment: PathIdentSegment ( `::` GenericArgs )?. A segment takes its generic arguments after `::`, so rustc refuses `E<u8>::V { x }` ("generic args in patterns require the turbofish syntax")';
+
+const STRUCT_PATTERN_GENERIC_PATH_WITNESSES = [
+	{
+		text: 'fn f(e: E<u8>) -> u8 { match e { E<u8>::V { x } => x } }\n',
+		form: [{ symbol: 'scoped_type_identifier' }, '{', { symbol: 'field_pattern' }, '}'],
+		kind: 'struct_pattern',
+		production: STRUCT_PATH_PRODUCTION
+	}
+] as const;
+
+const STRUCT_EXPRESSION_QUALIFIED_PATH_WITNESSES = [
+	{
+		text: 'fn f() -> S<u8> { <Q as Tr>::A { x: 1 } }\n',
+		form: [{ symbol: 'scoped_type_identifier' }, { symbol: 'field_initializer_list' }],
+		kind: 'struct_expression'
+	}
+] as const;
+
 const TUPLE_ATTRIBUTE_WITNESSES = [
 	{
 		text: 'fn f() { let a = (1, #[a] 2); }\n',
@@ -1120,8 +1140,17 @@ export default grammar(enrich(base), wire({
 			}
 		),
 
-		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
-			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))
+		struct_pattern: reauthored(
+			[
+				['rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES],
+				['accepts-invalid-syntax', STRUCT_PATTERN_GENERIC_PATH_WITNESSES]
+			],
+			($, original) =>
+				replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier_in_expression_position, $.generic_type_with_turbofish)))
+		),
+
+		scoped_type_identifier_in_expression_position: reauthored('rejects-valid-syntax', STRUCT_EXPRESSION_QUALIFIED_PATH_WITNESSES, ($, original) =>
+			replace(original, '0', field('path', optional(choice($._path, $.generic_type_with_turbofish, $.bracketed_type))))
 		),
 
 		_token_tree_punctuation: vocabulary(($) =>

@@ -58111,75 +58111,6 @@ export const build: PortableBuildTable = {
 			root: false,
 			arms: [
 				{
-					kind: 261,
-					builder: 'qualifiedIdentifier',
-					slots: [
-						{
-							name: 'qualifier',
-							steps: [
-								{
-									key: 'qualifier',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [261, 'qualifier'],
-									kinds: [1, 129, 130, 244, 260, 494],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										crate: 130,
-										self: 494,
-										super: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [261, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							slot: 'qualifier',
-							kinds: [1, 129, 130, 244, 260, 494]
-						},
-						{
-							absent: [],
-							required: ['name']
-						}
-					],
-					holders: [[279, 'type']]
-				},
-				{
 					kind: 260,
 					builder: 'qualifiedIdentifier',
 					slots: [
@@ -58344,6 +58275,78 @@ export const build: PortableBuildTable = {
 					]
 				},
 				{
+					kind: 261,
+					builder: 'qualifiedIdentifier',
+					slots: [
+						{
+							name: 'qualifier',
+							steps: [
+								{
+									key: 'qualifier',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [261, 'qualifier'],
+									kinds: [1, 129, 130, 236, 244, 260, 494],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 130,
+										self: 494,
+										super: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [261, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							slot: 'qualifier',
+							kinds: [1, 129, 130, 236, 244, 260, 494]
+						},
+						{
+							absent: [],
+							required: ['name']
+						}
+					],
+					holders: [
+						[279, 'type'],
+						[316, 'type']
+					]
+				},
+				{
 					kind: 262,
 					builder: 'qualifiedIdentifier',
 					slots: [
@@ -58431,7 +58434,6 @@ export const build: PortableBuildTable = {
 						[248, 'type'],
 						[249, 'type'],
 						[270, 'type'],
-						[316, 'type'],
 						[359, 'items'],
 						[360, 'items'],
 						[361, 'items'],
@@ -60322,7 +60324,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [316, 'type'],
-									kinds: [1, 244, 262],
+									kinds: [1, 244, 261],
 									leaf: 'identifier',
 									texts: [1],
 									pattern: {
