@@ -159036,5 +159036,1125 @@
     "sourceIn": "()",
     "wrappedOffset": 1,
     "wrappedText": "f();"
+  },
+  {
+    "expectedOutput": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\n\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 176,
+      "_statements": [
+        {
+          "$type": 212,
+          "_body": {
+            "$type": 449,
+            "_declarations": []
+          },
+          "_trait": {
+            "$type": 380,
+            "_trait": {
+              "$text": "Debug",
+              "$type": 1
+            }
+          },
+          "_type": {
+            "$type": 243,
+            "_type": {
+              "$text": "OccupiedError",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 247,
+              "_elements": {
+                "$type": 348,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 433,
+                    "_content": {
+                      "$text": "K",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "_type_parameters": {
+            "$type": 218,
+            "_elements": {
+              "$type": 344,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 447,
+                  "_attribute_item": [],
+                  "_content": {
+                    "$type": 220,
+                    "_bounds": {
+                      "$type": 215,
+                      "_bounds": [
+                        {
+                          "$text": "Debug",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "Ord",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_name": {
+                      "$text": "K",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 212,
+          "_body": {
+            "$type": 449,
+            "_declarations": []
+          },
+          "_trait": {
+            "$type": 380,
+            "_trait": {
+              "$text": "Display",
+              "$type": 1
+            }
+          },
+          "_type": {
+            "$type": 243,
+            "_type": {
+              "$text": "OccupiedError",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 247,
+              "_elements": {
+                "$type": 348,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 433,
+                    "_content": {
+                      "$text": "K",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "_type_parameters": {
+            "$type": 218,
+            "_elements": {
+              "$type": 344,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 447,
+                  "_attribute_item": [],
+                  "_content": {
+                    "$type": 220,
+                    "_bounds": {
+                      "$type": 215,
+                      "_bounds": [
+                        {
+                          "$text": "Debug",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "Ord",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_name": {
+                      "$text": "K",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_unsafe": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file statements: (impl_item type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))) trait: (impl_item_positive_clause trait: (identifier)) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) body: (extension_declaration_body)) statements: (impl_item type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))) trait: (impl_item_positive_clause trait: (identifier)) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) body: (extension_declaration_body)))",
+    "expectedSourceOut": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\n\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "source_file",
+    "sourceIn": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\n\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "expectedOutput": "impl<K: Debug + Ord> Debug for OccupiedError<K> {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 212,
+      "_body": {
+        "$type": 449,
+        "_declarations": []
+      },
+      "_trait": {
+        "$type": 380,
+        "_trait": {
+          "$text": "Debug",
+          "$type": 1
+        }
+      },
+      "_type": {
+        "$type": 243,
+        "_type": {
+          "$text": "OccupiedError",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 247,
+          "_elements": {
+            "$type": 348,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 433,
+                "_content": {
+                  "$text": "K",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "_type_parameters": {
+        "$type": 218,
+        "_elements": {
+          "$type": 344,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 447,
+              "_attribute_item": [],
+              "_content": {
+                "$type": 220,
+                "_bounds": {
+                  "$type": 215,
+                  "_bounds": [
+                    {
+                      "$text": "Debug",
+                      "$type": 1
+                    },
+                    {
+                      "$text": "Ord",
+                      "$type": 1
+                    }
+                  ]
+                },
+                "_name": {
+                  "$text": "K",
+                  "$type": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "impl_item",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(impl_item type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))) trait: (impl_item_positive_clause trait: (identifier)) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) body: (extension_declaration_body))",
+    "expectedSourceOut": "impl<K: Debug + Ord> Debug for OccupiedError<K> {}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "impl_item",
+    "sourceIn": "impl<K: Debug + Ord> Debug for OccupiedError<K> {}",
+    "wrappedOffset": 0,
+    "wrappedText": "impl<K: Debug + Ord> Debug for OccupiedError<K> {}"
+  },
+  {
+    "expectedOutput": "impl<K: Debug + Ord> Display for OccupiedError<K> {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 212,
+      "_body": {
+        "$type": 449,
+        "_declarations": []
+      },
+      "_trait": {
+        "$type": 380,
+        "_trait": {
+          "$text": "Display",
+          "$type": 1
+        }
+      },
+      "_type": {
+        "$type": 243,
+        "_type": {
+          "$text": "OccupiedError",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 247,
+          "_elements": {
+            "$type": 348,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 433,
+                "_content": {
+                  "$text": "K",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "_type_parameters": {
+        "$type": 218,
+        "_elements": {
+          "$type": 344,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 447,
+              "_attribute_item": [],
+              "_content": {
+                "$type": 220,
+                "_bounds": {
+                  "$type": 215,
+                  "_bounds": [
+                    {
+                      "$text": "Debug",
+                      "$type": 1
+                    },
+                    {
+                      "$text": "Ord",
+                      "$type": 1
+                    }
+                  ]
+                },
+                "_name": {
+                  "$text": "K",
+                  "$type": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "impl_item",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(impl_item type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))) trait: (impl_item_positive_clause trait: (identifier)) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) body: (extension_declaration_body))",
+    "expectedSourceOut": "impl<K: Debug + Ord> Display for OccupiedError<K> {}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "impl_item",
+    "sourceIn": "impl<K: Debug + Ord> Display for OccupiedError<K> {}",
+    "wrappedOffset": 0,
+    "wrappedText": "impl<K: Debug + Ord> Display for OccupiedError<K> {}"
+  },
+  {
+    "expectedOutput": "<K: Debug + Ord>",
+    "grammar": "rust",
+    "input": {
+      "$type": 218,
+      "_elements": {
+        "$type": 344,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 447,
+            "_attribute_item": [],
+            "_content": {
+              "$type": 220,
+              "_bounds": {
+                "$type": 215,
+                "_bounds": [
+                  {
+                    "$text": "Debug",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "Ord",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_name": {
+                "$text": "K",
+                "$type": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameters",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier))))))",
+    "expectedSourceOut": "<K: Debug + Ord>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameters",
+    "sourceIn": "<K: Debug + Ord>",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "<K: Debug + Ord>",
+    "grammar": "rust",
+    "input": {
+      "$type": 218,
+      "_elements": {
+        "$type": 344,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 447,
+            "_attribute_item": [],
+            "_content": {
+              "$type": 220,
+              "_bounds": {
+                "$type": 215,
+                "_bounds": [
+                  {
+                    "$text": "Debug",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "Ord",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_name": {
+                "$text": "K",
+                "$type": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameters",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier))))))",
+    "expectedSourceOut": "<K: Debug + Ord>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameters",
+    "sourceIn": "<K: Debug + Ord>",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 344,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 447,
+          "_attribute_item": [],
+          "_content": {
+            "$type": 220,
+            "_bounds": {
+              "$type": 215,
+              "_bounds": [
+                {
+                  "$text": "Debug",
+                  "$type": 1
+                },
+                {
+                  "$text": "Ord",
+                  "$type": 1
+                }
+              ]
+            },
+            "_name": {
+              "$text": "K",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameters_elements",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameters_elements",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 344,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 447,
+          "_attribute_item": [],
+          "_content": {
+            "$type": 220,
+            "_bounds": {
+              "$type": 215,
+              "_bounds": [
+                {
+                  "$text": "Debug",
+                  "$type": 1
+                },
+                {
+                  "$text": "Ord",
+                  "$type": 1
+                }
+              ]
+            },
+            "_name": {
+              "$text": "K",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameters_elements",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameters_elements item: (attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameters_elements",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 447,
+      "_attribute_item": [],
+      "_content": {
+        "$type": 220,
+        "_bounds": {
+          "$type": 215,
+          "_bounds": [
+            {
+              "$text": "Debug",
+              "$type": 1
+            },
+            {
+              "$text": "Ord",
+              "$type": 1
+            }
+          ]
+        },
+        "_name": {
+          "$text": "K",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "attributed_type_parameter",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier))))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "attributed_type_parameter",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 447,
+      "_attribute_item": [],
+      "_content": {
+        "$type": 220,
+        "_bounds": {
+          "$type": 215,
+          "_bounds": [
+            {
+              "$text": "Debug",
+              "$type": 1
+            },
+            {
+              "$text": "Ord",
+              "$type": 1
+            }
+          ]
+        },
+        "_name": {
+          "$text": "K",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "attributed_type_parameter",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(attributed_type_parameter (type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier))))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "attributed_type_parameter",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 220,
+      "_bounds": {
+        "$type": 215,
+        "_bounds": [
+          {
+            "$text": "Debug",
+            "$type": 1
+          },
+          {
+            "$text": "Ord",
+            "$type": 1
+          }
+        ]
+      },
+      "_name": {
+        "$text": "K",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "K: Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 220,
+      "_bounds": {
+        "$type": 215,
+        "_bounds": [
+          {
+            "$text": "Debug",
+            "$type": 1
+          },
+          {
+            "$text": "Ord",
+            "$type": 1
+          }
+        ]
+      },
+      "_name": {
+        "$text": "K",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) bounds: (trait_bounds bounds: (identifier) bounds: (identifier)))",
+    "expectedSourceOut": "K: Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "K: Debug + Ord",
+    "wrappedOffset": 6,
+    "wrappedText": "fn _f<K: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": ": Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 215,
+      "_bounds": [
+        {
+          "$text": "Debug",
+          "$type": 1
+        },
+        {
+          "$text": "Ord",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "trait_bounds",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(trait_bounds bounds: (identifier) bounds: (identifier))",
+    "expectedSourceOut": ": Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "trait_bounds",
+    "sourceIn": ": Debug + Ord",
+    "wrappedOffset": 7,
+    "wrappedText": "fn _f<T: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": ": Debug + Ord",
+    "grammar": "rust",
+    "input": {
+      "$type": 215,
+      "_bounds": [
+        {
+          "$text": "Debug",
+          "$type": 1
+        },
+        {
+          "$text": "Ord",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "trait_bounds",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(trait_bounds bounds: (identifier) bounds: (identifier))",
+    "expectedSourceOut": ": Debug + Ord",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "trait_bounds",
+    "sourceIn": ": Debug + Ord",
+    "wrappedOffset": 7,
+    "wrappedText": "fn _f<T: Debug + Ord>() {}"
+  },
+  {
+    "expectedOutput": "Debug for",
+    "grammar": "rust",
+    "input": {
+      "$type": 380,
+      "_trait": {
+        "$text": "Debug",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "impl_item_positive_clause",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(impl_item_positive_clause trait: (identifier))",
+    "expectedSourceOut": "Debug for",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "impl_item_positive_clause",
+    "sourceIn": "Debug for",
+    "wrappedOffset": 9,
+    "wrappedText": "impl<'a> Debug for Self::Iter<'a> {\n}"
+  },
+  {
+    "expectedOutput": "Display for",
+    "grammar": "rust",
+    "input": {
+      "$type": 380,
+      "_trait": {
+        "$text": "Display",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "impl_item_positive_clause",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(impl_item_positive_clause trait: (identifier))",
+    "expectedSourceOut": "Display for",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "impl_item_positive_clause",
+    "sourceIn": "Display for",
+    "wrappedOffset": 9,
+    "wrappedText": "impl<'a> Display for Self::Iter<'a> {\n}"
+  },
+  {
+    "expectedOutput": "OccupiedError<K>",
+    "grammar": "rust",
+    "input": {
+      "$type": 243,
+      "_type": {
+        "$text": "OccupiedError",
+        "$type": 1
+      },
+      "_type_arguments": {
+        "$type": 247,
+        "_elements": {
+          "$type": 348,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 433,
+              "_content": {
+                "$text": "K",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "generic_type",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier)))))",
+    "expectedSourceOut": "OccupiedError<K>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "generic_type",
+    "sourceIn": "OccupiedError<K>",
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = OccupiedError<K>;"
+  },
+  {
+    "expectedOutput": "OccupiedError<K>",
+    "grammar": "rust",
+    "input": {
+      "$type": 243,
+      "_type": {
+        "$text": "OccupiedError",
+        "$type": 1
+      },
+      "_type_arguments": {
+        "$type": 247,
+        "_elements": {
+          "$type": 348,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 433,
+              "_content": {
+                "$text": "K",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "generic_type",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier)))))",
+    "expectedSourceOut": "OccupiedError<K>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "generic_type",
+    "sourceIn": "OccupiedError<K>",
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = OccupiedError<K>;"
+  },
+  {
+    "expectedOutput": "<K>",
+    "grammar": "rust",
+    "input": {
+      "$type": 247,
+      "_elements": {
+        "$type": 348,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 433,
+            "_content": {
+              "$text": "K",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_arguments",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))",
+    "expectedSourceOut": "<K>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments",
+    "sourceIn": "<K>",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "<K>",
+    "grammar": "rust",
+    "input": {
+      "$type": 247,
+      "_elements": {
+        "$type": 348,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 433,
+            "_content": {
+              "$text": "K",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_arguments",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))",
+    "expectedSourceOut": "<K>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments",
+    "sourceIn": "<K>",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "K",
+    "grammar": "rust",
+    "input": {
+      "$type": 348,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 433,
+          "_content": {
+            "$text": "K",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_arguments_elements",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments_elements item: (type_argument (identifier)))",
+    "expectedSourceOut": "K",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments_elements",
+    "sourceIn": "K",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "K",
+    "grammar": "rust",
+    "input": {
+      "$type": 348,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 433,
+          "_content": {
+            "$text": "K",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_arguments_elements",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments_elements item: (type_argument (identifier)))",
+    "expectedSourceOut": "K",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments_elements",
+    "sourceIn": "K",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "K",
+    "grammar": "rust",
+    "input": {
+      "$type": 433,
+      "_content": {
+        "$text": "K",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_argument",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument (identifier))",
+    "expectedSourceOut": "K",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_argument",
+    "sourceIn": "K",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "K",
+    "grammar": "rust",
+    "input": {
+      "$type": 433,
+      "_content": {
+        "$text": "K",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_argument",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument (identifier))",
+    "expectedSourceOut": "K",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_argument",
+    "sourceIn": "K",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<K>;"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "rust",
+    "input": {
+      "$type": 449,
+      "_declarations": []
+    },
+    "kind": "render",
+    "pattern": "extension_declaration_body",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(extension_declaration_body)",
+    "expectedSourceOut": "{}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "extension_declaration_body",
+    "sourceIn": "{}",
+    "wrappedOffset": 9,
+    "wrappedText": "impl Foo {}"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "rust",
+    "input": {
+      "$type": 449,
+      "_declarations": []
+    },
+    "kind": "render",
+    "pattern": "extension_declaration_body",
+    "source": "\nimpl<K: Debug + Ord> Debug for OccupiedError<K> {}\nimpl<K: Debug + Ord> Display for OccupiedError<K> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(extension_declaration_body)",
+    "expectedSourceOut": "{}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "extension_declaration_body",
+    "sourceIn": "{}",
+    "wrappedOffset": 9,
+    "wrappedText": "impl Foo {}"
   }
 ]
