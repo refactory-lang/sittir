@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders, and `src/types.ts` and `src/types-internal.ts` are on them with their later sections still verbatim. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders, and `src/types.ts` and `src/types-internal.ts` are on them with their later sections still verbatim: the leaf maps, the kind-id lookups, the kind enums, the aliases, the supertype namespaces and unions, and every interface with its hints are built from declarations; the namespaces, the sugar types and `src/types-internal.ts` remain. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -38,7 +38,7 @@
 **Generation**
 - Generated source stays ASCII.
 - No generation step reads facts back out of generated text. The one exception is the bundle hash, over `node.rs` and `options.rs` as written.
-- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. The output file a request names is part of its input, not of its key.
+- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.
 
 **Repo rules**
 - Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
@@ -82,7 +82,7 @@ Tasks 6–23 each move one group of modules. Each follows these steps, with the 
   - **A small input:** the rendered text equals the literal text `<name>Text` gives for it.
   - **The empty input** (Review Focus 1): the same check on an input with nothing to say.
 - [ ] **Step 7: Wire it.**
-  - In `packages/codegen/src/generate.ts`, the module's text comes from `(await emitGenerated(grammar, { module: '<key>', file, input })).text`.
+  - In `packages/codegen/src/generate.ts`, the module's text comes from `(await emitGenerated(grammar, { module: '<key>', input })).text`.
   - Delete `<name>Text`, and the string-assertion tests that steps 3 and 6 now cover.
 - [ ] **Step 8: Gate.**
   - `pnpm run type-check:pinned-types` exits 0.
@@ -389,7 +389,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
 - Produces, in `packages/codegen/src/emitters/inputs/index.ts`:
   - `interface EmitInputs { 'src/portable/build.ts': PortableEmitInput<PortableBuildTable> }`. Module keys are paths relative to the grammar package or crate; each later task adds its keys.
   - `type EmitModule = keyof EmitInputs`
-  - `interface EmitRequest<M extends EmitModule = EmitModule> { readonly module: M; readonly file: string; readonly input: EmitInputs[M] }`, where `file` is the repo-relative output path.
+  - `interface EmitRequest<M extends EmitModule = EmitModule> { readonly module: M; readonly input: EmitInputs[M] }`; a request names no output file, so the memo keeps one entry per grammar and module whatever folder a run writes to.
   - `type EmitCode = PortableEmitCode` (with `'emit-pinned-gap'` in place of `'portable-emit-pinned-gap'`)
   - `interface EmitDiagnostic { readonly code: EmitCode; readonly module: EmitModule; readonly message: string; readonly path?: string; readonly slot?: string }`
   - `interface EmitOutput { readonly text?: string; readonly diagnostics: readonly EmitDiagnostic[] }`. `text` is absent when a gap stopped the module.
@@ -459,11 +459,11 @@ The recipe, for `src/is.ts` (`emitters/is.ts`, `emitters/membership.ts`).
 
 The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emitters/types.ts::emitTypesModules`, `emitters/kind-discriminant.ts`).
 
-**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. The remaining parts:
+**Status:** `src/kinds.ts` is done, in its own PR: its emit input is the enum's members and the `ERROR` member's name, and the generated text changes in layout only. `src/types.ts` and `src/types-internal.ts` are built together by one 1700-line pass whose output is assembled as lines, so they move in four PRs (A to D) that each turn sections into declarations built from a shared plain-data type expression model; the sections not yet moved are verbatim items the pinned emitter reads into nodes, and the last PR deletes that item kind. A is done: the leaf maps, the kind-id lookups, the scoped kind enums, the leaf and token aliases and the supertype namespaces. B is done: the interfaces with all their members, the slot and field hints, and the supertype unions are declarations built from the type expression model, with a verbatim type left only at the three factory-sourced fields. The remaining parts:
 
-- **B:** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, built only by the types emitter and gone from the interface, hint and union path when B merges.
+- **B (done):** the interfaces with all their members, slot and field hints included since a hint is a member of its interface, plus the supertype unions. B carries a transitional `verbatimType` leaf, gone from the interface, hint and union path when B merges, except the three factory-sourced fields D names. One may exist only transiently, inside a printer called with text, or in the types module's emit input until B and C convert its producers; no other emitter's input ever stores one.
 - **C:** the namespace interfaces and the `Config`, `Bound`, `Loose` and `BuildArgs` sugar, the `*Ns` and surface interfaces.
-- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind and the `verbatimType` leaf, under the none-remains test.
+- **D:** `src/types-internal.ts`, the imports derived from the model, and deleting the verbatim section kind. D proves that no emit input holds a verbatim section or a `verbatimType`, except the types module's input at exactly three fields, `SlotSetter.input`, the separated list surface's `elemType` and the list view's `element`, which carry the element text `factories.ts` writes. The none-remains test asserts it over every module's emit input and names those three fields, so a `verbatimType` anywhere else fails it. The leaf itself stays while `factories.ts` and `wrap.ts` pass element text to the shared printers (`arrayTypeOf`, `slotListTypeOf`), and Task 15 deletes it.
 
 ### Task 11: Client utils
 
@@ -486,6 +486,7 @@ The recipe, for:
 - then `src/factories/raw.ts`.
 
 **Facts from text, replaced:**
+- The element chain that writes `SlotSetter.input`, `elemType` and the list view's `element` returns type expressions: about 34 functions (22 in `factories.ts`, 7 in `shared.ts`) from `fieldElementType` to `arrayTypeOf` and `slotListTypeOf`, with about 65 call sites that print them. The types module's three named exceptions to the none-remains test go with it, and the test then asserts none at all.
 - `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
 
@@ -494,6 +495,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 ### Task 15: Wrap
 
 The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-projection.ts`, `node-projection-cache.ts`, `node-common.ts`).
+- **The `verbatimType` leaf is deleted here.** Task 14 and this task convert the last callers that pass the shared printers text (`factories.ts`, then `wrap.ts`). The leaf goes with them, and the none-remains test then asserts that the type expression model has no such variant.
 
 ### Task 16: Node tests
 

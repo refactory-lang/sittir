@@ -10401,7 +10401,8 @@ function buildListPattern$with(node: Held, setter: string, args: readonly unknow
 					kind: TSKindId.ParenthesizedVariableDesignation as const,
 					optional: true,
 					make: buildParenthesizedVariableDesignation,
-					forms: [TSKindId.Discard, TSKindId.Identifier]
+					forms: [TSKindId.Discard, TSKindId.Identifier],
+					units: [TSKindId.Discard]
 				},
 				handle,
 				args,

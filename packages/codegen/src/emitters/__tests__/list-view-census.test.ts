@@ -1,3 +1,4 @@
+import { printTypeExpression } from '../type-expression.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
@@ -116,7 +117,7 @@ describe('the list-view plan', () => {
 				expect(plan === undefined).toBe(hint === undefined);
 				if (plan === undefined || hint === undefined) continue;
 				views++;
-				expect(plan.options.map((option) => option.key).sort()).toEqual(keysOf(hint.options));
+				expect(plan.options.map((option) => option.key).sort()).toEqual(keysOf(printTypeExpression(hint.options)));
 				expect(plan.count).toMatch(/^_\w+$/);
 			}
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(views).toBeGreaterThan(0);
