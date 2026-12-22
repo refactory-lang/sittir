@@ -136,7 +136,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly defaultType: Builders['buildDefaultType'];
 	readonly constraint: Overlay.Routes<Builders>['constraint'];
 	readonly constructSignature: Builders['buildConstructSignature'];
-	readonly indexSignature: Overlay.Routes<Builders>['indexSignature'];
+	readonly indexSignature: Builders['buildIndexSignature'];
 	readonly arrayType: Builders['buildArrayType'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly readonlyType: Builders['buildReadonlyType'];
@@ -555,13 +555,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const constraint: Overlay.Routes<Builders>['constraint'] = Object.freeze(
 		Object.assign(delegate($at('buildConstraint')), { extends: constraint$extends, colon: constraint$colon } as const)
-	);
-	const indexSignature$arm: Overlay.Routes<Builders>['indexSignature$arm'] = K.indexSignature$arm(
-		$at('buildIndexSignature'),
-		$at('buildIndexSignatureArm')
-	);
-	const indexSignature: Overlay.Routes<Builders>['indexSignature'] = Object.freeze(
-		Object.assign(delegate($at('buildIndexSignature')), { arm: indexSignature$arm } as const)
 	);
 	const classBodyMemberMethod$plain: Overlay.Routes<Builders>['classBodyMemberMethod$plain'] =
 		K.classBodyMemberMethod$plain($at('buildClassBodyMemberMethod'), $at('buildMethodDefinitionPlain'));
@@ -1455,7 +1448,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		defaultType: $at('buildDefaultType'),
 		constraint: constraint,
 		constructSignature: $at('buildConstructSignature'),
-		indexSignature: indexSignature,
+		indexSignature: $at('buildIndexSignature'),
 		arrayType: $at('buildArrayType'),
 		tupleType: $at('buildTupleType'),
 		readonlyType: $at('buildReadonlyType'),

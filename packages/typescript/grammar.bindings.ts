@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "af96b4d53ff601aa8314aeef85f169498e5fbdf4d86257f7c3645a4e86351eaa";
+export const hash = "9dbac35eebfeef0f96d53e4719fffad94141f9373afd22b70c75ed4e674c55a1";
 
 export const renames = {
 	program: "file",
@@ -42,7 +42,6 @@ export const renames = {
 	import_clause: "clause_import_declaration",
 	namespace_import: "namespace_import_declaration",
 	import_specifier: "specifier_import_declaration",
-	import_attribute: "attributes_import_clause",
 	import_alias: "alias_import_declaration",
 	namespace_export: "namespace_export_clause",
 	export_specifier: "specifier_export_clause",
@@ -79,6 +78,7 @@ export const renames = {
 	conditional_type: "conditional_type_expression",
 	type_query: "typeof_unary_type_expression",
 	import_type: "import_type_expression",
+	import_type_attributes: "attributes_import_clause",
 	type_predicate: "predicate_type",
 	readonly_type: "readonly_unary_type_expression",
 	parenthesized_type: "parenthesized_type_expression",
@@ -185,7 +185,7 @@ export default grammar(
 			_lhs_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_augmented_assignment_lhs: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_property_name: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			index_signature_arm: { "0/name:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
+			index_signature: { "2/0/name:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			arrow_function_parameter: { "parameter:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }
 		}
 	})

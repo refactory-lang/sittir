@@ -173,7 +173,6 @@ export const buildTypeParametersElements = dispatched(() => backend().buildTypeP
 export const buildTupleTypeMembers = dispatched(() => backend().buildTupleTypeMembers);
 export const buildImportClauseGroup = dispatched(() => backend().buildImportClauseGroup);
 export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClauseGroup);
-export const buildIndexSignatureArm = dispatched(() => backend().buildIndexSignatureArm);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
 export const buildImportAttributeElements = dispatched(() => backend().buildImportAttributeElements);
 export const buildImportTypeAttributes = dispatched(() => backend().buildImportTypeAttributes);
@@ -458,7 +457,6 @@ export const _factoryMap = {
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
-	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
 	import_attribute_elements: buildImportAttributeElements,
 	import_type_attributes: buildImportTypeAttributes,

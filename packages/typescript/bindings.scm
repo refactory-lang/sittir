@@ -174,8 +174,7 @@
 (call_signature) @declaration.member.signature.call
 (construct_signature) @declaration.member.signature.construct
 (index_signature) @declaration.member.signature.index
-(index_signature (index_signature_arm name: (_) @name))
-(index_signature (index_signature_arm index_type: (_) @indexType))
+(index_signature index_type: (_) @indexType)
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -320,7 +319,7 @@
 (import_specifier_as alias: (_) @name)
 (import_specifier_name type_keyword: "type" @typeOnly)
 (import_specifier_as type_keyword: "type" @typeOnly)
-(import_attribute) @clause.import.attributes
+(import_attribute "with") @clause.import.attributes
 (import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))
 (import_alias) @declaration.import.alias

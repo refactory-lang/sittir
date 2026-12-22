@@ -729,7 +729,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         309 => "suite_inline", // "suite_inline"
         310 => "suite_block", // "suite_block"
         311 => "suite_empty", // "suite_empty"
-        312 => "namespace_import_declaration", // "_namespace_import_declaration"
+        312 => "namespace_import_declaration", // "_aliased_import_import_statement"
         313 => "comparison_operator_comparator", // "_comparison_operator_comparator"
         314 => "yield_from_clause", // "_yield_from_clause"
         315 => "_pattern_without_splat", // "_pattern_without_splat"

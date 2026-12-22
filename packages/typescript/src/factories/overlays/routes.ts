@@ -365,21 +365,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly extends: Overlay.Routes<Builders>['constraint$extends'];
 		readonly colon: Overlay.Routes<Builders>['constraint$colon'];
 	};
-	readonly indexSignature$arm: <
-		const V extends OmitEach<ArgsOf<Builders['buildIndexSignature']>[0], 'indexSignatureArm'> &
-			ConfigObject<ArgsOf<Builders['buildIndexSignatureArm']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildIndexSignature']>[0], 'indexSignatureArm'> &
-					ConfigObject<ArgsOf<Builders['buildIndexSignatureArm']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildIndexSignature']>
-	) => ReturnType<Builders['buildIndexSignature']>;
-	readonly indexSignature: Builders['buildIndexSignature'] & {
-		readonly arm: Overlay.Routes<Builders>['indexSignature$arm'];
-	};
 	readonly classBodyMemberMethod$plain: <
 		const V extends OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
 			ConfigObject<ArgsOf<Builders['buildMethodDefinitionPlain']>[0]>
@@ -1848,21 +1833,6 @@ export const constraint$colon =
 	<PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
 	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never);
-
-export const indexSignature$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'indexSignatureArm'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'indexType') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, indexSignatureArm: _c(child)(inner) } as never, options as never);
-	};
 
 export const classBodyMemberMethod$plain =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

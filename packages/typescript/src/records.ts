@@ -299,7 +299,13 @@ export const records = {
 		parameters: { word: 4 },
 		type_: { word: 5 }
 	},
-	IndexSignatureNode: { words: 5, readonly: { word: 2, bit: 0 }, index_signature_arm: { word: 3 }, type_: { word: 4 } },
+	IndexSignatureNode: {
+		words: 6,
+		readonly: { word: 2, bit: 0 },
+		name: { word: 3 },
+		index_type: { word: 4 },
+		type_: { word: 5 }
+	},
 	ArrayTypeNode: { words: 3, element: { word: 2 } },
 	TupleTypeNode: { words: 3, tuple_type_members: { word: 2 } },
 	ReadonlyTypeNode: { words: 3, type_: { word: 2 } },
@@ -314,7 +320,6 @@ export const records = {
 	TupleTypeMembersNode: { words: 3, item: { word: 2, run: true } },
 	ImportClauseGroupNode: { words: 3, content: { word: 2 } },
 	CatchClauseGroupNode: { words: 4, parameter: { word: 2 }, type_: { word: 3 } },
-	IndexSignatureArmNode: { words: 4, name: { word: 2 }, index_type: { word: 3 } },
 	GetAccessorSignatureNode: { words: 3, type_: { word: 2 } },
 	ImportAttributeElementsNode: { words: 3, item: { word: 2, run: true } },
 	ImportTypeAttributesNode: { words: 4, elements: { word: 2 }, trailing_comma: { word: 3 } },

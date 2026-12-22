@@ -2852,6 +2852,10 @@ stamps through here; link's `classifyHiddenRule` reads the stamp and nothing
 else decides hoisting. Stamp the body, not a wrapper around it — evaluate
 unwraps `prec` and a stamp on the wrapper is lost.
 
+### `packages/codegen/src/dsl/annotations.ts::withoutHoistedAnnotation`
+
+The inverse of `withHoistedAnnotation`: a group rule's body as it reads outside the group, with every other annotation kept. A narrowing that leaves a choice only its lifted arm places the arm's body this way, since the body is then no form of its parent.
+
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoices`
 
 The rule with the given records appended to its own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`), or the same object when there are none, so a rewrite that erased nothing keeps its identity. Unlike `withAnnotations`, an ALIAS is not transparent here: the node returned is the records' carrier, and `emptyChoicesOf` reads each node's own annotations.

@@ -9972,7 +9972,7 @@
       "named": true,
       "value": "newline"
     },
-    "_namespace_import_declaration": {
+    "_aliased_import_import_statement": {
       "type": "SEQ",
       "members": [
         {
@@ -10453,7 +10453,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_namespace_import_declaration"
+                  "name": "_aliased_import_import_statement"
                 },
                 "named": true,
                 "value": "namespace_import_declaration"
@@ -10484,7 +10484,7 @@
                       "type": "ALIAS",
                       "content": {
                         "type": "SYMBOL",
-                        "name": "_namespace_import_declaration"
+                        "name": "_aliased_import_import_statement"
                       },
                       "named": true,
                       "value": "namespace_import_declaration"

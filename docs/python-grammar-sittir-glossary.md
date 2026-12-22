@@ -770,7 +770,7 @@ The `semantic-gap` override uses `edit(original, …)` to replace only the optio
 
 A pattern in parentheses, which means what the pattern inside it means: the first on an assignment, loop or comprehension target, the second in a case clause. Each holds one `pattern`. They are two kinds because the two contexts have separate pattern rules, as `tuple_pattern` and `case_tuple_pattern` do.
 
-### `_namespace_import_declaration` (`packages/python/grammar.sittir.ts`)
+### `_aliased_import_import_statement` (`packages/python/grammar.sittir.ts`)
 
 `a.b as c` in an `import` statement: a copy of `aliased_import`, with `module` and `name` for its two fields. In a `from` statement the same text names one export of a module, so the two are separate kinds. A capture in `bindings.scm` renames its kind's field in the parser, so one kind could not hold `module` in one place and `export` in the other. The copy is shown under its bound name, since the bindings can't rename a kind this layer makes.
 

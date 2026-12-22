@@ -4803,36 +4803,6 @@
 		},
 		{
 			"kind": "slot",
-			"name": "index_signature_arm"
-		},
-		{
-			"kind": "seam",
-			"field": "rbrack_before"
-		},
-		{
-			"kind": "text",
-			"text": "]"
-		},
-		{
-			"kind": "seam",
-			"field": "rbrack_after"
-		},
-		{
-			"kind": "slot",
-			"name": "type"
-		},
-		{
-			"kind": "seam",
-			"field": "index_signature_after"
-		}
-	],
-	"index_signature_arm": [
-		{
-			"kind": "seam",
-			"field": "index_signature_arm_before"
-		},
-		{
-			"kind": "slot",
 			"name": "name"
 		},
 		{
@@ -4857,7 +4827,23 @@
 		},
 		{
 			"kind": "seam",
-			"field": "index_signature_arm_after"
+			"field": "rbrack_before"
+		},
+		{
+			"kind": "text",
+			"text": "]"
+		},
+		{
+			"kind": "seam",
+			"field": "rbrack_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "index_signature_after"
 		}
 	],
 	"index_type_query": [

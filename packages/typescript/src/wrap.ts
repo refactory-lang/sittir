@@ -10267,7 +10267,8 @@ export function wrapIndexSignature(data: T.IndexSignature, tree: TreeHandle): T.
 		$type: TSKindId.IndexSignature as const,
 		$with: undefined as unknown as object,
 		readonly: O.objectIndexSignature$readonly,
-		indexSignatureArm: O.objectIndexSignature$indexSignatureArm,
+		name: O.objectIndexSignature$name,
+		indexType: O.objectIndexSignature$indexType,
 		type: O.objectIndexSignature$type,
 		$render: objectRender,
 		toString: handleToString,
@@ -10287,7 +10288,8 @@ export function wrapIndexSignature(data: T.IndexSignature, tree: TreeHandle): T.
 	};
 	node.$with = {
 		readonly: O.objectIndexSignature$with$readonly,
-		indexSignatureArm: O.objectIndexSignature$with$indexSignatureArm,
+		name: O.objectIndexSignature$with$name,
+		indexType: O.objectIndexSignature$with$indexType,
 		type: O.objectIndexSignature$with$type,
 		[RECEIVER]: node
 	};
@@ -10308,14 +10310,17 @@ function wrapIndexSignature$with(node: Held, setter: string, args: readonly unkn
 					)
 				)
 			);
-		case 'indexSignatureArm':
-			return applySetter(args, (v: NonNullable<T.IndexSignature['_index_signature_arm']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.IndexSignature['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapIndexSignature({ ...$edited(data), _name: admitSlot(handle, TSKindId.IndexSignature, 'name', v) }, tree)
+				)
+			);
+		case 'indexType':
+			return applySetter(args, (v: NonNullable<T.IndexSignature['_index_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapIndexSignature(
-						{
-							...$edited(data),
-							_index_signature_arm: admitSlot(handle, TSKindId.IndexSignature, 'indexSignatureArm', v)
-						},
+						{ ...$edited(data), _index_type: admitSlot(handle, TSKindId.IndexSignature, 'indexType', v) },
 						tree
 					)
 				)
@@ -11696,65 +11701,6 @@ function wrapCatchClauseGroup$with(node: Held, setter: string, args: readonly un
 function wrapCatchClauseGroup$type$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.TypeAnnotation | undefined>(this, '_type', tree);
-}
-
-export function wrapIndexSignatureArm(data: T.IndexSignatureArm, tree: TreeHandle): T.IndexSignatureArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.IndexSignatureArm as const,
-		$with: undefined as unknown as object,
-		name: O.objectIndexSignatureArm$name,
-		indexType: O.objectIndexSignatureArm$indexType,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapIndexSignatureArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: O.objectIndexSignatureArm$with$name,
-		indexType: O.objectIndexSignatureArm$with$indexType,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IndexSignatureArm.Parsed;
-}
-function wrapIndexSignatureArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.IndexSignatureArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.IndexSignatureArm['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapIndexSignatureArm(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.IndexSignatureArm, 'name', v) },
-						tree
-					)
-				)
-			);
-		case 'indexType':
-			return applySetter(args, (v: NonNullable<T.IndexSignatureArm['_index_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapIndexSignatureArm(
-						{ ...$edited(data), _index_type: admitSlot(handle, TSKindId.IndexSignatureArm, 'indexType', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`index_signature_arm has no $with.${setter}`);
 }
 
 export function wrapGetAccessorSignature(
@@ -24637,12 +24583,15 @@ function viewConstructSignature(data: RecordPosition, tree: TreeHandle): T.Const
 function viewIndexSignature$readonly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewIndexSignature$indexSignatureArm(this: RecordHandle) {
-	return viewSlot<T.IndexSignatureArm>(this, 3);
+function viewIndexSignature$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 3);
+}
+function viewIndexSignature$indexType(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 4);
 }
 function viewIndexSignature$type(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeAnnotation>(this, 4),
+		viewSlot<T.TypeAnnotation>(this, 5),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.Type>(this, 2);
@@ -24652,7 +24601,7 @@ function viewIndexSignature$type(this: RecordHandle) {
 	);
 }
 function viewIndexSignature$type$native(this: RecordHandle) {
-	return viewSlot<T.TypeAnnotation>(this, 4);
+	return viewSlot<T.TypeAnnotation>(this, 5);
 }
 function viewIndexSignature(data: RecordPosition, tree: TreeHandle): T.IndexSignature.Parsed {
 	const node = {
@@ -24663,7 +24612,8 @@ function viewIndexSignature(data: RecordPosition, tree: TreeHandle): T.IndexSign
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		readonly: viewIndexSignature$readonly,
-		indexSignatureArm: viewIndexSignature$indexSignatureArm,
+		name: viewIndexSignature$name,
+		indexType: viewIndexSignature$indexType,
 		type: viewIndexSignature$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -24678,7 +24628,8 @@ function viewIndexSignature(data: RecordPosition, tree: TreeHandle): T.IndexSign
 	};
 	node.$with = {
 		readonly: $with$readonly,
-		indexSignatureArm: $with$indexSignatureArm,
+		name: $with$name,
+		indexType: $with$indexType,
 		type: $with$type,
 		[RECEIVER]: node
 	};
@@ -25443,38 +25394,6 @@ function viewCatchClauseGroup(data: RecordPosition, tree: TreeHandle): T.CatchCl
 	node.$with = { parameter: $with$parameter, type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CatchClauseGroup.Parsed;
-}
-
-function viewIndexSignatureArm$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewIndexSignatureArm$indexType(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3);
-}
-function viewIndexSignatureArm(data: RecordPosition, tree: TreeHandle): T.IndexSignatureArm.Parsed {
-	const node = {
-		$type: TSKindId.IndexSignatureArm as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		name: viewIndexSignatureArm$name,
-		indexType: viewIndexSignatureArm$indexType,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { name: $with$name, indexType: $with$indexType, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.IndexSignatureArm.Parsed;
 }
 
 function viewGetAccessorSignature$type(this: RecordHandle) {
@@ -29427,9 +29346,6 @@ function $with$increment(this: Received<RecordPosition>, ...args: unknown[]): un
 function $with$index(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.index'), _wrap, 'index', args);
 }
-function $with$indexSignatureArm(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.indexSignatureArm'), _wrap, 'indexSignatureArm', args);
-}
 function $with$indexType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.indexType'), _wrap, 'indexType', args);
 }
@@ -29835,7 +29751,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TupleTypeMembers]: (d, t) => wrapTupleTypeMembers(d as unknown as T.TupleTypeMembers, t),
 	[TSKindId.ImportClauseGroup]: (d, t) => wrapImportClauseGroup(d as unknown as T.ImportClauseGroup, t),
 	[TSKindId.CatchClauseGroup]: (d, t) => wrapCatchClauseGroup(d as unknown as T.CatchClauseGroup, t),
-	[TSKindId.IndexSignatureArm]: (d, t) => wrapIndexSignatureArm(d as unknown as T.IndexSignatureArm, t),
 	[TSKindId.GetAccessorSignature]: (d, t) => wrapGetAccessorSignature(d as unknown as T.GetAccessorSignature, t),
 	[TSKindId.ImportAttributeElements]: (d, t) =>
 		wrapImportAttributeElements(d as unknown as T.ImportAttributeElements, t),
@@ -30127,7 +30042,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TupleTypeMembers]: viewTupleTypeMembers,
 	[TSKindId.ImportClauseGroup]: viewImportClauseGroup,
 	[TSKindId.CatchClauseGroup]: viewCatchClauseGroup,
-	[TSKindId.IndexSignatureArm]: viewIndexSignatureArm,
 	[TSKindId.GetAccessorSignature]: viewGetAccessorSignature,
 	[TSKindId.ImportAttributeElements]: viewImportAttributeElements,
 	[TSKindId.ImportTypeAttributes]: viewImportTypeAttributes,

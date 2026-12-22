@@ -539,6 +539,15 @@ describe('resolveRoutes', () => {
 			expect(resolveRoutes(await grammar(order.join('\n'))).vocabOf.get('binary')).toBe('expression.binary');
 	});
 
+	it('names a kind by the one of its tested claims whose path every other refines, whatever their order', async () => {
+		const claims = ['(binary operator: "+") @expression.binary', '(binary operator: "-") @expression.binary.subtract'];
+		for (const order of [claims, [...claims].reverse()]) {
+			const routes = resolveRoutes(await grammar(order.join('\n')));
+			expect(routes.vocabOf.get('binary')).toBe('expression.binary');
+			expect(routes.readEntries.get('binary')?.map((e) => e.vocab).sort()).toEqual(['expression.binary', 'expression.binary.subtract']);
+		}
+	});
+
 	it('refuses a kind whose only claims refine different parents', async () => {
 		const bindings = await grammar(['(binary operator: "+") @expression.binary.add', '(binary operator: "-") @expression.unary.negation'].join('\n'));
 		expect(() => resolveRoutes(bindings)).toThrow(/binary.*expression\.binary.*expression\.unary/);

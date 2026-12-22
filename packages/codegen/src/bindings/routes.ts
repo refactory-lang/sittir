@@ -1358,8 +1358,9 @@ const flaggedDelimiter = (kind: string, route: SlotRoute): SlotRoute => {
 function refinedParent(kind: string, entries: readonly { readonly vocab: string }[]): string | undefined {
 	if (entries.length === 0) return undefined;
 	const parents = new Set(entries.map((e) => e.vocab.slice(0, Math.max(0, e.vocab.lastIndexOf('.')))));
-	const [parent] = parents;
-	if (parents.size > 1 || !parent)
+	const [shared] = parents;
+	const parent = parents.size === 1 ? shared : entries.find(({ vocab }) => entries.every((e) => e.vocab === vocab || e.vocab.startsWith(`${vocab}.`)))?.vocab;
+	if (!parent)
 		throw new Error(`bindings: ${kind} has only refining claims, and their paths share no parent (${entries.map((e) => e.vocab).join(', ')}); claim the kind itself`);
 	return parent;
 }

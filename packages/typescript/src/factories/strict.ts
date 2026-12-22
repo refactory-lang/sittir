@@ -167,7 +167,6 @@ export {
 	buildTupleTypeMembers,
 	buildImportClauseGroup,
 	buildCatchClauseGroup,
-	buildIndexSignatureArm,
 	buildImportAttributeElements,
 	buildImportTypeAttributes,
 	buildImportType,

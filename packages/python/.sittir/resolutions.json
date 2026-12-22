@@ -1,5 +1,5 @@
 {
-	"grammarHash": "ba777827a4e351be847d2907dafcc524b493ab13bfc7ffd9f83db4ee71e76e92",
+	"grammarHash": "295a0bc34387d8ed2d959b442ce58e7512aaec8a1e6fb181a82265b415cb43c2",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["except_clause_exception_as","except_clause_exception_list"]},"step":"default","sourceChains":[["except_clause_exception_as","except_clause_exception","except_clause"],["except_clause_exception_list","except_clause_exception","except_clause"]],"conflict":{"symbolSequence":["'try'","':'","suite_inline","'except'","expression"],"lookahead":"':'","interpretations":["except_clause_exception_as","except_clause_exception_list"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["expression_statement","expression_statement_tuple"]},"step":"default","sourceChains":[["expression_statement"],["expression_statement_tuple","expression_statement"]],"conflict":{"symbolSequence":["expression"],"lookahead":"';'","interpretations":["expression_statement","expression_statement_tuple"]}},
@@ -13,7 +13,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["with_item","_tuple_elements"]},"step":"default","sourceChains":[["with_item"],["_tuple_elements"]],"conflict":{"symbolSequence":["'with'","'('","expression"],"lookahead":"','","interpretations":["with_item","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements"]}}
 	],
 	"bound": {
-		"grammarHash": "801fcd649f3ce1a13289a3b4a7bfd9d856904299d774b2ca6264016faa9e485f",
+		"grammarHash": "fbcf8632195e890dbb44e66df9cd6e021bc96f1d8a583f703048df72a57f9157",
 		"resolutions": []
 	}
 }

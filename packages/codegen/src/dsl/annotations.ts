@@ -85,6 +85,14 @@ export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
 }
 
+export function withoutHoistedAnnotation<T>(rule: T): T {
+	const node = rule as { annotations?: RuleAnnotationsShape };
+	if (node.annotations?.hoisted === undefined) return rule;
+	const { hoisted: _hoisted, ...rest } = node.annotations;
+	const { annotations: _annotations, ...bare } = node;
+	return (Object.keys(rest).length === 0 ? bare : { ...bare, annotations: rest }) as T;
+}
+
 type Bag = RuleAnnotations | RuleAnnotationsShape | undefined;
 
 export function mergeAnnotations(a: Bag, b: Bag): RuleAnnotations | undefined {

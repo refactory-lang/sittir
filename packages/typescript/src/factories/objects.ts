@@ -13184,32 +13184,36 @@ export function objectConstructSignature$with$type(this: WithMembers, ...args: u
 }
 
 export function buildIndexSignature<
-	IndexSignatureArmSlot extends T.IndexSignature.Config['indexSignatureArm'],
+	NameSlot extends T.IndexSignature.Config['name'],
+	IndexTypeSlot extends T.IndexSignature.Config['indexType'],
 	TypeSlot extends T.IndexSignature.Config['type']
 >(
-	config: RefusingConfig<T.IndexSignature.Config, { indexSignatureArm: IndexSignatureArmSlot; type: TypeSlot }>
+	config: RefusingConfig<
+		T.IndexSignature.Config,
+		{ name: NameSlot; indexType: IndexTypeSlot; type: TypeSlot },
+		T.IndexSignature
+	>
 ): T.IndexSignature.Bound;
 export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.IndexSignature, [config]);
 	const _readonly = strictBooleanStorage(config.readonly);
-	const _index_signature_arm = config.indexSignatureArm;
+	const _name = config.name;
+	const _index_type = kindIdStorage<NonNullable<T.IndexSignature['_index_type']>>(config.indexType);
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'index_signature', {
-			readonly: _readonly,
-			indexSignatureArm: _index_signature_arm,
-			type: _type
-		});
+		admitChildren(handle, 'index_signature', { readonly: _readonly, name: _name, indexType: _index_type, type: _type });
 	const node = {
 		$type: TSKindId.IndexSignature as const,
 		_readonly,
-		_index_signature_arm,
+		_name,
+		_index_type,
 		_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		readonly: objectIndexSignature$readonly,
-		indexSignatureArm: objectIndexSignature$indexSignatureArm,
+		name: objectIndexSignature$name,
+		indexType: objectIndexSignature$indexType,
 		type: objectIndexSignature$type,
 		$render: objectRender,
 		toString: handleToString,
@@ -13225,7 +13229,8 @@ export function buildIndexSignature(config: T.IndexSignature.Config): T.IndexSig
 	};
 	node.$with = {
 		readonly: objectIndexSignature$with$readonly,
-		indexSignatureArm: objectIndexSignature$with$indexSignatureArm,
+		name: objectIndexSignature$with$name,
+		indexType: objectIndexSignature$with$indexType,
 		type: objectIndexSignature$with$type,
 		[RECEIVER]: node
 	};
@@ -13241,9 +13246,13 @@ function buildIndexSignature$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (value?: Admit<NonNullable<T.IndexSignature.Config>['readonly']>) =>
 				rebuilt(node, handle, () => buildIndexSignature({ ...config, readonly: value }))
 			);
-		case 'indexSignatureArm':
-			return applySetter(args, (value: Admit<T.IndexSignatureArm>) =>
-				rebuilt(node, handle, () => buildIndexSignature({ ...config, indexSignatureArm: value }))
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildIndexSignature({ ...config, name: value }))
+			);
+		case 'indexType':
+			return applySetter(args, (value: Admit<NonNullable<T.IndexSignature.Config>['indexType']>) =>
+				rebuilt(node, handle, () => buildIndexSignature({ ...config, indexType: value }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -13270,8 +13279,11 @@ function buildIndexSignature$with(node: Held, setter: string, args: readonly unk
 export function objectIndexSignature$readonly(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._readonly;
 }
-export function objectIndexSignature$indexSignatureArm(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_index_signature_arm');
+export function objectIndexSignature$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectIndexSignature$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_index_type');
 }
 const objectIndexSignature$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectIndexSignature$type(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -13280,8 +13292,11 @@ export function objectIndexSignature$type(this: Held & Readonly<Record<string, u
 export function objectIndexSignature$with$readonly(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'readonly', args);
 }
-export function objectIndexSignature$with$indexSignatureArm(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'indexSignatureArm', args);
+export function objectIndexSignature$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectIndexSignature$with$indexType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'indexType', args);
 }
 export function objectIndexSignature$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
@@ -14920,75 +14935,6 @@ export function objectCatchClauseGroup$with$parameter(this: WithMembers, ...args
 }
 export function objectCatchClauseGroup$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
-}
-
-export function buildIndexSignatureArm<
-	NameSlot extends T.IndexSignatureArm.Config['name'],
-	IndexTypeSlot extends T.IndexSignatureArm.Config['indexType']
->(
-	config: RefusingConfig<T.IndexSignatureArm.Config, { name: NameSlot; indexType: IndexTypeSlot }, T.IndexSignatureArm>
-): T.IndexSignatureArm.Bound;
-export function buildIndexSignatureArm(config: T.IndexSignatureArm.Config): T.IndexSignatureArm.Bound {
-	currentHandle()?.admit?.(TSKindId.IndexSignatureArm, [config]);
-	const _name = config.name;
-	const _index_type = kindIdStorage<NonNullable<T.IndexSignatureArm['_index_type']>>(config.indexType);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'index_signature_arm', { name: _name, indexType: _index_type });
-	const node = {
-		$type: TSKindId.IndexSignatureArm as const,
-		_name,
-		_index_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		name: objectIndexSignatureArm$name,
-		indexType: objectIndexSignatureArm$indexType,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildIndexSignatureArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		name: objectIndexSignatureArm$with$name,
-		indexType: objectIndexSignatureArm$with$indexType,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IndexSignatureArm.Bound;
-}
-
-function buildIndexSignatureArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.IndexSignatureArm.Config;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildIndexSignatureArm({ ...config, name: value }))
-			);
-		case 'indexType':
-			return applySetter(args, (value: Admit<NonNullable<T.IndexSignatureArm.Config>['indexType']>) =>
-				rebuilt(node, handle, () => buildIndexSignatureArm({ ...config, indexType: value }))
-			);
-	}
-	throw new Error(`index_signature_arm has no $with.${setter}`);
-}
-export function objectIndexSignatureArm$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectIndexSignatureArm$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_index_type');
-}
-export function objectIndexSignatureArm$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectIndexSignatureArm$with$indexType(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'indexType', args);
 }
 
 export function buildGetAccessorSignature<TypeSlot extends T.GetAccessorSignature.Config['type']>(
@@ -24909,7 +24855,6 @@ export type FluentKindMap = {
 	tuple_type_members: T.TupleTypeMembers.Bound;
 	import_clause_group: T.ImportClauseGroup.Bound;
 	catch_clause_group: T.CatchClauseGroup.Bound;
-	index_signature_arm: T.IndexSignatureArm.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
 	import_attribute_elements: T.ImportAttributeElements.Bound;
 	import_type_attributes: T.ImportTypeAttributes.Bound;
@@ -25181,7 +25126,6 @@ export const _factoryMap = {
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
-	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
 	import_attribute_elements: buildImportAttributeElements,
 	import_type_attributes: buildImportTypeAttributes,

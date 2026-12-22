@@ -3006,11 +3006,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('index_signature', () => {
 		it('factory produces correct type', () => {
 			const node = ir.indexSignature({
-				indexSignatureArm: {
-					$type: TSKindId.IndexSignatureArm,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					indexType: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.IndexSignature);
@@ -3018,28 +3015,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.indexSignature({
-				indexSignatureArm: {
-					$type: TSKindId.IndexSignatureArm,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					indexType: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('index_signature sub-factories', () => {
-		it('arm builds the parent', () => {
-			const node = ir.indexSignature.arm({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				indexType: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.IndexSignature);
-			expect((node as any).indexSignatureArm()?.$type).toBe(TSKindId.IndexSignatureArm);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -3820,11 +3801,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				{
 					$type: TSKindId.IndexSignature,
 					readonly: true,
-					indexSignatureArm: {
-						$type: TSKindId.IndexSignatureArm,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						indexType: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
 					type: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
 				{ terminator: TSKindId.AutomaticSemicolon }
@@ -3837,11 +3815,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				{
 					$type: TSKindId.IndexSignature,
 					readonly: true,
-					indexSignatureArm: {
-						$type: TSKindId.IndexSignatureArm,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						indexType: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					indexType: { $type: TSKindId.Identifier, text: 'test' } as never,
 					type: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never,
 				{ terminator: TSKindId.AutomaticSemicolon }

@@ -21,7 +21,7 @@ it('validates both Python lambda kinds through the one factory of the fold they 
 it('checks the Python lambda fold\'s template', () => {
 	const result = validateTemplateCoverage('python');
 	expect(result.issues).toEqual([]);
-	expect(result.total).toBe(158);
-	expect(result.pass).toBe(158);
+	expect(result.total).toBe(159);
+	expect(result.pass).toBe(159);
 	expect(result.excluded.filter((entry) => entry.entry === 'lambda_expression')).toEqual([]);
 });

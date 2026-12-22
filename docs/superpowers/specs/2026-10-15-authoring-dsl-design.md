@@ -611,6 +611,8 @@ The two forms differ in what they may change:
   - a hidden rule that other rules also reach is copied for the context;
   - a visible kind narrowed within an admit is narrowed in place. The restriction then holds everywhere the kind appears, so every site of the kind may change.
 
+A choice narrowed to one arm is that arm. Where the arm is a group enrich lifted out of the choice, the site holds the group's own body: the lift told arms apart, and no other arm is left. The group rule is then reached by nothing and is blanked (§1.3).
+
 Copies are named as `copy` names them (§4.1). Their effects give as origin the narrow, or the helper entry that applied it.
 
 **Through a supertype.** Both forms narrow a supertype the site references by placing its narrowed body at the site, inside any precedence around the reference, as tree-sitter's `inline` would at that one site. The supertype is not changed and nothing is copied: narrowing it in place would change its subtypes at every site, and copying it would mint a supertype per context.

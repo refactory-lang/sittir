@@ -232,6 +232,20 @@ describe('a list read through a container that may be left out, where the list m
 	});
 });
 
+describe('an index signature, whose brackets hold its name and its index type', () => {
+	it.each(['interface I { [k: string]: number }\n', 'interface I { readonly [k: string]: T }\n', 'type M = { [k: string]: number };\n'])('typescript: %j builds it through both builds, as the text its read came from', async (source) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const path = 'declaration.member.signature.index';
+		const structure = [...structuresIn(runtime.read(engine.parse(source)))].find((candidate) => candidate.$path === path)!;
+		expect(Object.keys(structure)).toEqual(expect.arrayContaining(['name', 'indexType', 'type']));
+		const text = engine.render(runtime.build(structure) as never).toString();
+		expect(source).toContain(text);
+		expect(engine.render((functionAt(generated, path) as PathFunction)(structure) as never).toString()).toBe(text);
+	});
+});
+
 describe('a lambda, whose block body holds statements and whose expression body stays body', () => {
 	const LAMBDA_SLOTS = ['body', 'statements', 'trailingExpression'] as const;
 	const LAMBDA_UNGENERATED: ReadonlySet<string> = new Set(['typescript']);

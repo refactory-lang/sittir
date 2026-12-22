@@ -167,7 +167,6 @@ export {
 	coerceToTupleTypeMembers as buildTupleTypeMembers,
 	coerceToImportClauseGroup as buildImportClauseGroup,
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
-	coerceToIndexSignatureArm as buildIndexSignatureArm,
 	coerceToImportAttributeElements as buildImportAttributeElements,
 	coerceToImportTypeAttributes as buildImportTypeAttributes,
 	coerceToImportType as buildImportType,

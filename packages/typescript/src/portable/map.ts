@@ -883,7 +883,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'clause.import.attributes': {
 			readonly elements: V.Read<TypeScriptMap, 'element.pair'>;
-			readonly $forms: V.Form<never, 'operator'> | V.Form<'operator'>;
 		};
 		readonly 'clause.import.attributes.legacy': {
 			readonly elements: V.Read<TypeScriptMap, 'element.pair'>;

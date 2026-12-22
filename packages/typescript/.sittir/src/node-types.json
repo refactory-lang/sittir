@@ -5371,42 +5371,6 @@
     "type": "index_signature",
     "named": true,
     "fields": {
-      "readonly": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "readonly",
-            "named": false
-          }
-        ]
-      },
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type_annotation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "index_signature_arm",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "index_signature_arm",
-    "named": true,
-    "fields": {
       "index_type": {
         "multiple": false,
         "required": true,
@@ -5423,6 +5387,26 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "readonly": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "readonly",
+            "named": false
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_annotation",
             "named": true
           }
         ]
