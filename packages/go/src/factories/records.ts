@@ -8312,7 +8312,8 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,
@@ -8395,7 +8396,8 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.False,
 						TSKindId.Iota,
 						TSKindId.ParenthesizedExpression
-					]
+					],
+					units: [TSKindId.IntLiteralArm2, TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota]
 				},
 				handle,
 				args,

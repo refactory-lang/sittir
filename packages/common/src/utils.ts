@@ -547,6 +547,7 @@ interface ListSlotSpec {
 	readonly make: (...args: never[]) => unknown;
 	readonly element?: ElementConfig;
 	readonly forms?: readonly number[];
+	readonly units?: readonly number[];
 }
 
 type Members = Record<string, (...args: unknown[]) => unknown>;
@@ -733,7 +734,7 @@ export function listSlotWith(
 
 function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>): boolean {
 	if (value === undefined) return true;
-	if (typeof value === 'number') return spec.forms?.includes(value) === true;
+	if (typeof value === 'number') return spec.units?.includes(value) === true;
 	const type = (value as { $type?: unknown } | null)?.$type;
 	return type === spec.kind || spec.forms?.includes(type as number) === true;
 }

@@ -662,7 +662,7 @@ The `Symbol.iterator` member of a list node: the iterator of the items it holds 
 
 ### `packages/common/src/utils.ts::listSlotWith`
 
-A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list; one argument that is the list itself, a node of a kind the slot admits, a number that is one of those kinds' ids (a stored kind has no node to hold, so its id is the value), or `undefined` is set as it is; anything else is the list's items and builds the list, each element built as `toElement` builds it.
+A list slot's `$with` setter. With no arguments it clears an optional slot or builds the empty list; one argument that is the list itself, a node of a kind the slot admits, a number that is the id of a stored kind the slot admits (`units`; such a kind has no node to hold, so its id is the value, while the id of a kind that needs a node is no complete value), or `undefined` is set as it is; anything else is the list's items and builds the list, each element built as `toElement` builds it.
 
 ### `packages/common/src/utils.ts::elementsWith`
 
