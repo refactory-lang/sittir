@@ -291,6 +291,18 @@ A call of a value on argument values.
 
 A construction of a value on argument values: `new Map(entries)`.
 
+### `packages/codegen/src/emitters/inputs/value-expression.ts::ArrowParameter`
+
+One parameter of an arrow function value: its name and its predefined type.
+
+### `packages/codegen/src/emitters/value-expression.ts::arrowValue`
+
+An arrow function whose body is one value: `() => F.buildAnchor()`, `(content: string) => _resolveByKind('comment', content)`.
+
+### `packages/codegen/src/emitters/value-expression.ts::memberValuesOf`
+
+The values one member of an object value holds: its spread, or its value, after its computed key when it has one.
+
 ### `packages/codegen/src/emitters/value-expression.ts::arrayValue`
 
 An array of values.

@@ -1,5 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
-import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
+import type { ArrowParameter, ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { wordsOf } from './type-expression.ts';
 
@@ -12,6 +12,10 @@ export const dottedValue = (namespace: string, name: string): ValueExpression =>
 export const callValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'callValue', callee, arguments: args });
 
 export const newValue = (callee: ValueExpression, ...args: ValueExpression[]): ValueExpression => ({ kind: 'newValue', callee, arguments: args });
+
+export const arrowValue = (parameters: readonly ArrowParameter[], body: ValueExpression): ValueExpression => ({ kind: 'arrowValue', parameters, body });
+
+export const memberValuesOf = (member: ObjectValueMember): readonly ValueExpression[] => ('spread' in member ? [member.spread] : 'computed' in member ? [member.computed, member.value] : [member.value]);
 
 export const arrayValue = (elements: readonly ValueExpression[]): ValueExpression => ({ kind: 'arrayValue', elements });
 
@@ -48,8 +52,10 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 			return [...verbatimValueTexts(value.callee), ...value.arguments.flatMap(verbatimValueTexts)];
 		case 'arrayValue':
 			return value.elements.flatMap(verbatimValueTexts);
+		case 'arrowValue':
+			return verbatimValueTexts(value.body);
 		case 'objectValue':
-			return value.members.flatMap((member) => verbatimValueTexts('spread' in member ? member.spread : member.value));
+			return value.members.flatMap(memberValuesOf).flatMap(verbatimValueTexts);
 		case 'nameValue':
 		case 'stringValue':
 		case 'numberValue':
@@ -68,8 +74,10 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return [...referencedValueNames(value.callee), ...value.arguments.flatMap(referencedValueNames)];
 		case 'arrayValue':
 			return value.elements.flatMap(referencedValueNames);
+		case 'arrowValue':
+			return referencedValueNames(value.body).filter((name) => !value.parameters.some((parameter) => parameter.name === name));
 		case 'objectValue':
-			return value.members.flatMap((member) => referencedValueNames('spread' in member ? member.spread : member.value));
+			return value.members.flatMap(memberValuesOf).flatMap(referencedValueNames);
 		case 'verbatimValue':
 			return wordsOf(value.text);
 		case 'stringValue':
@@ -94,6 +102,8 @@ export function printValueExpression(value: ValueExpression): string {
 			return `new ${printValueExpression(value.callee)}(${value.arguments.map(printValueExpression).join(', ')})`;
 		case 'arrayValue':
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
+		case 'arrowValue':
+			return `(${value.parameters.map((parameter) => `${parameter.name}: ${parameter.type}`).join(', ')}) => ${printValueExpression(value.body)}`;
 		case 'stringValue':
 			return printStringValue(value.value);
 		case 'verbatimValue':
@@ -101,7 +111,9 @@ export function printValueExpression(value: ValueExpression): string {
 		case 'numberValue':
 			return String(value.value);
 		case 'objectValue': {
-			const members = value.members.map((member) => ('spread' in member ? `...${printValueExpression(member.spread)}` : `${printObjectKey(member.key)}: ${printValueExpression(member.value)}`));
+			const members = value.members.map((member) =>
+				'spread' in member ? `...${printValueExpression(member.spread)}` : `${'computed' in member ? `[${printValueExpression(member.computed)}]` : printObjectKey(member.key)}: ${printValueExpression(member.value)}`
+			);
 			return `{ ${members.join(', ')} }${value.asConst ? ' as const' : ''}`;
 		}
 	}

@@ -748,7 +748,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	channel_type_receive_only: TSKindId.ChannelTypeReceiveOnly,
 	type_constraint: TSKindId.TypeConstraint
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	package_clause: 'identifier',
 	import_spec_list: 'import_spec_list_group',
@@ -797,7 +796,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	channel_type_receive_only: '_type',
 	type_constraint: '_type'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'package_clause',
 	'import_declaration',
@@ -843,7 +841,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'channel_type_send_only',
 	'channel_type_receive_only'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'import_spec_list',
 	'parameter_list',
@@ -859,7 +856,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'literal_value',
 	'type_declaration_arm'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'package_clause':

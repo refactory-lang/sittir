@@ -401,9 +401,7 @@ function _resolveScalar(v: boolean | number | bigint): AnyUntypedNode | number |
 	return undefined;
 }
 
-const _KEYWORD_BRANCH_BY_TEXT: Record<string, string | undefined> = {
-	yield: 'yield_expression'
-};
+const _KEYWORD_BRANCH_BY_TEXT: Record<string, string | undefined> = { yield: 'yield_expression' };
 const _KEYWORD_BRANCH_BUILD: Record<string, (() => AnyUntypedNode | number) | undefined> = {
 	yield_expression: () => F.buildYieldExpression()
 };
@@ -944,7 +942,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	setter_parameters: TSKindId.SetterParameters,
 	formal_parameters_elements_receiver_group: TSKindId.FormalParametersElementsReceiverGroup
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	export_clause: 'export_specifiers',
 	namespace_import: 'identifier',
@@ -1003,7 +1000,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	setter_parameters: 'setter_parameter',
 	formal_parameters_elements_receiver_group: 'formal_parameters_elements'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'namespace_export',
 	'export_clause',
@@ -1074,7 +1070,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'setter_parameters',
 	'formal_parameters_elements_receiver_group'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'export_clause',
 	'named_imports',
@@ -1087,7 +1082,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'tuple_type',
 	'formal_parameters_elements_receiver_group'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'namespace_export':

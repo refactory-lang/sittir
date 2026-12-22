@@ -1,8 +1,8 @@
 import type { ConstantItem, TypesEmitInput, TypesItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
-import { arrayValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, genericType, predefinedType, readonlyType, unionType } from './type-expression.ts';
+import { arrayValue, arrowValue, callValue, dottedValue, valueOfKindType, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
+import { arrayType, functionType, genericType, parenthesizedType, predefinedType, printTypeExpression, readonlyType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -17,7 +17,7 @@ import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { kindIdRef, kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
+import { kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type {
 	AssembledNode,
@@ -270,6 +270,8 @@ const stringList = (texts: readonly string[]) => arrayValue(texts.map(stringValu
 const KIND_SET_TYPE = genericType('ReadonlySet', predefinedType('string'));
 
 const stringSet = (texts: readonly string[]) => newValue(nameValue('Set'), stringList(texts));
+
+const indexedType = (value: TypeExpression) => verbatimType(`{ readonly [kind: string]: ${printTypeExpression(value)} }`);
 
 const recordType = (keyType: 'string' | 'number', valueType: TypeExpression) => genericType('Record', predefinedType(keyType), unionType([valueType, predefinedType('undefined')]));
 
@@ -1558,7 +1560,7 @@ interface WrapChildrenEntry {
 	readonly factoryName: string;
 	readonly fromFunctionName: string | undefined;
 	readonly childSurface: 'direct' | 'spread' | 'array';
-	readonly kindIdExpr: string;
+	readonly kindId: ValueExpression;
 	readonly elementKind: string | undefined;
 	readonly soleSlotOptional: boolean;
 	readonly forwardsFinalSeat: boolean;
@@ -1600,7 +1602,7 @@ function collectWrapChildrenEntries(
 			factoryName,
 			fromFunctionName: node.fromFunctionName,
 			childSurface,
-			kindIdExpr: kindIdRef(entry),
+			kindId: valueOfKindType(kindIdType(entry)),
 			elementKind: soleElementKindOf(node, nodeMap),
 			soleSlotOptional: childSurface === 'direct' && soleSlotFacts(node, nodeMap)?.required === false,
 			forwardsFinalSeat: childSurface === 'direct' && holdsFinalSeat(soleElementKindOf(node, nodeMap), nodeMap)
@@ -1612,48 +1614,20 @@ function collectWrapChildrenEntries(
 function emitWrapWithChildrenTable(
 	lines: string[],
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	marks: TableMarks
 ): void {
 	const entries = collectWrapChildrenEntries(nodeMap, kindEntries);
 	if (entries.length === 0) return;
 
-	lines.push('const _wrapKindIds: { readonly [kind: string]: number } = {');
-	for (const e of entries) {
-		lines.push(`  ${asciiJson(e.kind)}: ${e.kindIdExpr},`);
-	}
-	lines.push('};');
+	const strings = entries.flatMap((e) => (e.elementKind === undefined || isSupertypeCopy(nodeMap.nodes.get(e.elementKind)) ? [] : [{ key: e.kind, value: stringValue(e.elementKind) }]));
+	lines.push(marks.mark([constantTable('_wrapKindIds', indexedType(predefinedType('number')), objectValue(entries.map((e) => ({ key: e.kind, value: e.kindId })), false))]));
 	lines.push('');
-
-	// Emitted alongside `_wrapKindIds`, never on its own condition: the two
-	// are read by the same branch of `_resolveOneBranch`, so a gate that can
-	// admit one without the other emits a reference to a missing table.
-	lines.push('const _wrapElementKinds: { readonly [kind: string]: string } = {');
-	for (const e of entries) {
-		if (e.elementKind === undefined || isSupertypeCopy(nodeMap.nodes.get(e.elementKind))) continue;
-		lines.push(`  ${asciiJson(e.kind)}: ${asciiJson(e.elementKind)},`);
-	}
-	lines.push('};');
+	lines.push(marks.mark([constantTable('_wrapElementKinds', indexedType(predefinedType('string')), objectValue(strings, false))]));
 	lines.push('');
-
-	// A 'direct' kind's own factory takes ONE child (`children[0]`): when that
-	// child is itself a list envelope (`_wrapElementKinds[kind]` names another
-	// `_wrapKindIds` member), an array given at this position names the
-	// envelope's elements, not this kind's own — `_wrapArray` has to build the
-	// inner envelope first. 'spread'/'array' kinds take the array as their own
-	// children directly and never recurse.
-	lines.push('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
-	for (const e of entries) {
-		if (e.childSurface !== 'direct') continue;
-		lines.push(`  ${asciiJson(e.kind)},`);
-	}
-	lines.push(']);');
+	lines.push(marks.mark([constantTable('_wrapDirectKinds', KIND_SET_TYPE, stringSet(entries.filter((e) => e.childSurface === 'direct').map((e) => e.kind)))]));
 	lines.push('');
-
-	lines.push('const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([');
-	for (const e of entries) {
-		if (e.soleSlotOptional) lines.push(`  ${asciiJson(e.kind)},`);
-	}
-	lines.push(']);');
+	lines.push(marks.mark([constantTable('_wrapOptionalSoleKinds', KIND_SET_TYPE, stringSet(entries.filter((e) => e.soleSlotOptional).map((e) => e.kind)))]));
 	lines.push('');
 
 	lines.push('function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {');
@@ -1819,8 +1793,8 @@ function emitResolverHelpers(
 	}
 
 	const tables = bareTextTables(nodeMap);
-	const buildByKind: [string, string][] = [];
-	const byKeywordKindId: [string, string][] = [];
+	const buildByKind: [string, ValueExpression][] = [];
+	const byKeywordKindId: [ValueExpression, string][] = [];
 	for (const { kind } of tables.keywordBranches) {
 		const node = nodeMap.nodes.get(kind)!;
 		const aliased = keywordAliasContent(node, nodeMap);
@@ -1828,19 +1802,26 @@ function emitResolverHelpers(
 		if (aliased !== undefined && content === undefined) {
 			throw new Error(`from: alias '${kind}' over keyword '${aliased.text}' has no kind catalog row to build it from`);
 		}
-		buildByKind.push([kind, `${node.rawFactoryName}(${content ?? ''})`]);
-		if (content !== undefined) byKeywordKindId.push([content, kind]);
+		const entry = content === undefined ? undefined : kindEntries.find((candidate) => kindIdRef(candidate) === content);
+		if (content !== undefined && entry === undefined) throw new Error(`from: keyword '${kind}' has no kind catalog row for ${content}`);
+		const discriminant = entry === undefined ? undefined : valueOfKindType(kindIdType(entry));
+		buildByKind.push([kind, callValue(dottedValue('F', node.rawFactoryName!), ...(discriminant === undefined ? [] : [discriminant]))]);
+		if (discriminant !== undefined) byKeywordKindId.push([discriminant, kind]);
 	}
-	lines.push('const _KEYWORD_BRANCH_BY_TEXT: Record<string, string | undefined> = {');
-	for (const { kind: k, text } of tables.keywordBranches) lines.push(`  ${asciiJson(text)}: ${asciiJson(k)},`);
-	lines.push('};');
-	lines.push('const _KEYWORD_BRANCH_BUILD: Record<string, (() => AnyUntypedNode | number) | undefined> = {');
-	for (const [k, call] of buildByKind) lines.push(`  ${asciiJson(k)}: () => F.${call},`);
-	lines.push('};');
-	lines.push('const _KEYWORD_BRANCH_BY_KIND_ID: Record<number, string | undefined> = {');
-	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
-	lines.push('};');
-	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(tables.stringCapable)});`);
+	const optional = (type: TypeExpression) => unionType([type, predefinedType('undefined')]);
+	const thunkType = parenthesizedType(functionType(unionType([typeIdentifier('AnyUntypedNode'), predefinedType('number')])));
+	lines.push(
+		marks.mark([
+			constantTable('_KEYWORD_BRANCH_BY_TEXT', recordType('string', predefinedType('string')), objectValue(tables.keywordBranches.map(({ kind, text }) => ({ key: text, value: stringValue(kind) })), false)),
+			constantTable(
+				'_KEYWORD_BRANCH_BUILD',
+				genericType('Record', predefinedType('string'), optional(thunkType)),
+				objectValue(buildByKind.map(([kind, call]) => ({ key: kind, value: arrowValue([], call) })), false)
+			),
+			constantTable('_KEYWORD_BRANCH_BY_KIND_ID', recordType('number', predefinedType('string')), objectValue(byKeywordKindId.map(([id, kind]) => ({ computed: id, value: stringValue(kind) })), false)),
+			constantTable('_STRING_CAPABLE_BRANCHES', KIND_SET_TYPE, stringSet(tables.stringCapable))
+		])
+	);
 	lines.push(marks.mark(bareRoutingTables(nodeMap, kindEntries)));
 	lines.push('');
 
@@ -1898,7 +1879,7 @@ function emitResolverHelpers(
 	lines.push('}');
 	lines.push('');
 
-	emitWrapWithChildrenTable(lines, nodeMap, kindEntries);
+	emitWrapWithChildrenTable(lines, nodeMap, kindEntries, marks);
 
 	lines.push(
 		'function _resolveOneBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], optionalSlot?: boolean, options?: object): Admit<T> {'

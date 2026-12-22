@@ -1076,7 +1076,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	parameters_elements_receiver_group: TSKindId.ParametersElementsReceiverGroup,
 	closure_parameter: TSKindId.ClosureParameter
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	attribute_item: 'attribute',
 	inner_attribute_item: 'attribute',
@@ -1146,7 +1145,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	parameters_elements_receiver_group: 'parameters_elements',
 	closure_parameter: '_pattern'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'expression_statement',
 	'non_special_token',
@@ -1218,7 +1216,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'parameters_elements_receiver_group',
 	'closure_parameter'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'enum_variant_list',
 	'field_declaration_list',
@@ -1245,7 +1242,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'array_expression_list',
 	'parameters_elements_receiver_group'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'expression_statement':

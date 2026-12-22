@@ -19,6 +19,11 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 			return t.newExpression({ function: again(value.callee) as never, arguments: t.arguments(...(value.arguments.map(again) as never[])) });
 		case 'arrayValue':
 			return t.array(...(value.elements.map(again) as never[]));
+		case 'arrowValue': {
+			const [first, ...others] = value.parameters.map((parameter) => t.requiredParameter({ name: parameter.name, type: t.typeAnnotation(parameter.type) }));
+			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...others));
+			return t.arrowFunction.callSignature({ parameters, body: again(value.body) });
+		}
 		case 'stringValue':
 			return str(value.value);
 		case 'numberValue':
@@ -26,7 +31,9 @@ export function valueNodeOf(t: B, value: ValueExpression, verbatim: VerbatimValu
 		case 'verbatimValue':
 			return verbatim.read(value.text);
 		case 'objectValue': {
-			const object = t.object(...value.members.map((member) => ('spread' in member ? t.spreadElement(again(member.spread)) : t.pair({ key: /^\d+$/.test(member.key) ? num(Number(member.key)) : key(member.key), value: again(member.value) }))));
+			const keyOf = (member: Exclude<(typeof value.members)[number], { readonly spread: unknown }>) =>
+				'computed' in member ? t.computedPropertyName(again(member.computed)) : /^\d+$/.test(member.key) ? num(Number(member.key)) : key(member.key);
+			const object = t.object(...value.members.map((member) => ('spread' in member ? t.spreadElement(again(member.spread)) : t.pair({ key: keyOf(member), value: again(member.value) }))));
 			return value.asConst ? t.asExpression({ expression: object, type: 'const' }) : object;
 		}
 	}

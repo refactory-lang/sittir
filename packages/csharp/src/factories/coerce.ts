@@ -1106,7 +1106,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	record_base_names: TSKindId.RecordBaseNames,
 	element_binding_expression: TSKindId.ElementBindingExpression
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	global_statement: 'statement',
 	extern_alias_directive: 'identifier',
@@ -1177,7 +1176,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	type_argument_list_bound: 'type',
 	element_binding_expression: 'arguments'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'global_statement',
 	'extern_alias_directive',
@@ -1239,7 +1237,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'declaration_list_body_with_body',
 	'element_binding_expression'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'enum_member_declaration_list',
 	'return_statement',
@@ -1254,7 +1251,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'preproc_else_in_enum_member_declaration',
 	'preproc_else_in_attribute_list'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'global_statement':

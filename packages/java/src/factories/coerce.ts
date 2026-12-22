@@ -744,7 +744,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	formal_parameters_receiver: TSKindId.FormalParametersReceiver,
 	string_literal_line: TSKindId.StringLiteralLine
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	string_interpolation: 'expression',
 	inferred_parameters: 'identifier',
@@ -782,7 +781,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	for_statement_arm: 'expression',
 	formal_parameters_receiver: 'receiver_parameter'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'string_interpolation',
 	'multiline_string_literal_arm1',
@@ -819,7 +817,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'qualified_this',
 	'formal_parameters_receiver'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'break_statement',
 	'continue_statement',
@@ -827,7 +824,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'element_value_array_initializer',
 	'array_initializer'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'program':

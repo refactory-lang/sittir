@@ -67,7 +67,7 @@ describe('from() auto-wrapped array elements', () => {
 	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
 
 	it('resolves a bare element against the element kind, never the container kind', () => {
-		expect(emitted).toContain('"_struct_pattern_elements": "field_pattern",');
+		expect(emitted).toContain("_struct_pattern_elements: 'field_pattern'");
 		expect(emitted).toContain(
 			'case "_struct_pattern_elements": return (coerceToStructPatternElements as (...args: unknown[]) => unknown)(...children);'
 		);

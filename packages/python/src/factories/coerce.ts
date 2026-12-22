@@ -995,7 +995,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	map_rest_pattern: TSKindId.MapRestPattern,
 	as_pattern_target: TSKindId.AsPatternTarget
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	module: '_statement',
 	_simple_statements: 'simple_statements_elements',
@@ -1056,7 +1055,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	suite_block_class_declaration: 'block_class_declaration',
 	as_pattern_target: 'expression'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'_simple_statements',
 	'import_statement',
@@ -1113,7 +1111,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'map_rest_pattern',
 	'as_pattern_target'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'return_statement',
 	'parameters',
@@ -1129,7 +1126,6 @@ const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
 	'case_tuple_pattern',
 	'case_list_pattern'
 ]);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'module':

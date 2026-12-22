@@ -392,7 +392,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	parameters: TSKindId.Parameters,
 	negated_field: TSKindId.NegatedField
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	program: 'definition',
 	capture: '_immediate_identifier',
@@ -400,11 +399,8 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	immediate_string: 'string_content',
 	negated_field: 'identifier'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set(['capture', 'string', 'immediate_string', 'negated_field']);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['string', 'immediate_string']);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'program':

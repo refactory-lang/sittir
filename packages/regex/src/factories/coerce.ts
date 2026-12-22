@@ -490,7 +490,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	count_quantifier_group: TSKindId.CountQuantifierGroup,
 	unicode_property_value_expression_group: TSKindId.UnicodePropertyValueExpressionGroup
 };
-
 const _wrapElementKinds: { readonly [kind: string]: string } = {
 	alternation: 'term',
 	term: 'term_group',
@@ -502,7 +501,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	count_quantifier_group: 'decimal_digits',
 	unicode_property_value_expression_group: 'unicode_property_name'
 };
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'pattern',
 	'lookaround_assertion',
@@ -515,9 +513,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'count_quantifier_group',
 	'unicode_property_value_expression_group'
 ]);
-
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['count_quantifier_group']);
-
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	switch (kind) {
 		case 'pattern':
