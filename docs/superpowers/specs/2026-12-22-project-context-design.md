@@ -87,9 +87,11 @@ flowchart LR
 
 ### A project
 
-`engine.project({ directory? })` opens a project in an engine. It has the engine's language, storage, builder mode and render options. An engine can have several projects, and each knows only its own files. Disposing a project drops its names and its unsaved changes. Disposing the engine disposes its projects.
+`engine.openProject({ directory? })` opens a project in an engine. It has the engine's language, storage, builder mode and render options. An engine can have several projects, and each knows only its own files. Disposing a project drops its names and its unsaved changes. Disposing the engine disposes its projects.
 
-A language with no bindings has no declarations or scopes to register, so `project` refuses it and says why.
+The call isn't `engine.project`: that name is taken by `engine.project(node)`, which gives a node's portable structure (`2026-11-13-portable-generated-builders-design.md`).
+
+A language with no bindings has no declarations or scopes to register, so `openProject` refuses it and says why.
 
 ### How names get in
 
@@ -114,7 +116,7 @@ A language with no bindings has no declarations or scopes to register, so `proje
 `project.create(path, fn)` and `project.update(path, fn)` give `fn` what the engine's own verbs give, and the file:
 
 ```ts
-await using project = engine.project({ directory: 'packages/rust/src' });
+await using project = engine.openProject({ directory: 'packages/rust/src' });
 await project.add('types.ts');
 project.register('node:fs', ['readFileSync']);
 
@@ -228,7 +230,7 @@ The resolver's questions are asked of the project, over all its files: a referen
 
 Phase 1's plan is `docs/superpowers/plans/2026-12-22-project-context.md`.
 
-1. **The project, by hand.** `project`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust, and go and java too if their bindings are finished by then (the user scheduled that work on 2026-12-22, right after the first of the vocabulary's two pull requests).
+1. **The project, by hand.** `openProject`, `register`, `create` with its file, references and their forms, added imports, the stricter check, staging and `save`. Declarations are read from finished files, not yet from added ones. Typescript, python and rust, and go and java too if their bindings are finished by then (the user scheduled that work on 2026-12-22, right after the first of the vocabulary's two pull requests).
    - It needs the vocabulary's import rows, and the fact for what creates an instance.
    - It is enough for the emitters, which build new files and import from modules they can name.
 2. **Names from files.** `parse`, `add` for files and directories, `update`, and the resolver's file tier, which replaces the stricter check. It needs `engine.read` and, for `update`, the TextRef design's `$update`.

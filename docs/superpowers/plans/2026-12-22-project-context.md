@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** `engine.project()` builds a set of new files whose references are written from their declarations, with the imports they need, and saves them all or none.
+**Goal:** `engine.openProject()` builds a set of new files whose references are written from their declarations, with the imports they need, and saves them all or none.
 
 **Architecture:** A native register holds files, scopes and declarations. It is filled by hand and from the parse of each finished file, never from a built tree. In JavaScript, a project wraps the engine's builders, gives each file under construction a `ProjectFile` that picks names and notes imports, and stages the files it finished.
 
@@ -120,7 +120,7 @@ impl Register {
 
 **Files:**
 - Create: `packages/common/src/project.ts`
-- Modify: `packages/types/src/engine-api.ts` (`Project`, `Engine.project`), `packages/common/src/create-engine.ts`
+- Modify: `packages/types/src/engine-api.ts` (`Project`, `Engine.openProject`), `packages/common/src/create-engine.ts`
 - Test: `packages/common/tests/project-register.test.ts`, `packages/types/tests/project.test-d.ts`
 
 **Interfaces:**
@@ -150,7 +150,7 @@ export interface Project<API extends LanguageAPI, M extends BuilderMode> extends
 	staged(): readonly string[]; diff(): readonly FileChange[]; files(): ReadonlyMap<string, string>;          // Task 4
 	save(): Promise<void>; discard(): void;                                                                   // Task 9
 }
-// Engine gains: project(options?: ProjectOptions): Project<API, M>
+// Engine gains: openProject(options?: ProjectOptions): Project<API, M>
 ```
 
   The declared `Project` and its `engine()` are replaced.
@@ -159,12 +159,12 @@ export interface Project<API extends LanguageAPI, M extends BuilderMode> extends
   - `register('node:fs', ['readFileSync'])`, then `find('readFileSync')` gives one declaration, `{ name: 'readFileSync', namespaces: ['value'], module: 'node:fs', path: undefined }`
   - `{ types: ['Stats'], values: ['Stats'] }` gives one declaration with both namespaces
   - `find` with a module that lacks the name gives `[]`
-  - `project` on csharp, regex and scm throws `csharp has no bindings, so a project can't tell its declarations`
+  - `openProject` on csharp, regex and scm throws `csharp has no bindings, so a project can't tell its declarations`
   - a disposed project's calls throw, and disposing the engine disposes its projects
   - two projects of one engine don't see each other's names
-  - types: `project.build` is the engine's builder surface in both modes, and a portable engine has no `project`
-- [ ] **Step 2: Run them** from the root: `pnpm exec vitest run packages/common/tests/project-register.test.ts`. Expected: `engine.project is not a function`.
-- [ ] **Step 3: Implement** `createProject(engine, hooks, options): Project` in `project.ts`. `create-engine.ts` gains only the `project` member and the disposal of open projects. The register is opened at the project's first use of it.
+  - types: `project.build` is the engine's builder surface in both modes, and a portable engine has no `openProject`
+- [ ] **Step 2: Run them** from the root: `pnpm exec vitest run packages/common/tests/project-register.test.ts`. Expected: `engine.openProject is not a function`.
+- [ ] **Step 3: Implement** `createProject(engine, hooks, options): Project` in `project.ts`. `create-engine.ts` gains only the `openProject` member and the disposal of open projects. The register is opened at the project's first use of it.
 - [ ] **Step 4: Send the API rows** (this block, Task 4's and Task 5's, and the spec's example) to the user, and wait for the answer before committing.
 - [ ] **Step 5: Run, then commit.**
 

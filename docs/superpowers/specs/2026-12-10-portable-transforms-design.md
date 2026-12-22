@@ -23,9 +23,9 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 ## Today
 
 - **Match.** A query view's `ofType` takes a portable kind or namespace (`ofType(kinds.declaration.member)`). It selects what `is.declaration.member` holds for: the language's ids for the path go to the native walk, and a late filter runs the guards' own test where the ids don't decide the path (`query.ts::ofTypeSteps`). `where` adds slot conditions, and `is.<path>` tests a node's modifiers.
-- **Read.** The run-time interpreter `portableRuntime(engine).read(node, carried)` gives a node's structure. The generated `engine.project(node)` replaces it (approved 2026-11-14), but no grammar generates its `portable/project.ts` yet. A projection holds no comments, and it keeps a node it can't express in place, as the node itself.
+- **Read.** The run-time interpreter `portableRuntime(engine).read(node, carried)` gives a node's structure. The generated `engine.project(node)` replaces it (approved 2026-11-14). The five grammars with bindings generate its `portable/project.ts` now, and no engine has the call yet. A projection holds no comments, and it keeps a node it can't express in place, as the node itself.
 - **Build.** Each grammar generates `portableBuild`, one function per path, which calls the strict builders. A parsed node passed as input goes through, placed by its kind (the generated builders spec, "A node passed as input").
-- **Edit.**
+- **Edit.** The draft callbacks and `$update` below are the TextRef design's, approved and being built; today `$with` takes one slot at a time.
   - `$with` builds a new node. A rebuilt holder's gaps come from the render options (ruled 2026-11-15), and its untouched children keep their source bytes.
   - A list is edited as an ordinary array on the draft of `$with(callback)` or `$update(callback)` (the TextRef design (`2026-12-16-textref-rendered-text-design.md`)); there is no `$edit` namespace.
   - `$update(callback)` commits a draft's changes to the live tree, and a rebuilt holder reuses its base slice through a replacement table (the TextRef design (`2026-12-16-textref-rendered-text-design.md`), which supersedes the set-in-place spec's `$set`).
