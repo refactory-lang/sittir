@@ -56,7 +56,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression, parenthesizeUnion } from './shared.ts';
+import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -997,7 +997,6 @@ function emitInterface(
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const storageTypeOf = (s: AssembledNonterminal): TypeExpression => storageFieldType(s, nodeMap, fieldType(s, nodeMap, narrowing, kindEntries), kindEntries, narrowing);
 	const storageElementType = (s: AssembledNonterminal): TypeExpression => holedType(s, storageTypeOf(s));
-	const storageElementOf = (s: AssembledNonterminal): string => printTypeExpression(storageElementType(s));
 	const members: PropertySignature[] = [{ name: '$type', readonly: true, type: kindDiscriminant }];
 
 	if (slots.length > 0) {
@@ -1032,7 +1031,6 @@ function readType(
 ): TypeExpression {
 	const storageTypeOf = (s: AssembledNonterminal): TypeExpression => storageFieldType(s, nodeMap, fieldType(s, nodeMap, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix);
 	const storageElementType = (s: AssembledNonterminal): TypeExpression => holedType(s, storageTypeOf(s));
-	const storageElementOf = (s: AssembledNonterminal): string => printTypeExpression(storageElementType(s));
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
 	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementType, false);

@@ -1,5 +1,5 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
-import { needsElementParentheses } from '../type-expression.ts';
+import { needsOperandParentheses } from '../type-expression.ts';
 import { stringOf, type B, type TypeArgument } from './code.ts';
 
 export type VerbatimTypes = (text: string) => TypeArgument;
@@ -49,17 +49,20 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			if (verbatim === undefined) throw new Error('a verbatim type needs the verbatim reader');
 			return verbatim(type.text);
 		case 'lookupType':
-			return t.lookupType({ type: typeNodeOf(t, type.type, verbatim), indexType: typeNodeOf(t, type.indexType, verbatim) });
+			const object = typeNodeOf(t, type.type, verbatim);
+			return t.lookupType({ type: needsOperandParentheses(type.type) ? t.parenthesizedType(object) : object, indexType: typeNodeOf(t, type.indexType, verbatim) });
 		case 'parenthesizedType':
 			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
 		case 'functionType':
 			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
 		case 'arrayType': {
 			const element = typeNodeOf(t, type.element, verbatim);
-			return t.arrayType(needsElementParentheses(type.element) ? t.parenthesizedType(element) : element);
+			return t.arrayType(needsOperandParentheses(type.element) ? t.parenthesizedType(element) : element);
 		}
-		case 'tupleType':
-			return t.tupleType(...type.elements.map((element) => typeNodeOf(t, element, verbatim)));
+		case 'tupleType': {
+			const [first, ...rest] = type.elements.map((element) => typeNodeOf(t, element, verbatim));
+			return first === undefined ? t.tupleType() : t.tupleType(first, ...rest);
+		}
 		case 'restType':
 			return t.restType(typeNodeOf(t, type.type, verbatim));
 		case 'readonlyType':

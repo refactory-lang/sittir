@@ -52,9 +52,9 @@ export function readonlyType(type: TypeExpression): TypeExpression {
 	return { kind: 'readonlyType', type };
 }
 
-export function needsElementParentheses(element: TypeExpression): boolean {
-	if (element.kind === 'unionType' || element.kind === 'intersectionType' || element.kind === 'functionType') return true;
-	return element.kind === 'verbatimType' && parenthesizeUnion(element.text) !== element.text;
+export function needsOperandParentheses(operand: TypeExpression): boolean {
+	if (operand.kind === 'unionType' || operand.kind === 'intersectionType' || operand.kind === 'functionType' || operand.kind === 'readonlyType') return true;
+	return operand.kind === 'verbatimType' && parenthesizeUnion(operand.text) !== operand.text;
 }
 
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
@@ -70,6 +70,8 @@ export function computedPropertyName(key: TypeExpression): PropertyName {
 	if (key.kind === 'literalType' && (typeof key.value === 'boolean' || key.value === null)) throw new Error('a computed property name is not a boolean or null literal');
 	return { kind: 'computedPropertyName', key };
 }
+
+const grouped = (operand: TypeExpression): string => (needsOperandParentheses(operand) ? `(${printTypeExpression(operand)})` : printTypeExpression(operand));
 
 const unionMember = (type: TypeExpression): string => (type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
 
@@ -121,13 +123,13 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'verbatimType':
 			return type.text;
 		case 'lookupType':
-			return `${printTypeExpression(type.type)}[${printTypeExpression(type.indexType)}]`;
+			return `${grouped(type.type)}[${printTypeExpression(type.indexType)}]`;
 		case 'parenthesizedType':
 			return `(${printTypeExpression(type.type)})`;
 		case 'functionType':
 			return `() => ${printTypeExpression(type.returnType)}`;
 		case 'arrayType':
-			return needsElementParentheses(type.element) ? `(${printTypeExpression(type.element)})[]` : `${printTypeExpression(type.element)}[]`;
+			return `${grouped(type.element)}[]`;
 		case 'tupleType':
 			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
 		case 'restType':

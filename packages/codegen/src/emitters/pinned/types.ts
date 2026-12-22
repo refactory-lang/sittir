@@ -24,7 +24,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, _kind
 		return item.exported ? t.exportStatementDefaultDeclaration({ content: declaration }) : declaration;
 	};
 	const declaredInterface = (item: InterfaceItem) =>
-		t.exportStatementDefaultDeclaration({ content: t.interfaceDeclaration({ name: item.name, body: t.objectType({ opening: '{', members: item.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' }) }) });
+		t.exportStatementDefaultDeclaration({ content: t.interfaceDeclaration({ name: item.name, body: t.interfaceBody.curly({ members: item.members.map((member) => signatureOf(t, member, verbatim)) }) }) });
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
 		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });

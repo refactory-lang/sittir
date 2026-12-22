@@ -7039,9 +7039,9 @@ The type expression of a rest element inside a tuple.
 
 The readonly form of an array or a tuple. Anything else is refused, since TypeScript has no readonly form of it. Printed over an array it keeps the parentheses around the element, which is the text the list producers have always written.
 
-### `packages/codegen/src/emitters/type-expression.ts::needsElementParentheses`
+### `packages/codegen/src/emitters/type-expression.ts::needsOperandParentheses`
 
-Whether a type takes parentheses as an array element: a union, an intersection, a function type, or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
+Whether a type takes parentheses as the element of an array or the object of a lookup: a union, an intersection, a function type, a readonly type (which would otherwise apply to the whole array), or verbatim text with a union at its top level. The printer and the pinned renderer both read it, so they agree on where parentheses go.
 
 ### `packages/codegen/src/emitters/type-expression.ts::verbatimType`
 

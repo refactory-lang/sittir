@@ -136,6 +136,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['Grouped', arrayType(parenthesizedType(union)), '(A | B)[]'],
 			['Looked', lookupType(qualifiedIdentifier('T', 'Node'), literalType('name')), 'T.Node["name"]', "T.Node['name']"],
 			['Nested', qualifiedIdentifier('T.Node', 'BuildArgs'), 'T.Node.BuildArgs'],
+			['NestedLists', arrayType(readonlyType(arrayType(typeIdentifier('A')))), '(readonly (A)[])[]', '(readonly A[])[]'],
+			['UnionLookup', lookupType(union, literalType('k')), '(A | B)["k"]', "(A | B)['k']"],
 			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
 		];
 	};
