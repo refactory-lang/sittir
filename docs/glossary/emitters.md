@@ -6646,11 +6646,11 @@ route those literals by kind ids the parser never issues there.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedMemberTexts`
 
-The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a fixed-text leaf or keyword of the grammar builds (`this`, which has its own leaf and so stays buildable as text). A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a keyword branch the slot itself admits builds (`this`, which has its own leaf and so stays buildable as text), the same branch kinds its coercer resolves a bare keyword through. A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input, the options overloads and a list coercer's items carry them; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 
-The shadowed member texts a holder's slot refuses, read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own, plus the texts its bare routes (`AssembledNonterminal::bareRoutes`) send into a wrapper kind whose own bare slot shadows them, so a list that admits two item kinds, one of which wraps a bare value, refuses what the wrapper would build as the wrong arm. A text the slot's own keyword route builds is never added, since that route claims it before the resolver runs. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
+The shadowed member texts a holder's slot refuses, read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own, plus the texts its bare routes (`AssembledNonterminal::bareRoutes`) send into a wrapper kind whose own bare slot shadows them, so a list that admits two item kinds, one of which wraps a bare value, refuses what the wrapper would build as the wrong arm. A slot whose only admitted kind is one built from bare text (`fromFunctionName`) takes, as well, the texts that kind's own slot shadows, since the coercer hands the bare text to that kind and the slot refuses it there; the `typeArguments` slot of a java method reference refuses `byte` as the type arguments' elements do. A text the slot's own keyword route builds is never added, since that route claims it before the resolver runs. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedWordsAt`
 
@@ -10024,9 +10024,9 @@ The leaf registry's text-kind checks in lexical rank order — the value behind 
 ```text
 /** The two tables `_resolveOne` routes bare kinds with. `_KIND_ID_STORED`:
  *  the ids of the kinds whose storage is the id (keywords, fixed-text
- *  tokens) — the only numbers that mean a kind rather than a scalar.
+ *  tokens) — the only numbers that mean a kind rather than a scalar; an enum's own id is not among them, since no built node carries it, and a number equal to it is the scalar it spells.
  *  `_BARE_ACCEPTS`: for each kind whose coercer takes a bare input
- *  (`fromBareInput`), the kind ids that input admits, transitively — a
+ *  (`fromBareInput`), the kind ids that input admits, transitively, an enum standing for its member ids — a
  *  wrapper admits its slot's kinds, a list its elements', and a wrapper
  *  over a list that list's elements. Both are read off the model at emit
  *  time; the type-level twin is `BareArms` in `@sittir/types`. */

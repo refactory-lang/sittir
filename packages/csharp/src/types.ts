@@ -3755,6 +3755,9 @@ export interface Attribute {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly attributeArgumentList: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
 		readonly attributeArgumentList: SlotHint<T.AttributeArgumentList, true>;
@@ -4821,6 +4824,7 @@ export interface BaseList {
 	};
 	readonly __shadowedTexts__?: {
 		readonly types: _W2;
+		readonly argumentList: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<
@@ -11792,6 +11796,7 @@ export interface ObjectCreationExpression {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly arguments: _W1;
 		readonly initializer: _W1;
 	};
 	readonly __slotHints__?: {
