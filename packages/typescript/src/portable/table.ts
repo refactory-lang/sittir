@@ -2352,32 +2352,6 @@ export const build: PortableBuildTable = {
 				{
 					kind: 314,
 					builder: 'ambientDeclaration',
-					slots: [],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'content',
-									builder: 'ambientDeclaration.global',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									}
-								}
-							]
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: ['body'],
-							required: []
-						}
-					]
-				},
-				{
-					kind: 314,
-					builder: 'ambientDeclaration',
 					slots: [
 						{
 							name: 'body',

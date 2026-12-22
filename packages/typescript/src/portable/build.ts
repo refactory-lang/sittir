@@ -117,6 +117,9 @@ type clause_mapped_type$Slots = {
 	readonly alias: clause_mapped_type$362_alias$Item;
 	readonly type: clause_mapped_type$362_type$Item;
 };
+type declaration_ambient$Slots = {
+	readonly body: declaration_ambient$314_body$Item;
+};
 type declaration_member_constructor$Slots = {
 	readonly parameters: declaration_member_constructor$481_parameters$item$Item;
 	readonly statements: declaration_member_constructor$481_statements$item$Item;
@@ -2883,8 +2886,8 @@ type clause_case_switch$231_statements$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -3505,7 +3508,7 @@ const clause_case_switch$231_statements = (value: clause_case_switch$Slots['stat
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('clause.case.switch.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'signature':
@@ -3953,8 +3956,8 @@ type clause_case_switch$232_statements$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -4575,7 +4578,7 @@ const clause_case_switch$232_statements = (value: clause_case_switch$Slots['stat
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('clause.case.switch.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('clause.case.switch.statements', value);
 		case 'signature':
@@ -6593,6 +6596,135 @@ const clause_mapped_type$362_type = (value: clause_mapped_type$Slots['type']) =>
 			return unbuilt('clause.mapped_type.type', value);
 	}
 };
+type declaration_ambient$314_body$Item =
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
+	| TypeScriptMap['nodes']['declaration.ambient']
+	| BuildInput<TypeScriptMap, 'declaration.function'>
+	| TailInput<TypeScriptMap, 'declaration.function', 'function'>
+	| TypeScriptMap['nodes']['declaration.function']
+	| BuildInput<TypeScriptMap, 'declaration.function.signature'>
+	| TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>
+	| TypeScriptMap['nodes']['declaration.function.signature']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
+	| TypeScriptMap['nodes']['declaration.module']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
+	| TypeScriptMap['nodes']['declaration.module.external']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module_property'>, declaration_module_property$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.module_property', 'module_property'>,
+			declaration_module_property$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.module_property']
+	| BuildInput<TypeScriptMap, 'declaration.type.class'>
+	| TailInput<TypeScriptMap, 'declaration.type.class', 'class'>
+	| TypeScriptMap['nodes']['declaration.type.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
+	| TypeScriptMap['nodes']['declaration.type.enum']
+	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
+	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| TypeScriptMap['nodes']['declaration.type.interface']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable'>, declaration_variable$210$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$210$Slots>
+	| TypeScriptMap['nodes']['declaration.variable']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>, declaration_variable_constant$Slots>
+	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable'>,
+			declaration_variable_reassignable$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
+	| TypeScriptMap['nodes']['statement.block']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.import.alias'>, statement_import_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.import.alias', 'alias'>, statement_import_alias$Slots>
+	| TypeScriptMap['nodes']['statement.import.alias'];
+const declaration_ambient$314_body = (value: declaration_ambient$Slots['body']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.ambient.body', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.ambient.body', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [197, 208, 209, 210, 247, 250, 252, 304, 314, 315, 316, 317, 319, 321, 323, 326, 413]))
+			return b.ambientDeclaration(value);
+		if (seated(value, [212])) return b.ambientDeclaration.global(value);
+		return unseated('declaration.ambient.body', value);
+	}
+	switch (value.$path) {
+		case 'ambient':
+		case 'declaration.ambient':
+			return b.ambientDeclaration(declaration_ambient$314(value));
+		case 'function':
+		case 'declaration.function':
+			return unbuilt('declaration.ambient.body', value);
+		case 'signature':
+		case 'declaration.function.signature':
+			return unbuilt('declaration.ambient.body', value);
+		case 'module':
+		case 'declaration.module':
+			return b.ambientDeclaration(declaration_module$317(value));
+		case 'external':
+		case 'declaration.module.external':
+			return b.ambientDeclaration(declaration_module_external$316(value));
+		case 'module_property':
+		case 'declaration.module_property':
+			return b.ambientDeclaration(declaration_module_property$413(value));
+		case 'class':
+		case 'declaration.type.class':
+			return unbuilt('declaration.ambient.body', value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return b.ambientDeclaration(declaration_type_enum$323(value));
+		case 'interface':
+		case 'declaration.type.interface':
+			return unbuilt('declaration.ambient.body', value);
+		case 'type_alias':
+		case 'declaration.type.type_alias':
+			return b.ambientDeclaration(declaration_type_type_alias$326(value));
+		case 'variable':
+		case 'declaration.variable':
+			return b.ambientDeclaration(declaration_variable$210(value));
+		case 'constant':
+		case 'declaration.variable.constant':
+			return b.ambientDeclaration(declaration_variable_constant$209(value));
+		case 'reassignable':
+		case 'declaration.variable.reassignable':
+			return b.ambientDeclaration(declaration_variable_reassignable$209(value));
+		case 'function_scoped':
+		case 'declaration.variable.reassignable.function_scoped':
+			return b.ambientDeclaration(declaration_variable_reassignable_function_scoped$208(value));
+		case 'block':
+		case 'statement.block': {
+			if (value.label !== undefined) return unrouted('statement.block', 'label');
+			return b.ambientDeclaration.global(statement_block$212(value));
+		}
+		case 'alias':
+		case 'statement.import.alias':
+			return b.ambientDeclaration(statement_import_alias$319(value));
+		default:
+			return unbuilt('declaration.ambient.body', value);
+	}
+};
 type declaration_member_constructor$481_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$329$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$330$Slots>
@@ -6696,8 +6828,8 @@ type declaration_member_constructor$481_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -7341,7 +7473,7 @@ const declaration_member_constructor$481_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.member.constructor.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.member.constructor.statements', value);
 		case 'signature':
@@ -7926,8 +8058,8 @@ type declaration_member_constructor_private$481_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -8571,7 +8703,7 @@ const declaration_member_constructor_private$481_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.member.constructor.private.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'signature':
@@ -9156,8 +9288,8 @@ type declaration_member_constructor_protected$481_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -9801,7 +9933,7 @@ const declaration_member_constructor_protected$481_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'signature':
@@ -10386,8 +10518,8 @@ type declaration_member_constructor_public$481_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -11031,7 +11163,7 @@ const declaration_member_constructor_public$481_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.member.constructor.public.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'signature':
@@ -15412,8 +15544,8 @@ type declaration_member_static_block$291_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -16057,7 +16189,7 @@ const declaration_member_static_block$291_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.member.static_block.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.member.static_block.statements', value);
 		case 'signature':
@@ -16594,8 +16726,8 @@ type declaration_module$317_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -17237,7 +17369,7 @@ const declaration_module$317_statements$item = (value: declaration_module$Slots[
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.module.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.module.statements', value);
 		case 'signature':
@@ -17774,8 +17906,8 @@ type declaration_module_external$316_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -18417,7 +18549,7 @@ const declaration_module_external$316_statements$item = (value: declaration_modu
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('declaration.module.external.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('declaration.module.external.statements', value);
 		case 'signature':
@@ -126064,8 +126196,8 @@ type statement_block$212_statements$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -126707,7 +126839,7 @@ const statement_block$212_statements = (value: statement_block$Slots['statements
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.block.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.block.statements', value);
 		case 'signature':
@@ -128100,8 +128232,8 @@ const statement_export$425_name = (value: statement_export$425_name$Item) => {
 	}
 };
 type statement_export$437_declaration$Item =
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TailInput<TypeScriptMap, 'declaration.function', 'function'>
@@ -128162,7 +128294,7 @@ const statement_export$437_declaration = (value: statement_export$Slots['declara
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.export.declaration', value);
+			return declaration_ambient$314(value);
 		case 'function':
 		case 'declaration.function':
 			return unbuilt('statement.export.declaration', value);
@@ -128265,8 +128397,8 @@ type statement_if$214_alternative$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -128908,7 +129040,7 @@ const statement_if$214_alternative$item = (value: statement_if$Slots['alternativ
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.if.alternative', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.if.alternative', value);
 		case 'signature':
@@ -129444,8 +129576,8 @@ type statement_if$214_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -130087,7 +130219,7 @@ const statement_if$214_statements$item = (value: statement_if$Slots['statements'
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.if.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.if.statements', value);
 		case 'signature':
@@ -134240,8 +134372,8 @@ type statement_loop_counted$216_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -134883,7 +135015,7 @@ const statement_loop_counted$216_statements$item = (value: statement_loop_counte
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.loop.counted.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.loop.counted.statements', value);
 		case 'signature':
@@ -135429,8 +135561,8 @@ type statement_loop_do_while$220_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -136072,7 +136204,7 @@ const statement_loop_do_while$220_statements$item = (value: statement_loop_do_wh
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.loop.do_while.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.loop.do_while.statements', value);
 		case 'signature':
@@ -137430,8 +137562,8 @@ type statement_loop_for_each$217_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -138073,7 +138205,7 @@ const statement_loop_for_each$217_statements$item = (value: statement_loop_for_e
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.loop.for_each.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'signature':
@@ -139548,8 +139680,8 @@ type statement_loop_for_each_enumerate$217_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -140193,7 +140325,7 @@ const statement_loop_for_each_enumerate$217_statements$item = (
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.loop.for_each.enumerate.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'signature':
@@ -140856,8 +140988,8 @@ type statement_loop_while$219_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -141499,7 +141631,7 @@ const statement_loop_while$219_statements$item = (value: statement_loop_while$Sl
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.loop.while.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'signature':
@@ -144752,8 +144884,8 @@ type statement_try$221_finalizer$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -145395,7 +145527,7 @@ const statement_try$221_finalizer$item = (value: statement_try$Slots['finalizer'
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.try.finalizer', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.try.finalizer', value);
 		case 'signature':
@@ -145914,8 +146046,8 @@ type statement_try$221_statements$item$Item =
 	| false
 	| number
 	| true
-	| BuildInput<TypeScriptMap, 'declaration.ambient'>
-	| TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
 	| TypeScriptMap['nodes']['declaration.ambient']
 	| BuildInput<TypeScriptMap, 'declaration.function'>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -146557,7 +146689,7 @@ const statement_try$221_statements$item = (value: statement_try$Slots['statement
 	switch (value.$path) {
 		case 'ambient':
 		case 'declaration.ambient':
-			return unbuilt('statement.try.statements', value);
+			return declaration_ambient$314(value);
 		case 'declaration.function':
 			return unbuilt('statement.try.statements', value);
 		case 'signature':
@@ -153577,6 +153709,13 @@ const comment_line$136 = (input: PathInput<TypeScriptMap, 'comment.line'>): Retu
 	const text = input.$value;
 	return b.commentLine(text);
 };
+const declaration_ambient$314 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.ambient', 'ambient'>, declaration_ambient$Slots>
+): ReturnType<typeof b.ambientDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['body']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.ambient', unroutedSlot);
+	return declaration_ambient$314_body(input.body);
+};
 const declaration_member_constructor$481 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>,
@@ -156626,6 +156765,11 @@ const comment_html = (input: PathInput<TypeScriptMap, 'comment.html'>) => {
 const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>) => {
 	return comment_line$136(input);
 };
+const declaration_ambient = (
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.ambient'>, declaration_ambient$Slots>
+) => {
+	return declaration_ambient$314(input);
+};
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ) => {
@@ -157550,6 +157694,7 @@ export const portableBuild = {
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
 	declaration: {
+		ambient: declaration_ambient,
 		member: {
 			constructor: Object.assign(declaration_member_constructor, {
 				private: declaration_member_constructor_private,

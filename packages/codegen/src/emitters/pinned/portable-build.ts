@@ -1489,6 +1489,22 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return fail(`${builder} takes a ${shape} input`);
 	};
 
+	const holderRoute = (arm: PortableBuildArm, builder: string, routes: readonly PortableSlotRoute[]): PortableSlotRoute | undefined => {
+		const [route, ...others] = routes;
+		const [step, ...deeper] = route?.steps ?? [];
+		if (route === undefined || step === undefined || others.length > 0 || deeper.length > 0 || arm.presets.length > 0 || Object.keys(arm.flags).length > 0) return undefined;
+		if (step.optional === true || route.multiple || route.list !== false || route.seats.some((seat) => seat.many === true)) return undefined;
+		const mounts = route.seats.flatMap((seat) => (seat.within?.[0]?.mounted === undefined ? [] : [seat.within[0]]));
+		if (mounts.length === 0 || mounts.some(({ mounted, through }) => mounted!.call !== 'child' || mounted!.key !== step.key || mounted!.outer !== undefined || through !== undefined)) return undefined;
+		const seats = route.seats.map((seat): PortableSeat => {
+			const [first, ...rest] = seat.within ?? [];
+			if (first?.mounted === undefined) return { ...seat, within: [{ builder, key: step.key }, ...(seat.within ?? [])] };
+			const { mounted: _mounted, ...child } = first;
+			return { ...seat, within: [child, ...rest] };
+		});
+		return { ...route, seats };
+	};
+
 	const formBuilt = (path: string, arm: PortableBuildArm, builder: string, slots: readonly PortableSlotRoute[], input: () => Built<B['identifier']>, lead: readonly (readonly [string, Expression])[] = []): Expression => {
 		const shape = shapeOf(builder);
 		const seen = new Set<string>();
@@ -1498,6 +1514,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (seen.has(slot.name)) return fail(`${slot.name} has more than one route`);
 			seen.add(slot.name);
 		}
+		const whole = lead.length > 0 ? undefined : holderRoute(arm, builder, filled);
+		if (whole !== undefined) return slotValue(path, arm, whole, input());
 		const branch = branchRoutes(builder, arm, filled);
 		const takers = new Map(
 			filled.flatMap((route) => {
