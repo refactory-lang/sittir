@@ -2,6 +2,8 @@
 
 **Status.** The original transform decisions were approved on 2026-12-10 (see [Calls](#calls)). This revision follows the 2026-12-22 [project design](2026-12-22-project-context-design.md) and its [resolver](2026-12-10-portable-resolver-design.md). It supersedes standalone tree resolution, choosing imports while rewriting a file and the requirement to reparse unplaced symbolic constructions between passes. Exact source edits, checked output and all-or-none saving still apply. The API examples use provisional names.
 
+The [implementation plan](../plans/2026-12-22-portable-transforms.md) covers the runner, editor output and the first three codemods. See the [roadmap](../plans/2026-12-22-project-roadmap.md) for their dependencies.
+
 A transform runs in a project, including for one in-memory root. It changes logical declarations and references. Printing decides how to express them in the chosen outputs. A rename can therefore be staged before the caller chooses any output paths.
 
 ## Why
@@ -42,8 +44,8 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
   - it reads and writes slots by their portable names;
   - it builds new content as portable structures.
 
-  It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one (the bindings spec `8).
-- **Only what changed is written.** Preserve source bytes outside the permitted edits, including comments and spacing. An edited list has the exception described in ` A transform.
+  It runs in every language whose composition has the paths it uses, and the types refuse it where a language lacks one ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)).
+- **Only what changed is written.** Preserve source bytes outside the permitted edits, including comments and spacing. An edited list has the exception described in [A transform](#a-transform).
 - **Names come from the project.** Compare bindings at their occurrences. Spelling alone cannot establish identity.
 - **Check every output.** Each concrete output must reparse to the intended tree and keep the intended bindings.
 - **Writes go through a transaction.** The transform returns edits. The project stages and checks the edits before saving. The caller may scope a transaction to a run, a selected input or a package, or chain several transforms in one. All affected references must be accounted for even when the caller limits the write set.
@@ -53,10 +55,10 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 ## Non-goals
 
 - **Members.** Renaming a method or a field, or anything reached through a type, remains out of scope. A member access's property is never rewritten. Its object is a name like any other.
-- **Types.** No type is inferred. Extract copies the types written on the declarations it reads (` Extract).
+- **Types.** No type is inferred. Extract copies the types written on the declarations it reads ([Extract](#extract)).
 - **Formatting.** Built content takes the render options' layout. A transform doesn't re-lay what it didn't change.
 - **Incremental resolution.** Between passes the project can recompute all affected facts, including links to other roots.
-- **Edits inside a macro call's tokens.** Rust's token trees aren't parsed into names (` Rename, and call 8).
+- **Edits inside a macro call's tokens.** Rust's token trees aren't parsed into names ([Rename](#rename), and call 8).
 - **Edits that span languages.**
 
 ## Anti-goals
@@ -141,7 +143,7 @@ The runner matches portable paths and slots on project contributions. An ordinar
   - The same object is unchanged.
   - A new object of the same `$path` is compared slot by slot, recursively. Compare symbolic targets by project and binding or provisional key. Compare form and receiver on the enclosing construction.
   - A value of another path, a scalar that differs, or a new value is set in place at its slot.
-  - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range (` Calls).
+  - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
 - **A set follows the portable slot's route.** If the route needs a container missing in the source, build it through the same seat a build uses. A Python function gaining a return type is one example.
 - **Find all matches in tree order before applying any edit.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence whose visibility the project checks again.
@@ -232,7 +234,7 @@ def add(n):
 
 **Rust's macro calls.** A name inside `println!("{}", w)` is a token, not a reference, so the resolver doesn't see it, and a rename that leaves it unchanged breaks the program. Call 8 decides what happens.
 
-**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` (the bindings spec `3.6, rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
+**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` ([imports and exports](2026-09-13-bindings-and-vocabulary-design.md#36-imports-and-exports), rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
 - python's `import a.b`, which declares `a`: `import a.b as c` declares `c` as `a.b` itself, a different binding;
 - java's single-type import, which has no rename.
 
@@ -279,7 +281,7 @@ With `let width = 3;` between the two lines, inlining `base` is refused. Its `wi
 
 **Input:** one expression, or a run of a list slot's items: statements in a block. There's no existing word for extract's input (call 13). The input also carries a new name.
 
-**Extract a variable:** the expression becomes a declaration before the statement that holds it, and the expression becomes the new name. The new name must resolve to nothing at both points. It builds `declaration.variable.constant`, and a language without that path builds the path above it (the bindings spec `8). Not checked: which path each language builds.
+**Extract a variable:** the expression becomes a declaration before the statement that holds it, and the expression becomes the new name. The new name must resolve to nothing at both points. It builds `declaration.variable.constant`, and a language without that path builds the path above it ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)). Not checked: which path each language builds.
 
 **Extract a function.** The items become a new function in the same logical scope as their enclosing top-level declaration, immediately after it in declaration order. In a common output the render options supply the gap (Python's `double_blankline`).
 - Its parameters are the items' free names whose declarations sit inside the enclosing function, in order of first use. A parameter takes its declaration's written `type`, where there is one.
@@ -351,14 +353,14 @@ function sumPrices(items: Item[]) {
 Scope notes only. Each gets its own spec, in the order the queue gives: lowerings, then translation.
 
 **Lowerings** rewrite a construct a target lacks, keyed by the feature table.
-- Every path has one owner feature (the bindings spec `4.1). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
+- Every path has one owner feature ([feature ownership](2026-09-13-bindings-and-vocabulary-design.md#41-features)). So a lowering finds what to rewrite by path: the paths whose owner the target's composition lacks. Those are the paths the target's build refuses.
 - It sets a match's slot to a structure of another path, which the comparison already handles.
 - A temporary needs a name that resolves to nothing at its point. Ask `project.lookup` there.
 - Evaluating once needs a declaration inserted before the statement holding the match: the draft list's `splice`, which rewrites the statement list's run.
 
 **Translation** reads one language and builds another.
 - A source root's projection supplies the input. Translation needs comments carried in projections first.
-- Lower the paths the target lacks under its contract (the bindings spec `8). Build in a separate target project and map source bindings explicitly to target declarations.
+- Lower the paths the target lacks under its contract ([structure API](2026-09-13-bindings-and-vocabulary-design.md#8-the-structure-api)). Build in a separate target project and map source bindings explicitly to target declarations.
 - Resolve moved names in their target scopes, including differences such as JavaScript's `var` and Rust's `let`.
 - Print the target project using its module adapters. A generated output has no pre-existing source bytes to preserve.
 
@@ -375,7 +377,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 
 The decisions below retain the original 2026-12-10 rulings except where the project revision above changes how the runner stages, resolves and prints. The original record follows.
 
-- call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction (` Writing back), which the user confirmed ("Yes, that");
+- call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction ([Writing back](#writing-back)), which the user confirmed ("Yes, that");
 - calls 5 and 7, by the same answer: the check and the all-or-none apply per transaction;
 - call 8, "Refuse, list sites (Recommended)";
 - calls 2–4, 6 and 9–14, "Approve as drafted (Recommended)".
@@ -386,7 +388,7 @@ Design's review the same day raised four more, which the user ruled:
 - a transform's list edit rewrites the list ("Keep the rebuild"), so call 10 is withdrawn ("Yes, withdraw call 10 (Recommended)");
 - `$with` returns a new node and leaves the original as it was, and `$update` changes the live tree (the user, 2026-12-20, adopting the TextRef design over the earlier "Keep both (Recommended)" for `$set`). Layout stays as the 2026-11-15 ruling has it (the user: "i'm not worried about layout").
 
-Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (` Writing back), and then approved the spec ("Approve (Recommended)").
+Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" ([Writing back](#writing-back)), and then approved the spec ("Approve (Recommended)").
 
 From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
 
@@ -403,7 +405,7 @@ The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one 
 7. **No partial write.** A refused edit stops its transaction. The project saves all outputs or none.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** Literals and names inline at every reference. Any other value inlines only into a single reference in the same block, with no statement between the two, and is refused otherwise.
-10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` (` A transform).
+10. **Lists.** Withdrawn: a transform's list edit goes through the draft list inside `$update` ([A transform](#a-transform)).
 11. **Parentheses.** A set into an operand slot wraps a value that binds looser, by the grammar's precedences stamped at generation. The alternative: the transform writes `expression.parenthesized`, and the check refuses a mismatch. It's new work: the portable build parenthesizes nothing by precedence today, so each operand slot's precedence is stamped at generation, and a set pays one comparison (design's review). The grammar's own builders and the native render add no parentheses either (checked in typescript, 2026-12-14): `binaryExpression({ left: <a + b>, operator: '*', right: <c> })` renders `a + b * c`, which parses as another expression, and a call whose callee is an arrow function renders `() => { f(); }()`, which the parser accepts and JavaScript refuses. Open, for the user: whether a portable build given a looser operand wraps it as a set does. This call covers sets only.
 12. **Extract's limits in this version:**
     - one returned name;

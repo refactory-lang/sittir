@@ -153,7 +153,7 @@ The layout in `project.print(layout)` maps destinations to registered top-level 
 
 ## Phases
 
-The [project plan](../plans/2026-12-22-project-context.md) covers the first two phases as separate milestones. The phases describe what the project can answer at each step. The resolver stays internal throughout.
+The [roadmap](../plans/2026-12-22-project-roadmap.md) connects the [first two milestones](../plans/2026-12-22-project-context.md), [source integration](../plans/2026-12-22-project-modules.md) and [transforms](../plans/2026-12-22-portable-transforms.md). The phases describe what the project can answer at each step. The resolver stays internal throughout.
 
 1. **Vocabulary census and in-memory resolution.** Inventory declaration and reference routes, missing aliases, language differences, redirections, visibility, unclaimed names and oracle feasibility. Generate the facts. Open a project, accept parsed input and implement lexical lookup and inverse references. Exercise the oracle on supported lexical cases and count missing module context separately.
 2. **Symbolic construction and printing.** Include project builders and explicit registrations. Check symbolic targets and verify concrete references in each supported layout.

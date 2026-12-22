@@ -1,0 +1,127 @@
+# Phase 3 · Resolve and edit existing projects
+
+> For implementation, use superpowers:subagent-driven-development or superpowers:executing-plans. Name the executor at handoff and record the branch, revision and remaining work with each task.
+
+**Goal.** Open an existing source tree, answer questions across modules, edit a contribution and save the checked batch. A subsequent fresh project must recover the same declarations and uses from disk.
+
+**Architecture.** Extend the [in-memory project](2026-12-22-project-context.md) with engine reads and the [resolver’s module adapters](../specs/2026-12-10-portable-resolver-design.md#module-adapters). Adapters supply relationships to the existing native tables. The [project](../specs/2026-12-22-project-context-design.md) owns the admitted roots, baseline bytes and private edits. The [TextRef owner protocol](../specs/2026-12-16-textref-rendered-text-design.md#owner-edits) governs concrete edits. The [transforms plan](2026-12-22-portable-transforms.md) consumes the same transactions and adds source interval checks.
+
+**Stack.** TypeScript ESM with local `.ts` imports, Rust in `sittir-core`, napi, Vitest and Cargo. Proposed file paths and API rows below use the first plan’s names. Reconcile them with the implementation revision before coding.
+
+## Global constraints
+
+- Start discovery and module fixtures once the Phase 1 project can admit a batch. Connect output tests to Phase 2 printing and save. Start private edits once the TextRef runtime provides the required draft, release and failure semantics. Go and Java depend on their vocabulary and conformance work.
+- Use one project and language per analysis. Resolve against admitted sources, the configured module relationships and explicitly registered external exports. Never load dependency implementations, execute project code, expand macros, infer receiver types or use server answers to resolve names.
+- Keep the same vocabulary facts and native resolver for disk, parsed and generated inputs. Origins supply evidence. They never identify bindings. Leave ordinary engine parse, build, render and query free of project work.
+- Run fixture tests in both object and arena storage. For each task run its command on the new fixture before implementing, verify the stated failure and rerun after implementing. Require the named tests to execute and pass. Apply the [working standards](../../../.claude/coding-standards.md) before committing. Include glossary entries and public JSDoc. Regenerate affected outputs at the source.
+- Keep the release gates and outstanding decisions visible in the [roadmap](2026-12-22-project-roadmap.md). A skipped grammar, failed server startup or unavailable prerequisite is a reported gap.
+
+## Review focus
+
+| Risk | Required result | Task |
+| --- | --- | --- |
+| A late read fails after other roots parsed | No partial batch or leaked owner | 1 |
+| Two wildcard routes reach one declaration | Preserve both routes and avoid false ambiguity | 2 |
+| An import resolves to the right spelling in the wrong package | Reject the output | 3–6 |
+| Replacing a declaration reuses its name and route | Old references never follow the replacement | 7 |
+| An unchanged dependency changes on disk after preview | Refuse save before writing | 8 |
+
+## Interfaces to review
+
+Before implementation, present these rows against the existing engine types. Keep the draft and diagnostic types consistent with the engine. The exact return shapes, repeated-path policy and configuration inputs remain proposals.
+
+| Surface | Proposed result |
+| --- | --- |
+| `await project.add(path)` | Ordered admitted root occurrences with source diagnostics. A directory returns one per selected input. Keep the in-memory `add(rootOrRoots, options?)` overload synchronous. |
+| `project.update(root, fn)` | Stage one changed root privately. Pass `(draft, build)` to the synchronous callback. Return the current root occurrence so callers can reacquire sites. |
+| `project.print()`, `diff()`, `staged()`, `files()`, `save()` | Reuse the Phase 2 calls, defaulting unchanged placements to known origins. An anonymous contribution without a destination still needs a layout. |
+
+**Proposed internal adapter contract.** Under `packages/common/src/project-modules/`, share `index.ts` and one implementation per language. Extend Phase 2’s existing adapters in place if already split. The inputs are the admitted roots with origins, generated module facts and available configuration. Each adapter supplies predeclared names, scope membership and directed import and export relationships with the evidence for each decision. For a requested output spelling, resolve it back against candidate destinations and the same configuration. Return the selected module or a reason including missing context, inaccessible target or ambiguous candidates. Only the project binds names through those relationships. Extend the shared comparator in `packages/common/src/project-check.ts` for reachability through aliases and re-exports.
+
+## Implementation
+
+### Task 1 · Read and admit a disk batch
+
+**Status** — Planned. Work in `packages/types/src/engine-api.ts`, `packages/common/src/create-engine.ts`, `packages/common/src/project.ts` and `packages/common/src/project-read.ts`. Reuse `rust/crates/sittir-core/src/file_io.rs` where native reads are needed.
+
+- [ ] In `packages/tools/src/__tests__/project-read.test.ts` create a temporary directory with a nested source, wrong extension, ignored subtree, nested ignore exception and a source containing a recoverable parse error. Assert exact relative origins, original bytes, diagnostic sites and absence of declarations under opaque errors. Inject a failed last read. No new root, registered name or baseline may survive.
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-read.test.ts`. Confirm the path overload cannot yet produce the expected roots. Check the implementation base for `engine.read(path)`. If unavailable, implement and test the existing engine contract first, including read failure and disposal, in a separate commit.
+- [ ] Resolve relative inputs against the project directory. Filter directory traversal by the grammar’s extensions and git ignore rules. Normalize and order discovered paths deterministically before collecting facts. Propose deduplicating repeated normalized paths within a batch and refusing a second admission of an already loaded origin until its replacement policy is settled.
+- [ ] Publish the collected batch once. Keep exact input bytes for diff and save. Compare `parse(source, origin)` with `add(path)` on identical bytes. Only the disk read establishes a disk baseline. Repeat failure after disposing the project during a pending read and verify owner counts.
+- [ ] Rerun the command. Confirm deterministic order under reversed I/O completion, then commit disk admission.
+
+### Task 2 · Link modules inside the native project
+
+**Status** — Planned. Extend `rust/crates/sittir-core/src/names.rs`, `rust/crates/sittir-core/src/napi_engine.rs` and the shared adapter contract. Keep the published Rust project surface aligned.
+
+- [ ] Add synthetic module fixtures to `rust/crates/sittir-parity-tests/tests/project_modules.rs`. Let A export a binding, B and C re-export it and D import it by an alias. Assert the local binding, the ultimate declaration, each intermediate export site, visibility, direct inverse uses and stable contribution order. Change C to expose an independent homonym and require the configured ambiguity rule.
+- [ ] Run `cargo test -p sittir-parity-tests --features arena --test project_modules`. Confirm the absent cross-module link. Add a named cycle with a reachable declaration and an empty re-export cycle. Neither may loop or invent a binding.
+- [ ] Collect all declarations before following edges. Propagate candidates until stable, distinguishing namespace, binding identity, access and the routes to each candidate. Preserve alias sites separately. Test explicit imports beside wildcards, private exports, shadowed predeclared names, missing configuration, a registered external target and a project promise. Assert that the registration’s read-only `types` and `values` binding lists retain input order within each namespace. A short list supplies values. Keep alias restrictions and report ambiguous routes. A disk path can never turn a trusted external registration into a project promise.
+- [ ] Rerun parity and `cargo test -p sittir-core names` with and without `--features arena`. Compare native and JavaScript answers through the same fixtures and commit the shared link implementation.
+
+## Supply each adapter and check the reverse path
+
+For each language create a temporary fixture project in its named test. First observe the failed lookup or unsupported adapter. Implement the listed relationships, assert exact binding and use sets through `find`, `resolve`, `lookup`, `references` and `freeNames`, then reparse the entire printed candidate with unchanged dependencies. Include a wrong-target layout with identical spellings and confirm refusal leaves the original project usable. For tasks 3–6 use the proposed test paths under `packages/tools/src/__tests__/` and run the named commands before and after each change. Where syntax permits, compare an equivalent construction without origins. Keep supported configuration, default paths and exclusions explicit in the fixture. Seek a vocabulary ruling for any unsupported declaration form.
+
+### Task 3 · TypeScript modules and scripts
+
+**Status** — Planned. Extend `packages/common/src/project-modules/typescript.ts` and `packages/common/src/project-imports.ts`.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-modules-typescript.test.ts` on two scripts sharing a declaration and a module hiding a same-spelled declaration. Pin a relative `./model.js` resolving to `model.ts`, a configured path mapping and an exported package subpath beside a private one.
+- [ ] Read the relevant project configuration and package metadata as data. Distinguish script globals from module bindings and supply configured globals. Test an explicit re-export, conflicting wildcard exports and a type-only alias to a class. A runtime base-class use must refuse the restricted alias. A type query can use a value name without creating a runtime dependency.
+- [ ] Give two destinations distinct aliases for one `model.$reference`. Assert the aliases lead to the same binding. Reject a path override reaching a different package. Rerun the command. Set `fixture` to the generated directory and run `pnpm exec tsc --noEmit -p "$fixture/tsconfig.json"` from the repository root. Require exit zero. Commit the TypeScript adapter. Apply shared script and module rules to JavaScript where bound, in its own project.
+
+### Task 4 · Python packages
+
+**Status** — Planned. Extend `packages/common/src/project-modules/python.ts`.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-modules-python.test.ts` on a nested package with `from ..model import Model as Base`, a package re-export, an unrelated top-level `model` and a shadowed builtin.
+- [ ] Use configured package roots and the importing module’s package context. Distinguish an absolute import from each relative level. Test statically known wildcard exports and a dynamic export set that cannot be certified. Refuse a relative path outside the package or one missing its package context.
+- [ ] Print a supported split, check each imported binding and rerun the command. Commit the Python adapter.
+
+### Task 5 · Rust crates
+
+**Status** — Planned. Extend `packages/common/src/project-modules/rust.ts`.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-modules-rust.test.ts` against a configured crate with an inline module, an external module and a renamed `pub use`. Test `crate::`, `self::`, `super::`, a prelude name and an inaccessible sibling item.
+- [ ] Derive logical ancestry from module declarations and crate configuration. Reject missing and ambiguous external module sources. Test a tuple struct imported into both namespaces, an ordinary local shadow and a macro-only name. Leave expansion-dependent names unresolved.
+- [ ] Repeat using the equivalent inline module. Confirm identical relationships by fixture labels, reverse-check generated paths, rerun the command and commit the Rust adapter.
+
+### Task 6 · Go and Java after conformance
+
+**Status** — Planned separately per grammar. Work under `packages/common/src/project-modules/` in `go.ts` and `java.ts`.
+
+- [ ] In `packages/tools/src/__tests__/project-modules-go.test.ts` put two sources in one package. Both see the package declaration. Only the importing source can see its import alias. Cover the module path, exported and private names, a universe binding and mixed short redeclaration. Run `pnpm exec vitest run packages/tools/src/__tests__/project-modules-go.test.ts` before and after implementing package membership and import visibility. Commit Go independently.
+- [ ] In `packages/tools/src/__tests__/project-modules-java.test.ts` test two compilation units sharing a package, an outsider trying to use a package-visible type, a wildcard, conflicting simple names and an implicit `java.lang` name. Run `pnpm exec vitest run packages/tools/src/__tests__/project-modules-java.test.ts` before and after implementing package and import relationships. Commit Java independently.
+- [ ] Once bindings exist, extend the same fixture pattern to C# shared namespaces and `using` directives. Until then preserve the unsupported-grammar refusal. Record separate fixture-only follow-ups for regex named groups and backreferences and scm captures and predicates.
+
+## Edits and verification
+
+### Task 7 · Stage private updates and invalidate dependent answers
+
+**Status** — Planned. This task can start with the synthetic module fixtures. Extend `packages/common/src/project.ts`, `packages/types/src/engine-api.ts`, `packages/common/src/project-edit.ts` and the native names tables.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-update.test.ts` with a provider, a wildcard re-export and a consumer. Add a conflicting provider. Require a new ambiguity, refreshed inverse uses and no stale lookup. Replace a declaration at the same route with an identically spelled one. Reject the old target and any attempted print through it.
+- [ ] Give the edit a private owner. Use the synchronous TextRef `$update` protocol for concrete syntax. Ignore ordinary callback returns, reject promises and reentrant writes, and expire scoped values on exit. Keep symbolic replacements in project constructions. Record original bytes and occurrence routes independently of borrowed views.
+- [ ] Use the same internal candidate in `project-edit.ts` for one `update` callback and a multi-root transform pass. Collect all changed contributions before checking dependent answers. Verify them through `project-check.ts`. Rebuilding all tables is acceptable. Accept explicit site correspondence from an identity-preserving transform only after validating it against the candidate. Reacquire handles where identity cannot be established. Publish the approved roots and facts together.
+- [ ] Throw during the second of two private root edits. Reject a foreign root, stale site and expired draft. A refusal must preserve prior staged edits, caller views, bytes and bindings. Rerun the command in both storages and check repeated failures return temporary reads and owners to baseline. Commit the edit and invalidation work.
+
+### Task 8 · Save and reopen existing sources
+
+**Status** — Planned. Extend the Phase 2 writer in `packages/common/src/project.ts` and `packages/tools/src/__tests__/project-save.test.ts`.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-save.test.ts` on two existing edited inputs, one unchanged dependency and one new destination. Compare preview, diff and staged output. After preview, externally change the dependency or a configuration input used for resolution. Require revalidation and refusal of stale evidence before writing.
+- [ ] Use the retained baselines and isolated output verification. Inject a skip and a write failure after replacing one input and creating the new destination. Assert reverse restoration, exact prior bytes and no double interceptor call. Report any failed recovery by path. Keep unsaved changes retryable. A different layout never implies deletion.
+- [ ] Exercise discard, retry and successful save. Require an empty subsequent diff for that layout. Reopen the directory in a fresh project and compare every saved binding through fixture labels and origin-relative sites. Rerun the command and commit existing-source persistence.
+
+### Task 9 · Extend the definition oracle and measure cost
+
+**Status** — Planned. Extend Phase 1’s harness in `packages/tools/src/scripts/project-oracle.ts` and add `packages/tools/src/__tests__/project-oracle.test.ts`.
+
+- [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-oracle.test.ts` with recorded definition responses covering an alias, duplicate locations, a partial overload set, a wrong extra site, non-ASCII positions, CRLF, an external target and no answer. Confirm partial answers cannot count as full agreement.
+- [ ] Normalize server URIs, negotiated position encodings and definition ranges to the same labeled declaration sites as the fixtures. Keep alias and ultimate-target comparisons distinct. Query `textDocument/definition` for every reference in measured scope. Count external agreement only for a location outside the project. Preserve exact annotated checks when the server is silent.
+- [ ] Rerun the fixture command, then run `pnpm exec tsx packages/tools/src/scripts/project-oracle.ts` in the corpus workflow against pinned revisions and server versions. Pair Next.js with typescript-language-server, Tokio with rust-analyzer, Django with pyright, Prometheus with gopls and Guava with jdtls. Select the ASP.NET Core server when C# bindings land.
+- [ ] Report startup, memory, answer coverage and denominator per grammar. Separate exact agreement, disagreement with both answers, partial sets, no answer, unresolved reasons and excluded members. Preserve rising floors and the reproducible 200-declaration construction sample for each initial language. A server that cannot load the project gets fixture-only status.
+- [ ] Compare collection and resolution per tree and project against parse on the ARM64 reference. Measure configuration, discovery, updates, printing, verification and temporary ownership separately. Compare ordinary parse, build and render on the same TextRef revision. Run local query checks against built packages. Commit the harness and evidence.
+
+**Phase 3 passes** for a supported grammar when the exact cross-module fixtures, failed-update isolation, rollback and fresh reopen all pass, and the corpus report distinguishes measured results from exclusions. The transform runner can then reuse private edits, alias links, output verification and position normalization.

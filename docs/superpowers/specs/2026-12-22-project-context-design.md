@@ -2,7 +2,7 @@
 
 **Design revision · 2026-12-22.** The user’s follow-up replaces the earlier decision to choose a name for a file when a reference is requested. Symbol resolution requires a project. A program can be built and resolved before the caller decides how to distribute it across files. Printing chooses the spelling of each symbolic use, including any qualification, import or export. The public names and signatures below are proposals for API review.
 
-The [resolver](2026-12-10-portable-resolver-design.md) specifies how the project answers questions about names. The [transforms](2026-12-10-portable-transforms-design.md) use those answers and stage changes in the project. The [first plan](../plans/2026-12-22-project-context.md) covers in-memory resolution and the first complete build through save.
+The [resolver](2026-12-10-portable-resolver-design.md) specifies how the project answers questions about names. The [transforms](2026-12-10-portable-transforms-design.md) use those answers and stage changes in the project. The [implementation roadmap](../plans/2026-12-22-project-roadmap.md) maps the four phases and the prerequisites from vocabulary and TextRef.
 
 ## One program, two outputs
 
@@ -90,7 +90,7 @@ The current engine has a declared `Project` type with no implementation, a pendi
 | `await project.add(path)` | Read a file or directory, retain its disk baseline, parse and admit the contributions. Directory traversal takes the language’s extensions and omits git-ignored paths. |
 | `project.update(root, fn)` | Stage a replacement for an admitted root through a private edit. Recheck affected scopes and uses. |
 
-A successful `parse` or single-root `add` returns the admitted root occurrence. A batch returns the occurrences in input order. A caller can navigate an occurrence by a model slot and, for a list, its index. It can obtain the scope enclosing that occurrence and the scope opened by a declaration or block. The project exposes its outer scope for registrations. Diagnostics belong to the corresponding input. A layout uses the returned top-level occurrences, so even two placements built from one value remain distinguishable.
+For in-memory input, a successful `parse` or single-root `add` returns the admitted root occurrence. A batch returns the occurrences in input order. A caller can navigate an occurrence by a model slot and, for a list, its index. It can obtain the scope enclosing that occurrence and the scope opened by a declaration or block. The project exposes its outer scope for registrations. Diagnostics belong to the corresponding input. A layout uses the returned top-level occurrences, so even two placements built from one value remain distinguishable.
 
 The first two operations give the project an in-memory program without disk access. When a module is represented by syntax, admitting that syntax introduces its scope. A caller can also choose an existing logical module or package scope when contributing another root. A detached subtree has syntax. Semantic questions require a particular admitted occurrence.
 
@@ -105,6 +105,17 @@ Admit a batch in two steps. First collect the candidate declarations, scopes and
 A reference to an unplaced declaration construction names that construction provisionally. On admission, match it to its declaration site. A surviving use with no target stays pending until the target arrives. If one construction gives rise to multiple distinct bindings, require the caller to select a binding or a particular declaration occurrence. Never pick the first one. A reference that never enters the program imposes no obligation. A live pending, stale, ambiguous or foreign target blocks the affected output.
 
 For `register`, a string denotes an external module and a scope handle denotes a project promise. The short list form declares values. `{ types: ['Stats'], values: ['readFileSync'] }` names both namespaces. A promised binding must be supplied in its declared scope and namespace. Cross-module use must also match the actual exported name and visibility, including any alias. A nested homonym cannot satisfy the promise. Trust an external registration only for the facts given. Disk existence never decides which rule applies.
+
+**Proposed registration result.** Return read-only `types` and `values` lists of binding handles, in input order within each namespace. The short form populates `values`. This selects an external name without searching the entire project for its spelling.
+
+```ts
+const { values: [read], types: [stats] } = project.register('node:fs', {
+  values: ['readFileSync'],
+  types: ['Stats']
+})
+```
+
+Here `read.$reference` and `stats.$reference` retain their module and declared namespace restrictions. A name in both lists does not by itself prove a shared declaration. Preserve each selection and unite sites only when the language and the actual declarations license it.
 
 ### Questions a caller can ask
 
@@ -229,8 +240,8 @@ The first supported languages are TypeScript, Python and Rust as their vocabular
 
 1. **Project and lexical resolution.** Census the vocabulary first. Open an in-memory project, admit concrete trees, collect and resolve names in logical scopes and expose the project’s questions.
 2. **Program construction and printing.** Add project builders, symbolic uses, hand registrations, the adapter operations required for supported generated layouts, checked materialization and all-or-none save. These first two phases share the [first implementation plan](../plans/2026-12-22-project-context.md).
-3. **Existing projects.** Read sources and directories, update admitted inputs and follow configured module relationships. Disk reads require engine read support. Private in-place editing requires the TextRef owner protocol.
-4. **Portable transforms.** Stage transformations on the same project. No additional resolver or file-level transaction is introduced.
+3. **[Existing projects](../plans/2026-12-22-project-modules.md).** Read sources and directories, update admitted inputs and follow configured module relationships. Disk reads require engine read support. Private in-place editing requires the TextRef owner protocol.
+4. **[Portable transforms](../plans/2026-12-22-portable-transforms.md).** Stage transformations on the same project. No additional resolver or file-level transaction is introduced.
 
 ## Decisions replaced and retained
 
