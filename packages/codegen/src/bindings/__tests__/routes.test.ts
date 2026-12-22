@@ -689,6 +689,31 @@ describe('guaranteedBy', () => {
 		expect(base.slots.map((slot) => slot.name)).toContain('parameters');
 	});
 
+	it('reads the items after a tested first item through the list, and tells the first by its test', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar('(method) @declaration.function\n((method parameters: (mixed_list . (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))')),
+			model
+		};
+		const entries = resolveRoutes(input).readEntries.get('method') ?? [];
+		const receiver = entries.find((entry) => entry.vocab === 'declaration.function.receiver')!;
+		expect(receiver.slots.map((slot) => slot.name)).toContain('parameters');
+		expect(entries.find((entry) => entry.vocab === 'declaration.function')!.slots.map((slot) => slot.name)).toContain('parameters');
+	});
+
+	it('still refuses the items after a tested item that no anchor puts first', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr'], { multiple: true })]));
+		const input = {
+			...(await grammar('((method parameters: (mixed_list (identifier) @_self . (_) @parameters)) @declaration.function.receiver (#eq? @_self "self"))')),
+			model
+		};
+		expect(() => resolveRoutes(input)).toThrow(/reaches no slot of its path/);
+	});
+
 	it('keeps the route of a list an entry pins only one item of, since an unanchored pin tells the item and not the whole list', async () => {
 		const model = new Map(MODEL.map((n) => [n.kind, n]));
 		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
