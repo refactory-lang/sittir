@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import { narrowedTypeText, supertypeCopyNarrowing } from '../shared.ts';
+import { narrowedType, narrowedTypeText, supertypeCopyNarrowing } from '../shared.ts';
+import { genericType, parenthesizedType, qualifiedIdentifier, typeIdentifier, unionType } from '../type-expression.ts';
 
 describe('a hidden supertype copy', async () => {
 	const { nodeMap } = await emitReadyModel('typescript');
@@ -31,5 +32,12 @@ describe('a hidden supertype copy', async () => {
 		expect(narrowedTypeText('_case_clause_statement', nodeMap, 'T.')).toBe('Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>');
 		expect(narrowedTypeText('_method_definition_class_body_member_method', nodeMap, '')).toBe('(MethodDefinition | ConstructorDeclaration)');
 		expect(narrowedTypeText('statement', nodeMap, '')).toBeUndefined();
+	});
+
+	it('is the same narrowing as a type expression, its names qualified by the prefix', () => {
+		const t = (name: string) => qualifiedIdentifier('T', name);
+		expect(narrowedType('_case_clause_statement', nodeMap, 'T.')).toEqual(genericType('Exclude', t('Statement'), unionType([t('ExportStatement'), t('ImportAlias'), t('ImportStatement'), t('UsingDeclaration')])));
+		expect(narrowedType('_method_definition_class_body_member_method', nodeMap, '')).toEqual(parenthesizedType(unionType([typeIdentifier('MethodDefinition'), typeIdentifier('ConstructorDeclaration')])));
+		expect(narrowedType('statement', nodeMap, '')).toBeUndefined();
 	});
 }, FULL_PIPELINE_TIMEOUT);

@@ -4171,7 +4171,9 @@ export interface EnumMemberDeclarationList {
 		>;
 		readonly $listView: ListViewHint<
 			T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.EnumMemberDeclarationListElements.BuildArgs>;
@@ -6477,7 +6479,10 @@ export interface IndexerDeclaration {
 		readonly parameters: SlotHint<NonNullable<T.IndexerDeclaration.Config>['parameters']>;
 		readonly accessors: SlotHint<NonNullable<T.AccessorList>>;
 		readonly value: SlotHint<NonNullable<NonNullable<T.IndexerDeclaration.Config>['value']>>;
-		readonly $clears: { readonly accessors: 'value'; readonly value: 'accessors' };
+		readonly $clears: {
+			readonly accessors: 'value';
+			readonly value: 'accessors';
+		};
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.BracketedParameterList.BuildArgs>;
 			readonly accessors: ListSlotHint<T.AccessorList.BuildArgs>;
@@ -7308,7 +7313,9 @@ export interface BracketedArgumentList {
 		readonly arguments: SlotHint<NonNullable<T.Arguments>>;
 		readonly $listView: ListViewHint<
 			T.Argument | T.Expression | T.DeclarationExpression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly arguments: ListSlotHint<T.Arguments.BuildArgs>;
@@ -9773,7 +9780,9 @@ export interface PropertyPatternClause {
 		>;
 		readonly $listView: ListViewHint<
 			T.Subpattern | T.Pattern,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly subpatterns: ListSlotHint<T.Subpatterns.BuildArgs>;
@@ -12042,7 +12051,9 @@ export interface AnonymousObjectCreationExpression {
 		>;
 		readonly $listView: ListViewHint<
 			T.AnonymousObjectMemberDeclaratorArm | T.Expression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly anonymousObjectMemberDeclarators: ListSlotHint<T.AnonymousObjectMemberDeclarators.BuildArgs>;
@@ -12167,7 +12178,9 @@ export interface CollectionExpression {
 		readonly collectionElements: SlotHint<NonNullable<T.CollectionElements>, true>;
 		readonly $listView: ListViewHint<
 			T.CollectionElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly collectionElements: () => readonly (ExpressionElement | SpreadElement)[];
@@ -12270,7 +12283,9 @@ export interface InitializerExpression {
 		>;
 		readonly $listView: ListViewHint<
 			T.Expression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 		readonly $listSlots: {
 			readonly expressions: ListSlotHint<T.Expressions.BuildArgs>;
@@ -14187,7 +14202,9 @@ export interface Attributes {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Attribute>;
@@ -14205,7 +14222,9 @@ export interface EnumMemberDeclarationListElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration>;
@@ -14229,7 +14248,9 @@ export interface Arguments {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Argument | T.Expression | T.DeclarationExpression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Argument>;
@@ -14339,7 +14360,9 @@ export interface ListPatternElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Pattern | TSKindId.DotDot,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Pattern | TSKindId.DotDot>;
@@ -14360,7 +14383,9 @@ export interface Subpatterns {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Subpattern | T.Pattern,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Subpattern>;
@@ -14378,7 +14403,9 @@ export interface SwitchExpressionArms {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.SwitchExpressionArm,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<SwitchExpressionArm>;
@@ -14407,7 +14434,9 @@ export interface AnonymousObjectMemberDeclarators {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.AnonymousObjectMemberDeclaratorArm | T.Expression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<AnonymousObjectMemberDeclaratorArm | Expression>;
@@ -14431,7 +14460,9 @@ export interface CollectionElements {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.CollectionElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<ExpressionElement | SpreadElement>;
@@ -14455,7 +14486,9 @@ export interface Expressions {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Expression,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<Expression>;
@@ -14473,7 +14506,9 @@ export interface WithInitializers {
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.WithInitializer,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
 		>;
 	};
 	readonly items: () => NonEmptyArray<WithInitializer>;
@@ -14778,7 +14813,10 @@ export interface SubpatternArm {
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<NonNullable<T.SubpatternArm.Config>['expression']>>;
 		readonly identifier: SlotHint<NonNullable<T.Identifier>>;
-		readonly $clears: { readonly expression: 'identifier'; readonly identifier: 'expression' };
+		readonly $clears: {
+			readonly expression: 'identifier';
+			readonly identifier: 'expression';
+		};
 	};
 	readonly expression: () => Expression | undefined;
 	readonly identifier: () => Identifier | undefined;

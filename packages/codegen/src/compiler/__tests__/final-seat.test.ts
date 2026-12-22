@@ -3,7 +3,8 @@ import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { compoundStructureRow } from '../../emitters/factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../model/kind-discriminant.ts';
-import { finalSeatOf, slotListTypeOf } from '../../emitters/shared.ts';
+import { arrayTypeExpression, finalSeatOf, slotListType, slotListTypeOf } from '../../emitters/shared.ts';
+import { arrayType, genericType, readonlyType, restType, tupleType, typeIdentifier } from '../../emitters/type-expression.ts';
 import { isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNonterminal } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 
@@ -51,6 +52,13 @@ describe('a list slot whose last position takes a kind of its own', () => {
 	it('types the slot as its repeated elements, then its last', () => {
 		expect(slotListTypeOf(slotOf('block', 'arms'), kindsOf, 'readonly')).toBe('readonly [...arm[], last]');
 		expect(slotListTypeOf(slotOf('block', 'arms'), kindsOf, 'mutable')).toBe('[...arm[], last]');
+	});
+
+	it('gives the same list as a type expression, and an unseated list by its minimum', () => {
+		const element = (slot: AssembledNonterminal) => typeIdentifier(kindsOf(slot));
+		expect(slotListType(slotOf('block', 'arms'), element, 'readonly')).toEqual(readonlyType(tupleType([restType(arrayType(typeIdentifier('arm'))), typeIdentifier('last')])));
+		expect(slotListType(slotOf('plain', 'items'), element, 'readonly')).toEqual(genericType('NonEmptyArray', typeIdentifier('word | word')));
+		expect(arrayTypeExpression(2, typeIdentifier('arm'), 'readonly')).toEqual(genericType('TwoOrMoreArray', typeIdentifier('arm')));
 	});
 
 	it('rows the slot for the structure check: every element but the last of the repeated kinds, the last of its own', () => {
