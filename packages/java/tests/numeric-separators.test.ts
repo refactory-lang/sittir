@@ -26,6 +26,7 @@ const builders = raw as unknown as Record<string, (config: Fields) => Literal>;
 
 function literalOf(text: string, kind: string): Literal {
 	const tree = e.parse(`class A { double x = ${text}; }`);
+	expect((tree as unknown as { $errors: readonly unknown[] }).$errors).toHaveLength(0);
 	const [node] = [...tree.$query().$descendants.ofType(kindIds[kind] as never)];
 	if (node === undefined) throw new Error(`${text} parsed no ${kind}`);
 	return node as unknown as Literal;
