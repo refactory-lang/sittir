@@ -7,6 +7,9 @@ import {
 	reconstructContainer,
 	wrapInPrecStack,
 	isEnrichGroupLiftSymbol,
+	editGroupLift,
+	readGroupLift,
+	groupLiftOf,
 	insideLexicalToken,
 	memberIndex,
 	namedFieldCount,
@@ -14,7 +17,7 @@ import {
 	blankSiteSkip,
 	EVERY_ARM_KEY
 } from './transform-path.ts';
-import type { PathSegment } from './transform-path.ts';
+import type { GroupLift, PathSegment } from './transform-path.ts';
 import { isFieldPlaceholder, maybeKeywordSymbol } from '../primitives/field.ts';
 import type { FieldPlaceholder } from '../primitives/field.ts';
 import { alias, isAliasPlaceholder } from '../primitives/alias.ts';
@@ -41,7 +44,7 @@ import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import type { RuleAnnotationsShape } from '@sittir/model/annotations';
-import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireGetLiftBody, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
+import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterSyntheticRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireRuleBody, wireElementSlotOf, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
 	isFieldLike,
@@ -600,10 +603,10 @@ function hoistWithinArms(
 	for (const [arm, armEntries] of byArm) {
 		const lift = enrichLiftArmOf(arms[arm]!);
 		const within = armEntries.map(([key, value]): [string, VariantPlaceholder] => [key.slice(key.indexOf('/') + 1), value]);
-		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.liftName);
+		const body = lift === null ? arms[arm]! : withoutVariantOf(lift.body, lift.name);
 		const hoisted = tryHoistSiblingVariants(wrapMintedBody(body, precStack), within, true);
 		if (hoisted === null) continue;
-		if (lift !== null) wireSetLiftBody(lift.liftName, { type: 'BLANK' } as unknown as RuntimeRule);
+		if (lift !== null && lift.copy === undefined) wireSetLiftBody(lift.name, { type: 'BLANK' } as unknown as RuntimeRule);
 		hoistedArms.set(arm, membersOf(hoisted.rule));
 		erased.push(...emptyChoicesAt(hoisted.rule));
 		for (const [key] of armEntries) consumed.add(key);
@@ -647,7 +650,7 @@ interface SiblingVariantHoistPlan {
 	readonly choice: RuntimeRule;
 	readonly choiceMembers: RuntimeRule[];
 	readonly parsed: HoistVariantPath[];
-	readonly lifted: ReadonlyArray<{ altIdx: number; lift: NonNullable<ReturnType<typeof enrichLiftArmOf>> }>;
+	readonly lifted: ReadonlyArray<{ altIdx: number; lift: EnrichLiftArm }>;
 	readonly erased: readonly string[];
 	readonly armErased: ReadonlyMap<number, readonly string[]>;
 }
@@ -708,7 +711,7 @@ function planSiblingVariantHoist(
 		});
 	}
 	const targeted = new Set(parsed.map((p) => p.altIdx));
-	const lifted: { altIdx: number; lift: NonNullable<ReturnType<typeof enrichLiftArmOf>> }[] = [];
+	const lifted: { altIdx: number; lift: EnrichLiftArm }[] = [];
 	for (const altIdx of choiceMembers.map((_, i) => i).filter((i) => !targeted.has(i))) {
 		const lift = enrichLiftArmOf(choiceMembers[altIdx]!);
 		if (lift === null) return bail(`arm ${altIdx} has no variant() and no enrich lift to carry it`);
@@ -895,7 +898,7 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		refuseSameSite(altMember, p.key);
 		const name = polymorphVisibleName(parentKind, variantMintName(p.v));
 		const lift = enrichLiftArmOf(altMember);
-		if (lift !== null) wireRenameLift(lift.liftName, name, true);
+		if (lift !== null && lift.copy === undefined) wireRenameLift(lift.name, name, true);
 		if (!wireRegisterSyntheticRule(name, hoist(lift === null ? altMember : lift.body))) {
 			throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
 		}
@@ -907,8 +910,8 @@ function buildHoistedVariants(plan: SiblingVariantHoistPlan, parentKind: string)
 		});
 	}
 	for (const { altIdx, lift } of lifted) {
-		wireSetLiftBody(lift.liftName, hoist(lift.body));
-		refs.push({ altIdx, ref: choiceMembers[altIdx]!, name: lift.liftName, declaredDefault: false });
+		const hoisted = hoist(lift.body);
+		refs.push({ altIdx, ref: editGroupLift(choiceMembers[altIdx]!, () => ({ rule: hoisted, matched: true })).rule, name: lift.name, declaredDefault: false });
 	}
 	refs.sort((a, b) => a.altIdx - b.altIdx);
 	const rebuilt = reconstructContainer(
@@ -947,30 +950,33 @@ function countBodyAnchors(rule: RuntimeRule): { tokens: number; named: number } 
 	return { tokens: 0, named: 0 };
 }
 
-function enrichLiftArmOf(
-	member: RuntimeRule
-): { body: RuntimeRule; liftName: string; symbol: { type?: string; name?: string } } | null {
+interface EnrichLiftArm extends GroupLift {
+	readonly body: RuntimeRule;
+	readonly symbol: { type?: string; name?: string };
+}
+
+function enrichLiftArmOf(member: RuntimeRule): EnrichLiftArm | null {
 	const t = (member as { type?: string }).type;
 	if (t !== 'ALIAS' && t !== 'SYMBOL') return null;
 	const symbol = (t === 'SYMBOL' ? member : (member as { content?: unknown }).content) as { type?: string; name?: string } | undefined;
 	if (symbol?.type !== 'SYMBOL' || typeof symbol.name !== 'string' || !isEnrichGroupLiftSymbol(symbol as RuntimeRule)) {
 		return null;
 	}
-	const liftName = wireLiftRenamedTo(symbol.name) ?? symbol.name;
-	const body = wireGetLiftBody(liftName);
-	return body === undefined ? null : { body, liftName, symbol };
+	const lift = groupLiftOf(symbol as RuntimeRule);
+	const body = lift?.body;
+	return lift === undefined || body === undefined ? null : { ...lift, body, symbol };
 }
 
 function renameEnrichLift(
 	member: RuntimeRule,
-	lift: NonNullable<ReturnType<typeof enrichLiftArmOf>>,
+	lift: EnrichLiftArm,
 	ruleName: string,
 	nodeName: string
 ): RuntimeRule {
 	if (!wireHasAuthoredRule(ruleName)) {
-		wireRegisterSyntheticRule(ruleName, wireIsBaseSupertype(lift.liftName) ? lift.body : withHoistedAnnotation(lift.body));
+		wireRegisterSyntheticRule(ruleName, wireIsBaseSupertype(lift.name) ? lift.body : withHoistedAnnotation(lift.body));
 	}
-	wireRenameLift(lift.liftName, ruleName);
+	if (lift.copy === undefined) wireRenameLift(lift.name, ruleName);
 	if (ruleName === nodeName) return { ...lift.symbol, name: nodeName } as unknown as RuntimeRule;
 	if ((member as { type?: string }).type !== 'ALIAS') return ruleRef(ruleName, nodeName);
 	return {
@@ -1398,7 +1404,7 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 	const names = new Set<string>();
 	let anyRepeatedOccurrence = false;
 	let sawUnfieldedSymbol = false;
-	const liftBodies = new Map<string, RuntimeRule>();
+	const lifts = new Set<string>();
 	const collect = (n: unknown, inRepeat: boolean): void => {
 		if (!n || typeof n !== 'object') return;
 		if (isFieldLike(n)) {
@@ -1408,11 +1414,7 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 		}
 		if (isEnrichGroupLiftSymbol(n as RuntimeRule) && isHiddenKind((n as { name?: string }).name ?? '')) {
 			const liftName = (n as { name?: string }).name;
-			const body = liftName === undefined ? undefined : wireGetLiftBody(liftName);
-			if (liftName !== undefined && body !== undefined && !liftBodies.has(liftName)) {
-				liftBodies.set(liftName, body);
-				collect(body, inRepeat);
-			}
+			if (liftName !== undefined && !lifts.has(liftName) && readGroupLift(n as RuntimeRule, (body) => collect(body, inRepeat))) lifts.add(liftName);
 			return;
 		}
 		const t = (n as { type?: string }).type;
@@ -1435,15 +1437,13 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 		if (isFieldLike(n)) {
 			return withOwnAnnotations({ ...n, name: newName }, { fieldSource: 'override' });
 		}
-		if (isEnrichGroupLiftSymbol(n as RuntimeRule)) return n;
+		if (isEnrichGroupLiftSymbol(n as RuntimeRule))
+			return lifts.has((n as { name?: string }).name ?? '') ? editGroupLift(n as RuntimeRule, (body) => ({ rule: rewrite(body) as RuntimeRule, matched: true })).rule : n;
 		const r = n as { members?: unknown[]; content?: unknown };
 		if (Array.isArray(r.members)) return { ...(n as object), members: r.members.map(rewrite) };
 		if (r.content && typeof r.content === 'object') return { ...(n as object), content: rewrite(r.content) };
 		return n;
 	};
-	for (const [liftName, body] of liftBodies) {
-		wireSetLiftBody(liftName, rewrite(body) as RuntimeRule);
-	}
 	return rewrite(content);
 }
 
