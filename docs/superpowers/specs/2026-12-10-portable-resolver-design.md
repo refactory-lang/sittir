@@ -99,7 +99,7 @@ There is one implementation, native, in `sittir-core`, over the tree's navigatio
   - for a declaration, its references, in tree order;
   - what a name would resolve to if written at a given point, so a transform can tell whether a new name is free or would be captured;
   - a subtree's free names: the references inside it that resolve outside it.
-- **Of a project:** the same questions across its files, with imports joined to exports.
+- **Of a project:** the same questions across its files, with imports joined to exports, and the reverse of a reference's: how a file would write a given declaration, by its own name, through an import the file has, or with one it needs. The project, how names get into it, and the order that question tries are the project design's (`2026-12-22-project-context-design.md`).
 
 The calls' names follow the engine's and the Rust API's conventions. The plan lists them as API rows for the user.
 
@@ -112,6 +112,8 @@ The project tier has one adapter per language, the only code written per languag
 - Go: `go.mod`'s module path, with one scope per package across its files;
 - Java: packages by directory, where a package's classes are seen without an import;
 - C#: namespaces across the project's files, and `using` directives.
+
+The adapter also answers the reverse: how one file of the project names another in an import (`types.ts` from `wrap.ts` is `./types.js`).
 
 The adapter also supplies the outermost scope: the names the language predeclares, such as Go's universe block, Rust's prelude, Python's builtins, JavaScript's globals and `java.lang`. A reference to one is external.
 
@@ -144,7 +146,7 @@ In the file tier, a name another file of the same package declares (Go, Java, C#
    - names under kinds no path claims;
    - each server over its corpus project: load time, memory and answers.
 1. **File tier.** The facts in the vocabulary, their stamps in each grammar, the native resolver, the fixtures, and the oracle on same-file references.
-2. **Project tier.** The module adapters, and the oracle on every reference.
+2. **Project tier.** The module adapters, and the oracle on every reference. The project itself comes before both tiers: the project design's first phase registers names by hand, in the tables the file tier then fills.
 
 The transform specs follow: the foundation and codemods, then lowerings, then translation.
 
