@@ -38,6 +38,8 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
+const VALUE_HELPERS = ['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs', 'textIsOneOf'];
+
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
 	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded } = codeKit(t);
@@ -479,6 +481,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
 		if ('spelled' in test) return call(id(uses('spelledValueIs')), statedValue(path, value, test.spelled, structure), str(test.value), test.list === true ? t.true : t.false);
 		if ('variant' in test) return spelledBy(path, arm, value, structure);
+		if ('texts' in test) return call(id(uses('textIsOneOf')), statedValue(path, value, test.slot, structure), t.array(...test.texts.map(str)));
 		if (!statesName(path, test.slot)) return undefined;
 		const given = dot(value, test.slot);
 		const route = arm.slots.find((candidate) => candidate.name === test.slot);
@@ -1795,8 +1798,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(foldNames.length === 0
 							? []
 							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
-						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
-							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
+						...(VALUE_HELPERS.some((name) => live.has(name))
+							? [valueImport(VALUE_HELPERS.filter((name) => live.has(name)), input.imports.utils)]
 							: []),
 						...(live.has('isNode')
 							? [

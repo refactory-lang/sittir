@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, textIsOneOf, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -384,6 +384,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			if ('literal' in test) return literalValueIs(structure.$value, test.literal);
 			if ('spelled' in test) return spelledValueIs(structure[test.spelled], test.value, test.list === true);
 			if ('variant' in test) return spelledBy(arm, structure, arms);
+			if ('texts' in test) return textIsOneOf(structure[test.slot], test.texts);
 			const value = structure[test.slot];
 			if (value === undefined) return true;
 			const slot = arm.slots.find((m) => m.name === test.slot);

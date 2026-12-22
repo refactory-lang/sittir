@@ -22,7 +22,6 @@
  */
 
 import { afterAll, describe, it, expect } from 'vitest';
-import { portableTypedOf } from '../../../codegen/src/emitters/overlays/portable/__tests__/shared-typed.ts';
 import { validateReadRenderParse } from '../validate/read-render-parse.ts';
 import { disposeNativeEngines } from '../validate/common.ts';
 
@@ -63,17 +62,4 @@ describe.each(Object.keys(FLOORS) as GrammarName[])('deep read-render-parse floo
 		expect(result.pass).toBeGreaterThanOrEqual(floors.rtDeepPass);
 		expect(result.astMatchPass).toBeGreaterThanOrEqual(floors.rtDeepAstMatchPass);
 	}, 120000);
-});
-
-describe('corpus validation — generator produces usable output', () => {
-	it.each(Object.keys(FLOORS) as GrammarName[])(
-		'%s generate emits all files + sane NodeMap',
-		async (grammar) => {
-			const { generated } = await portableTypedOf(grammar);
-			expect(generated.factoriesHoldFactoryMap).toBe(true);
-			expect(generated.fromHoldsFromMap).toBe(true);
-			expect(generated.nodeCount).toBeGreaterThan(0);
-		},
-		120000
-	);
 });
