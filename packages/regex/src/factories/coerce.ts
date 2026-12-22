@@ -85,7 +85,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'negation',
 	'unicode_property_name'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -133,9 +132,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'group_name',
 	'decimal_digits'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

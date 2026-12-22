@@ -45,7 +45,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'string_content_text',
 	'anchor'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -71,9 +70,7 @@ function _buildGuardedText(
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = ['string_content_text', 'anchor', 'identifier', '_immediate_identifier'];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

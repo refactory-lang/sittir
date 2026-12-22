@@ -185,7 +185,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'hex_floating_point_literal_arm1',
 	'text_block_white_space'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -236,9 +235,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'identifier',
 	'text_block_white_space'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

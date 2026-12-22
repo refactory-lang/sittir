@@ -267,6 +267,21 @@ const SITE_MAP_TYPE = genericType('ReadonlyMap', predefinedType('string'), prede
 
 const stringList = (texts: readonly string[]) => arrayValue(texts.map(stringValue));
 
+const KIND_SET_TYPE = genericType('ReadonlySet', predefinedType('string'));
+
+const stringSet = (texts: readonly string[]) => newValue(nameValue('Set'), stringList(texts));
+
+const recordType = (keyType: 'string' | 'number', valueType: TypeExpression) => genericType('Record', predefinedType(keyType), unionType([valueType, predefinedType('undefined')]));
+
+const constantTable = (name: string, type: TypeExpression, value: ValueExpression, comment?: readonly string[]): ConstantItem => ({
+	kind: 'constant',
+	name,
+	exported: false,
+	type,
+	value,
+	...(comment === undefined ? {} : { comment })
+});
+
 class TableMarks {
 	readonly #groups: (readonly ConstantItem[])[] = [];
 
@@ -295,18 +310,10 @@ class TableMarks {
 }
 
 function internedKindTables(tables: InternedKindTables): ConstantItem[] {
-	const table = (name: string, type: typeof KIND_LIST_TYPE, value: ReturnType<typeof stringList>, comment?: readonly string[]): ConstantItem => ({
-		kind: 'constant',
-		name,
-		exported: false,
-		type,
-		value,
-		...(comment === undefined ? {} : { comment })
-	});
 	const all = [
-		...[...tables.named].map(([name, kinds]) => table(name, KIND_LIST_TYPE, stringList(kinds))),
-		...tables.kinds.map((kinds, i) => table(`_K${i}`, KIND_LIST_TYPE, stringList(kinds))),
-		...tables.sites.map((pairs, i) => table(`_S${i}`, SITE_MAP_TYPE, newValue(nameValue('Map'), arrayValue(pairs.map((pair) => stringList(pair))))))
+		...[...tables.named].map(([name, kinds]) => constantTable(name, KIND_LIST_TYPE, stringList(kinds))),
+		...tables.kinds.map((kinds, i) => constantTable(`_K${i}`, KIND_LIST_TYPE, stringList(kinds))),
+		...tables.sites.map((pairs, i) => constantTable(`_S${i}`, SITE_MAP_TYPE, newValue(nameValue('Map'), arrayValue(pairs.map((pair) => stringList(pair))))))
 	];
 	const [first, ...rest] = all;
 	return first === undefined ? [] : [{ ...first, comment: ['Interned resolver kind lists (dedup)'] }, ...rest];
@@ -1416,14 +1423,12 @@ function bareRoutingTables(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry
 		});
 		if (ids.length > 0) accepts.push([kind, [...new Set(ids)].sort((a, b) => a - b)]);
 	}
-	const table = (name: string, type: TypeExpression, value: ValueExpression): ConstantItem => ({ kind: 'constant', name, exported: false, type, value });
 	const setOf = (ids: readonly number[]) => newValue(nameValue('Set'), arrayValue(ids.map(numberValue)));
-	const recordType = (keyType: 'string' | 'number', valueType: TypeExpression) => genericType('Record', predefinedType(keyType), unionType([valueType, predefinedType('undefined')]));
 	const idSet = genericType('ReadonlySet', predefinedType('number'));
 	return [
-		table('_KIND_ID_STORED', idSet, setOf(idStored.sort((a, b) => a - b))),
-		table('_BARE_ACCEPTS', recordType('string', idSet), objectValue(accepts.map(([kind, ids]) => ({ key: kind, value: setOf(ids) })), false)),
-		table(
+		constantTable('_KIND_ID_STORED', idSet, setOf(idStored.sort((a, b) => a - b))),
+		constantTable('_BARE_ACCEPTS', recordType('string', idSet), objectValue(accepts.map(([kind, ids]) => ({ key: kind, value: setOf(ids) })), false)),
+		constantTable(
 			'_ENUMS_OF_MEMBER',
 			recordType('number', KIND_LIST_TYPE),
 			objectValue([...enumsOfMember].sort((a, b) => a[0] - b[0]).map(([id, kinds]) => ({ key: String(id), value: stringList(kinds) })), false)
@@ -1716,8 +1721,7 @@ function emitResolverHelpers(
 	const textKinds = builtFromText(nodeMap, kindEntries);
 	const affixed = textKinds.filter((entry) => entry.form === 'affixed').map(({ kind }) => kind);
 	const slotless = textKinds.filter((entry) => entry.form === 'fixed' || entry.form === 'stored').map(({ kind }) => kind);
-	lines.push(`const _AFFIXED_KINDS: ReadonlySet<string> = new Set(${asciiJson(affixed)});`);
-	lines.push(`const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set(${asciiJson(slotless)});`);
+	lines.push(marks.mark([constantTable('_AFFIXED_KINDS', KIND_SET_TYPE, stringSet(affixed)), constantTable('_SLOTLESS_TEXT_KINDS', KIND_SET_TYPE, stringSet(slotless))]));
 	lines.push('');
 
 	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined): AnyUntypedNode | number {');
@@ -1734,14 +1738,14 @@ function emitResolverHelpers(
 	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
 	lines.push('}');
 	lines.push('');
-	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
+	lines.push(marks.mark([constantTable('_TEXT_KINDS_BY_RANK', KIND_LIST_TYPE, stringList(textChecks.map((check) => check.kind)))]));
 	lines.push('');
 	const envelopeTextLeaves = [...nodeMap.nodes]
 		.map(([kind, node]) => [kind, node.textLeavesThrough] as const)
 		.filter(([, leaves]) => leaves.length > 0);
-	lines.push('const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {');
-	for (const [kind, leaves] of envelopeTextLeaves) lines.push(`  ${asciiJson(kind)}: ${asciiJson(leaves)},`);
-	lines.push('};');
+	lines.push(
+		marks.mark([constantTable('_ENVELOPE_TEXT_LEAVES', recordType('string', KIND_LIST_TYPE), objectValue(envelopeTextLeaves.map(([kind, leaves]) => ({ key: kind, value: stringList(leaves) })), false))])
+	);
 	lines.push('');
 	lines.push('function _resolveBareText(v: string, kinds: readonly string[], refused?: ReadonlyMap<string, string>, where?: string): AnyUntypedNode | number | undefined {');
 	lines.push('  for (const kind of _TEXT_KINDS_BY_RANK) {');

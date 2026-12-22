@@ -206,7 +206,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'string_fragment',
 	'escape_interpolation'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -263,7 +262,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'identifier',
 	'line_continuation_newline'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_named_expression_lhs: ['identifier'],
 	_simple_pattern: ['true', 'false', 'none', 'integer_decimal_imaginary', 'integer_decimal_plain', 'wildcard_pattern'],
@@ -277,7 +275,6 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 		'ellipsis'
 	]
 };
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

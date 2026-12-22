@@ -170,7 +170,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'float_literal_arm2',
 	'import_spec_list_arm'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -218,9 +217,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'float_literal_arm2',
 	'rune_literal_escaped_char'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

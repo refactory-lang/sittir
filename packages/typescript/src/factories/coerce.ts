@@ -183,7 +183,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'_function_signature_automatic_semicolon',
 	'this_type'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -244,11 +243,9 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'meta_property_new_target',
 	'meta_property_import_meta'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_lhs_expression: ['undefined', 'identifier']
 };
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

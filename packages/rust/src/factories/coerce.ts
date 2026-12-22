@@ -178,7 +178,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'self_module',
 	'crate_visibility_modifier'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -237,7 +236,6 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'identifier',
 	'block_comment_regular'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	closure_parameter: [
 		'char_literal_empty',
@@ -248,7 +246,6 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 		'wildcard_pattern'
 	]
 };
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],

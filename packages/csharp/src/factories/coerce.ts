@@ -197,7 +197,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'raw_string_end',
 	'raw_string_content'
 ]);
-
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
@@ -270,11 +269,9 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'ref_readonly',
 	'preproc_arg'
 ];
-
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 	_variable_designation: ['discard', 'identifier']
 };
-
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
