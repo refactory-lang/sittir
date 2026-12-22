@@ -1,113 +1,55 @@
 {
-    "backend": "native",
     "baselineCounterChange": {
         "grammars": {
             "python": {
-                "factoryStorage": {
-                    "from": {
-                        "pass": 1400,
-                        "astMatchPass": 1400,
-                        "total": 1400
-                    },
-                    "to": {
-                        "pass": 1402,
-                        "astMatchPass": 1402,
-                        "total": 1402
-                    },
-                    "cases": {
-                        "bare_tuple_pattern": {
-                            "from": 13,
-                            "to": 12
-                        },
-                        "parenthesized_expression": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "print_arguments": {
-                            "from": 8,
-                            "to": 6
-                        },
-                        "print_statement": {
-                            "from": 9,
-                            "to": 7
-                        },
-                        "print_statement_plain": {
-                            "from": 8,
-                            "to": 6
-                        }
-                    }
-                },
                 "builtRenderParse": {
                     "from": {
-                        "pass": 2693,
-                        "astMatchPass": 2693,
-                        "total": 2693
-                    },
-                    "to": {
                         "pass": 2697,
                         "astMatchPass": 2697,
                         "total": 2697
                     },
+                    "to": {
+                        "pass": 2696,
+                        "astMatchPass": 2696,
+                        "total": 2696
+                    },
                     "cases": {
-                        "bare_tuple_pattern": {
-                            "from": 26,
-                            "to": 24
-                        },
-                        "parenthesized_expression": {
-                            "from": 8,
-                            "to": 4
-                        },
-                        "print_arguments": {
-                            "from": 16,
-                            "to": 12
-                        },
-                        "print_statement": {
-                            "from": 18,
-                            "to": 14
-                        },
-                        "print_statement_plain": {
-                            "from": 16,
-                            "to": 12
+                        "except_clause_exception_as": {
+                            "from": 2,
+                            "to": 1
                         }
                     }
-                },
-                "parityFixtures": {
+                }
+            },
+            "typescript": {
+                "builtRenderParse": {
                     "from": {
-                        "pass": 3750,
-                        "total": 3750
+                        "pass": 2430,
+                        "astMatchPass": 2430,
+                        "total": 2430
                     },
                     "to": {
-                        "pass": 3796,
-                        "total": 3796
+                        "pass": 2428,
+                        "astMatchPass": 2428,
+                        "total": 2428
                     },
                     "cases": {
-                        "bare_tuple_pattern": {
-                            "from": 23,
-                            "to": 22
+                        "ambient_declaration_global": {
+                            "from": 2,
+                            "to": 1
                         },
-                        "parenthesized_expression": {
-                            "from": 11,
-                            "to": 9
-                        },
-                        "print_arguments": {
-                            "from": 16,
-                            "to": 14
-                        },
-                        "print_statement": {
-                            "from": 18,
-                            "to": 16
-                        },
-                        "print_statement_plain": {
-                            "from": 16,
-                            "to": 14
+                        "ambient_declaration_module": {
+                            "from": 2,
+                            "to": 1
                         }
                     }
                 }
             }
         },
-        "reason": "Python's print and starred-value fixes move cases to the kinds upstream reads. A print line that read as a print statement (print_statement, print_statement_plain, print_arguments, with a parenthesized_expression argument) now reads as a call, as upstream's parser reads it, and the starred f-string `f\"{*a,}\"` reads as an expression_list where it read as a bare_tuple_pattern; the cases land on call, argument_list, keyword_argument, list_splat, dictionary_splat and expression_list. The \"Print used as an identifier\" corpus entry now parses, so its texts join the round-trip and parity fixtures (roundtrip 116 -> 117, totals fail 4 -> 3). Each moved text carries every named span upstream's parser produces, with upstream's error status."
+        "reason": "Three builders lose a second, top-level name for a form their group already offers: `ir.exceptClauseExceptionAs` is `ir.exceptClauseException.as`, and `ir.ambientDeclarationGlobal` and `ir.ambientDeclarationModule` are `ir.ambientDeclaration.global` and `.module`. builtRenderParse adds two runs, one through each kind's raw builder and one through the builders `ir` names at its top level. The raw run still builds, renders and reparses each kind from the same corpus entry; the `ir` run no longer finds these three, as with the other forms reached only through their group."
     },
-    "commit": "84c9383",
+    "backend": "native",
+    "commit": "b112431",
     "grammars": {
         "python": {
             "kinds": [
@@ -455,7 +397,7 @@
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 2697,
+                    "astMatchPass": 2696,
                     "casesByKind": {
                         "_simple_pattern": 38,
                         "_simple_statements": 234,
@@ -508,7 +450,7 @@
                         "else_clause": 10,
                         "except_clause": 2,
                         "except_clause_exception": 1,
-                        "except_clause_exception_as": 2,
+                        "except_clause_exception_as": 1,
                         "except_clause_exception_list": 1,
                         "exec_statement": 2,
                         "expression_list": 18,
@@ -615,8 +557,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 2697,
-                    "total": 2697
+                    "pass": 2696,
+                    "total": 2696
                 },
                 "coverage": {
                     "casesByKind": {
@@ -3422,15 +3364,15 @@
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 2430,
+                    "astMatchPass": 2428,
                     "casesByKind": {
                         "_lhs_expression": 56,
                         "abstract_class_declaration": 6,
                         "abstract_method_signature_getter": 2,
                         "abstract_method_signature_plain": 4,
                         "ambient_declaration": 22,
-                        "ambient_declaration_global": 2,
-                        "ambient_declaration_module": 2,
+                        "ambient_declaration_global": 1,
+                        "ambient_declaration_module": 1,
                         "arguments": 36,
                         "array": 4,
                         "array_type": 18,
@@ -3606,8 +3548,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 2430,
-                    "total": 2430
+                    "pass": 2428,
+                    "total": 2428
                 },
                 "coverage": {
                     "casesByKind": {
@@ -4238,7 +4180,7 @@
     },
     "totals": {
         "fail": 3,
-        "pass": 25457,
-        "total": 25460
+        "pass": 25454,
+        "total": 25457
     }
 }
