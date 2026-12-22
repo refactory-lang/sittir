@@ -31,10 +31,17 @@ const reasonsAt = (slots: ExactSlots, path: string, slot: string, kind: string):
 	return arm.reasons;
 };
 
-const exactOf = async (grammar: string): Promise<ExactSlots> => {
-	const generated = await generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` });
-	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-	return generated.portableTyped.exact;
+const exacts = new Map<string, Promise<ExactSlots>>();
+
+const exactOf = (grammar: string): Promise<ExactSlots> => {
+	const held = exacts.get(grammar);
+	if (held !== undefined) return held;
+	const made = generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` }).then((generated) => {
+		if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
+		return generated.portableTyped.exact;
+	});
+	exacts.set(grammar, made);
+	return made;
 };
 
 describe('exactSlotsOf', () => {

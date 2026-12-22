@@ -1,14 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { generate } from '../../../../generate.ts';
-import type { PortableTypedOutput } from '../typed.ts';
-import { tmpdir } from 'node:os';
+import { portableTypedOf, type SharedTyped } from './shared-typed.ts';
 
-let typed: PortableTypedOutput;
+let typed: SharedTyped;
 
 beforeAll(async () => {
-	const generated = await generate({ grammar: 'rust', outputDir: `${tmpdir()}/sittir-portable-typed-rust/src` });
-	if (generated.portableTyped === undefined) throw new Error('rust emitted no typed module');
-	typed = generated.portableTyped;
+	typed = await portableTypedOf('rust');
 }, 120_000);
 
 const factoryOf = (source: string, name: string): readonly string[] => {
@@ -116,12 +112,10 @@ describe('emitPortableTyped', () => {
 });
 
 describe('emitPortableTyped, python', () => {
-	let python: PortableTypedOutput;
+	let python: SharedTyped;
 
 	beforeAll(async () => {
-		const generated = await generate({ grammar: 'python', outputDir: `${tmpdir()}/sittir-portable-typed-python/src` });
-		if (generated.portableTyped === undefined) throw new Error('python emitted no typed module');
-		python = generated.portableTyped;
+		python = await portableTypedOf('python');
 	}, 120_000);
 
 	it.each(['VK_Subscripts', 'VK_Subjects'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
@@ -137,12 +131,10 @@ describe('emitPortableTyped, python', () => {
 });
 
 describe('emitPortableTyped, typescript', () => {
-	let typescript: PortableTypedOutput;
+	let typescript: SharedTyped;
 
 	beforeAll(async () => {
-		const generated = await generate({ grammar: 'typescript', outputDir: `${tmpdir()}/sittir-portable-typed-typescript/src` });
-		if (generated.portableTyped === undefined) throw new Error('typescript emitted no typed module');
-		typescript = generated.portableTyped;
+		typescript = await portableTypedOf('typescript');
 	}, 120_000);
 
 	it("reads a nested capture that names one kind in a list slot as a list of that kind: an else-if is the if's alternative of one if", () => {

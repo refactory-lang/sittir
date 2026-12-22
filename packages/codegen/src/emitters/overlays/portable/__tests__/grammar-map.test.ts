@@ -1,13 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { generate } from '../../../../generate.ts';
-import { tmpdir } from 'node:os';
-import type { PortableTypedOutput } from '../typed.ts';
-
-const typedOf = async (grammar: string): Promise<PortableTypedOutput> => {
-	const generated = await generate({ grammar, outputDir: `${tmpdir()}/sittir-grammar-map-${grammar}/src` });
-	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-	return generated.portableTyped;
-};
+import { portableTypedOf as typedOf } from './shared-typed.ts';
 
 const mapOf = async (grammar: string): Promise<string> => (await typedOf(grammar)).map;
 

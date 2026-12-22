@@ -2852,6 +2852,7 @@ export interface UnqualifiedObjectCreationExpression {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 		readonly type: _W1;
 	};
 	readonly __slotHints__?: {
@@ -3072,6 +3073,7 @@ export interface MethodReference {
 	};
 	readonly __shadowedTexts__?: {
 		readonly content: _W1;
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.MethodReference.Config>['content']>;
@@ -6971,6 +6973,9 @@ export interface ExplicitConstructorInvocationArm1 {
 	readonly __looseHints__?: {
 		readonly type_arguments?: readonly (Type | Wildcard)[];
 	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
 		readonly constructor_: SlotHint<NonNullable<T.ExplicitConstructorInvocationArm1.Config>['constructor_']>;
@@ -7003,6 +7008,9 @@ export interface ExplicitConstructorInvocationArm2 {
 	};
 	readonly __refusedWords__?: {
 		readonly object: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.ExplicitConstructorInvocationArm2.Config>['object']>;
@@ -7146,6 +7154,7 @@ export interface ObjectCreationExpressionArm {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 		readonly type: _W1;
 	};
 	readonly __slotHints__?: {
@@ -7194,6 +7203,9 @@ export interface MethodInvocationArm {
 	readonly __refusedWords__?: {
 		readonly object: _W0;
 		readonly property: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly typeArguments: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.MethodInvocationArm.Config>['object']>;
