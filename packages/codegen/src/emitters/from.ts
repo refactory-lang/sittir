@@ -29,7 +29,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsText, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -555,7 +555,7 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const row = refusingParam('input', heldArgumentsText(nodeStorage.soleSlot!, spreadNode, 'LooseArgs', nodeMap, kindEntries), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
 			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`

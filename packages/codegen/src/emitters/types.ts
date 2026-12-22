@@ -56,12 +56,12 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { DELIMITER_IMPORT, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
+import { DELIMITER_IMPORT, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, pruneUnusedImports, importLocalName, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
 import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -1044,7 +1044,7 @@ function readType(
 	const chain = found === undefined ? undefined : chainHeldBy(nodeMap, found, f);
 	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementType, false);
 	if (isListStorage(f, nodeMap)) return slotListType(f, storageElementType, 'readonly');
-	if (hasBlankArm(f)) return unionType([verbatimType(slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input), predefinedType('undefined')]);
+	if (hasBlankArm(f)) return unionType([verbatimType(slotSetter(f, optionsTypeOf(node), nodeMap, kindEntries, undefined, narrowing).input), predefinedType('undefined')]);
 	const spelled = spelledReadTypeExpression(f);
 	const read = spelled ?? storageTypeOf(f);
 	return isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? read : unionType([read, predefinedType('undefined')]);
@@ -1188,7 +1188,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 		entries.push({ name: '$clears', readonly: true, type: objectType([...clears].map(([slot, cleared]) => ({ name: propertyName(slot), readonly: true, type: stringUnionType(cleared) }))) });
 	}
 	if (listSlots.length > 0) {
-		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: genericType('ListSlotHint', unionType([qualifiedIdentifier(`T.${hint.kind.typeName}`, 'BuildArgs'), ...(hint.empty ? [tupleType([])] : [])])) }))) });
+		entries.push({ name: '$listSlots', readonly: true, type: objectType(listSlots.map((hint) => ({ name: propertyName(hint.slot), readonly: true, type: genericType('ListSlotHint', unionType([heldArgumentsType(hint.holder, hint.kind, 'BuildArgs', nodeMap, kindEntries), ...(hint.empty ? [tupleType([])] : [])])) }))) });
 	}
 	return [{ name: '__slotHints__', readonly: true, optional: true, type: objectType(entries) }];
 }

@@ -125,9 +125,12 @@ export function listSpreadTarget(
 	return registeredSlots(storageNodeOf(node)).length > 0 ? null : restForwardTarget(node, nodeMap, kindEntries);
 }
 
+export function forwardedDirectKind(node: AssembledNode, nodeMap: NodeMap): string | null {
+	return isAuthoredCompound(node) && takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
+}
+
 export function constructorTargetKind(kind: string, nodeMap: NodeMap): string {
 	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || !isAuthoredCompound(node)) return kind;
-	const target = takesDirectParam(node, nodeMap) ? forwardedTargetKind(node, nodeMap) : null;
+	const target = node === undefined ? null : forwardedDirectKind(node, nodeMap);
 	return target === null ? kind : constructorTargetKind(target, nodeMap);
 }

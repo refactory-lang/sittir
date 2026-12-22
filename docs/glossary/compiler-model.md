@@ -8176,6 +8176,10 @@ Which slot a field-carrying factory's arguments come from, read from the model a
 
 Whether the factory takes one value of its own: one spread child that is not a list, or a direct slot. It is the question `constructorTargetKind` asks before following a forward, and answers it without printing a type.
 
+### `packages/codegen/src/compiler/model/factories.ts::forwardedDirectKind`
+
+The kind a builder that takes one value of its own hands its arguments to (`forwardedTargetKind`), or `null` where it takes a config or items, or forwards nothing. `constructorTargetKind` follows it from kind to kind, and the emitter's `constructorKindsOf` follows it through the copies each slot holds.
+
 ### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWires::bundledKinds`
 
 ```text
@@ -8397,7 +8401,7 @@ The slot a bare value fills in a kind: the slot its bare input names, else the c
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
-Stamps every slot's bare routes once, at the end of the surface pass; each slot derives them on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 

@@ -8,6 +8,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
+	surfaceNodeOf,
 	foldedKindOf,
 	isFoldedCopy,
 	concreteKindsOf,
@@ -663,13 +664,15 @@ export interface LeadingOptions {
 	readonly keys: readonly string[];
 }
 
+export const optionsTypeOf = (node: AssembledNode): string => `T.${surfaceNodeOf(node).typeName}.Options`;
+
 export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): LeadingOptions | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound) || classifyFactoryShape(node, nodeMap) !== 'spread') return undefined;
 	const registered = registeredSlots(nodeStorage);
 	return registered.length === 0
 		? undefined
-		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
+		: { type: optionsTypeOf(node), keys: registered.map((slot) => slot.propertyName) };
 }
 
 export function reportSkippedParserSymbol(

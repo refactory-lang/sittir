@@ -540,16 +540,26 @@ describe('a copy shown as its source', () => {
 			expect(memberOf('readonly type: ')).toBe(`readonly type: ${type.replaceAll('T.', '')};`);
 		});
 
-		it.each([
-			['holds one item', "edit(copy('items'), { 1: blank() })", 'readonly [Word | Num]'],
-			['holds fewer kinds', "edit(copy('items'), { 'item:': $.word })", 'NonEmptyArray<Word>']
-		])('takes loosely what the copy holds where it %s', async (_label, copy, type) => {
+		const refTypes = async (list: string): Promise<string> => {
 			const upstream = { extras: '/\\s/', rules: `source: ($) => repeat(choice($.dyn, $.ref)), dyn: ($) => seq('dyn', field('items', $.items)), ref: ($) => seq('&', field('list', $.items)), items: ($) => ${LIST}, num: () => /[0-9]+/` };
-			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { ref: ($) => seq('&', field('list', alias(${copy}, $.items))) }`));
+			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { ref: ($) => seq('&', field('list', ${list})) }`));
 			hydrateSlotRefs(nodeMap);
 			const types = printTypesInput(emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never).types);
 			const ref = types.slice(types.indexOf('export interface Ref {'));
+			return ref.slice(0, ref.indexOf('\n}'));
+		};
+
+		it.each([
+			['holds one item', "alias(edit(copy('items'), { 1: blank() }), $.items)", 'readonly [Word | Num]'],
+			['holds fewer kinds', "alias(edit(copy('items'), { 'item:': $.word }), $.items)", 'NonEmptyArray<Word>']
+		])('takes loosely what the copy holds where it %s', async (_label, list, type) => {
+			const ref = await refTypes(list);
 			expect(ref.slice(ref.indexOf('__looseHints__'), ref.indexOf('__slotHints__'))).toContain(`readonly list: ${type};`);
+		});
+
+		it('reads what either copy holds where one slot holds two', async () => {
+			const fewer = (name: string, item: string) => `alias(edit(copy('items', { name: '${name}' }), { 'item:': ${item} }), $.items)`;
+			expect(await refTypes(`choice(${fewer('_items_word', '$.word')}, seq('!', ${fewer('_items_num', '$.num')}))`)).toContain('readonly list: () => NonEmptyArray<Word | Num>;');
 		});
 
 		it('narrows a read beside another slot, and leaves that one alone', async () => {
