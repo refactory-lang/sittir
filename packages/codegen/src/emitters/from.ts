@@ -3,7 +3,7 @@ import type { ConstantItem, TypesEmitInput, TypesItem } from './inputs/types.ts'
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, parenthesizedType, predefinedType, indexedObjectType, propertyName, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, functionType, genericType, parenthesizedType, predefinedType, indexedObjectType, propertyName, readonlyType, typeIdentifier, typeofType, unionType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -239,7 +239,7 @@ function emitFromMapDeclaration(
 		const keys = [...new Set([...configKeysOf(node), ...spellingKeysOf(storageNodeOf(node) as never)])];
 		return keys.length === 0 ? [] : [{ key: JSON.parse(key) as string, value: stringList(keys) }];
 	});
-	const restFunction = verbatimType('(rest: unknown, options: object) => unknown');
+	const restFunction = functionType(predefinedType('unknown'), [{ name: 'rest', type: predefinedType('unknown') }, { name: 'options', type: predefinedType('object') }]);
 	const optionedType = indexedObjectType({ name: 'kind', indexType: predefinedType('string'), type: restFunction, readonly: true });
 	lines.push(
 		marks.mark([

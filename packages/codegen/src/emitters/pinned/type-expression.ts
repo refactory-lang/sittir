@@ -71,8 +71,11 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.lookupType({ type: operandOf(t, type.type, 'element', verbatim), indexType: typeNodeOf(t, type.indexType, verbatim) });
 		case 'parenthesizedType':
 			return t.parenthesizedType(typeNodeOf(t, type.type, verbatim));
-		case 'functionType':
-			return t.functionType({ parameters: t.formalParameters(), returnType: typeNodeOf(t, type.returnType, verbatim) });
+		case 'functionType': {
+			const [first, ...rest] = (type.parameters ?? []).map((parameter) => t.requiredParameter({ name: parameter.name, type: t.typeAnnotation(typeNodeOf(t, parameter.type, verbatim)) }));
+			const parameters = first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest));
+			return t.functionType({ parameters, returnType: typeNodeOf(t, type.returnType, verbatim) });
+		}
 		case 'arrayType': {
 			return t.arrayType(operandOf(t, type.element, 'element', verbatim));
 		}

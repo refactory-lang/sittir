@@ -1,8 +1,8 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { isIdentifierKey, parenthesizeUnion } from './shared.ts';
-import type { IndexSignature, PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
+import type { FunctionParameter, IndexSignature, PredefinedTypeName, PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 
-const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown']);
+const PREDEFINED: ReadonlySet<string> = new Set<PredefinedTypeName>(['string', 'number', 'bigint', 'boolean', 'never', 'undefined', 'unknown', 'object']);
 
 export const predefinedType = (name: PredefinedTypeName): TypeExpression => ({ kind: 'predefinedType', name });
 
@@ -41,7 +41,7 @@ export function uniqueTypes(types: readonly TypeExpression[]): TypeExpression[] 
 
 export const lookupType = (type: TypeExpression, indexType: TypeExpression): TypeExpression => ({ kind: 'lookupType', type, indexType });
 
-export const functionType = (returnType: TypeExpression): TypeExpression => ({ kind: 'functionType', returnType });
+export const functionType = (returnType: TypeExpression, parameters: readonly FunctionParameter[] = []): TypeExpression => ({ kind: 'functionType', returnType, ...(parameters.length === 0 ? {} : { parameters }) });
 
 export const arrayType = (element: TypeExpression): TypeExpression => ({ kind: 'arrayType', element });
 
@@ -99,7 +99,7 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'keyofType':
 			return [type.type];
 		case 'functionType':
-			return [type.returnType];
+			return [...(type.parameters ?? []).map((parameter) => parameter.type), type.returnType];
 		case 'lookupType':
 			return [type.type, type.indexType];
 		case 'unionType':
@@ -143,7 +143,7 @@ export function replaceTypeIdentifiers(type: TypeExpression, replace: (name: str
 		case 'keyofType':
 			return { ...type, type: again(type.type) };
 		case 'functionType':
-			return { ...type, returnType: again(type.returnType) };
+			return { ...type, ...(type.parameters === undefined ? {} : { parameters: type.parameters.map((parameter) => ({ ...parameter, type: again(parameter.type) })) }), returnType: again(type.returnType) };
 		case 'lookupType':
 			return { ...type, type: again(type.type), indexType: again(type.indexType) };
 		case 'predefinedType':
@@ -205,7 +205,7 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'parenthesizedType':
 			return `(${printTypeExpression(type.type)})`;
 		case 'functionType':
-			return `() => ${printTypeExpression(type.returnType)}`;
+			return `(${(type.parameters ?? []).map((parameter) => `${parameter.name}: ${printTypeExpression(parameter.type)}`).join(', ')}) => ${printTypeExpression(type.returnType)}`;
 		case 'arrayType':
 			return `${grouped(type.element)}[]`;
 		case 'tupleType':

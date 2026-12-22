@@ -1,3 +1,4 @@
+import { FromEmitter } from '../from.ts';
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
@@ -204,5 +205,37 @@ describe('the overlay module inputs', async () => {
 				expect(input.items[0]!.kind).toMatch(/import|namespaceImport/);
 			}
 		}
+	});
+}, FULL_PIPELINE_TIMEOUT);
+
+const COERCE_TEXT_SITES = ['_fromOptionedRows value', '_leafRegistry value', 'text coercer text'];
+
+function coerceTextSites(input: TypesEmitInput): string[] {
+	return input.items.flatMap((item) => {
+		if (item.kind === 'text') return [`text ${item.site}`];
+		if (item.kind === 'constant') return [...(verbatimTypeTexts(item.type).length > 0 ? [`${item.name} type`] : []), ...(verbatimValueTexts(item.value).length > 0 ? [`${item.name} value`] : [])];
+		if (item.kind === 'interface') return item.members.some((member) => verbatimTypeTexts(member.type).length > 0) ? [`${item.name} member`] : [];
+		return [];
+	});
+}
+
+describe('the coercer module input', async () => {
+	const inputs = await Promise.all(
+		['rust', 'typescript'].map(async (grammar) => {
+			const { nodeMap, generatedIdTables } = await emitReadyModel(grammar);
+			const emitter = new FromEmitter({ grammar, nodeMap, generatedIdTables });
+			for (const [kind, node] of nodeMap.nodes) emitter.dispatchNode(kind, node);
+			return emitter.finalize();
+		})
+	);
+
+	it('carries text only at the sites that still write it', () => {
+		const all = new Set<string>();
+		for (const input of inputs) {
+			const found = coerceTextSites(input);
+			expect(found.filter((site) => !COERCE_TEXT_SITES.includes(site))).toEqual([]);
+			found.forEach((site) => all.add(site));
+		}
+		expect([...all].sort()).toEqual([...COERCE_TEXT_SITES].sort());
 	});
 }, FULL_PIPELINE_TIMEOUT);

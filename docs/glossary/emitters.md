@@ -295,6 +295,10 @@ A construction of a value on argument values: `new Map(entries)`.
 
 One parameter of an arrow function value: its name and its predefined type.
 
+### `packages/codegen/src/emitters/inputs/type-expression.ts::FunctionParameter`
+
+One parameter of a function type: its name and its type.
+
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::IndexSignature`
 
 The index signature of an object type, its first member: the key's name and type, the value's type, and whether it is readonly: `readonly [kind: string]: number`.

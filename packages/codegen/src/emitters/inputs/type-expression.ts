@@ -1,4 +1,4 @@
-export type PredefinedTypeName = 'string' | 'number' | 'bigint' | 'boolean' | 'never' | 'undefined' | 'unknown';
+export type PredefinedTypeName = 'string' | 'number' | 'bigint' | 'boolean' | 'never' | 'undefined' | 'unknown' | 'object';
 
 export type TypeExpression =
 	| { readonly kind: 'predefinedType'; readonly name: PredefinedTypeName }
@@ -11,7 +11,7 @@ export type TypeExpression =
 	| { readonly kind: 'objectType'; readonly members: readonly PropertySignature[]; readonly index?: IndexSignature }
 	| { readonly kind: 'parenthesizedType'; readonly type: TypeExpression }
 	| { readonly kind: 'lookupType'; readonly type: TypeExpression; readonly indexType: TypeExpression }
-	| { readonly kind: 'functionType'; readonly returnType: TypeExpression }
+	| { readonly kind: 'functionType'; readonly parameters?: readonly FunctionParameter[]; readonly returnType: TypeExpression }
 	| { readonly kind: 'arrayType'; readonly element: TypeExpression }
 	| { readonly kind: 'tupleType'; readonly elements: readonly TypeExpression[] }
 	| { readonly kind: 'restType'; readonly type: TypeExpression }
@@ -23,6 +23,11 @@ export type TypeExpression =
 export type ComputedKey = Extract<TypeExpression, { readonly kind: 'qualifiedIdentifier' | 'literalType' }>;
 
 export type PropertyName = string | { readonly kind: 'stringPropertyName'; readonly value: string } | { readonly kind: 'computedPropertyName'; readonly key: ComputedKey };
+
+export interface FunctionParameter {
+	readonly name: string;
+	readonly type: TypeExpression;
+}
 
 export interface IndexSignature {
 	readonly name: string;
