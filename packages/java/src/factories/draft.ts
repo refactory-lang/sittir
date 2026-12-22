@@ -1937,7 +1937,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.Program]: {
 		build: (slots) =>
 			R.buildProgram(...((slots._toplevel_statements ?? []) as unknown as Parameters<typeof R.buildProgram>)),
-		many: ['toplevelStatements']
+		many: ['toplevelStatements'],
+		units: ['toplevelStatements']
 	},
 	[TSKindId.OctalIntegerLiteral]: {
 		build: (slots) =>
@@ -1953,7 +1954,10 @@ export const draftKinds: DraftKinds = {
 		build: (slots) => R.buildCharacterLiteral(slots._content as never),
 		texts: ['content']
 	},
-	[TSKindId.StringInterpolation]: { build: (slots) => R.buildStringInterpolation(slots._expression as never) },
+	[TSKindId.StringInterpolation]: {
+		build: (slots) => R.buildStringInterpolation(slots._expression as never),
+		units: ['expression']
+	},
 	[TSKindId.MultilineStringLiteralArm1]: {
 		build: (slots) => R.buildMultilineStringLiteralArm1(slots._content as never)
 	},
@@ -1969,21 +1973,26 @@ export const draftKinds: DraftKinds = {
 				castExpressionArm: slots._cast_expression_arm
 			} as never),
 		many: ['types'],
+		units: ['types', 'value'],
 		crosses: { types: ['castExpressionArm'], value: ['castExpressionArm'], castExpressionArm: ['types', 'value'] }
 	},
 	[TSKindId.AssignmentExpression]: {
 		build: (slots) =>
-			R.buildAssignmentExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never)
+			R.buildAssignmentExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never),
+		units: ['right']
 	},
 	[TSKindId.BinaryExpression]: {
 		build: (slots) =>
-			R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never)
+			R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never),
+		units: ['left', 'right']
 	},
 	[TSKindId.InstanceofExpression]: {
-		build: (slots) => R.buildInstanceofExpression({ left: slots._left, right: slots._right } as never)
+		build: (slots) => R.buildInstanceofExpression({ left: slots._left, right: slots._right } as never),
+		units: ['left', 'right']
 	},
 	[TSKindId.LambdaExpression]: {
 		build: (slots) => R.buildLambdaExpression({ parameters: slots._parameters, body: slots._body } as never),
+		units: ['body'],
 		properties: { parameters: { list: TSKindId.InferredParameters }, body: { list: TSKindId.Block } }
 	},
 	[TSKindId.InferredParameters]: {
@@ -1997,10 +2006,12 @@ export const draftKinds: DraftKinds = {
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
-			} as never)
+			} as never),
+		units: ['condition', 'consequence', 'alternative']
 	},
 	[TSKindId.UnaryExpression]: {
-		build: (slots) => R.buildUnaryExpression({ operator: slots._operator, operand: slots._operand } as never)
+		build: (slots) => R.buildUnaryExpression({ operator: slots._operator, operand: slots._operand } as never),
+		units: ['operand']
 	},
 	[TSKindId.ArrayCreationExpression]: {
 		build: (slots) =>
@@ -2010,15 +2021,20 @@ export const draftKinds: DraftKinds = {
 				content: slots._content
 			} as never),
 		many: ['annotations'],
+		units: ['type'],
 		properties: { content: { list: TSKindId.ArrayCreationExpressionArm1 } }
 	},
 	[TSKindId.DimensionsExpr]: {
 		build: (slots) =>
 			R.buildDimensionsExpr({ annotations: slots._annotations, expression: slots._expression } as never),
-		many: ['annotations']
+		many: ['annotations'],
+		units: ['expression']
 	},
-	[TSKindId.ParenthesizedExpression]: { build: (slots) => R.buildParenthesizedExpression(slots._expression as never) },
-	[TSKindId.ClassLiteral]: { build: (slots) => R.buildClassLiteral(slots._content as never) },
+	[TSKindId.ParenthesizedExpression]: {
+		build: (slots) => R.buildParenthesizedExpression(slots._expression as never),
+		units: ['expression']
+	},
+	[TSKindId.ClassLiteral]: { build: (slots) => R.buildClassLiteral(slots._content as never), units: ['content'] },
 	[TSKindId.ObjectCreationExpression]: { build: (slots) => R.buildObjectCreationExpression(slots._content as never) },
 	[TSKindId.UnqualifiedObjectCreationExpression]: {
 		build: (slots) =>
@@ -2030,6 +2046,7 @@ export const draftKinds: DraftKinds = {
 				classBody: slots._class_body
 			} as never),
 		many: ['annotations'],
+		units: ['type'],
 		properties: {
 			typeArguments: { list: TSKindId.TypeArguments },
 			arguments: { list: TSKindId.ArgumentList },
@@ -2037,17 +2054,20 @@ export const draftKinds: DraftKinds = {
 		}
 	},
 	[TSKindId.FieldAccess]: {
-		build: (slots) => R.buildFieldAccess({ object: slots._object, property: slots._property } as never)
+		build: (slots) => R.buildFieldAccess({ object: slots._object, property: slots._property } as never),
+		units: ['object']
 	},
 	[TSKindId.TemplateExpression]: {
 		build: (slots) =>
 			R.buildTemplateExpression({
 				templateProcessor: slots._template_processor,
 				templateArgument: slots._template_argument
-			} as never)
+			} as never),
+		units: ['templateProcessor']
 	},
 	[TSKindId.ArrayAccess]: {
-		build: (slots) => R.buildArrayAccess({ array: slots._array, index: slots._index } as never)
+		build: (slots) => R.buildArrayAccess({ array: slots._array, index: slots._index } as never),
+		units: ['array', 'index']
 	},
 	[TSKindId.MethodInvocation]: {
 		build: (slots) => R.buildMethodInvocation({ content: slots._content, arguments: slots._arguments } as never),
@@ -2056,7 +2076,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ArgumentList]: {
 		build: (slots) =>
 			R.buildArgumentList(...((slots._expression ?? []) as unknown as Parameters<typeof R.buildArgumentList>)),
-		many: ['expressions']
+		many: ['expressions'],
+		units: ['expressions']
 	},
 	[TSKindId.MethodReference]: {
 		build: (slots) =>
@@ -2065,6 +2086,7 @@ export const draftKinds: DraftKinds = {
 				typeArguments: slots._type_arguments,
 				name: slots._name
 			} as never),
+		units: ['content', 'name'],
 		properties: { typeArguments: { list: TSKindId.TypeArguments } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords0, 'MethodReference.name')
@@ -2072,7 +2094,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.TypeArguments]: {
 		build: (slots) =>
 			R.buildTypeArguments(...((slots._element ?? []) as unknown as Parameters<typeof R.buildTypeArguments>)),
-		many: ['elements']
+		many: ['elements'],
+		units: ['elements']
 	},
 	[TSKindId.Wildcard]: {
 		build: (slots) =>
@@ -2080,7 +2103,7 @@ export const draftKinds: DraftKinds = {
 		many: ['annotations'],
 		properties: { wildcardBounds: { via: [[TSKindId.WildcardBounds, 'content']] } }
 	},
-	[TSKindId.WildcardBounds]: { build: (slots) => R.buildWildcardBounds(slots._content as never) },
+	[TSKindId.WildcardBounds]: { build: (slots) => R.buildWildcardBounds(slots._content as never), units: ['content'] },
 	[TSKindId.Dimensions]: {
 		build: (slots) =>
 			R.buildDimensions(...((slots._annotations ?? []) as unknown as Parameters<typeof R.buildDimensions>)),
@@ -2101,16 +2124,21 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.SwitchBlockStatementGroup]: {
 		build: (slots) =>
 			R.buildSwitchBlockStatementGroup({ switchLabels: slots._switch_label, statements: slots._statements } as never),
-		many: ['switchLabels', 'statements']
+		many: ['switchLabels', 'statements'],
+		units: ['statements']
 	},
 	[TSKindId.SwitchRule]: {
 		build: (slots) => R.buildSwitchRule({ switchLabel: slots._switch_label, content: slots._content } as never),
 		properties: { content: { list: TSKindId.Block } }
 	},
-	[TSKindId.SwitchLabel]: { build: (slots) => R.buildSwitchLabel(slots._switch_label_arm as never) },
+	[TSKindId.SwitchLabel]: {
+		build: (slots) => R.buildSwitchLabel(slots._switch_label_arm as never),
+		units: ['switchLabelArm']
+	},
 	[TSKindId.Pattern]: { build: (slots) => R.buildPattern(slots._content as never) },
 	[TSKindId.TypePattern]: {
 		build: (slots) => R.buildTypePattern({ final: slots._final, type: slots._type, name: slots._name } as never),
+		units: ['type'],
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords1, 'TypePattern.name')
 	},
@@ -2124,25 +2152,40 @@ export const draftKinds: DraftKinds = {
 			R.buildRecordPatternBody(...((slots._element ?? []) as unknown as Parameters<typeof R.buildRecordPatternBody>)),
 		many: ['elements']
 	},
-	[TSKindId.RecordPatternComponent]: { build: (slots) => R.buildRecordPatternComponent(slots._content as never) },
-	[TSKindId.Guard]: { build: (slots) => R.buildGuard(slots._expression as never) },
+	[TSKindId.RecordPatternComponent]: {
+		build: (slots) => R.buildRecordPatternComponent(slots._content as never),
+		units: ['content']
+	},
+	[TSKindId.Guard]: { build: (slots) => R.buildGuard(slots._expression as never), units: ['expression'] },
 	[TSKindId.Block]: {
 		build: (slots) => R.buildBlock(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildBlock>)),
-		many: ['statements']
+		many: ['statements'],
+		units: ['statements']
 	},
-	[TSKindId.ExpressionStatement]: { build: (slots) => R.buildExpressionStatement(slots._expression as never) },
+	[TSKindId.ExpressionStatement]: {
+		build: (slots) => R.buildExpressionStatement(slots._expression as never),
+		units: ['expression']
+	},
 	[TSKindId.LabeledStatement]: {
-		build: (slots) => R.buildLabeledStatement({ identifier: slots._identifier, statement: slots._statement } as never)
+		build: (slots) => R.buildLabeledStatement({ identifier: slots._identifier, statement: slots._statement } as never),
+		units: ['statement']
 	},
-	[TSKindId.AssertStatement]: { build: (slots) => R.buildAssertStatement(slots._content as never) },
+	[TSKindId.AssertStatement]: { build: (slots) => R.buildAssertStatement(slots._content as never), units: ['content'] },
 	[TSKindId.DoStatement]: {
 		build: (slots) => R.buildDoStatement({ body: slots._body, condition: slots._condition } as never),
+		units: ['body'],
 		properties: { condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.BreakStatement]: { build: (slots) => R.buildBreakStatement(slots._label as never) },
 	[TSKindId.ContinueStatement]: { build: (slots) => R.buildContinueStatement(slots._label as never) },
-	[TSKindId.ReturnStatement]: { build: (slots) => R.buildReturnStatement(slots._expression as never) },
-	[TSKindId.YieldStatement]: { build: (slots) => R.buildYieldStatement(slots._expression as never) },
+	[TSKindId.ReturnStatement]: {
+		build: (slots) => R.buildReturnStatement(slots._expression as never),
+		units: ['expression']
+	},
+	[TSKindId.YieldStatement]: {
+		build: (slots) => R.buildYieldStatement(slots._expression as never),
+		units: ['expression']
+	},
 	[TSKindId.SynchronizedStatement]: {
 		build: (slots) =>
 			R.buildSynchronizedStatement({
@@ -2154,7 +2197,10 @@ export const draftKinds: DraftKinds = {
 			body: { via: [[TSKindId.Block, 'statements']] }
 		}
 	},
-	[TSKindId.ThrowStatement]: { build: (slots) => R.buildThrowStatement(slots._expression as never) },
+	[TSKindId.ThrowStatement]: {
+		build: (slots) => R.buildThrowStatement(slots._expression as never),
+		units: ['expression']
+	},
 	[TSKindId.CatchClause]: {
 		build: (slots) =>
 			R.buildCatchClause({ catchFormalParameter: slots._catch_formal_parameter, body: slots._body } as never),
@@ -2168,6 +2214,7 @@ export const draftKinds: DraftKinds = {
 				name: slots._name,
 				dimensions: slots._dimensions
 			} as never),
+		units: ['name'],
 		properties: {
 			modifiers: { list: TSKindId.Modifiers },
 			catchType: { via: [[TSKindId.CatchType, 'unannotatedTypes']] },
@@ -2179,7 +2226,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.CatchType]: {
 		build: (slots) =>
 			R.buildCatchType(...((slots._unannotated_type ?? []) as unknown as Parameters<typeof R.buildCatchType>)),
-		many: ['unannotatedTypes']
+		many: ['unannotatedTypes'],
+		units: ['unannotatedTypes']
 	},
 	[TSKindId.FinallyClause]: {
 		build: (slots) => R.buildFinallyClause(slots._block as never),
@@ -2217,10 +2265,12 @@ export const draftKinds: DraftKinds = {
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never),
+		units: ['consequence', 'alternative'],
 		properties: { condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.WhileStatement]: {
 		build: (slots) => R.buildWhileStatement({ condition: slots._condition, body: slots._body } as never),
+		units: ['body'],
 		properties: { condition: { via: [[TSKindId.ParenthesizedExpression, 'expression']] } }
 	},
 	[TSKindId.ForStatement]: {
@@ -2232,6 +2282,7 @@ export const draftKinds: DraftKinds = {
 				body: slots._body
 			} as never),
 		many: ['updates'],
+		units: ['condition', 'updates', 'body'],
 		properties: { content: { list: TSKindId.ForStatementArm } }
 	},
 	[TSKindId.EnhancedForStatement]: {
@@ -2244,6 +2295,7 @@ export const draftKinds: DraftKinds = {
 				value: slots._value,
 				body: slots._body
 			} as never),
+		units: ['type', 'name', 'value', 'body'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'EnhancedForStatement.name')
@@ -2264,10 +2316,12 @@ export const draftKinds: DraftKinds = {
 			R.buildAnnotationArgumentList(
 				...((slots._content ?? []) as unknown as Parameters<typeof R.buildAnnotationArgumentList>)
 			),
-		many: ['contents']
+		many: ['contents'],
+		units: ['contents']
 	},
 	[TSKindId.ElementValuePair]: {
 		build: (slots) => R.buildElementValuePair({ key: slots._key, value: slots._value } as never),
+		units: ['value'],
 		properties: { value: { list: TSKindId.ElementValueArrayInitializer } }
 	},
 	[TSKindId.ElementValueArrayInitializer]: {
@@ -2357,7 +2411,8 @@ export const draftKinds: DraftKinds = {
 			R.buildEnumBodyDeclarations(
 				...((slots._class_body_declarations ?? []) as unknown as Parameters<typeof R.buildEnumBodyDeclarations>)
 			),
-		many: ['classBodyDeclarations']
+		many: ['classBodyDeclarations'],
+		units: ['classBodyDeclarations']
 	},
 	[TSKindId.EnumConstant]: {
 		build: (slots) =>
@@ -2409,7 +2464,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.Modifiers]: {
 		build: (slots) => R.buildModifiers(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildModifiers>)),
-		many: ['elements']
+		many: ['elements'],
+		units: ['elements']
 	},
 	[TSKindId.TypeParameters]: {
 		build: (slots) =>
@@ -2428,16 +2484,18 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.TypeBound]: {
 		build: (slots) => R.buildTypeBound(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeBound>)),
-		many: ['types']
+		many: ['types'],
+		units: ['types']
 	},
-	[TSKindId.Superclass]: { build: (slots) => R.buildSuperclass(slots._type as never) },
+	[TSKindId.Superclass]: { build: (slots) => R.buildSuperclass(slots._type as never), units: ['type'] },
 	[TSKindId.SuperInterfaces]: {
 		build: (slots) => R.buildSuperInterfaces(slots._type_list as never),
 		properties: { typeList: { via: [[TSKindId.TypeList, 'types']] } }
 	},
 	[TSKindId.TypeList]: {
 		build: (slots) => R.buildTypeList(...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeList>)),
-		many: ['types']
+		many: ['types'],
+		units: ['types']
 	},
 	[TSKindId.Permits]: {
 		build: (slots) => R.buildPermits(slots._type_list as never),
@@ -2446,7 +2504,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ClassBody]: {
 		build: (slots) =>
 			R.buildClassBody(...((slots._class_body_declarations ?? []) as unknown as Parameters<typeof R.buildClassBody>)),
-		many: ['classBodyDeclarations']
+		many: ['classBodyDeclarations'],
+		units: ['classBodyDeclarations']
 	},
 	[TSKindId.StaticInitializer]: {
 		build: (slots) => R.buildStaticInitializer(slots._block as never),
@@ -2481,7 +2540,8 @@ export const draftKinds: DraftKinds = {
 				explicitConstructorInvocation: slots._explicit_constructor_invocation,
 				statements: slots._statements
 			} as never),
-		many: ['statements']
+		many: ['statements'],
+		units: ['statements']
 	},
 	[TSKindId.ExplicitConstructorInvocation]: {
 		build: (slots) =>
@@ -2501,6 +2561,7 @@ export const draftKinds: DraftKinds = {
 				declarators: slots._declarator
 			} as never),
 		many: ['declarators'],
+		units: ['type'],
 		properties: { modifiers: { list: TSKindId.Modifiers } }
 	},
 	[TSKindId.RecordDeclaration]: {
@@ -2544,7 +2605,8 @@ export const draftKinds: DraftKinds = {
 			R.buildAnnotationTypeBody(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildAnnotationTypeBody>)
 			),
-		many: ['elements']
+		many: ['elements'],
+		units: ['elements']
 	},
 	[TSKindId.AnnotationTypeElementDeclaration]: {
 		build: (slots) =>
@@ -2555,6 +2617,7 @@ export const draftKinds: DraftKinds = {
 				dimensions: slots._dimensions,
 				value: slots._value
 			} as never),
+		units: ['type', 'value'],
 		properties: {
 			modifiers: { list: TSKindId.Modifiers },
 			dimensions: { list: TSKindId.Dimensions },
@@ -2605,7 +2668,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.InterfaceBody]: {
 		build: (slots) =>
 			R.buildInterfaceBody(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildInterfaceBody>)),
-		many: ['elements']
+		many: ['elements'],
+		units: ['elements']
 	},
 	[TSKindId.ConstantDeclaration]: {
 		build: (slots) =>
@@ -2615,11 +2679,13 @@ export const draftKinds: DraftKinds = {
 				declarators: slots._declarator
 			} as never),
 		many: ['declarators'],
+		units: ['type'],
 		properties: { modifiers: { list: TSKindId.Modifiers } }
 	},
 	[TSKindId.VariableDeclarator]: {
 		build: (slots) =>
 			R.buildVariableDeclarator({ name: slots._name, dimensions: slots._dimensions, value: slots._value } as never),
+		units: ['name', 'value'],
 		properties: { dimensions: { list: TSKindId.Dimensions }, value: { list: TSKindId.ArrayInitializer } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'VariableDeclarator.name')
@@ -2632,7 +2698,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.AnnotatedType]: {
 		build: (slots) =>
 			R.buildAnnotatedType({ annotations: slots._annotations, unannotatedType: slots._unannotated_type } as never),
-		many: ['annotations']
+		many: ['annotations'],
+		units: ['unannotatedType']
 	},
 	[TSKindId.ScopedTypeIdentifier]: {
 		build: (slots) =>
@@ -2651,6 +2718,7 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.ArrayType]: {
 		build: (slots) => R.buildArrayType({ element: slots._element, dimensions: slots._dimensions } as never),
+		units: ['element'],
 		properties: { dimensions: { list: TSKindId.Dimensions } }
 	},
 	[TSKindId.FormalParameter]: {
@@ -2661,6 +2729,7 @@ export const draftKinds: DraftKinds = {
 				name: slots._name,
 				dimensions: slots._dimensions
 			} as never),
+		units: ['type', 'name'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'FormalParameter.name')
@@ -2672,7 +2741,8 @@ export const draftKinds: DraftKinds = {
 				unannotatedType: slots._unannotated_type,
 				identifiers: slots._identifier
 			} as never),
-		many: ['annotations', 'identifiers']
+		many: ['annotations', 'identifiers'],
+		units: ['unannotatedType']
 	},
 	[TSKindId.SpreadParameter]: {
 		build: (slots) =>
@@ -2683,11 +2753,13 @@ export const draftKinds: DraftKinds = {
 				variableDeclarator: slots._variable_declarator
 			} as never),
 		many: ['annotations'],
+		units: ['unannotatedType'],
 		properties: { modifiers: { list: TSKindId.Modifiers } }
 	},
 	[TSKindId.Throws]: {
 		build: (slots) => R.buildThrows(...((slots._type ?? []) as unknown as Parameters<typeof R.buildThrows>)),
-		many: ['types']
+		many: ['types'],
+		units: ['types']
 	},
 	[TSKindId.LocalVariableDeclaration]: {
 		build: (slots) =>
@@ -2697,6 +2769,7 @@ export const draftKinds: DraftKinds = {
 				declarators: slots._declarator
 			} as never),
 		many: ['declarators'],
+		units: ['type'],
 		properties: { modifiers: { list: TSKindId.Modifiers } }
 	},
 	[TSKindId.MethodDeclaration]: {
@@ -2713,6 +2786,7 @@ export const draftKinds: DraftKinds = {
 				body: slots._body
 			} as never),
 		many: ['annotations'],
+		units: ['returnType'],
 		properties: {
 			modifiers: { list: TSKindId.Modifiers },
 			typeParameters: { via: [[TSKindId.TypeParameters, 'typeParameters']] },
@@ -2833,6 +2907,7 @@ export const draftKinds: DraftKinds = {
 		build: (slots, options) =>
 			R.buildElementValues({ delimiter: slots._delimiter, ...options } as never, ...((slots._item ?? []) as never[])),
 		many: ['items'],
+		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
@@ -2868,6 +2943,7 @@ export const draftKinds: DraftKinds = {
 				object: slots._object,
 				typeArguments: slots._type_arguments
 			} as never),
+		units: ['object'],
 		properties: { typeArguments: { list: TSKindId.TypeArguments } }
 	},
 	[TSKindId.VariableInitializers]: {
@@ -2877,11 +2953,13 @@ export const draftKinds: DraftKinds = {
 				...((slots._item ?? []) as never[])
 			),
 		many: ['items'],
+		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
 	[TSKindId.CastExpressionArm]: {
-		build: (slots) => R.buildCastExpressionArm({ type: slots._type, value: slots._value } as never)
+		build: (slots) => R.buildCastExpressionArm({ type: slots._type, value: slots._value } as never),
+		units: ['type', 'value']
 	},
 	[TSKindId.ObjectCreationExpressionArm]: {
 		build: (slots) =>
@@ -2894,6 +2972,7 @@ export const draftKinds: DraftKinds = {
 				classBody: slots._class_body
 			} as never),
 		many: ['annotations'],
+		units: ['primaryExpression', 'type'],
 		properties: {
 			typeArguments: { list: TSKindId.TypeArguments },
 			arguments: { via: [[TSKindId.ArgumentList, 'expressions']] },
@@ -2907,12 +2986,14 @@ export const draftKinds: DraftKinds = {
 				typeArguments: slots._type_arguments,
 				property: slots._property
 			} as never),
+		units: ['object'],
 		properties: { typeArguments: { list: TSKindId.TypeArguments } }
 	},
-	[TSKindId.WildcardBoundsArm]: { build: (slots) => R.buildWildcardBoundsArm(slots._type as never) },
+	[TSKindId.WildcardBoundsArm]: { build: (slots) => R.buildWildcardBoundsArm(slots._type as never), units: ['type'] },
 	[TSKindId.SwitchLabelArm]: {
 		build: (slots) => R.buildSwitchLabelArm({ contents: slots._content, guard: slots._guard } as never),
 		many: ['contents'],
+		units: ['contents'],
 		properties: { guard: { via: [[TSKindId.Guard, 'expression']] } }
 	},
 	[TSKindId.RecordPatternComponentArm]: {
@@ -2920,10 +3001,12 @@ export const draftKinds: DraftKinds = {
 			R.buildRecordPatternComponentArm({
 				unannotatedType: slots._unannotated_type,
 				identifier: slots._identifier
-			} as never)
+			} as never),
+		units: ['unannotatedType']
 	},
 	[TSKindId.AssertStatementArm]: {
-		build: (slots) => R.buildAssertStatementArm({ condition: slots._condition, message: slots._message } as never)
+		build: (slots) => R.buildAssertStatementArm({ condition: slots._condition, message: slots._message } as never),
+		units: ['condition', 'message']
 	},
 	[TSKindId.ResourceArm]: {
 		build: (slots) =>
@@ -2934,6 +3017,7 @@ export const draftKinds: DraftKinds = {
 				dimensions: slots._dimensions,
 				value: slots._value
 			} as never),
+		units: ['type', 'name', 'value'],
 		properties: { modifiers: { list: TSKindId.Modifiers }, dimensions: { list: TSKindId.Dimensions } },
 		name: (text) =>
 			wordAt(text, R.buildIdentifier_unguarded as (text: string) => unknown, refusedWords2, 'ResourceArm.name')
@@ -2941,7 +3025,8 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ForStatementArm]: {
 		build: (slots) =>
 			R.buildForStatementArm(...((slots._init ?? []) as unknown as Parameters<typeof R.buildForStatementArm>)),
-		many: ['inits']
+		many: ['inits'],
+		units: ['inits']
 	},
 	[TSKindId.QualifiedSuper]: { build: (slots) => R.buildQualifiedSuper(slots._object as never) },
 	[TSKindId.QualifiedThis]: { build: (slots) => R.buildQualifiedThis(slots._object as never) },
@@ -2990,11 +3075,13 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.UpdateExpressionPostfix]: {
 		build: (slots) =>
-			R.buildUpdateExpressionPostfix({ expression: slots._expression, operator: slots._operator } as never)
+			R.buildUpdateExpressionPostfix({ expression: slots._expression, operator: slots._operator } as never),
+		units: ['expression']
 	},
 	[TSKindId.UpdateExpressionPrefix]: {
 		build: (slots) =>
-			R.buildUpdateExpressionPrefix({ operator: slots._operator, expression: slots._expression } as never)
+			R.buildUpdateExpressionPrefix({ operator: slots._operator, expression: slots._expression } as never),
+		units: ['expression']
 	}
 };
 

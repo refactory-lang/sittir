@@ -1,29 +1,39 @@
-import type { AnyUntypedNode, QuerySlotEntry, StructureRow } from '@sittir/types';
+import type { AnyUntypedNode, QuerySlotEntry, StructureRow, UnitSidesWire } from '@sittir/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import type { Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { openDraft, type OpenDraft } from './create-engine.ts';
-import { DraftNode, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
+import { DraftNode, draftInScope, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, UNREAD } from './draft-list.ts';
 import { admitEngines, engineOf, hydrateStored, inEngine, type TreeEngineHandle } from './engine-scope.ts';
 import { INPUT, READ_TREE, refuseExpired, refuseExpiredLink, resolveRoot, ROOT, standAlone, type Held, type ObjectLink, type RecordHandle, type RouteStep } from './handle.ts';
 import { dataOfRoot, linkOf, replaceHeld, takeMembers, takeNode } from './object-route.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { isStorageKey, markEdited, nodeText } from './node-data.ts';
+import { isStorageKey, markEdited, nodeText, realignedUnits, unitSideEntries, unitSidesOf, type KnownItems } from './node-data.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
+import { Source } from './source.ts';
+import { SOURCE } from './source-stamp.ts';
 import { spelledMember } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { storedSlotRead } from './stored-slot.ts';
 import { TREE } from './tree-token.ts';
-import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, withOptions, type SlotChange } from './utils.ts';
+import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
+import { hydrateTriviaEntry, isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, withOptions, writeUnitSides, type SlotChange } from './utils.ts';
 import { checkArms, checkFilled } from './verify-structure.ts';
 
 type Slots = Readonly<Record<string, unknown>>;
 type Builder = (...args: never[]) => unknown;
-type DraftBase = { readonly form: 'node'; readonly stored: StoredNode } | DraftData;
+type DraftBase = { readonly form: 'node'; readonly stored: StoredNode } | { readonly form: 'unit'; readonly site: UnitSite | undefined } | DraftData;
+type HolderBase = Extract<DraftBase, { readonly form: 'node' | 'options' }>;
+
+interface UnitSite {
+	readonly holder: DraftItem;
+	readonly slot: string;
+	readonly item: number;
+}
 
 class DraftItem {
 	readonly cells = new Map<string, unknown>();
@@ -129,6 +139,12 @@ class DraftLeafView extends DraftView {
 	}
 }
 
+class DraftUnitView extends DraftView {
+	get [SOURCE](): Source | undefined {
+		return draftInScope() === undefined ? undefined : Source.Factory;
+	}
+}
+
 const ENDED = 'this draft belongs to a callback that has ended';
 const EMPTIED: unique symbol = Symbol('sittir.emptied');
 const NEW_SLOTS: Slots = Object.freeze({});
@@ -152,9 +168,11 @@ function viewClassOf(names: Iterable<string>): new (token: DraftToken) => DraftV
 	return KindView;
 }
 
-function storedOf(base: Exclude<DraftBase, { readonly form: 'leaf' | 'slots' }>): StoredNode {
+function storedOf(base: HolderBase): StoredNode {
 	return base.form === 'node' ? base.stored : storedNodeOf(base.node);
 }
+
+const isUnit = (value: unknown): value is DraftItem & { readonly base: Extract<DraftBase, { readonly form: 'unit' }> } => value instanceof DraftItem && value.base.form === 'unit';
 
 const absent = (value: unknown): value is undefined | null => value === undefined || value === null;
 
@@ -222,6 +240,7 @@ export class DraftEdit {
 		for (const [side, items] of Object.entries(sides)) {
 			if (!SIDES.includes(side)) throw new TypeError(`${this.#kindName(item.kind)} has no side ${side}`);
 			if (items !== undefined && !Array.isArray(items)) throw new TypeError(`${this.#kindName(item.kind)}: a side takes an array of its entries`);
+			if (items !== undefined && side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
 			if (items !== undefined) staged[side as TriviaSideName] = Object.freeze([...(items as readonly unknown[])]);
 		}
 		item.sides = staged;
@@ -272,8 +291,18 @@ export class DraftEdit {
 		return this.#rows(item.kind).length === 0;
 	}
 
-	#storedSide(item: DraftItem, side: TriviaSideName): readonly unknown[] {
-		return item.base.form === 'node' ? sideRead(item.base.stored.node, this.#handle, side) : [];
+	#storedSide({ base }: DraftItem, side: TriviaSideName): readonly unknown[] {
+		if (base.form === 'node') return sideRead(base.stored.node, this.#handle, side);
+		if (base.form !== 'unit' || base.site === undefined) return [];
+		const { holder, slot, item } = base.site;
+		const from = this.#storedHolder(holder);
+		if (from === undefined) return [];
+		const { entries, tree } = unitSideEntries(from, this.#keyOf(holder.kind, slot), item, side);
+		return entries.map((entry) => hydrateTriviaEntry(entry, tree));
+	}
+
+	#storedHolder({ base }: DraftItem): AnyUntypedNode | undefined {
+		return base.form === 'node' || base.form === 'options' ? storedOf(base).node : undefined;
 	}
 
 	#rows(kind: number): readonly QuerySlotEntry[] {
@@ -481,14 +510,14 @@ export class DraftEdit {
 
 	#cell(item: DraftItem, slot: string): unknown {
 		if (item.cells.has(slot)) return item.cells.get(slot);
-		const value = this.#many(item.kind, slot) ? this.#list(item, slot) : this.#held(this.#stored(item, slot));
+		const value = this.#many(item.kind, slot) ? this.#list(item, slot) : this.#heldAt({ holder: item, slot, item: 0 }, this.#stored(item, slot));
 		item.cells.set(slot, value);
 		return value;
 	}
 
 	#stored(item: DraftItem, slot: string): unknown {
 		const { base, kind } = item;
-		if (base.form === 'leaf') return undefined;
+		if (base.form === 'leaf' || base.form === 'unit') return undefined;
 		if (base.form === 'options' && slot in base.options) return base.options[slot];
 		const setting = this.#settingKey(kind, slot);
 		if (setting !== undefined) {
@@ -503,20 +532,20 @@ export class DraftEdit {
 
 	#storedLength(item: DraftItem, slot: string): number {
 		const { base } = item;
-		if (base.form === 'leaf') return 0;
+		if (base.form === 'leaf' || base.form === 'unit') return 0;
 		const row = this.#row(item.kind, slot);
 		return base.form === 'slots' ? ((base.slots[row[3]] as readonly unknown[] | undefined)?.length ?? 0) : storedOf(base).length(row);
 	}
 
 	#storedItem(item: DraftItem, slot: string, at: number): unknown {
 		const { base } = item;
-		if (base.form === 'leaf') return undefined;
+		if (base.form === 'leaf' || base.form === 'unit') return undefined;
 		const row = this.#row(item.kind, slot);
 		return base.form === 'slots' ? (base.slots[row[3]] as readonly unknown[])[at] : storedOf(base).item(row, at);
 	}
 
 	#list(item: DraftItem, slot: string): DraftList {
-		const list: DraftList = new DraftList({ length: this.#storedLength(item, slot), read: (at) => this.#held(this.#storedItem(item, slot, at)), changed: () => this.#listChanged(list) });
+		const list: DraftList = new DraftList({ length: this.#storedLength(item, slot), read: (at) => this.#heldAt({ holder: item, slot, item: at }, this.#storedItem(item, slot, at)), changed: () => this.#listChanged(list) });
 		const { items, wrapper } = this.#kindOf(item.kind)?.list ?? {};
 		this.#sites.set(list, { item, slot, each: this.#property(item.kind, slot)?.each, wrapper: items === slot ? wrapper : undefined });
 		return list;
@@ -528,7 +557,20 @@ export class DraftEdit {
 		if (list.length > 0) this.#clearCrossed(item, slot);
 	}
 
+	#holdsUnits(kind: number, slot: string): boolean {
+		return this.#kindOf(kind)?.units?.includes(slot) === true;
+	}
+
+	#isUnitIn(kind: number, slot: string, value: unknown): value is number {
+		return typeof value === 'number' && this.#holdsUnits(kind, slot);
+	}
+
+	#heldAt(site: UnitSite, value: unknown): unknown {
+		return this.#isUnitIn(site.holder.kind, site.slot, value) ? new DraftItem(value, { form: 'unit', site }) : this.#held(value);
+	}
+
 	#held(value: unknown): unknown {
+		if (value instanceof DraftUnitView) return new DraftItem(value.$type, { form: 'unit', site: undefined });
 		if (value instanceof DraftNode) {
 			const data = this.#session.dataOf(value);
 			return new DraftItem(data.kind, data);
@@ -555,7 +597,7 @@ export class DraftEdit {
 
 	#plainView(item: DraftItem, kind: DraftKind | undefined): DraftView {
 		const rows = this.#rows(item.kind);
-		if (rows.length === 0) return Object.preventExtensions(new DraftLeafView(this.#token));
+		if (rows.length === 0) return Object.preventExtensions(isUnit(item) ? new DraftUnitView(this.#token) : new DraftLeafView(this.#token));
 		const table = this.#handle.querySlots;
 		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(table, classes);
@@ -614,7 +656,7 @@ export class DraftEdit {
 		return steps.reduceRight<unknown>((content, [kind, inner]) => {
 			if (this.#kindOfValue(content) === kind) return content;
 			const made = this.#new(kind);
-			this.#put(made, inner, content);
+			this.#put(made, inner, this.#admitted(made, inner, content));
 			return made;
 		}, admitted);
 	}
@@ -628,6 +670,7 @@ export class DraftEdit {
 	}
 
 	#admitted(holder: DraftItem, slot: string, value: unknown): unknown {
+		if (this.#isUnitIn(holder.kind, slot, value)) return new DraftItem(value, { form: 'unit', site: undefined });
 		if (value instanceof DraftItem || typeof value === 'number' || typeof value === 'boolean') return value;
 		if (value instanceof DraftNode) return this.#held(value);
 		if (typeof value === 'string' && this.#holdsText(holder.kind, slot)) return value;
@@ -665,6 +708,7 @@ export class DraftEdit {
 			}
 			const made = this.#written(item, changes);
 			this.#placeLeafSides(item, made);
+			if (changes.size > 0) this.#placeUnitSides(item, made, changes.keys());
 			return made;
 		} finally {
 			this.#making.delete(item);
@@ -687,6 +731,7 @@ export class DraftEdit {
 
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>): unknown {
 		const { base, kind } = item;
+		if (base.form === 'unit') return kind;
 		if (base.form === 'leaf') return this.#session.literal(base, this.#handle);
 		if (base.form !== 'slots') {
 			const node = base.form === 'node' ? base.stored.node : this.#optioned(base);
@@ -738,13 +783,60 @@ export class DraftEdit {
 	}
 
 	#hasLeafSides(held: unknown): held is DraftItem {
-		return held instanceof DraftItem && held.sides !== undefined && this.#isLeaf(held);
+		return held instanceof DraftItem && held.sides !== undefined && !isUnit(held) && this.#isLeaf(held);
 	}
 
 	#setLeafSides(leaf: DraftItem, placed: unknown): void {
 		if (!isNode(placed) || placed.$type !== leaf.kind) throw new TypeError(`${this.#kindName(leaf.kind)}: its place holds no comments`);
 		const kept = Object.fromEntries((['leading', 'trailing'] as const).map((side) => [side, leaf.sides?.[side] ?? this.#storedSide(leaf, side)]));
 		setSides(placed, this.#handle, this.#sideEntries(kept));
+	}
+
+	#placeUnitSides(holder: DraftItem, made: unknown, changed: Iterable<string>): void {
+		const slots = [...changed].filter((slot) => this.#holdsUnits(holder.kind, slot));
+		if (slots.length === 0) return;
+		const from = this.#storedHolder(holder);
+		const stored = from === undefined ? [] : (unitSidesOf(from) ?? []);
+		const known = new Map<string, KnownItems>();
+		const placed: UnitSidesWire[] = [];
+		const written: UnitSidesWire[] = [];
+		for (const slot of slots) {
+			const held = holder.cells.get(slot);
+			const key = this.#keyOf(holder.kind, slot);
+			if (!stored.some((unit) => unit.slot === key) && !(held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held))) continue;
+			const [before, after] = [new Set<number>(), new Set<number>()];
+			known.set(key, { before, after });
+			for (const [item, place] of (held instanceof DraftList ? [...held.places()] : [{ original: undefined, value: held }]).entries()) {
+				const value = place?.value;
+				const site = value === UNREAD ? { holder, slot, item: place!.original! } : isUnit(value) ? value.base.site : undefined;
+				if (site !== undefined) {
+					after.add(item);
+					if (site.holder === holder && site.slot === slot) before.add(site.item);
+					const unit = this.#unitAt(site, holder, stored);
+					if (unit !== undefined) placed.push({ ...unit, slot: key, item });
+				}
+				if (isUnit(value) && value.sides !== undefined) written.push({ ...this.#unitEntries(value.sides), slot: key, item });
+			}
+		}
+		if (known.size === 0) return;
+		const units = new Map<string, UnitSidesWire>();
+		for (const unit of [...(from === undefined ? [] : realignedUnits(stored, from, made as object, known)), ...placed, ...written]) {
+			const at = `${unit.slot} ${unit.item}`;
+			units.set(at, { ...units.get(at), ...unit });
+		}
+		if (stored.length > 0 || units.size > 0) writeUnitSides(made as object, [...units.values()]);
+	}
+
+	#unitAt({ holder, slot, item }: UnitSite, into: DraftItem, stored: readonly UnitSidesWire[]): UnitSidesWire | undefined {
+		const from = holder === into ? undefined : this.#storedHolder(holder);
+		const units = holder === into ? stored : from === undefined ? [] : (unitSidesOf(from) ?? []);
+		const key = this.#keyOf(holder.kind, slot);
+		return units.find((unit) => unit.slot === key && unit.item === item);
+	}
+
+	#unitEntries(sides: TriviaSides<unknown>): Partial<UnitSidesWire> {
+		const { current } = this.#handle;
+		return inEngine(this.#handle, () => mapTriviaEntries(this.#sideEntries(sides), (entries) => entries.map((entry) => triviaEntryOf(entry, current)))) as Partial<UnitSidesWire>;
 	}
 
 	#keyed(kind: number, changes: Iterable<readonly [slot: string, value: unknown]>): Slots {
@@ -760,6 +852,7 @@ export class DraftEdit {
 
 	#settled(value: unknown): unknown {
 		if (value instanceof StoredNode) return value.node;
+		if (value instanceof DraftUnitView) return value.$type;
 		if (value instanceof DraftNode) return this.#made(this.#held(value));
 		if (isNodeValue(value)) refuseExpired(value);
 		return value;
@@ -777,7 +870,7 @@ export class DraftEdit {
 		const { kind } = item;
 		const { texts = [], counts = [], branch, check } = this.#kindOf(kind)!;
 		const joined = branch?.slots.some((slot) => changes.has(slot)) === true ? branch.slots : [];
-		const staged = this.#staged(kind, this.#keyed(kind, [...[...texts, ...counts, ...joined].map((slot) => [slot, this.#cell(item, slot)] as const), ...changes]));
+		const staged = this.#staged(kind, this.#keyed(kind, [...[...texts, ...counts, ...joined].map((slot) => [slot, this.#made(this.#cell(item, slot))] as const), ...changes]));
 		const stored = new Map(Array.from(new Set([...changes.keys(), ...joined]), (slot) => [slot, this.#settledSlot(staged[this.#keyOf(kind, slot)])] as const));
 		this.#refuseUnfilled(item, this.#keyed(kind, stored));
 		const made = rebuilt(node, this.#handle, () => this.#store(item, node, stored) as AnyUntypedNode);

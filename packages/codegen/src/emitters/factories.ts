@@ -2347,7 +2347,9 @@ function draftNameOf(node: AssembledNode, table: DraftKindTable, nodeMap: NodeMa
 
 function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string | undefined, settings: readonly (readonly [option: string, storageKey: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
 	const storage = storageNodeOf(node);
-	const many = storage.slots.filter((slot) => isMultiple(slot) && resolveFieldStorageInfo(slot, nodeMap).kind !== 'count').map((slot) => (storage instanceof AssembledList ? canonicalSeparatedListField(storage).propertyName : slot.propertyName));
+	const accessorOf = (slot: AssembledNonterminal): string => (storage instanceof AssembledList && isMultiple(slot) ? canonicalSeparatedListField(storage) : slot).propertyName;
+	const many = storage.slots.filter((slot) => isMultiple(slot) && resolveFieldStorageInfo(slot, nodeMap).kind !== 'count').map(accessorOf);
+	const units = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'mixedEnum').map(accessorOf);
 	const texts = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'verbatim' && bareTextExpectation(slot, nodeMap) === undefined).map((slot) => slot.propertyName);
 	const counts = storage.slots.filter((slot) => resolveFieldStorageInfo(slot, nodeMap).kind === 'count' && countLeastOf(slot) > 0).map((slot) => slot.propertyName);
 	const authored = isAuthoredCompound(node) ? node : undefined;
@@ -2362,6 +2364,7 @@ function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string
 	const name = draftNameOf(node, table, nodeMap, kindEntries);
 	return [
 		...(many.length === 0 ? [] : [`many: ${asciiJson([...new Set(many)])}`]),
+		...(units.length === 0 ? [] : [`units: ${asciiJson([...new Set(units)])}`]),
 		...(texts.length === 0 ? [] : [`texts: ${asciiJson(texts)}`]),
 		...(counts.length === 0 ? [] : [`counts: ${asciiJson(counts)}`]),
 		...(crosses.length === 0 ? [] : [`crosses: { ${crosses.join(', ')} }`]),

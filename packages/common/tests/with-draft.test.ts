@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Engine } from '@sittir/types';
+import csharp, { type CsharpAPI } from '../../csharp/src/index.ts';
+import java, { type JavaAPI } from '../../java/src/index.ts';
 import python, { type PythonAPI } from '../../python/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript, { type TypescriptAPI } from '../../typescript/src/index.ts';
@@ -35,10 +37,19 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	let other: Engine<RustAPI>;
 	let py: Engine<PythonAPI>;
 	let ts: Engine<TypescriptAPI>;
+	let jv: Engine<JavaAPI>;
+	let cs: Engine<CsharpAPI>;
 	beforeAll(async () => {
-		[engine, other, py, ts] = await Promise.all([rust.createEngine({ nodeStorage }), rust.createEngine({ nodeStorage }), python.createEngine({ nodeStorage }), typescript.createEngine({ nodeStorage })]);
+		[engine, other, py, ts, jv, cs] = await Promise.all([
+			rust.createEngine({ nodeStorage }),
+			rust.createEngine({ nodeStorage }),
+			python.createEngine({ nodeStorage }),
+			typescript.createEngine({ nodeStorage }),
+			java.createEngine({ nodeStorage }),
+			csharp.createEngine({ nodeStorage })
+		]);
 	});
-	afterAll(() => [engine, other, py, ts].forEach((made) => made.dispose()));
+	afterAll(() => [engine, other, py, ts, jv, cs].forEach((made) => made.dispose()));
 
 	const text = (node: unknown): string => String(engine.render(node as never));
 	const readIn = (reading: { parse(source: string): unknown }, source: string, pick: (statement: any) => any = (statement) => statement): any => {
@@ -516,6 +527,129 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(() => edit(node, (draft) => draft.$trivia.with({ leading: '// one' }))).toThrow('function_item: a side takes an array of its entries');
 			expect(() => edit(node, (draft) => draft.parameters[0].$trivia.with({ inner: ['// in'] }))).toThrow(/inner site/);
 			expect(text(edit(read('fn foo() {}'), (draft) => draft.body.$trivia.with({ inner: ['// in'] })))).toMatch(/\{\s*\/\/ in\s*\}/);
+		});
+	});
+
+	describe('of words a slot stores as kind ids', () => {
+		const { kinds } = typescript;
+		const array = (items: string): any => readIn(ts, `x = [${items}];\n`, (statement) => statement.expression().right());
+		const shown = (node: unknown): string => String(ts.render(node as never)).replace(/\s+/g, '');
+		const beside = (word: any): string[][] => [word.$trivia.leading(), word.$trivia.trailing()].map((entries) => entries.filter((entry: unknown) => typeof entry === 'object').map(String));
+
+		it('shows each as an object with its kind and its comments, whether or not it has any, where an accessor gives its kind id', () => {
+			const node = array('/* a */ true, null, this /* c */');
+			expect(node.elements()).toEqual([kinds.True, kinds.Null, kinds.This]);
+			const read = edit(node, (draft) => {
+				const words = [...draft.elements];
+				expect(words.map((word) => word.$type)).toEqual([kinds.True, kinds.Null, kinds.This]);
+				expect(words.map(beside)).toEqual([[['/* a */'], []], [[], []], [[], ['/* c */']]]);
+				expect(draft.elements[1]).toBe(words[1]);
+			});
+			expect(read).toBe(node);
+		});
+
+		const changes: readonly (readonly [title: string, before: string, change: Callback, after: string])[] = [
+			[
+				'changes the comment of one and replaces another by its kind id',
+				'/* old */ true, null',
+				(draft) => {
+					draft.elements[0].$trivia.with({ leading: ['/* new */'] });
+					draft.elements[1] = kinds.False;
+					expect([draft.elements[1].$type, beside(draft.elements[1])]).toEqual([kinds.False, [[], []]]);
+				},
+				'/* new */ true, false'
+			],
+			['gives one its first comment', 'true, null', (draft) => draft.elements[1].$trivia.with({ leading: ['/* n */'] }), 'true, /* n */ null'],
+			['takes a comment away', '/* a */ true, null', (draft) => draft.elements[0].$trivia.with({ leading: [] }), 'true, null'],
+			['keeps the side a change leaves out', '/* a */ true /* b */, null', (draft) => draft.elements[0].$trivia.with({ leading: ['/* n */'] }), '/* n */ true /* b */, null'],
+			['moves one of two equal words with its comment', '/* a */ true, /* b */ true', (draft) => draft.elements.reverse(), '/* b */ true, /* a */ true'],
+			['leaves a comment with its word when an equal one is put before it', '/* a */ true, null', (draft) => draft.elements.unshift(kinds.True), 'true, /* a */ true, null'],
+			[
+				'changes the comment of the second of two equal words',
+				'/* a */ true, null',
+				(draft) => {
+					draft.elements.unshift(kinds.True);
+					draft.elements[1].$trivia.with({ leading: ['/* n */'] });
+				},
+				'true, /* n */ true, null'
+			],
+			['drops the comment of the one it removes', '/* a */ true, /* b */ true', (draft) => draft.elements.shift(), '/* b */ true'],
+			['keeps the comment of one replaced by an equal one', '/* a */ true, null', (draft) => void (draft.elements[0] = kinds.True), '/* a */ true, null'],
+			['drops the comment of one replaced by another word', '/* a */ true, null', (draft) => void (draft.elements[0] = kinds.False), 'false, null'],
+			['places one twice, each with its comment', '/* a */ true', (draft) => draft.elements.push(draft.elements[0]), '/* a */ true, /* a */ true'],
+			['moves one into another list with its comment', '/* a */ true, [null]', (draft) => draft.elements[0].elements === undefined && draft.elements[1].elements.push(...draft.elements.splice(0, 1)), '[null, /* a */ true]'],
+			['moves one among nodes', 'a, /* t */ true, b', (draft) => draft.elements.reverse(), 'b, /* t */ true, a'],
+			['gives one to a builder', 'true, b', (draft, build) => draft.elements.push(build.array(draft.elements[0])), 'true, b, [true]']
+		];
+
+		it.each(changes)('%s', (_, before, change, after) => {
+			const node = array(before);
+			const edited = edit(node, change);
+			expect(shown(edited)).toBe(`[${after}]`.replace(/\s+/g, ''));
+			expect(shown(edit(edited, (draft) => void draft.elements.push(kinds.Super)))).toBe(`[${after}, super]`.replace(/\s+/g, ''));
+			if (editor === '$with') expect(shown(node)).toBe(`[${before}]`.replace(/\s+/g, ''));
+		});
+
+		it('shows the one word of a slot, and changes its comment there', () => {
+			const node = read('fn f() { return /* u */ (); }', (fn) => fn.body().statements()[0].content().expression());
+			expect(node.expression()).toBe(rust.kinds.UnitExpression);
+			const edited = edit(node, (draft) => {
+				expect([draft.expression.$type, beside(draft.expression)]).toEqual([rust.kinds.UnitExpression, [['/* u */'], []]]);
+				draft.expression.$trivia.with({ leading: ['/* n */'] });
+			});
+			expect(text(edited)).toBe('return /* n */ ()');
+		});
+
+		it('are objects in every slot that can hold a node, and kind ids in one that holds only keywords, operators or terminators', () => {
+			const slots: readonly (readonly [reading: { parse(source: string): unknown }, source: string, of: (statement: any) => any, slot: string, object: boolean])[] = [
+				[engine, 'fn f(a: u8) -> bool { true }', (fn) => fn, 'returnType', true],
+				[engine, 'fn f(a: u8) {}', (fn) => fn.parameters()[0], 'type', true],
+				[engine, 'fn f() { return [true]; }', (fn) => fn.body().statements()[0].content().expression().expression(), 'elements', true],
+				[engine, 'fn f() { return 1 + 2; }', (fn) => fn.body().statements()[0].content().expression().expression(), 'operator', false],
+				[ts, 'let x: number = 1;', (statement) => statement.declarators()[0], 'type', true],
+				[ts, 'let x: number = 1;', (statement) => statement, 'kind', false],
+				[ts, 'let x: number = 1;', (statement) => statement, 'terminator', false],
+				[ts, 'x = 1 + 2;', (statement) => statement.expression().right(), 'operator', false],
+				[py, 'x = not None\n', (line) => line.statements()[0].content().value(), 'argument', true]
+			];
+			for (const [reading, source, of, slot, object] of slots) {
+				const holder = readIn(reading, source, of);
+				const [given] = [holder[slot]()].flat();
+				edit(holder, (draft) => {
+					const [shown] = [draft[slot]].flat();
+					expect([typeof given, object ? shown.$type : shown], `${source} ${slot}`).toEqual(['number', given]);
+				});
+			}
+			const modifiersIn = (reading: { parse(source: string): unknown }, of: (root: any) => any, slot: string): unknown => {
+				const root = reading.parse('class A { public static int x; }');
+				let shown: unknown;
+				edit(placed(() => of(root)), (draft) => void (shown = draft[slot].map((word: any) => (typeof word === 'object' ? [word.$type] : word))));
+				return shown;
+			};
+			expect(modifiersIn(jv, (root) => root.toplevelStatements()[0].body().classBodyDeclarations()[0].modifiers(), 'elements')).toEqual([[java.kinds.PublicKeyword], [java.kinds.StaticKeyword]]);
+			expect(modifiersIn(cs, (root) => root.topLevelItems()[0].declarationListBody().body()[0], 'modifiers')).toEqual([csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword]);
+		});
+
+		it('are objects in the wrapper a list makes for one it is given', () => {
+			const node = read('fn f(a: Vec<u8>) {}', (fn) => fn.parameters()[0].type());
+			const edited = edit(node, (draft) => {
+				draft.typeArguments.push(rust.kinds.BoolKeyword);
+				const { content } = draft.typeArguments[1];
+				expect(content.$type).toBe(rust.kinds.BoolKeyword);
+				content.$trivia.with({ leading: ['/* b */'] });
+			});
+			expect(text(edited)).toBe('Vec<u8, /* b */ bool>');
+		});
+
+		it('ends each with the callback', () => {
+			let kept: any;
+			edit(array('true'), (draft) => void (kept = draft.elements[0]));
+			expect(() => kept.$type).toThrow(ENDED);
+			expect(() => kept.$trivia).toThrow(ENDED);
+		});
+
+		it('refuses a comment inside one, and inside a word a slot stores as a node', () => {
+			for (const items of ['true', 'a']) expect(() => edit(array(items), (draft) => draft.elements[0].$trivia.with({ inner: ['/* i */'] }))).toThrow(/has no inner site; attach to a child with leading\/trailing/);
 		});
 	});
 

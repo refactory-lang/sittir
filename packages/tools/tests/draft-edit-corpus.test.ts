@@ -3,7 +3,9 @@
 // and the text the direct setter makes from it, and refuses what it refuses.
 // The values are the slot's own and those other nodes of the kind hold in it,
 // so a value of another arm of a choice is among them. A draft reads each slot
-// as the accessor does, a list taken apart and put back one item at a time is
+// as the accessor does, but for a kind id in a slot that can hold a node, which
+// it reads as an object of that kind: every slot the corpus shows holding a node
+// does so throughout. A list taken apart and put back one item at a time is
 // the list it was, a comment set on a slot's child is the one the child's own
 // `$trivia` sets, and no edit changes the node it is of. The direct comment
 // comes last: it goes on the child the node and its copy share.
@@ -43,11 +45,12 @@ type Sided = { readonly $trivia: { leading(...entries: unknown[]): unknown; with
 
 const items = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
 
-const shape = (value: unknown): string => {
+const shape = (value: unknown, kindIds: 'as they are' | 'as objects' = 'as they are'): string => {
 	const list = items(value);
 	const kind = typeof value === 'object' && value !== null && '$type' in value ? `kind ${String(value.$type)}` : undefined;
 	if (list?.length === 0) return 'no items';
-	return list === undefined ? (kind ?? JSON.stringify(value) ?? 'undefined') : `${kind ?? 'array'} of ${list.length}: ${list.map((item) => shape(item)).join(', ')}`;
+	if (list !== undefined) return `${kind ?? 'array'} of ${list.length}: ${list.map((item) => shape(item, kindIds)).join(', ')}`;
+	return kind ?? (typeof value === 'number' && kindIds === 'as objects' ? `kind ${value}` : (JSON.stringify(value) ?? 'undefined'));
 };
 
 const BROKEN_SETTERS: Readonly<Record<string, readonly string[]>> = {
@@ -76,6 +79,8 @@ class Edits {
 	readonly #kindName: (kind: number) => string | undefined;
 	readonly #comment: string | undefined;
 	readonly #donors = new Map<string, unknown[]>();
+	readonly #holdNodes = new Set<string>();
+	readonly #kindIdsRead = new Map<string, Set<string>>();
 	compared = 0;
 
 	constructor(render: (node: unknown) => string, kindName: (kind: number) => string | undefined, comment: string | undefined) {
@@ -99,16 +104,19 @@ class Edits {
 		const accessor = view[name];
 		if (typeof accessor !== 'function' || accessor.length !== 0) return;
 		const slot = `${this.#kindName(view.$type) ?? view.$type}.${name}`;
+		const own = (accessor as () => unknown).call(view);
+		const list = items(own);
+		if (list === undefined ? isNode(own) : list.some((item) => isNode(item))) this.#holdNodes.add(slot);
 		const seen = this.#seen.get(slot) ?? 0;
 		if (seen === EXAMPLES) return;
 		this.#seen.set(slot, seen + 1);
 		this.compared++;
-		const own = (accessor as () => unknown).call(view);
-		const list = items(own);
 		const before = this.#made(view);
 		let read = 'nothing';
 		withDraft(view as never, (draft) => void (read = shape((draft as Record<string, unknown>)[name])));
-		if (read !== shape(own)) this.#differs(`${slot} read`, at, read, shape(own));
+		const [ids, objects] = [shape(own), shape(own, 'as objects')];
+		if (read !== ids && read !== objects) this.#differs(`${slot} read`, at, read, ids);
+		if (ids !== objects) this.#kindIdsRead.set(slot, (this.#kindIdsRead.get(slot) ?? new Set()).add(read === ids ? 'ids' : 'objects'));
 		const kept = this.#assigned(view, name, set, own, slot, slot, at);
 		for (const donor of this.#donors.get(slot) ?? []) this.#assigned(view, name, set, donor, slot, `${slot} from another node`, at);
 		if (own !== undefined) this.#donors.set(slot, [...(this.#donors.get(slot) ?? []), own]);
@@ -135,6 +143,10 @@ class Edits {
 		if (unspaced(sided) === unspaced(direct) || (sided.startsWith(REFUSED) && direct.startsWith(REFUSED))) return;
 		if (structureIn(sided) === structureIn(direct)) this.reprinted.add(this.#kindName((own as View).$type)!);
 		else this.#differs(`${slot} comment`, at, sided, direct);
+	}
+
+	readBothWays(): string[] {
+		return [...this.#kindIdsRead].filter(([slot, read]) => read.size > 1 || (read.has('ids') && this.#holdNodes.has(slot))).map(([slot]) => slot);
 	}
 
 	#assigned(view: View, name: string, set: Call, value: unknown, slot: string, label: string, at: string): string {
@@ -183,6 +195,7 @@ async function editsOf(grammar: string, engine: object): Promise<Edits> {
 function expectAgreement(edits: Edits, grammar: string): void {
 	expect(edits.compared).toBeGreaterThan(0);
 	expect(Object.fromEntries(edits.differ)).toEqual({});
+	expect(edits.readBothWays()).toEqual([]);
 	expect([...edits.broken].filter((slot) => BROKEN_SETTERS[grammar]?.includes(slot) !== true)).toEqual([]);
 	expect([...edits.reprinted].filter((kind) => REPRINTED[grammar]?.includes(kind) !== true)).toEqual([]);
 }

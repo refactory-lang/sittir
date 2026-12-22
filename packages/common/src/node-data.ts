@@ -390,16 +390,34 @@ function sourceTree(source: SourceIdentity): TreeHandle | undefined {
  * store's, else the ones it holds, else its tree's for a parsed node, else those of the node it
  * was rebuilt from (`placeOf`); `undefined` when none answers.
  */
-export function unitSidesOf(node: object, built: ArenaRef | undefined = arenaRefOf(node)): readonly UnitSidesWire[] | undefined {
-	if (built !== undefined) return built.at === undefined ? undefined : built.arena.tree.unitSides(built.at, node);
+export function unitSidesOf(node: object, built?: ArenaRef): readonly UnitSidesWire[] | undefined {
+	return unitSidesIn(node, built).units;
+}
+
+interface UnitSides {
+	readonly units: readonly UnitSidesWire[] | undefined;
+	readonly tree: TreeHandle | undefined;
+}
+
+function unitSidesIn(node: object, built: ArenaRef | undefined = arenaRefOf(node)): UnitSides {
+	if (built !== undefined) {
+		const { tree } = built.arena;
+		return { units: built.at === undefined ? undefined : tree.unitSides(built.at, node), tree };
+	}
 	const held = heldUnitSides(node);
-	if (held !== undefined) return held;
+	if (held !== undefined) return { units: held, tree: undefined };
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.unitSides !== undefined && index !== undefined) return tree.unitSides(index, node);
+	if (tree?.unitSides !== undefined && index !== undefined) return { units: tree.unitSides(index, node), tree };
 	const source = placeOf(node);
 	const from = source === undefined ? undefined : sourceTree(source);
-	return source === undefined || from === undefined ? undefined : carriedUnitSides(node, source.index, from);
+	return { units: source === undefined || from === undefined ? undefined : carriedUnitSides(node, source.index, from), tree: from };
+}
+
+export function unitSideEntries(node: object, slot: string, item: number, side: TriviaSideName): SideEntries {
+	const { units, tree } = unitSidesIn(node);
+	const unit = units?.find((held) => held.slot === slot && held.item === item);
+	return { entries: (unit?.[side] ?? []) as readonly TriviaEntry[], tree };
 }
 
 /**
@@ -448,20 +466,30 @@ function carriedUnitSides(node: object, index: number, tree: TreeHandle): readon
 	return isRecord(read) ? realignedUnits(units, hydrateOn(tree, read) as object, node) : undefined;
 }
 
-export function realignedUnits(units: readonly UnitSidesWire[], before: object, after: object): UnitSidesWire[] {
+export interface KnownItems {
+	readonly before: ReadonlySet<number>;
+	readonly after: ReadonlySet<number>;
+}
+
+export function realignedUnits(units: readonly UnitSidesWire[], before: object, after: object, known?: ReadonlyMap<string, KnownItems>): UnitSidesWire[] {
 	const moved = new Map<string, ReadonlyMap<number, number>>();
 	const [itemsBefore, itemsAfter] = [slotItemsOf(before), slotItemsOf(after)];
 	const carried: UnitSidesWire[] = [];
 	for (const unit of units) {
 		let aligned = moved.get(unit.slot);
 		if (aligned === undefined) {
-			aligned = alignedItems(itemsBefore(unit.slot), itemsAfter(unit.slot));
+			const settled = known?.get(unit.slot);
+			aligned = alignedItems(unsettledItems(itemsBefore(unit.slot), settled?.before), unsettledItems(itemsAfter(unit.slot), settled?.after));
 			moved.set(unit.slot, aligned);
 		}
 		const item = aligned.get(unit.item);
 		if (item !== undefined && isUnitItem(itemsAfter(unit.slot)[item])) carried.push({ ...unit, item });
 	}
 	return carried;
+}
+
+function unsettledItems(items: readonly unknown[], settled: ReadonlySet<number> | undefined): readonly unknown[] {
+	return settled === undefined ? items : items.map((item, at) => (settled.has(at) && isUnitItem(item) ? undefined : item));
 }
 
 function slotItemsOf(holder: object): (slot: string) => readonly unknown[] {

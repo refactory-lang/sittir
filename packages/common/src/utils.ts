@@ -1,5 +1,5 @@
 import type { CellSite } from './record-cell.ts';
-import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
+import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
@@ -13,13 +13,14 @@ import { linkOf } from './object-route.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
+import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
 import { HANDLE, INPUT, isParsedPosition, isRecordPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, patchListOptions, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, patchListOptions, refuseArenaEntries, sideEntryOf, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
@@ -302,7 +303,7 @@ function triviaWriter(target: object, handle: EngineHandle | undefined) {
 		return node;
 	};
 	const refuseInner = (items: readonly unknown[]): void => {
-		if (!facts.innerKinds.has(kind())) throw new Error(`trivia: ${kind()} has no inner site; attach to a child with leading/trailing`);
+		refuseInnerSide(facts, kind());
 		if (items.length > 0 && !isEmptyNode(node)) throw new Error(`trivia: ${kind()} is not empty; attach to a child with leading/trailing`);
 	};
 	const inner = (items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] => {
@@ -545,38 +546,6 @@ export function handleTrivia(node: RecordPosition, wrap: (data: object, tree: Tr
 	if (node.$tree.arena === undefined) return rowTrivia(node, wrap, side, items);
 	const handle = handleOf(node);
 	return side === 'inner' ? triviaInner(node, handle, items) : triviaSide(node, handle, side as 'leading' | 'trailing', items);
-}
-
-/** One trivia item as its entry: a trivia node, a parsed ERROR node or a whitespace kind id as it is, a string by `textEntryOf`. */
-function triviaEntryOf(item: unknown, holder: EngineIdentity): TriviaEntry {
-	const facts: TriviaFacts = holder.trivia;
-	if (typeof item === 'string') return textEntryOf(item, facts);
-	if (typeof item !== 'number' && !isNode(item)) {
-		throw new Error(`trivia: an entry is a node, a whitespace kind or a comment's text, not ${JSON.stringify(item)}`);
-	}
-	if (typeof item !== 'number') refuseForeignEntry(item, holder);
-	if (isErrorNode(item)) return item;
-	const type = typeof item === 'number' ? item : item.$type;
-	const kind = facts.kindName(type);
-	if (kind === undefined || !facts.kinds.has(kind)) throw new Error(`trivia: ${kind ?? String(type)} is not an extra`);
-	return item;
-}
-
-/**
- * Loose text: whitespace text names the whitespace kind spelled exactly so; any other text is a comment's.
- * Where the grammar has several comment kinds told apart by how they open, text spelled in full is the
- * kind it opens as; any other text is the default comment kind's, as its content.
- */
-function textEntryOf(text: string, facts: TriviaFacts): TriviaEntry {
-	if (facts.whitespace?.run.test(text) === true) {
-		const kindId = facts.whitespace.kindIdByText[text];
-		if (kindId === undefined) throw new Error(`trivia: no whitespace kind is spelled ${JSON.stringify(text)}`);
-		return kindId;
-	}
-	if (!('comment' in facts)) throw new Error(`trivia: ${JSON.stringify(text)} is text, and this grammar has no ir.comment`);
-	if (facts.comment === undefined) throw new Error(`trivia: ${JSON.stringify(text)} is text, and ir.comment is bound when the factories load; import the factories`);
-	const spelled = facts.spelled?.find((form) => spelledForm(text, [form.open], [form.close]) !== undefined);
-	return spelled === undefined ? facts.comment(text) : spelled.build(text);
 }
 
 interface ElementConfig {

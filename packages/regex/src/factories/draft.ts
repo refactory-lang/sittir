@@ -407,7 +407,10 @@ export const draftKinds: DraftKinds = {
 		many: ['classAtoms']
 	},
 	[TSKindId.PosixCharacterClass]: { build: (slots) => R.buildPosixCharacterClass(slots._posix_class_name as never) },
-	[TSKindId.ClassRange]: { build: (slots) => R.buildClassRange({ start: slots._start, end: slots._end } as never) },
+	[TSKindId.ClassRange]: {
+		build: (slots) => R.buildClassRange({ start: slots._start, end: slots._end } as never),
+		units: ['start', 'end']
+	},
 	[TSKindId.AnonymousCapturingGroup]: {
 		build: (slots) => R.buildAnonymousCapturingGroup(slots._pattern as never),
 		properties: { pattern: { via: [[TSKindId.Pattern, 'content']] } }
@@ -443,7 +446,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.IdentityEscape]: { build: (slots) => R.buildIdentityEscape(slots._content as never), texts: ['content'] },
 	[TSKindId.TermGroup]: {
-		build: (slots) => R.buildTermGroup({ content: slots._content, quantifier: slots._quantifier } as never)
+		build: (slots) => R.buildTermGroup({ content: slots._content, quantifier: slots._quantifier } as never),
+		units: ['content']
 	},
 	[TSKindId.CountQuantifierGroup]: { build: (slots) => R.buildCountQuantifierGroup(slots._decimal_digits as never) },
 	[TSKindId.CountQuantifierArm]: {

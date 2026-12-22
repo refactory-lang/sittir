@@ -278,7 +278,8 @@ export const draftKinds: DraftKinds = {
 	},
 	[TSKindId.AnonymousNode]: {
 		build: (slots) => R.buildAnonymousNode({ name: slots._name, elements: slots._elements } as never),
-		many: ['elements']
+		many: ['elements'],
+		units: ['name']
 	},
 	[TSKindId.FieldDefinition]: {
 		build: (slots) => R.buildFieldDefinition({ name: slots._name, definition: slots._definition } as never)
@@ -311,7 +312,8 @@ export const draftKinds: DraftKinds = {
 				namedNodeGroup: slots._named_node_group,
 				elements: slots._elements
 			} as never),
-		many: ['elements']
+		many: ['elements'],
+		units: ['name']
 	},
 	[TSKindId.NamedNodeSupertyped]: {
 		build: (slots) =>

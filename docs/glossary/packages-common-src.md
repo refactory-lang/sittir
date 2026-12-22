@@ -597,6 +597,14 @@ The handle a node names its tree by: its coordinate's, or, for a node an edit re
 
 The sides of a node's unit children, by slot and item (`NodeLayout.units`): the ones it holds, else its live tree's for a parsed node, else those of the node it was rebuilt from (`placeOf`), carried to the items the rebuild moved them to (`carriedUnitSides`). The render fold and `$snapshot()` both take a node's unit sides from here; the native side imports none, so a node that sends none has none.
 
+### `packages/common/src/node-data.ts::UnitSides`
+
+A node's unit sides with the tree whose table gave them, through which their entries are read. There is no tree when the node holds the sides itself.
+
+### `packages/common/src/node-data.ts::unitSideEntries`
+
+The entries on one side of one unit of a node, with the tree they are read through. A draft shows the comments beside a kind id from here.
+
 ### `packages/common/src/node-data.ts::slotsOf`
 
 The stored layout of a node's list slots (`NodeLayout.slots`): the ones
@@ -617,7 +625,7 @@ What a slot item is the same item by across a rebuild: a unit by its kind, a rea
 
 The new position of each source unit a rebuilt slot keeps, in time and memory linear in the two slots. The nodes both slots hold anchor it, each by its identity (`itemIdentity`: a read node by the handle it names, a built node by itself): a unit is the unit of its kind at the same count in the run of units after its anchor (the last kept node before it, at that node's new place, or the slot's start). A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides. A node needs no alignment, since it frames itself with its own sides.
 
-Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains.
+Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. A draft knows which unit it moved and has no such limit (`KnownItems`).
 
 ### `packages/common/src/node-data.ts::KindView`
 
@@ -951,6 +959,18 @@ The one writer of a node's sides. Each side `trivia` holds replaces the one the 
 
 The `$trivia` reads and writes of one node, bound to its engine: each item becomes an entry under the engine (`triviaEntryOf`), and each write goes where the node's sides are held (`writeTrivia`). `inner` writes only to an empty node of a kind with an inner site; a read hydrates what the side holds (`sideOf`).
 
+### `packages/common/src/trivia-entry.ts::refuseInnerSide`
+
+Refuses inner entries for a kind with no inner site. A node's `$trivia` and a draft's both ask it, so both give the same error.
+
+### `packages/common/src/trivia-entry.ts::triviaEntryOf`
+
+What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+
+### `packages/common/src/trivia-entry.ts::textEntryOf`
+
+A string as an entry. Whitespace names the whitespace kind spelled exactly so. Any other text is a comment's: where the grammar has several comment kinds told apart by how they open, text spelled in full is the kind it opens as, and other text is the content of the default kind.
+
 ### `packages/common/src/utils.ts::isEmptyNode`
 
 Whether a node can hold inner trivia: nothing in it owns sides, since a comment beside any child has that child to lead or trail. Emptiness is about side ownership, not about what renders.
@@ -1023,7 +1043,15 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. With `known`, the units whose source the caller knows are left to it and only the rest are aligned. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+
+### `packages/common/src/node-data.ts::KnownItems`
+
+The positions in one slot, before and after a rebuild, of the units whose source the rebuild's caller knows. A draft gives them, since each of its items remembers where it was read, so two equal units that swap places each keep their own comment.
+
+### `packages/common/src/node-data.ts::unsettledItems`
+
+A slot's items without the units in `settled`, so alignment pairs no other unit with one of them. Nodes stay, since they anchor the units around them.
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -2777,7 +2805,7 @@ Where a public name lives when it is not the stored slot of that name. `via`: th
 
 ### `packages/common/src/draft-kinds.ts::DraftKind`
 
-What a draft needs to edit a node of one kind. `build` builds it from stored slots. `many`, `texts` and `counts` name the slots that repeat, hold text, and hold a count of at least one; the last two are passed to `build` with every edit, since a builder refuses them absent. `crosses` lists the slots of other arms a filled slot clears, `branch` the slots of an optional branch with those that must be there for it to be, `settings` a list's options with their storage keys. `list` says the kind is read as an array of the items in one slot, whose bare wrappers are not shown. `name` makes a word from a string. `check` is the check of a finished node a staged one cannot run.
+What a draft needs to edit a node of one kind. `build` builds it from stored slots. `many`, `units`, `texts` and `counts` name the slots that repeat, that hold a node and may store it as its kind id, that hold text, and that hold a count of at least one; the last two are passed to `build` with every edit, since a builder refuses them absent. `crosses` lists the slots of other arms a filled slot clears, `branch` the slots of an optional branch with those that must be there for it to be, `settings` a list's options with their storage keys. `list` says the kind is read as an array of the items in one slot, whose bare wrappers are not shown. `name` makes a word from a string. `check` is the check of a finished node a staged one cannot run.
 
 ### `packages/common/src/draft-kinds.ts::DraftKinds`
 
@@ -2810,6 +2838,8 @@ A callback that throws, writes nothing or leaves something that cannot be made c
 One callback's edit of one node: the one it is opened on, or the one its steps lead to from there, for an edit of a whole tree through one of its views. Everything the callback can reach is a view over an item, and an item is a kind, what it started from (a stored node or a construction) and the slots written or read since. Views reach the edit through one token, which the end of the callback empties, so a view kept past it is refused and holds neither the edit nor the engine.
 
 Reads are lazy: an item reads a stored slot the first time it is asked for, without making a view of the stored child. A view, once shown, is the same object for as long as the item lives, wherever it is placed, so an edit through one place shows in every other. An item displaced from a list or a slot stays usable, and counts again if it is placed again. A node placed from another tree is refused when that tree changed since, unless something else took its place.
+
+A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia` (`DraftUnitView`), whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::constructor`
 
@@ -2853,7 +2883,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. The entries become comments when the node is made.
+Sets the sides it is given and leaves the others; an empty array clears one. The entries become comments when the node is made. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 
@@ -2862,6 +2892,14 @@ Makes the edited node, the whole tree's root when the edit was opened on one. An
 ### `packages/common/src/with-draft.ts::DraftEdit::end`
 
 Ends every view, list and builder of the callback, on success and on failure, and leaves nothing it handed out holding the engine.
+
+### `packages/common/src/with-draft.ts::UnitSite`
+
+Where a kind id was read: the item that holds it, the slot and its position there. The comments beside it are kept there, so they are found by it when the kind id is read or moved.
+
+### `packages/common/src/with-draft.ts::DraftUnitView`
+
+The view of a kind id in a slot that can hold a node. It has no text and no slots. It is a node to the callback's builders alone, which take it as the word it stands for.
 
 ### `packages/common/src/draft-list.ts::UNREAD`
 

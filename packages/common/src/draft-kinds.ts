@@ -13,6 +13,7 @@ export type DraftProperty =
 export interface DraftKind {
 	readonly build: (slots: Readonly<Record<string, unknown>>, options: object) => unknown;
 	readonly many?: readonly string[];
+	readonly units?: readonly string[];
 	readonly texts?: readonly string[];
 	readonly counts?: readonly string[];
 	readonly crosses?: Readonly<Record<string, readonly string[]>>;
