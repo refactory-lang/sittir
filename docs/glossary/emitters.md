@@ -1431,41 +1431,9 @@ The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pair
 
 Its `site` member interns a word site's refused-word map into `siteTableLiterals` by its entries' JSON, numbering the constants `_S<n>` in first-use order.
 
-### `packages/codegen/src/emitters/from.ts::emitNamespaceImports`
+### `packages/codegen/src/emitters/from.ts::IMPORT_CANDIDATES`
 
-```text
-/**
- * Emits the namespace import lines into the generated from.ts header.
- *
- * @remarks
- * Factories are accessed via `F.<name>`; types via
- * `T.<Kind>.Config` / `.Loose` / `.Fluent`. Collapsing to a namespace
- * import eliminates the per-factory import wall (~3kB in rust) to a
- * single line.
- *
- * @param lines - Output lines array to push into.
- */
-```
-
-`F` is the strict builders seen through `PlainBuilders`. A coercer has refused an untyped node at its own signature before it calls a strict builder, and its inner helpers type their results from the builder's parameters, which the builders' own generic overloads would leave untyped.
-
-```text
-// ---------------------------------------------------------------------------
-// Emission helpers for the from.ts header block
-// ---------------------------------------------------------------------------
-```
-
-#### body
-
-```text
-// Kind ids are baked into generated from.ts statically (`kindIdExpr:
-// TSKindId.<member>` above), so no call site needs the runtime
-// `kindIdFromName` resolver, and importing it would trip no-unused-vars.
-// `DELIMITER_IMPORT` is emitted unconditionally and PRUNED in finalize() when
-// the body never references `Delimiter` — whether any coercer carries a
-// delimiter guard depends on per-kind emission decisions made after this
-// preamble.
-```
+Every import the coercer module may carry; `usedImports` cuts each to the names the module's items and printed tables reference, so whether a name is imported follows from the text that uses it and not from a flag. Factories are reached through one namespace import.
 
 The grammar value imports are fixed (`TSKindId`, `KIND_NAMES`): a
 read `_separator` is passed to the factory as the kind id it was read as,
@@ -1528,21 +1496,9 @@ so no kind-to-text table is needed here.
 // never appear at runtime; no from() was emitted for them.
 ```
 
-### `packages/codegen/src/emitters/from.ts::emitInternedKindTable`
+### `packages/codegen/src/emitters/from.ts::internedKindTables`
 
-```text
-/**
- * Emits the interned resolver kind-list constants (dedup table) before
- * the per-node blocks, ensuring every `_KN` / `_super_X` identifier is
- * declared by the time it is referenced.
- *
- * @param lines - Output lines array to push into.
- * @param namedEntries - Map from supertype constant name to JSON literal.
- * @param kindTableLiterals - Array of numbered JSON kind-list literals.
- */
-```
-
-After the kind lists it declares each interned word site as `const _S<n>: ReadonlyMap<string, string> = new Map(<entries>)`.
+The interned resolver constants as items: the named supertype lists, the numbered kind lists (`_K<n>`) and the word-site maps (`_S<n>`). They come before the per-kind blocks, so each is declared by the time it is referenced.
 
 ### `packages/codegen/src/emitters/from.ts::leaf`
 
@@ -2010,6 +1966,8 @@ them; `_resolveOne` throws when a choice consists only of affixed leaves. An una
 keeps its whole-text pattern row, and a visible external scanner token authors its shape in `renderAs` so every
 factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an emitter error, never a last resort.
 ```
+
+A stored leaf's row carries `word: F.<builder>` when the kind is a word kind (`wordMakerOf`). `_buildGuardedText` and `_resolveBareText` make the word with it, after the site's lookup, only when a resolver passed a site; without one the row's guarded `factory` runs.
 
 ### `packages/codegen/src/emitters/from.ts::emitResolveByKindHelper`
 
@@ -9017,42 +8975,16 @@ Whether the loose row's parameter may be left out, where that differs from the s
 ### `packages/codegen/src/emitters/factories.ts::FactorySurface.param`
 
 ```text
-/** The parameter the two strings below are rendered from. */
+/** The parameter the three lists below are built from. */
 ```
 
 ### `packages/codegen/src/emitters/factories.ts::FactorySurface.params`
 
-```text
-/** Parameter list text, without the parentheses. */
-```
-
-### `packages/codegen/src/emitters/factories.ts::FactorySurface.looseParams`
-
-```text
-/** `params` with the parameter's type widened to what a COERCING caller
-	 *  may hand it — same label, same optionality, same rest marker.
-	 *
-	 *  Both tuple aliases are projections of these two strings
-	 *  (`paramsToTuple`), never independently composed. */
-```
-
-### `packages/codegen/src/emitters/factories.ts::FactorySurface.args`
-
-```text
-/** Forwarding call arguments for `params` (`...children`, `config`, …). */
-```
+The factory's strict parameter list (`Parameter`), without the parentheses. `rowParams` and `rowLooseParams` are the lists its `BuildArgs` and `LooseArgs` tuples are projected from.
 
 ### `packages/codegen/src/emitters/factories.ts::declarationParams`
 
-```text
-/** A parameter list as it must appear where an INITIALIZER is illegal — an
- *  overload declaration and a tuple element both reject `= {}`, so the
- *  defaulted parameter re-declares as an optional one. One rewrite, for
- *  every consumer including parameter lists resolved elsewhere
- *  (`constructorSurface`) that never passed through a `FactoryParam`. */
-```
-
-The rewrite consumes only the initializer (`= {}`), never what follows it: a defaulted `config` followed by a spelling `options?` keeps both parameters, so an all-optional kind with a registered option declares `[config?, options?]` in its `BuildArgs` / `LooseArgs` as its builder does.
+`declaredParameters` for a refusing form's parameter text (`RefusingParams.params`), which is not yet a list. It consumes only the initializer (`= {}`), never what follows it.
 
 ### `packages/codegen/src/emitters/factories.ts::paramText`
 
@@ -9064,20 +8996,13 @@ The rewrite consumes only the initializer (`= {}`), never what follows it: a def
 
 ### `packages/codegen/src/emitters/factories.ts::renderSurfaceParams`
 
-```text
-/** The strict and loose renderings of one parameter — the only place either
- *  string is composed. */
-```
+The strict, strict-row and loose-row lists of one parameter, the one place they are composed.
 
-It also answers the parameter's arity: 1, or none (unbounded) for a rest parameter. `resolveFactorySurface` adds 1 when it appends the spelling `options?`, so the count and the text come from the same parameter list. It passes the parameter's refusing form through as `generic`.
+It also answers the parameter's arity: 1, or none (unbounded) for a rest parameter. `resolveFactorySurface` adds 1 when it appends the spelling `options?`, so the count and the lists change together. It passes the parameter's refusing form through as `generic`.
 
 ### `packages/codegen/src/emitters/factories.ts::paramsToTuple`
 
-```text
-/** A parameter list as a tuple type — labels, optional markers and the rest
- *  element all survive verbatim. The tuple is a PROJECTION of the signature
- *  string, so the two can never spell the calling convention differently. */
-```
+A parameter list as a tuple type: labels, optional markers and the rest element all survive, and a default becomes `?` (`declaredParameters`). The tuple is a projection of the list the signature is printed from, so the two cannot spell the calling convention differently.
 
 ### `packages/codegen/src/emitters/factories.ts::looseValueOf`
 
@@ -9192,17 +9117,10 @@ A repeat-slot spread kind also accepts a single readonly array on its loose surf
 ### `packages/codegen/src/emitters/factories.ts::constructorSurface`
 
 ```text
-/** The parameters a form constructor declares for `kind` and how it
- *  forwards them — the target factory's own surface. An enum-of-literals
- *  target takes `value: <member-id union>` (`enumMemberDiscriminant`):
- *  there is no enum factory to forward text to.
- *
- *  `looseParams` is the same list widened to what a COERCING caller may
- *  pass, and is present only where the target's factory surface renders
- *  one: a text leaf accepts its own loose input already, and a separated
- *  list has no loose element rendering to project. Absent means "no loose
- *  form distinct from the strict one", which is what gates the loose
- *  mirror in `formLooseSurface`. */
+/** The parameters a form constructor declares for `kind` — the target
+ *  factory's own surface. An enum-of-literals target takes
+ *  `value: <member-id union>` (`enumMemberDiscriminant`): there is no enum
+ *  factory to forward text to. */
 ```
 
 #### body
@@ -9219,9 +9137,7 @@ A repeat-slot spread kind also accepts a single readonly array on its loose surf
 // The chain's final surface may declare a required param even
 // though an earlier hop's slot is optional (e.g. a `pub` arm
 // whose parenthesized group is optional): re-apply the lost
-// optionality to the single-value param form. `argOptional`
-// tells the caller to guard the forward — the target's own
-// overloads need not accept undefined for this param type.
+// optionality to the first parameter.
 ```
 
 #### body
@@ -10128,7 +10044,7 @@ A slot's resolver expression without keyword extraction: the single-kind fast pa
 
 The leaf registry's text-kind checks in lexical rank order — the value behind `_TEXT_KINDS_BY_RANK`, for callers outside the emitter. It is the model's `rankedTextChecks`, the one derivation the registry, the router and the slots' bare routes share.
 
-### `packages/codegen/src/emitters/from.ts::emitBareRoutingTables`
+### `packages/codegen/src/emitters/from.ts::bareRoutingTables`
 
 ```text
 /** The two tables `_resolveOne` routes bare kinds with. `_KIND_ID_STORED`:
@@ -12670,9 +12586,9 @@ The options parameter type of a generated list builder, a forwarding constructor
 
 Whether a type text has ` | ` outside every bracket pair, the test `parenthesizeUnion` applies.
 
-### `packages/codegen/src/emitters/from.ts::RAW_IMPORT`
+### `packages/codegen/src/emitters/from.ts::RAW_BINDING`
 
-The coerce module's import of the strict builders, under a name of its own so that `F` can be their plain view (`PlainBuilders`).
+`const F`, the strict builders seen through `PlainBuilders`, over the namespace import `RawBuilders`. A coercer has refused an untyped node at its own signature before it calls a strict builder, and its inner helpers type their results from the builder's parameters, which the builders' own generic overloads would leave untyped.
 
 ### `packages/codegen/src/emitters/from.ts::stringLeafTypesOf`
 
@@ -12685,10 +12601,6 @@ Whether any of a slot's resolved kinds has a number shape (`kindNumberShape`), w
 ### `packages/codegen/src/emitters/from.ts::optionalConfigCoercer`
 
 Prints the coercer of a kind whose single value may be left out: declared by an `OptionalConfigSeat` over `input` (`seatFunction`), with a plain `input?: <input>` implementation running `body`. `emitSingularChildrenFrom` uses it for both its forms.
-
-### `packages/codegen/src/emitters/from.ts::wordEntryOf`
-
-The `, word: F.<builder>` a stored leaf's registry row carries when the kind is a word kind (`wordMakerOf`), else nothing. `_buildGuardedText` and `_resolveBareText` make the word with it, after the site's lookup, only when a resolver passed a site; without one the row's guarded `factory` runs.
 
 ### `packages/codegen/src/emitters/factories.ts::listOptionDefaults`
 
@@ -14510,6 +14422,18 @@ A seat's signatures as overload declarations, the same signatures in the same or
 ### `packages/codegen/src/emitters/shared.ts::seatFunction`
 
 Prints a coercer declared by its seats: the zero-argument overload when the kind has an empty form (`withEmptyOverload`), each seat's signatures (`declaredOverload`), then the plain implementation and its body. It is the one place a seated coercer is written. A coercer is a function declaration and never a const typed by its seat: TypeScript checks a function against its overloads by a looser rule that never evaluates the refusal over the loose input, where a const assigns a plain implementation to the generic seat. That assignment costs type-check time and memory in every grammar, and for a loose input such as C#'s `global_statement` it fails as a union too complex to represent.
+
+### `packages/codegen/src/emitters/shared.ts::Parameter`
+
+One parameter of an emitted signature, held as data: label, optional marker, rest marker, type text and default. `optional` means the `?` is printed, so a parameter with an `initializer` does not set it. Factory surfaces hold lists of these, and a change to a list (a trailing `options`, leading options, an optional first parameter) edits an entry instead of rewriting text.
+
+### `packages/codegen/src/emitters/shared.ts::parameterListText`
+
+The text of a parameter list, without the parentheses. An empty list is empty text.
+
+### `packages/codegen/src/emitters/shared.ts::declaredParameters`
+
+A parameter list as it appears where an initializer is illegal: an overload declaration and a tuple element reject `= {}`, so a defaulted parameter is declared optional.
 
 ### `packages/codegen/src/emitters/shared.ts::appendParam`
 

@@ -986,6 +986,28 @@ export function refusingParam(
 const OPTIONAL_REFUSING = /^\.\.\.(\w+): \[(.*)\] & (RefuseUndeclared<\w+(?:, .+)?>)$/;
 const REQUIRED_REFUSING = /^(\w+): (\w+) & (RefuseUndeclared<\w+(?:, [^,]+(?:, true)?)?>)((?:, .*)?)$/;
 
+export interface Parameter {
+	readonly label: string;
+	readonly optional?: boolean;
+	readonly rest?: boolean;
+	readonly type: string;
+	readonly initializer?: string;
+}
+
+export function parameterListText(parameters: readonly Parameter[]): string {
+	return parameters
+		.map(({ label, optional, rest, type, initializer }) => `${rest ? '...' : ''}${label}${optional ? '?' : ''}: ${type}${initializer === undefined ? '' : ` = ${initializer}`}`)
+		.join(', ');
+}
+
+export function declaredParameters(parameters: readonly Parameter[]): Parameter[] {
+	return parameters.map((parameter) => {
+		if (parameter.initializer === undefined) return parameter;
+		const { initializer: _initializer, ...declared } = parameter;
+		return { ...declared, optional: true };
+	});
+}
+
 export function appendParam(params: string, param: string): string {
 	return params === '' ? param : `${params}, ${param}`;
 }
