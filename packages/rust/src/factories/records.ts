@@ -75,8 +75,7 @@ import {
 	leafTrailing,
 	handleRender,
 	handleEngine,
-	handleDispose,
-	LINK
+	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
@@ -692,6 +691,7 @@ function leafTokenRepetitionPatternText(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -701,7 +701,6 @@ function leafTokenRepetitionPatternText(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -14974,6 +14973,7 @@ function leafStringOpen(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -14983,7 +14983,6 @@ function leafStringOpen(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -15286,6 +15285,7 @@ function leafIdentifier(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -15295,7 +15295,6 @@ function leafIdentifier(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -19627,6 +19626,7 @@ function leafCharLiteralEmpty(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -19636,7 +19636,6 @@ function leafCharLiteralEmpty(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -24114,6 +24113,7 @@ function leafLineCommentExtraSlashes(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -24122,7 +24122,6 @@ function leafLineCommentExtraSlashes(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -24237,6 +24236,7 @@ function leafLineCommentRegular(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -24245,7 +24245,6 @@ function leafLineCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -24366,6 +24365,7 @@ function leafBlockCommentRegular(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -24374,7 +24374,6 @@ function leafBlockCommentRegular(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -28236,6 +28235,7 @@ function leafFloatLiteral(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -28245,7 +28245,6 @@ function leafFloatLiteral(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -28278,6 +28277,7 @@ function leafStringContent(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -28287,7 +28287,6 @@ function leafStringContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -28322,6 +28321,7 @@ function leafRawStringLiteralContent(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -28331,7 +28331,6 @@ function leafRawStringLiteralContent(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -28579,6 +28578,7 @@ function leafDocComment(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -28587,7 +28587,6 @@ function leafDocComment(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -28621,6 +28620,7 @@ function leafBlockCommentContent(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -28629,7 +28629,6 @@ function leafBlockCommentContent(
 		toJSON: refuseJSON,
 		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -29398,6 +29397,7 @@ function leafErrorSentinel(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -29407,7 +29407,6 @@ function leafErrorSentinel(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};

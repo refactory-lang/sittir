@@ -35,8 +35,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'handleToString',
 	'handleEngine',
 	'handleDispose',
-	'SELF',
-	'LINK'
+	'SELF'
 ] as const;
 
 export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
@@ -200,6 +199,7 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $textRef: textRef,',
 		'    $site: site,',
 		'    $words: words,',
+		'    $link: link,',
 		'    [RELEASE_COUNT]: releaseCount,',
 		'    $_layout: undefined,',
 		'    $text: leafText,',
@@ -209,7 +209,6 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
 		'    $engine: handleEngine,',
-		'    [LINK]: link,',
 		'    [SELF]: undefined as unknown as object,',
 		'    [Symbol.dispose]: handleDispose',
 		'  };',

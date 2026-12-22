@@ -5,7 +5,7 @@ import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfTo
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
-import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
+import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
 import { linkUnder, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -589,7 +589,7 @@ function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$
 	if (arena === undefined) return undefined;
 	refuseReleasedLeaf(leaf, arena);
 	const [holder, word, item] = siteOf(leaf.$site);
-	return arena.leafSide(holder!, word!, item!, side, leaf[LINK] ?? null);
+	return arena.leafSide(holder!, word!, item!, side, leaf.$link ?? null);
 }
 
 function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {

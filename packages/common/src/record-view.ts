@@ -22,7 +22,7 @@ import {
 	type RecordCell
 } from './record-cell.ts';
 import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutput } from './node-data.ts';
-import { CELL_WORD, isRecordPosition, ITEM, LINK, RELEASE_COUNT, type Link, type RecordHandle, type RecordPosition, type Routed } from './handle.ts';
+import { isRecordPosition, LINK, RELEASE_COUNT, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
 
 export function positionWords(position: RecordPosition): ChunkWords {
 	const own = (position as Partial<RecordHandle>).$words;
@@ -65,7 +65,7 @@ export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
 
 export function cacheOf(node: RecordHandle): Record<number, unknown> {
 	liveWords(node);
-	return (node.$cache ??= { [RELEASE_COUNT]: recordsOf(node.$tree).releaseCount, [LINK]: null });
+	return (node.$cache ??= { $link: null, [RELEASE_COUNT]: recordsOf(node.$tree).releaseCount });
 }
 
 function holderWords(holder: RecordPosition, length: number): { readonly words: ChunkWords; readonly start: number; readonly records: RecordWords } {
@@ -102,7 +102,7 @@ export function parsedPosition(tree: TreeHandle, at: number, link: Link | null =
 }
 
 function positionAt(tree: TreeHandle, at: number, kind: number, coordinate: NodeCoordinate, link: Link | null, word: number, item: number): RecordPosition {
-	return { $type: kind, $tree: tree, $at: at, $_layout: { at: coordinate }, [LINK]: link, [CELL_WORD]: word, [ITEM]: item };
+	return { $type: kind, $tree: tree, $at: at, $_layout: { at: coordinate }, $link: link, $cellWord: word, $item: item };
 }
 
 export function recordDelimiter(holder: RecordPosition): number | undefined {
@@ -176,17 +176,17 @@ export function parsedLeaf(arena: Arena, holder: number, kind: number, span: Byt
 export function holderLink(holder: RecordPosition, arena: Arena): Link | null {
 	const cache = (holder as Partial<RecordHandle>).$cache;
 	if (cache === undefined) return arena.linkOf(holder);
-	return cache[LINK] ?? (cache[LINK] = arena.linkOf(holder));
+	return cache.$link ?? (cache.$link = arena.linkOf(holder));
 }
 
 export function linkUnder(node: object, arena: Arena): Link | null {
-	return isRecordPosition(node) ? holderLink(node, arena) : ((node as Routed)[LINK] ?? (coordinateOf(node) as Routed | undefined)?.[LINK] ?? null);
+	return isRecordPosition(node) ? holderLink(node, arena) : ((node as Routed).$link ?? (coordinateOf(node) as RoutedCoordinate | undefined)?.[LINK] ?? null);
 }
 
 export function carryRoute<T extends object>(from: object, to: T): T {
 	const route = from as Routed;
-	if (route[LINK] === undefined) return to;
-	return Object.assign(to, { [LINK]: route[LINK], [CELL_WORD]: route[CELL_WORD], [ITEM]: route[ITEM] });
+	if (route.$link === undefined) return to;
+	return Object.assign(to, { $link: route.$link, $cellWord: route.$cellWord, $item: route.$item });
 }
 
 export function routeReadOf(node: object): ReadIdentity | undefined {

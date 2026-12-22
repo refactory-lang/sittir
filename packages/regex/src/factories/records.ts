@@ -53,8 +53,7 @@ import {
 	leafTrailing,
 	handleRender,
 	handleEngine,
-	handleDispose,
-	LINK
+	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
@@ -516,6 +515,7 @@ function leafPatternCharacter(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -525,7 +525,6 @@ function leafPatternCharacter(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -763,6 +762,7 @@ function leafPosixClassName(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -772,7 +772,6 @@ function leafPosixClassName(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -896,6 +895,7 @@ function leafClassCharacter(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -905,7 +905,6 @@ function leafClassCharacter(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -1243,6 +1242,7 @@ function leafFlags(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -1252,7 +1252,6 @@ function leafFlags(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -1648,6 +1647,7 @@ function leafDecimalEscape(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -1657,7 +1657,6 @@ function leafDecimalEscape(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -1741,6 +1740,7 @@ function leafCharacterClassEscapeText1(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -1750,7 +1750,6 @@ function leafCharacterClassEscapeText1(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -1786,6 +1785,7 @@ function leafCharacterClassEscapeText2(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -1795,7 +1795,6 @@ function leafCharacterClassEscapeText2(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -1831,6 +1830,7 @@ function leafUnicodeCharacterEscape(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -1840,7 +1840,6 @@ function leafUnicodeCharacterEscape(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -2011,6 +2010,7 @@ function leafUnicodePropertyValue(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -2020,7 +2020,6 @@ function leafUnicodePropertyValue(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -2053,6 +2052,7 @@ function leafControlEscape(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -2062,7 +2062,6 @@ function leafControlEscape(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -2097,6 +2096,7 @@ function leafControlLetterEscape(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -2106,7 +2106,6 @@ function leafControlLetterEscape(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -2199,6 +2198,7 @@ function leafGroupName(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -2208,7 +2208,6 @@ function leafGroupName(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -2245,6 +2244,7 @@ function leafDecimalDigits(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -2254,7 +2254,6 @@ function leafDecimalDigits(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};
@@ -3105,6 +3104,7 @@ function leafUnicodePropertyName(
 		$textRef: textRef,
 		$site: site,
 		$words: words,
+		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
@@ -3114,7 +3114,6 @@ function leafUnicodePropertyName(
 		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LINK]: link,
 		[SELF]: undefined as unknown as object,
 		[Symbol.dispose]: handleDispose
 	};

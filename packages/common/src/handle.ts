@@ -5,8 +5,6 @@ import type { LeafLiteral } from './leaf-literal.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
 
 export const LINK: unique symbol = Symbol('sittir.link');
-export const CELL_WORD: unique symbol = Symbol('sittir.cellWord');
-export const ITEM: unique symbol = Symbol('sittir.item');
 
 export interface RouteRoot {
 	readonly read: ReadIdentity | undefined;
@@ -22,9 +20,13 @@ export interface Link {
 }
 
 export interface Routed {
+	readonly $link?: Link | null;
+	readonly $cellWord?: number;
+	readonly $item?: number;
+}
+
+export interface RoutedCoordinate {
 	readonly [LINK]?: Link | null;
-	readonly [CELL_WORD]?: number;
-	readonly [ITEM]?: number;
 }
 
 export interface RecordPosition extends Routed {
@@ -36,13 +38,13 @@ export interface RecordPosition extends Routed {
 
 export interface RecordHandle extends RecordPosition {
 	readonly $words: ChunkWords;
-	$cache: { [slot: number]: unknown; [RELEASE_COUNT]?: number; [LINK]?: Link | null } | undefined;
+	$cache: { [slot: number]: unknown; $link?: Link | null; [RELEASE_COUNT]?: number } | undefined;
 }
 
 export type LeafSite = number | readonly number[];
 
 export interface LeafHandle {
-	readonly [LINK]?: Link | null;
+	readonly $link?: Link | null;
 	readonly $type: number;
 	readonly $tree: TreeHandle;
 	readonly $textRef: BuiltText;
@@ -88,7 +90,7 @@ export function callSetter(members: WithMembers, setter: string, args: readonly 
 	return node[WITH](node, setter, args);
 }
 
-export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site']);
+export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
 
 export function handleDispose(this: { readonly $tree: TreeHandle; readonly $at?: number }): void {
 	this.$tree.arena?.releaseHandle(this);

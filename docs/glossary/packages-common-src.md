@@ -1577,7 +1577,7 @@ The link a record a side holds is reached through: its holder's, when the holder
 
 ### `packages/common/src/built-arena.ts::SideRoute`
 
-How the entries of one side are reached: the link of the side's holder, and the side as `CELL_WORD` encodes it; each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' root names no read.
+How the entries of one side are reached: the link of the side's holder, and the side as an entry's `$cellWord` encodes it (`Routed`); each entry's index is its item. A caller with no holder view in hand, such as a side an object-storage tree keeps, passes none, and its entries' root names no read.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -2195,15 +2195,7 @@ The member every generated node holds itself under, set right after its literal 
 
 ### `packages/common/src/handle.ts::LINK`
 
-The member under which an arena view holds the last link of its route (`Link`): a record view or a built leaf holds the link its holder made; a parsed leaf holds it in its coordinate, the link of the record its `$node` names. A root holds a start link (`at` -1, no `link`), which carries the route's root. `null` marks a view no route reached, which `Arena::readOfView` refuses. The generated literals declare it at their end, beside `SELF`, so a view's shape never changes. A record view's slot cache holds the link the view makes for its own children under the same symbol (`holderLink`).
-
-### `packages/common/src/handle.ts::CELL_WORD`
-
-The member under which an arena record view holds the word of the cell its holder names it by: with `LINK` and `ITEM`, the last step of its route. `-1` for a root and for a step no caller recorded, such as a query hit's. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
-
-### `packages/common/src/handle.ts::ITEM`
-
-The member under which an arena record view holds its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root and for a step no caller recorded.
+The member under which a parsed leaf's coordinate holds the last link of its route: the link of the record its `$node` names (`RoutedCoordinate`). Every other view holds its link as `$link` (`Routed`). A symbol here because the coordinate is node data, whose plain keys cross to native and into copies.
 
 ### `packages/common/src/handle.ts::Link`
 
@@ -2215,7 +2207,19 @@ What a route starts at. A parse's root holds its read's identity (`read`), stamp
 
 ### `packages/common/src/handle.ts::Routed`
 
-The members a view's route occupies (`LINK`, `CELL_WORD`, `ITEM`). An arena view holds `null` or `-1` in one with nothing to say, never `undefined`: Vitest's `toEqual` counts every enumerable symbol member and then requires it defined, so an `undefined` one makes a view equal nothing.
+The members a view's route occupies.
+
+- `$link`: the link its holder made (`Link`). A root holds a start link (`at` -1, no `link`), which carries the route's root. `null` marks a view no route reached, which `Arena::readOfView` refuses. A parsed leaf holds its link in its coordinate instead (`RoutedCoordinate`).
+- `$cellWord`: the word of the cell its holder names it by. `-1` for a root and for a step no caller recorded, such as a query hit's. An entry of a side holds the side instead, as `-2` less the side's key (`siteKey`, or the side's code for the holder's own side), so no side reads as a cell.
+- `$item`: its item index in its holder's slot, 0 for a one-cell slot, or its index among a side's entries; `-1` for a root and for a step no caller recorded.
+
+They are string keys, declared beside `$at` in every view literal, because V8 defines each member of a literal after its first computed key one at a time: symbol keys made a deep read 15 to 27% slower. `HANDLE_FIELDS` keeps them out of a node's data. An arena view holds `null` or `-1` in one with nothing to say, never `undefined`, so views reached alike have equal members.
+
+A record view's slot cache holds, also as `$link`, the link the view makes for its own children (`holderLink`).
+
+### `packages/common/src/handle.ts::RoutedCoordinate`
+
+A parsed leaf's coordinate as the holder of its route: a parsed leaf is node data with no handle fields, so its link lies in the coordinate its record view stamped (`parsedLeaf`), under `LINK`. Its cell word and item are the coordinate's `$site`.
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 

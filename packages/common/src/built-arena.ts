@@ -14,7 +14,7 @@ import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
-import { CELL_WORD, HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, ITEM, LEAF_TEXT, LINK, RELEASE_COUNT, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type Routed } from './handle.ts';
+import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, LINK, RELEASE_COUNT, type LeafHandle, type LeafMaker, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type Routed, type RoutedCoordinate } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { Source } from './source.ts';
@@ -1874,7 +1874,7 @@ export class Arena {
 	}
 
 	#view(at: number, kind: number, words: WritableWords, cache: RecordHandle['$cache'], link: Link | null, word: number, item: number): object {
-		const position: RecordPosition & Pick<RecordHandle, '$words' | '$cache'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words, $cache: cache, [LINK]: link, [CELL_WORD]: word, [ITEM]: item };
+		const position: RecordPosition & Pick<RecordHandle, '$words' | '$cache'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $words: words, $cache: cache, $link: link, $cellWord: word, $item: item };
 		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
 	}
 
@@ -1887,7 +1887,7 @@ export class Arena {
 			this.#holdSites(placed);
 			this.#writeSites(record.at, placed, (key) => (keys ??= new Set(placed.map((side) => side.key))).has(key));
 		}
-		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data, word === undefined ? undefined : { [RELEASE_COUNT]: this.#releaseCount, [LINK]: null, [word]: child }, NO_READ_START, -1, -1);
+		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data, word === undefined ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child }, NO_READ_START, -1, -1);
 	}
 
 	/**
@@ -1974,12 +1974,12 @@ export class Arena {
 	}
 
 	linkOf(holder: RecordPosition): Link | null {
-		const link = holder[LINK] ?? null;
-		return link === null ? null : { link, word: holder[CELL_WORD] ?? -1, item: holder[ITEM] ?? -1, at: holder.$at, allocation: this.#allocations[chunkOf(holder.$at, this.format)] ?? 0, root: link.root };
+		const link = holder.$link ?? null;
+		return link === null ? null : { link, word: holder.$cellWord ?? -1, item: holder.$item ?? -1, at: holder.$at, allocation: this.#allocations[chunkOf(holder.$at, this.format)] ?? 0, root: link.root };
 	}
 
 	readOfView(node: object): ReadIdentity | undefined {
-		const link = (node as Routed)[LINK] ?? (coordinateOf(node) as Routed | undefined)?.[LINK] ?? null;
+		const link = (node as Routed).$link ?? (coordinateOf(node) as RoutedCoordinate | undefined)?.[LINK] ?? null;
 		if (link === null) throw new Error(UNROUTED_VIEW);
 		return link.root.read;
 	}

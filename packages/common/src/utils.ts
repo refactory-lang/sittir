@@ -1054,6 +1054,6 @@ export {
 	storedSlotValues,
 	type RefusedSlot
 } from './record-view.ts';
-export { callSetter, CELL_WORD, HANDLE, handleDispose, SELF, INPUT, isLeafHandle, isRecordPosition, ITEM, LINK, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Link, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+export { callSetter, HANDLE, handleDispose, SELF, INPUT, isLeafHandle, isRecordPosition, LINK, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Link, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
 export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith, patchCount, storeCount } from './built-arena.ts';
