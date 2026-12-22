@@ -1,170 +1,163 @@
-# A portable resolver: scopes, declarations and references
+# The project's portable resolver
 
-**Status:** draft for the user's review, 2026-12-10. Written by sittir-brainstorm. In review the same day, the user ruled where scope comes from, and that a slot's name says its role (§ Scopes, declarations and references). It is the first spec of the shipped portable transforms. The user's picks the same day:
-- "A portable resolver": "sittir gains scopes, definitions and references, stated as vocabulary facts the way `function_scoped` already is, so one resolver serves every language";
-- "File, then project": the end state links imports to exports across a project's files through a per-language module adapter, built in two phases, a file's scopes, declarations and references first; members (`obj.method`) stay out, since they need types;
-- "Language servers + fixtures": over the corpus projects, every identifier must resolve to the declaration its language's own server names; annotated fixtures pin each scoping rule; regex and scm, which have no server, use fixtures only.
+**Design revision, 2026-12-22.** Symbol resolution requires a [project](2026-12-22-project-context-design.md). A project can contain a single parsed root, an in-memory program with no output paths, or sources read from disk. The same resolver answers in each case. The public calls below are proposed API rows.
+
+This supersedes the 2026-12-10 “File, then project” split and the earlier proposal to finish a reference when building a file. Collecting facts from one tree remains useful. Only the project decides which binding a use denotes. For a symbolic reference, the project chooses a concrete spelling when printing. The decisions to take scope and slot roles from the vocabulary, keep one resolver across languages and check it against fixtures and language servers stand.
 
 ## Why
 
-The user, 2026-12-10, on what the shipped transforms are for: "I guess all three are goals". The three are everyday codemods, lowerings, and moving code between languages. Each needs to know what a name refers to:
-- rename changes a declaration and every reference to it, and must not capture a name in between;
-- inline puts a value where its references were, and the value's own names must still mean the same thing there;
-- extract needs the names its selection reads from outside it;
-- a lowering's temporaries need names nothing in scope already uses;
-- translation carries scope rules that differ: a JavaScript `var` belongs to its function, a Rust `let` to its block.
+A [transform](2026-12-10-portable-transforms-design.md) needs to know whether a rename captures another use, whether a moved expression still reads the same names and which values an extracted function takes as parameters. A lowering needs a free temporary name. Translation needs to preserve the distinction between a JavaScript function-scoped variable and a Rust block binding.
 
-sittir works on syntax today, so each of these would work by spelling, and shadowing would break it.
+A file boundary can't answer these questions. Two Go sources can declare names in one package while keeping their imported names separate. One Rust source can contain several modules. A generated program can already have a service that extends a model before either has an output destination. In all three examples the project knows the logical scopes in which the names occur.
 
 ## Today
 
-- **No resolution.** sittir parses, builds, queries, edits and renders trees. A name is a leaf's text, and nothing links a use to its declaration.
-- **The vocabulary already states some scoping as paths.**
-  - `declaration.variable.reassignable.function_scoped` is JavaScript's `var`. The `javascript-bindings` feature adds it beside `let` (`declaration.variable.reassignable`) and `const` (`declaration.variable.constant`).
-  - The `scope-declarations` feature holds Python's `statement.global` and `statement.nonlocal`. `dynamic-scope` holds JavaScript's `with` (`statement.scope`).
-  - The `modules` feature and its sub-features hold imports (`statement.import`, with `names` and `module`), the bindings they declare (under `declaration.import` and `declaration.export`), wildcards and exports (the bindings spec §3.6). `package-clauses` holds Go's and Java's package clause, and `visibility` holds access levels.
-  - A name is an `identifier` (`$value`), or an `identifier.qualified` (`name`, `qualifier`).
-- **Not every difference is a path yet.** Python's `x = 1` declares `x` in its function, while Rust's and TypeScript's assignments declare nothing. All three are `expression.assignment`.
-- **Tree-sitter's scope queries don't fit.** Of the upstream grammars installed, only javascript's and typescript's ship `locals.scm`. go's, python's and rust's ship none (their name queries are `tags.scm`), and java's and csharp's are not checked. Such queries are written per grammar, for highlighting, not for exact answers.
-- **The engine.** The native engine is the source of truth. `createEngine({ api: 'portable' })` returns a portable engine, in preview, and the published Rust API is approved. The corpus reference gives each grammar a project at a pinned commit: next.js, tokio, django, prometheus, guava, aspnetcore, nvim-treesitter, and next.js's regex literals.
-- **Prior art.**
-  - Scope graphs model name resolution as scopes joined to their parents, declarations held in scopes, and references resolved along the joins. An import joins a module's scope to another module's declarations (Néron, Tolmach, Visser and Wachsmuth, "A Theory of Name Resolution", 2015).
-  - GitHub's stack graphs apply that model to tree-sitter grammars, with each language's rules written in its own graph language. sittir's difference is that the rules are written once, in the vocabulary.
+Sittir parses, builds, queries, edits and renders trees. The grammar gives an identifier its spelling. The following vocabulary facts give the resolver a starting point.
+
+- `declaration.variable.reassignable.function_scoped` describes JavaScript's `var`. The `javascript-bindings` feature adds it beside `let` and `const`.
+- The `scope-declarations` feature describes Python's `statement.global` and `statement.nonlocal`. The `dynamic-scope` feature describes JavaScript's `with` as `statement.scope`.
+- The `modules` features cover imports, bindings, wildcards and exports. The [bindings design](2026-09-13-bindings-and-vocabulary-design.md) defines the import forms. The `package-clauses` and `visibility` features give package declarations and access levels.
+- An `identifier` carries `$value`. An `identifier.qualified` holds a `qualifier` and a `name`.
+
+Some paths need further distinctions. Python's `x = 1` can establish a local binding. In Rust and TypeScript the same assignment path ordinarily writes an existing binding. The vocabulary census identifies those differences before the native tables are fixed.
+
+The original survey found `locals.scm` in the installed JavaScript and TypeScript grammars and only `tags.scm` among the name queries of Go, Python and Rust. Java and C# were unchecked. The queries vary by grammar and give insufficient information for this contract. The underlying model of joining scopes comes from Néron, Tolmach, Visser and Wachsmuth, *A Theory of Name Resolution* (2015). GitHub's stack graphs apply a related approach to Tree-sitter. Here, the grammar's vocabulary supplies the rules.
 
 ## Goals
 
-- **One resolver, whose rules are vocabulary facts.** A path states its scoping, as `function_scoped` does today. A language's rules are the paths and features its bindings compose, and the resolver has no branch on a language.
-- **File, then project.** The first phase resolves names within a file. The end state links a project's files: an import resolves to the export it names, through one module adapter per language. The adapters are the only code written per language.
-- **Every answer is checked against the language's own server.** Over each corpus project, the resolver's answer for each reference matches what the server's `textDocument/definition` names. It is reported per grammar, with a floor that only rises. Annotated fixtures pin each scoping rule in each language that has it, and regex and scm use fixtures only.
-- **Built trees resolve as parsed ones.** The resolver reads slots and leaf text, not source, so a transform can check what it built before rendering it.
-- **Nothing when unused.** Parse, render and query do no resolution work and pay nothing for it.
+- An engine opens a project. Every semantic question goes to that project, including a question about only one root. There is no independent public resolution object or caller-supplied resolver environment.
+- The native resolver's tables are the project's register. Parsed syntax, project constructions and explicit registrations contribute facts to the same tables.
+- One grammar-independent implementation consumes generated roles. Each language's module adapter supplies its module relationships and predeclared names.
+- Project work is opt-in. Ordinary engine parsing, building, querying and rendering acquire no project state or traversal.
+- The project can resolve and check a program before printing. It can also verify that each printed occurrence still denotes its intended binding.
 
 ## Non-goals
 
-- **Members.** `obj.method` needs the type of `obj`, so a member access resolves its object's name only. Names reached through a type (inherited members, methods called on a value, associated items, overloads) are out. A class's own members, named unqualified inside its body, resolve through the class's scope.
-- **Expansion.** Macros, preprocessors and source generators are not expanded. A name only an expansion declares is unresolved.
-- **Dynamic scope.** Inside `with`, and for names reached through `eval`, `exec` or `globals()`, a name is unresolved, with the reason "dynamic".
-- **Outside the project.** A name imported from a dependency resolves to its import, and the import, followed, is external. So is a name the language predeclares (`len`, `String`, `console`). A dependency's sources aren't read.
-- **Across languages.** A TypeScript import of a `.js` file, or Rust's FFI, is not followed.
-- **Updating after an edit.** A resolution answers for the tree it was made from. After an edit, the caller resolves again.
+- **Type inference and overload selection.** For `obj.method`, resolve `obj` and classify the property as a member. Unqualified names can resolve through a class scope where the language permits it. A set of declared overloads can share a binding without the resolver selecting a signature by argument types.
+- **Expansion and dynamic evaluation.** Leave names available only through macro expansion, preprocessors or source generators unresolved. Report names affected by `with`, `eval`, `exec` or `globals()` as dynamic when static lookup cannot settle them.
+- **Other languages and dependency sources.** Follow supported module relationships within one language. Dependency exports can be registered as external. Leave dependency implementations outside the project. A TypeScript import spelled `./types.js` can name the project's `types.ts` through its adapter. This does not require resolving JavaScript source as TypeScript.
+- **Maintaining old answers through edits.** Recompute affected answers before use. An implementation can rebuild all semantic tables for correctness. Incremental maintenance is optional.
 
-## Anti-goals
+## Scopes, declarations and references
 
-- **No guessing.** A reference the rules can't settle is unresolved, with its reason. It is never resolved by spelling alone.
-- **No resolver code per language** outside the module adapters. A rule two languages state differently is two paths or a feature, never a test of the language.
-- **No lookup by kind name when resolving.** A kind's role is stamped from its path when the grammar is generated, as kind ids are, and the resolver reads the stamp.
-- **The oracle is never the resolver.** No resolution asks a language server. The servers only check the answers.
+A **scope** holds bindings. Its parent and any permitted module relationships determine where lookup continues. The project starts with a logical root scope. Each tree contributes facts in a logical scope chosen by the project and the language rules. A source path can supply evidence for module membership. It never serves as the identity of a scope. A language can give imports in a particular source their own visibility boundary.
 
-## The end state
+A **declaration site** is the occurrence that introduces a name. A **binding** is what that name denotes. It belongs to a scope and can occupy one or more namespaces. Several declaration sites may contribute to one binding. The same spelling in the same scope can also introduce distinct bindings. Each has its own visibility rule.
 
-### Scopes, declarations and references
+A **reference** is a use, distinct from the vocabulary's `references` feature for forms such as `&x`. Classify it through the slot that holds it. A concrete use has a spelling to look up at an occurrence. A symbolic use has a target supplied by the project and may have no spelling yet. The read-only `$reference` field identifies that target. Reading it creates no occurrence. Only a placement can contribute to `project.references(binding)`.
 
-- **Scope comes from the vocabulary itself.** Each declaration is a scope for the declarations inside it, and so is each block (`statement.block`), the one scope that isn't a declaration. A file holds its top-level declarations, and its parent is its package's or module's scope, in the project tier. The user, 2026-12-10: "We know scope from the vocabulary itself"; "Declarations inside declarations are scoped to the declaration containing it".
-- **What else holds names is a declaration.** Lambdas, catch clauses, for-each loops, comprehensions, `if let` and match arms are declarations. Where one's path lives elsewhere, as `expression.lambda` does, the vocabulary aliases it into the declaration namespace, so it is still an expression where it's used. The user, the same day: "Arguably with the exception of block, the rest should be declarations…. (Or aliased to the declaration namespace)".
-- **A declaration is a path under a `declaration` level:** the host's, or a sub-grammar's mirror of it (`pattern.declaration.variable`, `type.declaration`), or a host path aliased into the host's (`expression.lambda`). No alias crosses a sub-grammar's boundary (the bindings spec §3.5, rule 2), so a pattern's or a type's own declarations sit in its mirror, not in the host's.
-- **A declaration's identity is its identifier-typed `name` slot**, in its parent (the user, 2026-12-10). A declaration whose names are a pattern (`let (a, b)`, a destructured parameter) declares the names its pattern binds. An import's declared name is its `name`, and the side it imports is a reference.
-- **A slot's name says its role** (the user, 2026-12-10). A slot that holds a reference is named for the declaration it references (`parameter`, `method`, `module`), or for its role where that varies: a call's target is its `callee`. The vocabulary renames plan's § D (`docs/superpowers/plans/2026-12-03-vocabulary-compiler-names.md`) holds the census of reference slots and their names. A qualified identifier's own `qualifier` and `name` spell it, as `$value` spells a bare one: the slot holding it says its role, so `namespace A.B {}` declares and `A.B.f()` refers.
-- A **reference** is any other name: an `identifier` in an expression, a type, or a pattern that reads. It resolves to the declarations of its name in the nearest scope that holds one visible at that point. Here a reference is a use of a name, not the vocabulary's `references` feature (`&x`).
-- An `ERROR` is opaque: names inside it are neither declarations nor references.
+A detached syntax node has no project meaning. The project identifies an occurrence by its registered tree and route to the site, including the slot and list position where needed. A copied subtree contributes a separate occurrence at each placement. A route can describe a name in a scalar slot as well as one held by a node. Never recover identity from the text, an arena address, an output path or the JavaScript object a builder returned.
 
-### The facts
+### Registration
 
-For each path, the vocabulary states:
-- **Where a name lands**: in the nearest enclosing declaration or block. A `function_scoped` declaration's name skips both and lands in the nearest function: a function, a method or a lambda (the user, 2026-12-10, "Nearest function"), so `for (var i = 0; …)` declares `i` in its function, not its loop.
-- **Namespace**, from the sub-grammars. A reference looks in the namespace of the level its identifier sits in: `type.identifier` among types, the host's `identifier` among values, a macro metavariable among metavariables, and a role-named slot in its role's (`label` among labels). A declaration's namespace is its path's: `declaration.type.*` and type parameters declare types, a TypeScript class or enum declares a type and a value, and Rust's lifetimes, labels and macros are namespaces of their own.
-- **Visible from**: from the declaration on, so each Rust `let` or Go `:=` shadows the one before; or in the whole scope, as a function declaration, a JavaScript `let` named in an earlier closure, Python's locals and a class's members are.
-- **Redirects**: `statement.global` binds its names in the file's scope, and `statement.nonlocal` in the nearest enclosing function's.
-- **Hidden from nested functions**: a Python class body, whose names its methods don't see.
-- **Opaque**: `statement.scope` (`with`). A name in its body is unresolved, with the reason "dynamic".
-- **Imports and exports**, in the project tier: the names an import declares, its module, and whether it is a wildcard (the bindings spec §3.6); the names a file exports, from the `modules` and `visibility` features.
+`project.parse(source, origin?)` contributes a parsed root. An optional source origin helps the adapter interpret the input. `project.add(rootOrRoots, { in: scope })` contributes roots in a selected logical scope, defaulting to the project root. Neither operation requires an output destination.
 
-Where two languages give one path different rules, the vocabulary splits the path, a feature carries the difference, or a language's bindings alias its kind to the path whose rule it follows, as `javascript-bindings` carries `function_scoped`.
-- **Python's locals** belong to their function: an assignment that binds, a loop variable, `with … as`, `except … as` and a `case` capture. Python's bindings alias them to `declaration.variable.reassignable.function_scoped` (the user, 2026-12-10, "The function_scoped path"; of `x = 1`, "really should be aliased to declaration.variable…. In Python"). Python's lambdas and comprehensions are still scopes.
-- **A Rust pattern's bare name** binds unless it already names a constant or a unit variant.
+A declaration construction’s `$reference` can identify a provisional target before the declaration is added. A selected declaration occurrence or binding exposes the same field. For multiple names or distinct placements, select the particular site first. Once the project knows the declaration and use sites, it checks the target, namespace and access. An unplaced construction creates no visible binding. A target that has yet to be admitted remains pending. Refuse to print a surviving use whose target still cannot be identified unambiguously. The project owns these links outside the concrete syntax and outside any callback's draft lifetime.
 
-The facts are written on the path's interface, beside its slots, and codegen's vocabulary reader reads them as it reads a member's flag. Their spelling comes from the census.
+### Example
+
+```rust
+let x = 1;
+let x = x + 1;
+consume(x);
+```
+
+| Occurrence | Binding |
+| --- | --- |
+| First declaration | A |
+| Second declaration | B |
+| Read in the second initializer | A |
+| Read in the call | B |
+
+Renaming B to `y` gives `let y = x + 1;` and `consume(y);`. A retains its original declaration and read. In a Python function, repeated ordinary assignments to `x` instead contribute to the same local binding. A repeated JavaScript `var` and TypeScript overload declarations can also share a binding where their rules permit it.
+
+This replaces the earlier rule returning every declaration of the spelling in the nearest scope. First choose the binding visible at the use. Its declaration sites are then available together.
+
+## The facts
+
+The [vocabulary interfaces](2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots) are the sole source of declaration and slot facts. An individual fact can be inherited by a refinement. Where two languages differ, split the path, supply a feature or alias a kind to the appropriate path in the language's bindings. The shared resolver never branches on a language name.
+
+| Fact | Contract |
+| --- | --- |
+| Scope | A declaration holds declarations within it. A block (`statement.block`) also provides a scope. A name introduced by the declaration ordinarily lands in its enclosing scope. |
+| Declaration sites | Use the identifier-typed `name` in its holder. Follow declared routes through `names`, `declarators` and patterns. Enumerate all the sites in `const a = 1, b = 2` or `let (a, b)`. |
+| Reference sites | The holding slot gives the role, including `callee`, `parameter`, `method` or `module`. A qualified identifier's segments spell a declaration in `namespace A.B {}` and a use in `A.B.f()`. Distinguish a property key from a lexical read and record both roles when a shorthand combines them. |
+| Destination | A function-scoped declaration skips intervening blocks and loops to reach the nearest applicable function, method or lambda. At top level use the language's enclosing scope. |
+| Namespace | A type position looks among types and an expression among values, subject to its slot role. A TypeScript class or enum can contribute to both. Include role-specific namespaces such as labels and the distinct spaces for Rust lifetimes, macros and macro metavariables. |
+| Visibility | Specify which regions can see the binding and when visibility starts. A Rust `let` starts after its initializer. A later JavaScript `let` can bind a name in an earlier closure. Resolving a name says nothing about whether its value has been initialized. |
+| Repetition | State whether a site introduces a fresh binding, contributes to an existing one, writes an existing binding or conflicts. For Go `x, y := …`, an existing same-block variable `x` can be reused while `y` is introduced. A declaration in an outer block can instead be shadowed. |
+| Redirection and hiding | Python `global` redirects to the module scope. `nonlocal` searches outward for the nearest enclosing function scope **that binds the name**. Ordinary methods skip the Python class body's local names. |
+| Imports, exports and access | Record the local binding, imported side, module, alias, wildcard, export name, namespace and visibility as applicable. Keep the local binding and the binding reached through the import distinguishable. |
+| Opaque regions | Ignore names inside `ERROR`. Keep parse diagnostics. A dynamic scope that prevents a reliable answer yields the dynamic reason. |
+
+Lambdas, catch clauses, for-each loops, comprehensions, `if let` and match arms can hold declarations. The vocabulary aliases such forms into the appropriate declaration namespace, preserving the expression role of `expression.lambda`. A sub-grammar keeps its own mirror, such as `pattern.declaration.variable` or `type.declaration`. No alias crosses a sub-grammar boundary. The [vocabulary census](../plans/2026-12-03-vocabulary-compiler-names.md) records slot names and roles.
+
+The destination and visibility rules can differ even where the syntax has the same shape. In a Python function, binding assignments, loop variables, `with … as`, `except … as` and case captures use the function-scoped rule unless redirected. Lambdas and comprehensions still have scopes. In a Rust pattern, a bare name can refer to a visible constant or unit variant. Collect a candidate first. If the project lacks the context that would distinguish a reference from a new binding, report the uncertainty.
 
 ### Compiled into each grammar
 
-The bindings compiler takes each fact from its path to the kinds the path binds, and codegen writes each kind's role into the grammar's crate, as it writes kind ids. A kind no path claims opens no scope and declares nothing, and a name under it takes its role from the nearest kind that has one. A name no role reaches is reported as unclassified, never guessed.
+The bindings compiler follows each path to the admitted kinds, forms and slots. Codegen emits the role and required slot routes for the grammar's crate. Read the composed slot’s target declaration kind-set separately from its syntax. The project projection wraps admitted targets in `RefTo<Kind>`. Infer the namespace at each occurrence from its holding slot and active form. Check the binding and any alias restrictions in that namespace. A single class target may have type and value uses. An import or export can carry multiple namespaces. A call through a parameter resolves to that parameter. Do not skip it in search of a function declaration. A kind ID alone may leave a choice between forms. Use the same generated discriminator and slot model as the portable reader. Report route gaps under the vocabulary's inventory rules. Reject malformed routes and contradictory stamps at generation. Use the role of the enclosing slot through transparent wrappers. Record a name for which no role applies as unclassified.
 
-### Where it runs
+## Where it runs
 
-There is one implementation, native, in `sittir-core`, over the tree's navigation. It answers in both storages, for built and parsed trees. JavaScript reaches it through the engine, and Rust tool authors through the published crates. The module adapters run beside it and read a project's files natively.
+The project owns one native implementation in `sittir-core`. JavaScript and the published Rust API reach it through their project surfaces. The native walk uses the same slot roles in object and arena storage. The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs concrete ownership, routes and view expiry.
 
-### What a caller asks
+1. **Collect.** For each registered tree, collect scope boundaries, candidate sites, reads and writes, import and export facts and their routes in tree order. Use model slots and leaf text. A built tree needs no source buffer. This step can run independently for a tree.
+2. **Bind.** Join the contributions in their logical scopes, including explicit registrations. Apply namespace, destination, merge, redirection and visibility rules. Establish scope-wide declarations before resolving earlier uses. Resolve context-dependent candidates against available module and lexical facts. Defer a decision that needs missing context.
+3. **Resolve.** At a concrete use, consider candidates in the applicable namespace visible at that precise point. Follow the permitted scope and module relationships in the language's lookup order. An unambiguous answer identifies one binding. Record the inverse relation from binding to uses. Keep alias and export edges so changing a local alias can leave its imported name intact.
+4. **Recheck.** A change to one contribution can affect uses elsewhere, even through a wildcard import or a newly shadowing name. Refresh those answers before exposing them. Check that a held occurrence or target still identifies its original site. Refuse stale or foreign inputs. Reusing a spelling or a route after replacing a tree must never silently retarget a reference.
 
-- **Of one tree:**
-  - for a reference, its declarations, or why it has none (`external`, `dynamic`, `member`, `undeclared`, `unclassified`). A scope can declare one name more than once and still mean one name: Python's repeated assignments, a repeated `var`, and TypeScript's overloads with their implementation. Each Rust `let` is a new name that shadows the last;
-  - for a declaration, its references, in tree order;
-  - what a name would resolve to if written at a given point, so a transform can tell whether a new name is free or would be captured;
-  - a subtree's free names: the references inside it that resolve outside it.
-- **Of a project:** the same questions across its files, with imports joined to exports, and the reverse of a reference's: how a file would write a given declaration, by its own name, through an import the file has, or with one it needs. The project, how names get into it, and the order that question tries are the project design's (`2026-12-22-project-context-design.md`).
+Store the facts and occurrence locations independently of borrowed handles. Keep no live read, syntax owner, parent link or project stamp in a name record. A failed change preserves the previous project state. A project may discard and recompute derived facts.
 
-The calls' names follow the engine's and the Rust API's conventions. The plan lists them as API rows for the user.
+## What a caller asks
 
-### Module adapters
+All names below are illustrative. The [project design](2026-12-22-project-context-design.md) owns the public surface and the lifetime of project values.
 
-The project tier has one adapter per language, the only code written per language. Each turns an import's source into the files it names and the declarations those files export:
-- TypeScript and JavaScript: relative paths, `package.json` exports, `tsconfig.json` paths;
-- Python: package roots and relative imports;
-- Rust: the crate root, `mod` files, and paths through `crate::`, `super::` and `self::`;
-- Go: `go.mod`'s module path, with one scope per package across its files;
-- Java: packages by directory, where a package's classes are seen without an import;
-- C#: namespaces across the project's files, and `using` directives.
+| Question | Answer |
+| --- | --- |
+| `project.find(name, { in: scope, namespace })` | An array of matching bindings. Both filters are optional. An empty result is valid. The search alone cannot decide which binding a use denotes. |
+| `project.resolve(occurrence)` | The binding at this declaration site or use, with its contributing declaration sites, or the reason the project cannot resolve it. Select the name site for a declaration introducing multiple bindings. A local alias remains distinguishable from its ultimate target. |
+| `project.references(binding)` | Uses of the selected binding in tree order within each contribution. Retain enough information to follow an import to its target separately for a project-wide rename. |
+| `project.lookup(name, { at, namespace })` | The answer if this name were written at this point. Use it for capture checks, including reverse capture. |
+| `project.freeNames(subtree)` | Uses inside the selected occurrence that bind outside it. Surface unresolved uses separately so a transform cannot silently move them. |
+| `declaration.$reference`, `binding.$reference` | A reusable [`RefTo<Kind>`](2026-12-22-project-context-design.md#typed-references) for one target. A declaration construction can supply it before admission. Read it from a selected project binding for registered names or after resolving an existing use. |
 
-The adapter also answers the reverse: how one file of the project names another in an import (`types.ts` from `wrap.ts` is `./types.js`).
+Distinguish external names, dynamic lookups, members requiring type information, undeclared names, unclassified roles, ambiguous candidates and missing project context. Keep occurrence information for diagnostics. A name reached through an external import has a local binding and an external target. Never guess the target from a spelling, select the first search result by default or ask a language server during resolution.
 
-The adapter also supplies the outermost scope: the names the language predeclares, such as Go's universe block, Rust's prelude, Python's builtins, JavaScript's globals and `java.lang`. A reference to one is external.
+## Module adapters
 
-In the file tier, a name another file of the same package declares (Go, Java, C#) is undeclared, and so is a predeclared name. The project tier resolves both.
+The language adapter supplies the logical relationships that depend on the module system. With parsed input, use known source origins and configuration as evidence. Generated contributions can join logical scopes without any source origin. An adapter supplies the outermost predeclared names where known, such as Go's universe, Rust's prelude, Python's builtins, JavaScript globals or `java.lang`.
+
+| Language | Module evidence and relationships |
+| --- | --- |
+| TypeScript and JavaScript | Script versus module scope, relative imports, package exports and configured path mappings |
+| Python | Package roots and relative imports |
+| Rust | Crate root, inline and external modules, `crate::`, `super::` and `self::` |
+| Go | Module path and package scope shared by sources with distinct import visibility |
+| Java | Package membership and package-visible types across compilation units |
+| C# | Shared namespaces and `using` directives when bindings are available |
+
+### When printing
+
+A symbolic reference identifies its target before any output is chosen. Check each occurrence against logical scope, namespace and visibility as soon as the project has its context. An unplaced expression may still need the scope of its eventual use. A physical arrangement cannot grant access that the program forbids.
+
+The layout in `project.print(layout)` maps destinations to registered top-level contributions. The adapter answers the reverse question of how a proposed destination can reach a target. The project materializes qualified names and any required imports and exports for surviving occurrences. It checks the whole proposed output together using the same resolver. Map each materialized use through any generated alias to its intended declaration. Check that existing uses keep their meaning. Refuse a layout that would introduce capture, lose visibility or require an unsupported module relationship. Printing leaves the logical program available for a different layout.
 
 ## Verification
 
-- **Fixtures.** Each fact has an annotated source in each language whose composition has its path. A comment line under a source line puts a caret under a name and says what it is: a declaration with a label, a reference to a label, or unresolved with its reason. regex and scm keep their expectations in a file beside the source, since a regex has no comments. Their names are a named group and its backreference, and a capture and the predicates that name it (not checked: how their paths spell these). The hard cases each have one:
-  - hoisting, and a closure over a later `let`;
-  - a `var` inside a loop, read after the loop, and a Python loop variable read after its loop;
-  - shadowing by a later `let` or `:=`;
-  - `global` and `nonlocal`, and a method that doesn't see its class body's names;
-  - a Rust pattern's name that is a constant;
-  - a type and a value of the same name;
-  - a wildcard import.
-- **The oracle.** Each grammar runs over its corpus project at the pinned commit, with pinned server versions: typescript-language-server, rust-analyzer, pyright, gopls, jdtls, and a C# server not yet chosen.
-  - For every reference the resolver answers, the oracle asks `textDocument/definition` at the reference's position, driving the server as lsproxy does. It agrees when the server's location is one of the declarations' names.
-  - An `external` answer agrees when the server's location is outside the project.
-  - The report gives, per grammar: agreed; disagreed, with both answers; unresolved, by reason; no answer from the server; and out of scope (a member).
-  - The file tier counts only references the server places in the same file. The project tier counts all of them.
-- **Floors.** Each grammar's agreement is a floor in the corpus workflow's baseline, and it only rises. The oracle runs in the corpus workflow, as the corpus reference does, not on every push.
-- **Not checked:** whether each server loads its corpus project within CI's time and memory. aspnetcore and guava are large, and next.js's types need its dependencies installed. The census measures each one. A grammar whose server can't load its project is reported as fixtures only, never as passing.
-- **Cost.** A paired benchmark row times resolution per file against parse, on ARM64, the perf reference. The existing parse and render rows don't move.
+- **Annotated fixtures.** Label each declaration site, its binding, each use and each expected refusal. Assert the exact declaration sites and inverse references for each binding. Include the Rust example, repeated Python assignments, TypeScript overloads, Go mixed redeclaration, hoisting, a closure over a later `let`, a loop-scoped shadow and a `var` or Python loop variable read after the loop. Include a three-function `nonlocal` search through an intermediate function that lacks the binding, `global`, a method skipping its class, a constant in a Rust pattern, a type/value pair, an alias and a wildcard. Check named groups and backreferences in regex and captures and predicates in scm with sidecar fixtures once the bindings exist.
+- **Project boundaries.** Compare both storages and equivalent parsed and constructed programs. Resolve an in-memory program before assigning paths. Print one layout together and another split across destinations. Verify the same targets in both, reject a layout that captures a use and confirm the prior project is unchanged. Test two placements of identical syntax under different scopes, two projects on one engine and invalidation after a change in another contribution.
+- **Oracle.** In the corpus workflow pin the source revisions and language servers. Use typescript-language-server, rust-analyzer, pyright, gopls and jdtls, and select a C# server when supported. Ask `textDocument/definition` for each reference within the measured scope and normalize returned locations to declaration sites. Compare full sets where the server exposes them. Record a partial server answer separately when it exposes only a representative of a merged binding. A single matching location cannot establish that extra sites are correct. An external target agrees when the server places it outside the project. Keep exact fixture checks even when a server supplies no answer.
+- **Reporting.** Per grammar, count agreements, disagreements with both answers, partial answers, unresolved by reason, no answer and out-of-scope members. Report the coverage denominator alongside the agreement floor. Preserve the existing corpus ratchets. Measure startup, memory and answer coverage for Next.js, Tokio, Django, Prometheus, Guava and ASP.NET Core. A server that cannot load its project is reported as fixtures only. Regex and scm use fixtures only.
+- **Costs.** Measure collection and resolution separately against parsing on the ARM64 reference. Report costs per tree and per project. Ordinary parse and render rows must remain unchanged. Check queries locally on built packages as specified by the TextRef design.
 
 ## Phases
 
-0. **Census.** For each grammar:
-   - the paths that declare, redirect and hide, and the constructs that hold names but aren't declarations yet, to alias;
-   - where one path's rules differ between languages;
-   - names under kinds no path claims;
-   - each server over its corpus project: load time, memory and answers.
-1. **File tier.** The facts in the vocabulary, their stamps in each grammar, the native resolver, the fixtures, and the oracle on same-file references.
-2. **Project tier.** The module adapters, and the oracle on every reference. The project itself comes before both tiers: the project design's first phase registers names by hand, in the tables the file tier then fills.
+The [roadmap](../plans/2026-12-22-project-roadmap.md) connects the [first two milestones](../plans/2026-12-22-project-context.md), [source integration](../plans/2026-12-22-project-modules.md) and [transforms](../plans/2026-12-22-portable-transforms.md). The phases describe what the project can answer at each step. The resolver stays internal throughout.
 
-The transform specs follow: the foundation and codemods, then lowerings, then translation.
+1. **Vocabulary census and in-memory resolution.** Inventory declaration and reference routes, missing aliases, language differences, redirections, visibility, unclaimed names and oracle feasibility. Generate the facts. Open a project, accept parsed input and implement lexical lookup and inverse references. Exercise the oracle on supported lexical cases and count missing module context separately.
+2. **Symbolic construction and printing.** Include project builders and explicit registrations. Check symbolic targets and verify concrete references in each supported layout.
+3. **Source integration.** Add disk inputs, editing, complete module adapters and configuration. Extend verification to references crossing source and module boundaries.
+4. **Transforms.** Use the same project answers for rename, inline, extract and subsequent transformations.
 
-## Calls made here, for review
-
-1. **Words.** "Declaration" is what a name resolves to, the vocabulary's word; the language servers call it a definition. A "reference" is a use of a name, distinct from the `references` feature.
-2. **Rules differ by path, never by branch.** Where two languages give one path different rules, the vocabulary splits the path, adds a feature, or the language's bindings alias its kind to the path whose rule it follows, as the user ruled for Python's locals.
-3. **Native, one implementation.** The resolver runs in `sittir-core`, in both storages, for JavaScript through the engine and for Rust through the published crates.
-4. **Namespaces come from the sub-grammars.** A reference looks in its level's namespace, and a declaration's namespace is its path's.
-5. **No incremental update.** A resolution answers for one tree. After an edit, the caller resolves again. In the project tier each file keeps its own resolution, so an edit re-resolves that file and its links, not the project.
-6. **Unclassified is counted.** A name no role reaches is reported, never guessed.
-7. **The oracle runs in the corpus workflow**, with a floor per grammar that only rises, not on every push. The file tier checks same-file references only.
-8. **One name, several declarations.** A reference answers with every declaration of its name in the scope it finds, and the oracle agrees when the server names any of them.
-
-## Left to the builder
-
-- The spelling of the facts on a path's interface, from the census.
-- The names of the public calls, offered to the user as API rows.
-- The fixture annotation's exact syntax.
-- The C# language server.
-- How each adapter reads its project's configuration.
+The census determines how paths express their facts, how fixtures label occurrences and how each adapter reads configuration. The project plan offers any new public names for review.
