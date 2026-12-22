@@ -164,7 +164,7 @@ export default grammar(enrich(base), wire({
 		string_start: token(seq(field('prefix', optional(spellings(STRING_PREFIXES))), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
 		_string_content: alias(token.immediate(/[\s\S]+/), $.string_fragment),
 		escape_interpolation: token.immediate(/\{\{|\}\}/),
-		string_end: token.immediate(seq(field('content', /(?:\\[\s\S])*/), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
+		string_end: token.immediate(seq(field('content', /(?:\\[\s\S]\r?\n?)*/), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
 		_indent: indent(),
 		_dedent: dedent()
 	}),

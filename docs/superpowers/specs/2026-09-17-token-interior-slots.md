@@ -362,7 +362,7 @@ A string's delimiters are mostly spelling. The one part that carries meaning is 
 | token | facets |
 | --- | --- |
 | python `string_start` | `prefix` (optional enum), `quote` (enum) |
-| python `string_end` | `content` (the pattern `(?:\\[\s\S])*`), `quote` (enum) |
+| python `string_end` | `content` (the pattern `(?:\\[\s\S]\r?\n?)*`: escape pairs, each with the line break the scanner passes straight after it), `quote` (enum) |
 | rust `raw_string_literal_start` | `prefix` (enum `r`, `br`, `cr`), `hashes` (the pattern `#*`), the literal `"` |
 | rust `raw_string_literal_end` | the literal `"`, `hashes` (the pattern `#*`) |
 

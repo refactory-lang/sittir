@@ -28170,7 +28170,7 @@ fn prepare_escape_interpolation<N: EscapeInterpolationPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::STRING_END, interior = "^(?<content>(?:(?:\\\\[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}])*))(?<quote>\"\"\"|'''|\"|'|`)$", words = 5, fields = StringEndFields, prepare = StringEndPrepare, view = StringEndNodeRecord, prepare_fn = prepare_string_end, facet = quote)]
+#[node(kind = kind::STRING_END, interior = "^(?<content>(?:(?:\\\\[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]\\r?\\n?)*))(?<quote>\"\"\"|'''|\"|'|`)$", words = 5, fields = StringEndFields, prepare = StringEndPrepare, view = StringEndNodeRecord, prepare_fn = prepare_string_end, facet = quote)]
 pub struct StringEndNode {
     #[wire(key = "$_layout")]
     #[layout]

@@ -18,12 +18,12 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
+import { foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
-import { literalType, objectType, printTypeExpression, qualifiedIdentifier, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { genericType, literalType, objectType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdRef, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import {
@@ -742,17 +742,22 @@ function splicedDisplayOf(f: AssembledNonterminal, nodeMap: NodeMap): AssembledN
 	return envelope?.foldedInto ?? envelope;
 }
 
-export function splicedEnvelopeType(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+export function splicedEnvelopeTypeExpression(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {
 	const envelope = splicedEnvelopeOf(f, nodeMap);
 	if (envelope === undefined) return undefined;
-	return `Admit<${isFoldedCopy(envelope) ? foldMemberTypeText(envelope, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.') : `T.${envelope.typeName}`}>`;
+	return genericType('Admit', isFoldedCopy(envelope) ? foldMemberType(envelope, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.') : qualifiedIdentifier('T', envelope.typeName));
 }
 
-export function widenSlotInputs(type: string, node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	const whole = new Map<string, string[]>();
-	const elements = new Map<string, string[]>();
+export function splicedEnvelopeType(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const type = splicedEnvelopeTypeExpression(f, nodeMap, kindEntries);
+	return type === undefined ? undefined : printTypeExpression(type);
+}
+
+export function widenSlotInputsType(type: TypeExpression, node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const whole = new Map<string, TypeExpression[]>();
+	const elements = new Map<string, TypeExpression[]>();
 	const envelopes = storageNodeOf(node).slots.flatMap((slot) => {
-		const input = splicedEnvelopeType(slot, nodeMap, kindEntries);
+		const input = splicedEnvelopeTypeExpression(slot, nodeMap, kindEntries);
 		return input === undefined ? [] : [[slot, input] as const];
 	});
 	for (const [slot, input] of [...numericSlotInputs(node), ...envelopes]) {
@@ -760,9 +765,13 @@ export function widenSlotInputs(type: string, node: AssembledNode, nodeMap: Node
 		inputs.set(slot.propertyName, [...(inputs.get(slot.propertyName) ?? []), input]);
 	}
 	if (whole.size === 0 && elements.size === 0) return type;
-	const map = (inputs: ReadonlyMap<string, readonly string[]>): string =>
-		inputs.size === 0 ? '{}' : `{ ${[...inputs].map(([slot, types]) => `${asciiJson(slot)}: ${types.join(' | ')}`).join('; ')} }`;
-	return elements.size === 0 ? `WidenSlots<${type}, ${map(whole)}>` : `WidenSlots<${type}, ${map(whole)}, ${map(elements)}>`;
+	const map = (inputs: ReadonlyMap<string, readonly TypeExpression[]>): TypeExpression =>
+		objectType([...inputs].map(([slot, types]) => ({ name: stringPropertyName(slot), type: unionType(types) })));
+	return elements.size === 0 ? genericType('WidenSlots', type, map(whole)) : genericType('WidenSlots', type, map(whole), map(elements));
+}
+
+export function widenSlotInputs(type: string, node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	return printTypeExpression(widenSlotInputsType(verbatimType(type), node, nodeMap, kindEntries));
 }
 
 function admittedTypes(slots: readonly AssembledNonterminal[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
@@ -853,7 +862,7 @@ export function slotStorageCoercion(
 			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
 		case 'mixedEnum':
-			if (!textInput) return { helper: 'kindIdStorage', args: '', typed: true };
+			if (!textInput || !storageInfo.spelled) return { helper: 'kindIdStorage', args: '', typed: true };
 			return {
 				helper: storageInfo.kind === 'kindEnum' ? 'coerceKindEnumStorage' : 'coerceMixedEnumStorage',
 				args: `, ${kindEnumTextMapExpr(f, nodeMap, kindEntries)}`,
@@ -1538,9 +1547,13 @@ function presencePeersOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingN
 		.filter((peer): peer is AssembledNonterminal => peer !== undefined && peer.registeredOption === undefined);
 }
 
+export function omitRegisteredType(type: TypeExpression, node: { readonly slots: readonly AssembledNonterminal[] }, omitter: 'OmitEach' | 'OmitRegistered' = 'OmitEach'): TypeExpression {
+	const keys = optionKeysOf(node);
+	return keys.length === 0 ? type : genericType(omitter, type, unionType(keys.map((key) => literalType(key))));
+}
+
 export function omitRegistered(type: string, node: { readonly slots: readonly AssembledNonterminal[] }, omitter: 'OmitEach' | 'OmitRegistered' = 'OmitEach'): string {
-	const keys = optionKeysOf(node).map((key) => asciiJson(key));
-	return keys.length === 0 ? type : `${omitter}<${type}, ${keys.join(' | ')}>`;
+	return printTypeExpression(omitRegisteredType(verbatimType(type), node, omitter));
 }
 
 export function spellingKeysOf(node: { readonly slots: readonly AssembledNonterminal[] }): readonly string[] {
@@ -1548,11 +1561,21 @@ export function spellingKeysOf(node: { readonly slots: readonly AssembledNonterm
 	return [...registeredSlots(node), ...(preference === undefined ? [] : [preference.facet])].map((slot) => slot.propertyName);
 }
 
-export function spellingTypeOf(node: { readonly slots: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+export function spellingTypeExpression(node: { readonly slots: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {
 	const preference = delimiterPreferenceOf(node);
 	const registered = [...registeredSlots(node), ...(preference === undefined ? [] : [preference.facet])];
 	if (registered.length === 0) return undefined;
-	return `{ ${registered.map((slot) => `readonly ${slot.propertyName}?: ${constructionFieldElementType(slot, nodeMap, kindEntries)}${hasBlankArm(slot) ? ' | null' : ''}`).join('; ')} }`;
+	return objectType(
+		registered.map((slot) => {
+			const element = verbatimType(constructionFieldElementType(slot, nodeMap, kindEntries));
+			return { name: propertyName(slot.propertyName), readonly: true, optional: true, type: hasBlankArm(slot) ? unionType([element, literalType(null)]) : element };
+		})
+	);
+}
+
+export function spellingTypeOf(node: { readonly slots: readonly AssembledNonterminal[] }, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const type = spellingTypeExpression(node, nodeMap, kindEntries);
+	return type === undefined ? undefined : printTypeExpression(type);
 }
 
 function resolveFactorySurface(

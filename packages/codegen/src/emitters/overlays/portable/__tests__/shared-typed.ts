@@ -10,7 +10,13 @@ import { generate } from '../../../../generate.ts';
 import { SHARED_GENERATED_ENV, SHARED_HOOK_MS } from './shared-generated.ts';
 import type { PortableTypedOutput } from '../typed.ts';
 
-export type SharedTyped = Omit<PortableTypedOutput, 'reads'>;
+export interface GeneratedFacts {
+	readonly factoriesHoldFactoryMap: boolean;
+	readonly fromHoldsFromMap: boolean;
+	readonly nodeCount: number;
+}
+
+export type SharedTyped = Omit<PortableTypedOutput, 'reads'> & { readonly generated: GeneratedFacts };
 
 const WAIT_MS = SHARED_HOOK_MS - 10_000;
 const POLL_MS = 200;
@@ -20,7 +26,12 @@ export const generateTyped = async (grammar: string, root: string = tmpdir()): P
 	const generated = await generate({ grammar, outputDir: join(root, `typed-${grammar}`, 'src') });
 	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
 	const { reads: _reads, ...typed } = generated.portableTyped;
-	return typed;
+	const generatedFacts: GeneratedFacts = {
+		factoriesHoldFactoryMap: generated.factories.includes('_factoryMap'),
+		fromHoldsFromMap: generated.from.includes('_fromMap'),
+		nodeCount: generated.nodeMap.nodes.size
+	};
+	return { ...typed, generated: generatedFacts };
 };
 
 export const publishTyped = (file: string, typed: SharedTyped): void => {

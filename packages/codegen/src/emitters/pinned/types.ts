@@ -1,4 +1,5 @@
-import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, TypeAliasItem, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
 import type { PinnedKinds, PinnedRead } from './engine.ts';
@@ -11,13 +12,34 @@ type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds: PinnedKinds, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const pending = new Map<string, unknown[]>();
-	const texts = input.items.flatMap((item) => (item.kind === 'typeAlias' ? verbatimTypeTexts(item.type) : item.kind === 'interface' ? verbatimTypeTexts(objectType(item.members)) : item.kind === 'namespace' ? item.members.flatMap((member) => verbatimTypeTexts(member.type)) : []));
+	const typesOf = (item: TypesItem | NamespaceMember): readonly TypeExpression[] => {
+		switch (item.kind) {
+			case 'typeAlias':
+				return [item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint]))];
+			case 'interface':
+				return [objectType(item.members), ...(item.extends ?? [])];
+			case 'namespace':
+				return item.members.flatMap(typesOf);
+			default:
+				return [];
+		}
+	};
+	const interfacesOf = (item: TypesItem | NamespaceMember): readonly InterfaceItem[] => (item.kind === 'interface' ? [item] : item.kind === 'namespace' ? item.members.flatMap(interfacesOf) : []);
+	const surfaces = new Map<InterfaceItem, readonly unknown[]>();
+	for (const item of input.items.flatMap(interfacesOf)) {
+		if (item.verbatimMembers === undefined || item.verbatimMembers.length === 0) continue;
+		const [declaration] = read(`interface _ {\n${item.verbatimMembers.join('\n')}\n}`) as readonly { body(): { members(): Iterable<unknown> | undefined } }[];
+		const members = [...(declaration!.body().members() ?? [])];
+		if (members.length === 0) throw new Error(`interface ${item.name}: its member text parsed to no member`);
+		surfaces.set(item, members);
+	}
+	const texts = input.items.flatMap((item) => typesOf(item).flatMap(verbatimTypeTexts));
 	if (texts.length > 0) {
 		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
 		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
 	}
 	const groupedKinds: Record<OperandPosition, ReadonlySet<number>> = {
-		element: new Set([kinds.UnionType, kinds.IntersectionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType, kinds.ReadonlyType]),
+		element: new Set([kinds.UnionType, kinds.IntersectionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType, kinds.ReadonlyType, kinds.IndexTypeQuery]),
 		union: new Set([kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType]),
 		intersection: new Set([kinds.UnionType, kinds.FunctionType, kinds.ConstructorType, kinds.ConditionalType])
 	};
@@ -25,19 +47,30 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		read: (text) => pending.get(text)!.shift() as ReturnType<VerbatimTypes['read']>,
 		groups: (node, position) => typeof node !== 'string' && groupedKinds[position].has(node.$type)
 	};
-	const comment = (node: { readonly $trivia: { leading(...comments: ReturnType<B['comment']['line']>[]): unknown } }, lines: readonly string[] | undefined) =>
-		lines === undefined || lines.length === 0 ? node : (node.$trivia.leading(...lines.map((line) => t.comment.line(` ${line}`))) as typeof node);
-	const alias = (item: TypeAliasItem) => {
-		const declaration = t.typeAliasDeclaration({ name: item.name, value: typeNodeOf(t, item.type, verbatim) });
-		return item.exported ? t.exportStatementDefaultDeclaration({ content: declaration }) : declaration;
+	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
+	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
+		const [first, ...rest] = parameters.map((parameter) => t.typeParameter({ name: parameter.name, ...(parameter.constraint === undefined ? {} : { constraint: t.constraint(typeNodeOf(t, parameter.constraint, verbatim) as never) }) }));
+		return t.typeParameters(first!, ...rest);
 	};
-	const declaredInterface = (item: InterfaceItem) =>
-		t.exportStatementDefaultDeclaration({ content: t.interfaceDeclaration({ name: item.name, body: t.interfaceBody.curly({ members: item.members.map((member) => signatureOf(t, member, verbatim)) }) }) });
+	const alias = (item: TypeAliasItem) =>
+		exportedWhen(
+			item.exported,
+			t.typeAliasDeclaration({ name: item.name, ...(item.typeParameters === undefined || item.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(item.typeParameters) }), value: typeNodeOf(t, item.type, verbatim) })
+		);
+	const declaredInterface = (item: InterfaceItem) => {
+		const body = t.interfaceBody.curly({ members: [...item.members.map((member) => signatureOf(t, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
+		const heritage = item.extends === undefined || item.extends.length === 0 ? undefined : t.extendsTypeClause(...(item.extends.map((type) => typeNodeOf(t, type, verbatim)) as [never, ...never[]]));
+		return exportedWhen(item.exported, t.interfaceDeclaration({ name: item.name, ...(heritage === undefined ? {} : { extendsTypeClause: heritage }), body }));
+	};
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
 		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });
 	};
 	const { id, dot, num, str, ret, doc, typeRef } = codeKit(t);
+	const leading = (node: { readonly $trivia: { leading(...comments: (ReturnType<B['comment']['line']> | ReturnType<typeof doc>)[]): unknown } }, lines: readonly string[] | undefined, text: string | undefined): unknown => {
+		const comments = [...(lines ?? []).map((line) => t.comment.line(` ${line}`)), ...(text === undefined ? [] : [doc(text)])];
+		return comments.length === 0 ? node : node.$trivia.leading(...comments);
+	};
 	const lookupTable = (item: LookupTableItem) => {
 		const entries = item.entries.map(([key, text]) => t.array(num(key), str(text)));
 		const table = t.lexicalDeclaration({
@@ -60,23 +93,24 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		});
 	};
 	const kindValue = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
-	const namespace = (item: NamespaceItem) => t.exportStatementDefaultDeclaration({ content: t.internalModule({ name: item.name, body: t.statementBlock(...item.members.map(alias)) }) });
+	const member = (item: NamespaceMember): unknown => leading((item.kind === 'typeAlias' ? alias(item) : item.kind === 'interface' ? declaredInterface(item) : namespace(item)) as never, undefined, item.doc);
+	const namespace = (item: NamespaceItem): unknown => exportedWhen(item.exported, t.internalModule({ name: item.name, body: t.statementBlock(...(item.members.map(member) as never[])) }));
 	const statementsOf = (item: TypesItem): readonly unknown[] => {
 		switch (item.kind) {
 			case 'verbatim':
 				return [...read(item.text)];
 			case 'typeAlias':
-				return [comment(alias(item) as never, item.comment)];
+				return [leading(alias(item) as never, item.comment, item.doc)];
 			case 'interface':
-				return [comment(declaredInterface(item) as never, item.comment)];
+				return [leading(declaredInterface(item) as never, item.comment, item.doc)];
 			case 'enum':
-				return [comment(enumeration(item) as never, item.comment)];
+				return [leading(enumeration(item) as never, item.comment, undefined)];
 			case 'namespace':
-				return [comment(namespace(item) as never, item.comment)];
+				return [leading(namespace(item) as never, item.comment, item.doc)];
 			case 'lookupTable':
-				return [comment(lookupTable(item) as never, item.comment)];
+				return [leading(lookupTable(item) as never, item.comment, undefined)];
 			case 'kindNameReader':
-				return [comment(kindNameReader(item) as never, item.comment)];
+				return [leading(kindNameReader(item) as never, item.comment, undefined)];
 		}
 	};
 	return { root: t.program({ statements: input.items.flatMap(statementsOf) as Statements }), diagnostics: [] };

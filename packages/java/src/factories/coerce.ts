@@ -28,6 +28,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	memberStorage,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -4323,14 +4324,10 @@ export function resolveRequiresModuleDirective_modifiers(
 	value: T.RequiresModuleDirective.LooseConfig['modifiers']
 ): Admit<T.RequiresModuleDirective['_modifiers']> {
 	return listStorage(
-		_resolveKindEnumScalar(value, () =>
-			_resolveManyLeaf<TSKindId.TransitiveKeyword | TSKindId.StaticKeyword>(value, 'requires_modifier')
+		_resolveKindEnumItems(value, [TSKindId.TransitiveKeyword, TSKindId.StaticKeyword], (_v) =>
+			_resolveManyLeaf<TSKindId.TransitiveKeyword | TSKindId.StaticKeyword>(_v, 'requires_modifier')
 		),
-		(item) =>
-			coerceKindEnumStorage(item, [
-				['transitive', TSKindId.TransitiveKeyword] as const,
-				['static', TSKindId.StaticKeyword] as const
-			])
+		(item) => memberStorage(item, 'RequiresModuleDirective.modifiers')
 	);
 }
 

@@ -23,13 +23,13 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 ## Today
 
 - **Match.** A query view's `ofType` takes a portable kind or namespace (`ofType(kinds.declaration.member)`). It selects what `is.declaration.member` holds for: the language's ids for the path go to the native walk, and a late filter runs the guards' own test where the ids don't decide the path (`query.ts::ofTypeSteps`). `where` adds slot conditions, and `is.<path>` tests a node's modifiers.
-- **Read.** The run-time interpreter `portableRuntime(engine).read(node, carried)` gives a node's structure. The generated `engine.project(node)` replaces it (approved 2026-11-14), but no grammar generates its `portable/project.ts` yet. A projection holds no comments, and it keeps a node it can't express in place, as the node itself.
+- **Read.** The run-time interpreter `portableRuntime(engine).read(node, carried)` gives a node's structure. The generated `engine.project(node)` replaces it (approved 2026-11-14). The five grammars with bindings generate its `portable/project.ts` now, and no engine has the call yet. A projection holds no comments, and it keeps a node it can't express in place, as the node itself.
 - **Build.** Each grammar generates `portableBuild`, one function per path, which calls the strict builders. A parsed node passed as input goes through, placed by its kind (the generated builders spec, "A node passed as input").
-- **Edit.**
+- **Edit.** The draft callbacks and `$update` below are the TextRef design's, approved and being built; today `$with` takes one slot at a time.
   - `$with` builds a new node. A rebuilt holder's gaps come from the render options (ruled 2026-11-15), and its untouched children keep their source bytes.
   - A list is edited as an ordinary array on the draft of `$with(callback)` or `$update(callback)` (the TextRef design (`2026-12-16-textref-rendered-text-design.md`)); there is no `$edit` namespace.
   - `$update(callback)` commits a draft's changes to the live tree, and a rebuilt holder reuses its base slice through a replacement table (the TextRef design (`2026-12-16-textref-rendered-text-design.md`), which supersedes the set-in-place spec's `$set`).
-- **Write.** `engine.write` and `engine.create` return a `Pending` write. A `Project` stages changes across engines, shows them (`staged`, `diff`, `files`), and writes all or none (`save`).
+- **Write.** `engine.write` and `engine.create` return a `Pending` write. A `Project` is declared in the engine's types and was never built. The project design (`2026-12-22-project-context-design.md`) builds it, inside an engine: it holds its files' names, stages changes, shows them (`staged`, `diff`, `files`), and writes all or none (`save`).
 - **Names.** The resolver answers, for one tree:
   - a reference's declarations, or why it has none;
   - a declaration's references;
@@ -50,7 +50,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **Only what changed is written.** Every byte outside the slots a transform changes is written as it was read, comments and spacing included.
 - **Names only through the resolver.** A transform never finds, compares or chooses a name by its spelling.
 - **Every written file is checked.** It reparses to the tree the transform built, or it isn't written.
-- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never calls `$update` or touches the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. Today's `Project` (`staged`, `diff`, `save`) becomes it.
+- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never calls `$update` or touches the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. The project of the project design (`staged`, `diff`, `save`) is it.
 - **Rename, inline and extract ship on the foundation,** in every grammar the resolver covers.
 - **Nothing when unused.** Parse, render and query pay nothing for transforms. A transform pays for:
   - one resolution;
@@ -162,6 +162,7 @@ flowchart LR
   - what a name written at a point would resolve to;
   - a subtree's free names.
 - **A new name is checked where it will be written and where it will be seen.** A rename's target, an extracted function's name and a lowering's temporary must each resolve to nothing at the point they're declared, and must capture no reference that resolves elsewhere today.
+- **A reference a transform adds is built from its declaration,** through the file it goes in (the project design, § How a reference is written): the file gives the name, the form and any import. Extract builds the call to its new function this way, and the imports its moved code needs.
 - **A refusal names its reason:** the resolver's `external`, `dynamic`, `member`, `undeclared` or `unclassified`, or a capture with both declarations.
 
 ### Writing back
