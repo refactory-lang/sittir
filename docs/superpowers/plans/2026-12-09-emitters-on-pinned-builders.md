@@ -38,7 +38,7 @@
 **Generation**
 - Generated source stays ASCII.
 - No generation step reads facts back out of generated text. The one exception is the bundle hash, over `node.rs` and `options.rs` as written.
-- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. The output file a request names is part of its input, not of its key.
+- The `emit` memo keeps one entry per grammar and module, replaced when its emit input or its emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.
 
 **Repo rules**
 - Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
