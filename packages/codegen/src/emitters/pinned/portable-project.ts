@@ -807,19 +807,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				})
 			);
 			const flagged = [...new Set(facts.flatMap((fact) => (fact.flag === undefined ? [] : [fact.flag])))];
-			const flags = t.array(
-				...flagged.map((flag) =>
-					spread(
-						paren(
-							ternary(
-								holding(facts.flatMap((fact, i) => (fact.flag === flag ? [i] : []))),
-								strings([flag]),
-								t.array()
-							)
-						)
-					)
-				)
-			);
+			const lists = flagged.map((flag) => ternary(holding(facts.flatMap((fact, i) => (fact.flag === flag ? [i] : []))), strings([flag]), t.array()));
+			const flags = lists.length === 1 ? lists[0]! : t.array(...lists.map((list) => spread(paren(list))));
 			const slots = [...new Set(facts.map((fact) => fact.slot))];
 			const taken = object(...slots.map((slot) => pair(slot, call(dot(t.array(...facts.flatMap((fact, i) => (fact.slot === slot ? [id(`index${i}`)] : []))), 'filter'), lambda(binary(id('index'), '>=', num(0)), 'index')))));
 			body.push(when(not(paren(holding(facts.map((_, i) => i)))), ret(id('undefined'))));

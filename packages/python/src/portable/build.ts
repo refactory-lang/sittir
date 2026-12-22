@@ -13,6 +13,7 @@ import type {
 	SplatPatternDictionary,
 	SplatPatternList
 } from '../types-internal.js';
+import type { LambdaExpression as Built$LambdaExpression } from '../types.js';
 import { decimalSpelling } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -98912,7 +98913,7 @@ const expression_lambda$219 = (
 };
 const expression_lambda$220 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$219_220$Slots>
-): ReturnType<typeof b.lambdaExpression> => {
+): Built$LambdaExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];

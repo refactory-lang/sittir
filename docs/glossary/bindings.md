@@ -2324,6 +2324,10 @@ The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`)
 
 The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
 
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::folds`
+
+The type name of each fold, by kind id. A fold's builder is overloaded, so a build function declares the fold's named built type rather than the builder's return type.
+
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::ownTextClaims`
 
 The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
