@@ -6995,7 +6995,7 @@ One member of an object type: its name, its type, and whether it is `readonly` o
 
 ### `packages/codegen/src/emitters/inputs/types.ts::TypeAliasItem`
 
-An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, and the line comments that open it.
+An `export type` (or, unexported, `type`) declaration of a types module: its name, its type expression, the line comments that open it, and an optional doc comment.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::EnumMemberItem`
 
@@ -7007,7 +7007,11 @@ An exported enum of string members in a types module, with the line comments tha
 
 ### `packages/codegen/src/emitters/inputs/types.ts::NamespaceItem`
 
-An exported namespace of exported type aliases in a types module, with the line comments that open it.
+A namespace of a types module, exported or not: its members are type aliases, interfaces and nested namespaces, with the line comments that open it and an optional doc comment.
+
+### `packages/codegen/src/emitters/inputs/types.ts::NamespaceMember`
+
+A declaration that can stand inside a namespace: a type alias, an interface or a nested namespace.
 
 ### `packages/codegen/src/emitters/type-expression.ts::predefinedType`
 
@@ -7079,7 +7083,7 @@ The text of a property name: an identifier as written, a string name in quotes, 
 
 ### `packages/codegen/src/emitters/inputs/types.ts::InterfaceItem`
 
-An `export interface` declaration of a types module: its name, its member signatures, and the line comments that open it.
+An interface declaration of a types module, exported or not: its name, the types it extends, its member signatures, the line comments that open it and an optional doc comment.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
 

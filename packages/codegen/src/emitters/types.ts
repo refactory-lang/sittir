@@ -757,6 +757,7 @@ function emitSupertypeNamespaces(lines: TypesLines, internalLines: TypesLines, e
 		(st.internal ? internalLines : lines).item({
 			kind: 'namespace',
 			name: st.typeName,
+			exported: true,
 			members: [alias('Kind', literalType(st.kind)), ...(st.internal ? [] : [alias('Bound', surface('BoundByKindId')), alias('Parsed', surface('ParsedByKindId'))])]
 		});
 	}
@@ -1015,7 +1016,7 @@ function emitInterface(
 		for (const f of slots) members.push({ name: propertyName(f.propertyName), readonly: true, type: functionType(readType(node, f, nodeMap, kindEntries, narrowing)) });
 	}
 
-	lines.item({ kind: 'interface', name: node.typeName, members });
+	lines.item({ kind: 'interface', name: node.typeName, exported: true, members });
 	lines.push('');
 }
 

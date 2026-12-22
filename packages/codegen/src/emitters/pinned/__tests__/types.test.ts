@@ -51,7 +51,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 				{ kind: 'typeAlias', name: 'Term', exported: true, type: intersectionType(genericType('Terminal', qualifiedIdentifier('TSKindId', 'X'), typeIdentifier('string')), typeIdentifier('Flanks')) },
 				{ kind: 'typeAlias', name: 'Hidden', exported: false, type: unionType([]) },
 				{ kind: 'enum', name: 'Scoped', members: [{ name: 'A', value: 'a' }, { name: 'B', value: 'b c' }] },
-				{ kind: 'namespace', name: 'Scoped', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: literalType('scoped') }] }
+				{ kind: 'namespace', name: 'Scoped', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: literalType('scoped') }] }
 			]
 		};
 		expect(await written('src/types.ts', input)).toBe(
@@ -104,6 +104,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 				{
 					kind: 'interface',
 					name: 'Node',
+					exported: true,
 					members: [
 						{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'Foo') },
 						{ name: propertyName('a-b'), readonly: true, optional: true, type: verbatimType('readonly A[] | ((x: B) => C)') },
@@ -116,6 +117,40 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(await written('src/types.ts', input)).toBe(
 			"export interface Node {\n\treadonly $type: TSKindId.Foo;\n\treadonly 'a-b'?: readonly A[] | ((x: B) => C);\n\treadonly clears: {\n\t\treadonly a: 'b';\n\t\treadonly c: 'd';\n\t};\n\treadonly hints?: {\n\t\treadonly c: () => number;\n\t\treadonly c: () => number;\n\t};\n}\n"
 		);
+	});
+
+	it('writes heritage clauses, interfaces and namespaces nested in a namespace, and doc comments', async () => {
+		const input: TypesEmitInput = {
+			items: [
+				{
+					kind: 'interface',
+					name: 'FooNs',
+					exported: true,
+					extends: [genericType('NodeNs', typeIdentifier('Foo'), typeIdentifier('A')), typeIdentifier('Base')],
+					members: [{ name: 'BuildArgs', readonly: true, type: qualifiedIdentifier('Foo', 'BuildArgs') }]
+				},
+				{
+					kind: 'namespace',
+					name: 'Foo',
+					exported: true,
+					members: [
+						{ kind: 'typeAlias', name: 'Config', exported: true, doc: 'Default form.', type: typeIdentifier('A') },
+						{ kind: 'interface', name: 'Bound', exported: true, extends: [typeIdentifier('X')], members: [] },
+						{ kind: 'interface', name: 'Surface', exported: false, members: [] },
+						{ kind: 'typeAlias', name: 'Hidden', exported: false, type: typeIdentifier('Y') },
+						{ kind: 'namespace', name: 'Curly', exported: true, members: [{ kind: 'typeAlias', name: 'Config', exported: true, type: typeIdentifier('Z') }] }
+					]
+				}
+			]
+		};
+		const text = await written('src/types.ts', input);
+		expect(text).toContain('export interface FooNs extends NodeNs<Foo, A>, Base {\n\treadonly BuildArgs: Foo.BuildArgs;\n}');
+		expect(text).toContain('/** Default form. */');
+		expect(text).toContain('export type Config = A;');
+		expect(text).toContain('export interface Bound extends X {}');
+		expect(text).toContain('\tinterface Surface {}');
+		expect(text).toContain('\ttype Hidden = Y;');
+		expect(text).toContain('\texport namespace Curly {\n\t\texport type Config = Z;\n\t}');
 	});
 
 	it('prints the verbatim type text as written', () => {

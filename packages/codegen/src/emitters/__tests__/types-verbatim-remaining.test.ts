@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
-import type { TypesItem } from '../inputs/types.ts';
+import type { NamespaceMember, TypesItem } from '../inputs/types.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, objectType, predefinedType, typeIdentifier, unionType, verbatimType } from '../type-expression.ts';
 
@@ -47,11 +47,11 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 
 const topOf = (name: string): string => (name.startsWith('__') ? name : 'accessor');
 
-function verbatimSites(items: readonly TypesItem[]): string[] {
+function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], scope?: string): string[] {
 	return items.flatMap((item) => {
-		if (item.kind === 'interface') return item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name) : 'accessor', 'member'));
-		if (item.kind === 'typeAlias') return locations(item.type, `alias ${item.name}`, 'alias');
-		if (item.kind === 'namespace') return item.members.flatMap((member) => locations(member.type, `namespace ${item.name}`, 'alias'));
+		if (item.kind === 'interface') return [...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name) : 'accessor', 'member')), ...(item.extends ?? []).flatMap((type) => locations(type, `extends ${item.name}`, 'alias'))];
+		if (item.kind === 'typeAlias') return locations(item.type, scope === undefined ? `alias ${item.name}` : `namespace ${scope}`, 'alias');
+		if (item.kind === 'namespace') return verbatimSites(item.members, item.name);
 		return [];
 	});
 }
@@ -89,11 +89,11 @@ describe('the types module input', async () => {
 }, FULL_PIPELINE_TIMEOUT);
 
 describe('the verbatim type walker', () => {
-	const interfaceOf = (members: { name: string; type: TypeExpression }[]): TypesItem => ({ kind: 'interface', name: 'Node', members: members.map((member) => ({ ...member, readonly: true })) });
+	const interfaceOf = (members: { name: string; type: TypeExpression }[]): TypesItem => ({ kind: 'interface', name: 'Node', exported: true, members: members.map((member) => ({ ...member, readonly: true })) });
 
 	it('sees a verbatim type in a supertype alias or a namespace member', () => {
 		const alias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: unionType([typeIdentifier('A'), verbatimType('B')]) };
-		const namespace: TypesItem = { kind: 'namespace', name: 'Node', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: verbatimType('K') }] };
+		const namespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: verbatimType('K') }] };
 		expect(verbatimSites([alias, namespace])).toEqual(['alias Choice/alias', 'namespace Node/alias']);
 	});
 
@@ -101,7 +101,7 @@ describe('the verbatim type walker', () => {
 		const blank = functionType(unionType([verbatimType('Input'), predefinedType('undefined')]));
 		const other = functionType(verbatimType('Input'));
 		const inAlias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: blank };
-		const inNamespace: TypesItem = { kind: 'namespace', name: 'Node', members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: blank }] };
+		const inNamespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: blank }] };
 		expect(verbatimSites([inAlias, inNamespace]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['alias Choice/blank-arm', 'namespace Node/blank-arm']);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: blank }])]).every((site) => FACTORY_TEXT_SITES.has(site))).toBe(true);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: other }])]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor/function']);

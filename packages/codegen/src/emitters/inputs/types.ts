@@ -12,13 +12,17 @@ export interface TypeAliasItem {
 	readonly exported: boolean;
 	readonly type: TypeExpression;
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface InterfaceItem {
 	readonly kind: 'interface';
 	readonly name: string;
+	readonly exported: boolean;
+	readonly extends?: readonly TypeExpression[];
 	readonly members: readonly PropertySignature[];
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface EnumMemberItem {
@@ -33,11 +37,15 @@ export interface EnumItem {
 	readonly comment?: readonly string[];
 }
 
+export type NamespaceMember = TypeAliasItem | InterfaceItem | NamespaceItem;
+
 export interface NamespaceItem {
 	readonly kind: 'namespace';
 	readonly name: string;
-	readonly members: readonly TypeAliasItem[];
+	readonly exported: boolean;
+	readonly members: readonly NamespaceMember[];
 	readonly comment?: readonly string[];
+	readonly doc?: string;
 }
 
 export interface LookupTableItem {
