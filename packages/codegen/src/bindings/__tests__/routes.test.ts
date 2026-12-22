@@ -797,10 +797,26 @@ describe('guaranteedBy', () => {
 		expect(guardedOf(refined).claim.predicates.flatMap((predicate) => (predicate.operator === 'eq' ? [predicate.capture] : []))).toEqual(['_cls']);
 	});
 
-	it('refuses an item that follows a tested first item and must also be last, which no read test can count', async () => {
-		await expect(receiverEntries('((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters .)) @declaration.function.receiver.special (#eq? @_cls "cls"))')).rejects.toThrow(
-			/follows a tested first item and must also be last/
-		);
+	it('tests for exactly two items where the item after a tested first one must also be last', async () => {
+		const entries = await receiverEntries('((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters .)) @declaration.function.receiver.special (#eq? @_cls "cls"))');
+		const exact = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
+		expect(exact.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
+		expect(exact.children.flatMap((child) => ('exactly' in child ? [child.exactly] : []))).toEqual([2]);
+		const open = entries.find((entry) => entry.vocab === 'declaration.function.receiver')!;
+		expect(open.children.filter((child) => 'exactly' in child)).toEqual([]);
+	});
+
+	it('counts no parameter-list marker as the one item, which no slot admits', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('method', node('method', [slot('name', ['identifier']), slot('parameters', ['mixed_list'])]));
+		model.set('mixed_list', node('mixed_list', [slot('items', ['identifier', 'expr', 'marker'], { multiple: true })]));
+		model.set('marker', node('marker', []));
+		const input = {
+			...(await grammar('((method parameters: (mixed_list . (identifier) @_self . (_) @parameters .)) @declaration.function.receiver (#eq? @_self "self"))\n((marker) @unclaimed (#set! reason "a marker"))')),
+			model
+		};
+		const receiver = resolveRoutes(input).readEntries.get('method')!.find((entry) => entry.vocab === 'declaration.function.receiver')!;
+		expect(receiver.children.flatMap((child) => ('excludes' in child && child.subject.down.at(-1)?.field === 'items' ? [child.excludes] : []))).toContainEqual(['marker']);
 	});
 
 	it("keeps a flag's own capture to the flag, so a refinement under the flag's path reads the rest route and its test", async () => {

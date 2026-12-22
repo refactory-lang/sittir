@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesTextValue, textIsOneOf, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -671,7 +671,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const placed = valueOf(value, slot, path, delimiter);
 			if (placed.host !== undefined) build(placed.host.structure, placed.host.seats, owner);
 			else if (placed.mount !== undefined) mountOn(owner, placed, path);
-			else setPlaced(owner, placed.key ?? key, placed, path);
+			else setPlaced(owner, placed.key ?? key, takesOneAfterFirst(slot) ? { ...placed, value: [placed.value] } : placed, path);
 			if (item !== undefined) owner.config[key] = [item, ...listOf(owner.config[key])];
 			return placed.delimited === true;
 		};

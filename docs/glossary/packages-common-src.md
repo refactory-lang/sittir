@@ -2372,3 +2372,7 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/project-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
+
+Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.

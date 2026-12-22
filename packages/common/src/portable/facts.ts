@@ -121,6 +121,8 @@ export const containerSlots = (table: PortableBuildTable): ReadonlyMap<number, r
 	return new Map([...out].map(([kind, slots]) => [kind, [...slots]]));
 };
 
+export const takesOneAfterFirst = (slot: PortableSlotRoute): boolean => slot.steps.at(-1)?.anchor === 'rest' && !slot.multiple && slot.list !== true;
+
 export const isNumberSlots = (numeric: PortableBuildArm['numeric']): numeric is readonly string[] => Array.isArray(numeric);
 
 const tokenTexts = new WeakMap<PortableSeat, ReadonlyMap<number, string>>();
