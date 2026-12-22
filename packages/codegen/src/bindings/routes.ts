@@ -605,7 +605,11 @@ function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: { 
 		const shared = placed.filter((p) => p.slot === slot);
 		if (shared.length < 2) continue;
 		if (!slot.multiple) never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
-		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') continue;
+		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') {
+			const { anchor } = shared[1]!.selector;
+			if (anchor === 'last' || anchor === 'only') never(`an item of ${holder}'s slot ${slot.name} follows a tested first item and must also be last, and no read test counts exactly two items`);
+			continue;
+		}
 		const held = concreteKinds(model, slot.kinds);
 		const guaranteed = ({ bare, selector: { kind } }: Sibling): boolean => bare && (kind === null || held.every((k) => matchedKinds(model, [kind]).includes(k)));
 		if (shared.length > 2 || !shared.every(guaranteed))
@@ -681,9 +685,12 @@ function guardedByBase(input: GrammarInput, kind: string, entries: readonly Read
 		const routed = firstItemRoutesFor(input.bindings.slots, entries, entry);
 		const captured = new Set(input.bindings.slots.flatMap((m) => (m.route !== 'dropped' && m.claims?.includes(entry.index) === true ? [m.name] : [])));
 		const bases = input.bindings.slots.flatMap((m) =>
-			afterFirst(m) && routed(m) && !captured.has(m.name) && m.claims !== undefined && attaches(m, inherited) ? m.claims : []
+			afterFirst(m) && routed(m) && !captured.has(m.name) && m.claims !== undefined
+				? m.claims.flatMap((index) => (inherited.has(index) ? [{ name: m.name, index, depth: input.bindings.claims[index]!.vocab.length }] : []))
+				: []
 		);
-		const guards = [...new Set(bases)]
+		const nearest = bases.filter((base) => bases.every((other) => other.name !== base.name || other.depth <= base.depth));
+		const guards = [...new Set(nearest.map(({ index }) => index))]
 			.flatMap((index) => input.bindings.claims[index]?.predicates ?? [])
 			.filter((predicate) => predicate.operator === 'eq' && predicate.capture?.startsWith('_') === true && predicate.subject?.down.at(-1)?.anchor === 'first');
 		const added = [...new Map(guards.map((predicate) => [JSON.stringify(predicate), predicate])).values()].filter(

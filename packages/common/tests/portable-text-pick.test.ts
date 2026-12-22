@@ -5,6 +5,7 @@ import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
 import { classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader } from '../src/portable/read.ts';
+import { armsHeld } from '../src/portable/facts.ts';
 import { sharedEngine } from '../src/testing.ts';
 
 const METHOD = 1;
@@ -69,5 +70,12 @@ describe('the portable read of arms one of which is picked by the texts of a slo
 		const [picked, other] = file.statements[0]!.members;
 		expect(picked).toMatchObject({ $path: PATH, name: 'pick', returnType: expect.anything() });
 		expect(other).not.toMatchObject({ $path: PATH, returnType: expect.anything() });
+	});
+});
+
+describe('arms that are every one picked by a text', () => {
+	it('are still told apart by their tests', () => {
+		const [first, second] = [arm('special', [{ slot: 'name', texts: ['new'] }]), arm('method', [{ slot: 'name', texts: ['len'] }])];
+		expect(armsHeld([first, second], (_arm, pick) => pick.texts.includes('len'))).toEqual([second]);
 	});
 });

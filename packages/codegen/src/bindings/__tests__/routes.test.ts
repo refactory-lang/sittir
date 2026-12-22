@@ -733,7 +733,7 @@ describe('guaranteedBy', () => {
 			model,
 			vocabulary: {
 				...EMPTY_VOCABULARY,
-				kinds: new Map(['', '.private', '.special'].map((suffix) => [`declaration.function.receiver${suffix}`, {} as never])),
+				kinds: new Map(['', '.private', '.special', '.special.private'].map((suffix) => [`declaration.function.receiver${suffix}`, {} as never])),
 				flags: new Set(['bound']),
 				slots: () => new Map([['parameters', {} as never], ['bound', { optional: true, flag: true }]])
 			}
@@ -784,6 +784,23 @@ describe('guaranteedBy', () => {
 		const own = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special')!;
 		expect(own.slots.find((slot) => slot.name === 'parameters')?.path?.at(-1)).toEqual({ owner: 'mixed_list', slot: 'items', anchor: 'rest' });
 		expect(guardedOf(own).claim.predicates.map((predicate) => predicate.capture)).toEqual(['_cls']);
+	});
+
+	it('gives a refinement the test of the nearest claim whose route it inherits, not every ancestor test', async () => {
+		const entries = await receiverEntries(
+			[
+				'((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters)) @declaration.function.receiver.special (#eq? @_cls "cls"))',
+				'((method name: (identifier) @name) @declaration.function.receiver.special.private (#match? @name "^__"))'
+			].join('\n')
+		);
+		const refined = entries.find((entry) => entry.vocab === 'declaration.function.receiver.special.private')!;
+		expect(guardedOf(refined).claim.predicates.flatMap((predicate) => (predicate.operator === 'eq' ? [predicate.capture] : []))).toEqual(['_cls']);
+	});
+
+	it('refuses an item that follows a tested first item and must also be last, which no read test can count', async () => {
+		await expect(receiverEntries('((method parameters: (mixed_list . (identifier) @_cls . (_) @parameters .)) @declaration.function.receiver.special (#eq? @_cls "cls"))')).rejects.toThrow(
+			/follows a tested first item and must also be last/
+		);
 	});
 
 	it("keeps a flag's own capture to the flag, so a refinement under the flag's path reads the rest route and its test", async () => {

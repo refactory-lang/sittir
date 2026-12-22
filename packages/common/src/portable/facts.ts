@@ -31,12 +31,13 @@ export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.w
 
 export const armsHeld = (arms: readonly PortableBuildArm[], holds: (arm: PortableBuildArm, pick: TextPick) => boolean): readonly PortableBuildArm[] => {
 	const unpicked = arms.filter((arm) => textPickOf(arm) === undefined);
-	if (unpicked.length === 0 || unpicked.length === arms.length) return arms;
+	if (unpicked.length === arms.length) return arms;
 	const held = arms.filter((arm) => {
 		const pick = textPickOf(arm);
 		return pick !== undefined && holds(arm, pick);
 	});
-	return held.length > 0 ? held : unpicked;
+	if (held.length > 0) return held;
+	return unpicked.length > 0 ? unpicked : arms;
 };
 
 export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
