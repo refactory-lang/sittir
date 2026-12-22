@@ -540,9 +540,14 @@ Related issue: [#608 — exact source-gap spelling, including CRLF](https://gith
 
 **Maintainer ruling.** The line ending is one global preference, owned by
 `newline`'s choice over `'\n' | '\r\n' | '\r'` and set as the render option
-`newline`, text-valued like `indent`. Every line break a render writes takes
-it: the writer's own breaks, and the breaks inside source slices, comments and
-literals. A render therefore has one line ending.
+`newline`, text-valued like `indent`. Every layout line break a render writes
+takes it: the writer's own breaks and the layout breaks it copies from source.
+The bytes inside a token, string literals included, and inside a comment keep
+their line breaks under every setting (the user, 2026-12-21, "Keep token
+bytes"), because a grammar's literal can give them meaning: a C# verbatim
+string keeps its source line breaks in its value, per the C# language
+specification. A render therefore has one layout line ending, and a token or
+comment whose source breaks differ keeps them.
 
 - **No site overrides.** A file has one line ending, so the "explicit site
   overrides" item of the test list above does not apply to it.

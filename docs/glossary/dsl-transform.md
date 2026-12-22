@@ -1147,6 +1147,8 @@ A skip that reaches an entry's application (`transform.ts::appliedAtSite`) is th
 
 ### `packages/codegen/src/dsl/transform/transform.ts::unifyChoiceArmFieldNames`
 
+Each arm it relabels is recorded on the active patch sites (`wire.ts::wireRecordRenamedField`), so the site lists every name it replaced.
+
 ```text
 /**
  * When an override wraps a REAL (non-optional-shaped) CHOICE in a field —
@@ -1435,6 +1437,8 @@ value is `literal`, and a one-argument or full `field()` is `field`.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::relabelUniformFieldSet`
 
+Where it relabels, it records the one name it replaced on the active patch sites (`wire.ts::wireRecordRenamedField`).
+
 ```text
 /**
  * When the subtree under an override's `field(name)` position carries
@@ -1476,7 +1480,7 @@ Only a HIDDEN group lift (`isHiddenKind`) is looked through. A visible lift is a
 
 ### `packages/codegen/src/dsl/transform/transform.ts::resolveFieldPlaceholder`
 
-A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
+A one-arg `field(name)` patch at its site. A `BLANK` site never reaches it (`refuseBlankSite`). Where it relabels a field the site already holds, it records the old name on the active patch sites (`wire.ts::wireRecordRenamedField`). That holds for the site's own field, for an enrich-shaped field under transparent wrappers, for a uniform field set (`relabelUniformFieldSet`) and for each arm of a choice whose fields it unifies (`unifyChoiceArmFieldNames`). A two-argument `field()` entry supplies new content, never comes here, and records no rename. Content that is a keyword string (or an optional one) is indirected through a hidden keyword rule so the field survives tree-sitter's normalizer (`primitives/field.ts::maybeKeywordSymbol`), except inside a token (`transform-path.ts::insideLexicalToken`): there the field names an interior part of the lexeme, which the parser ignores, and the string stays, since a token cannot reference a symbol.
 
 #### body
 
