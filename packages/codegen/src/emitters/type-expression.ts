@@ -59,6 +59,8 @@ export function needsOperandParentheses(operand: TypeExpression): boolean {
 
 export const verbatimType = (text: string): TypeExpression => ({ kind: 'verbatimType', text });
 
+export const stringPropertyName = (value: string): PropertyName => ({ kind: 'stringPropertyName', value });
+
 export const propertyName = (key: string): PropertyName => (isIdentifierKey(key) ? key : { kind: 'stringPropertyName', value: key });
 
 export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));

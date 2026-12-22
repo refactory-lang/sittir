@@ -6,13 +6,28 @@ import type { NamespaceMember, TypesItem } from '../inputs/types.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, objectType, predefinedType, typeIdentifier, unionType, verbatimType } from '../type-expression.ts';
 
-const FACTORY_TEXT_SITES = new Set<string>([
-	'__slotHints__/SlotHint#0',
-	'__slotHints__/Exclude#0',
-	'__slotHints__/ListViewHint#0',
-	'__inputHints__/NonEmptyArray#0',
-	'accessor/blank-arm'
-]);
+const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor/blank-arm'];
+
+const SURFACE_MAIN_TYPE_SITES = [
+	'$type/member',
+	'$snapshot/Snapshot#0',
+	'extends Bound/BoundOf#0',
+	'extends BoundSurface/BoundOf#0',
+	'extends Parsed/ParsedOf#0',
+	'extends ParsedSurface/ParsedOf#0',
+	'namespace Bound/FlatShapesOf#1',
+	'namespace Parsed/FlatShapesOf#1',
+	'namespace Bound/BranchShapesOf#1',
+	'namespace Parsed/BranchShapesOf#1'
+];
+
+const SURFACE_MEMBER_TEXT_SITES = ['member text of Bound', 'member text of Parsed'];
+
+const SURFACE_ARGUMENT_ROW_SITES = ['namespace BuildArgs/alias', 'namespace LooseArgs/alias'];
+
+const SPELLING_MEMBER_SITES = ['namespace Options/alias'];
+
+const FACTORY_TEXT_SITES = new Set<string>([...SETTER_AND_LIST_TEXT_SITES, ...SURFACE_MAIN_TYPE_SITES, ...SURFACE_MEMBER_TEXT_SITES, ...SURFACE_ARGUMENT_ROW_SITES, ...SPELLING_MEMBER_SITES]);
 
 const isBlankArmRead = (type: TypeExpression): boolean =>
 	type.kind === 'unionType' && type.members.length === 2 && type.members[0]!.kind === 'verbatimType' && type.members[1]!.kind === 'predefinedType' && type.members[1]!.name === 'undefined';
@@ -45,13 +60,18 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 	}
 }
 
-const topOf = (name: string): string => (name.startsWith('__') ? name : 'accessor');
+const topOf = (name: string): string => (name.startsWith('__') || name.startsWith('$') ? name : 'accessor');
 
-function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], scope?: string): string[] {
+function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], inNamespace = false): string[] {
 	return items.flatMap((item) => {
-		if (item.kind === 'interface') return [...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name) : 'accessor', 'member')), ...(item.extends ?? []).flatMap((type) => locations(type, `extends ${item.name}`, 'alias'))];
-		if (item.kind === 'typeAlias') return locations(item.type, scope === undefined ? `alias ${item.name}` : `namespace ${scope}`, 'alias');
-		if (item.kind === 'namespace') return verbatimSites(item.members, item.name);
+		if (item.kind === 'interface')
+			return [
+				...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name) : 'accessor', 'member')),
+				...(item.extends ?? []).flatMap((type) => locations(type, `extends ${item.name}`, 'alias')),
+				...((item.verbatimMembers ?? []).length > 0 ? [`member text of ${item.name}`] : [])
+			];
+		if (item.kind === 'typeAlias') return locations(item.type, inNamespace ? `namespace ${item.name}` : `alias ${item.name}`, 'alias');
+		if (item.kind === 'namespace') return verbatimSites(item.members, true);
 		return [];
 	});
 }
@@ -94,7 +114,7 @@ describe('the verbatim type walker', () => {
 	it('sees a verbatim type in a supertype alias or a namespace member', () => {
 		const alias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: unionType([typeIdentifier('A'), verbatimType('B')]) };
 		const namespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: verbatimType('K') }] };
-		expect(verbatimSites([alias, namespace])).toEqual(['alias Choice/alias', 'namespace Node/alias']);
+		expect(verbatimSites([alias, namespace])).toEqual(['alias Choice/alias', 'namespace Kind/alias']);
 	});
 
 	it('allows an accessor only as the blank arm read, and refuses any other verbatim function return', () => {
@@ -102,7 +122,7 @@ describe('the verbatim type walker', () => {
 		const other = functionType(verbatimType('Input'));
 		const inAlias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: blank };
 		const inNamespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: blank }] };
-		expect(verbatimSites([inAlias, inNamespace]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['alias Choice/blank-arm', 'namespace Node/blank-arm']);
+		expect(verbatimSites([inAlias, inNamespace]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['alias Choice/blank-arm', 'namespace Kind/blank-arm']);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: blank }])]).every((site) => FACTORY_TEXT_SITES.has(site))).toBe(true);
 		expect(verbatimSites([interfaceOf([{ name: 'a', type: other }])]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor/function']);
 		expect(verbatimSites([interfaceOf([{ name: '__slotHints__', type: objectType([{ name: 'a', type: genericType('SlotHint', arrayType(verbatimType('X'))) }]) }])])).toEqual(['__slotHints__/SlotHint#0']);

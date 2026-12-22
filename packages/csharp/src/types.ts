@@ -28171,7 +28171,9 @@ export namespace LocalFunctionStatement {
 export namespace ParenthesizedPatternWithDesignation {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.ParenthesizedPatternWithDesignation>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export interface Bound
 		extends BoundOf<T.ParenthesizedPatternWithDesignation, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28195,11 +28197,15 @@ export namespace ParenthesizedPatternWithDesignation {
 		| LooseFor<TSKindId.ParenthesizedPatternWithDesignation>
 		| WidenSlots<
 				LooseConfigFor<TSKindId.ParenthesizedPatternWithDesignation>,
-				{ variableDesignation: Admit<T.VariableDesignation> }
+				{
+					variableDesignation: Admit<T.VariableDesignation>;
+				}
 		  >;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.ParenthesizedPatternWithDesignation>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export type BuildArgs = [
 		config: WidenSlots<
@@ -28336,7 +28342,9 @@ export namespace ParenthesizedPattern {
 export namespace VarPattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.VarPattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export interface Bound extends BoundOf<T.VarPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.VarPattern['$type'];
@@ -28356,11 +28364,18 @@ export namespace VarPattern {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.VarPattern>
-		| WidenSlots<LooseConfigFor<TSKindId.VarPattern>, { variableDesignation: Admit<T.VariableDesignation> }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.VarPattern>,
+				{
+					variableDesignation: Admit<T.VariableDesignation>;
+				}
+		  >
 		| Admit<T.VariableDesignation>;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.VarPattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export type BuildArgs = [
 		value: Admit<(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>>
@@ -28432,7 +28447,9 @@ export namespace ListPattern {
 export namespace RecursivePattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RecursivePattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export interface Bound extends BoundOf<T.RecursivePattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RecursivePattern['$type'];
@@ -28452,10 +28469,17 @@ export namespace RecursivePattern {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.RecursivePattern>
-		| WidenSlots<LooseConfigFor<TSKindId.RecursivePattern>, { variableDesignation: Admit<T.VariableDesignation> }>;
+		| WidenSlots<
+				LooseConfigFor<TSKindId.RecursivePattern>,
+				{
+					variableDesignation: Admit<T.VariableDesignation>;
+				}
+		  >;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RecursivePattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export type BuildArgs = ArmRows<
 		[config?: Partial<WidenSlots<ConfigOf<T.RecursivePattern>, { variableDesignation: Admit<T.VariableDesignation> }>>],
@@ -28697,7 +28721,9 @@ export namespace OrPattern {
 export namespace DeclarationPattern {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.DeclarationPattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export interface Bound extends BoundOf<T.DeclarationPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.DeclarationPattern['$type'];
@@ -28718,10 +28744,17 @@ export namespace DeclarationPattern {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.DeclarationPattern>
-		| WidenSlots<LooseConfigFor<TSKindId.DeclarationPattern>, { variableDesignation: Admit<T.VariableDesignation> }>;
+		| WidenSlots<
+				LooseConfigFor<TSKindId.DeclarationPattern>,
+				{
+					variableDesignation: Admit<T.VariableDesignation>;
+				}
+		  >;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DeclarationPattern>,
-		{ variableDesignation: Admit<T.VariableDesignation> }
+		{
+			variableDesignation: Admit<T.VariableDesignation>;
+		}
 	>;
 	export type BuildArgs = [
 		config: WidenSlots<ConfigOf<T.DeclarationPattern>, { variableDesignation: Admit<T.VariableDesignation> }>
@@ -28760,7 +28793,9 @@ export namespace ParenthesizedVariableDesignation {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.ParenthesizedVariableDesignation>,
 		{},
-		{ variableDesignations: Admit<T.VariableDesignation> }
+		{
+			variableDesignations: Admit<T.VariableDesignation>;
+		}
 	>;
 	export interface Bound
 		extends BoundOf<T.ParenthesizedVariableDesignation, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -28785,12 +28820,16 @@ export namespace ParenthesizedVariableDesignation {
 		| WidenSlots<
 				LooseConfigFor<TSKindId.ParenthesizedVariableDesignation>,
 				{},
-				{ variableDesignations: Admit<T.VariableDesignation> }
+				{
+					variableDesignations: Admit<T.VariableDesignation>;
+				}
 		  >;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.ParenthesizedVariableDesignation>,
 		{},
-		{ variableDesignations: Admit<T.VariableDesignation> }
+		{
+			variableDesignations: Admit<T.VariableDesignation>;
+		}
 	>;
 	export type BuildArgs =
 		| [
@@ -31424,7 +31463,11 @@ export namespace ShebangDirective {
 export namespace RealLiteralArm1 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm1>,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	interface BoundSurface extends BoundOf<T.RealLiteralArm1, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RealLiteralArm1['$type'];
@@ -31448,13 +31491,21 @@ export namespace RealLiteralArm1 {
 		| LooseFor<TSKindId.RealLiteralArm1>
 		| WidenSlots<
 				LooseConfigFor<TSKindId.RealLiteralArm1>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: number | bigint;
+					fraction: number | bigint;
+					exponent: number | bigint;
+				}
 		  >
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm1>,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	export type BuildArgs = CoOptionalRows<
 		[
@@ -31479,7 +31530,10 @@ export namespace RealLiteralArm1 {
 export namespace RealLiteralArm2 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm2>,
-		{ fraction: number | bigint; exponent: number | bigint }
+		{
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	interface BoundSurface extends BoundOf<T.RealLiteralArm2, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RealLiteralArm2['$type'];
@@ -31501,12 +31555,21 @@ export namespace RealLiteralArm2 {
 	export type Parsed = ParsedSurface & BranchShapesOf<ParsedSurface, T.RealLiteralArm2, ParsedByKindId>;
 	export type Loose =
 		| LooseFor<TSKindId.RealLiteralArm2>
-		| WidenSlots<LooseConfigFor<TSKindId.RealLiteralArm2>, { fraction: number | bigint; exponent: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.RealLiteralArm2>,
+				{
+					fraction: number | bigint;
+					exponent: number | bigint;
+				}
+		  >
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm2>,
-		{ fraction: number | bigint; exponent: number | bigint }
+		{
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	export type BuildArgs = CoOptionalRows<
 		[config: WidenSlots<ConfigOf<T.RealLiteralArm2>, { fraction: number | bigint; exponent: number | bigint }>],
@@ -31526,7 +31589,10 @@ export namespace RealLiteralArm2 {
 export namespace RealLiteralArm3 {
 	export type Config = WidenSlots<
 		ConfigFor<TSKindId.RealLiteralArm3>,
-		{ integer: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	export interface Bound extends BoundOf<T.RealLiteralArm3, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RealLiteralArm3['$type'];
@@ -31546,12 +31612,21 @@ export namespace RealLiteralArm3 {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.RealLiteralArm3>
-		| WidenSlots<LooseConfigFor<TSKindId.RealLiteralArm3>, { integer: number | bigint; exponent: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.RealLiteralArm3>,
+				{
+					integer: number | bigint;
+					exponent: number | bigint;
+				}
+		  >
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.RealLiteralArm3>,
-		{ integer: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
 	export type BuildArgs = [
 		config: WidenSlots<ConfigOf<T.RealLiteralArm3>, { integer: number | bigint; exponent: number | bigint }>
@@ -31561,7 +31636,12 @@ export namespace RealLiteralArm3 {
 }
 
 export namespace RealLiteralArm4 {
-	export type Config = WidenSlots<ConfigFor<TSKindId.RealLiteralArm4>, { integer: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.RealLiteralArm4>,
+		{
+			integer: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.RealLiteralArm4, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RealLiteralArm4['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -31580,9 +31660,19 @@ export namespace RealLiteralArm4 {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.RealLiteralArm4>
-		| WidenSlots<LooseConfigFor<TSKindId.RealLiteralArm4>, { integer: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.RealLiteralArm4>,
+				{
+					integer: number | bigint;
+				}
+		  >
 		| string;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.RealLiteralArm4>, { integer: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.RealLiteralArm4>,
+		{
+			integer: number | bigint;
+		}
+	>;
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.RealLiteralArm4>, { integer: number | bigint }>];
 	export type LooseArgs = [config: T.RealLiteralArm4.Loose];
 	export type Kind = TSKindId.RealLiteralArm4;
@@ -32893,8 +32983,7 @@ export namespace Ordering {
 		export type BuildArgs = [config: T.Ordering.Descending.Config];
 		export type LooseArgs = [config: T.Ordering.Descending.Config];
 	}
-	/** No default form: every form field is required. */
-	export type Config = ConfigFor<TSKindId.Ordering>;
+	/** No default form: every form field is required. */ export type Config = ConfigFor<TSKindId.Ordering>;
 	export interface Bound extends BoundOf<T.Ordering, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.Ordering['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;

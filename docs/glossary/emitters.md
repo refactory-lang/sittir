@@ -3814,7 +3814,15 @@ The config keys of a node's numeric text slots.
 
 ### `packages/codegen/src/emitters/factories.ts::omitRegistered`
 
-Wraps a configuration type so it omits the registered slots' keys.
+Wraps a configuration type's text so it omits the registered slots' keys; the printed form of `omitRegisteredType`.
+
+### `packages/codegen/src/emitters/factories.ts::omitRegisteredType`
+
+Wraps a configuration type expression so it omits the registered slots' keys, with the omitter named; the type is returned whole when the node has no registered slot.
+
+### `packages/codegen/src/emitters/factories.ts::spellingTypeExpression`
+
+The object type of a node's registered slots as a type expression, each key optional and read-only; each member's type is the construction text of the slot, which the factory emitter writes. The printed form is `spellingTypeOf`.
 
 ### `packages/codegen/src/emitters/factories.ts::spellingTypeOf`
 
@@ -5490,7 +5498,7 @@ take, because a grammar may have a kind whose type is named `BooleanKeyword` (ty
 /** Quote a type/object key if it is not a plain identifier. */
 ```
 
-### `packages/codegen/src/emitters/types.ts::emitNamespaceSugarBlock`
+### `packages/codegen/src/emitters/types.ts::namespaceSugarOf`
 
 ```text
 /**
@@ -5528,15 +5536,31 @@ take, because a grammar may have a kind whose type is named `BooleanKeyword` (ty
 // which is the grammar's own spelling and what a reader recognises.
 ```
 
-### `packages/codegen/src/emitters/types.ts::nonEmptyProofLines`
+### `packages/codegen/src/emitters/types.ts::kindIdOrNeverType`
 
-The compile-time proof, inside a kind's namespace, that each of its non-empty list slots refuses `[]` on every surface that takes it: the strict `Config` key, the `LooseConfig` key and the `$with` setter (`Proven<[KeyRefusesEmpty<…>, KeyRefusesEmpty<…>, SetterRefusesEmpty<…>]>`). The loose and `$with` types are derived at the type level from the interface, so codegen cannot check them itself; a surface that widens a `NonEmptyArray` back to a plain array, or a key under another name, fails the grammar package's type-check. It covers the slots `needsNonEmptyHoist` names, a registered option aside. A kind with none emits nothing.
+The type of a kind's id, or `never` when the parser issues none.
 
-### `packages/codegen/src/emitters/types.ts::aliasContentTypeExpr`
+### `packages/codegen/src/emitters/types.ts::namespaceInterface`
+
+The `<TypeName>Ns` interface of a kind: it extends one generic row type and carries the given members.
+
+### `packages/codegen/src/emitters/types.ts::leafConstructionType`
+
+The type a text-constructible leaf's factory takes: its text type, widened by the number types a numeric leaf also admits.
+
+### `packages/codegen/src/emitters/types.ts::unionOf`
+
+A union of the given types with any member that is itself a union spread into it, so a union built from parts prints and renders as one flat union.
+
+### `packages/codegen/src/emitters/types.ts::nonEmptyProof`
+
+The compile-time proof, inside a kind's namespace, that each of its non-empty list slots refuses `[]` on every surface that takes it: the strict `Config` key, the `LooseConfig` key and the `$with` setter (`Proven<[KeyRefusesEmpty<…>, KeyRefusesEmpty<…>, SetterRefusesEmpty<…>]>`). The loose and `$with` types are derived at the type level from the interface, so codegen cannot check them itself; a surface that widens a `NonEmptyArray` back to a plain array, or a key under another name, fails the grammar package's type-check. It covers the slots `needsNonEmptyHoist` names, a registered option aside. A kind with none has no proof.
+
+### `packages/codegen/src/emitters/types.ts::aliasContentType`
 
 The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
 
-### `packages/codegen/src/emitters/types.ts::emitRefineFormSubNamespaces`
+### `packages/codegen/src/emitters/types.ts::refineFormNamespaces`
 
 ```text
 /** Each refine form's sub-namespace carries its own `Built` / `BuildArgs` /
@@ -6904,6 +6928,10 @@ there, not by the hoisted flag here.
 
 The narrowed-field values of a refine form, as a map from each field name to the text it narrows to. A field selected by a literal takes that literal. A field selected by a node arm takes the arm's fixed text, and fails with `refine-config-invalid` when the arm has none. A field selected by a path takes its selection text, which must match a string arm or a node arm's fixed text; otherwise it fails with the same diagnostic, naming the available texts.
 
+### `packages/codegen/src/emitters/refine-emit.ts::omittableWithDefaultType`
+
+The type expression for a refine form that has a default: the full config, or the full config with the pinned properties omitted and refused. The printed form is `omittableWithDefault`.
+
 ### `packages/codegen/src/emitters/refine-emit.ts::omittableWithDefault`
 
 The type text for a refine form that has a default: the full config, or the full config with the pinned properties omitted. The union lets the builder accept either shape.
@@ -7000,6 +7028,10 @@ An exported enum of string members in a types module, with the line comments tha
 ### `packages/codegen/src/emitters/inputs/types.ts::NamespaceItem`
 
 A namespace of a types module, exported or not: its members are type aliases, interfaces and nested namespaces, with the line comments that open it and an optional doc comment.
+
+### `packages/codegen/src/emitters/type-expression.ts::stringPropertyName`
+
+The property name of a key that is always written in quotes.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::NamespaceMember`
 
@@ -12519,9 +12551,9 @@ The per-grammar runtime glue shared by every grammar package, emitted into `pack
 
 The version of the wire between the JS packages and a native build: the render native node shape JS sends, the read shape the native reader sends back (`$type` / `$displayType`, which children and tokens arrive, when `$text` is present, which of `$handle` / `$parentHandle` / `$treeHandle` a node carries, and the error regions a parse returns beside its root), and the read calls' names and arguments (a read takes a level count; a descendant walk takes the address it starts from, kinds, a resume path, a limit, a plan and a depth, and returns its start's own handle with each batch; a plan is evaluated over a list of addresses in one call; the line starts inside tokens take a tree and an optional descendant index, and return byte offsets; a node's trivia side is read and written by tree, descendant index and side name, the edited test takes a tree, an index and whether the node's own sides count, the empty test takes a tree and an index, and a node's unit children's sides are read by tree and descendant index). It is the one source for both sides of the handshake: `emitBackend` bakes it into each package's `backend.ts`, and `nativeCrateFiles` into each crate's generated `lib.rs` (passed to `napi_engine!`, reported by the native engine). `backend.ts` refuses a native build reporting a different value. The render-module hash covers only the render templates, so a reader change with unchanged templates passes the hash check; bump this whenever any of these changes, and regenerate every grammar.
 
-### `packages/codegen/src/emitters/types.ts::emitNodeSurfaceInterfaces`
+### `packages/codegen/src/emitters/types.ts::nodeSurfaceInterfaces`
 
-Emits a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over the node methods, and `Parsed` over the node methods and `HoldsTree`, because a parsed leaf renders itself like any node (`wrapLeaf`). Otherwise each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
+The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over the node methods, and `Parsed` over the node methods and `HoldsTree`, because a parsed leaf renders itself like any node (`wrapLeaf`). Otherwise each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
 
 ### `packages/codegen/src/emitters/shared.ts::listOptionsParam`
 
@@ -13734,13 +13766,21 @@ The admission expression for a spliced envelope slot: `admitSplicedEnvelope<stor
 
 The kind expressions a spliced envelope admits: those of the envelope the slot shows (`splicedDisplayOf`), so a copy folded into its source admits the source's kinds.
 
+### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeTypeExpression`
+
+The type expression a spliced envelope slot takes, `Admit<…>` of its envelope, or undefined when it has no envelope. `splicedEnvelopeType` is its printed form.
+
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeType`
 
 The type a spliced envelope slot takes, `Admit<…>` of its envelope, or undefined when it has no envelope. A copy folded into its source envelope has no type of its own, so it is admitted as its source narrowed by the copy (`types.ts::foldMemberTypeText`).
 
+### `packages/codegen/src/emitters/factories.ts::widenSlotInputsType`
+
+Widens a type expression so each slot admits its numeric spellings and its spliced envelope, with a repeated slot widened by its elements. The type is returned whole when no slot widens.
+
 ### `packages/codegen/src/emitters/factories.ts::widenSlotInputs`
 
-Widens a slot's input type to admit its spliced envelope, where the slot has one.
+Widens a slot's input type text to admit its spliced envelope, where the slot has one; the printed form of `widenSlotInputsType`.
 
 ### `packages/codegen/src/emitters/factories.ts::ParamFactorySurface`
 

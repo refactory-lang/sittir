@@ -20993,7 +20993,9 @@ export namespace ExportSpecifier {
 
 export namespace ImportStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.ImportStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ImportStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ImportStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21122,7 +21124,9 @@ export namespace ImportAttribute {
 
 export namespace ExpressionStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.ExpressionStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ExpressionStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ExpressionStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21149,7 +21153,9 @@ export namespace ExpressionStatement {
 
 export namespace VariableDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.VariableDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.VariableDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.VariableDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21214,7 +21220,9 @@ export namespace VariableDeclaration {
 
 export namespace LexicalDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.LexicalDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.LexicalDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.LexicalDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21251,7 +21259,9 @@ export namespace LexicalDeclaration {
 
 export namespace UsingDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.UsingDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.UsingDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.UsingDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21287,7 +21297,9 @@ export namespace UsingDeclaration {
 
 export namespace StatementBlock {
 	export type Config = OmitEach<ConfigFor<TSKindId.StatementBlock>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.StatementBlock, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.StatementBlock['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21501,7 +21513,9 @@ export namespace WhileStatement {
 
 export namespace DoStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.DoStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.DoStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.DoStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21580,7 +21594,9 @@ export namespace WithStatement {
 
 export namespace BreakStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.BreakStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.BreakStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.BreakStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21606,7 +21622,9 @@ export namespace BreakStatement {
 
 export namespace ContinueStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.ContinueStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ContinueStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ContinueStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21632,7 +21650,9 @@ export namespace ContinueStatement {
 
 export namespace DebuggerStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.DebuggerStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.DebuggerStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.DebuggerStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21661,7 +21681,9 @@ export namespace DebuggerStatement {
 
 export namespace ReturnStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.ReturnStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ReturnStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ReturnStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -21687,7 +21709,9 @@ export namespace ReturnStatement {
 
 export namespace ThrowStatement {
 	export type Config = OmitEach<ConfigFor<TSKindId.ThrowStatement>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ThrowStatement, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ThrowStatement['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -22199,7 +22223,9 @@ export namespace Class {
 
 export namespace ClassDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.ClassDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.ClassDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClassDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -22279,7 +22305,9 @@ export namespace FunctionExpression {
 
 export namespace FunctionDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.FunctionDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.FunctionDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.FunctionDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -22334,7 +22362,9 @@ export namespace GeneratorFunction {
 
 export namespace GeneratorFunctionDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.GeneratorFunctionDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.GeneratorFunctionDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.GeneratorFunctionDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -22485,9 +22515,10 @@ export namespace MemberExpression {
 		export type BuildArgs = [config: T.MemberExpression.Optional.Config];
 		export type LooseArgs = [config: T.MemberExpression.Optional.Config];
 	}
-	/** Default form: 'dot' (declared). */
-	export type Config =
-		| (OmitEach<ConfigFor<TSKindId.MemberExpression>, 'operator'> & { readonly operator?: never })
+	/** Default form: 'dot' (declared). */ export type Config =
+		| (OmitEach<ConfigFor<TSKindId.MemberExpression>, 'operator'> & {
+				readonly operator?: never;
+		  })
 		| ConfigFor<TSKindId.MemberExpression>;
 	export interface Bound extends BoundOf<T.MemberExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.MemberExpression['$type'];
@@ -22506,10 +22537,14 @@ export namespace MemberExpression {
 		readonly $snapshot: () => Snapshot<T.MemberExpression['$type']>;
 	}
 	export type Loose =
-		| (OmitEach<LooseFor<TSKindId.MemberExpression>, 'operator'> & { readonly operator?: never })
+		| (OmitEach<LooseFor<TSKindId.MemberExpression>, 'operator'> & {
+				readonly operator?: never;
+		  })
 		| LooseFor<TSKindId.MemberExpression>;
 	export type LooseConfig =
-		| (OmitEach<LooseConfigFor<TSKindId.MemberExpression>, 'operator'> & { readonly operator?: never })
+		| (OmitEach<LooseConfigFor<TSKindId.MemberExpression>, 'operator'> & {
+				readonly operator?: never;
+		  })
 		| LooseConfigFor<TSKindId.MemberExpression>;
 	export type BuildArgs = [
 		config:
@@ -22750,7 +22785,12 @@ export namespace SequenceExpression {
 }
 
 export namespace EscapeSequence {
-	export type Config = WidenSlots<ConfigFor<TSKindId.EscapeSequence>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.EscapeSequence>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.EscapeSequence, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.EscapeSequence['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -22769,10 +22809,20 @@ export namespace EscapeSequence {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.EscapeSequence>
-		| WidenSlots<LooseConfigFor<TSKindId.EscapeSequence>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.EscapeSequence>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.EscapeSequence>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.EscapeSequence>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `\\${string}`, affix: false];
 	export type Kind = TSKindId.EscapeSequence;
@@ -23081,7 +23131,9 @@ export namespace FormalParameters {
 
 export namespace ClassStaticBlock {
 	export type Config = OmitEach<ConfigFor<TSKindId.ClassStaticBlock>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.ClassStaticBlock, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClassStaticBlock['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -23106,7 +23158,12 @@ export namespace ClassStaticBlock {
 }
 
 export namespace RestPattern {
-	export type Config = WidenSlots<ConfigFor<TSKindId.RestPattern>, { lhsExpression: Admit<T.LhsExpression> }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.RestPattern>,
+		{
+			lhsExpression: Admit<T.LhsExpression>;
+		}
+	>;
 	export interface Bound extends BoundOf<T.RestPattern, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RestPattern['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -23125,9 +23182,19 @@ export namespace RestPattern {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.RestPattern>
-		| WidenSlots<LooseConfigFor<TSKindId.RestPattern>, { lhsExpression: Admit<T.LhsExpression> }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.RestPattern>,
+				{
+					lhsExpression: Admit<T.LhsExpression>;
+				}
+		  >
 		| Admit<T.LhsExpression>;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.RestPattern>, { lhsExpression: Admit<T.LhsExpression> }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.RestPattern>,
+		{
+			lhsExpression: Admit<T.LhsExpression>;
+		}
+	>;
 	export type BuildArgs = [
 		value: Admit<
 			| (
@@ -23639,7 +23706,9 @@ export namespace InternalModule {
 
 export namespace ImportAlias {
 	export type Config = OmitEach<ConfigFor<TSKindId.ImportAlias>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ImportAlias, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ImportAlias['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -23822,7 +23891,9 @@ export namespace EnumAssignment {
 
 export namespace TypeAliasDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.TypeAliasDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.TypeAliasDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.TypeAliasDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -24804,8 +24875,7 @@ export namespace ObjectType {
 		export type BuildArgs = [config?: T.ObjectType.Flow.Config];
 		export type LooseArgs = [config?: T.ObjectType.Flow.Config];
 	}
-	/** Default form: 'curly' (declared). */
-	export type Config =
+	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'> & {
 				readonly opening?: never;
 				readonly closing?: never;
@@ -24978,7 +25048,9 @@ export namespace DefaultType {
 
 export namespace Constraint {
 	export type Config = OmitEach<ConfigFor<TSKindId.Constraint>, 'operator'>;
-	export type Options = { readonly operator?: TSKindId.ExtendsKeyword | TSKindId.Colon };
+	export type Options = {
+		readonly operator?: TSKindId.ExtendsKeyword | TSKindId.Colon;
+	};
 	export interface Bound extends BoundOf<T.Constraint, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.Constraint['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -25792,7 +25864,9 @@ export namespace AmbientDeclarationGlobal {
 
 export namespace AmbientDeclarationModule {
 	export type Config = OmitEach<ConfigFor<TSKindId.AmbientDeclarationModule>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.AmbientDeclarationModule, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.AmbientDeclarationModule['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26104,8 +26178,15 @@ export namespace LiteralTypeNegativeNumber {
 }
 
 export namespace NumberHex {
-	export type Config = WidenSlots<OmitEach<ConfigFor<TSKindId.NumberHex>, 'radixPrefix'>, { content: number | bigint }>;
-	export type Options = { readonly radixPrefix?: '0x' | '0X' };
+	export type Config = WidenSlots<
+		OmitEach<ConfigFor<TSKindId.NumberHex>, 'radixPrefix'>,
+		{
+			content: number | bigint;
+		}
+	>;
+	export type Options = {
+		readonly radixPrefix?: '0x' | '0X';
+	};
 	export interface Bound extends BoundOf<T.NumberHex, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberHex['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26124,13 +26205,20 @@ export namespace NumberHex {
 	}
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.NumberHex>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>, { content: number | bigint }>
+		| WidenSlots<
+				OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberHex>, 'radixPrefix'>,
-		{ content: number | bigint }
+		{
+			content: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberHex.Options];
@@ -26141,9 +26229,15 @@ export namespace NumberHex {
 export namespace NumberFloatPoint {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
-	export type Options = { readonly marker?: 'e' | 'E' };
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	interface BoundSurface extends BoundOf<T.NumberFloatPoint, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberFloatPoint['$type'];
 		readonly $with: BoundWithNode<Bound, BoundByKindId, BoundSurface>;
@@ -26166,14 +26260,22 @@ export namespace NumberFloatPoint {
 		| OmitEach<LooseFor<TSKindId.NumberFloatPoint>, 'marker'>
 		| WidenSlots<
 				OmitEach<LooseConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: number | bigint;
+					fraction: number | bigint;
+					exponent: number | bigint;
+				}
 		  >
 		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatPoint>, 'marker'>,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = CoOptionalRows<
@@ -26200,9 +26302,14 @@ export namespace NumberFloatPoint {
 export namespace NumberFloatLeadingPoint {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
-		{ fraction: number | bigint; exponent: number | bigint }
+		{
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
-	export type Options = { readonly marker?: 'e' | 'E' };
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	interface BoundSurface extends BoundOf<T.NumberFloatLeadingPoint, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberFloatLeadingPoint['$type'];
 		readonly $with: BoundWithNode<Bound, BoundByKindId, BoundSurface>;
@@ -26226,14 +26333,20 @@ export namespace NumberFloatLeadingPoint {
 		| OmitEach<LooseFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>
 		| WidenSlots<
 				OmitEach<LooseConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
-				{ fraction: number | bigint; exponent: number | bigint }
+				{
+					fraction: number | bigint;
+					exponent: number | bigint;
+				}
 		  >
 		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatLeadingPoint>, 'marker'>,
-		{ fraction: number | bigint; exponent: number | bigint }
+		{
+			fraction: number | bigint;
+			exponent: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = CoOptionalRows<
@@ -26260,9 +26373,14 @@ export namespace NumberFloatLeadingPoint {
 export namespace NumberFloatScientific {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
-		{ integer: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			exponent: number | bigint;
+		}
 	>;
-	export type Options = { readonly marker?: 'e' | 'E' };
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	export interface Bound extends BoundOf<T.NumberFloatScientific, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberFloatScientific['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26284,14 +26402,20 @@ export namespace NumberFloatScientific {
 		| OmitEach<LooseFor<TSKindId.NumberFloatScientific>, 'marker'>
 		| WidenSlots<
 				OmitEach<LooseConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
-				{ integer: number | bigint; exponent: number | bigint }
+				{
+					integer: number | bigint;
+					exponent: number | bigint;
+				}
 		  >
 		| LooseConfig
 		| string
 		| number;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberFloatScientific>, 'marker'>,
-		{ integer: number | bigint; exponent: number | bigint }
+		{
+			integer: number | bigint;
+			exponent: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = [
@@ -26306,7 +26430,12 @@ export namespace NumberFloatScientific {
 }
 
 export namespace NumberLegacyOctal {
-	export type Config = WidenSlots<ConfigFor<TSKindId.NumberLegacyOctal>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.NumberLegacyOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.NumberLegacyOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberLegacyOctal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26325,10 +26454,20 @@ export namespace NumberLegacyOctal {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.NumberLegacyOctal>
-		| WidenSlots<LooseConfigFor<TSKindId.NumberLegacyOctal>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.NumberLegacyOctal>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.NumberLegacyOctal>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.NumberLegacyOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `0${string}`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `0${string}`, affix: false];
 	export type Kind = TSKindId.NumberLegacyOctal;
@@ -26337,9 +26476,13 @@ export namespace NumberLegacyOctal {
 export namespace NumberBinary {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>,
-		{ content: number | bigint }
+		{
+			content: number | bigint;
+		}
 	>;
-	export type Options = { readonly radixPrefix?: '0b' | '0B' };
+	export type Options = {
+		readonly radixPrefix?: '0b' | '0B';
+	};
 	export interface Bound extends BoundOf<T.NumberBinary, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberBinary['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26358,13 +26501,20 @@ export namespace NumberBinary {
 	}
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.NumberBinary>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>, { content: number | bigint }>
+		| WidenSlots<
+				OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberBinary>, 'radixPrefix'>,
-		{ content: number | bigint }
+		{
+			content: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberBinary.Options];
@@ -26375,9 +26525,13 @@ export namespace NumberBinary {
 export namespace NumberOctal {
 	export type Config = WidenSlots<
 		OmitEach<ConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>,
-		{ content: number | bigint }
+		{
+			content: number | bigint;
+		}
 	>;
-	export type Options = { readonly radixPrefix?: '0o' | '0O' };
+	export type Options = {
+		readonly radixPrefix?: '0o' | '0O';
+	};
 	export interface Bound extends BoundOf<T.NumberOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberOctal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26396,13 +26550,20 @@ export namespace NumberOctal {
 	}
 	export type Loose =
 		| OmitEach<LooseFor<TSKindId.NumberOctal>, 'radixPrefix'>
-		| WidenSlots<OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>, { content: number | bigint }>
+		| WidenSlots<
+				OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| LooseConfig
 		| number
 		| bigint;
 	export type LooseConfig = WidenSlots<
 		OmitEach<LooseConfigFor<TSKindId.NumberOctal>, 'radixPrefix'>,
-		{ content: number | bigint }
+		{
+			content: number | bigint;
+		}
 	> &
 		Options;
 	export type BuildArgs = [value: Admit<string | number | bigint>, options?: T.NumberOctal.Options];
@@ -26411,7 +26572,12 @@ export namespace NumberOctal {
 }
 
 export namespace NumberBigintHex {
-	export type Config = WidenSlots<ConfigFor<TSKindId.NumberBigintHex>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.NumberBigintHex>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.NumberBigintHex, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberBigintHex['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26430,17 +26596,32 @@ export namespace NumberBigintHex {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.NumberBigintHex>
-		| WidenSlots<LooseConfigFor<TSKindId.NumberBigintHex>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.NumberBigintHex>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.NumberBigintHex>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.NumberBigintHex>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type Kind = TSKindId.NumberBigintHex;
 }
 
 export namespace NumberBigintBinary {
-	export type Config = WidenSlots<ConfigFor<TSKindId.NumberBigintBinary>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.NumberBigintBinary>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.NumberBigintBinary, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberBigintBinary['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26460,17 +26641,32 @@ export namespace NumberBigintBinary {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.NumberBigintBinary>
-		| WidenSlots<LooseConfigFor<TSKindId.NumberBigintBinary>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.NumberBigintBinary>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.NumberBigintBinary>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.NumberBigintBinary>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type Kind = TSKindId.NumberBigintBinary;
 }
 
 export namespace NumberBigintOctal {
-	export type Config = WidenSlots<ConfigFor<TSKindId.NumberBigintOctal>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.NumberBigintOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.NumberBigintOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberBigintOctal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26489,17 +26685,32 @@ export namespace NumberBigintOctal {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.NumberBigintOctal>
-		| WidenSlots<LooseConfigFor<TSKindId.NumberBigintOctal>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.NumberBigintOctal>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.NumberBigintOctal>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.NumberBigintOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type Kind = TSKindId.NumberBigintOctal;
 }
 
 export namespace NumberBigintDecimal {
-	export type Config = WidenSlots<ConfigFor<TSKindId.NumberBigintDecimal>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.NumberBigintDecimal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.NumberBigintDecimal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NumberBigintDecimal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26519,10 +26730,20 @@ export namespace NumberBigintDecimal {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.NumberBigintDecimal>
-		| WidenSlots<LooseConfigFor<TSKindId.NumberBigintDecimal>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.NumberBigintDecimal>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.NumberBigintDecimal>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.NumberBigintDecimal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type LooseArgs = [content: string | number | bigint, affix?: true] | [text: `${string}n`, affix: false];
 	export type Kind = TSKindId.NumberBigintDecimal;
@@ -26582,7 +26803,9 @@ export namespace BinaryExpressionDefault {
 
 export namespace ClassBodyMemberMethod {
 	export type Config = OmitEach<ConfigFor<TSKindId.ClassBodyMemberMethod>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.ClassBodyMemberMethod, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClassBodyMemberMethod['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26612,7 +26835,9 @@ export namespace ClassBodyMemberMethod {
 
 export namespace ClassBodyMemberMethodSig {
 	export type Config = OmitEach<ConfigFor<TSKindId.ClassBodyMemberMethodSig>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.FunctionSignatureAutomaticSemicolon | TSKindId.Comma };
+	export type Options = {
+		readonly terminator?: TSKindId.FunctionSignatureAutomaticSemicolon | TSKindId.Comma;
+	};
 	export interface Bound extends BoundOf<T.ClassBodyMemberMethodSig, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClassBodyMemberMethodSig['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26639,7 +26864,9 @@ export namespace ClassBodyMemberMethodSig {
 
 export namespace ClassBodyMemberDeclaration {
 	export type Config = OmitEach<ConfigFor<TSKindId.ClassBodyMemberDeclaration>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma;
+	};
 	export interface Bound extends BoundOf<T.ClassBodyMemberDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ClassBodyMemberDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26876,7 +27103,9 @@ export namespace ParenthesizedExpressionSequence {
 
 export namespace ExportStatementEqualsExport {
 	export type Config = OmitEach<ConfigFor<TSKindId.ExportStatementEqualsExport>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ExportStatementEqualsExport, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ExportStatementEqualsExport['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26903,7 +27132,9 @@ export namespace ExportStatementEqualsExport {
 
 export namespace ExportStatementNamespaceExport {
 	export type Config = OmitEach<ConfigFor<TSKindId.ExportStatementNamespaceExport>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ExportStatementNamespaceExport, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ExportStatementNamespaceExport['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -27237,7 +27468,9 @@ export namespace ImportClauseDefaultImport {
 
 export namespace ExportStatementDefaultFrom {
 	export type Config = OmitEach<ConfigFor<TSKindId.ExportStatementDefaultFrom>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound extends BoundOf<T.ExportStatementDefaultFrom, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ExportStatementDefaultFrom['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -27411,7 +27644,9 @@ export namespace ExportStatementDefaultDeclarationDefaultKwValue {
 		ConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKwValue>,
 		'automaticSemicolon'
 	>;
-	export type Options = { readonly automaticSemicolon?: TSKindId.AutomaticSemicolon | TSKindId.Semi };
+	export type Options = {
+		readonly automaticSemicolon?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
+	};
 	export interface Bound
 		extends BoundOf<T.ExportStatementDefaultDeclarationDefaultKwValue, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ExportStatementDefaultDeclarationDefaultKwValue['$type'];
@@ -27535,7 +27770,9 @@ export namespace ForDeclarationVarKind {
 
 export namespace ForDeclarationLetConstKind {
 	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationLetConstKind>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.ForDeclarationLetConstKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ForDeclarationLetConstKind['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -27565,7 +27802,9 @@ export namespace ForDeclarationLetConstKind {
 
 export namespace ForDeclarationUsingKind {
 	export type Config = OmitEach<ConfigFor<TSKindId.ForDeclarationUsingKind>, 'terminator'>;
-	export type Options = { readonly terminator?: TSKindId.AutomaticSemicolon | null };
+	export type Options = {
+		readonly terminator?: TSKindId.AutomaticSemicolon | null;
+	};
 	export interface Bound extends BoundOf<T.ForDeclarationUsingKind, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ForDeclarationUsingKind['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -27707,7 +27946,9 @@ export namespace ForInitializerUsingKind {
 
 export namespace SetterParameters {
 	export type Config = OmitEach<ConfigFor<TSKindId.SetterParameters>, 'trailingComma'>;
-	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
+	export type Options = {
+		readonly trailingComma?: TSKindId.Comma | null;
+	};
 	export interface Bound extends BoundOf<T.SetterParameters, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.SetterParameters['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -28235,8 +28476,7 @@ export namespace InterfaceBody {
 		export type BuildArgs = [config?: T.InterfaceBody.Flow.Config];
 		export type LooseArgs = [config?: T.InterfaceBody.Flow.Config];
 	}
-	/** Default form: 'curly' (declared). */
-	export type Config =
+	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'> & {
 				readonly opening?: never;
 				readonly closing?: never;

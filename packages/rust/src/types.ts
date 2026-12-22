@@ -23409,7 +23409,9 @@ export namespace MatchBlock {
 
 export namespace LastMatchArm {
 	export type Config = OmitEach<ConfigFor<TSKindId.LastMatchArm>, 'trailingComma'>;
-	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
+	export type Options = {
+		readonly trailingComma?: TSKindId.Comma | null;
+	};
 	interface BoundSurface extends BoundOf<T.LastMatchArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.LastMatchArm['$type'];
 		readonly $with: BoundWithNode<Bound, BoundByKindId, BoundSurface>;
@@ -25945,7 +25947,12 @@ export namespace TupleExpressionElements {
 }
 
 export namespace IntegerLiteralDecimal {
-	export type Config = WidenSlots<ConfigFor<TSKindId.IntegerLiteralDecimal>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.IntegerLiteralDecimal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralDecimal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.IntegerLiteralDecimal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -25965,17 +25972,32 @@ export namespace IntegerLiteralDecimal {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.IntegerLiteralDecimal>
-		| WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralDecimal>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.IntegerLiteralDecimal>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralDecimal>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.IntegerLiteralDecimal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralDecimal>, { content: number | bigint }>];
 	export type LooseArgs = [config: T.IntegerLiteralDecimal.Loose];
 	export type Kind = TSKindId.IntegerLiteralDecimal;
 }
 
 export namespace IntegerLiteralHex {
-	export type Config = WidenSlots<ConfigFor<TSKindId.IntegerLiteralHex>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.IntegerLiteralHex>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralHex, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.IntegerLiteralHex['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -25994,17 +26016,32 @@ export namespace IntegerLiteralHex {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.IntegerLiteralHex>
-		| WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralHex>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.IntegerLiteralHex>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralHex>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.IntegerLiteralHex>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralHex>, { content: number | bigint }>];
 	export type LooseArgs = [config: T.IntegerLiteralHex.Loose];
 	export type Kind = TSKindId.IntegerLiteralHex;
 }
 
 export namespace IntegerLiteralBinary {
-	export type Config = WidenSlots<ConfigFor<TSKindId.IntegerLiteralBinary>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.IntegerLiteralBinary>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralBinary, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.IntegerLiteralBinary['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26024,17 +26061,32 @@ export namespace IntegerLiteralBinary {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.IntegerLiteralBinary>
-		| WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralBinary>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.IntegerLiteralBinary>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralBinary>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.IntegerLiteralBinary>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralBinary>, { content: number | bigint }>];
 	export type LooseArgs = [config: T.IntegerLiteralBinary.Loose];
 	export type Kind = TSKindId.IntegerLiteralBinary;
 }
 
 export namespace IntegerLiteralOctal {
-	export type Config = WidenSlots<ConfigFor<TSKindId.IntegerLiteralOctal>, { content: number | bigint }>;
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.IntegerLiteralOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export interface Bound extends BoundOf<T.IntegerLiteralOctal, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.IntegerLiteralOctal['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -26054,10 +26106,20 @@ export namespace IntegerLiteralOctal {
 	}
 	export type Loose =
 		| LooseFor<TSKindId.IntegerLiteralOctal>
-		| WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralOctal>, { content: number | bigint }>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.IntegerLiteralOctal>,
+				{
+					content: number | bigint;
+				}
+		  >
 		| number
 		| bigint;
-	export type LooseConfig = WidenSlots<LooseConfigFor<TSKindId.IntegerLiteralOctal>, { content: number | bigint }>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.IntegerLiteralOctal>,
+		{
+			content: number | bigint;
+		}
+	>;
 	export type BuildArgs = [config: WidenSlots<ConfigOf<T.IntegerLiteralOctal>, { content: number | bigint }>];
 	export type LooseArgs = [config: T.IntegerLiteralOctal.Loose];
 	export type Kind = TSKindId.IntegerLiteralOctal;
@@ -28336,7 +28398,9 @@ export namespace ArrayExpressionList {
 
 export namespace RawStringLiteralStart {
 	export type Config = OmitEach<ConfigFor<TSKindId.RawStringLiteralStart>, 'hashes'>;
-	export type Options = { readonly hashes?: string };
+	export type Options = {
+		readonly hashes?: string;
+	};
 	export interface Bound extends BoundOf<T.RawStringLiteralStart, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RawStringLiteralStart['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -28363,7 +28427,9 @@ export namespace RawStringLiteralStart {
 
 export namespace RawStringLiteralEnd {
 	export type Config = OmitEach<ConfigFor<TSKindId.RawStringLiteralEnd>, 'hashes'>;
-	export type Options = { readonly hashes?: string };
+	export type Options = {
+		readonly hashes?: string;
+	};
 	export interface Bound extends BoundOf<T.RawStringLiteralEnd, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.RawStringLiteralEnd['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
