@@ -1,13 +1,13 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
-import { decodeIndex, isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
+import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { assertHoldsTree, carryTree, holdTreeOn, releaseTreeOn, treeOf, treeOfToken, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, RELEASE_COUNT, type LeafHandle, type RecordHandle } from './handle.ts';
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
-import { linkUnder, storedSlotValues } from './record-view.ts';
+import { linkUnder, routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -631,8 +631,8 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * sides it holds, and names the node it was rebuilt from (`$_layout.sides`)
  * for the sides it does not hold.
  */
-export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), true, owner) as AnyUntypedNode;
+export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[]): AnyUntypedNode {
+	return toNodeValue(node, view, rootEdges(node), true, owner, named) as AnyUntypedNode;
 }
 
 /**
@@ -748,9 +748,35 @@ function withChanged(out: Record<string, unknown>, changed: ChangedEdges): Recor
 const RENDERED_NODE = 'a node an engine renders';
 
 function builtCrossing(arena: Arena, at: number, kind: unknown, changed: ChangedEdges): Record<string, unknown> {
-	arena.refuseRender(at);
 	arena.settle();
 	return withChanged({ $node: at, $type: kind }, changed);
+}
+
+function nameIn(walk: NodeValueWalk, node: object): void {
+	if (walk.named === undefined) throw new Error('this node data names a node of an arena, and its crossing takes no read');
+	walk.named.push(node);
+}
+
+function namedRecordOf(node: object): number {
+	const built = arenaRefOf(node);
+	if (built?.at !== undefined) return built.at;
+	const at = coordinateOf(node) as NodeCoordinate & { readonly $node: number };
+	refuseReleasedCoordinate(node, at);
+	return at.$node;
+}
+
+export function namedReads(nodes: readonly object[]): (readonly number[])[] | undefined {
+	if (nodes.length === 0) return undefined;
+	const records = new Map<ReadIdentity, number[]>();
+	for (const node of nodes) {
+		const at = namedRecordOf(node);
+		const read = routeReadOf(node);
+		if (read === undefined) continue;
+		const known = records.get(read);
+		if (known === undefined) records.set(read, [at]);
+		else known.push(at);
+	}
+	return records.size === 0 ? undefined : Array.from(records, ([read, at]) => [...read, ...at]);
 }
 
 function assertTriviaHoldsTree(entries: readonly unknown[]): void {
@@ -770,13 +796,14 @@ interface NodeValueWalk {
 	readonly view: KindView;
 	readonly fold: boolean;
 	readonly owner: object | undefined;
+	readonly named: object[] | undefined;
 	readonly work: (NodeValueTask | (() => void))[];
 	readonly path: Set<object>;
 }
 
-function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object): unknown {
+function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object, named?: object[]): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, owner, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, owner, named, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -801,12 +828,18 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 	const edges = bears ? changed : NO_EDGES;
 	if (owner !== undefined && slot !== undefined) refuseOtherEngine(RENDERED_NODE, value, owner);
 	const built = arenaRefOf(value);
-	if (fold && built?.at !== undefined && !isParsed(value)) return builtCrossing(built.arena, built.at, value.$type, edges);
+	if (fold && built?.at !== undefined && !isParsed(value)) {
+		nameIn(walk, value);
+		return builtCrossing(built.arena, built.at, value.$type, edges);
+	}
 	const at = coordinateOf(value);
 	if (at !== undefined && (isCoordinate(value) || (fold && treeOf(value) !== undefined))) {
 		if (fold) assertHoldsTree(value);
 		const named = at as { readonly $node?: number; readonly $site?: CellSite };
-		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
+		if (fold && typeof at.$treeHandle !== 'number' && named.$node !== undefined) {
+			nameIn(walk, value);
+			return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
+		}
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
 		return fold ? coordinateCrossing(at, edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
 	}

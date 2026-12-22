@@ -1,6 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
-import { LINK, readStored, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
+import { carryPlace, LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
+import { NO_READ_ROUTES, type NoReadRoute, type RouteRoot } from '../../common/src/handle.ts';
+import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
 
 const engines = {
@@ -174,6 +178,7 @@ type RoutedArena = {
 	linkOf(holder: object): Link | null;
 	readOfView(node: object): unknown;
 	node(at: number): object;
+	readonly format: CellFormat;
 	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty' | 'writeTriviaSide' | 'writeUnitSides', (...args: unknown[]) => unknown>;
 };
 const routeOf = (node: unknown): Routed => node as Routed;
@@ -315,5 +320,174 @@ describe('the route a view carries, in arena storage', () => {
 		expect(JSON.stringify(body.$snapshot())).toContain('"g"');
 		expect(String(body.$render())).toContain('g();');
 		expect([routeOf(placed).$link?.root.read, routeOf(body).$link?.root.read]).toEqual([undefined, undefined]);
+	});
+});
+
+const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, (...args: unknown[]) => unknown>;
+const READ_ARGUMENT: Readonly<Record<string, number>> = {
+	arenaIsEmpty: 2,
+	arenaRender: 6,
+	arenaRenderAt: 6,
+	arenaRenderToFile: 8,
+	arenaSlotLayouts: 2,
+	arenaSlotSeparator: 2,
+	arenaSnapshotLayouts: 3,
+	arenaStoredLayout: 2,
+	readUnitSpan: 2
+};
+const READS_ARGUMENT: Readonly<Record<string, number>> = { render: 3, renderToFile: 5 };
+
+describe('the read a native entry is given, in arena storage', async () => {
+	const crossings = Object.keys({ ...READ_ARGUMENT, ...READS_ARGUMENT }).map((name) => vi.spyOn(addon, name));
+	const engine = await rust.createEngine({ nodeStorage: 'arena' });
+	afterAll(() => {
+		for (const crossing of crossings) crossing.mockRestore();
+		engine.dispose();
+	});
+
+	const readsGiven = (use: () => void): unknown[] => {
+		for (const crossing of crossings) crossing.mockClear();
+		use();
+		return Object.entries(READ_ARGUMENT).flatMap(([name, at]) => vi.mocked(addon[name]!).mock.calls.map((call) => call[at]));
+	};
+	const recordsNamed = (use: () => void): unknown[] => {
+		for (const crossing of crossings) crossing.mockClear();
+		use();
+		return Object.entries(READS_ARGUMENT).flatMap(([name, at]) => vi.mocked(addon[name]!).mock.calls.map((call) => call[at]));
+	};
+	const functionIn = (source: string, owner = engine) => {
+		const root = owner.parse(source);
+		const [item] = root.statements();
+		if (item === undefined || !owner.is.functionItem(item)) throw new Error('expected a function');
+		return { root, item };
+	};
+	const letIn = (root: ReturnType<typeof engine.parse>) => root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0)!;
+	const dataOf = (item: ReturnType<typeof functionIn>['item']) => ({ $type: item.$type, _name: item.name(), _parameters: item.parameters(), _body: item.body() }) as never;
+	const askEach = (view: object): void => {
+		const node = view as { $render(): unknown; $snapshot(): unknown };
+		String(node.$render());
+		node.$snapshot();
+		engine.diagnostics.renderTemplates(view as never);
+	};
+
+	it('is an argument of every native function whose typing takes one', () => {
+		const typings = readFileSync(new URL('../native/index.d.ts', import.meta.url), 'utf8');
+		const taking = (parameter: string): string[] => Array.from(typings.matchAll(/^export declare function (\w+)\((.*)$/gm)).flatMap(([, name, rest]) => (rest!.includes(` ${parameter}?: `) ? [name!] : [])).sort();
+		expect(taking('read')).toEqual(Object.keys(READ_ARGUMENT));
+		expect(taking('reads')).toEqual(Object.keys(READS_ARGUMENT));
+	});
+
+	it('is missing for the three routes that name no read, and for no other', () => {
+		// @ts-expect-error a root with no read names its route
+		const unnamed: RouteRoot = { read: undefined };
+		expect(unnamed.read).toBeUndefined();
+
+		const source = 'fn f() {\n    let a = b; // x\n}\n';
+		const holder = letIn(engine.parse(source));
+		const [foreign] = letIn(engine.parse(source)).$trivia.trailing();
+		holder.$trivia.leading(foreign!);
+		const copy = { $type: holder.$type };
+		carryPlace(letIn(engine.parse(source)), copy);
+		const views: Readonly<Record<NoReadRoute, unknown>> = {
+			'a built owner': functionIn(source).item.$with.name(engine.build.identifier('g')).body(),
+			"a side's record its holder's read did not leave": holder.$trivia.leading()[0],
+			'a side entry reached with no holder': sideOf(copy, 'trailing')[0]
+		};
+		expect(Object.keys(views)).toEqual([...NO_READ_ROUTES]);
+		for (const [route, view] of Object.entries(views)) {
+			expect(routeOf(view).$link!.root).toEqual({ read: undefined, noRead: route });
+			const reads = readsGiven(() => askEach(view as object));
+			expect([route, reads.length > 2, reads.every((read) => read === undefined)]).toEqual([route, true, true]);
+		}
+
+		const { root } = functionIn('fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, 3)]; /* two */\n    if v { k(); }\n    ;\n    v\n}\n');
+		const read = routeOf(root).$link!.root.read;
+		let asked = 0;
+		const walk = (node: object): void => {
+			if (routeOf(node).$at !== undefined) {
+				asked++;
+				askEach(node);
+			}
+			for (const side of ['leading', 'trailing'] as const) for (const entry of sideOf(node, side)) if (typeof entry === 'object') walk(entry);
+			for (const key of Object.keys((node as { readonly $with?: object }).$with ?? {})) {
+				const accessor = (node as Record<string, unknown>)[key];
+				if (typeof accessor !== 'function' || accessor.length !== 0) continue;
+				const value: unknown = accessor.call(node);
+				for (const child of Array.isArray(value) ? value : [value]) if (typeof child === 'object' && child !== null && typeof (child as { readonly $type?: unknown }).$type === 'number') walk(child);
+			}
+		};
+		const reads = readsGiven(() => {
+			walk(root);
+			for (const hit of root.$query().$descendants) if (typeof hit === 'object' && routeOf(hit).$at !== undefined) askEach(hit);
+			letIn(root).$trivia.leading(engine.build.lineComment(' w'));
+		});
+		expect(asked).toBeGreaterThan(10);
+		expect(reads.length).toBeGreaterThan(asked * 2);
+		expect(reads.filter((given) => given !== read)).toEqual([]);
+	});
+
+	it('names, for a render of node data, each read whose records the data holds, and none of a built record', () => {
+		const { root, item } = functionIn('fn f(a: i32) { g(); }\n');
+		const other = functionIn('fn h(b: u8) { k(); }\n');
+		const [read, second] = [routeOf(root).$link!.root.read!, routeOf(other.root).$link!.root.read!];
+		const at = (view: unknown): number => routeOf(view).$at!;
+		const own = dataOf(item);
+		const text = String(engine.render(own));
+		expect(recordsNamed(() => String(engine.render(own)))).toEqual([[[...read, at(item), at(item.parameters()), at(item.body())]]]);
+		const mixed = { ...(own as object), _body: other.item.body() } as never;
+		expect(recordsNamed(() => String(engine.render(mixed)))).toEqual([[[...read, at(item), at(item.parameters())], [...second, at(other.item.body())]]]);
+		const built = { ...(own as object), _name: engine.build.identifier('z'), _parameters: item.$with.name(engine.build.identifier('g')).parameters() } as never;
+		expect(recordsNamed(() => String(engine.render(built)))).toEqual([[[...read, at(item.body())]]]);
+
+		const named = vi.spyOn(arenaOf(root), 'readOfView');
+		try {
+			named.mockReturnValue([read[0], read[1] + 1]);
+			expect(() => String(engine.render(own))).toThrow(/released/);
+			named.mockReturnValue(second);
+			expect(() => String(engine.render(own))).toThrow(/wrote no record/);
+		} finally {
+			named.mockRestore();
+		}
+		expect(String(engine.render(own))).toBe(text);
+	});
+
+	it('keeps a held render from reading what a later read left at a released address', async () => {
+		using fresh = await rust.createEngine({ nodeStorage: 'arena' });
+		const { root, item } = functionIn('fn first(a: i32) { one(); }\n', fresh);
+		const at = routeOf(root).$at;
+		const held = fresh.render(dataOf(item));
+		fresh.release(root);
+		expect(() => String(held)).toThrow(/released/);
+		let landed = false;
+		for (let n = 0; n < 200_000 && !landed; n++) {
+			const next = fresh.parse('fn later(b: u8) { two(); }\n');
+			landed = routeOf(next).$at === at;
+			if (!landed) fresh.release(next);
+		}
+		expect(landed).toBe(true);
+		expect(() => String(held)).toThrow(/released/);
+	}, 120_000);
+
+	it("keeps a read alive while a side holds a record of it, for as long as the side does", () => {
+		const body = Array.from({ length: 1200 }, (_, n) => `    let v${n} = w; // c${n}\n`).join('');
+		const donor = engine.parse(`fn donor() {\n${body}}\n`);
+		const lets = Array.from(donor.$query().$descendants.ofType(rust.kinds.LetDeclaration));
+		const [last] = lets.at(-1)!.$trivia.trailing();
+		const read = routeOf(donor).$link!.root.read!;
+		const at = routeOf(last).$at!;
+		const arena = arenaOf(donor);
+		expect(chunkOf(at, arena.format)).not.toBe(chunkOf(read[0], arena.format));
+		const holder = letIn(engine.parse('fn f() {\n    let a = b;\n}\n'));
+		holder.$trivia.leading(last!);
+		engine.release(donor);
+		expect(() => donor.statements()).toThrow(/released/);
+		const empty = (): unknown => arena.tree.isEmpty(at, read);
+		expect(empty()).toBe(false);
+		const [placed] = holder.$trivia.leading();
+		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;', '// c1199\n']);
+		expect(JSON.stringify((placed as unknown as { $snapshot(): unknown }).$snapshot())).toContain(' c1199');
+		holder.$trivia.leading(engine.build.lineComment(' own'));
+		expect(empty).toThrow(/released/);
+		expect(String(holder)).toBe('// own\nlet a = b;');
 	});
 });

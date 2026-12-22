@@ -6,9 +6,10 @@ import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
 
 export const LINK: unique symbol = Symbol('sittir.link');
 
-export interface RouteRoot {
-	readonly read: ReadIdentity | undefined;
-}
+export const NO_READ_ROUTES = ['a built owner', "a side's record its holder's read did not leave", 'a side entry reached with no holder'] as const;
+export type NoReadRoute = (typeof NO_READ_ROUTES)[number];
+
+export type RouteRoot = { readonly read: ReadIdentity; readonly noRead: undefined } | { readonly read: undefined; readonly noRead: NoReadRoute };
 
 export interface Link {
 	readonly link: Link | null;

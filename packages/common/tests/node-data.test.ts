@@ -5,12 +5,12 @@ import { mintTreeToken, registerTree, treeTokenOf } from '../src/tree-token.ts';
 // A coordinate crosses only while it holds its tree, so a copy of each
 // hand-written node below is given one, the way a read gives it to what it
 // returns, and the token names a live tree, as a parse registers it.
-const project = (node: never): ReturnType<typeof toNodeData> => {
+const project = (node: never, named?: object[]): ReturnType<typeof toNodeData> => {
 	const held = structuredClone(node);
 	const token = mintTreeToken(1);
 	registerTree(token, { id: 1 });
 	holdTree(held, token);
-	return toNodeData(held, PLAIN_KINDS);
+	return toNodeData(held, PLAIN_KINDS, undefined, named);
 };
 
 /** The coordinate a read gives the node at `start..end`; its handle is its start, a stand-in for its descendant index. */
@@ -49,10 +49,13 @@ describe('toNodeData', () => {
 		expect(() => project({ $type: 3, _content: [{ $treeHandle: null, $span: span, $type: 7 }] } as never)).toThrow(/kind 7 .*slot _content/);
 	});
 
-	it('crosses a coordinate that names its node by its id as that name', () => {
-		const span = { start: 0, end: 1 };
-		const out = project({ $type: 3, _code: { $node: 5, $site: [2, 0], $span: span, $type: 8 } } as never) as unknown as Record<string, unknown>;
-		expect(out._code).toEqual({ $node: 5, $site: [2, 0], $span: span, $type: 8 });
+	it('crosses a coordinate that names its node by its id as that name, and hands the node to a caller that takes its read', () => {
+		const code = { $node: 5, $site: [2, 0], $span: { start: 0, end: 1 }, $type: 8 };
+		const named: object[] = [];
+		const out = project({ $type: 3, _code: code } as never, named) as unknown as Record<string, unknown>;
+		expect(out._code).toEqual(code);
+		expect(named).toMatchObject([code]);
+		expect(() => project({ $type: 3, _code: code } as never)).toThrow(/takes no read/);
 	});
 
 	it('crosses a child past the read\'s depth inside an edited parent as its coordinate', () => {

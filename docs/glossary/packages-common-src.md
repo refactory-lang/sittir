@@ -1465,7 +1465,7 @@ The address of the record a record view names, once the words view the view carr
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedView`
 
-The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`), with the view's memo `passed`: a record view's slot cache or a parsed leaf's coordinate, each keeping the release count it last passed at (`RELEASE_COUNT`). While the arena's release count equals the memo's, nothing a view names was released since, and it returns. Otherwise it asks whether the arena's engine lives, and while it does it is `refuseReleasedRead`'s check, and a pass stamps the memo. Once the engine is disposed (which detaches every chunk's view and moves the count), a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup. `refuseRender` defers to the engine the same way.
+The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordinate`), with the view's memo `passed`: a record view's slot cache or a parsed leaf's coordinate, each keeping the release count it last passed at (`RELEASE_COUNT`). While the arena's release count equals the memo's, nothing a view names was released since, and it returns. Otherwise it asks whether the arena's engine lives, and while it does it is `refuseReleasedRead`'s check, and a pass stamps the memo. Once the engine is disposed (which detaches every chunk's view and moves the count), a view of its arena is left to the refusal that names the cause: a render through another engine reaches the native refusal of a released arena by name, and a read of its words refuses in the chunk lookup.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedRead`
 
@@ -1670,6 +1670,12 @@ A cell site packed as the native side packs it, the item above the word in `Node
 ### `packages/common/src/node-data.ts::parseErrorsOf`
 
 The portable reader's `$errors` for a node: its tree's regions, or, when its parse kept no tree, the arena's for that parse (`Arena.errorsOf`).
+
+### `packages/common/src/node-data.ts::namedReads`
+
+The reads node data names records of, as native `render` and `renderToFile` take them: for each read, its identity then the addresses of the records the data names of it, so native refuses a read no longer live and a record its read did not leave (`refuse_other_reads`). `nodes` are the arena nodes the crossing named (`toNodeData`'s `named`): a record view by its own record, a parsed leaf by the record that holds it. `undefined` when none starts at a read.
+
+Native crosses the data when the render handle is first asked for text, which can be after the nodes' owner was released and its addresses handed out again, so this runs at that call and refuses each released node by its own view first. That check is what covers a node of a route with no read (`NO_READ_ROUTES`).
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -2203,7 +2209,7 @@ One holder on the routes of the children it hydrates: the holder's own last step
 
 ### `packages/common/src/handle.ts::RouteRoot`
 
-What a route starts at. A parse's root holds its read's identity (`read`), stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address. A built owner holds none, and neither does a record placed in a side of a node its own read did not leave (`Arena::sideLink`): the native entries then take the read the name's record names (`Engine::read_holding`). Every link of a route shares its root.
+What a route starts at. A parse's root holds its read's identity (`read`), stamped when `Arena::parse` makes the view, so an old root view never takes the identity of a later read at its address. A root with no read says which route it is (`noRead`, one of `NO_READ_ROUTES`), so no root can lack a read unnamed. Every link of a route shares its root.
 
 ### `packages/common/src/handle.ts::Routed`
 
@@ -2220,6 +2226,16 @@ A record view's slot cache holds, also as `$link`, the link the view makes for i
 ### `packages/common/src/handle.ts::RoutedCoordinate`
 
 A parsed leaf's coordinate as the holder of its route: a parsed leaf is node data with no handle fields, so its link lies in the coordinate its record view stamped (`parsedLeaf`), under `LINK`. Its cell word and item are the coordinate's `$site`.
+
+### `packages/common/src/handle.ts::NO_READ_ROUTES`
+
+The three routes whose root names no read, each because the read is not the route's to name:
+
+- a built owner: a builder's record belongs to no read, and what it holds of a read it shares with that read.
+- a side's record its holder's read did not leave: a side may hold a built record or another read's (`Arena::sideLink`).
+- a side entry reached with no holder: a side an object-storage tree keeps, or one read from the node a copy was carried from (`sideEntries`), where no view of the holder is in hand.
+
+A native entry called under one takes the read the record itself names (`Engine::read_holding`). That is sound because the record is live: each record a read leaves holds a count of its read's directory, so whatever keeps the record keeps the read. Every other route names its read.
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 

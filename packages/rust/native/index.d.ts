@@ -564,9 +564,10 @@ export declare const RECORD_RELEASED: number
  * Render a typed node object (napi-native, numeric `$type`).
  *
  * The options a render takes are the call's own over the
- * engine's.
+ * engine's. `reads` names each read `node` names records of
+ * (`refuse_other_reads`).
  */
-export declare function render(engine: object, node: import('@sittir/types').WireNode, options?: object | undefined | null): string
+export declare function render(engine: object, node: import('@sittir/types').WireNode, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): string
 
 /**
  * The node at `index` of the live tree `treeId` rendered as `render`
@@ -606,7 +607,7 @@ export declare function renderBuiltLeafToFile(engine: object, owner: object, kin
  * whether it wrote: `create` refuses a file at the path, and
  * otherwise a file already holding the text is left untouched.
  */
-export declare function renderToFile(engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null): boolean
+export declare function renderToFile(engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): boolean
 
 export declare const RUN_ROW_WORDS: number
 

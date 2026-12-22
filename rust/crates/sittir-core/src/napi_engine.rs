@@ -654,9 +654,10 @@ macro_rules! napi_engine {
         /// Render a typed node object (napi-native, numeric `$type`).
         ///
         /// The options a render takes are the call's own over the
-        /// engine's.
+        /// engine's. `reads` names each read `node` names records of
+        /// (`refuse_other_reads`).
         #[::napi_derive::napi(
-            ts_args_type = "engine: object, node: import('@sittir/types').WireNode, options?: object | undefined | null",
+            ts_args_type = "engine: object, node: import('@sittir/types').WireNode, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null",
             ts_return_type = "string"
         )]
         pub fn render(
@@ -664,8 +665,10 @@ macro_rules! napi_engine {
             env: ::napi::Env,
             node: $render_root,
             options: Option<$options>,
+            reads: Option<Vec<Vec<f64>>>,
         ) -> ::napi::Result<$crate::boundary::RenderedText> {
             let engine = engine_of(engine)?;
+            $crate::napi_engine::refuse_other_reads(&engine, reads.as_deref())?;
             // No JavaScript runs while the table is borrowed, so the
             // borrow cannot be re-entered.
             with_live_trees(&env, |trees| {
@@ -721,7 +724,7 @@ macro_rules! napi_engine {
         /// whether it wrote: `create` refuses a file at the path, and
         /// otherwise a file already holding the text is left untouched.
         #[::napi_derive::napi(
-            ts_args_type = "engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null"
+            ts_args_type = "engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null"
         )]
         pub fn render_to_file(
             engine: &::napi::bindgen_prelude::External<EngineCell>,
@@ -730,8 +733,9 @@ macro_rules! napi_engine {
             path: String,
             create: bool,
             options: Option<$options>,
+            reads: Option<Vec<Vec<f64>>>,
         ) -> ::napi::Result<bool> {
-            let rendered = render(engine, env, node, options)?;
+            let rendered = render(engine, env, node, options, reads)?;
             $crate::napi_engine::save_rendered(&path, &rendered.0, create)
         }
 
@@ -2361,6 +2365,37 @@ pub fn refuse_other_read(built: &crate::arena::ArenaChunks, read: Option<&[f64]>
         return Ok(());
     }
     Err(napi::Error::from_reason(format!("the read at {} wrote no record at {}", read.at.0, record.0)))
+}
+
+/// Refuses the node data a call renders when it names a record its read
+/// did not leave: `reads` holds, for each read the data names records of,
+/// the read (`read_key`) and those records' addresses, each checked as
+/// `refuse_other_read` checks it.
+///
+/// # Errors
+///
+/// What `refuse_other_read` refuses.
+#[cfg(feature = "arena")]
+pub fn refuse_other_reads<G: crate::arena::RecordGrammar>(engine: &crate::engine::Engine<G>, reads: Option<&[Vec<f64>]>) -> napi::Result<()> {
+    let Some(reads) = reads else { return Ok(()) };
+    let built = engine.written().built();
+    for named in reads {
+        let (read, records) = named.split_at(named.len().min(2));
+        for &record in records {
+            refuse_other_read(&built, Some(read), crate::arena::Address(checked_whole(record, "record")?))?;
+        }
+    }
+    Ok(())
+}
+
+/// Without the arena no node data names a record.
+///
+/// # Errors
+///
+/// None.
+#[cfg(not(feature = "arena"))]
+pub fn refuse_other_reads<G: crate::engine::EngineGrammar>(_engine: &crate::engine::Engine<G>, _reads: Option<&[Vec<f64>]>) -> napi::Result<()> {
+    Ok(())
 }
 
 /// The read a call over `name` reads: the one its caller supplies

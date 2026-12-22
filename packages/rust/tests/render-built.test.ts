@@ -59,7 +59,7 @@ function arenaEngine() {
 		},
 		arenaWords,
 		readEntryText: (entry: number) => native.readEntryText!(entry),
-		arenaRender: (address: number) => arenaRender(native.handle, address, false, false),
+		arenaRender: (address: number) => arenaRender(native.handle, address, false, false, undefined, undefined),
 		renderBuiltLeaf: (kind: number, text: number) => renderBuiltLeaf(native.handle, kind, text, null, false, false),
 		dispose: () => native.dispose()
 	};

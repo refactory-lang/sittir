@@ -300,8 +300,9 @@ function popcount(word: number): number {
 
 const sideHolds = new WeakMap<object, Map<string, readonly TreeToken[]>>();
 const NO_ERRORS: readonly unknown[] = Object.freeze([]);
-const NO_READ_START: Link = startOf({ read: undefined });
-const NO_READ_SIDE: SideRoute = Object.freeze({ link: NO_READ_START, step: -1 });
+const BUILT_OWNER_START: Link = startOf({ read: undefined, noRead: 'a built owner' });
+const OTHER_READ_ROOT: RouteRoot = { read: undefined, noRead: "a side's record its holder's read did not leave" };
+const NO_HOLDER_SIDE: SideRoute = Object.freeze({ link: startOf({ read: undefined, noRead: 'a side entry reached with no holder' }), step: -1 });
 const UNROUTED_VIEW = 'this view of a read was reached by no route from its root, so it names no read';
 
 function startOf(root: RouteRoot): Link {
@@ -961,10 +962,6 @@ export class Arena {
 		this.#crossReleases();
 		const { counts, index } = this.#countAt(at);
 		if ((counts[index]! & this.format.countSaturated) === 0) throw new Error(releasedRecord(at));
-	}
-
-	refuseRender(at: number): void {
-		if (isLive(this.#handle.current)) this.refuseReleased(at);
 	}
 
 	#copyCells(from: number, kind: number, to: BuiltWords, side: boolean): void {
@@ -1887,7 +1884,7 @@ export class Arena {
 			this.#holdSites(placed);
 			this.#writeSites(record.at, placed, (key) => (keys ??= new Set(placed.map((side) => side.key))).has(key));
 		}
-		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data, word === undefined ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child }, NO_READ_START, -1, -1);
+		return this.#view(record.at, headerKind(record.data[record.base]!, this.format), record.data, word === undefined ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child }, BUILT_OWNER_START, -1, -1);
 	}
 
 	/**
@@ -1986,7 +1983,7 @@ export class Arena {
 
 	sideLink(holder: Link | null, entry: number): Link | null {
 		if (holder === null || holder.root.read === undefined || (this.parsed(entry) && this.readOf(entry) === holder.root.read[0])) return holder;
-		return { ...holder, root: NO_READ_START.root };
+		return { ...holder, root: OTHER_READ_ROOT };
 	}
 
 	/** The text `span` covers in the source the read's record at `node` was read from, `known` that source's entry when its caller already has it. */
@@ -2104,7 +2101,7 @@ export class Arena {
 	parse(source: string, options?: ParseOptions): object {
 		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		const start = startOf({ read: [read, allocation] });
+		const start = startOf({ read: [read, allocation], noRead: undefined });
 		this.#roots.set(root, start.root);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
@@ -2173,7 +2170,7 @@ export class Arena {
 			record.data[record.base + 1] = this.#sidesNaming(at, this.words(at, 2)[wordOf(at, this.format) + 1]!, naming, false);
 			this.#copyCells(at, kind, record, false);
 			this.#copySites(at, record.at, [], naming);
-			return this.#view(record.at, kind, record.data, undefined, NO_READ_START, -1, -1);
+			return this.#view(record.at, kind, record.data, undefined, BUILT_OWNER_START, -1, -1);
 		});
 	}
 
@@ -2273,7 +2270,7 @@ function isParsedName(entry: unknown): entry is ParsedName {
 	return typeof entry === 'object' && entry !== null && typeof (entry as { readonly $node?: unknown }).$node === 'number';
 }
 
-export function sideEntryNodes(entries: readonly WireNode[], table: object, route: SideRoute = NO_READ_SIDE): WireNode[] {
+export function sideEntryNodes(entries: readonly WireNode[], table: object, route: SideRoute = NO_HOLDER_SIDE): WireNode[] {
 	const built = (table as Partial<TreeHandle>).arena;
 	const node = (entry: WireNode, index: number): object | undefined =>
 		isRecordEntry(entry)
@@ -2340,7 +2337,7 @@ function heldTree(table: object, treeId: number, own: TreeToken | undefined): Tr
 	return undefined;
 }
 
-export function recordEntryNode(entry: RecordEntry, table: object, route: SideRoute = NO_READ_SIDE, index = -1): object {
+export function recordEntryNode(entry: RecordEntry, table: object, route: SideRoute = NO_HOLDER_SIDE, index = -1): object {
 	const arena = treeArena(table);
 	if (arena === undefined) throw new Error(NO_RECORDS);
 	return arena.node(entry.$record, arena.sideLink(route.link, entry.$record), route.step, index);

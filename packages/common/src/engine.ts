@@ -16,7 +16,7 @@ import type {
 	WireNode
 } from '@sittir/types';
 import { decodeIndex, decodeTree, readObject, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { coordinateOf, holdParsedTree, indexOf, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
+import { coordinateOf, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
@@ -221,27 +221,27 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** The text of the entry at `entry` of the built arena, a read's or a builder's, decoded by V8, each sequence that is not UTF-8 read as U+FFFD. Present when the addon carries the record codec. */
 	readEntryText?(entry: number): string;
 	/** `renderAt` for the node the key `node` names in the read `read`, from the arena alone; with no read, for a node reached from a built owner, the read its record names. Present when the addon carries the record codec. */
-	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean, read?: ReadIdentity): string;
+	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaDescendants?: NativeEngineLike['descendants'];
 	/** `planHolds` for nodes a read left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaPlanHolds?: NativeEngineLike['planHolds'];
 	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
-	arenaSnapshotLayouts?(node: number, holderByte?: number, read?: ReadIdentity): [number, object][];
+	arenaSnapshotLayouts?(node: number, holderByte: number | undefined, read: ReadIdentity | undefined): [number, object][];
 	/** The bytes in its source of the unit the key `node` names, a site of a record the read `read` left in the built arena. Present when the addon carries the record codec. */
-	readUnitSpan?(node: number, read?: ReadIdentity): ByteSpan;
+	readUnitSpan?(node: number, read: ReadIdentity | undefined): ByteSpan;
 	/** `slotLayouts` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
-	arenaSlotLayouts?(node: number, read?: ReadIdentity): SlotLayoutWire[];
+	arenaSlotLayouts?(node: number, read: ReadIdentity | undefined): SlotLayoutWire[];
 	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
-	arenaSlotSeparator?(node: number, read?: ReadIdentity): number | null;
+	arenaSlotSeparator?(node: number, read: ReadIdentity | undefined): number | null;
 	/** `isEmpty` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
-	arenaIsEmpty?(node: number, read?: ReadIdentity): boolean;
+	arenaIsEmpty?(node: number, read: ReadIdentity | undefined): boolean;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
 	arenaMemory?(): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
-	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options?: object, read?: ReadIdentity): string;
+	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
 		owner: object,
 		kind: number,
@@ -252,7 +252,7 @@ export interface NativeEngineLike<TNode = unknown> {
 		options?: object
 	): string;
 	/** {@link arenaRender}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
-	arenaRenderToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object, read?: ReadIdentity): boolean;
+	arenaRenderToFile?(owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined, read: ReadIdentity | undefined): boolean;
 	/** {@link renderBuiltLeaf}'s text written to `path`, answering whether it wrote. Present when the addon carries the record codec. */
 	renderBuiltLeafToFile?(
 		owner: object,
@@ -295,7 +295,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	 *
 	 * @throws when the engine is disposed, or no read's record holds `node`.
 	 */
-	arenaStoredLayout?(node: number, read?: ReadIdentity): StoredLayout;
+	arenaStoredLayout?(node: number, read: ReadIdentity | undefined): StoredLayout;
 	descendants(
 		from: string,
 		kinds: number[] | undefined | null,
@@ -305,11 +305,12 @@ export interface NativeEngineLike<TNode = unknown> {
 		depth?: number | null
 	): string;
 	planHolds(addresses: string, plan: string): boolean[];
-	render(node: WireNode, options?: object): string;
+	/** `node` rendered as text. `reads` names each read `node` names records of, `[address of its own side record, allocation identity, record, ...]`: the render refuses one no longer live, or that did not write a record listed for it. */
+	render(node: WireNode, options?: object, reads?: readonly (readonly number[])[]): string;
 	/** The node at descendant `index` of tree `treeId` rendered as a render root whose `leading` and `trailing` edges have no neighbour, as {@link render} renders the node a read of it gives; `templates` renders it and every node under it that has a record from its template, each leaf and unit as its source. */
 	renderAt(treeId: number, index: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** {@link render}'s text written to `path`: a new file when `create`, refusing a file at the path, and otherwise a replacement that leaves a file already holding the text untouched. Answers whether it wrote. */
-	renderToFile(node: WireNode, path: string, create: boolean, options?: object): boolean;
+	renderToFile(node: WireNode, path: string, create: boolean, options?: object, reads?: readonly (readonly number[])[]): boolean;
 	/** `text` written to `path` as {@link renderToFile} writes a render's text, answering whether it wrote. */
 	writeText(path: string, text: string, create: boolean): boolean;
 	/** The profile build-native built the binary with; `undefined` for a binary build-native didn't build. */
@@ -730,7 +731,7 @@ export function createNativeEngine<
 				const at = built.at;
 				if (at !== undefined) {
 					const settled = (): number => {
-						built.arena.refuseRender(at);
+						built.arena.liveAt(node as object, at);
 						built.arena.settle();
 						return at;
 					};
@@ -757,15 +758,17 @@ export function createNativeEngine<
 				const text = (): string => readRendered(node as object, perCall, false);
 				return createRenderHandle(text, (path, create) => writeText(path, text(), create), writeText);
 			}
-			const data = typeof node === 'number' ? node : toNodeData(node, kindView, engine.handle);
+			const nodes: object[] = [];
+			const data = typeof node === 'number' ? node : toNodeData(node, kindView, engine.handle, nodes);
+			const reads = (): (readonly number[])[] | undefined => namedReads(nodes);
 			return createRenderHandle(
 				() => {
 					holdsTrees();
-					return engine.render(data, perCall);
+					return engine.render(data, perCall, reads());
 				},
 				(path, create) => {
 					holdsTrees();
-					return engine.renderToFile(data, path, create, perCall);
+					return engine.renderToFile(data, path, create, perCall, reads());
 				},
 				writeText
 			);
