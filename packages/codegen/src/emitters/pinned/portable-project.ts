@@ -1135,7 +1135,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			];
 			return items.length === 1 ? items[0]!.plain : t.array(...items.map((item) => item.element));
 		};
-		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag));
+		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag) && !input.arms.some((other) => other.kind === arm.kind && other.arm.flags[flag]?.template !== undefined));
 		if (unbuilt.length > 0) {
 			body.push(constant('unreadable', flagList(unbuilt)));
 			body.push(when(binary(dot(id('unreadable'), 'length'), '>', num(0)), ret(keep(object(pair('reason', str('flags')), pair('flags', id('unreadable')))))));

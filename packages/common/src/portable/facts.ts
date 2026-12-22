@@ -88,6 +88,9 @@ export const builtFlags = (arm: PortableBuildArm): readonly string[] => [
 	...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])
 ];
 
+export const respelledFlags = (table: PortableBuildTable): ReadonlySet<string> =>
+	new Set(Object.values(table.paths).flatMap(({ arms }) => arms.flatMap((arm) => Object.entries(arm.flags).flatMap(([flag, step]) => (step.template === undefined ? [] : [`${arm.kind} ${flag}`])))));
+
 export const readableFlags = (arm: PortableBuildArm): readonly string[] => builtFlags(arm).filter((flag) => arm.flags[flag]?.carriesNode !== true);
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
