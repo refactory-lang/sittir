@@ -440,6 +440,15 @@ describe('a copy shown as its source', () => {
 			});
 		});
 
+		it.each([
+			['fewer kinds', "edit(copy('_items'), { 'item:': $.word })"],
+			['one item', "replace(copy('_items'), '.', field('item', $.word))"]
+		])('is refused with %s where the source is one repeat and nothing else, which the parser keeps no kind for', async (_label, copy) => {
+			await expect(listsWith(partHolding(copy), '', "repeat1(field('item', choice($.word, $.num)))")).rejects.toThrow(
+				/shown-copy-not-narrowing: _items_part is shown as items, as its source _items is, but _items is one repeat and nothing else/
+			);
+		});
+
 		it('is refused under a name another rule is shown as, which it is no copy of', async () => {
 			await expect(listsWith(partHolding("edit(copy('_others'), { 'item:': $.word })"), `, _others: ($) => ${ITEMS.replaceAll('$.num', '$.other')}, lone: ($) => $._others`)).rejects.toThrow(
 				/alias-envelope-storage-count: alias envelope 'items' has 2 storages/

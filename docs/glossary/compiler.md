@@ -7444,6 +7444,10 @@ The literal that takes the place of the rules in `replaced`: wrapped in an immed
 
 The one test between an alias row and a stamped union member: only an alias row carries a `parseName`. A stamped member has a `parseId` (the public symbol it is folded onto) and no `parseName`. A reader that treats `parseId` as a storage id asks this: a member's storage is its own `id`, an alias row's is `parseId ?? id`. The ALIAS-rule site of the literal canonicalization is not such a reader, since an alias node's `kindId` is the alias's own shown id and its storage is the content symbol's.
 
+### `packages/codegen/src/compiler/link.ts::refuseCopiesOfBareRepeats`
+
+Stops generation on a copy shown under the name its source is shown under, where the source is a hidden rule that is one `repeat1` and nothing else. Tree-sitter reuses such a rule as its own repeat helper, so it has no symbol to carry the shown name: the parser gives that name to the copy, or to neither, and there is no source kind for the copy to fold into (`alias-envelopes.ts::linkCopyFolds`). It reads the aliases before `collapseRenamedRules` renames any rule, since the rename would give the source's name to the copy. The failure is `shown-copy-not-narrowing`, with the same fix as a copy the fold refuses: a visible name of its own.
+
 ### `packages/codegen/src/compiler/rule-catalog.ts::reownedRuleId`
 
 The id of a rule after it is reowned by another kind.

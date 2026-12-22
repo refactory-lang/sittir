@@ -835,7 +835,27 @@ function assertPredictedKinds(ctx: LinkCtx): void {
 	);
 }
 
+function refuseCopiesOfBareRepeats(raw: RawGrammar): void {
+	const copyBase = copyBaseOf(raw.splitFrom);
+	const shown = Object.values(raw.rules).flatMap((rule) =>
+		renameWalker.fold<(readonly [name: string, display: string])[]>(rule as Rule<'evaluate'>, [], (found, each) =>
+			each.type === ALIAS && each.named && each.content.type === SYMBOL ? [...found, [each.content.name, each.value]] : found
+		)
+	);
+	for (const [copy, display] of shown) {
+		const source = copyBase(copy);
+		if (source === copy || raw.rules[source]?.type !== REPEAT1 || !shown.some(([name, as]) => name === source && as === display)) continue;
+		throw emitShapeFailure({
+			code: 'shown-copy-not-narrowing',
+			ownerKind: copy,
+			message: `${copy} is shown as ${display}, as its source ${source} is, but ${source} is one repeat and nothing else, so the parser keeps no kind the copy could fold into; give the copy a visible name of its own with alias(copy(…), $.<name>)`,
+			details: { copy, source }
+		});
+	}
+}
+
 export function collapseRenamedRules(raw: RawGrammar, ctx: KindCatalogCtx): RawGrammar {
+	refuseCopiesOfBareRepeats(raw);
 	const renames = collapseRenames(raw, ctx);
 	const collapsed = renameRules(raw, renames);
 	if (raw.predictedKinds !== undefined && 'entries' in raw.predictedKinds) {
