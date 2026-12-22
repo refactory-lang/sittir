@@ -14,15 +14,18 @@ import { ensureParserWasm } from './packages/codegen/src/transpile/compile-parse
 import { allGrammars, grammarPackageDir } from './packages/codegen/src/grammars.ts';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
+import type { TestProject } from 'vitest/node';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SHARED_GENERATED_ENV } from './packages/codegen/src/emitters/overlays/portable/__tests__/shared-generated-env.ts';
 
 let sharedGenerated: string | undefined;
 
-export async function setup() {
-	sharedGenerated = mkdtempSync(join(tmpdir(), 'sittir-shared-generated-'));
-	process.env[SHARED_GENERATED_ENV] = sharedGenerated;
+export async function setup(project: TestProject) {
+	if (!project.vitest.config.watch) {
+		sharedGenerated = mkdtempSync(join(tmpdir(), 'sittir-shared-generated-'));
+		process.env[SHARED_GENERATED_ENV] = sharedGenerated;
+	}
 
 	// Rebuild TS package dists so tests never run against stale compiled
 	// output. tsc's incremental mode makes this a near-no-op when sources
