@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { withWireContext, wireRegisterMintedRule } from '../wire/wire.ts';
+import { withWireContext, wireDepositTextToken, wireRegisterMintedRule } from '../wire/wire.ts';
 import { emptyChoicesAt, emptyChoicesWithin } from '../annotations.ts';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
@@ -151,6 +151,32 @@ describe('a variant() mint that meets a rule it did not mint', () => {
 	});
 });
 
+describe('variant() hoists within the arms of a choice', () => {
+	const ARMS = "src: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), seq('(', choice(seq(';', $.b), seq(':', $.c)), ')'))";
+	const ENTRIES = "{ '0/1/0': variant('v'), '0/1/1': variant('w'), '1/1/0': variant('x'), '1/1/1': variant('y') }";
+
+	it('refuse only the arm whose hoist meets the refusal, and hoist the others', async () => {
+		const { rules, codes } = await evaluatedWith(
+			`${ARMS}, _seed: ($) => seq($.a, '+', $.b), host: ($) => seq('[', $.a, ']')`,
+			`rules: { host: ($) => seq('[', copy('_seed', { name: 'src_w' }), ']'), src: ($, previous) => edit(previous, ${ENTRIES}) }`
+		);
+		expect(codes('rule-name-taken')).toEqual([expect.objectContaining({ ownerKind: 'src', details: expect.objectContaining({ rule: 'src_w', path: '0/1/0, 0/1/1' }) })]);
+		expect(rules.src_v).toBeUndefined();
+		expect(leavesOf(rules.src_x)).toEqual(['(', ';', 'b', ')']);
+		expect(leavesOf(rules.src_y)).toEqual(['(', ':', 'c', ')']);
+	});
+
+	it('name the authored path of each site in a conflict', async () => {
+		const { codes } = await evaluatedWith(
+			"_s1: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.b)), ']'), $.c), _s2: ($) => choice(seq('[', choice(seq(';', $.a), seq(':', $.c)), ']'), $.b), host: ($) => seq($.a, $.b)",
+			"rules: { host: ($) => seq(edit(copy('_s1', { name: '_one' }), { '0/1/0': variant('v'), '0/1/1': variant('w') }), edit(copy('_s2', { name: '_two' }), { '0/1/0': variant('v'), '0/1/1': variant('w') })) }"
+		);
+		expect(codes('edit-site-conflict')).toEqual([
+			expect.objectContaining({ details: expect.objectContaining({ rule: 'host_w', sites: [{ kind: 'host', path: '0/1/1' }, { kind: 'host', path: '0/1/1' }] }) })
+		]);
+	});
+});
+
 describe('two alias() mints of equal bodies that each hold an empty choice', () => {
 	it("report it once, where the shared rule holds it, not at the shared rule's root", async () => {
 		const { raw } = await evaluatedWith(
@@ -217,5 +243,28 @@ describe('an equal mint of a name already minted', () => {
 		const kept = ctx.deposits.get('_shared');
 		expect(emptyChoicesAt(kept)).toEqual([]);
 		expect(emptyChoicesWithin(kept)).toHaveLength(1);
+	});
+
+	const blank = { type: 'BLANK' };
+	it.each([
+		['a blank arm more', [leaf([]), blank], [blank, blank, leaf(['#1'])]],
+		['the blank arm moved', [leaf([]), blank], [blank, leaf(['#1'])]]
+	])("puts a record on the choice, not on a blank, where an optional's arms are spelled differently (%s)", (_case, first, second) => {
+		const { ctx } = withWireContext('owner', () => {
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, { type: 'CHOICE', members: first }] } as unknown as RuntimeRule);
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, { type: 'CHOICE', members: second }] } as unknown as RuntimeRule);
+		});
+		const kept = ctx.deposits.get('_shared') as unknown as { members: readonly { members: readonly RuntimeRule[] }[] };
+		expect(emptyChoicesAt(kept.members[1] as unknown as RuntimeRule)).toEqual(['#1']);
+		expect(kept.members[1]!.members.flatMap((arm) => emptyChoicesAt(arm))).toEqual([]);
+	});
+
+	it('keeps a record whose position the kept deposit no longer has, on its nearest matching ancestor', () => {
+		const { ctx } = withWireContext('owner', () => {
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, leaf([])] } as unknown as RuntimeRule);
+			wireDepositTextToken('_shared', () => open as unknown as RuntimeRule);
+			wireRegisterMintedRule('_shared', 'shared', { type: 'SEQ', members: [open, leaf(['#1'])] } as unknown as RuntimeRule);
+		});
+		expect(emptyChoicesWithin(ctx.deposits.get('_shared'))).toEqual(['#1']);
 	});
 });

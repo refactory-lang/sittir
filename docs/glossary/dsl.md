@@ -9233,7 +9233,13 @@ Renders a `SplicedPosition` tree as a rule: each position's `shape` with its mem
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::splicedCounterparts`
 
-For two rules whose spliced forms are equal (`rulesEqual` over `withBareSequencesSpliced`), each position of the first paired with the written nodes of the second at the same position: the first rule's outermost written node there (`SplicedPosition.written[0]`) and every written node of the second that lands there. It walks both spliced forms in step and pairs only positions both have, so it is meaningful only under that precondition. `wire/wire.ts::wireRegisterMintedRule` uses it to carry a second mint's empty-choice records onto the kept rule's matching nodes, through bare nesting the two bodies spell differently.
+Maps every written node of `other` onto a node of `rule`, by walking both spliced forms (`splicedOf`) in step. Each pair is a node of `rule` and the written nodes of `other` that land on it.
+
+- **Matching children.** At each position, a child of `other` is paired with the child of `rule` at the same place only when their rendered shapes are equal (`rulesEqual` over `shapedOf`), the comparison `wire/wire.ts::wireRegisterMintedRule` uses for the whole body. Members are compared by place only when both positions have as many members.
+- **Unmatched children.** A child that has no equal counterpart, with everything under it (`everyWrittenAt`), lands on the current position's node. That covers an optional whose blank arms are spelled differently (equal as `OPTIONAL`, different by member index) and a kept rule rewritten since it was first proposed, so no node of `other` is dropped and none lands on an unrelated node.
+- **A position's node** is its outermost written node (`SplicedPosition.written[0]`), or the enclosing position's node when that is an empty `choice()`, whose diagnostic reads only its own identity.
+
+`wire/wire.ts::wireRegisterMintedRule` uses it to carry a second mint's empty-choice records onto the kept rule, through bare nesting the two bodies spell differently.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

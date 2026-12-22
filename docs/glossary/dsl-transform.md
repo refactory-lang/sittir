@@ -1872,13 +1872,16 @@ Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`
 
 ### `packages/codegen/src/dsl/transform/transform.ts::refusedAtSite`
 
-Applies an edit entry inside `wire/wire.ts::wireEntry`, so everything the entry wrote under the role `undone` rolls back if it throws. A `VerbRefusal`, or an `ApplyPathSkip` read as `edit-site-missing`, becomes a diagnostic on the current rule naming `key`, and the result is `undefined`; any other error propagates. `appliedAtSite` is this with the split-display check on the edited rule, and `hoistedAtSites` runs a whole variant hoist through it.
+Applies an edit entry inside `wire/wire.ts::wireEntry`, so everything the entry wrote under the role `undone` rolls back if it throws. A `VerbRefusal`, or an `ApplyPathSkip` read as `edit-site-missing`, becomes a diagnostic on the current rule naming `key`, and the result is `undefined`; any other error propagates. `appliedAtSite` is this with the split-display check on the edited rule, and `refusedAtSites` is this for a set of entries applied together, such as a variant hoist.
 
-### `packages/codegen/src/dsl/transform/transform.ts::hoistedAtSites`
+### `packages/codegen/src/dsl/transform/transform.ts::refusedAtSites`
 
-Runs a variant hoist (`tryHoistSiblingVariants` or `hoistWithinArms`) over a set of variant entries as one refusable entry (`refusedAtSite`, under the entries' patch sites). A hoist mints one rule per variant, so a refusal at a later variant must not leave the earlier ones behind. On a refusal, every mint and lift edit the hoist made rolls back, the refusal is recorded as a diagnostic keyed by the entries, and the result marks every entry consumed with `rule` unchanged, so none of them is applied again in place. A hoist that does not apply (`null`) passes through, and its entries are applied one by one.
+`refusedAtSite` for a set of entries applied together: it runs under the entries' patch sites, and a refusal is keyed by their keys joined. Each variant hoist goes through it as one refusable entry, because a hoist mints one rule per variant and a refusal at a later variant must not leave the earlier ones behind.
 
-Inside the hoist, `buildHoistedVariants` registers each variant under that variant's own patch site, so a refusal's `details.sites` names the arm that failed, not the first entry of the set.
+- **The sibling hoist** (`tryHoistSiblingVariants` in `applyVariantPatches`) is one group: on a refusal its entries all count as consumed, with the rule unchanged, so none is applied again in place.
+- **The hoist within arms** (`hoistWithinArms`) runs one such entry per arm group. A refusal drops only that arm's entries, and the other arms still hoist or fall through to ordinary entry handling, with their own diagnostics.
+
+Inside a hoist, `buildHoistedVariants` registers each variant under that variant's own authored key (`tryHoistSiblingVariants`'s `authoredKey`, which maps a key relative to an arm back to the key as written), so a conflict's `details.sites` names the arm that failed by the path the author wrote.
 
 ### `packages/codegen/src/dsl/transform/transform-path.ts::reconstructPrec`
 

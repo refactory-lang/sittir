@@ -217,17 +217,24 @@ export function withBareSequencesSpliced(rule: RuntimeNode): RuntimeNode {
 	return shapedOf(splicedOf(rule));
 }
 
+function everyWrittenAt(position: SplicedPosition): RuntimeNode[] {
+	return [...position.written, ...(position.members ?? []).flatMap(everyWrittenAt), ...(position.content === undefined ? [] : everyWrittenAt(position.content))];
+}
+
 export function splicedCounterparts(rule: RuntimeNode, other: RuntimeNode): (readonly [RuntimeNode, readonly RuntimeNode[]])[] {
 	const pairs: (readonly [RuntimeNode, readonly RuntimeNode[]])[] = [];
-	const visit = (at: SplicedPosition, counterpart: SplicedPosition): void => {
-		pairs.push([at.written[0]!, counterpart.written]);
-		if (at.content !== undefined && counterpart.content !== undefined) visit(at.content, counterpart.content);
-		at.members?.forEach((member, i) => {
-			const twin = counterpart.members?.[i];
-			if (twin !== undefined) visit(member, twin);
-		});
+	const visit = (at: SplicedPosition, counterpart: SplicedPosition, holder: RuntimeNode): void => {
+		const target = isEmptyChoice(at.written[0]) ? holder : at.written[0]!;
+		const aligned = at.members?.length === counterpart.members?.length;
+		const children = [
+			...(counterpart.content === undefined ? [] : [{ twin: at.content, child: counterpart.content }]),
+			...(counterpart.members ?? []).map((child, i) => ({ twin: aligned ? at.members?.[i] : undefined, child }))
+		].map(({ twin, child }) => ({ child, twin: twin !== undefined && rulesEqual(shapedOf(twin), shapedOf(child)) ? twin : undefined }));
+		pairs.push([target, [...counterpart.written, ...children.flatMap(({ twin, child }) => (twin === undefined ? everyWrittenAt(child) : []))]]);
+		for (const { twin, child } of children) if (twin !== undefined) visit(twin, child, target);
 	};
-	visit(splicedOf(rule), splicedOf(other));
+	const root = splicedOf(rule);
+	visit(root, splicedOf(other), root.written[0]!);
 	return pairs;
 }
 
