@@ -12,8 +12,10 @@ export type SharedTyped = Omit<PortableTypedOutput, 'reads'>;
 const WAIT_MS = 110_000;
 const POLL_MS = 200;
 
-const generateTyped = async (grammar: string): Promise<SharedTyped> => {
-	const generated = await generate({ grammar, outputDir: `${tmpdir()}/sittir-shared-typed-${grammar}/src` });
+const generateTyped = async (grammar: string, root: string = tmpdir()): Promise<SharedTyped> => {
+	const started = Date.now();
+	const generated = await generate({ grammar, outputDir: join(root, `typed-${grammar}`, 'src') });
+	console.log(`[shared-typed] ${grammar} generated in ${Date.now() - started}ms`);
 	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
 	const { reads: _reads, ...typed } = generated.portableTyped;
 	return typed;
@@ -35,11 +37,12 @@ const sharedTypedOf = async (grammar: string): Promise<SharedTyped> => {
 	const file = join(root, `${grammar}.v8`);
 	try {
 		mkdirSync(`${file}.lock`);
-	} catch {
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
 		return awaitShared(file, grammar);
 	}
 	try {
-		const typed = await generateTyped(grammar);
+		const typed = await generateTyped(grammar, root);
 		writeFileSync(`${file}.tmp`, serialize(typed));
 		renameSync(`${file}.tmp`, file);
 		return typed;
