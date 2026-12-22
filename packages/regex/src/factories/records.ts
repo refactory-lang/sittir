@@ -26,15 +26,10 @@ import {
 	applySetter,
 	handleToString,
 	leafLiteral,
-	describeValue,
 	restItems,
-	admitHoles,
 	kindIdStorage,
 	listStorage,
-	numberText,
-	rejectBareText,
 	strictBooleanStorage,
-	unaffixed,
 	engineArenaOf,
 	builtInputs,
 	patchesByCopy,
@@ -57,28 +52,11 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
-
-import {
-	_leafRe_buildPatternCharacter,
-	_leafRe_buildPosixClassName,
-	_leafRe_buildClassCharacter,
-	_leafRe_buildFlags,
-	_leafRe_buildDecimalEscape,
-	_leafRe_buildCharacterClassEscapeText1,
-	_leafRe_buildCharacterClassEscapeText2,
-	_leafRe_buildUnicodeCharacterEscape,
-	_leafRe_buildUnicodePropertyValue,
-	_leafRe_buildControlEscape,
-	_leafRe_buildControlLetterEscape,
-	_leafRe_buildGroupName,
-	_leafRe_buildDecimalDigits,
-	_leafRe_buildUnicodePropertyName,
-	_slotRe_buildIdentityEscape_content
-} from './objects.js';
+import * as D from './data.js';
 
 export function buildPattern<V extends Admit<T.Alternation | T.Term>>(value: V & RefuseUndeclared<V>): T.Pattern.Bound;
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
-	const _content = value;
+	const { _content } = D.buildPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -92,7 +70,7 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 }
 
 function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
-	const _content = value;
+	const { _content } = D.buildPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -124,7 +102,7 @@ export function buildAlternation<V extends ListItems<TwoOrMoreArgs<Admit<T.Term>
 export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
+	const { _terms } = D.buildAlternation$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
@@ -140,7 +118,7 @@ export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
 function buildAlternation$patch(source: object, ...args: unknown[]): T.Alternation.Bound {
 	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
+	const { _terms } = D.buildAlternation$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
@@ -172,7 +150,7 @@ export function buildTerm<V extends ListItems<NonEmptyArgs<Admit<T.TermGroup>>>>
 export function buildTerm(...args: unknown[]): T.Term.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
+	const { _term_group } = D.buildTerm$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);
@@ -188,7 +166,7 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 function buildTerm$patch(source: object, ...args: unknown[]): T.Term.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
+	const { _term_group } = D.buildTerm$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);
@@ -233,7 +211,7 @@ export function buildLookaroundAssertion<V extends Admit<T.LookaheadAssertion | 
 export function buildLookaroundAssertion(
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
-	const _content = value;
+	const { _content } = D.buildLookaroundAssertion$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookaround_assertion', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -250,7 +228,7 @@ function buildLookaroundAssertion$patch(
 	source: object,
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
-	const _content = value;
+	const { _content } = D.buildLookaroundAssertion$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookaround_assertion', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -278,8 +256,7 @@ export function buildLookaheadAssertion<PatternSlot extends T.LookaheadAssertion
 ): T.LookaheadAssertion.Bound;
 export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.LookaheadAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
-	const _operator = kindIdStorage<NonNullable<T.LookaheadAssertion['_operator']>>(config.operator);
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookahead_assertion', { operator: _operator, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -298,8 +275,7 @@ function buildLookaheadAssertion$patch(
 	config: T.LookaheadAssertion.Config
 ): T.LookaheadAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
-	const _operator = kindIdStorage<NonNullable<T.LookaheadAssertion['_operator']>>(config.operator);
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookahead_assertion', { operator: _operator, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -387,8 +363,7 @@ export function buildLookbehindAssertion<PatternSlot extends T.LookbehindAsserti
 ): T.LookbehindAssertion.Bound;
 export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): T.LookbehindAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
-	const _operator = kindIdStorage<NonNullable<T.LookbehindAssertion['_operator']>>(config.operator);
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookbehind_assertion', { operator: _operator, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -407,8 +382,7 @@ function buildLookbehindAssertion$patch(
 	config: T.LookbehindAssertion.Config
 ): T.LookbehindAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
-	const _operator = kindIdStorage<NonNullable<T.LookbehindAssertion['_operator']>>(config.operator);
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lookbehind_assertion', { operator: _operator, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -492,13 +466,11 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 }
 
 export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharacter.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`pattern_character: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`pattern_character: text must be non-empty`);
-	if (!_leafRe_buildPatternCharacter.test(text))
-		throw new Error(`pattern_character: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.PatternCharacter as const, text, O.objectPatternCharacter$view) as unknown as LeafLiteral<
-		T.PatternCharacter.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.PatternCharacter as const,
+		D.buildPatternCharacter$text(text),
+		O.objectPatternCharacter$view
+	) as unknown as LeafLiteral<T.PatternCharacter.Bound['$type']>;
 }
 
 function leafPatternCharacter(
@@ -538,10 +510,7 @@ export function buildCharacterClass<ClassAtomsSlot extends T.CharacterClass.Conf
 ): T.CharacterClass.Bound;
 export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {}): T.CharacterClass.Bound {
 	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
-	const _negation = strictBooleanStorage(config.negation);
-	const _leading = strictBooleanStorage(config.leading);
-	const _class_atoms = listStorage<NonNullable<T.CharacterClass['_class_atoms']>>(config.classAtoms ?? []);
-	const _trailing = strictBooleanStorage(config.trailing);
+	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class', {
@@ -568,10 +537,7 @@ function buildCharacterClass$patch(
 	config: Partial<T.CharacterClass.Config> = {}
 ): T.CharacterClass.Bound {
 	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
-	const _negation = strictBooleanStorage(config.negation);
-	const _leading = strictBooleanStorage(config.leading);
-	const _class_atoms = listStorage<NonNullable<T.CharacterClass['_class_atoms']>>(config.classAtoms ?? []);
-	const _trailing = strictBooleanStorage(config.trailing);
+	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class', {
@@ -701,7 +667,7 @@ export function buildPosixCharacterClass<V extends Admit<T.PosixClassName>>(
 	value: V & RefuseUndeclared<V>
 ): T.PosixCharacterClass.Bound;
 export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.PosixCharacterClass.Bound {
-	const _posix_class_name = value;
+	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'posix_character_class', { posixClassName: _posix_class_name });
 	const arena = engineArenaOf(handle);
@@ -715,7 +681,7 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 }
 
 function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClassName>): T.PosixCharacterClass.Bound {
-	const _posix_class_name = value;
+	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'posix_character_class', { posixClassName: _posix_class_name });
 	const arena = engineArenaOf(handle);
@@ -739,13 +705,11 @@ function withPosixCharacterClass(node: object, setter: string, args: readonly un
 }
 
 export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`posix_class_name: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`posix_class_name: text must be non-empty`);
-	if (!_leafRe_buildPosixClassName.test(text))
-		throw new Error(`posix_class_name: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.PosixClassName as const, text, O.objectPosixClassName$view) as unknown as LeafLiteral<
-		T.PosixClassName.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.PosixClassName as const,
+		D.buildPosixClassName$text(text),
+		O.objectPosixClassName$view
+	) as unknown as LeafLiteral<T.PosixClassName.Bound['$type']>;
 }
 
 function leafPosixClassName(
@@ -786,8 +750,7 @@ export function buildClassRange<
 >(config: RefusingConfig<T.ClassRange.Config, { start: StartSlot; end: EndSlot }>): T.ClassRange.Bound;
 export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
-	const _start = kindIdStorage<NonNullable<T.ClassRange['_start']>>(config.start);
-	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
+	const { _start, _end } = D.buildClassRange$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_range', { start: _start, end: _end });
 	const arena = engineArenaOf(handle);
@@ -803,8 +766,7 @@ export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound
 
 function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.ClassRange.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
-	const _start = kindIdStorage<NonNullable<T.ClassRange['_start']>>(config.start);
-	const _end = kindIdStorage<NonNullable<T.ClassRange['_end']>>(config.end);
+	const { _start, _end } = D.buildClassRange$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_range', { start: _start, end: _end });
 	const arena = engineArenaOf(handle);
@@ -872,13 +834,11 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`class_character: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`class_character: text must be non-empty`);
-	if (!_leafRe_buildClassCharacter.test(text))
-		throw new Error(`class_character: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ClassCharacter as const, text, O.objectClassCharacter$view) as unknown as LeafLiteral<
-		T.ClassCharacter.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.ClassCharacter as const,
+		D.buildClassCharacter$text(text),
+		O.objectClassCharacter$view
+	) as unknown as LeafLiteral<T.ClassCharacter.Bound['$type']>;
 }
 
 function leafClassCharacter(
@@ -948,7 +908,7 @@ export function buildAnonymousCapturingGroup(...args: unknown[]) {
 			);
 }
 function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapturingGroup.Bound {
-	const _pattern = value;
+	const { _pattern } = D.buildAnonymousCapturingGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_capturing_group', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -962,7 +922,7 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 }
 
 function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Pattern>): T.AnonymousCapturingGroup.Bound {
-	const _pattern = value;
+	const { _pattern } = D.buildAnonymousCapturingGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_capturing_group', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -1007,9 +967,7 @@ export function buildNamedCapturingGroup<
 ): T.NamedCapturingGroup.Bound;
 export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): T.NamedCapturingGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
-	const _operator = kindIdStorage<NonNullable<T.NamedCapturingGroup['_operator']>>(config.operator);
-	const _group_name = config.groupName;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'named_capturing_group', { operator: _operator, groupName: _group_name, pattern: _pattern });
@@ -1030,9 +988,7 @@ function buildNamedCapturingGroup$patch(
 	config: T.NamedCapturingGroup.Config
 ): T.NamedCapturingGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
-	const _operator = kindIdStorage<NonNullable<T.NamedCapturingGroup['_operator']>>(config.operator);
-	const _group_name = config.groupName;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'named_capturing_group', { operator: _operator, groupName: _group_name, pattern: _pattern });
@@ -1168,7 +1124,7 @@ export function buildNonCapturingGroup(...args: unknown[]) {
 			);
 }
 function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.Bound {
-	const _pattern = value;
+	const { _pattern } = D.buildNonCapturingGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_capturing_group', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -1182,7 +1138,7 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 }
 
 function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>): T.NonCapturingGroup.Bound {
-	const _pattern = value;
+	const { _pattern } = D.buildNonCapturingGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_capturing_group', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -1220,10 +1176,7 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 }
 
 export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`flags: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`flags: text must be non-empty`);
-	if (!_leafRe_buildFlags.test(text)) throw new Error(`flags: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Flags as const, text, O.objectFlags$view) as unknown as LeafLiteral<
+	return leafLiteral(TSKindId.Flags as const, D.buildFlags$text(text), O.objectFlags$view) as unknown as LeafLiteral<
 		T.Flags.Bound['$type']
 	>;
 }
@@ -1262,7 +1215,7 @@ function leafFlags(
 
 export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildZeroOrMore$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1277,7 +1230,7 @@ export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.Ze
 
 function buildZeroOrMore$patch(source: object, config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildZeroOrMore$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1328,7 +1281,7 @@ function withZeroOrMore(node: object, setter: string, args: readonly unknown[]):
 
 export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildOneOrMore$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1343,7 +1296,7 @@ export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneO
 
 function buildOneOrMore$patch(source: object, config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
 	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildOneOrMore$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1394,7 +1347,7 @@ function withOneOrMore(node: object, setter: string, args: readonly unknown[]): 
 
 export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
 	currentHandle()?.admit?.(TSKindId.Optional, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildOptional$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1409,7 +1362,7 @@ export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Option
 
 function buildOptional$patch(source: object, config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
 	currentHandle()?.admit?.(TSKindId.Optional, [config]);
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _lazy } = D.buildOptional$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1453,8 +1406,7 @@ export function buildCountQuantifier<ContentSlot extends T.CountQuantifier.Confi
 ): T.CountQuantifier.Bound;
 export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
-	const _content = config.content;
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _content, _lazy } = D.buildCountQuantifier$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier', { content: _content, lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1470,8 +1422,7 @@ export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQ
 
 function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
-	const _content = config.content;
-	const _lazy = strictBooleanStorage(config.lazy);
+	const { _content, _lazy } = D.buildCountQuantifier$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier', { content: _content, lazy: _lazy });
 	const arena = engineArenaOf(handle);
@@ -1542,7 +1493,7 @@ export function buildBackreferenceEscape<V extends Admit<T.GroupName>>(
 	value: V & RefuseUndeclared<V>
 ): T.BackreferenceEscape.Bound;
 export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.BackreferenceEscape.Bound {
-	const _group_name = value;
+	const { _group_name } = D.buildBackreferenceEscape$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'backreference_escape', { groupName: _group_name });
 	const arena = engineArenaOf(handle);
@@ -1556,7 +1507,7 @@ export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.Backrefer
 }
 
 function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName>): T.BackreferenceEscape.Bound {
-	const _group_name = value;
+	const { _group_name } = D.buildBackreferenceEscape$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'backreference_escape', { groupName: _group_name });
 	const arena = engineArenaOf(handle);
@@ -1583,7 +1534,7 @@ export function buildNamedGroupBackreference<V extends Admit<T.GroupName>>(
 	value: V & RefuseUndeclared<V>
 ): T.NamedGroupBackreference.Bound;
 export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.NamedGroupBackreference.Bound {
-	const _group_name = value;
+	const { _group_name } = D.buildNamedGroupBackreference$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_group_backreference', { groupName: _group_name });
 	const arena = engineArenaOf(handle);
@@ -1600,7 +1551,7 @@ function buildNamedGroupBackreference$patch(
 	source: object,
 	value: Admit<T.GroupName>
 ): T.NamedGroupBackreference.Bound {
-	const _group_name = value;
+	const { _group_name } = D.buildNamedGroupBackreference$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_group_backreference', { groupName: _group_name });
 	const arena = engineArenaOf(handle);
@@ -1624,13 +1575,11 @@ function withNamedGroupBackreference(node: object, setter: string, args: readonl
 }
 
 export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`decimal_escape: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`decimal_escape: text must be non-empty`);
-	if (!_leafRe_buildDecimalEscape.test(text))
-		throw new Error(`decimal_escape: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.DecimalEscape as const, text, O.objectDecimalEscape$view) as unknown as LeafLiteral<
-		T.DecimalEscape.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.DecimalEscape as const,
+		D.buildDecimalEscape$text(text),
+		O.objectDecimalEscape$view
+	) as unknown as LeafLiteral<T.DecimalEscape.Bound['$type']>;
 }
 
 function leafDecimalEscape(
@@ -1671,7 +1620,7 @@ export function buildCharacterClassEscape<
 export function buildCharacterClassEscape(
 	value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>
 ): T.CharacterClassEscape.Bound {
-	const _content = value;
+	const { _content } = D.buildCharacterClassEscape$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'character_class_escape', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -1688,7 +1637,7 @@ function buildCharacterClassEscape$patch(
 	source: object,
 	value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>
 ): T.CharacterClassEscape.Bound {
-	const _content = value;
+	const { _content } = D.buildCharacterClassEscape$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'character_class_escape', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -1714,14 +1663,9 @@ function withCharacterClassEscape(node: object, setter: string, args: readonly u
 }
 
 export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`character_class_escape_text1: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`character_class_escape_text1: text must be non-empty`);
-	if (!_leafRe_buildCharacterClassEscapeText1.test(text))
-		throw new Error(`character_class_escape_text1: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText1 as const,
-		text,
+		D.buildCharacterClassEscapeText1$text(text),
 		O.objectCharacterClassEscapeText1$view
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']>;
 }
@@ -1759,14 +1703,9 @@ function leafCharacterClassEscapeText1(
 }
 
 export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`character_class_escape_text2: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`character_class_escape_text2: text must be non-empty`);
-	if (!_leafRe_buildCharacterClassEscapeText2.test(text))
-		throw new Error(`character_class_escape_text2: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.CharacterClassEscapeText2 as const,
-		text,
+		D.buildCharacterClassEscapeText2$text(text),
 		O.objectCharacterClassEscapeText2$view
 	) as unknown as LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']>;
 }
@@ -1804,14 +1743,9 @@ function leafCharacterClassEscapeText2(
 }
 
 export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`unicode_character_escape: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`unicode_character_escape: text must be non-empty`);
-	if (!_leafRe_buildUnicodeCharacterEscape.test(text))
-		throw new Error(`unicode_character_escape: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.UnicodeCharacterEscape as const,
-		text,
+		D.buildUnicodeCharacterEscape$text(text),
 		O.objectUnicodeCharacterEscape$view
 	) as unknown as LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']>;
 }
@@ -1865,8 +1799,8 @@ export function buildUnicodePropertyValueExpression(
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
-	const _unicode_property_value_expression_group = config.unicodePropertyValueExpressionGroup;
-	const _unicode_property_value = config.unicodePropertyValue;
+	const { _unicode_property_value_expression_group, _unicode_property_value } =
+		D.buildUnicodePropertyValueExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression', {
@@ -1892,8 +1826,8 @@ function buildUnicodePropertyValueExpression$patch(
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
-	const _unicode_property_value_expression_group = config.unicodePropertyValueExpressionGroup;
-	const _unicode_property_value = config.unicodePropertyValue;
+	const { _unicode_property_value_expression_group, _unicode_property_value } =
+		D.buildUnicodePropertyValueExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression', {
@@ -1984,14 +1918,9 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 }
 
 export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePropertyValue.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`unicode_property_value: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`unicode_property_value: text must be non-empty`);
-	if (!_leafRe_buildUnicodePropertyValue.test(text))
-		throw new Error(`unicode_property_value: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.UnicodePropertyValue as const,
-		text,
+		D.buildUnicodePropertyValue$text(text),
 		O.objectUnicodePropertyValue$view
 	) as unknown as LeafLiteral<T.UnicodePropertyValue.Bound['$type']>;
 }
@@ -2029,13 +1958,11 @@ function leafUnicodePropertyValue(
 }
 
 export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`control_escape: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`control_escape: text must be non-empty`);
-	if (!_leafRe_buildControlEscape.test(text))
-		throw new Error(`control_escape: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.ControlEscape as const, text, O.objectControlEscape$view) as unknown as LeafLiteral<
-		T.ControlEscape.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.ControlEscape as const,
+		D.buildControlEscape$text(text),
+		O.objectControlEscape$view
+	) as unknown as LeafLiteral<T.ControlEscape.Bound['$type']>;
 }
 
 function leafControlEscape(
@@ -2071,13 +1998,9 @@ function leafControlEscape(
 }
 
 export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLetterEscape.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`control_letter_escape: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`control_letter_escape: text must be non-empty`);
-	if (!_leafRe_buildControlLetterEscape.test(text))
-		throw new Error(`control_letter_escape: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.ControlLetterEscape as const,
-		text,
+		D.buildControlLetterEscape$text(text),
 		O.objectControlLetterEscape$view
 	) as unknown as LeafLiteral<T.ControlLetterEscape.Bound['$type']>;
 }
@@ -2117,17 +2040,7 @@ function leafControlLetterEscape(
 export function buildIdentityEscape(content: string, affix?: true): T.IdentityEscape.Bound;
 export function buildIdentityEscape(text: `\\${string}`, affix: false): T.IdentityEscape.Bound;
 export function buildIdentityEscape(input: string, affix: boolean = true): T.IdentityEscape.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`identity_escape.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'identity_escape');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`identity_escape.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIdentityEscape_content.test(_content))
-		throw new Error(`identity_escape.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildIdentityEscape$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'identity_escape', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -2141,17 +2054,7 @@ export function buildIdentityEscape(input: string, affix: boolean = true): T.Ide
 }
 
 function buildIdentityEscape$patch(source: object, input: string, affix: boolean = true): T.IdentityEscape.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`identity_escape.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'identity_escape');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`identity_escape.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIdentityEscape_content.test(_content))
-		throw new Error(`identity_escape.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildIdentityEscape$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'identity_escape', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -2175,13 +2078,11 @@ function withIdentityEscape(node: object, setter: string, args: readonly unknown
 }
 
 export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`group_name: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`group_name: text must be non-empty`);
-	if (!_leafRe_buildGroupName.test(text))
-		throw new Error(`group_name: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.GroupName as const, text, O.objectGroupName$view) as unknown as LeafLiteral<
-		T.GroupName.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.GroupName as const,
+		D.buildGroupName$text(text),
+		O.objectGroupName$view
+	) as unknown as LeafLiteral<T.GroupName.Bound['$type']>;
 }
 
 function leafGroupName(
@@ -2220,14 +2121,11 @@ export function buildDecimalDigits<const N extends string | number | bigint>(
 	text: N & NumericLiteral<N, true>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
 export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
-	text = numberText(10, '', text);
-	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);
-	if (!_leafRe_buildDecimalDigits.test(text))
-		throw new Error(`decimal_digits: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.DecimalDigits as const, text, O.objectDecimalDigits$view) as unknown as LeafLiteral<
-		T.DecimalDigits.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.DecimalDigits as const,
+		D.buildDecimalDigits$text(text),
+		O.objectDecimalDigits$view
+	) as unknown as LeafLiteral<T.DecimalDigits.Bound['$type']>;
 }
 
 function leafDecimalDigits(
@@ -2270,8 +2168,7 @@ export function buildTermGroup<
 >(config: RefusingConfig<T.TermGroup.Config, { content: ContentSlot; quantifier: QuantifierSlot }>): T.TermGroup.Bound;
 export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
-	const _content = kindIdStorage<NonNullable<T.TermGroup['_content']>>(config.content);
-	const _quantifier = config.quantifier;
+	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term_group', { content: _content, quantifier: _quantifier });
 	const arena = engineArenaOf(handle);
@@ -2287,8 +2184,7 @@ export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 
 function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.TermGroup.Bound {
 	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
-	const _content = kindIdStorage<NonNullable<T.TermGroup['_content']>>(config.content);
-	const _quantifier = config.quantifier;
+	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term_group', { content: _content, quantifier: _quantifier });
 	const arena = engineArenaOf(handle);
@@ -2359,7 +2255,7 @@ export function buildCountQuantifierGroup<V extends Admit<T.DecimalDigits>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): T.CountQuantifierGroup.Bound;
 export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.CountQuantifierGroup.Bound {
-	const _decimal_digits = value;
+	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier_group', { decimalDigits: _decimal_digits });
 	const arena = engineArenaOf(handle);
@@ -2373,7 +2269,7 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 }
 
 function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.DecimalDigits>): T.CountQuantifierGroup.Bound {
-	const _decimal_digits = value;
+	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier_group', { decimalDigits: _decimal_digits });
 	const arena = engineArenaOf(handle);
@@ -2407,8 +2303,7 @@ export function buildCountQuantifierArm<
 ): T.CountQuantifierArm.Bound;
 export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.CountQuantifierArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
-	const _decimal_digits = config.decimalDigits;
-	const _count_quantifier_group = config.countQuantifierGroup;
+	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'count_quantifier_arm', {
@@ -2431,8 +2326,7 @@ function buildCountQuantifierArm$patch(
 	config: T.CountQuantifierArm.Config
 ): T.CountQuantifierArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
-	const _decimal_digits = config.decimalDigits;
-	const _count_quantifier_group = config.countQuantifierGroup;
+	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'count_quantifier_arm', {
@@ -2523,8 +2417,8 @@ export function buildCharacterClassEscapeArm(
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
-	const _character_class_escape_text2 = config.characterClassEscapeText2;
-	const _unicode_property_value_expression = config.unicodePropertyValueExpression;
+	const { _character_class_escape_text2, _unicode_property_value_expression } =
+		D.buildCharacterClassEscapeArm$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class_escape_arm', {
@@ -2550,8 +2444,8 @@ function buildCharacterClassEscapeArm$patch(
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
-	const _character_class_escape_text2 = config.characterClassEscapeText2;
-	const _unicode_property_value_expression = config.unicodePropertyValueExpression;
+	const { _character_class_escape_text2, _unicode_property_value_expression } =
+		D.buildCharacterClassEscapeArm$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class_escape_arm', {
@@ -2647,7 +2541,7 @@ export function buildUnicodePropertyValueExpressionGroup<V extends Admit<T.Unico
 export function buildUnicodePropertyValueExpressionGroup(
 	value: Admit<T.UnicodePropertyName>
 ): T.UnicodePropertyValueExpressionGroup.Bound {
-	const _unicode_property_name = value;
+	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression_group', { unicodePropertyName: _unicode_property_name });
@@ -2665,7 +2559,7 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	source: object,
 	value: Admit<T.UnicodePropertyName>
 ): T.UnicodePropertyValueExpressionGroup.Bound {
-	const _unicode_property_name = value;
+	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression_group', { unicodePropertyName: _unicode_property_name });
@@ -2699,8 +2593,7 @@ export function buildInlineFlagsGroupEnable<
 ): T.InlineFlagsGroupEnable.Bound;
 export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Config): T.InlineFlagsGroupEnable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
-	const _enabled = config.enabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_enable', { enabled: _enabled, pattern: _pattern });
@@ -2720,8 +2613,7 @@ function buildInlineFlagsGroupEnable$patch(
 	config: T.InlineFlagsGroupEnable.Config
 ): T.InlineFlagsGroupEnable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
-	const _enabled = config.enabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_enable', { enabled: _enabled, pattern: _pattern });
@@ -2820,9 +2712,7 @@ export function buildInlineFlagsGroupToggle<
 ): T.InlineFlagsGroupToggle.Bound;
 export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Config): T.InlineFlagsGroupToggle.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
-	const _enabled = config.enabled;
-	const _disabled = config.disabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_toggle', { enabled: _enabled, disabled: _disabled, pattern: _pattern });
@@ -2843,9 +2733,7 @@ function buildInlineFlagsGroupToggle$patch(
 	config: T.InlineFlagsGroupToggle.Config
 ): T.InlineFlagsGroupToggle.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
-	const _enabled = config.enabled;
-	const _disabled = config.disabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_toggle', { enabled: _enabled, disabled: _disabled, pattern: _pattern });
@@ -2961,8 +2849,7 @@ export function buildInlineFlagsGroupDisable(
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
-	const _disabled = config.disabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_disable', { disabled: _disabled, pattern: _pattern });
@@ -2982,8 +2869,7 @@ function buildInlineFlagsGroupDisable$patch(
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
-	const _disabled = config.disabled;
-	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
+	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_disable', { disabled: _disabled, pattern: _pattern });
@@ -3079,13 +2965,9 @@ export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
 export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`unicode_property_name: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`unicode_property_name: text must be non-empty`);
-	if (!_leafRe_buildUnicodePropertyName.test(text))
-		throw new Error(`unicode_property_name: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.UnicodePropertyName as const,
-		text,
+		D.buildUnicodePropertyName$text(text),
 		O.objectUnicodePropertyName$view
 	) as unknown as LeafLiteral<T.UnicodePropertyName.Bound['$type']>;
 }

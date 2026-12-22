@@ -29,7 +29,6 @@ import {
 	listSlotWith,
 	ownerView,
 	refuseParsedStub,
-	hydrateStored,
 	elementsWith,
 	seatWith,
 	rebuilt,
@@ -52,10 +51,8 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
-	preferredFacet,
 	rejectBareText,
 	strictBooleanStorage,
-	unaffixed,
 	engineArenaOf,
 	builtInputs,
 	listSettingsOf,
@@ -83,20 +80,10 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, RecordHandle, TreeHandle } from '@sittir/common/utils';
 import * as O from './objects.js';
+import * as D from './data.js';
 
 import {
-	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
-	_reservedWords_buildIdentifier,
-	_leafRe_buildFormatSpecifierText,
-	_leafRe_buildTypeConversion,
-	_leafRe_buildIdentifier,
-	_leafRe_buildIntegerDecimalImaginary,
-	_leafRe_buildIntegerDecimalPlain,
-	_leafRe_buildLineContinuationNewline,
-	_leafRe_buildStringFragment,
-	_leafRe_buildEscapeInterpolation,
-	_slotRe_buildComment_content,
 	_slotRe_buildIntegerHexLong_radix_prefix,
 	_slotRe_buildIntegerHexLong_content,
 	_slotRe_buildIntegerHexLong_marker,
@@ -114,38 +101,24 @@ import {
 	_slotRe_buildIntegerBinaryPlain_content,
 	_slotRe_buildIntegerLegacyOctalLong_content,
 	_slotRe_buildIntegerLegacyOctalLong_marker,
-	_slotRe_buildIntegerLegacyOctalPlain_content,
 	_slotRe_buildIntegerDecimalLong_content,
 	_slotRe_buildIntegerDecimalLong_marker,
 	_slotRe_buildFloatPoint_integer,
 	_slotRe_buildFloatPoint_fraction,
-	_slotRe_buildFloatPoint_marker,
-	_slotRe_buildFloatPoint_exponent_sign,
-	_slotRe_buildFloatPoint_exponent,
 	_slotRe_buildFloatPoint_imaginary,
 	_slotRe_buildFloatLeadingPoint_integer,
 	_slotRe_buildFloatLeadingPoint_fraction,
-	_slotRe_buildFloatLeadingPoint_marker,
-	_slotRe_buildFloatLeadingPoint_exponent_sign,
-	_slotRe_buildFloatLeadingPoint_exponent,
 	_slotRe_buildFloatLeadingPoint_imaginary,
 	_slotRe_buildFloatScientific_integer,
 	_slotRe_buildFloatScientific_marker,
 	_slotRe_buildFloatScientific_exponent_sign,
 	_slotRe_buildFloatScientific_exponent,
 	_slotRe_buildFloatScientific_imaginary,
-	_slotRe_buildEscapeSequenceUnicodeFixed_content,
-	_slotRe_buildEscapeSequenceUnicodeWide_content,
-	_slotRe_buildEscapeSequenceHex_content,
-	_slotRe_buildEscapeSequenceOctal_content,
-	_slotRe_buildEscapeSequenceLineBreak_content,
-	_slotRe_buildEscapeSequenceSimple_content,
-	_slotRe_buildEscapeSequenceNamed_content,
 	_slotRe_buildStringStart_prefix,
 	_slotRe_buildStringStart_quote,
 	_slotRe_buildStringEnd_content,
 	_slotRe_buildStringEnd_quote
-} from './objects.js';
+} from './data.js';
 
 export function buildModule(): T.EmptyModule;
 export function buildModule<A extends Admit<T.Statement[]>>(...children: A & RefuseUndeclared<A>): T.Module.Bound;
@@ -155,7 +128,7 @@ export function buildModule<V extends ListItems<Admit<T.Statement[]>>>(
 export function buildModule(...args: unknown[]): T.Module.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Module, children);
-	const _statements = rejectBareText(children, 'Module.statements', 'a built Statement');
+	const { _statements } = D.buildModule$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'module', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -171,7 +144,7 @@ export function buildModule(...args: unknown[]): T.Module.Bound {
 function buildModule$patch(source: object, ...args: unknown[]): T.Module.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Module, children);
-	const _statements = rejectBareText(children, 'Module.statements', 'a built Statement');
+	const { _statements } = D.buildModule$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'module', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -240,7 +213,7 @@ export function buildSimpleStatements(...args: unknown[]) {
 			);
 }
 function _buildSimpleStatements(value: Admit<T.SimpleStatementsElements>): T.SimpleStatements.Bound {
-	const _statements = hydrateStored(value);
+	const { _statements } = D.buildSimpleStatements$data(value);
 	const listView = ownerView(_statements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
@@ -259,7 +232,7 @@ function _buildSimpleStatements$patch(
 	source: object,
 	value: Admit<T.SimpleStatementsElements>
 ): T.SimpleStatements.Bound {
-	const _statements = hydrateStored(value);
+	const { _statements } = D.buildSimpleStatements$data(value);
 	const listView = ownerView(_statements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
@@ -335,7 +308,7 @@ export function buildImportStatement(...args: unknown[]) {
 			);
 }
 function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
-	const _names = hydrateStored(value);
+	const { _names } = D.buildImportStatement$data(value);
 	const listView = ownerView(_names, '_name');
 	if (listView.length === undefined) refuseParsedStub('_names');
 	const handle = currentHandle();
@@ -351,7 +324,7 @@ function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
 }
 
 function _buildImportStatement$patch(source: object, value: Admit<T.Names>): T.ImportStatement.Bound {
-	const _names = hydrateStored(value);
+	const { _names } = D.buildImportStatement$data(value);
 	const listView = ownerView(_names, '_name');
 	if (listView.length === undefined) refuseParsedStub('_names');
 	const handle = currentHandle();
@@ -401,7 +374,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 
 export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
-	const _dot = countStorage(config.dots, 1, 'dots');
+	const { _dot } = D.buildImportPrefix$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
 	const arena = engineArenaOf(handle);
@@ -416,7 +389,7 @@ export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix
 
 function buildImportPrefix$patch(source: object, config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportPrefix, [config]);
-	const _dot = countStorage(config.dots, 1, 'dots');
+	const { _dot } = D.buildImportPrefix$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_prefix', { dots: _dot });
 	const arena = engineArenaOf(handle);
@@ -471,8 +444,7 @@ export function buildRelativeImport<
 >(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _level = config.level;
-	const _name = config.name;
+	const { _level, _name } = D.buildRelativeImport$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
@@ -488,8 +460,7 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 
 function buildRelativeImport$patch(source: object, config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
-	const _level = config.level;
-	const _name = config.name;
+	const { _level, _name } = D.buildRelativeImport$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
 	const arena = engineArenaOf(handle);
@@ -562,7 +533,7 @@ export function buildFutureImportStatement<V extends Admit<T.ImportList | T.Pare
 export function buildFutureImportStatement(
 	value: Admit<T.ImportList | T.ParenthesizedImportList>
 ): T.FutureImportStatement.Bound {
-	const _content = value;
+	const { _content } = D.buildFutureImportStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'future_import_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -579,7 +550,7 @@ function buildFutureImportStatement$patch(
 	source: object,
 	value: Admit<T.ImportList | T.ParenthesizedImportList>
 ): T.FutureImportStatement.Bound {
-	const _content = value;
+	const { _content } = D.buildFutureImportStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'future_import_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -610,8 +581,7 @@ export function buildImportFromStatement<
 ): T.ImportFromStatement.Bound;
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
-	const _module_name = config.moduleName;
-	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
+	const { _module_name, _content } = D.buildImportFromStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_from_statement', { moduleName: _module_name, content: _content });
@@ -631,8 +601,7 @@ function buildImportFromStatement$patch(
 	config: T.ImportFromStatement.Config
 ): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
-	const _module_name = config.moduleName;
-	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
+	const { _module_name, _content } = D.buildImportFromStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_from_statement', { moduleName: _module_name, content: _content });
@@ -735,8 +704,7 @@ function _buildImportList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
-	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
-	const _delimiter = options.delimiter;
+	const { _name, _delimiter } = D.buildImportList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -756,8 +724,7 @@ function _buildImportList$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportList.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportList, elements);
-	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
-	const _delimiter = options.delimiter;
+	const { _name, _delimiter } = D.buildImportList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -857,8 +824,7 @@ export function buildAliasedImport<
 ): T.AliasedImport.Bound;
 export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImport.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasedImport, [config]);
-	const _name = config.name;
-	const _rename = config.rename;
+	const { _name, _rename } = D.buildAliasedImport$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'aliased_import', { name: _name, rename: _rename });
 	const arena = engineArenaOf(handle);
@@ -874,8 +840,7 @@ export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImp
 
 function buildAliasedImport$patch(source: object, config: T.AliasedImport.Config): T.AliasedImport.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasedImport, [config]);
-	const _name = config.name;
-	const _rename = config.rename;
+	const { _name, _rename } = D.buildAliasedImport$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'aliased_import', { name: _name, rename: _rename });
 	const arena = engineArenaOf(handle);
@@ -950,7 +915,7 @@ export function buildPrintStatement<V extends Admit<T.PrintStatementChevron | T.
 export function buildPrintStatement(
 	value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>
 ): T.PrintStatement.Bound {
-	const _content = value;
+	const { _content } = D.buildPrintStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -967,7 +932,7 @@ function buildPrintStatement$patch(
 	source: object,
 	value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>
 ): T.PrintStatement.Bound {
-	const _content = value;
+	const { _content } = D.buildPrintStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -994,7 +959,7 @@ export function buildChevron<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Chevron, 'expression'>>
 ): T.Chevron.Bound;
 export function buildChevron(value: Admit<T.Expression>): T.Chevron.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Chevron['_expression']>>(value);
+	const { _expression } = D.buildChevron$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'chevron', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -1008,7 +973,7 @@ export function buildChevron(value: Admit<T.Expression>): T.Chevron.Bound {
 }
 
 function buildChevron$patch(source: object, value: Admit<T.Expression>): T.Chevron.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Chevron['_expression']>>(value);
+	const { _expression } = D.buildChevron$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'chevron', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -1043,8 +1008,7 @@ export function buildAssertStatement<
 ): T.AssertStatement.Bound;
 export function buildAssertStatement(config: T.AssertStatement.Config): T.AssertStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.AssertStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.AssertStatement['_condition']>>(config.condition);
-	const _message = kindIdStorage<NonNullable<T.AssertStatement['_message']>>(config.message);
+	const { _condition, _message } = D.buildAssertStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assert_statement', { condition: _condition, message: _message });
 	const arena = engineArenaOf(handle);
@@ -1060,8 +1024,7 @@ export function buildAssertStatement(config: T.AssertStatement.Config): T.Assert
 
 function buildAssertStatement$patch(source: object, config: T.AssertStatement.Config): T.AssertStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.AssertStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.AssertStatement['_condition']>>(config.condition);
-	const _message = kindIdStorage<NonNullable<T.AssertStatement['_message']>>(config.message);
+	const { _condition, _message } = D.buildAssertStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assert_statement', { condition: _condition, message: _message });
 	const arena = engineArenaOf(handle);
@@ -1134,7 +1097,7 @@ export function buildExpressionStatement<
 export function buildExpressionStatement(
 	value: Admit<T.Expression | T.ExpressionStatementTuple | T.Assignment | T.AugmentedAssignment | T.Yield>
 ): T.ExpressionStatement.Bound {
-	const _content = kindIdStorage<NonNullable<T.ExpressionStatement['_content']>>(value);
+	const { _content } = D.buildExpressionStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -1151,7 +1114,7 @@ function buildExpressionStatement$patch(
 	source: object,
 	value: Admit<T.Expression | T.ExpressionStatementTuple | T.Assignment | T.AugmentedAssignment | T.Yield>
 ): T.ExpressionStatement.Bound {
-	const _content = kindIdStorage<NonNullable<T.ExpressionStatement['_content']>>(value);
+	const { _content } = D.buildExpressionStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -1187,8 +1150,7 @@ export function buildNamedExpression<
 ): T.NamedExpression.Bound;
 export function buildNamedExpression(config: T.NamedExpression.Config): T.NamedExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpression, [config]);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.NamedExpression['_right']>>(config.right);
+	const { _left, _right } = D.buildNamedExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_expression', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -1204,8 +1166,7 @@ export function buildNamedExpression(config: T.NamedExpression.Config): T.NamedE
 
 function buildNamedExpression$patch(source: object, config: T.NamedExpression.Config): T.NamedExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpression, [config]);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.NamedExpression['_right']>>(config.right);
+	const { _left, _right } = D.buildNamedExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'named_expression', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -1277,7 +1238,7 @@ export function buildNamedExpressionLhs<IdentifierSlot extends T.NamedExpression
 ): T.NamedExpressionLhs.Bound;
 export function buildNamedExpressionLhs(config: T.NamedExpressionLhs.Config): T.NamedExpressionLhs.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
-	const _identifier = config.identifier;
+	const { _identifier } = D.buildNamedExpressionLhs$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_named_expression_lhs', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
@@ -1295,7 +1256,7 @@ function buildNamedExpressionLhs$patch(
 	config: T.NamedExpressionLhs.Config
 ): T.NamedExpressionLhs.Bound {
 	currentHandle()?.admit?.(TSKindId.NamedExpressionLhs, [config]);
-	const _identifier = config.identifier;
+	const { _identifier } = D.buildNamedExpressionLhs$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_named_expression_lhs', { identifier: _identifier });
 	const arena = engineArenaOf(handle);
@@ -1348,7 +1309,7 @@ export function buildReturnStatement<V extends Admit<T.Expression | T.Expression
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expressions'>>
 ): T.ReturnStatement.Bound;
 export function buildReturnStatement(value?: Admit<T.Expression | T.ExpressionList>): T.ReturnStatement.Bound {
-	const _expressions = kindIdStorage<NonNullable<T.ReturnStatement['_expressions']>>(value);
+	const { _expressions } = D.buildReturnStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'return_statement', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -1365,7 +1326,7 @@ function buildReturnStatement$patch(
 	source: object,
 	value?: Admit<T.Expression | T.ExpressionList>
 ): T.ReturnStatement.Bound {
-	const _expressions = kindIdStorage<NonNullable<T.ReturnStatement['_expressions']>>(value);
+	const { _expressions } = D.buildReturnStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'return_statement', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -1392,7 +1353,7 @@ export function buildDeleteStatement<V extends Admit<T.Expression | T.Expression
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DeleteStatement, 'expressions'>>
 ): T.DeleteStatement.Bound;
 export function buildDeleteStatement(value: Admit<T.Expression | T.ExpressionList>): T.DeleteStatement.Bound {
-	const _expressions = kindIdStorage<NonNullable<T.DeleteStatement['_expressions']>>(value);
+	const { _expressions } = D.buildDeleteStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'delete_statement', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -1409,7 +1370,7 @@ function buildDeleteStatement$patch(
 	source: object,
 	value: Admit<T.Expression | T.ExpressionList>
 ): T.DeleteStatement.Bound {
-	const _expressions = kindIdStorage<NonNullable<T.DeleteStatement['_expressions']>>(value);
+	const { _expressions } = D.buildDeleteStatement$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'delete_statement', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -1444,8 +1405,7 @@ export function buildRaiseStatement<
 ): T.RaiseStatement.Bound;
 export function buildRaiseStatement(config: Partial<T.RaiseStatement.Config> = {}): T.RaiseStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.RaiseStatement, [config]);
-	const _expressions = kindIdStorage<NonNullable<T.RaiseStatement['_expressions']>>(config.expressions);
-	const _cause = kindIdStorage<NonNullable<T.RaiseStatement['_cause']>>(config.cause);
+	const { _expressions, _cause } = D.buildRaiseStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'raise_statement', { expressions: _expressions, cause: _cause });
 	const arena = engineArenaOf(handle);
@@ -1464,8 +1424,7 @@ function buildRaiseStatement$patch(
 	config: Partial<T.RaiseStatement.Config> = {}
 ): T.RaiseStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.RaiseStatement, [config]);
-	const _expressions = kindIdStorage<NonNullable<T.RaiseStatement['_expressions']>>(config.expressions);
-	const _cause = kindIdStorage<NonNullable<T.RaiseStatement['_cause']>>(config.cause);
+	const { _expressions, _cause } = D.buildRaiseStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'raise_statement', { expressions: _expressions, cause: _cause });
 	const arena = engineArenaOf(handle);
@@ -1551,9 +1510,7 @@ export function buildIfStatement<
 ): T.IfStatement.Bound;
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.IfStatement['_condition']>>(config.condition);
-	const _consequence = config.consequence;
-	const _alternative = config.alternative;
+	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'if_statement', {
@@ -1575,9 +1532,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 
 function buildIfStatement$patch(source: object, config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.IfStatement['_condition']>>(config.condition);
-	const _consequence = config.consequence;
-	const _alternative = config.alternative;
+	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'if_statement', {
@@ -1683,9 +1638,7 @@ export function buildElifClause<
 ): T.ElifClause.Bound;
 export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ElifClause, [config]);
-	const _condition = kindIdStorage<NonNullable<T.ElifClause['_condition']>>(config.condition);
-	const _consequence = config.consequence;
-	const _alternative = config.alternative;
+	const { _condition, _consequence, _alternative } = D.buildElifClause$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'elif_clause', {
@@ -1707,9 +1660,7 @@ export function buildElifClause(config: T.ElifClause.Config): T.ElifClause.Bound
 
 function buildElifClause$patch(source: object, config: T.ElifClause.Config): T.ElifClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ElifClause, [config]);
-	const _condition = kindIdStorage<NonNullable<T.ElifClause['_condition']>>(config.condition);
-	const _consequence = config.consequence;
-	const _alternative = config.alternative;
+	const { _condition, _consequence, _alternative } = D.buildElifClause$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'elif_clause', {
@@ -1804,7 +1755,7 @@ function withElifClause(node: object, setter: string, args: readonly unknown[]):
 
 export function buildElseClause<V extends Admit<T.Suite>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
 export function buildElseClause(value: Admit<T.Suite>): T.ElseClause.Bound {
-	const _body = value;
+	const { _body } = D.buildElseClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
 	const arena = engineArenaOf(handle);
@@ -1818,7 +1769,7 @@ export function buildElseClause(value: Admit<T.Suite>): T.ElseClause.Bound {
 }
 
 function buildElseClause$patch(source: object, value: Admit<T.Suite>): T.ElseClause.Bound {
-	const _body = value;
+	const { _body } = D.buildElseClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
 	const arena = engineArenaOf(handle);
@@ -1847,22 +1798,7 @@ export function buildMatchStatement<
 >(config: RefusingConfig<T.MatchStatement.Config, { subject: SubjectSlot; body: BodySlot }>): T.MatchStatement.Bound;
 export function buildMatchStatement(config: T.MatchStatement.Config): T.MatchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchStatement, [config]);
-	const _subject = wrapHoisted(
-		config.subject,
-		(v: readonly never[]) => (buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subjects
-	);
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildMatchBlock()
-					: (buildMatchBlock as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.MatchBlock
-		),
-		() => buildMatchBlock()
-	);
+	const { _subject, _body } = D.buildMatchStatement$data(config, buildSubjects, buildMatchBlock);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'match_statement', { subject: _subject, body: _body });
 	const arena = engineArenaOf(handle);
@@ -1878,22 +1814,7 @@ export function buildMatchStatement(config: T.MatchStatement.Config): T.MatchSta
 
 function buildMatchStatement$patch(source: object, config: T.MatchStatement.Config): T.MatchStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchStatement, [config]);
-	const _subject = wrapHoisted(
-		config.subject,
-		(v: readonly never[]) => (buildSubjects as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subjects
-	);
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildMatchBlock()
-					: (buildMatchBlock as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.MatchBlock
-		),
-		() => buildMatchBlock()
-	);
+	const { _subject, _body } = D.buildMatchStatement$data(config, buildSubjects, buildMatchBlock);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'match_statement', { subject: _subject, body: _body });
 	const arena = engineArenaOf(handle);
@@ -2033,7 +1954,7 @@ export function buildMatchBlock<V extends ListItems<Admit<T.CaseClause[]>>>(
 export function buildMatchBlock(...args: unknown[]): T.MatchBlock.Bound {
 	const children = restItems(args) as unknown as Admit<T.CaseClause[]>;
 	currentHandle()?.admit?.(TSKindId.MatchBlock, children);
-	const _alternative = rejectBareText(children, 'MatchBlock.alternatives', 'a built CaseClause');
+	const { _alternative } = D.buildMatchBlock$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'match_block', { alternatives: _alternative });
 	const arena = engineArenaOf(handle);
@@ -2049,7 +1970,7 @@ export function buildMatchBlock(...args: unknown[]): T.MatchBlock.Bound {
 function buildMatchBlock$patch(source: object, ...args: unknown[]): T.MatchBlock.Bound {
 	const children = restItems(args) as unknown as Admit<T.CaseClause[]>;
 	currentHandle()?.admit?.(TSKindId.MatchBlock, children);
-	const _alternative = rejectBareText(children, 'MatchBlock.alternatives', 'a built CaseClause');
+	const { _alternative } = D.buildMatchBlock$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'match_block', { alternatives: _alternative });
 	const arena = engineArenaOf(handle);
@@ -2081,9 +2002,7 @@ export function buildCaseClause<
 ): T.CaseClause.Bound;
 export function buildCaseClause(config: T.CaseClause.Config): T.CaseClause.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseClause, [config]);
-	const _pattern = config.pattern;
-	const _guard = wrapHoisted(config.guard, (v: never) => buildIfClause(v), TSKindId.IfClause);
-	const _body = config.body;
+	const { _pattern, _guard, _body } = D.buildCaseClause$data(config, buildIfClause);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_clause', { pattern: _pattern, guard: _guard, body: _body });
 	const arena = engineArenaOf(handle);
@@ -2100,9 +2019,7 @@ export function buildCaseClause(config: T.CaseClause.Config): T.CaseClause.Bound
 
 function buildCaseClause$patch(source: object, config: T.CaseClause.Config): T.CaseClause.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseClause, [config]);
-	const _pattern = config.pattern;
-	const _guard = wrapHoisted(config.guard, (v: never) => buildIfClause(v), TSKindId.IfClause);
-	const _body = config.body;
+	const { _pattern, _guard, _body } = D.buildCaseClause$data(config, buildIfClause);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_clause', { pattern: _pattern, guard: _guard, body: _body });
 	const arena = engineArenaOf(handle);
@@ -2218,11 +2135,7 @@ export function buildForStatement<
 ): T.ForStatement.Bound;
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _target = config.target;
-	const _iterable = kindIdStorage<NonNullable<T.ForStatement['_iterable']>>(config.iterable);
-	const _body = config.body;
-	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
+	const { _async, _target, _iterable, _body, _alternative } = D.buildForStatement$data(config, buildElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_statement', {
@@ -2248,11 +2161,7 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 
 function buildForStatement$patch(source: object, config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _target = config.target;
-	const _iterable = kindIdStorage<NonNullable<T.ForStatement['_iterable']>>(config.iterable);
-	const _body = config.body;
-	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
+	const { _async, _target, _iterable, _body, _alternative } = D.buildForStatement$data(config, buildElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_statement', {
@@ -2413,9 +2322,7 @@ export function buildWhileStatement<
 ): T.WhileStatement.Bound;
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.WhileStatement['_condition']>>(config.condition);
-	const _body = config.body;
-	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
+	const { _condition, _body, _alternative } = D.buildWhileStatement$data(config, buildElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'while_statement', { condition: _condition, body: _body, alternative: _alternative });
@@ -2433,9 +2340,7 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 
 function buildWhileStatement$patch(source: object, config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
-	const _condition = kindIdStorage<NonNullable<T.WhileStatement['_condition']>>(config.condition);
-	const _body = config.body;
-	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
+	const { _condition, _body, _alternative } = D.buildWhileStatement$data(config, buildElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'while_statement', { condition: _condition, body: _body, alternative: _alternative });
@@ -2552,13 +2457,10 @@ export function buildTryStatement<
 ): T.TryStatement.Bound;
 export function buildTryStatement(config: T.TryStatement.Config): T.TryStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TryStatement, [config]);
-	const _body = config.body;
-	const _handlers = listStorage<NonNullable<T.TryStatement['_handlers']>>(config.handlers ?? []);
-	const _else_clause = wrapHoisted(config.elseClause, (v: never) => buildElseClause(v), TSKindId.ElseClause);
-	const _finally_clause = wrapHoisted(
-		config.finallyClause,
-		(v: never) => buildFinallyClause(v),
-		TSKindId.FinallyClause
+	const { _body, _handlers, _else_clause, _finally_clause } = D.buildTryStatement$data(
+		config,
+		buildElseClause,
+		buildFinallyClause
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -2583,13 +2485,10 @@ export function buildTryStatement(config: T.TryStatement.Config): T.TryStatement
 
 function buildTryStatement$patch(source: object, config: T.TryStatement.Config): T.TryStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TryStatement, [config]);
-	const _body = config.body;
-	const _handlers = listStorage<NonNullable<T.TryStatement['_handlers']>>(config.handlers ?? []);
-	const _else_clause = wrapHoisted(config.elseClause, (v: never) => buildElseClause(v), TSKindId.ElseClause);
-	const _finally_clause = wrapHoisted(
-		config.finallyClause,
-		(v: never) => buildFinallyClause(v),
-		TSKindId.FinallyClause
+	const { _body, _handlers, _else_clause, _finally_clause } = D.buildTryStatement$data(
+		config,
+		buildElseClause,
+		buildFinallyClause
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -2743,13 +2642,7 @@ export function buildExceptClause<
 >(config: RefusingConfig<T.ExceptClause.Config, { exception: ExceptionSlot; body: BodySlot }>): T.ExceptClause.Bound;
 export function buildExceptClause(config: T.ExceptClause.Config): T.ExceptClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClause, [config]);
-	const _group = strictBooleanStorage(config.group);
-	const _exception = wrapHoisted(
-		config.exception,
-		(v: never) => buildExceptClauseException(v),
-		TSKindId.ExceptClauseException
-	);
-	const _body = config.body;
+	const { _group, _exception, _body } = D.buildExceptClause$data(config, buildExceptClauseException);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'except_clause', { group: _group, exception: _exception, body: _body });
@@ -2767,13 +2660,7 @@ export function buildExceptClause(config: T.ExceptClause.Config): T.ExceptClause
 
 function buildExceptClause$patch(source: object, config: T.ExceptClause.Config): T.ExceptClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClause, [config]);
-	const _group = strictBooleanStorage(config.group);
-	const _exception = wrapHoisted(
-		config.exception,
-		(v: never) => buildExceptClauseException(v),
-		TSKindId.ExceptClauseException
-	);
-	const _body = config.body;
+	const { _group, _exception, _body } = D.buildExceptClause$data(config, buildExceptClauseException);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'except_clause', { group: _group, exception: _exception, body: _body });
@@ -2899,7 +2786,7 @@ function withExceptClause(node: object, setter: string, args: readonly unknown[]
 
 export function buildFinallyClause<V extends Admit<T.Suite>>(value: V & RefuseUndeclared<V>): T.FinallyClause.Bound;
 export function buildFinallyClause(value: Admit<T.Suite>): T.FinallyClause.Bound {
-	const _body = value;
+	const { _body } = D.buildFinallyClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'finally_clause', { body: _body });
 	const arena = engineArenaOf(handle);
@@ -2913,7 +2800,7 @@ export function buildFinallyClause(value: Admit<T.Suite>): T.FinallyClause.Bound
 }
 
 function buildFinallyClause$patch(source: object, value: Admit<T.Suite>): T.FinallyClause.Bound {
-	const _body = value;
+	const { _body } = D.buildFinallyClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'finally_clause', { body: _body });
 	const arena = engineArenaOf(handle);
@@ -2942,9 +2829,7 @@ export function buildWithStatement<
 >(config: RefusingConfig<T.WithStatement.Config, { resources: ResourcesSlot; body: BodySlot }>): T.WithStatement.Bound;
 export function buildWithStatement(config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _resources = config.resources;
-	const _body = config.body;
+	const { _async, _resources, _body } = D.buildWithStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'with_statement', { async: _async, resources: _resources, body: _body });
@@ -2962,9 +2847,7 @@ export function buildWithStatement(config: T.WithStatement.Config): T.WithStatem
 
 function buildWithStatement$patch(source: object, config: T.WithStatement.Config): T.WithStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WithStatement, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _resources = config.resources;
-	const _body = config.body;
+	const { _async, _resources, _body } = D.buildWithStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'with_statement', { async: _async, resources: _resources, body: _body });
@@ -3057,7 +2940,7 @@ export function buildWithItem<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WithItem, 'value'>>
 ): T.WithItem.Bound;
 export function buildWithItem(value: Admit<T.Expression>): T.WithItem.Bound {
-	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
+	const { _value } = D.buildWithItem$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -3071,7 +2954,7 @@ export function buildWithItem(value: Admit<T.Expression>): T.WithItem.Bound {
 }
 
 function buildWithItem$patch(source: object, value: Admit<T.Expression>): T.WithItem.Bound {
-	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
+	const { _value } = D.buildWithItem$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -3115,29 +2998,14 @@ export function buildFunctionDefinition<
 ): T.FunctionDefinition.Bound;
 export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.FunctionDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionDefinition, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _name, _type_parameters, _parameters, _return_type, _body } = D.buildFunctionDefinition$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_definition', {
@@ -3175,29 +3043,14 @@ function buildFunctionDefinition$patch(
 	config: T.FunctionDefinition.Config
 ): T.FunctionDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionDefinition, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _name, _type_parameters, _parameters, _return_type, _body } = D.buildFunctionDefinition$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_definition', {
@@ -3491,7 +3344,7 @@ export function buildParameters(...args: unknown[]) {
 			);
 }
 function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildParameters$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -3507,7 +3360,7 @@ function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bou
 }
 
 function _buildParameters$patch(source: object, value?: Admit<T.ParametersElements>): T.Parameters.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildParameters$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -3604,7 +3457,7 @@ export function buildLambdaParameters(...args: unknown[]) {
 			);
 }
 function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaParameters.Bound {
-	const _parameters_elements = hydrateStored(value);
+	const { _parameters_elements } = D.buildLambdaParameters$data(value);
 	const listView = ownerView(_parameters_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_parameters_elements');
 	const handle = currentHandle();
@@ -3620,7 +3473,7 @@ function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaPar
 }
 
 function _buildLambdaParameters$patch(source: object, value: Admit<T.ParametersElements>): T.LambdaParameters.Bound {
-	const _parameters_elements = hydrateStored(value);
+	const { _parameters_elements } = D.buildLambdaParameters$data(value);
 	const listView = ownerView(_parameters_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_parameters_elements');
 	const handle = currentHandle();
@@ -3673,7 +3526,7 @@ export function buildListSplat<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ListSplat, 'expression'>>
 ): T.ListSplat.Bound;
 export function buildListSplat(value: Admit<T.Expression>): T.ListSplat.Bound {
-	const _expression = kindIdStorage<NonNullable<T.ListSplat['_expression']>>(value);
+	const { _expression } = D.buildListSplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -3687,7 +3540,7 @@ export function buildListSplat(value: Admit<T.Expression>): T.ListSplat.Bound {
 }
 
 function buildListSplat$patch(source: object, value: Admit<T.Expression>): T.ListSplat.Bound {
-	const _expression = kindIdStorage<NonNullable<T.ListSplat['_expression']>>(value);
+	const { _expression } = D.buildListSplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -3714,7 +3567,7 @@ export function buildDictionarySplat<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DictionarySplat, 'expression'>>
 ): T.DictionarySplat.Bound;
 export function buildDictionarySplat(value: Admit<T.Expression>): T.DictionarySplat.Bound {
-	const _expression = kindIdStorage<NonNullable<T.DictionarySplat['_expression']>>(value);
+	const { _expression } = D.buildDictionarySplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -3728,7 +3581,7 @@ export function buildDictionarySplat(value: Admit<T.Expression>): T.DictionarySp
 }
 
 function buildDictionarySplat$patch(source: object, value: Admit<T.Expression>): T.DictionarySplat.Bound {
-	const _expression = kindIdStorage<NonNullable<T.DictionarySplat['_expression']>>(value);
+	const { _expression } = D.buildDictionarySplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -3760,7 +3613,7 @@ export function buildGlobalStatement<V extends ListItems<NonEmptyArgs<Admit<T.Id
 export function buildGlobalStatement(...args: unknown[]): T.GlobalStatement.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, children);
-	const _names = rejectBareText(children, 'GlobalStatement.names', 'buildIdentifier(\u2026)');
+	const { _names } = D.buildGlobalStatement$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'global_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3776,7 +3629,7 @@ export function buildGlobalStatement(...args: unknown[]): T.GlobalStatement.Boun
 function buildGlobalStatement$patch(source: object, ...args: unknown[]): T.GlobalStatement.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, children);
-	const _names = rejectBareText(children, 'GlobalStatement.names', 'buildIdentifier(\u2026)');
+	const { _names } = D.buildGlobalStatement$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'global_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3808,7 +3661,7 @@ export function buildNonlocalStatement<V extends ListItems<NonEmptyArgs<Admit<T.
 export function buildNonlocalStatement(...args: unknown[]): T.NonlocalStatement.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, children);
-	const _names = rejectBareText(children, 'NonlocalStatement.names', 'buildIdentifier(\u2026)');
+	const { _names } = D.buildNonlocalStatement$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nonlocal_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3824,7 +3677,7 @@ export function buildNonlocalStatement(...args: unknown[]): T.NonlocalStatement.
 function buildNonlocalStatement$patch(source: object, ...args: unknown[]): T.NonlocalStatement.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Identifier>>;
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, children);
-	const _names = rejectBareText(children, 'NonlocalStatement.names', 'buildIdentifier(\u2026)');
+	const { _names } = D.buildNonlocalStatement$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nonlocal_statement', { names: _names });
 	const arena = engineArenaOf(handle);
@@ -3855,8 +3708,7 @@ export function buildExecStatement<
 ): T.ExecStatement.Bound;
 export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
-	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+	const { _code, _in_clause } = D.buildExecStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
 	const arena = engineArenaOf(handle);
@@ -3872,8 +3724,7 @@ export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatem
 
 function buildExecStatement$patch(source: object, config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
-	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+	const { _code, _in_clause } = D.buildExecStatement$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
 	const arena = engineArenaOf(handle);
@@ -3958,16 +3809,12 @@ export function buildTypeAliasStatement<
 ): T.TypeAliasStatement.Bound;
 export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.TypeAliasStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAliasStatement, [config]);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _name, _type_parameters, _value } = D.buildTypeAliasStatement$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildType
 	);
-	const _value = wrapHoisted(config.value, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_alias_statement', { name: _name, typeParameters: _type_parameters, value: _value });
@@ -3988,16 +3835,12 @@ function buildTypeAliasStatement$patch(
 	config: T.TypeAliasStatement.Config
 ): T.TypeAliasStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAliasStatement, [config]);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _name, _type_parameters, _value } = D.buildTypeAliasStatement$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildType
 	);
-	const _value = wrapHoisted(config.value, (v: never) => buildType(v), TSKindId.Type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_alias_statement', { name: _name, typeParameters: _type_parameters, value: _value });
@@ -4149,17 +3992,11 @@ export function buildClassDefinition<
 ): T.ClassDefinition.Bound;
 export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems
 	);
-	const _bases = config.bases;
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_definition', {
@@ -4183,17 +4020,11 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 
 function buildClassDefinition$patch(source: object, config: T.ClassDefinition.Config): T.ClassDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDefinition, [config]);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _name, _type_parameters, _bases, _body } = D.buildClassDefinition$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems
 	);
-	const _bases = config.bases;
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_definition', {
@@ -4391,7 +4222,7 @@ export function buildTypeParameter(...args: unknown[]) {
 			);
 }
 function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
-	const _types = hydrateStored(value);
+	const { _types } = D.buildTypeParameter$data(value);
 	const listView = ownerView(_types, '_item');
 	if (listView.length === undefined) refuseParsedStub('_types');
 	const handle = currentHandle();
@@ -4407,7 +4238,7 @@ function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
 }
 
 function _buildTypeParameter$patch(source: object, value: Admit<T.Types>): T.TypeParameter.Bound {
-	const _types = hydrateStored(value);
+	const { _types } = D.buildTypeParameter$data(value);
 	const listView = ownerView(_types, '_item');
 	if (listView.length === undefined) refuseParsedStub('_types');
 	const handle = currentHandle();
@@ -4458,7 +4289,7 @@ export function buildParenthesizedListSplat<V extends Admit<T.ParenthesizedListS
 export function buildParenthesizedListSplat(
 	value: Admit<T.ParenthesizedListSplat | T.ListSplat>
 ): T.ParenthesizedListSplat.Bound {
-	const _expression = value;
+	const { _expression } = D.buildParenthesizedListSplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_list_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -4475,7 +4306,7 @@ function buildParenthesizedListSplat$patch(
 	source: object,
 	value: Admit<T.ParenthesizedListSplat | T.ListSplat>
 ): T.ParenthesizedListSplat.Bound {
-	const _expression = value;
+	const { _expression } = D.buildParenthesizedListSplat$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_list_splat', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -4559,7 +4390,7 @@ export function buildArgumentList(...args: unknown[]) {
 			);
 }
 function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentList.Bound {
-	const _arguments = hydrateStored(value);
+	const { _arguments } = D.buildArgumentList$data(value);
 	const listView = ownerView(_arguments, '_item');
 	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
@@ -4575,7 +4406,7 @@ function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentLi
 }
 
 function _buildArgumentList$patch(source: object, value?: Admit<T.ArgumentListElements>): T.ArgumentList.Bound {
-	const _arguments = hydrateStored(value);
+	const { _arguments } = D.buildArgumentList$data(value);
 	const listView = ownerView(_arguments, '_item');
 	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
@@ -4634,10 +4465,7 @@ export function buildDecoratedDefinition<
 ): T.DecoratedDefinition.Bound;
 export function buildDecoratedDefinition(config: T.DecoratedDefinition.Config): T.DecoratedDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinition, [config]);
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinition['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
-	const _definition = config.definition;
+	const { _decorator, _definition } = D.buildDecoratedDefinition$data(config, buildDecorator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'decorated_definition', { decorators: _decorator, definition: _definition });
@@ -4657,10 +4485,7 @@ function buildDecoratedDefinition$patch(
 	config: T.DecoratedDefinition.Config
 ): T.DecoratedDefinition.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinition, [config]);
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinition['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
-	const _definition = config.definition;
+	const { _decorator, _definition } = D.buildDecoratedDefinition$data(config, buildDecorator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'decorated_definition', { decorators: _decorator, definition: _definition });
@@ -4764,7 +4589,7 @@ export function buildDecorator<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Decorator, 'expression'>>
 ): T.Decorator.Bound;
 export function buildDecorator(value: Admit<T.Expression>): T.Decorator.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Decorator['_expression']>>(value);
+	const { _expression } = D.buildDecorator$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -4778,7 +4603,7 @@ export function buildDecorator(value: Admit<T.Expression>): T.Decorator.Bound {
 }
 
 function buildDecorator$patch(source: object, value: Admit<T.Expression>): T.Decorator.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Decorator['_expression']>>(value);
+	const { _expression } = D.buildDecorator$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -4806,7 +4631,7 @@ export function buildBlock<V extends ListItems<Admit<T.Statement[]>>>(children: 
 export function buildBlock(...args: unknown[]): T.Block.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Block, children);
-	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
+	const { _statements } = D.buildBlock$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -4822,7 +4647,7 @@ export function buildBlock(...args: unknown[]): T.Block.Bound {
 function buildBlock$patch(source: object, ...args: unknown[]): T.Block.Bound {
 	const children = restItems(args) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.Block, children);
-	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
+	const { _statements } = D.buildBlock$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -4878,12 +4703,7 @@ function _buildExpressionList(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _elements, _delimiter } = D.buildExpressionList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -4903,12 +4723,7 @@ function _buildExpressionList$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
-	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _elements, _delimiter } = D.buildExpressionList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -4978,8 +4793,7 @@ export function buildDottedName<
 ): T.DottedName.Bound;
 export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
-	const _qualifier = config.qualifier;
-	const _name = config.name;
+	const { _qualifier, _name } = D.buildDottedName$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dotted_name', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -4995,8 +4809,7 @@ export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound
 
 function buildDottedName$patch(source: object, config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
-	const _qualifier = config.qualifier;
-	const _name = config.name;
+	const { _qualifier, _name } = D.buildDottedName$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dotted_name', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -5069,7 +4882,7 @@ export function buildCasePattern<V extends Admit<T.CaseAsPattern | T.KeywordPatt
 export function buildCasePattern(
 	value: Admit<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>
 ): T.CasePattern.Bound {
-	const _content = value;
+	const { _content } = D.buildCasePattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -5086,7 +4899,7 @@ function buildCasePattern$patch(
 	source: object,
 	value: Admit<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>
 ): T.CasePattern.Bound {
-	const _content = value;
+	const { _content } = D.buildCasePattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -5151,7 +4964,7 @@ export function buildSimplePattern(
 		| TSKindId.WildcardPattern
 	>
 ): T.SimplePattern.Bound {
-	const _content = kindIdStorage<NonNullable<T.SimplePattern['_content']>>(value);
+	const { _content } = D.buildSimplePattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_simple_pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -5186,7 +4999,7 @@ function buildSimplePattern$patch(
 		| TSKindId.WildcardPattern
 	>
 ): T.SimplePattern.Bound {
-	const _content = kindIdStorage<NonNullable<T.SimplePattern['_content']>>(value);
+	const { _content } = D.buildSimplePattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_simple_pattern', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -5244,8 +5057,7 @@ export function buildCaseAsPattern<
 ): T.CaseAsPattern.Bound;
 export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseAsPattern, [config]);
-	const _case_pattern = wrapHoisted(config.casePattern, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
-	const _identifier = config.identifier;
+	const { _case_pattern, _identifier } = D.buildCaseAsPattern$data(config, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'case_as_pattern', { casePattern: _case_pattern, identifier: _identifier });
@@ -5262,8 +5074,7 @@ export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPatt
 
 function buildCaseAsPattern$patch(source: object, config: T.CaseAsPattern.Config): T.CaseAsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseAsPattern, [config]);
-	const _case_pattern = wrapHoisted(config.casePattern, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
-	const _identifier = config.identifier;
+	const { _case_pattern, _identifier } = D.buildCaseAsPattern$data(config, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'case_as_pattern', { casePattern: _case_pattern, identifier: _identifier });
@@ -5359,16 +5170,7 @@ export function buildUnionPattern(
 	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
 ): T.UnionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
-	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
-	);
+	const { _left, _right } = D.buildUnionPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_pattern', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -5387,16 +5189,7 @@ function buildUnionPattern$patch(
 	config: WidenSlots<T.UnionPattern.Config, { left: Admit<T.SimplePattern>; right: Admit<T.SimplePattern> }>
 ): T.UnionPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionPattern, [config]);
-	const _left = admitSplicedEnvelope<NonNullable<T.UnionPattern['_left']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_left']>>(config.left),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.left'
-	);
-	const _right = admitSplicedEnvelope<NonNullable<T.UnionPattern['_right']>>(
-		kindIdStorage<NonNullable<T.UnionPattern['_right']>>(config.right),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'UnionPattern.right'
-	);
+	const { _left, _right } = D.buildUnionPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_pattern', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -5516,7 +5309,7 @@ export function buildDictPattern(...args: unknown[]) {
 			);
 }
 function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildDictPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -5532,7 +5325,7 @@ function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.
 }
 
 function _buildDictPattern$patch(source: object, value?: Admit<T.DictPatternElements>): T.DictPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildDictPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -5596,12 +5389,7 @@ export function buildKeyValuePattern(
 	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
-	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
-		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'KeyValuePattern.key'
-	);
-	const _value = wrapHoisted(config.value, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
+	const { _key, _value } = D.buildKeyValuePattern$data(config, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'key_value_pattern', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -5620,12 +5408,7 @@ function buildKeyValuePattern$patch(
 	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
-	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
-		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'KeyValuePattern.key'
-	);
-	const _value = wrapHoisted(config.value, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
+	const { _key, _value } = D.buildKeyValuePattern$data(config, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'key_value_pattern', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -5725,12 +5508,7 @@ export function buildKeywordPattern(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
-	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
-		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'KeywordPattern.pattern'
-	);
+	const { _name, _pattern } = D.buildKeywordPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { name: _name, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -5749,12 +5527,7 @@ function buildKeywordPattern$patch(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
-	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
-		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
-		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-		'KeywordPattern.pattern'
-	);
+	const { _name, _pattern } = D.buildKeywordPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { name: _name, pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -5831,17 +5604,7 @@ export function buildClassPattern<
 >(config: RefusingConfig<T.ClassPattern.Config, { type: TypeSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
 export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _type = config.type;
-	const _arguments = wrapHoisted(
-		config.arguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-						...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
-					),
-		TSKindId.ListPatternCasePatterns
-	);
+	const { _type, _arguments } = D.buildClassPattern$data(config, buildListPatternCasePatterns, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
@@ -5857,17 +5620,7 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 
 function buildClassPattern$patch(source: object, config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _type = config.type;
-	const _arguments = wrapHoisted(
-		config.arguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-						...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
-					),
-		TSKindId.ListPatternCasePatterns
-	);
+	const { _type, _arguments } = D.buildClassPattern$data(config, buildListPatternCasePatterns, buildCasePattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
@@ -5972,10 +5725,7 @@ export function buildComplexPattern<
 ): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const _sign = strictBooleanStorage(config.sign);
-	const _real = config.real;
-	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
+	const { _sign, _real, _operator, _imaginary } = D.buildComplexPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'complex_pattern', { sign: _sign, real: _real, operator: _operator, imaginary: _imaginary });
@@ -5994,10 +5744,7 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 
 function buildComplexPattern$patch(source: object, config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const _sign = strictBooleanStorage(config.sign);
-	const _real = config.real;
-	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
+	const { _sign, _real, _operator, _imaginary } = D.buildComplexPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'complex_pattern', { sign: _sign, real: _real, operator: _operator, imaginary: _imaginary });
@@ -6138,8 +5885,7 @@ function _buildParametersElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
-	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildParametersElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -6159,8 +5905,7 @@ function _buildParametersElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, elements);
-	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildParametersElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -6285,8 +6030,7 @@ function _buildPatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
-	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -6306,8 +6050,7 @@ function _buildPatterns$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Patterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Patterns, elements);
-	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -6437,7 +6180,7 @@ export function buildTuplePattern(...args: unknown[]) {
 			);
 }
 function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildTuplePattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -6453,7 +6196,7 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 }
 
 function _buildTuplePattern$patch(source: object, value?: Admit<T.TuplePatternElements>): T.TuplePattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildTuplePattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -6549,7 +6292,7 @@ export function buildListPattern(...args: unknown[]) {
 			);
 }
 function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildListPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -6565,7 +6308,7 @@ function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
 }
 
 function _buildListPattern$patch(source: object, value?: Admit<T.Patterns>): T.ListPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildListPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -6624,8 +6367,7 @@ export function buildDefaultParameter<
 ): T.DefaultParameter.Bound;
 export function buildDefaultParameter(config: T.DefaultParameter.Config): T.DefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.DefaultParameter, [config]);
-	const _name = config.name;
-	const _default = kindIdStorage<NonNullable<T.DefaultParameter['_default']>>(config.default);
+	const { _name, _default } = D.buildDefaultParameter$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'default_parameter', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
@@ -6641,8 +6383,7 @@ export function buildDefaultParameter(config: T.DefaultParameter.Config): T.Defa
 
 function buildDefaultParameter$patch(source: object, config: T.DefaultParameter.Config): T.DefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.DefaultParameter, [config]);
-	const _name = config.name;
-	const _default = kindIdStorage<NonNullable<T.DefaultParameter['_default']>>(config.default);
+	const { _name, _default } = D.buildDefaultParameter$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'default_parameter', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
@@ -6722,9 +6463,7 @@ export function buildTypedDefaultParameter<
 ): T.TypedDefaultParameter.Bound;
 export function buildTypedDefaultParameter(config: T.TypedDefaultParameter.Config): T.TypedDefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedDefaultParameter, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
-	const _default = kindIdStorage<NonNullable<T.TypedDefaultParameter['_default']>>(config.default);
+	const { _name, _type, _default } = D.buildTypedDefaultParameter$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'typed_default_parameter', { name: _name, type: _type, default: _default });
@@ -6745,9 +6484,7 @@ function buildTypedDefaultParameter$patch(
 	config: T.TypedDefaultParameter.Config
 ): T.TypedDefaultParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedDefaultParameter, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
-	const _default = kindIdStorage<NonNullable<T.TypedDefaultParameter['_default']>>(config.default);
+	const { _name, _type, _default } = D.buildTypedDefaultParameter$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'typed_default_parameter', { name: _name, type: _type, default: _default });
@@ -6861,16 +6598,7 @@ export function buildAsPattern<
 ): T.AsPattern.Bound;
 export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.AsPattern, [config]);
-	const _expression = kindIdStorage<NonNullable<T.AsPattern['_expression']>>(config.expression);
-	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
-		[
-			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
-			],
-			(v: unknown) => buildAsPatternTarget(v as never)
-		]
-	]);
+	const { _expression, _alias } = D.buildAsPattern$data(config, buildAsPatternTarget);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'as_pattern', { expression: _expression, alias: _alias });
 	const arena = engineArenaOf(handle);
@@ -6886,16 +6614,7 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 
 function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.AsPattern, [config]);
-	const _expression = kindIdStorage<NonNullable<T.AsPattern['_expression']>>(config.expression);
-	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
-		[
-			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
-			],
-			(v: unknown) => buildAsPatternTarget(v as never)
-		]
-	]);
+	const { _expression, _alias } = D.buildAsPattern$data(config, buildAsPatternTarget);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'as_pattern', { expression: _expression, alias: _alias });
 	const arena = engineArenaOf(handle);
@@ -6974,7 +6693,7 @@ export function buildNotOperator<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.NotOperator, 'argument'>>
 ): T.NotOperator.Bound;
 export function buildNotOperator(value: Admit<T.Expression>): T.NotOperator.Bound {
-	const _argument = kindIdStorage<NonNullable<T.NotOperator['_argument']>>(value);
+	const { _argument } = D.buildNotOperator$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'not_operator', { argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -6988,7 +6707,7 @@ export function buildNotOperator(value: Admit<T.Expression>): T.NotOperator.Boun
 }
 
 function buildNotOperator$patch(source: object, value: Admit<T.Expression>): T.NotOperator.Bound {
-	const _argument = kindIdStorage<NonNullable<T.NotOperator['_argument']>>(value);
+	const { _argument } = D.buildNotOperator$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'not_operator', { argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -7019,9 +6738,7 @@ export function buildBooleanOperator<
 ): T.BooleanOperator.Bound;
 export function buildBooleanOperator(config: T.BooleanOperator.Config): T.BooleanOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BooleanOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.BooleanOperator['_left']>>(config.left);
-	const _operator = kindIdStorage<NonNullable<T.BooleanOperator['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.BooleanOperator['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildBooleanOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'boolean_operator', { left: _left, operator: _operator, right: _right });
@@ -7039,9 +6756,7 @@ export function buildBooleanOperator(config: T.BooleanOperator.Config): T.Boolea
 
 function buildBooleanOperator$patch(source: object, config: T.BooleanOperator.Config): T.BooleanOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BooleanOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.BooleanOperator['_left']>>(config.left);
-	const _operator = kindIdStorage<NonNullable<T.BooleanOperator['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.BooleanOperator['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildBooleanOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'boolean_operator', { left: _left, operator: _operator, right: _right });
@@ -7138,9 +6853,7 @@ export function buildBinaryOperator<
 ): T.BinaryOperator.Bound;
 export function buildBinaryOperator(config: T.BinaryOperator.Config): T.BinaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.BinaryOperator['_left']>>(config.left);
-	const _operator = kindIdStorage<NonNullable<T.BinaryOperator['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.BinaryOperator['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildBinaryOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'binary_operator', { left: _left, operator: _operator, right: _right });
@@ -7158,9 +6871,7 @@ export function buildBinaryOperator(config: T.BinaryOperator.Config): T.BinaryOp
 
 function buildBinaryOperator$patch(source: object, config: T.BinaryOperator.Config): T.BinaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.BinaryOperator['_left']>>(config.left);
-	const _operator = kindIdStorage<NonNullable<T.BinaryOperator['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.BinaryOperator['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildBinaryOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'binary_operator', { left: _left, operator: _operator, right: _right });
@@ -7254,8 +6965,7 @@ export function buildUnaryOperator<ArgumentSlot extends T.UnaryOperator.Config['
 ): T.UnaryOperator.Bound;
 export function buildUnaryOperator(config: T.UnaryOperator.Config): T.UnaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.UnaryOperator, [config]);
-	const _operator = kindIdStorage<NonNullable<T.UnaryOperator['_operator']>>(config.operator);
-	const _argument = kindIdStorage<NonNullable<T.UnaryOperator['_argument']>>(config.argument);
+	const { _operator, _argument } = D.buildUnaryOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_operator', { operator: _operator, argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -7271,8 +6981,7 @@ export function buildUnaryOperator(config: T.UnaryOperator.Config): T.UnaryOpera
 
 function buildUnaryOperator$patch(source: object, config: T.UnaryOperator.Config): T.UnaryOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.UnaryOperator, [config]);
-	const _operator = kindIdStorage<NonNullable<T.UnaryOperator['_operator']>>(config.operator);
-	const _argument = kindIdStorage<NonNullable<T.UnaryOperator['_argument']>>(config.argument);
+	const { _operator, _argument } = D.buildUnaryOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_operator', { operator: _operator, argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -7351,8 +7060,7 @@ export function buildComparisonOperator<
 ): T.ComparisonOperator.Bound;
 export function buildComparisonOperator(config: T.ComparisonOperator.Config): T.ComparisonOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.ComparisonOperator['_left']>>(config.left);
-	const _comparators = listStorage<NonNullable<T.ComparisonOperator['_comparators']>>(config.comparators);
+	const { _left, _comparators } = D.buildComparisonOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comparison_operator', { left: _left, comparators: _comparators });
 	const arena = engineArenaOf(handle);
@@ -7371,8 +7079,7 @@ function buildComparisonOperator$patch(
 	config: T.ComparisonOperator.Config
 ): T.ComparisonOperator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperator, [config]);
-	const _left = kindIdStorage<NonNullable<T.ComparisonOperator['_left']>>(config.left);
-	const _comparators = listStorage<NonNullable<T.ComparisonOperator['_comparators']>>(config.comparators);
+	const { _left, _comparators } = D.buildComparisonOperator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comparison_operator', { left: _left, comparators: _comparators });
 	const arena = engineArenaOf(handle);
@@ -7456,9 +7163,7 @@ export function buildAugmentedAssignment<
 ): T.AugmentedAssignment.Bound;
 export function buildAugmentedAssignment(config: T.AugmentedAssignment.Config): T.AugmentedAssignment.Bound {
 	currentHandle()?.admit?.(TSKindId.AugmentedAssignment, [config]);
-	const _left = config.left;
-	const _operator = kindIdStorage<NonNullable<T.AugmentedAssignment['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.AugmentedAssignment['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildAugmentedAssignment$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'augmented_assignment', { left: _left, operator: _operator, right: _right });
@@ -7479,9 +7184,7 @@ function buildAugmentedAssignment$patch(
 	config: T.AugmentedAssignment.Config
 ): T.AugmentedAssignment.Bound {
 	currentHandle()?.admit?.(TSKindId.AugmentedAssignment, [config]);
-	const _left = config.left;
-	const _operator = kindIdStorage<NonNullable<T.AugmentedAssignment['_operator']>>(config.operator);
-	const _right = kindIdStorage<NonNullable<T.AugmentedAssignment['_right']>>(config.right);
+	const { _left, _operator, _right } = D.buildAugmentedAssignment$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'augmented_assignment', { left: _left, operator: _operator, right: _right });
@@ -7574,7 +7277,7 @@ export function buildYield<V extends Admit<T.YieldFromClause | T.Expression | T.
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.Yield, 'content'>>
 ): T.Yield.Bound;
 export function buildYield(value?: Admit<T.YieldFromClause | T.Expression | T.ExpressionList>): T.Yield.Bound {
-	const _content = kindIdStorage<NonNullable<T.Yield['_content']>>(value);
+	const { _content } = D.buildYield$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -7591,7 +7294,7 @@ function buildYield$patch(
 	source: object,
 	value?: Admit<T.YieldFromClause | T.Expression | T.ExpressionList>
 ): T.Yield.Bound {
-	const _content = kindIdStorage<NonNullable<T.Yield['_content']>>(value);
+	const { _content } = D.buildYield$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -7622,8 +7325,7 @@ export function buildAttribute<
 ): T.Attribute.Bound;
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
-	const _object = kindIdStorage<NonNullable<T.Attribute['_object']>>(config.object);
-	const _property = config.property;
+	const { _object, _property } = D.buildAttribute$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'attribute', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -7639,8 +7341,7 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 
 function buildAttribute$patch(source: object, config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
-	const _object = kindIdStorage<NonNullable<T.Attribute['_object']>>(config.object);
-	const _property = config.property;
+	const { _object, _property } = D.buildAttribute$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'attribute', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -7713,12 +7414,7 @@ export function buildSubscript<
 >(config: RefusingConfig<T.Subscript.Config, { object: ObjectSlot; index: IndexSlot }, T.Subscript>): T.Subscript.Bound;
 export function buildSubscript(config: T.Subscript.Config): T.Subscript.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscript, [config]);
-	const _object = kindIdStorage<NonNullable<T.Subscript['_object']>>(config.object);
-	const _index = wrapHoisted(
-		config.index,
-		(v: readonly never[]) => (buildSubscripts as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subscripts
-	);
+	const { _object, _index } = D.buildSubscript$data(config, buildSubscripts);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscript', { object: _object, index: _index });
 	const arena = engineArenaOf(handle);
@@ -7734,12 +7430,7 @@ export function buildSubscript(config: T.Subscript.Config): T.Subscript.Bound {
 
 function buildSubscript$patch(source: object, config: T.Subscript.Config): T.Subscript.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscript, [config]);
-	const _object = kindIdStorage<NonNullable<T.Subscript['_object']>>(config.object);
-	const _index = wrapHoisted(
-		config.index,
-		(v: readonly never[]) => (buildSubscripts as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Subscripts
-	);
+	const { _object, _index } = D.buildSubscript$data(config, buildSubscripts);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscript', { object: _object, index: _index });
 	const arena = engineArenaOf(handle);
@@ -7844,9 +7535,7 @@ export function buildSlice<
 ): T.Slice.Bound;
 export function buildSlice(config: Partial<T.Slice.Config> = {}): T.Slice.Bound {
 	currentHandle()?.admit?.(TSKindId.Slice, [config]);
-	const _start = kindIdStorage<NonNullable<T.Slice['_start']>>(config.start);
-	const _stop = kindIdStorage<NonNullable<T.Slice['_stop']>>(config.stop);
-	const _step = config.step;
+	const { _start, _stop, _step } = D.buildSlice$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice', { start: _start, stop: _stop, step: _step });
 	const arena = engineArenaOf(handle);
@@ -7863,9 +7552,7 @@ export function buildSlice(config: Partial<T.Slice.Config> = {}): T.Slice.Bound 
 
 function buildSlice$patch(source: object, config: Partial<T.Slice.Config> = {}): T.Slice.Bound {
 	currentHandle()?.admit?.(TSKindId.Slice, [config]);
-	const _start = kindIdStorage<NonNullable<T.Slice['_start']>>(config.start);
-	const _stop = kindIdStorage<NonNullable<T.Slice['_stop']>>(config.stop);
-	const _step = config.step;
+	const { _start, _stop, _step } = D.buildSlice$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice', { start: _start, stop: _stop, step: _step });
 	const arena = engineArenaOf(handle);
@@ -7953,8 +7640,7 @@ export function buildCall<
 >(config: RefusingConfig<T.Call.Config, { function: FunctionSlot; arguments: ArgumentsSlot }, T.Call>): T.Call.Bound;
 export function buildCall(config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
-	const _arguments = config.arguments;
+	const { _function, _arguments } = D.buildCall$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'call', { function: _function, arguments: _arguments });
 	const arena = engineArenaOf(handle);
@@ -7970,8 +7656,7 @@ export function buildCall(config: T.Call.Config): T.Call.Bound {
 
 function buildCall$patch(source: object, config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
-	const _arguments = config.arguments;
+	const { _function, _arguments } = D.buildCall$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'call', { function: _function, arguments: _arguments });
 	const arena = engineArenaOf(handle);
@@ -8032,8 +7717,7 @@ export function buildTypedParameter<
 ): T.TypedParameter.Bound;
 export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedParameter, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _type } = D.buildTypedParameter$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'typed_parameter', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -8049,8 +7733,7 @@ export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedPar
 
 function buildTypedParameter$patch(source: object, config: T.TypedParameter.Config): T.TypedParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypedParameter, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _type } = D.buildTypedParameter$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'typed_parameter', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -8137,7 +7820,7 @@ export function buildType<
 export function buildType(
 	value: Admit<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>
 ): T.Type.Bound {
-	const _content = kindIdStorage<NonNullable<T.Type['_content']>>(value);
+	const { _content } = D.buildType$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -8154,7 +7837,7 @@ function buildType$patch(
 	source: object,
 	value: Admit<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>
 ): T.Type.Bound {
-	const _content = kindIdStorage<NonNullable<T.Type['_content']>>(value);
+	const { _content } = D.buildType$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -8186,7 +7869,7 @@ export function buildSplatType<V extends Admit<T.Identifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SplatType, 'type'>>
 ): T.SplatType.Bound;
 export function buildSplatType(value: Admit<T.Identifier | T.GenericType>): T.SplatType.Bound {
-	const _type = value;
+	const { _type } = D.buildSplatType$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -8200,7 +7883,7 @@ export function buildSplatType(value: Admit<T.Identifier | T.GenericType>): T.Sp
 }
 
 function buildSplatType$patch(source: object, value: Admit<T.Identifier | T.GenericType>): T.SplatType.Bound {
-	const _type = value;
+	const { _type } = D.buildSplatType$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'splat_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -8231,17 +7914,7 @@ export function buildGenericType<
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
-	const _type_parameter = wrapHoisted(
-		config.typeParameter,
-		(v: readonly never[]) =>
-			buildTypeParameter(
-				(buildTypes as unknown as (...items: never[]) => never)(
-					...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
-				)
-			),
-		TSKindId.TypeParameter
-	);
+	const { _name, _type_parameter } = D.buildGenericType$data(config, buildTypeParameter, buildTypes, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeParameter: _type_parameter });
 	const arena = engineArenaOf(handle);
@@ -8257,17 +7930,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
-	const _type_parameter = wrapHoisted(
-		config.typeParameter,
-		(v: readonly never[]) =>
-			buildTypeParameter(
-				(buildTypes as unknown as (...items: never[]) => never)(
-					...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
-				)
-			),
-		TSKindId.TypeParameter
-	);
+	const { _name, _type_parameter } = D.buildGenericType$data(config, buildTypeParameter, buildTypes, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeParameter: _type_parameter });
 	const arena = engineArenaOf(handle);
@@ -8370,8 +8033,7 @@ export function buildUnionType<
 >(config: RefusingConfig<T.UnionType.Config, { left: LeftSlot; right: RightSlot }>): T.UnionType.Bound;
 export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
+	const { _left, _right } = D.buildUnionType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -8387,8 +8049,7 @@ export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
 
 function buildUnionType$patch(source: object, config: T.UnionType.Config): T.UnionType.Bound {
 	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
+	const { _left, _right } = D.buildUnionType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -8491,8 +8152,7 @@ export function buildConstrainedType<
 ): T.ConstrainedType.Bound;
 export function buildConstrainedType(config: T.ConstrainedType.Config): T.ConstrainedType.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstrainedType, [config]);
-	const _base_type = wrapHoisted(config.baseType, (v: never) => buildType(v), TSKindId.Type);
-	const _constraint = wrapHoisted(config.constraint, (v: never) => buildType(v), TSKindId.Type);
+	const { _base_type, _constraint } = D.buildConstrainedType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constrained_type', { baseType: _base_type, constraint: _constraint });
@@ -8509,8 +8169,7 @@ export function buildConstrainedType(config: T.ConstrainedType.Config): T.Constr
 
 function buildConstrainedType$patch(source: object, config: T.ConstrainedType.Config): T.ConstrainedType.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstrainedType, [config]);
-	const _base_type = wrapHoisted(config.baseType, (v: never) => buildType(v), TSKindId.Type);
-	const _constraint = wrapHoisted(config.constraint, (v: never) => buildType(v), TSKindId.Type);
+	const { _base_type, _constraint } = D.buildConstrainedType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constrained_type', { baseType: _base_type, constraint: _constraint });
@@ -8614,8 +8273,7 @@ export function buildMemberType<
 ): T.MemberType.Bound;
 export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
-	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
-	const _name = config.name;
+	const { _qualifier, _name } = D.buildMemberType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8631,8 +8289,7 @@ export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound
 
 function buildMemberType$patch(source: object, config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
-	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
-	const _name = config.name;
+	const { _qualifier, _name } = D.buildMemberType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
 	const arena = engineArenaOf(handle);
@@ -8721,8 +8378,7 @@ export function buildKeywordArgument<
 ): T.KeywordArgument.Bound;
 export function buildKeywordArgument(config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
-	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
+	const { _name, _value } = D.buildKeywordArgument$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
@@ -8738,8 +8394,7 @@ export function buildKeywordArgument(config: T.KeywordArgument.Config): T.Keywor
 
 function buildKeywordArgument$patch(source: object, config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
-	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
+	const { _name, _value } = D.buildKeywordArgument$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
@@ -8855,7 +8510,7 @@ export function buildList(...args: unknown[]) {
 			);
 }
 function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildList$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -8871,7 +8526,7 @@ function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 }
 
 function _buildList$patch(source: object, value?: Admit<T.CollectionElements>): T.List.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildList$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -8968,7 +8623,7 @@ export function buildSet(...args: unknown[]) {
 		: _buildSet((buildCollectionElements as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildSet>[0]);
 }
 function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildSet$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -8984,7 +8639,7 @@ function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 }
 
 function _buildSet$patch(source: object, value: Admit<T.CollectionElements>): T.Set.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildSet$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -9080,7 +8735,7 @@ export function buildTuple(...args: unknown[]) {
 		: _buildTuple((buildTupleElements as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTuple>[0]);
 }
 function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildTuple$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -9096,7 +8751,7 @@ function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 }
 
 function _buildTuple$patch(source: object, value?: Admit<T.TupleElements>): T.Tuple.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildTuple$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -9192,7 +8847,7 @@ export function buildDictionary(...args: unknown[]) {
 			);
 }
 function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildDictionary$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -9208,7 +8863,7 @@ function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bou
 }
 
 function _buildDictionary$patch(source: object, value?: Admit<T.DictionaryElements>): T.Dictionary.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildDictionary$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -9264,8 +8919,7 @@ export function buildPair<KeySlot extends T.Pair.Config['key'], ValueSlot extend
 ): T.Pair.Bound;
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
-	const _key = kindIdStorage<NonNullable<T.Pair['_key']>>(config.key);
-	const _value = kindIdStorage<NonNullable<T.Pair['_value']>>(config.value);
+	const { _key, _value } = D.buildPair$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pair', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -9281,8 +8935,7 @@ export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 
 function buildPair$patch(source: object, config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
-	const _key = kindIdStorage<NonNullable<T.Pair['_key']>>(config.key);
-	const _value = kindIdStorage<NonNullable<T.Pair['_value']>>(config.value);
+	const { _key, _value } = D.buildPair$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pair', { key: _key, value: _value });
 	const arena = engineArenaOf(handle);
@@ -9343,12 +8996,7 @@ export function buildListComprehension<
 ): T.ListComprehension.Bound;
 export function buildListComprehension(config: T.ListComprehension.Config): T.ListComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.ListComprehension, [config]);
-	const _body = kindIdStorage<NonNullable<T.ListComprehension['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildListComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9364,12 +9012,7 @@ export function buildListComprehension(config: T.ListComprehension.Config): T.Li
 
 function buildListComprehension$patch(source: object, config: T.ListComprehension.Config): T.ListComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.ListComprehension, [config]);
-	const _body = kindIdStorage<NonNullable<T.ListComprehension['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildListComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9475,12 +9118,7 @@ export function buildDictionaryComprehension(
 	config: T.DictionaryComprehension.Config
 ): T.DictionaryComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryComprehension, [config]);
-	const _body = config.body;
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildDictionaryComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9499,12 +9137,7 @@ function buildDictionaryComprehension$patch(
 	config: T.DictionaryComprehension.Config
 ): T.DictionaryComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryComprehension, [config]);
-	const _body = config.body;
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildDictionaryComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9613,12 +9246,7 @@ export function buildSetComprehension<
 ): T.SetComprehension.Bound;
 export function buildSetComprehension(config: T.SetComprehension.Config): T.SetComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.SetComprehension, [config]);
-	const _body = kindIdStorage<NonNullable<T.SetComprehension['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildSetComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'set_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9634,12 +9262,7 @@ export function buildSetComprehension(config: T.SetComprehension.Config): T.SetC
 
 function buildSetComprehension$patch(source: object, config: T.SetComprehension.Config): T.SetComprehension.Bound {
 	currentHandle()?.admit?.(TSKindId.SetComprehension, [config]);
-	const _body = kindIdStorage<NonNullable<T.SetComprehension['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildSetComprehension$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'set_comprehension', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9743,12 +9366,7 @@ export function buildGeneratorExpression<
 ): T.GeneratorExpression.Bound;
 export function buildGeneratorExpression(config: T.GeneratorExpression.Config): T.GeneratorExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.GeneratorExpression, [config]);
-	const _body = kindIdStorage<NonNullable<T.GeneratorExpression['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildGeneratorExpression$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generator_expression', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9767,12 +9385,7 @@ function buildGeneratorExpression$patch(
 	config: T.GeneratorExpression.Config
 ): T.GeneratorExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.GeneratorExpression, [config]);
-	const _body = kindIdStorage<NonNullable<T.GeneratorExpression['_body']>>(config.body);
-	const _clauses = wrapHoisted(
-		config.clauses,
-		(v: readonly never[]) => (buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ComprehensionClauses
-	);
+	const { _body, _clauses } = D.buildGeneratorExpression$data(config, buildComprehensionClauses);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'generator_expression', { body: _body, clauses: _clauses });
 	const arena = engineArenaOf(handle);
@@ -9872,7 +9485,7 @@ export function buildParenthesizedExpression<V extends Admit<T.Expression | T.Yi
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
 ): T.ParenthesizedExpression.Bound;
 export function buildParenthesizedExpression(value: Admit<T.Expression | T.Yield>): T.ParenthesizedExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	const { _expression } = D.buildParenthesizedExpression$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_expression', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -9889,7 +9502,7 @@ function buildParenthesizedExpression$patch(
 	source: object,
 	value: Admit<T.Expression | T.Yield>
 ): T.ParenthesizedExpression.Bound {
-	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
+	const { _expression } = D.buildParenthesizedExpression$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_expression', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -9955,12 +9568,7 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'CollectionElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
-	);
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -9980,12 +9588,7 @@ function _buildCollectionElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'CollectionElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
-	);
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -10096,13 +9699,7 @@ export function buildForInClause<
 ): T.ForInClause.Bound;
 export function buildForInClause(config: T.ForInClause.Config, options?: T.ForInClause.Options): T.ForInClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInClause, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _target = config.target;
-	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ForInClause['_trailing_comma']>>(
-		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+	const { _async, _target, _iterables, _trailing_comma } = D.buildForInClause$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_in_clause', {
@@ -10130,13 +9727,7 @@ function buildForInClause$patch(
 	options?: T.ForInClause.Options
 ): T.ForInClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInClause, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _target = config.target;
-	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ForInClause['_trailing_comma']>>(
-		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+	const { _async, _target, _iterables, _trailing_comma } = D.buildForInClause$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_in_clause', {
@@ -10271,7 +9862,7 @@ export function buildIfClause<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.IfClause, 'condition'>>
 ): T.IfClause.Bound;
 export function buildIfClause(value: Admit<T.Expression>): T.IfClause.Bound {
-	const _condition = kindIdStorage<NonNullable<T.IfClause['_condition']>>(value);
+	const { _condition } = D.buildIfClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'if_clause', { condition: _condition });
 	const arena = engineArenaOf(handle);
@@ -10285,7 +9876,7 @@ export function buildIfClause(value: Admit<T.Expression>): T.IfClause.Bound {
 }
 
 function buildIfClause$patch(source: object, value: Admit<T.Expression>): T.IfClause.Bound {
-	const _condition = kindIdStorage<NonNullable<T.IfClause['_condition']>>(value);
+	const { _condition } = D.buildIfClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'if_clause', { condition: _condition });
 	const arena = engineArenaOf(handle);
@@ -10321,9 +9912,7 @@ export function buildConditionalExpression<
 ): T.ConditionalExpression.Bound;
 export function buildConditionalExpression(config: T.ConditionalExpression.Config): T.ConditionalExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ConditionalExpression, [config]);
-	const _consequence = kindIdStorage<NonNullable<T.ConditionalExpression['_consequence']>>(config.consequence);
-	const _condition = kindIdStorage<NonNullable<T.ConditionalExpression['_condition']>>(config.condition);
-	const _alternative = kindIdStorage<NonNullable<T.ConditionalExpression['_alternative']>>(config.alternative);
+	const { _consequence, _condition, _alternative } = D.buildConditionalExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'conditional_expression', {
@@ -10348,9 +9937,7 @@ function buildConditionalExpression$patch(
 	config: T.ConditionalExpression.Config
 ): T.ConditionalExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.ConditionalExpression, [config]);
-	const _consequence = kindIdStorage<NonNullable<T.ConditionalExpression['_consequence']>>(config.consequence);
-	const _condition = kindIdStorage<NonNullable<T.ConditionalExpression['_condition']>>(config.condition);
-	const _alternative = kindIdStorage<NonNullable<T.ConditionalExpression['_alternative']>>(config.alternative);
+	const { _consequence, _condition, _alternative } = D.buildConditionalExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'conditional_expression', {
@@ -10455,7 +10042,7 @@ export function buildConcatenatedString<V extends ListItems<NonEmptyArgs<Admit<T
 export function buildConcatenatedString(...args: unknown[]): T.ConcatenatedString.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.String>>;
 	currentHandle()?.admit?.(TSKindId.ConcatenatedString, children);
-	const _string = rejectBareText(children, 'ConcatenatedString.strings', 'a built String');
+	const { _string } = D.buildConcatenatedString$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'concatenated_string', { strings: _string });
 	const arena = engineArenaOf(handle);
@@ -10471,7 +10058,7 @@ export function buildConcatenatedString(...args: unknown[]): T.ConcatenatedStrin
 function buildConcatenatedString$patch(source: object, ...args: unknown[]): T.ConcatenatedString.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.String>>;
 	currentHandle()?.admit?.(TSKindId.ConcatenatedString, children);
-	const _string = rejectBareText(children, 'ConcatenatedString.strings', 'a built String');
+	const { _string } = D.buildConcatenatedString$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'concatenated_string', { strings: _string });
 	const arena = engineArenaOf(handle);
@@ -10507,12 +10094,12 @@ export function buildString<
 ): T.String.Bound;
 export function buildString(config: Partial<T.String.Config> = {}, options?: T.String.Options): T.String.Bound {
 	currentHandle()?.admit?.(TSKindId.String, [config]);
-	const _string_start =
-		config.stringStart === undefined
-			? buildStringStart(undefined, { quote: options?.quote })
-			: preferredFacet(config.stringStart, 'quote', options?.quote);
-	const _content = listStorage<NonNullable<T.String['_content']>>(config.contents ?? []);
-	const _string_end = orDefault(config.stringEnd, () => buildStringEnd());
+	const { _string_start, _content, _string_end } = D.buildString$data(
+		config,
+		options,
+		buildStringStart,
+		buildStringEnd
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'string', { stringStart: _string_start, contents: _content, stringEnd: _string_end });
@@ -10534,12 +10121,12 @@ function buildString$patch(
 	options?: T.String.Options
 ): T.String.Bound {
 	currentHandle()?.admit?.(TSKindId.String, [config]);
-	const _string_start =
-		config.stringStart === undefined
-			? buildStringStart(undefined, { quote: options?.quote })
-			: preferredFacet(config.stringStart, 'quote', options?.quote);
-	const _content = listStorage<NonNullable<T.String['_content']>>(config.contents ?? []);
-	const _string_end = orDefault(config.stringEnd, () => buildStringEnd());
+	const { _string_start, _content, _string_end } = D.buildString$data(
+		config,
+		options,
+		buildStringStart,
+		buildStringEnd
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'string', { stringStart: _string_start, contents: _content, stringEnd: _string_end });
@@ -10650,11 +10237,7 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 		Admit<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>
 	>;
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
-	const _elements = rejectBareText(
-		children,
-		'StringContent.elements',
-		'buildEscapeInterpolation(\u2026) / buildStringFragment(\u2026)'
-	);
+	const { _elements } = D.buildStringContent$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_content', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -10672,11 +10255,7 @@ function buildStringContent$patch(source: object, ...args: unknown[]): T.StringC
 		Admit<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>
 	>;
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
-	const _elements = rejectBareText(
-		children,
-		'StringContent.elements',
-		'buildEscapeInterpolation(\u2026) / buildStringFragment(\u2026)'
-	);
+	const { _elements } = D.buildStringContent$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_content', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -10717,10 +10296,7 @@ export function buildInterpolation<
 ): T.Interpolation.Bound;
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
-	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
-	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const { _expression, _debug, _type_conversion, _format_specifier } = D.buildInterpolation$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interpolation', {
@@ -10744,10 +10320,7 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 
 function buildInterpolation$patch(source: object, config: T.Interpolation.Config): T.Interpolation.Bound {
 	currentHandle()?.admit?.(TSKindId.Interpolation, [config]);
-	const _expression = kindIdStorage<NonNullable<T.Interpolation['_expression']>>(config.expression);
-	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const { _expression, _debug, _type_conversion, _format_specifier } = D.buildInterpolation$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interpolation', {
@@ -10878,7 +10451,7 @@ export function buildFormatSpecifier<V extends ListItems<Admit<(T.FormatSpecifie
 export function buildFormatSpecifier(...args: unknown[]): T.FormatSpecifier.Bound {
 	const children = restItems(args) as unknown as Admit<(T.FormatSpecifierText | T.FormatExpression)[]>;
 	currentHandle()?.admit?.(TSKindId.FormatSpecifier, children);
-	const _elements = rejectBareText(children, 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)');
+	const { _elements } = D.buildFormatSpecifier$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'format_specifier', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -10894,7 +10467,7 @@ export function buildFormatSpecifier(...args: unknown[]): T.FormatSpecifier.Boun
 function buildFormatSpecifier$patch(source: object, ...args: unknown[]): T.FormatSpecifier.Bound {
 	const children = restItems(args) as unknown as Admit<(T.FormatSpecifierText | T.FormatExpression)[]>;
 	currentHandle()?.admit?.(TSKindId.FormatSpecifier, children);
-	const _elements = rejectBareText(children, 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)');
+	const { _elements } = D.buildFormatSpecifier$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'format_specifier', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -10918,13 +10491,9 @@ function withFormatSpecifier(node: object, setter: string, args: readonly unknow
 }
 
 export function buildFormatSpecifierText(text: string): LeafLiteral<T.FormatSpecifierText.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`format_specifier_text: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`format_specifier_text: text must be non-empty`);
-	if (!_leafRe_buildFormatSpecifierText.test(text))
-		throw new Error(`format_specifier_text: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.FormatSpecifierText as const,
-		text,
+		D.buildFormatSpecifierText$text(text),
 		O.objectFormatSpecifierText$view
 	) as unknown as LeafLiteral<T.FormatSpecifierText.Bound['$type']>;
 }
@@ -10962,13 +10531,11 @@ function leafFormatSpecifierText(
 }
 
 export function buildTypeConversion(text: string): LeafLiteral<T.TypeConversion.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`type_conversion: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`type_conversion: text must be non-empty`);
-	if (!_leafRe_buildTypeConversion.test(text))
-		throw new Error(`type_conversion: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.TypeConversion as const, text, O.objectTypeConversion$view) as unknown as LeafLiteral<
-		T.TypeConversion.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.TypeConversion as const,
+		D.buildTypeConversion$text(text),
+		O.objectTypeConversion$view
+	) as unknown as LeafLiteral<T.TypeConversion.Bound['$type']>;
 }
 
 function leafTypeConversion(
@@ -11006,15 +10573,11 @@ function leafTypeConversion(
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
 ): LeafLiteral<T.Identifier.Bound['$type'], W> {
-	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
-	if (!_leafRe_buildIdentifier.test(text))
-		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
-	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
-		T.Identifier.Bound['$type'],
-		W
-	>;
+	return leafLiteral(
+		TSKindId.Identifier as const,
+		D.buildIdentifier$text(text),
+		O.objectIdentifier$view
+	) as unknown as LeafLiteral<T.Identifier.Bound['$type'], W>;
 }
 
 function leafIdentifier(
@@ -11050,13 +10613,11 @@ function leafIdentifier(
 }
 
 export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
-	if (!_leafRe_buildIdentifier.test(text))
-		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
-		T.Identifier.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.Identifier as const,
+		D.buildIdentifier_unguarded$text(text),
+		O.objectIdentifier$view
+	) as unknown as LeafLiteral<T.Identifier.Bound['$type']>;
 }
 
 export const buildTrue: TSKindId.True = TSKindId.True;
@@ -11069,7 +10630,7 @@ export function buildAwait<V extends Admit<T.PrimaryExpression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Await, 'expression'>>
 ): T.Await.Bound;
 export function buildAwait(value: Admit<T.PrimaryExpression>): T.Await.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Await['_expression']>>(value);
+	const { _expression } = D.buildAwait$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'await', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -11083,7 +10644,7 @@ export function buildAwait(value: Admit<T.PrimaryExpression>): T.Await.Bound {
 }
 
 function buildAwait$patch(source: object, value: Admit<T.PrimaryExpression>): T.Await.Bound {
-	const _expression = kindIdStorage<NonNullable<T.Await['_expression']>>(value);
+	const { _expression } = D.buildAwait$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'await', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -11109,16 +10670,7 @@ function withAwait(node: object, setter: string, args: readonly unknown[]): unkn
 export function buildComment(content: string, affix?: true): T.Comment.Bound;
 export function buildComment(text: `#${string}`, affix: false): T.Comment.Bound;
 export function buildComment(input: string, affix: boolean = true): T.Comment.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string') throw new Error(`comment.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '#', '', 'comment');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`comment.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildComment_content.test(_content))
-		throw new Error(`comment.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildComment$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comment', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -11132,16 +10684,7 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 }
 
 function buildComment$patch(source: object, input: string, affix: boolean = true): T.Comment.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string') throw new Error(`comment.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '#', '', 'comment');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`comment.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildComment_content.test(_content))
-		throw new Error(`comment.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildComment$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comment', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -11199,8 +10742,7 @@ function _buildSimpleStatementsElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
-	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildSimpleStatementsElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11220,8 +10762,7 @@ function _buildSimpleStatementsElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SimpleStatementsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.SimpleStatementsElements, elements);
-	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildSimpleStatementsElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11350,8 +10891,7 @@ function _buildSubjects(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subjects.Bound {
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildSubjects$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -11371,8 +10911,7 @@ function _buildSubjects$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subjects.Bound {
 	currentHandle()?.admit?.(TSKindId.Subjects, elements);
-	const _elements = rejectBareText(elements, 'Subjects.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildSubjects$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subjects', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -11497,8 +11036,7 @@ function _buildWithClauseWithItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
-	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildWithClauseWithItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11518,8 +11056,7 @@ function _buildWithClauseWithItems$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithClauseWithItems.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseWithItems, elements);
-	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildWithClauseWithItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11658,8 +11195,7 @@ function _buildTypes(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11679,8 +11215,7 @@ function _buildTypes$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11832,12 +11367,7 @@ function _buildArgumentListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'ArgumentListElements.items',
-		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
-	);
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildArgumentListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -11859,12 +11389,7 @@ function _buildArgumentListElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ArgumentListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentListElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'ArgumentListElements.items',
-		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
-	);
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildArgumentListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12010,8 +11535,7 @@ function _buildListPatternCasePatterns(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildListPatternCasePatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12031,8 +11555,7 @@ function _buildListPatternCasePatterns$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
-	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildListPatternCasePatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12172,8 +11695,7 @@ function _buildDictPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildDictPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12193,8 +11715,7 @@ function _buildDictPatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
-	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildDictPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12323,8 +11844,7 @@ function _buildSubscripts(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildSubscripts$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -12344,8 +11864,7 @@ function _buildSubscripts$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
-	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildSubscripts$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -12470,8 +11989,7 @@ function _buildDictionaryElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
-	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildDictionaryElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12491,8 +12009,7 @@ function _buildDictionaryElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictionaryElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictionaryElements, elements);
-	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildDictionaryElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12592,7 +12109,7 @@ export function buildSliceGroup<V extends Admit<T.Expression>>(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.SliceGroup, 'expression'>>
 ): T.SliceGroup.Bound;
 export function buildSliceGroup(value?: Admit<T.Expression>): T.SliceGroup.Bound {
-	const _expression = kindIdStorage<NonNullable<T.SliceGroup['_expression']>>(value);
+	const { _expression } = D.buildSliceGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_group', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -12606,7 +12123,7 @@ export function buildSliceGroup(value?: Admit<T.Expression>): T.SliceGroup.Bound
 }
 
 function buildSliceGroup$patch(source: object, value?: Admit<T.Expression>): T.SliceGroup.Bound {
-	const _expression = kindIdStorage<NonNullable<T.SliceGroup['_expression']>>(value);
+	const { _expression } = D.buildSliceGroup$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'slice_group', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -12673,7 +12190,7 @@ export function buildTypeParams(...args: unknown[]) {
 			);
 }
 function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
-	const _items = hydrateStored(value);
+	const { _items } = D.buildTypeParams$data(value);
 	const listView = ownerView(_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_items');
 	const handle = currentHandle();
@@ -12689,7 +12206,7 @@ function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
 }
 
 function _buildTypeParams$patch(source: object, value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
-	const _items = hydrateStored(value);
+	const { _items } = D.buildTypeParams$data(value);
 	const listView = ownerView(_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_items');
 	const handle = currentHandle();
@@ -12771,8 +12288,7 @@ function _buildTypeParamsItems(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
-	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildTypeParamsItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12792,8 +12308,7 @@ function _buildTypeParamsItems$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TypeParamsItems.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamsItems, elements);
-	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildTypeParamsItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12918,12 +12433,7 @@ function _buildTuplePatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _item, _delimiter } = D.buildTuplePatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -12943,12 +12453,7 @@ function _buildTuplePatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
-	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _item, _delimiter } = D.buildTuplePatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13051,14 +12556,7 @@ function _buildTupleElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'TupleElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
-	);
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
+	const { _item, _delimiter } = D.buildTupleElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13078,14 +12576,7 @@ function _buildTupleElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
-	const _item = rejectBareText(
-		elements,
-		'TupleElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
-	);
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
+	const { _item, _delimiter } = D.buildTupleElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13166,8 +12657,7 @@ export function buildExceptClauseExceptionAs(
 	config: T.ExceptClauseExceptionAs.Config
 ): T.ExceptClauseExceptionAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
 	const arena = engineArenaOf(handle);
@@ -13186,8 +12676,7 @@ function buildExceptClauseExceptionAs$patch(
 	config: T.ExceptClauseExceptionAs.Config
 ): T.ExceptClauseExceptionAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
 	const arena = engineArenaOf(handle);
@@ -13306,7 +12795,7 @@ export function buildCaseTuplePattern(...args: unknown[]) {
 			);
 }
 function _buildCaseTuplePattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseTuplePattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildCaseTuplePattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -13325,7 +12814,7 @@ function _buildCaseTuplePattern$patch(
 	source: object,
 	value?: Admit<T.ListPatternCasePatterns>
 ): T.CaseTuplePattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildCaseTuplePattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -13419,7 +12908,7 @@ export function buildCaseListPattern(...args: unknown[]) {
 			);
 }
 function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.CaseListPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildCaseListPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -13438,7 +12927,7 @@ function _buildCaseListPattern$patch(
 	source: object,
 	value?: Admit<T.ListPatternCasePatterns>
 ): T.CaseListPattern.Bound {
-	const _elements = hydrateStored(value);
+	const { _elements } = D.buildCaseListPattern$data(value);
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -13518,8 +13007,7 @@ function _buildPrintArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
-	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPrintArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13539,8 +13027,7 @@ function _buildPrintArguments$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.PrintArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintArguments, elements);
-	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPrintArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13665,8 +13152,7 @@ function _buildPrintChevronArguments(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
-	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPrintChevronArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13686,8 +13172,7 @@ function _buildPrintChevronArguments$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.PrintChevronArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintChevronArguments, elements);
-	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildPrintChevronArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13787,15 +13272,7 @@ export function buildPrintStatementChevron<
 ): T.PrintStatementChevron.Bound;
 export function buildPrintStatementChevron(config: T.PrintStatementChevron.Config): T.PrintStatementChevron.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [config]);
-	const _chevron = wrapHoisted(config.chevron, (v: never) => buildChevron(v), TSKindId.Chevron);
-	const _arguments = wrapHoisted(
-		config.arguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildPrintChevronArguments as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.PrintChevronArguments
-	);
+	const { _chevron, _arguments } = D.buildPrintStatementChevron$data(config, buildChevron, buildPrintChevronArguments);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'print_statement_chevron', { chevron: _chevron, arguments: _arguments });
@@ -13815,15 +13292,7 @@ function buildPrintStatementChevron$patch(
 	config: T.PrintStatementChevron.Config
 ): T.PrintStatementChevron.Bound {
 	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [config]);
-	const _chevron = wrapHoisted(config.chevron, (v: never) => buildChevron(v), TSKindId.Chevron);
-	const _arguments = wrapHoisted(
-		config.arguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildPrintChevronArguments as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.PrintChevronArguments
-	);
+	const { _chevron, _arguments } = D.buildPrintStatementChevron$data(config, buildChevron, buildPrintChevronArguments);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'print_statement_chevron', { chevron: _chevron, arguments: _arguments });
@@ -13989,7 +13458,7 @@ export function buildPrintStatementPlain(...args: unknown[]) {
 			);
 }
 function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintStatementPlain.Bound {
-	const _arguments = hydrateStored(value);
+	const { _arguments } = D.buildPrintStatementPlain$data(value);
 	const listView = ownerView(_arguments, '_item');
 	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
@@ -14005,7 +13474,7 @@ function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintState
 }
 
 function _buildPrintStatementPlain$patch(source: object, value: Admit<T.PrintArguments>): T.PrintStatementPlain.Bound {
-	const _arguments = hydrateStored(value);
+	const { _arguments } = D.buildPrintStatementPlain$data(value);
 	const listView = ownerView(_arguments, '_item');
 	if (listView.length === undefined) refuseParsedStub('_arguments');
 	const handle = currentHandle();
@@ -14065,7 +13534,7 @@ export function buildComprehensionClauses<V extends ListItems<NonEmptyArgs<Admit
 export function buildComprehensionClauses(...args: unknown[]): T.ComprehensionClauses.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.ForInClause | T.IfClause>>;
 	currentHandle()?.admit?.(TSKindId.ComprehensionClauses, children);
-	const _content = rejectBareText(children, 'ComprehensionClauses.contents', 'a built ForInClause / IfClause');
+	const { _content } = D.buildComprehensionClauses$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comprehension_clauses', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -14081,7 +13550,7 @@ export function buildComprehensionClauses(...args: unknown[]): T.ComprehensionCl
 function buildComprehensionClauses$patch(source: object, ...args: unknown[]): T.ComprehensionClauses.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.ForInClause | T.IfClause>>;
 	currentHandle()?.admit?.(TSKindId.ComprehensionClauses, children);
-	const _content = rejectBareText(children, 'ComprehensionClauses.contents', 'a built ForInClause / IfClause');
+	const { _content } = D.buildComprehensionClauses$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'comprehension_clauses', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -14112,21 +13581,7 @@ export function buildIntegerHexLong(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0x';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_hex_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerHexLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_hex_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(16, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_hex_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerHexLong_content.test(_content))
-		throw new Error(`integer_hex_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_hex_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerHexLong_marker.test(_marker))
-		throw new Error(`integer_hex_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerHexLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_hex_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14147,21 +13602,7 @@ function buildIntegerHexLong$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0x';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_hex_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerHexLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_hex_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(16, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_hex_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerHexLong_content.test(_content))
-		throw new Error(`integer_hex_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_hex_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerHexLong_marker.test(_marker))
-		throw new Error(`integer_hex_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerHexLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_hex_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14274,16 +13715,7 @@ export function buildIntegerHexPlain(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0x';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_hex_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerHexPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_hex_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(16, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_hex_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerHexPlain_content.test(_content))
-		throw new Error(`integer_hex_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerHexPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_hex_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14303,16 +13735,7 @@ function buildIntegerHexPlain$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0x';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_hex_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerHexPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_hex_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(16, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_hex_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerHexPlain_content.test(_content))
-		throw new Error(`integer_hex_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerHexPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_hex_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14400,21 +13823,7 @@ export function buildIntegerOctalLong(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_octal_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerOctalLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_octal_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_octal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerOctalLong_content.test(_content))
-		throw new Error(`integer_octal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_octal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerOctalLong_marker.test(_marker))
-		throw new Error(`integer_octal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerOctalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_octal_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14435,21 +13844,7 @@ function buildIntegerOctalLong$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_octal_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerOctalLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_octal_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_octal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerOctalLong_content.test(_content))
-		throw new Error(`integer_octal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_octal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerOctalLong_marker.test(_marker))
-		throw new Error(`integer_octal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerOctalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_octal_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14564,16 +13959,7 @@ export function buildIntegerOctalPlain(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_octal_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerOctalPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_octal_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_octal_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerOctalPlain_content.test(_content))
-		throw new Error(`integer_octal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerOctalPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_octal_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14593,16 +13979,7 @@ function buildIntegerOctalPlain$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0o';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_octal_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerOctalPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_octal_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_octal_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerOctalPlain_content.test(_content))
-		throw new Error(`integer_octal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerOctalPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_octal_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14692,21 +14069,7 @@ export function buildIntegerBinaryLong(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0b';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_binary_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerBinaryLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_binary_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(2, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_binary_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerBinaryLong_content.test(_content))
-		throw new Error(`integer_binary_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_binary_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerBinaryLong_marker.test(_marker))
-		throw new Error(`integer_binary_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerBinaryLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_binary_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14727,21 +14090,7 @@ function buildIntegerBinaryLong$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0b';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_binary_long.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerBinaryLong_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_binary_long.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(2, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_binary_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerBinaryLong_content.test(_content))
-		throw new Error(`integer_binary_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_binary_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerBinaryLong_marker.test(_marker))
-		throw new Error(`integer_binary_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _radix_prefix, _content, _marker } = D.buildIntegerBinaryLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_binary_long', { radixPrefix: _radix_prefix, content: _content, marker: _marker });
@@ -14856,16 +14205,7 @@ export function buildIntegerBinaryPlain(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0b';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_binary_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerBinaryPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_binary_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(2, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_binary_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerBinaryPlain_content.test(_content))
-		throw new Error(`integer_binary_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerBinaryPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_binary_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14885,16 +14225,7 @@ function buildIntegerBinaryPlain$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound {
-	const _radix_prefix = options?.radixPrefix ?? '0b';
-	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
-		throw new Error(`integer_binary_plain.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (_radix_prefix !== undefined && !_slotRe_buildIntegerBinaryPlain_radix_prefix.test(_radix_prefix))
-		throw new Error(`integer_binary_plain.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
-	const _content = numberText(2, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_binary_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerBinaryPlain_content.test(_content))
-		throw new Error(`integer_binary_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _radix_prefix, _content } = D.buildIntegerBinaryPlain$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_binary_plain', { radixPrefix: _radix_prefix, content: _content });
@@ -14984,16 +14315,7 @@ export function buildIntegerLegacyOctalLong(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound {
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_legacy_octal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerLegacyOctalLong_content.test(_content))
-		throw new Error(`integer_legacy_octal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_legacy_octal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerLegacyOctalLong_marker.test(_marker))
-		throw new Error(`integer_legacy_octal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _content, _marker } = D.buildIntegerLegacyOctalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_legacy_octal_long', { content: _content, marker: _marker });
 	const arena = engineArenaOf(handle);
@@ -15012,16 +14334,7 @@ function buildIntegerLegacyOctalLong$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound {
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_legacy_octal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerLegacyOctalLong_content.test(_content))
-		throw new Error(`integer_legacy_octal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_legacy_octal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerLegacyOctalLong_marker.test(_marker))
-		throw new Error(`integer_legacy_octal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _content, _marker } = D.buildIntegerLegacyOctalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_legacy_octal_long', { content: _content, marker: _marker });
 	const arena = engineArenaOf(handle);
@@ -15109,17 +14422,7 @@ export function buildIntegerLegacyOctalPlain(
 	input: string | number | bigint,
 	affix: boolean = true
 ): T.IntegerLegacyOctalPlain.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`integer_legacy_octal_plain.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '0', '', 'integer_legacy_octal_plain');
-	}
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_legacy_octal_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerLegacyOctalPlain_content.test(_content))
-		throw new Error(`integer_legacy_octal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildIntegerLegacyOctalPlain$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_legacy_octal_plain', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -15137,17 +14440,7 @@ function buildIntegerLegacyOctalPlain$patch(
 	input: string | number | bigint,
 	affix: boolean = true
 ): T.IntegerLegacyOctalPlain.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`integer_legacy_octal_plain.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '0', '', 'integer_legacy_octal_plain');
-	}
-	const _content = numberText(8, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_legacy_octal_plain.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerLegacyOctalPlain_content.test(_content))
-		throw new Error(`integer_legacy_octal_plain.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildIntegerLegacyOctalPlain$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_legacy_octal_plain', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -15178,16 +14471,7 @@ export function buildIntegerDecimalLong(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound {
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_decimal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerDecimalLong_content.test(_content))
-		throw new Error(`integer_decimal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_decimal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerDecimalLong_marker.test(_marker))
-		throw new Error(`integer_decimal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _content, _marker } = D.buildIntegerDecimalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_decimal_long', { content: _content, marker: _marker });
 	const arena = engineArenaOf(handle);
@@ -15206,16 +14490,7 @@ function buildIntegerDecimalLong$patch(
 	value: Admit<string | number | bigint>,
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound {
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`integer_decimal_long.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildIntegerDecimalLong_content.test(_content))
-		throw new Error(`integer_decimal_long.content: text does not match pattern: ${describeValue(_content)}`);
-	const _marker = options?.marker ?? 'L';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`integer_decimal_long.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildIntegerDecimalLong_marker.test(_marker))
-		throw new Error(`integer_decimal_long.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const { _content, _marker } = D.buildIntegerDecimalLong$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'integer_decimal_long', { content: _content, marker: _marker });
 	const arena = engineArenaOf(handle);
@@ -15295,14 +14570,9 @@ function withIntegerDecimalLong(node: object, setter: string, args: readonly unk
 }
 
 export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`integer_decimal_imaginary: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_decimal_imaginary: text must be non-empty`);
-	if (!_leafRe_buildIntegerDecimalImaginary.test(text))
-		throw new Error(`integer_decimal_imaginary: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.IntegerDecimalImaginary as const,
-		text,
+		D.buildIntegerDecimalImaginary$text(text),
 		O.objectIntegerDecimalImaginary$view
 	) as unknown as LeafLiteral<T.IntegerDecimalImaginary.Bound['$type']>;
 }
@@ -15345,14 +14615,9 @@ export function buildIntegerDecimalPlain<const N extends string | number | bigin
 export function buildIntegerDecimalPlain(
 	text: string | number | bigint
 ): LeafLiteral<T.IntegerDecimalPlain.Bound['$type']> {
-	text = numberText(10, '', text);
-	if (typeof text !== 'string') throw new Error(`integer_decimal_plain: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_decimal_plain: text must be non-empty`);
-	if (!_leafRe_buildIntegerDecimalPlain.test(text))
-		throw new Error(`integer_decimal_plain: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.IntegerDecimalPlain as const,
-		text,
+		D.buildIntegerDecimalPlain$text(text),
 		O.objectIntegerDecimalPlain$view
 	) as unknown as LeafLiteral<T.IntegerDecimalPlain.Bound['$type']>;
 }
@@ -15432,37 +14697,10 @@ export function buildFloatPoint(
 	options?: T.FloatPoint.Options
 ): T.FloatPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`float_point.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildFloatPoint_integer.test(_integer))
-		throw new Error(`float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _fraction = numberText(10, '', config.fraction);
-	if (_fraction !== undefined && typeof _fraction !== 'string')
-		throw new Error(`float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (_fraction !== undefined && !_slotRe_buildFloatPoint_fraction.test(_fraction))
-		throw new Error(`float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker =
-		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_point.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatPoint_marker.test(_marker))
-		throw new Error(`float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatPoint_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildFloatPoint_exponent.test(_exponent))
-		throw new Error(`float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_point.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatPoint_imaginary.test(_imaginary))
-		throw new Error(`float_point.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_point', {
@@ -15504,37 +14742,10 @@ function buildFloatPoint$patch(
 	options?: T.FloatPoint.Options
 ): T.FloatPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`float_point.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildFloatPoint_integer.test(_integer))
-		throw new Error(`float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _fraction = numberText(10, '', config.fraction);
-	if (_fraction !== undefined && typeof _fraction !== 'string')
-		throw new Error(`float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (_fraction !== undefined && !_slotRe_buildFloatPoint_fraction.test(_fraction))
-		throw new Error(`float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker =
-		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_point.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatPoint_marker.test(_marker))
-		throw new Error(`float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatPoint_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildFloatPoint_exponent.test(_exponent))
-		throw new Error(`float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_point.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatPoint_imaginary.test(_imaginary))
-		throw new Error(`float_point.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_point', {
@@ -15731,37 +14942,10 @@ export function buildFloatLeadingPoint(
 	options?: T.FloatLeadingPoint.Options
 ): T.FloatLeadingPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (_integer !== undefined && typeof _integer !== 'string')
-		throw new Error(`float_leading_point.integer: text must be a string: ${describeValue(_integer)}`);
-	if (_integer !== undefined && !_slotRe_buildFloatLeadingPoint_integer.test(_integer))
-		throw new Error(`float_leading_point.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _fraction = numberText(10, '', config.fraction);
-	if (typeof _fraction !== 'string')
-		throw new Error(`float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (!_slotRe_buildFloatLeadingPoint_fraction.test(_fraction))
-		throw new Error(`float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker =
-		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatLeadingPoint_marker.test(_marker))
-		throw new Error(`float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatLeadingPoint_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildFloatLeadingPoint_exponent.test(_exponent))
-		throw new Error(`float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_leading_point.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatLeadingPoint_imaginary.test(_imaginary))
-		throw new Error(`float_leading_point.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatLeadingPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_leading_point', {
@@ -15803,37 +14987,10 @@ function buildFloatLeadingPoint$patch(
 	options?: T.FloatLeadingPoint.Options
 ): T.FloatLeadingPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (_integer !== undefined && typeof _integer !== 'string')
-		throw new Error(`float_leading_point.integer: text must be a string: ${describeValue(_integer)}`);
-	if (_integer !== undefined && !_slotRe_buildFloatLeadingPoint_integer.test(_integer))
-		throw new Error(`float_leading_point.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _fraction = numberText(10, '', config.fraction);
-	if (typeof _fraction !== 'string')
-		throw new Error(`float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (!_slotRe_buildFloatLeadingPoint_fraction.test(_fraction))
-		throw new Error(`float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker =
-		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatLeadingPoint_marker.test(_marker))
-		throw new Error(`float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatLeadingPoint_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildFloatLeadingPoint_exponent.test(_exponent))
-		throw new Error(`float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_leading_point.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatLeadingPoint_imaginary.test(_imaginary))
-		throw new Error(`float_leading_point.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatLeadingPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_leading_point', {
@@ -16008,31 +15165,7 @@ export function buildFloatScientific(
 	options?: T.FloatScientific.Options
 ): T.FloatScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildFloatScientific_integer.test(_integer))
-		throw new Error(`float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _marker = options?.marker ?? 'e';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatScientific_marker.test(_marker))
-		throw new Error(`float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatScientific_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (typeof _exponent !== 'string')
-		throw new Error(`float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (!_slotRe_buildFloatScientific_exponent.test(_exponent))
-		throw new Error(`float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_scientific.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatScientific_imaginary.test(_imaginary))
-		throw new Error(`float_scientific.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatScientific$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_scientific', {
@@ -16068,31 +15201,7 @@ function buildFloatScientific$patch(
 	options?: T.FloatScientific.Options
 ): T.FloatScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildFloatScientific_integer.test(_integer))
-		throw new Error(`float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _marker = options?.marker ?? 'e';
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildFloatScientific_marker.test(_marker))
-		throw new Error(`float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildFloatScientific_exponent_sign.test(_exponent_sign))
-		throw new Error(`float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (typeof _exponent !== 'string')
-		throw new Error(`float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (!_slotRe_buildFloatScientific_exponent.test(_exponent))
-		throw new Error(`float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _imaginary = config.imaginary;
-	if (_imaginary !== undefined && typeof _imaginary !== 'string')
-		throw new Error(`float_scientific.imaginary: text must be a string: ${describeValue(_imaginary)}`);
-	if (_imaginary !== undefined && !_slotRe_buildFloatScientific_imaginary.test(_imaginary))
-		throw new Error(`float_scientific.imaginary: text does not match pattern: ${describeValue(_imaginary)}`);
+	const { _integer, _marker, _exponent_sign, _exponent, _imaginary } = D.buildFloatScientific$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'float_scientific', {
@@ -16267,17 +15376,7 @@ export function buildEscapeSequenceUnicodeFixed(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeFixed.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
-		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceUnicodeFixed$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_fixed', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16295,17 +15394,7 @@ function buildEscapeSequenceUnicodeFixed$patch(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeFixed.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
-		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceUnicodeFixed$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_fixed', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16334,17 +15423,7 @@ export function buildEscapeSequenceUnicodeWide(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeWide.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
-		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceUnicodeWide$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_wide', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16362,17 +15441,7 @@ function buildEscapeSequenceUnicodeWide$patch(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeWide.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
-		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceUnicodeWide$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_wide', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16398,17 +15467,7 @@ function withEscapeSequenceUnicodeWide(node: object, setter: string, args: reado
 export function buildEscapeSequenceHex(content: string, affix?: true): T.EscapeSequenceHex.Bound;
 export function buildEscapeSequenceHex(text: `\\${string}`, affix: false): T.EscapeSequenceHex.Bound;
 export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
-		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceHex$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_hex', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16422,17 +15481,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 }
 
 function buildEscapeSequenceHex$patch(source: object, input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
-		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceHex$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_hex', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16464,17 +15513,7 @@ export function buildEscapeSequenceOctal(
 	input: string | number | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_octal');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceOctal_content.test(_content))
-		throw new Error(`escape_sequence_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceOctal$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_octal', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16492,17 +15531,7 @@ function buildEscapeSequenceOctal$patch(
 	input: string | number | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_octal');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceOctal_content.test(_content))
-		throw new Error(`escape_sequence_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceOctal$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_octal', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16528,17 +15557,7 @@ function withEscapeSequenceOctal(node: object, setter: string, args: readonly un
 export function buildEscapeSequenceLineBreak(content: string, affix?: true): T.EscapeSequenceLineBreak.Bound;
 export function buildEscapeSequenceLineBreak(text: `\\${string}`, affix: false): T.EscapeSequenceLineBreak.Bound;
 export function buildEscapeSequenceLineBreak(input: string, affix: boolean = true): T.EscapeSequenceLineBreak.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_line_break.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_line_break');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_line_break.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceLineBreak_content.test(_content))
-		throw new Error(`escape_sequence_line_break.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceLineBreak$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_line_break', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16556,17 +15575,7 @@ function buildEscapeSequenceLineBreak$patch(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceLineBreak.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_line_break.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_line_break');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_line_break.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceLineBreak_content.test(_content))
-		throw new Error(`escape_sequence_line_break.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceLineBreak$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_line_break', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16592,17 +15601,7 @@ function withEscapeSequenceLineBreak(node: object, setter: string, args: readonl
 export function buildEscapeSequenceSimple(content: string, affix?: true): T.EscapeSequenceSimple.Bound;
 export function buildEscapeSequenceSimple(text: `\\${string}`, affix: false): T.EscapeSequenceSimple.Bound;
 export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
-		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_simple', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16620,17 +15619,7 @@ function buildEscapeSequenceSimple$patch(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceSimple.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
-		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_simple', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16656,17 +15645,7 @@ function withEscapeSequenceSimple(node: object, setter: string, args: readonly u
 export function buildEscapeSequenceNamed(content: string, affix?: true): T.EscapeSequenceNamed.Bound;
 export function buildEscapeSequenceNamed(text: `\\${string}`, affix: false): T.EscapeSequenceNamed.Bound;
 export function buildEscapeSequenceNamed(input: string, affix: boolean = true): T.EscapeSequenceNamed.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_named.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_named');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_named.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceNamed_content.test(_content))
-		throw new Error(`escape_sequence_named.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceNamed$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_named', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16684,17 +15663,7 @@ function buildEscapeSequenceNamed$patch(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceNamed.Bound {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_named.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_named');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_named.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceNamed_content.test(_content))
-		throw new Error(`escape_sequence_named.content: text does not match pattern: ${describeValue(_content)}`);
+	const { _content } = D.buildEscapeSequenceNamed$data(input, affix);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'escape_sequence_named', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16718,14 +15687,9 @@ function withEscapeSequenceNamed(node: object, setter: string, args: readonly un
 }
 
 export function buildLineContinuationNewline(text: string): LeafLiteral<T.LineContinuationNewline.Bound['$type']> {
-	if (typeof text !== 'string')
-		throw new Error(`line_continuation_newline: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`line_continuation_newline: text must be non-empty`);
-	if (!_leafRe_buildLineContinuationNewline.test(text))
-		throw new Error(`line_continuation_newline: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.LineContinuationNewline as const,
-		text,
+		D.buildLineContinuationNewline$text(text),
 		O.objectLineContinuationNewline$view
 	) as unknown as LeafLiteral<T.LineContinuationNewline.Bound['$type']>;
 }
@@ -16764,7 +15728,7 @@ export function buildSimplePatternNegative<V extends Admit<T.Integer | T.Float>>
 	value: V & RefuseUndeclared<V>
 ): T.SimplePatternNegative.Bound;
 export function buildSimplePatternNegative(value: Admit<T.Integer | T.Float>): T.SimplePatternNegative.Bound {
-	const _value = value;
+	const { _value } = D.buildSimplePatternNegative$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_pattern_negative', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -16781,7 +15745,7 @@ function buildSimplePatternNegative$patch(
 	source: object,
 	value: Admit<T.Integer | T.Float>
 ): T.SimplePatternNegative.Bound {
-	const _value = value;
+	const { _value } = D.buildSimplePatternNegative$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_pattern_negative', { value: _value });
 	const arena = engineArenaOf(handle);
@@ -16813,7 +15777,7 @@ export function buildExceptClauseExceptionList<V extends ListItems<NonEmptyArgs<
 export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClauseExceptionList.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionList, children);
-	const _value = rejectBareText(children, 'ExceptClauseExceptionList.values', 'a built Expression');
+	const { _value } = D.buildExceptClauseExceptionList$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_list', { values: _value });
 	const arena = engineArenaOf(handle);
@@ -16829,7 +15793,7 @@ export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClau
 function buildExceptClauseExceptionList$patch(source: object, ...args: unknown[]): T.ExceptClauseExceptionList.Bound {
 	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionList, children);
-	const _value = rejectBareText(children, 'ExceptClauseExceptionList.values', 'a built Expression');
+	const { _value } = D.buildExceptClauseExceptionList$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_list', { values: _value });
 	const arena = engineArenaOf(handle);
@@ -16858,7 +15822,7 @@ export function buildExceptClauseException<V extends Admit<T.ExceptClauseExcepti
 export function buildExceptClauseException(
 	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
-	const _content = value;
+	const { _content } = D.buildExceptClauseException$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16875,7 +15839,7 @@ function buildExceptClauseException$patch(
 	source: object,
 	value: Admit<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>
 ): T.ExceptClauseException.Bound {
-	const _content = value;
+	const { _content } = D.buildExceptClauseException$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'except_clause_exception', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -16946,7 +15910,7 @@ export function buildParenthesizedImportList(...args: unknown[]) {
 			);
 }
 function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.ParenthesizedImportList.Bound {
-	const _import_list = hydrateStored(value);
+	const { _import_list } = D.buildParenthesizedImportList$data(value);
 	const listView = ownerView(_import_list, '_name');
 	if (listView.length === undefined) refuseParsedStub('_import_list');
 	const handle = currentHandle();
@@ -16965,7 +15929,7 @@ function _buildParenthesizedImportList$patch(
 	source: object,
 	value: Admit<T.ImportList>
 ): T.ParenthesizedImportList.Bound {
-	const _import_list = hydrateStored(value);
+	const { _import_list } = D.buildParenthesizedImportList$data(value);
 	const listView = ownerView(_import_list, '_name');
 	if (listView.length === undefined) refuseParsedStub('_import_list');
 	const handle = currentHandle();
@@ -17023,8 +15987,7 @@ export function buildAssignmentEq<
 ): T.AssignmentEq.Bound;
 export function buildAssignmentEq(config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
-	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+	const { _name, _value } = D.buildAssignmentEq$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_eq', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
@@ -17040,8 +16003,7 @@ export function buildAssignmentEq(config: T.AssignmentEq.Config): T.AssignmentEq
 
 function buildAssignmentEq$patch(source: object, config: T.AssignmentEq.Config): T.AssignmentEq.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentEq, [config]);
-	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.AssignmentEq['_value']>>(config.value);
+	const { _name, _value } = D.buildAssignmentEq$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_eq', { name: _name, value: _value });
 	const arena = engineArenaOf(handle);
@@ -17116,8 +16078,7 @@ export function buildAssignmentType<
 ): T.AssignmentType.Bound;
 export function buildAssignmentType(config: T.AssignmentType.Config): T.AssignmentType.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _type } = D.buildAssignmentType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_type', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -17133,8 +16094,7 @@ export function buildAssignmentType(config: T.AssignmentType.Config): T.Assignme
 
 function buildAssignmentType$patch(source: object, config: T.AssignmentType.Config): T.AssignmentType.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentType, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _type } = D.buildAssignmentType$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_type', { name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -17228,9 +16188,7 @@ export function buildAssignmentTyped<
 ): T.AssignmentTyped.Bound;
 export function buildAssignmentTyped(config: T.AssignmentTyped.Config): T.AssignmentTyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentTyped, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
-	const _value = kindIdStorage<NonNullable<T.AssignmentTyped['_value']>>(config.value);
+	const { _name, _type, _value } = D.buildAssignmentTyped$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_typed', { name: _name, type: _type, value: _value });
 	const arena = engineArenaOf(handle);
@@ -17247,9 +16205,7 @@ export function buildAssignmentTyped(config: T.AssignmentTyped.Config): T.Assign
 
 function buildAssignmentTyped$patch(source: object, config: T.AssignmentTyped.Config): T.AssignmentTyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentTyped, [config]);
-	const _name = config.name;
-	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
-	const _value = kindIdStorage<NonNullable<T.AssignmentTyped['_value']>>(config.value);
+	const { _name, _type, _value } = D.buildAssignmentTyped$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'assignment_typed', { name: _name, type: _type, value: _value });
 	const arena = engineArenaOf(handle);
@@ -17384,8 +16340,7 @@ function _buildExpressionStatementTuple(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildExpressionStatementTuple$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -17405,8 +16360,7 @@ function _buildExpressionStatementTuple$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionStatementTuple.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionStatementTuple, elements);
-	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression');
-	const _delimiter = options.delimiter;
+	const { _elements, _delimiter } = D.buildExpressionStatementTuple$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -17531,8 +16485,7 @@ function _buildWithClauseBare(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildWithClauseBare$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -17552,8 +16505,7 @@ function _buildWithClauseBare$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithClauseBare.Bound {
 	currentHandle()?.admit?.(TSKindId.WithClauseBare, elements);
-	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
-	const _delimiter = options.delimiter;
+	const { _item, _delimiter } = D.buildWithClauseBare$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -17705,7 +16657,7 @@ export function buildWithClauseParen(...args: unknown[]) {
 			);
 }
 function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const _with_items = hydrateStored(value);
+	const { _with_items } = D.buildWithClauseParen$data(value);
 	const listView = ownerView(_with_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_with_items');
 	const handle = currentHandle();
@@ -17721,7 +16673,7 @@ function _buildWithClauseParen(value: Admit<T.WithClauseWithItems>): T.WithClaus
 }
 
 function _buildWithClauseParen$patch(source: object, value: Admit<T.WithClauseWithItems>): T.WithClauseParen.Bound {
-	const _with_items = hydrateStored(value);
+	const { _with_items } = D.buildWithClauseParen$data(value);
 	const listView = ownerView(_with_items, '_item');
 	if (listView.length === undefined) refuseParsedStub('_with_items');
 	const handle = currentHandle();
@@ -17813,13 +16765,7 @@ export function buildSuiteInline(...args: unknown[]) {
 			);
 }
 function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>): T.SuiteInline.Bound {
-	const _statements = hydrateStored(
-		admitSplicedEnvelope<NonNullable<T.SuiteInline['_statements']>>(
-			value,
-			[TSKindId.SimpleStatements, 'statements', 'simple_statements'],
-			'SuiteInline.statements'
-		)
-	);
+	const { _statements } = D.buildSuiteInline$data(value);
 	const listView = ownerView(_statements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
@@ -17838,13 +16784,7 @@ function _buildSuiteInline$patch(
 	source: object,
 	value: Admit<T.SimpleStatementsElements | Admit<T.SimpleStatements>>
 ): T.SuiteInline.Bound {
-	const _statements = hydrateStored(
-		admitSplicedEnvelope<NonNullable<T.SuiteInline['_statements']>>(
-			value,
-			[TSKindId.SimpleStatements, 'statements', 'simple_statements'],
-			'SuiteInline.statements'
-		)
-	);
+	const { _statements } = D.buildSuiteInline$data(value);
 	const listView = ownerView(_statements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_statements');
 	const handle = currentHandle();
@@ -17937,7 +16877,7 @@ export function buildSuiteBlock(...args: unknown[]) {
 		: _buildSuiteBlock((buildBlock as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildSuiteBlock>[0]);
 }
 function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
-	const _block = value;
+	const { _block } = D.buildSuiteBlock$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'suite_block', { block: _block });
 	const arena = engineArenaOf(handle);
@@ -17951,7 +16891,7 @@ function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 }
 
 function _buildSuiteBlock$patch(source: object, value?: Admit<T.Block>): T.SuiteBlock.Bound {
-	const _block = value;
+	const { _block } = D.buildSuiteBlock$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'suite_block', { block: _block });
 	const arena = engineArenaOf(handle);
@@ -18028,9 +16968,7 @@ export function buildSuiteEmpty(...args: unknown[]) {
 		: _buildSuiteEmpty(buildNewline as Parameters<typeof _buildSuiteEmpty>[0]);
 }
 function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const _newline = kindIdStorage<NonNullable<T.SuiteEmpty['_newline']>>(
-		orDefault(value, () => TSKindId.Newline as const)
-	);
+	const { _newline } = D.buildSuiteEmpty$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'suite_empty', { newline: _newline });
 	const arena = engineArenaOf(handle);
@@ -18044,9 +16982,7 @@ function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
 }
 
 function _buildSuiteEmpty$patch(source: object, value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const _newline = kindIdStorage<NonNullable<T.SuiteEmpty['_newline']>>(
-		orDefault(value, () => TSKindId.Newline as const)
-	);
+	const { _newline } = D.buildSuiteEmpty$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'suite_empty', { newline: _newline });
 	const arena = engineArenaOf(handle);
@@ -18082,10 +17018,7 @@ export function buildComparisonOperatorComparator(
 	config: T.ComparisonOperatorComparator.Config
 ): T.ComparisonOperatorComparator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperatorComparator, [config]);
-	const _operators = kindIdStorage<NonNullable<T.ComparisonOperatorComparator['_operators']>>(config.operators);
-	const _primary_expression = kindIdStorage<NonNullable<T.ComparisonOperatorComparator['_primary_expression']>>(
-		config.primaryExpression
-	);
+	const { _operators, _primary_expression } = D.buildComparisonOperatorComparator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'comparison_operator_comparator', {
@@ -18108,10 +17041,7 @@ function buildComparisonOperatorComparator$patch(
 	config: T.ComparisonOperatorComparator.Config
 ): T.ComparisonOperatorComparator.Bound {
 	currentHandle()?.admit?.(TSKindId.ComparisonOperatorComparator, [config]);
-	const _operators = kindIdStorage<NonNullable<T.ComparisonOperatorComparator['_operators']>>(config.operators);
-	const _primary_expression = kindIdStorage<NonNullable<T.ComparisonOperatorComparator['_primary_expression']>>(
-		config.primaryExpression
-	);
+	const { _operators, _primary_expression } = D.buildComparisonOperatorComparator$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'comparison_operator_comparator', {
@@ -18197,7 +17127,7 @@ export function buildYieldFromClause<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.YieldFromClause, 'expression'>>
 ): T.YieldFromClause.Bound;
 export function buildYieldFromClause(value: Admit<T.Expression>): T.YieldFromClause.Bound {
-	const _expression = kindIdStorage<NonNullable<T.YieldFromClause['_expression']>>(value);
+	const { _expression } = D.buildYieldFromClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield_from_clause', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -18211,7 +17141,7 @@ export function buildYieldFromClause(value: Admit<T.Expression>): T.YieldFromCla
 }
 
 function buildYieldFromClause$patch(source: object, value: Admit<T.Expression>): T.YieldFromClause.Bound {
-	const _expression = kindIdStorage<NonNullable<T.YieldFromClause['_expression']>>(value);
+	const { _expression } = D.buildYieldFromClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'yield_from_clause', { expression: _expression });
 	const arena = engineArenaOf(handle);
@@ -18242,8 +17172,7 @@ export function buildTypeParamTypeVar<
 ): T.TypeParamTypeVar.Bound;
 export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
-	const _name = config.name;
-	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _bounds } = D.buildTypeParamTypeVar$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -18259,8 +17188,7 @@ export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.Type
 
 function buildTypeParamTypeVar$patch(source: object, config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [config]);
-	const _name = config.name;
-	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const { _name, _bounds } = D.buildTypeParamTypeVar$data(config, buildType);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var', { name: _name, bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -18345,7 +17273,7 @@ export function buildTypeParamTypeVarTuple<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamTypeVarTuple, 'name'>>
 ): T.TypeParamTypeVarTuple.Bound;
 export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+	const { _name } = D.buildTypeParamTypeVarTuple$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -18359,7 +17287,7 @@ export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypePa
 }
 
 function buildTypeParamTypeVarTuple$patch(source: object, value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const _name = value;
+	const { _name } = D.buildTypeParamTypeVarTuple$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_type_var_tuple', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -18386,7 +17314,7 @@ export function buildTypeParamParamSpec<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParamParamSpec, 'name'>>
 ): T.TypeParamParamSpec.Bound;
 export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+	const { _name } = D.buildTypeParamParamSpec$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -18400,7 +17328,7 @@ export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParam
 }
 
 function buildTypeParamParamSpec$patch(source: object, value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const _name = value;
+	const { _name } = D.buildTypeParamParamSpec$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_param_param_spec', { name: _name });
 	const arena = engineArenaOf(handle);
@@ -18430,16 +17358,7 @@ export function buildStringStart(
 	value?: Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>,
 	options?: T.StringStart.Options
 ): T.StringStart.Bound {
-	const _prefix = value;
-	if (_prefix !== undefined && typeof _prefix !== 'string')
-		throw new Error(`string_start.prefix: text must be a string: ${describeValue(_prefix)}`);
-	if (_prefix !== undefined && !_slotRe_buildStringStart_prefix.test(_prefix))
-		throw new Error(`string_start.prefix: text does not match pattern: ${describeValue(_prefix)}`);
-	const _quote = options?.quote;
-	if (_quote !== undefined && typeof _quote !== 'string')
-		throw new Error(`string_start.quote: text must be a string: ${describeValue(_quote)}`);
-	if (_quote !== undefined && !_slotRe_buildStringStart_quote.test(_quote))
-		throw new Error(`string_start.quote: text does not match pattern: ${describeValue(_quote)}`);
+	const { _prefix, _quote } = D.buildStringStart$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_start', { prefix: _prefix, quote: _quote });
 	const arena = engineArenaOf(handle);
@@ -18458,16 +17377,7 @@ function buildStringStart$patch(
 	value?: Admit<'r' | 'b' | 'f' | 't' | 'u' | 'rb' | 'rf' | 'rt'>,
 	options?: T.StringStart.Options
 ): T.StringStart.Bound {
-	const _prefix = value;
-	if (_prefix !== undefined && typeof _prefix !== 'string')
-		throw new Error(`string_start.prefix: text must be a string: ${describeValue(_prefix)}`);
-	if (_prefix !== undefined && !_slotRe_buildStringStart_prefix.test(_prefix))
-		throw new Error(`string_start.prefix: text does not match pattern: ${describeValue(_prefix)}`);
-	const _quote = options?.quote;
-	if (_quote !== undefined && typeof _quote !== 'string')
-		throw new Error(`string_start.quote: text must be a string: ${describeValue(_quote)}`);
-	if (_quote !== undefined && !_slotRe_buildStringStart_quote.test(_quote))
-		throw new Error(`string_start.quote: text does not match pattern: ${describeValue(_quote)}`);
+	const { _prefix, _quote } = D.buildStringStart$data(value, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_start', { prefix: _prefix, quote: _quote });
 	const arena = engineArenaOf(handle);
@@ -18550,13 +17460,11 @@ function withStringStart(node: object, setter: string, args: readonly unknown[])
 }
 
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`string_fragment: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`string_fragment: text must be non-empty`);
-	if (!_leafRe_buildStringFragment.test(text))
-		throw new Error(`string_fragment: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(TSKindId.StringFragment as const, text, O.objectStringFragment$view) as unknown as LeafLiteral<
-		T.StringFragment.Bound['$type']
-	>;
+	return leafLiteral(
+		TSKindId.StringFragment as const,
+		D.buildStringFragment$text(text),
+		O.objectStringFragment$view
+	) as unknown as LeafLiteral<T.StringFragment.Bound['$type']>;
 }
 
 function leafStringFragment(
@@ -18592,13 +17500,9 @@ function leafStringFragment(
 }
 
 export function buildEscapeInterpolation(text: string): LeafLiteral<T.EscapeInterpolation.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_interpolation: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_interpolation: text must be non-empty`);
-	if (!_leafRe_buildEscapeInterpolation.test(text))
-		throw new Error(`escape_interpolation: text does not match pattern: ${describeValue(text)}`);
 	return leafLiteral(
 		TSKindId.EscapeInterpolation as const,
-		text,
+		D.buildEscapeInterpolation$text(text),
 		O.objectEscapeInterpolation$view
 	) as unknown as LeafLiteral<T.EscapeInterpolation.Bound['$type']>;
 }
@@ -18640,16 +17544,7 @@ export function buildStringEnd(
 	options?: T.StringEnd.Options
 ): T.StringEnd.Bound {
 	currentHandle()?.admit?.(TSKindId.StringEnd, [config]);
-	const _content = options?.content;
-	if (_content !== undefined && typeof _content !== 'string')
-		throw new Error(`string_end.content: text must be a string: ${describeValue(_content)}`);
-	if (_content !== undefined && !_slotRe_buildStringEnd_content.test(_content))
-		throw new Error(`string_end.content: text does not match pattern: ${describeValue(_content)}`);
-	const _quote = options?.quote;
-	if (_quote !== undefined && typeof _quote !== 'string')
-		throw new Error(`string_end.quote: text must be a string: ${describeValue(_quote)}`);
-	if (_quote !== undefined && !_slotRe_buildStringEnd_quote.test(_quote))
-		throw new Error(`string_end.quote: text does not match pattern: ${describeValue(_quote)}`);
+	const { _content, _quote } = D.buildStringEnd$data(options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_end', { content: _content, quote: _quote });
 	const arena = engineArenaOf(handle);
@@ -18669,16 +17564,7 @@ function buildStringEnd$patch(
 	options?: T.StringEnd.Options
 ): T.StringEnd.Bound {
 	currentHandle()?.admit?.(TSKindId.StringEnd, [config]);
-	const _content = options?.content;
-	if (_content !== undefined && typeof _content !== 'string')
-		throw new Error(`string_end.content: text must be a string: ${describeValue(_content)}`);
-	if (_content !== undefined && !_slotRe_buildStringEnd_content.test(_content))
-		throw new Error(`string_end.content: text does not match pattern: ${describeValue(_content)}`);
-	const _quote = options?.quote;
-	if (_quote !== undefined && typeof _quote !== 'string')
-		throw new Error(`string_end.quote: text must be a string: ${describeValue(_quote)}`);
-	if (_quote !== undefined && !_slotRe_buildStringEnd_quote.test(_quote))
-		throw new Error(`string_end.quote: text does not match pattern: ${describeValue(_quote)}`);
+	const { _content, _quote } = D.buildStringEnd$data(options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_end', { content: _content, quote: _quote });
 	const arena = engineArenaOf(handle);
@@ -18785,28 +17671,14 @@ export function buildConstructorDeclaration<
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _type_parameters, _parameters, _return_type, _body } = D.buildConstructorDeclaration$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
@@ -18841,28 +17713,14 @@ function buildConstructorDeclaration$patch(
 	config: T.ConstructorDeclaration.Config
 ): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _type_parameters, _parameters, _return_type, _body } = D.buildConstructorDeclaration$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
@@ -19125,11 +17983,7 @@ export function buildBlockClassDeclaration(...args: unknown[]): T.BlockClassDecl
 		)[]
 	>;
 	currentHandle()?.admit?.(TSKindId.BlockClassDeclaration, children);
-	const _statements = rejectBareText(
-		children,
-		'BlockClassDeclaration.statements',
-		'a built (Exclude<Statement, DecoratedDefinition | FunctionDefinition> | ConstructorDeclaration | DecoratedDefinitionClassDeclaration | MethodDeclaration)'
-	);
+	const { _statements } = D.buildBlockClassDeclaration$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block_class_declaration', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -19152,11 +18006,7 @@ function buildBlockClassDeclaration$patch(source: object, ...args: unknown[]): T
 		)[]
 	>;
 	currentHandle()?.admit?.(TSKindId.BlockClassDeclaration, children);
-	const _statements = rejectBareText(
-		children,
-		'BlockClassDeclaration.statements',
-		'a built (Exclude<Statement, DecoratedDefinition | FunctionDefinition> | ConstructorDeclaration | DecoratedDefinitionClassDeclaration | MethodDeclaration)'
-	);
+	const { _statements } = D.buildBlockClassDeclaration$data(children);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block_class_declaration', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -19250,7 +18100,7 @@ export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 			);
 }
 function _buildSuiteBlockClassDeclaration(value?: Admit<T.BlockClassDeclaration>): T.SuiteBlockClassDeclaration.Bound {
-	const _block_class_declaration = value;
+	const { _block_class_declaration } = D.buildSuiteBlockClassDeclaration$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'suite_block_class_declaration', { blockClassDeclaration: _block_class_declaration });
@@ -19268,7 +18118,7 @@ function _buildSuiteBlockClassDeclaration$patch(
 	source: object,
 	value?: Admit<T.BlockClassDeclaration>
 ): T.SuiteBlockClassDeclaration.Bound {
-	const _block_class_declaration = value;
+	const { _block_class_declaration } = D.buildSuiteBlockClassDeclaration$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'suite_block_class_declaration', { blockClassDeclaration: _block_class_declaration });
@@ -19331,10 +18181,7 @@ export function buildDecoratedDefinitionClassDeclaration(
 	config: T.DecoratedDefinitionClassDeclaration.Config
 ): T.DecoratedDefinitionClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinitionClassDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinitionClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
-	const _definition = config.definition;
+	const { _decorator, _definition } = D.buildDecoratedDefinitionClassDeclaration$data(config, buildDecorator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'decorated_definition_class_declaration', {
@@ -19357,10 +18204,7 @@ function buildDecoratedDefinitionClassDeclaration$patch(
 	config: T.DecoratedDefinitionClassDeclaration.Config
 ): T.DecoratedDefinitionClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.DecoratedDefinitionClassDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinitionClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
-	const _definition = config.definition;
+	const { _decorator, _definition } = D.buildDecoratedDefinitionClassDeclaration$data(config, buildDecorator);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'decorated_definition_class_declaration', {
@@ -19501,8 +18345,7 @@ function _buildNames(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
-	const _delimiter = options.delimiter;
+	const { _name, _delimiter } = D.buildNames$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -19522,8 +18365,7 @@ function _buildNames$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Names.Bound {
 	currentHandle()?.admit?.(TSKindId.Names, elements);
-	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / AliasedImport');
-	const _delimiter = options.delimiter;
+	const { _name, _delimiter } = D.buildNames$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -19653,12 +18495,7 @@ function _buildBareTuplePattern(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
-	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _elements, _delimiter } = D.buildBareTuplePattern$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -19678,12 +18515,7 @@ function _buildBareTuplePattern$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
-	const _elements = rejectBareText(elements, 'BareTuplePattern.elements', 'a built Pattern / CasePattern');
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	const { _elements, _delimiter } = D.buildBareTuplePattern$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -19757,7 +18589,7 @@ export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.
 export function buildRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.RestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
+	const { _pattern } = D.buildRestPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19774,7 +18606,7 @@ function buildRestPattern$patch(
 	source: object,
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.RestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
+	const { _pattern } = D.buildRestPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19811,7 +18643,7 @@ export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript |
 export function buildMapRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.MapRestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value);
+	const { _pattern } = D.buildMapRestPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19828,7 +18660,7 @@ function buildMapRestPattern$patch(
 	source: object,
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.MapRestPattern.Bound {
-	const _pattern = kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value);
+	const { _pattern } = D.buildMapRestPattern$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19857,7 +18689,7 @@ export function buildAsPatternTarget<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.AsPatternTarget, 'content'>>
 ): T.AsPatternTarget.Bound;
 export function buildAsPatternTarget(value: Admit<T.Expression>): T.AsPatternTarget.Bound {
-	const _content = kindIdStorage<NonNullable<T.AsPatternTarget['_content']>>(value);
+	const { _content } = D.buildAsPatternTarget$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'as_pattern_target', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -19871,7 +18703,7 @@ export function buildAsPatternTarget(value: Admit<T.Expression>): T.AsPatternTar
 }
 
 function buildAsPatternTarget$patch(source: object, value: Admit<T.Expression>): T.AsPatternTarget.Bound {
-	const _content = kindIdStorage<NonNullable<T.AsPatternTarget['_content']>>(value);
+	const { _content } = D.buildAsPatternTarget$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'as_pattern_target', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -19909,17 +18741,7 @@ export function buildLambdaExpression<
 >;
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.LambdaExpression['_body']>>(config.body);
+	const { _parameters, _body } = D.buildLambdaExpression$data(config, buildLambdaParameters, buildParametersElements);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lambda_expression', { parameters: _parameters, body: _body });
 	const arena = engineArenaOf(handle);
@@ -19935,17 +18757,7 @@ export function buildLambdaExpression(config: T.LambdaExpression.Config): T.Lamb
 
 function buildLambdaExpression$patch(source: object, config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.LambdaExpression['_body']>>(config.body);
+	const { _parameters, _body } = D.buildLambdaExpression$data(config, buildLambdaParameters, buildParametersElements);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'lambda_expression', { parameters: _parameters, body: _body });
 	const arena = engineArenaOf(handle);
@@ -20062,10 +18874,7 @@ export function buildFormatExpression<
 ): T.FormatExpression.Bound;
 export function buildFormatExpression(config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
-	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
-	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const { _expression, _debug, _type_conversion, _format_specifier } = D.buildFormatExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'format_expression', {
@@ -20094,10 +18903,7 @@ export function buildFormatExpression(config: T.FormatExpression.Config): T.Form
 
 function buildFormatExpression$patch(source: object, config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [config]);
-	const _expression = kindIdStorage<NonNullable<T.FormatExpression['_expression']>>(config.expression);
-	const _debug = strictBooleanStorage(config.debug);
-	const _type_conversion = config.typeConversion;
-	const _format_specifier = config.formatSpecifier;
+	const { _expression, _debug, _type_conversion, _format_specifier } = D.buildFormatExpression$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'format_expression', {
@@ -20243,29 +19049,14 @@ export function buildMethodDeclaration<
 ): T.MethodDeclaration.Bound;
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _name, _type_parameters, _parameters, _return_type, _body } = D.buildMethodDeclaration$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_declaration', {
@@ -20300,29 +19091,14 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 
 function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
-	const _async = strictBooleanStorage(config.async);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeParams
+	const { _async, _name, _type_parameters, _parameters, _return_type, _body } = D.buildMethodDeclaration$data(
+		config,
+		buildTypeParams,
+		buildTypeParamsItems,
+		buildParameters,
+		buildParametersElements,
+		buildType
 	);
-	const _parameters = orDefault(
-		wrapHoisted(
-			config.parameters,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
-			TSKindId.Parameters
-		),
-		() => buildParameters()
-	);
-	const _return_type = wrapHoisted(config.returnType, (v: never) => buildType(v), TSKindId.Type);
-	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_declaration', {

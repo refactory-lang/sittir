@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, importLocalName, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -67,6 +67,7 @@ import {
 	type RefineDefault,
 	type RefineFormInfo
 } from './refine-emit.ts';
+import { DataConstructors, type DataParam } from './data-constructors.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
@@ -77,18 +78,27 @@ import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/sl
 import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
 import { coOptionalBranchOf, coOptionalBranchOfNode, constructorTargetKind, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
-export type Backend = 'objects' | 'records';
+export type Backend =
+	| { readonly name: 'objects'; readonly data: DataConstructors }
+	| { readonly name: 'records'; readonly data: DataConstructors; readonly views: BuiltViewTable };
 
 function utilsImportLine(names: readonly string[]): string {
 	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
 }
 
-function sharedImportLine(declarations: readonly string[]): string | undefined {
-	const names = declarations.flatMap((line) => {
+type BuilderModule = Backend['name'] | 'data';
+
+const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
+	objects: ["import * as D from './data.js';"],
+	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';", "import * as D from './data.js';"],
+	data: []
+};
+
+function sharedNames(declarations: readonly string[]): string[] {
+	return declarations.flatMap((line) => {
 		const declared = /^export (const|type) (\w+)/.exec(line);
 		return declared === null ? [] : [declared[1] === 'type' ? `type ${declared[2]}` : declared[2]!];
 	});
-	return names.length === 0 ? undefined : `import { ${names.join(', ')} } from './objects.js';`;
 }
 
 export interface EmitFactoriesConfig extends InnerSideCtx {
@@ -451,8 +461,7 @@ export namespace factory {
 		node: AssembledNode,
 		ctx: InnerSideCtx,
 		leafReConsts: Map<string, string>,
-		kindEntries: readonly KindEnumEntry[],
-		views: BuiltViewTable | undefined
+		kindEntries: readonly KindEnumEntry[]
 	): void {
 		if (!node.rawFactoryName) return;
 		const { nodeMap } = ctx;
@@ -468,19 +477,18 @@ export namespace factory {
 					backend,
 					leaf,
 					word ? 'text: W' : leafTextParams(leaf),
-					'text',
+					leafTextType(leaf),
 					guards.join(' '),
 					kindEntries,
 					ctx,
 					word ? WORD_TEXT_PARAMS : '',
-					shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName)),
-					views
+					shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName))
 				);
 			const guarded = [...guards, `if (${reservedGuard}.has(text)) throw new Error(\`${leaf.kind}: '\${text}' is a reserved word\`);`].join(' ');
 			return [
-				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guarded, kindEntries, ctx, WORD_TEXT_PARAMS, undefined, views),
+				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'string', guarded, kindEntries, ctx, WORD_TEXT_PARAMS, undefined),
 				'',
-				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'text', guards.join(' '), kindEntries, ctx)
+				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'string', guards.join(' '), kindEntries, ctx)
 			].join('\n');
 		};
 		const textLeaf = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): string | undefined =>
@@ -520,10 +528,9 @@ export namespace factory {
 		node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
 		ctx: InnerSideCtx,
 		kindEntries: readonly KindEnumEntry[],
-		leafReConsts: Map<string, string>,
-		views: BuiltViewTable | undefined
+		leafReConsts: Map<string, string>
 	): void {
-		output.push(emitFieldCarryingFactory(backend, node, storageNodeOf(node).slots, ctx, kindEntries, leafReConsts, views));
+		output.push(emitFieldCarryingFactory(backend, node, storageNodeOf(node).slots, ctx, kindEntries, leafReConsts));
 	}
 
 	export function separatedList(
@@ -531,17 +538,20 @@ export namespace factory {
 		output: string[],
 		node: AssembledList | AssembledAlias<AssembledList>,
 		ctx: InnerSideCtx,
-		kindEntries: readonly KindEnumEntry[],
-		views: BuiltViewTable | undefined
+		kindEntries: readonly KindEnumEntry[]
 	): void {
-		const result = emitSeparatedListFactory(backend, node, ctx, kindEntries, views);
+		const result = emitSeparatedListFactory(backend, node, ctx, kindEntries);
 		if (result) output.push(result);
 	}
 }
 
 function leafTextParams(node: AssembledNode): string {
+	return `text: ${leafTextType(node)}`;
+}
+
+function leafTextType(node: AssembledNode): string {
 	const shape = numericLeafShape(node.kind, node);
-	return shape === undefined ? 'text: string' : `text: string | ${numberInputType(shape)}`;
+	return shape === undefined ? 'string' : `string | ${numberInputType(shape)}`;
 }
 
 function patternMismatchThrow(label: string, valueExpr: string): string {
@@ -1367,6 +1377,11 @@ function renderSurfaceParams(param: FactoryParam): {
 			param.rowLooseType ?? param.looseType
 		)
 	};
+}
+
+function dataParamOf(param: FactoryParam): DataParam {
+	const type = strictParamType(param);
+	return { name: param.label, type: param.optional && param.defaultValue === undefined ? `(${type}) | undefined` : type };
 }
 
 function strictParamType(param: FactoryParam): string {
@@ -2296,11 +2311,10 @@ function emitFieldCarryingFactory(
 	slots: readonly AssembledNonterminal[],
 	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
-	leafReConsts: ReadonlyMap<string, string>,
-	views: BuiltViewTable | undefined
+	leafReConsts: ReadonlyMap<string, string>
 ): string {
 	const after: string[] = [];
-	const text = fieldCarryingFactoryText(backend, node, slots, ctx, kindEntries, leafReConsts, views, after);
+	const text = fieldCarryingFactoryText(backend, node, slots, ctx, kindEntries, leafReConsts, after);
 	return after.length === 0 ? text : [text, '', ...after].join('\n');
 }
 
@@ -2311,7 +2325,6 @@ function fieldCarryingFactoryText(
 	ctx: InnerSideCtx,
 	kindEntries: readonly KindEnumEntry[],
 	leafReConsts: ReadonlyMap<string, string>,
-	views: BuiltViewTable | undefined,
 	after: string[]
 ): string {
 	const { nodeMap } = ctx;
@@ -2352,7 +2365,7 @@ function fieldCarryingFactoryText(
 		...(configShaped ? registered.flatMap((r) => (presencePeersOf(node, r).length === 0 ? [] : [r, ...presencePeersOf(node, r)])) : []),
 		...(preference === undefined ? [] : [preference.open, preference.facet])
 	]);
-	const copies = backend === 'records' && ownText === undefined && plan.viewPlan === undefined && check === undefined && (spreadFacts !== null || leadingOptions === undefined);
+	const copies = backend.name === 'records' && ownText === undefined && plan.viewPlan === undefined && check === undefined && (spreadFacts !== null || leadingOptions === undefined);
 	const copied: CopiedSlot[] = [];
 	const setBy = (f: AssembledNonterminal, slot: Omit<CopiedSlot, 'slot'>, input: string, full: Pick<SetterEntry, 'body' | 'reads'>, keys: readonly string[] = []): Pick<SetterEntry, 'body' | 'reads'> => {
 		if (!copies || crossRead.has(f)) return full;
@@ -2360,7 +2373,7 @@ function fieldCarryingFactoryText(
 		const set = (items: string): string => `${setFn}$set(node, ${asciiJson(f.propertyName)}, ${items})`;
 		return { body: keys.length === 0 ? set(input) : leadingOptionsSet(keys, set), reads: [] };
 	};
-	const call = (callee: string, args: string): string => (backend === 'records' ? `${callee}$patch(node, ${args})` : `${callee}(${args})`);
+	const call = (callee: string, args: string): string => (backend.name === 'records' ? `${callee}$patch(node, ${args})` : `${callee}(${args})`);
 	const spellingWith = (rebuild: (patch: string) => string, reads: readonly string[]): SetterEntry[] =>
 		registered.map((f) => ({
 			name: f.propertyName,
@@ -2467,12 +2480,27 @@ function fieldCarryingFactoryText(
 						? `${exportKw}function ${fn}(content: ${ownTextContentType(ownText)}, affix?: true): ${builtName};`
 						: numericLiteralSignature(fn, numericSlotShape(ownText.slot)!, 'content', builtName).replace(/\): /, ', affix?: true): '),
 					`${exportKw}function ${fn}(text: ${ownText.spelledType}, affix: false): ${builtName};`,
-					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`,
+					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`
+				];
+	const dataHead: string[] =
+		ownText === undefined
+			? []
+			: [
 					'  let value = input;',
 					'  if (!affix) {',
 					`    if (typeof input !== 'string') ${textTypeMismatchThrow(`${node.kind}.${ownText.slot.name}`, 'input')}`,
 					`    value = unaffixed(input, ${asciiJson(ownText.open)}, ${asciiJson(ownText.close)}, ${asciiJson(node.kind)});`,
 					'  }'
+				];
+	const dataParams: readonly DataParam[] =
+		ownText === undefined
+			? [
+					...(surface.param === undefined ? [] : [dataParamOf(surface.param)]),
+					{ name: 'options', type: leadingOptions === undefined ? `${optionsType} | undefined` : optionsType }
+				]
+			: [
+					{ name: 'input', type: ownTextContentType(ownText) },
+					{ name: 'affix', type: 'boolean' }
 				];
 	if (takesItems) {
 		if (leadingOptions !== undefined) lines.push(...leadingOptionsSplit(leadingOptions, 'given', 'readonly unknown[]'));
@@ -2485,9 +2513,9 @@ function fieldCarryingFactoryText(
 	if (pinnedByDefault !== undefined) {
 		const properties = pinnedByDefault.pinnedProperties;
 		const values = `[${properties.map((name) => `_pinned.${name}`).join(', ')}]`;
-		lines.push(`  const _pinned: Partial<${configType}> = config;`);
+		dataHead.push(`  const _pinned: Partial<${configType}> = config;`);
 		if (properties.length > 1)
-			lines.push(
+			dataHead.push(
 				`  if (${values}.some((v) => v !== undefined) && ${values}.some((v) => v === undefined)) throw new TypeError(${asciiJson(`refine(${node.kind}): give ${properties.map((name) => `'${name}'`).join(' and ')}, or neither`)});`
 			);
 	}
@@ -2512,9 +2540,10 @@ function fieldCarryingFactoryText(
 				`  if (${present}!${guard}.test(${f.storageKey})) ${patternMismatchThrow(label, f.storageKey)}`
 			);
 		}
-		lines.push(...head);
+		dataHead.push(...head);
 		slotHeads.set(f.storageKey, head);
 	}
+	lines.push(...backend.data.construct(backend.name, { builder: fn, node: node.typeName, params: dataParams, head: dataHead, fields: slotsToEmit.map((f) => f.storageKey) }));
 	const kindMembers = objectMembersOf(node.typeName);
 	const view = plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner.storage, owner.accessor, 'factory', fn, kindMembers);
 	lines.push(...(view?.prelude ?? []));
@@ -2530,9 +2559,9 @@ function fieldCarryingFactoryText(
 		...(configShaped && setters.length > 0 ? [{ local: 'config', type: configType, key: 'INPUT' as const, recorded: 'inputs.config' }] : []),
 		...(leadingOptions !== undefined || registered.length > 0 || preference !== undefined ? [{ local: 'options', type: optionsType, key: 'OPTIONS' as const, recorded: 'inputs.options' }] : [])
 	];
-	if (backend === 'records') {
+	if (backend.name === 'records') {
 		const readers = groupSeatReaders(plan, (hint) => `builtInputs(node).config[${asciiJson(hint.slot)}] as object | undefined`);
-		const parts = recordParts({ node, kind: typeExpr, slots: slotsToEmit, setters: seated, inputs: recordInputLines(held), readers, check, result: builtName, ownerStorage: owner?.storage }, nodeMap, viewTable(views));
+		const parts = recordParts({ node, kind: typeExpr, slots: slotsToEmit, setters: seated, inputs: recordInputLines(held), readers, check, result: builtName, ownerStorage: owner?.storage }, nodeMap, backend.views);
 		if (parts.patchTail !== undefined) after.push(renameUnusedConfigParam(patchTwinLines(lines, fn, setFn, parts.patchTail)));
 		if (copied.length > 0) {
 			const cases = copied.map(({ slot, ...set }): SetCase => {
@@ -2796,8 +2825,7 @@ function emitRefineFormFactory(
 	form: RefineFormInfo,
 	info: RefineKindInfo,
 	ctx: InnerSideCtx,
-	kindEntries: readonly KindEnumEntry[],
-	views: BuiltViewTable | undefined
+	kindEntries: readonly KindEnumEntry[]
 ): string | undefined {
 	const { nodeMap } = ctx;
 	const nodeStorage = storageNodeOf(node);
@@ -2831,18 +2859,24 @@ function emitRefineFormFactory(
 	if (formGeneric !== undefined) lines.push(`export function ${formFn}${formGeneric.typeParams}(${formGeneric.params}${optionsParam}): ${formBuiltName};`);
 	lines.push(`export function ${formFn}(config${opt}: ${formConfigType}${optionsParam}): ${formBuiltName} {`);
 	lines.push(...admitStatement(node.kind, nodeMap, kindEntries, '[config]', slots.filter((slot) => !narrowed.has(slot.name)).map((slot) => slot.propertyName)));
+	const dataHead: string[] = [];
 	for (const f of allSlots) {
 		const narrowedLit = narrowed.get(f.name);
 		if (narrowedLit !== undefined) {
-			lines.push(`  const ${f.storageKey} = ${narrowedStorageExpr(f, narrowedLit, nodeMap, kindEntries, info.typeName)};`);
+			dataHead.push(`  const ${f.storageKey} = ${narrowedStorageExpr(f, narrowedLit, nodeMap, kindEntries, info.typeName)};`);
 			continue;
 		}
 		if (registered.includes(f)) {
-			lines.push(`  const ${f.storageKey} = ${registeredSlotSource(compoundNode, f, true, nodeMap, kindEntries)};`);
+			dataHead.push(`  const ${f.storageKey} = ${registeredSlotSource(compoundNode, f, true, nodeMap, kindEntries)};`);
 			continue;
 		}
-		lines.push(`  const ${f.storageKey} = ${slotStorageExpr(f, `config${opt}`, nodeMap, kindEntries, info.typeName)};`);
+		dataHead.push(`  const ${f.storageKey} = ${slotStorageExpr(f, `config${opt}`, nodeMap, kindEntries, info.typeName)};`);
 	}
+	const dataParams: readonly DataParam[] = [
+		{ name: 'config', type: opt === '?' ? `${formConfigType} | undefined` : formConfigType },
+		{ name: 'options', type: `T.${info.typeName}.${formShortName}.Options | undefined` }
+	];
+	lines.push(...backend.data.construct(backend.name, { builder: formFn, node: info.typeName, params: dataParams, head: dataHead, fields: allSlots.map((f) => f.storageKey) }));
 	const formSetters: SetterEntry[] = [];
 	for (const f of slots) {
 		if (narrowed.has(f.name)) continue;
@@ -2873,8 +2907,8 @@ function emitRefineFormFactory(
 	const trivia = triviaPositionsOf(node.kind, ctx);
 	const hoisted: string[] = [];
 	const hoistedFormSetters = withHoists(formSetters, compoundNode, nodeMap, kindEntries);
-	if (backend === 'records') {
-		lines.push(...recordParts({ node: compoundNode, kind: typeExpr, slots: allSlots, setters: hoistedFormSetters, inputs: 'kind', result: formBuiltName }, nodeMap, viewTable(views)).tail);
+	if (backend.name === 'records') {
+		lines.push(...recordParts({ node: compoundNode, kind: typeExpr, slots: allSlots, setters: hoistedFormSetters, inputs: 'kind', result: formBuiltName }, nodeMap, backend.views).tail);
 	} else {
 		lines.push('  const node = {');
 		lines.push(`    $type: ${typeExpr},`);
@@ -3633,8 +3667,7 @@ function emitSeparatedListFactory(
 	backend: Backend,
 	node: AssembledList | AssembledAlias<AssembledList>,
 	ctx: InnerSideCtx,
-	kindEntries: readonly KindEnumEntry[],
-	views: BuiltViewTable | undefined
+	kindEntries: readonly KindEnumEntry[]
 ): string | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!node.rawFactoryName) return undefined;
@@ -3702,26 +3735,33 @@ function emitSeparatedListFactory(
 	if (hasDelimiterOption) {
 		sideHead.push('  const _delimiter = options.delimiter;');
 	}
-	lines.push(...contentHead, ...sideHead);
-	if (soleTrailing) {
-		lines.push(`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its trailing separator, so its delimiter is never None');`);
-	}
+	const dataHead = [
+		...contentHead,
+		...sideHead,
+		...(soleTrailing ? [`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its trailing separator, so its delimiter is never None');`] : [])
+	];
+	const dataParams: readonly DataParam[] = [
+		{ name: 'elements', type: elementsType },
+		{ name: 'options', type: optionsType }
+	];
+	const dataFields = [contentStorageKey, ...(hasSeparatorKindOption ? ['_separator'] : []), ...(hasDelimiterOption ? ['_delimiter'] : [])];
+	lines.push(...backend.data.construct(backend.name, { builder: fn, node: node.typeName, params: dataParams, head: dataHead, fields: dataFields }));
 
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
 	{
 		const kindMembers = objectMembersOf(node.typeName);
 		const view = listSelfViewParts(plan.viewPlan!, { key: contentStorageKey }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
-		const copies = backend === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
+		const copies = backend.name === 'records' && canonical !== undefined && hasOptions && !soleTrailing;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>
 			copies
 				? { body: `${impl}$set(node, ${asciiJson(option)}, { ${option}: v })`, reads: [] }
-				: { body: backend === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
+				: { body: backend.name === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
 		const carriedOf = (items: string): string => (soleTrailing ? `(${items}.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)` : 'options');
 		const contentSetOf = (items: string): string =>
 			copies
 				? `${impl}$set(node, ${asciiJson(contentAccessorName)}, ${items})`
-				: backend !== 'records'
+				: backend.name !== 'records'
 					? `${fn}(${hasOptions ? `${carriedOf(items)}, ` : ''}...${items})`
 					: hasOptions
 						? `${impl}$patch(node, ${items}, ${carriedOf(items)})`
@@ -3734,7 +3774,7 @@ function emitSeparatedListFactory(
 		if (hasDelimiterOption) {
 			setters.push({ name: 'delimiter', params: `v?: ${delimiterUnion}`, ...optionsSet('delimiter') });
 		}
-		if (backend === 'objects') {
+		if (backend.name === 'objects') {
 			lines.unshift(...view.hoisted);
 			lines.push(...view.prelude);
 		}
@@ -3747,9 +3787,9 @@ function emitSeparatedListFactory(
 			...(hasSeparatorKindOption || hasDelimiterOption ? [{ local: 'elements', type: elementsType, key: 'INPUT' as const, recorded: 'inputs.elements' }] : []),
 			...(hasOptions ? [{ local: 'options', type: optionsType, key: 'OPTIONS' as const, recorded: 'inputs.options' }] : [])
 		];
-		if (backend === 'records' && canonical === undefined) {
+		if (backend.name === 'records' && canonical === undefined) {
 			lines.push(...recordRefusalLines(node));
-		} else if (backend === 'records') {
+		} else if (backend.name === 'records') {
 			const parts = recordParts(
 				{
 					node,
@@ -3761,7 +3801,7 @@ function emitSeparatedListFactory(
 					result: listBuiltName
 				},
 				nodeMap,
-				viewTable(views)
+				backend.views
 			);
 			if (parts.patchTail !== undefined) after.push(...patchTwinLines(lines, impl, impl, parts.patchTail));
 			if (copies) {
@@ -3843,19 +3883,18 @@ function emitTextFactory(
 	backend: Backend,
 	node: TextFactoryNode,
 	params: string,
-	textExpr: string,
-	guard: string | undefined,
+	textType: string,
+	guard: string,
 	kindEntries: readonly KindEnumEntry[],
 	ctx: InnerSideCtx,
 	typeParams: string,
-	publicSignature: string | undefined,
-	views: BuiltViewTable | undefined
+	publicSignature: string | undefined
 ): string {
 	const { nodeMap } = ctx;
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 	const result = `T.${node.typeName}.Bound`;
-	const body: string[] = [...(publicSignature === undefined ? [] : [publicSignature]), ...textFactoryFunction(backend, node, node.rawFactoryName!, typeParams, params, textExpr, guard, kindEntries, ctx)];
-	if (backend === 'objects') {
+	const body: string[] = [...(publicSignature === undefined ? [] : [publicSignature]), ...textFactoryFunction(backend, node, node.rawFactoryName!, typeParams, params, textType, guard, kindEntries, ctx)];
+	if (backend.name === 'objects') {
 		const members = nodeMemberParts({ members: objectMembersOf(node.typeName), accessors: [], text: true, trivia: triviaPositionsOf(node.kind, ctx) });
 		const name = objectLeafViewOf(node.typeName);
 		const view = [
@@ -3873,7 +3912,7 @@ function emitTextFactory(
 		];
 		return [...body, '', ...view].join('\n');
 	}
-	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, ctx));
+	const leaf = backend.views.leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, ctx));
 	return [...body, ...(leaf.lines.length === 0 ? [] : ['', ...leaf.lines])].join('\n');
 }
 
@@ -3883,16 +3922,16 @@ function textFactoryFunction(
 	fn: string,
 	typeParams: string,
 	params: string,
-	textExpr: string,
-	guard: string | undefined,
+	textType: string,
+	guard: string,
 	kindEntries: readonly KindEnumEntry[],
 	ctx: InnerSideCtx
 ): string[] {
 	const typeExpr = factoryTypeDiscriminant(node.kind, ctx.nodeMap, kindEntries);
 	const literal = leafLiteralTypeOf(node.typeName, typeParams === WORD_TEXT_PARAMS ? 'W' : undefined);
 	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
-	if (guard) body.push(`  ${guard}`);
-	if (backend === 'objects') body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${objectLeafViewOf(node.typeName)}) as unknown as ${literal};`, '}');
+	const textExpr = backend.data.text(backend.name, fn, textType, guard);
+	if (backend.name === 'objects') body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${objectLeafViewOf(node.typeName)}) as unknown as ${literal};`, '}');
 	else body.push(...leafLiteralLines(typeExpr, textExpr, `O.${objectLeafViewOf(node.typeName)}`, literal), '}');
 	return body;
 }
@@ -3901,11 +3940,6 @@ const WORD_TEXT_PARAMS = '<const W extends string>';
 
 function leafLiteralTypeOf(typeName: string, text?: string): string {
 	return `LeafLiteral<T.${typeName}.Bound['$type']${text === undefined ? '' : `, ${text}`}>`;
-}
-
-function viewTable(views: BuiltViewTable | undefined): BuiltViewTable {
-	if (views === undefined) throw new Error('a record builder is emitted without its records module\'s view table');
-	return views;
 }
 
 interface MapEntry {
@@ -3926,10 +3960,12 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #preambleLines: string[];
 	readonly #utilsImportAt: number;
 	readonly #utilsImports: readonly string[];
-	readonly #shared: { readonly from: number; readonly to: number; readonly import: string | undefined };
+	readonly #shared: { readonly from: number; readonly to: number; readonly names: readonly string[] };
 	readonly #output: string[] = [];
 	readonly #records: string[] = [];
+	readonly #data: DataConstructors;
 	readonly #views = new BuiltViewTable();
+	readonly #backends: readonly { readonly backend: Backend; readonly output: string[] }[];
 	readonly #structure = new Map<number, StructureRow>();
 
 	constructor(config: EmitFactoriesConfig) {
@@ -3965,6 +4001,11 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			refineByKind.set(info.kind, info);
 		}
 
+		this.#data = new DataConstructors(new Map([...nodeMap.nodes.values()].flatMap((node) => (node.rawFactoryName === undefined ? [] : [[node.rawFactoryName, node.typeName] as const]))));
+		this.#backends = [
+			{ backend: { name: 'objects', data: this.#data }, output: this.#output },
+			{ backend: { name: 'records', data: this.#data, views: this.#views }, output: this.#records }
+		];
 		this.#ctx = config;
 		this.#kindEntries = kindEntries;
 		this.#inlineKinds = inlineKinds;
@@ -3974,12 +4015,11 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		this.#preambleLines = lines;
 		this.#utilsImportAt = utilsImportAt;
 		this.#utilsImports = utilsImports;
-		this.#shared = { from: sharedFrom, to: sharedFrom + shared.length, import: sharedImportLine(shared) };
+		this.#shared = { from: sharedFrom, to: sharedFrom + shared.length, names: sharedNames(shared) };
 	}
 
 	emitLeaf(node: AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledAlias<AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum>): void {
-		factory.leaf('objects', this.#output, node, this.#ctx, this.#leafReConsts, this.#kindEntries, undefined);
-		factory.leaf('records', this.#records, node, this.#ctx, this.#leafReConsts, this.#kindEntries, this.#views);
+		for (const { backend, output } of this.#backends) factory.leaf(backend, output, node, this.#ctx, this.#leafReConsts, this.#kindEntries);
 	}
 
 	#emitAlias(node: AssembledAlias<StorageNode>): void {
@@ -4002,14 +4042,12 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		}
 	}
 	emitBranch(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>): void {
-		factory.branch('objects', this.#output, node, this.#ctx, this.#kindEntries, this.#leafReConsts, undefined);
-		factory.branch('records', this.#records, node, this.#ctx, this.#kindEntries, this.#leafReConsts, this.#views);
+		for (const { backend, output } of this.#backends) factory.branch(backend, output, node, this.#ctx, this.#kindEntries, this.#leafReConsts);
 		this.#recordStructure(node, compoundStructureRow(node, this.#ctx.nodeMap, this.#kindEntries));
 	}
 
 	emitSeparatedList(node: AssembledList | AssembledAlias<AssembledList>): void {
-		factory.separatedList('objects', this.#output, node, this.#ctx, this.#kindEntries, undefined);
-		factory.separatedList('records', this.#records, node, this.#ctx, this.#kindEntries, this.#views);
+		for (const { backend, output } of this.#backends) factory.separatedList(backend, output, node, this.#ctx, this.#kindEntries);
 		this.#recordStructure(node, listStructureRow(node, this.#ctx.nodeMap, this.#kindEntries));
 	}
 
@@ -4025,10 +4063,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const refineInfo = this.#refineByKind.get(kind);
 		if (!refineInfo) return;
 		for (const form of refineInfo.forms) {
-			const formSource = emitRefineFormFactory('objects', node, form, refineInfo, this.#ctx, this.#kindEntries, undefined);
-			if (formSource === undefined) continue;
-			this.#output.push(formSource);
-			this.#records.push(emitRefineFormFactory('records', node, form, refineInfo, this.#ctx, this.#kindEntries, this.#views)!);
+			for (const { backend, output } of this.#backends) {
+				const formSource = emitRefineFormFactory(backend, node, form, refineInfo, this.#ctx, this.#kindEntries);
+				if (formSource !== undefined) output.push(formSource);
+			}
 		}
 	}
 
@@ -4089,6 +4127,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('records', this.#records);
 	}
 
+	finalizeData(): string {
+		return this.#module('data', this.#data.lines());
+	}
+
 	finalizeDispatch(objects: string): string {
 		const builders = [...objects.matchAll(/^export (function|const) (build\w+)/gm)];
 		const dispatched = new Map(builders.map(([, form, name]) => [name!, form === 'function']));
@@ -4109,27 +4151,27 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return lines.join('\n');
 	}
 
-	#module(backend: Backend, output: readonly string[]): string {
+	#sharedImportLines(module: Backend['name']): string[] {
+		if (this.#shared.names.length === 0) return [];
+		const names = `{ ${this.#shared.names.join(', ')} }`;
+		return [`import ${names} from './data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
+	}
+
+	#module(module: BuilderModule, output: readonly string[]): string {
 		const lines = [...this.#preambleLines];
-		if (backend === 'records') {
-			lines[this.#utilsImportAt] = utilsImportLine([...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS]);
-			lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...(this.#shared.import === undefined ? [] : [this.#shared.import]));
-			lines.splice(this.#utilsImportAt + 1, 0, `import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as O from './objects.js';");
-		}
+		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
+		const utils = module === 'records' ? [...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS] : this.#utilsImports;
+		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module]);
 		for (const source of output) {
 			lines.push(source);
 			lines.push('');
 		}
-
-		const mapEntries = buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries);
-		lines.push(...emitFluentKindMap(mapEntries));
-		lines.push('');
-		lines.push(...emitFactoryMapConst(mapEntries));
-		lines.push('');
-		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
-
-		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		if (module !== 'data') {
+			const mapEntries = buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries);
+			lines.push(...emitFluentKindMap(mapEntries), '', ...emitFactoryMapConst(mapEntries), '');
+		}
+		if (module === 'records') lines.push(...this.#views.tableLines(), '');
+		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'O', 'D', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 
 }

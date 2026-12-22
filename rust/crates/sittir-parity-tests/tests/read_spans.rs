@@ -258,3 +258,28 @@ fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
         assert_eq!(named(&engine, second), Err(ArenaError::Released(reads[second].read)), "released second: read {second}");
     }
 }
+
+#[test]
+fn a_released_read_s_slots_are_not_handed_out_again_while_its_chunk_lives() {
+    use sittir_core::arena::count::Held;
+    let mut engine = engine();
+    let parsed = |engine: &mut Engine<RustGrammar>| engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse");
+    let (one, held) = (parsed(&mut engine), parsed(&mut engine));
+    let root = one.root.expect("a root");
+    assert_eq!(one.read.chunk(), held.read.chunk(), "both reads lie in one chunk");
+    engine.written().release(Held::Record(root), true).expect("the first read's release");
+    let mut later = 0;
+    loop {
+        let next = parsed(&mut engine);
+        let at = next.root.expect("a root");
+        assert_ne!(at, root, "read {later} took the released root's slot");
+        assert_ne!(next.read, one.read, "read {later} took the released directory's slot");
+        engine.written().release(Held::Record(at), true).expect("a later read's release");
+        if next.read.chunk() != one.read.chunk() {
+            break;
+        }
+        later += 1;
+    }
+    assert!(later > 0, "a later read lay in the live chunk");
+    assert_eq!(engine.read_named(held.identity(), NodeId::record(held.root.expect("a root").0), |_, index| index), Ok(Some(NodeIndex::ROOT)), "the read holding the chunk still answers");
+}

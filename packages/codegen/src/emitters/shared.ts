@@ -799,7 +799,7 @@ const NAMED_IMPORT = /^(import (?:type )?)\{ (.*) \}( from .*)$/;
 const NAMESPACE_IMPORT = /^import \* as (\w+) from /;
 
 export function importLocalName(specifier: string): string {
-	return specifier.split(' as ').at(-1)!;
+	return specifier.replace(/^type /, '').split(' as ').at(-1)!;
 }
 
 export interface SupertypeCopyNarrowing {

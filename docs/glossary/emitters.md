@@ -1235,7 +1235,7 @@ The import line every generated module that names `Delimiter` carries. `Delimite
 
 ### `packages/codegen/src/emitters/shared.ts::importLocalName`
 
-The name an import specifier binds in the module: `Y` for `X as Y`, otherwise `X`.
+The name an import specifier binds in the module: `Y` for `X as Y`, otherwise `X`, without a leading `type`.
 
 ### `packages/codegen/src/emitters/types.ts::VOCABULARY_IMPORTS`
 
@@ -12455,7 +12455,11 @@ A sample that satisfies the slot pattern, so the generated construction tests pa
 
 ### `packages/codegen/src/emitters/factories.ts::leafTextParams`
 
-The text parameter of a pattern leaf's builder: `string | number` when its pattern has a numeric shape, where the builder converts a number to the leaf's text before its guards run, else `string`.
+The text parameter of a pattern leaf's builder, of the leaf's text type (`leafTextType`).
+
+### `packages/codegen/src/emitters/factories.ts::leafTextType`
+
+What a pattern leaf's builder takes: `string`, with the number input type (`numberInputType`) too when its pattern has a numeric shape, where the leaf's text function converts a number to the leaf's text before its checks run.
 
 ### `packages/codegen/src/emitters/test.ts::subFactoryCallArgs`
 
@@ -13182,11 +13186,75 @@ The store a slot's place takes: a count writes its word, a presence bit sets its
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 
-Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), or `records`, the record stores (`factories/records.ts`). Both modules come from one pass over the node map, so every builder's prelude, setters, signatures and checks are the same derivation in both; only the tail after the prelude differs.
+Which construction a builder module's builders end in: `objects`, the node literal (`factories/objects.ts`), or `records`, the record stores (`factories/records.ts`). Both modules come from one pass over the node map, and both backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The records backend also holds the pass's `BuiltViewTable`, which only its tails write to.
+
+### `packages/codegen/src/emitters/factories.ts::BuilderModule`
+
+The modules `FactoryEmitter` assembles from one preamble: each backend's builders, and the data constructors they share. `MODULE_IMPORTS` names what each imports of the others. The data module imports none of the others, not even a type, so the package stays acyclic and a program can load any of the modules first: a data module that took its builders from `raw.ts` would close the cycle `objects` → `data` → `raw` → `objects`, and `raw.ts` reads the object module's kind-id constants while it loads.
+
+### `packages/codegen/src/emitters/factories.ts::dataParamOf`
+
+A builder's own parameter as its data constructor takes it: the strict type, with `undefined` in it for an optional parameter that has no default. The builder passes every parameter its slots read, so none is optional there.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstruction`
+
+What a builder's data constructor is made from: the builder's name, the kind's type name, the parameters its slots can read, the lines that normalize, check and store each slot (`head`), and the storage keys those lines bind (`fields`).
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataParam`
+
+A parameter a data constructor can take, by the name the head reads it under.
+
+### `packages/codegen/src/emitters/data-constructors.ts::slotLinesOf`
+
+A builder's head split by the slot each line fills: a slot's `const` line starts its part, and the checks that follow belong to it. Lines before the first slot, which read the arguments, are under the empty key.
+
+### `packages/codegen/src/emitters/data-constructors.ts::differenceOf`
+
+What two versions of one builder's data constructor disagree on, for the failure `DataConstructors` raises: the first slot whose lines differ or that only one of them fills, else their arguments.
+
+### `packages/codegen/src/emitters/data-constructors.ts::Declared`
+
+A function the pass has declared: which backend's builder declared it, its text, and for a data constructor what it was made from, so a later mismatch can be explained.
+
+### `packages/codegen/src/emitters/data-constructors.ts::reads`
+
+Whether the code, with its string literals blanked, reads `name` as a variable and not as a member.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstructors`
+
+The data constructors of one emission pass: for each compound's or list's builder a `<builder>$data` function that turns the builder's arguments into the kind's stored slots, and for each leaf's builder a `<builder>$text` function that checks a text and returns it. A backend's builder calls the function and then attaches its own ending, so no slot expression or spelling check is written twice in a package. The first backend to emit a builder declares its function; a later one that would write it differently fails the generation, which holds the backends to one definition. The failure names both backends' builders and what differs: the slot they fill differently (`differenceOf`), their arguments, or the leaf's text check.
+
+### `packages/codegen/src/emitters/data-constructors.ts::STRING_LITERAL`
+
+A quoted string in a head's lines. The scan for the parameters and builders a head uses blanks them first, since a refusal names the builders a slot expects in its message.
+
+### `packages/codegen/src/emitters/data-constructors.ts::CHILD_BUILDER`
+
+A builder a head calls or passes on, by its name in the builder modules; a data constructor's own name (`<builder>$data`) is not one.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstructors::constructor`
+
+Takes the type name of the kind each builder builds, by the builder's name. A head that calls a builder with no entry fails the generation.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstructors::construct`
+
+Declares the builder's data constructor and returns the line that calls it and binds its slots; for a kind with no slot it declares nothing. The function takes only the parameters its head reads, then each builder the head calls for a default or a hoisted child. The caller passes those builders, so a child is built by the same backend as its parent and the data module imports none. A builder named only in an error message is not taken. Its parameter is typed by the kind it builds, in the form a slot admits: naming the object builder's own type would import the module that imports this one. The result is typed as the kind's own stored slots.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstructors::text`
+
+Declares the leaf builder's text function and returns the expression that calls it. `type` is what the leaf takes, a number too for a numeric leaf, which the guard converts first.
+
+### `packages/codegen/src/emitters/data-constructors.ts::DataConstructors::lines`
+
+The functions declared so far, in the order the builders were emitted: the body of `factories/data.ts`.
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeRecords`
 
 The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Only an engine that builds records loads it (`useRecordConstruction`).
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeData`
+
+The text of `factories/data.ts`: the pass's data constructors (`DataConstructors.lines`) under the builder modules' preamble, with no factory map. Call it after every node is dispatched.
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDispatch`
 
@@ -13194,7 +13262,7 @@ The text of `factories/raw.ts`, the module every other module imports builders f
 
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
-The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the object module's names.
+The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordRefusalLines`
 
@@ -13228,9 +13296,9 @@ The lines a copying builder stores one slot with, by its place: a count's word, 
 
 The lines a copying builder stores a list owner's list slot with: it binds what `carriedSlot` answers (`carriedValue`) to `carried` and patches the cell with it, so the builder hands that same object to `arena.view` as the slot the owner's view reads when it is created (`Arena::view`). The owner's view then holds that list's items as its own and makes no second view of the list.
 
-### `packages/codegen/src/emitters/factories.ts::sharedImportLine`
+### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
-The record module's import of the constants both builder modules use: the leaf and slot patterns, the delimiter specs and the reserved-word sets, declared once in `objects.ts` and imported by `records.ts`, so each pattern is one literal in the package.
+The constants the builder modules share, as import specifiers: the leaf and slot patterns, the delimiter specs and the reserved-word sets. They are declared once, in `data.ts`, so each pattern is one literal in the package. `records.ts` imports the ones it uses; `objects.ts` imports them all and exports them on, since the coercing builders and the wrappers read them from the builder namespace.
 
 ### `packages/codegen/src/emitters/built-from-text.ts::builtFromText`
 
@@ -14622,7 +14690,7 @@ Whether the grammar's word builder carries the reserved-word guard: its stamped 
 
 ### `packages/codegen/src/emitters/factories.ts::textFactoryFunction`
 
-The lines of one text-leaf builder: its signature under the given name, the guard statement, and the return of the kind's leaf literal with its view maker, in the objects module's form or the records module's (`leafLiteralLines`). `emitTextFactory` writes it with the kind's view; a guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only. A word kind's builders take `WORD_TEXT_PARAMS`, so they return the literal text in their type.
+The lines of one text-leaf builder: its signature under the given name, and the return of the kind's leaf literal over the text its text function returns (`DataConstructors.text`), with its view maker, in the objects module's form or the records module's (`leafLiteralLines`). `emitTextFactory` writes it with the kind's view; a guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only. A word kind's builders take `WORD_TEXT_PARAMS`, so they return the literal text in their type.
 
 ### `packages/codegen/src/emitters/factories.ts::refusedWordsAt`
 

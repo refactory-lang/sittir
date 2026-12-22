@@ -165,9 +165,11 @@ async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDi
 				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
-				'factories.ts': flatSpecifiers(pkg.factories),
+				'objects.ts': flatSpecifiers(pkg.factories),
+				'data.ts': flatSpecifiers(pkg.factoriesData),
+				'factories.ts': "export * from './objects.ts';",
 				'from.ts': flatSpecifiers(pkg.from),
-				'raw.ts': flatSpecifiers(pkg.factories),
+				'raw.ts': "export * from './objects.ts';",
 				'probe.ts': probe
 			}
 		},
@@ -357,7 +359,8 @@ describe('a loose input that forwards options to an optional child', () => {
 describe('a required child whose default is not built by forwarding is filled with it when omitted', () => {
 	it('builds with no value, and the emitted factory fills the child with its default', async () => {
 		const { pkg, factories } = await emitted(emptyRequired);
-		expect(emittedFunction(factories, 'buildOuter')).toContain('orDefault(');
+		expect(emittedFunction(factories, 'buildOuter')).toContain('D.buildOuter$data(value, buildInner)');
+		expect(emittedFunction(pkg.factoriesData, 'buildOuter$data')).toMatch(/orDefault\([^;]*buildInner\(\)/);
 		const diagnostics = await typeProbe(
 			pkg,
 			["import { buildInner, buildOuter } from './factories.ts';", 'export const built = buildOuter(buildInner());', 'export const bare = buildOuter();'].join('\n')
