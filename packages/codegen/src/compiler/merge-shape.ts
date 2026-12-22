@@ -58,14 +58,15 @@ function withSlotMultiplicities(layout: unknown, multiplicities: ReadonlyMap<str
 export function asSourceHolds({ source, copy }: { readonly source: MergeShape; readonly copy: MergeShape }): MergeShape {
 	const optional = new Set(source.slots.filter((slot) => !slot.required).map((slot) => slot.name));
 	const required = copy.slots.filter((slot) => slot.required && optional.has(slot.name)).map((slot) => slot.name);
-	const minimumOf = new Map(source.slots.map((slot) => [slot.name, slot.minimum] as const));
+	const [minimumOf, maximumOf] = [new Map(source.slots.map((slot) => [slot.name, slot.minimum] as const)), new Map(source.slots.map((slot) => [slot.name, slot.maximum] as const))];
 	const held = slotMultiplicities(source.template);
 	return {
 		...copy,
-		slots: copy.slots.map(({ maximum: _fewer, ...slot }) => {
-			const minimum = minimumOf.get(slot.name);
+		slots: copy.slots.map(({ maximum, ...slot }) => {
+			const [minimum, most] = [minimumOf.get(slot.name), maximumOf.get(slot.name)];
 			return {
 				...slot,
+				...(maximum !== undefined && most !== undefined && maximum <= most ? { maximum: most } : {}),
 				...(required.includes(slot.name) ? { required: false } : {}),
 				...(minimum !== undefined && slot.minimum !== undefined && slot.minimum > minimum ? { minimum } : {})
 			};

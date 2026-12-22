@@ -579,6 +579,10 @@ export function finalSeatValuesOf({ values, finalKinds }: { readonly values: rea
 	return sequencedValues([rest, values.map((v) => ({ ...v, multiplicity: 'single' as const }))]);
 }
 
+export function mergeArmValues(slots: readonly AssembledNonterminal[]): AssembledNonterminalInit['armValues'] {
+	return slots.every((slot) => slot.armValues === undefined) ? undefined : slots.flatMap((slot) => slot.armValues ?? [slot.values]);
+}
+
 function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNonterminal], ctx: SlotFoldCtx): AssembledNonterminal {
 	const values = sequenceValues([existing, f]);
 	return (existing.isUnnamed && !f.isUnnamed ? f : existing).with({
@@ -589,7 +593,8 @@ function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNont
 		trailingDelimiter: mergeDelimiterMode([existing.trailingDelimiter, f.trailingDelimiter]),
 		leadingDelimiter: mergeDelimiterMode([existing.leadingDelimiter, f.leadingDelimiter]),
 		sourceRuleIds: mergeSourceRuleIds(existing.sourceRuleIds, f.sourceRuleIds),
-		arms: mergeArmsHeld([existing.arms, f.arms])
+		arms: mergeArmsHeld([existing.arms, f.arms]),
+		armValues: ctx.inSequence ? undefined : mergeArmValues([existing, f])
 	});
 }
 
@@ -1562,6 +1567,7 @@ export interface AssembledNonterminalInit {
 	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
+	readonly armValues?: readonly (readonly NodeOrTerminal[])[];
 	storageInfo?: FieldStorageInfo;
 }
 
@@ -1663,6 +1669,7 @@ export class AssembledNonterminal implements SlotShape {
 	readonly declaredRequired?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
+	readonly armValues?: readonly (readonly NodeOrTerminal[])[];
 	storageInfo?: FieldStorageInfo;
 	optionDefaultArm?: string;
 	optionDefaultKind?: string;
@@ -1732,6 +1739,7 @@ export class AssembledNonterminal implements SlotShape {
 		this.declaredRequired = init.declaredRequired;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
+		this.armValues = init.armValues;
 		this.storageInfo = init.storageInfo;
 	}
 
@@ -1749,6 +1757,7 @@ export class AssembledNonterminal implements SlotShape {
 			declaredRequired: this.declaredRequired,
 			coOptional: this.coOptional,
 			arms: this.arms,
+			armValues: this.armValues,
 			storageInfo: this.storageInfo,
 			...overrides
 		});

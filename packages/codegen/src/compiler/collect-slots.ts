@@ -27,6 +27,7 @@ import {
 	foldedRequired,
 	isRequired,
 	mergeArmsHeld,
+	mergeArmValues,
 	mergeDelimiterMode,
 	mergeSlotsByName,
 	mergeSourceRuleIds,
@@ -170,7 +171,8 @@ function mergeChoiceArms(arms: AssembledNonterminal[][]): AssembledNonterminal[]
 					trailingDelimiter: mergeDelimiterMode([prev.trailingDelimiter, slot.trailingDelimiter]),
 					leadingDelimiter: mergeDelimiterMode([prev.leadingDelimiter, slot.leadingDelimiter]),
 					sourceRuleIds: mergeSourceRuleIds(prev.sourceRuleIds, slot.sourceRuleIds),
-					arms: mergeArmsHeld([prev.arms, slot.arms])
+					arms: mergeArmsHeld([prev.arms, slot.arms]),
+					armValues: mergeArmValues([prev, slot])
 				})
 			);
 		}
@@ -295,6 +297,13 @@ function buildSlot(
 		maximum: rule.maximum
 	});
 
+	const armValues =
+		armLifted === undefined
+			? undefined
+			: (rule as ChoiceRule<'simplify'>).members.map((arm) =>
+					stampListFactsOnValues(deriveValuesForRule(arm, deriveCtx, slotMultiplicity(arm, 'single')), { minimum: arm.minimum, maximum: arm.maximum })
+				);
+
 	const memberIds = rule.type === CHOICE ? rule.members.flatMap(ownRuleIds) : [];
 	const sourceRuleIds = [...new Set([...ownRuleIds(rule), ...memberIds])];
 
@@ -308,6 +317,7 @@ function buildSlot(
 		leadingDelimiter,
 		sourceRuleIds,
 		reservedWordsets: slotReservedWordsets(rule),
+		armValues,
 		...(rule.coOptional === undefined ? {} : { coOptional: { required: rule.coOptional.required } })
 	});
 }

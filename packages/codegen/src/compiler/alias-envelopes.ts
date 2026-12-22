@@ -264,7 +264,17 @@ function comparedShapes({ copy, source }: ShownCopy): Readonly<Record<'copy' | '
 }
 
 type KindOf = (kind: string) => string;
-type AdmittedKinds = ReadonlyMap<string, ReadonlySet<string>>;
+interface ItemCount {
+	readonly least: number;
+	readonly most: number;
+}
+
+interface AdmittedKind {
+	readonly held: ReadonlySet<string>;
+	readonly counts: readonly ItemCount[];
+}
+
+type AdmittedKinds = ReadonlyMap<string, AdmittedKind>;
 
 interface AdmittedCtx extends NodesCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
@@ -273,21 +283,43 @@ interface AdmittedCtx extends NodesCtx {
 	readonly foldOf: KindOf;
 }
 
+const countOf = ({ multiplicity, minimum, maximum }: NodeOrTerminal): ItemCount => (isRepeatedMultiplicity(multiplicity) ? { least: minimum ?? 1, most: maximum ?? Infinity } : { least: 1, most: 1 });
+
+function covers(counts: readonly ItemCount[], { least, most }: ItemCount): boolean {
+	let next = least;
+	for (const count of [...counts].sort((a, b) => a.least - b.least)) {
+		if (count.least > next) return false;
+		if (count.most >= most) return true;
+		next = Math.max(next, count.most + 1);
+	}
+	return false;
+}
+
+const countWords = ({ least, most }: ItemCount): string => (most === 1 ? 'one' : `${least === 2 ? 'two' : 'one'} or more`);
+
 function admittedKinds(slot: AssembledNonterminal, { nodes, storedKindOf, wholeOf, foldOf }: AdmittedCtx): AdmittedKinds {
-	const kinds = new Map<string, Set<string>>();
+	const heldBy = (value: NodeOrTerminal): string | undefined => (isNodeRef(value) ? storedKindOf(value) : storageKindOfValue(value));
+	const inArms = (slot.armValues ?? []).flat();
+	const kinds = new Map<string, { readonly held: Set<string>; readonly counts: ItemCount[] }>();
 	for (const value of slot.values) {
-		const held = isNodeRef(value) ? storedKindOf(value) : storageKindOfValue(value);
+		const held = heldBy(value);
 		if (held === undefined) continue;
+		const counted = inArms.filter((each) => heldBy(each) === held);
 		const stored = wholeOf(held);
 		const kind = foldOf(stored);
 		const concrete = nodes.has(kind) ? concreteKindsOf(kind, { nodes }).map(wholeOf) : [];
-		for (const each of concrete.length === 0 ? [kind] : concrete) (kinds.get(each) ?? kinds.set(each, new Set()).get(each)!).add(kind === stored ? each : stored);
+		for (const each of concrete.length === 0 ? [kind] : concrete) {
+			const admitted = kinds.get(each) ?? kinds.set(each, { held: new Set(), counts: [] }).get(each)!;
+			admitted.held.add(kind === stored ? each : stored);
+			admitted.counts.push(...(counted.length === 0 ? [value] : counted).map(countOf));
+		}
 	}
 	return kinds;
 }
 
 function sameKinds(a: AdmittedKinds, b: AdmittedKinds): boolean {
-	return a.size === b.size && [...a].every(([kind, held]) => b.get(kind)?.size === held.size && [...held].every((each) => b.get(kind)!.has(each)));
+	const within = (own: AdmittedKind, other: AdmittedKind | undefined): boolean => other !== undefined && [...own.held].every((each) => other.held.has(each)) && own.counts.every((count) => covers(other.counts, count));
+	return a.size === b.size && [...a].every(([kind, own]) => within(own, b.get(kind)) && within(b.get(kind)!, own));
 }
 
 const wholeOfCopies = (whole: ReadonlySet<string>, shown: ReadonlyMap<string, ShownCopy>): KindOf => (kind) => (whole.has(kind) ? shown.get(kind)!.source.kind : kind);
@@ -330,6 +362,18 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 		wholeOf: wholeOfCopies(whole, shown),
 		foldOf: (kind) => (shown.has(kind) && !('refused' in decide(kind)) ? shown.get(kind)!.source.kind : kind)
 	};
+	const comparing = new Set<string>();
+	const heldWithin = (kind: string, held: ReadonlySet<string>): boolean =>
+		held.has(kind) ||
+		[...held].some((other) => {
+			const [copy, source] = [nodes.get(kind), nodes.get(other)];
+			const pair = `${kind}\0${other}`;
+			if (copy === undefined || source === undefined || copy.modelType === 'alias' || source.modelType === 'alias' || comparing.has(pair)) return false;
+			comparing.add(pair);
+			const decision = decisionOf({ copy, source });
+			comparing.delete(pair);
+			return !('refused' in decision);
+		});
 	const decisionOf = ({ copy, source }: ShownCopy): CopyDecision => {
 		const [ours, theirs] = [compoundOf(copy), compoundOf(source)];
 		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
@@ -342,8 +386,17 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 			const own = admittedKinds(slot, ctx);
 			const extra = [...own.keys()].filter((kind) => !admitted.has(kind));
 			if (extra.length > 0) return { refused: `${slot.name} admits ${extra.sort().join(', ')}, which the source slot does not` };
-			const widened = [...own].find(([kind, held]) => held.has(kind) && !admitted.get(kind)!.has(kind));
-			if (widened !== undefined) return { refused: `${slot.name} holds any ${widened[0]}, where the source slot holds only ${[...admitted.get(widened[0])!].sort().join(', ')}` };
+			for (const [kind, { held, counts }] of own) {
+				const source = admitted.get(kind)!;
+				const only = (): string => [...source.held].sort().join(', ');
+				if (!source.held.has(kind)) {
+					if (held.has(kind)) return { refused: `${slot.name} holds any ${kind}, where the source slot holds only ${only()}` };
+					const outside = [...held].find((each) => !heldWithin(each, source.held));
+					if (outside !== undefined) return { refused: `${slot.name} holds ${outside}, which is not within the ${only()} the source slot holds` };
+				}
+				const uncovered = counts.find((count) => !covers(source.counts, count));
+				if (uncovered !== undefined) return { refused: `${slot.name} holds ${countWords(uncovered)} ${kind}, where the source slot holds ${source.counts.map(countWords).join(', or ')}` };
+			}
 		}
 		return NARROWED;
 	};
