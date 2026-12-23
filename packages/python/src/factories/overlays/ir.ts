@@ -215,7 +215,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
 	const futureImportStatement$importList: Overlay.Routes<Builders>['futureImportStatement$importList'] =
 		K.futureImportStatement$importList(F.buildFutureImportStatement, $at('buildImportList'));
@@ -228,7 +228,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const importFromStatement$wildcardImport: Overlay.Routes<Builders>['importFromStatement$wildcardImport'] =
-		K.importFromStatement$wildcardImport($at('buildImportFromStatement'), TSKindId.WildcardImport);
+		K.importFromStatement$wildcardImport(
+			$at('buildImportFromStatement'),
+			TSKindId.ImportFromStatement,
+			{ content: TSKindId.WildcardImport },
+			$loose
+		);
 	const importFromStatement$importList: Overlay.Routes<Builders>['importFromStatement$importList'] =
 		K.importFromStatement$importList($at('buildImportFromStatement'), $at('buildImportList'));
 	const importFromStatement$parenthesizedImportList: Overlay.Routes<Builders>['importFromStatement$parenthesizedImportList'] =
@@ -432,15 +437,21 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keywordPattern$concatenatedString($at('buildKeywordPattern'), $at('buildConcatenatedString'));
 	const keywordPattern$true: Overlay.Routes<Builders>['keywordPattern$true'] = K.keywordPattern$true(
 		$at('buildKeywordPattern'),
-		TSKindId.True
+		TSKindId.KeywordPattern,
+		{ pattern: TSKindId.True },
+		$loose
 	);
 	const keywordPattern$false: Overlay.Routes<Builders>['keywordPattern$false'] = K.keywordPattern$false(
 		$at('buildKeywordPattern'),
-		TSKindId.False
+		TSKindId.KeywordPattern,
+		{ pattern: TSKindId.False },
+		$loose
 	);
 	const keywordPattern$none: Overlay.Routes<Builders>['keywordPattern$none'] = K.keywordPattern$none(
 		$at('buildKeywordPattern'),
-		TSKindId.None
+		TSKindId.KeywordPattern,
+		{ pattern: TSKindId.None },
+		$loose
 	);
 	const keywordPattern$hex: Overlay.Routes<Builders>['keywordPattern$hex'] = K.keywordPattern$hex(
 		$at('buildKeywordPattern'),
@@ -481,7 +492,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildDottedName')
 	);
 	const keywordPattern$wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'] =
-		K.keywordPattern$wildcardPattern($at('buildKeywordPattern'), TSKindId.WildcardPattern);
+		K.keywordPattern$wildcardPattern(
+			$at('buildKeywordPattern'),
+			TSKindId.KeywordPattern,
+			{ pattern: TSKindId.WildcardPattern },
+			$loose
+		);
 	const keywordPattern$hex$long: Overlay.Routes<Builders>['keywordPattern$hex$long'] = K.keywordPattern$hex$long(
 		$at('buildKeywordPattern'),
 		integerHex.long
@@ -1011,15 +1027,27 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$concatenatedString($at('buildKeyValuePattern'), $at('buildConcatenatedString'));
 	const keyValuePattern$true: Overlay.Routes<Builders>['keyValuePattern$true'] = K.keyValuePattern$true(
 		$at('buildKeyValuePattern'),
-		TSKindId.True
+		$at('buildCasePattern'),
+		TSKindId.CasePattern,
+		TSKindId.KeyValuePattern,
+		{ key: TSKindId.True },
+		$loose
 	);
 	const keyValuePattern$false: Overlay.Routes<Builders>['keyValuePattern$false'] = K.keyValuePattern$false(
 		$at('buildKeyValuePattern'),
-		TSKindId.False
+		$at('buildCasePattern'),
+		TSKindId.CasePattern,
+		TSKindId.KeyValuePattern,
+		{ key: TSKindId.False },
+		$loose
 	);
 	const keyValuePattern$none: Overlay.Routes<Builders>['keyValuePattern$none'] = K.keyValuePattern$none(
 		$at('buildKeyValuePattern'),
-		TSKindId.None
+		$at('buildCasePattern'),
+		TSKindId.CasePattern,
+		TSKindId.KeyValuePattern,
+		{ key: TSKindId.None },
+		$loose
 	);
 	const keyValuePattern$hex: Overlay.Routes<Builders>['keyValuePattern$hex'] = K.keyValuePattern$hex(
 		$at('buildKeyValuePattern'),
@@ -1056,7 +1084,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keyValuePattern$dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'] =
 		K.keyValuePattern$dottedName($at('buildKeyValuePattern'), $at('buildDottedName'));
 	const keyValuePattern$wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'] =
-		K.keyValuePattern$wildcardPattern($at('buildKeyValuePattern'), TSKindId.WildcardPattern);
+		K.keyValuePattern$wildcardPattern(
+			$at('buildKeyValuePattern'),
+			$at('buildCasePattern'),
+			TSKindId.CasePattern,
+			TSKindId.KeyValuePattern,
+			{ key: TSKindId.WildcardPattern },
+			$loose
+		);
 	const keyValuePattern$hex$long: Overlay.Routes<Builders>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
 		$at('buildKeyValuePattern'),
 		integerHex.long

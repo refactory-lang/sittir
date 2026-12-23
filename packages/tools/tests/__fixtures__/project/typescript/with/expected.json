@@ -1,0 +1,14 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "read, declared", "text": "read", "at": [9, 13], "declares": "read" },
+				{ "label": "settings, declared", "text": "settings", "at": [14, 22], "declares": "settings" },
+				{ "label": "settings, opened", "text": "settings", "at": [33, 41], "uses": "settings" },
+				{ "label": "size, read in the with", "text": "size", "at": [47, 51], "unresolved": "dynamic" }
+			]
+		}
+	]
+}

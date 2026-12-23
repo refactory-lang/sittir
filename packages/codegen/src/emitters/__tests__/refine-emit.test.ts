@@ -1,12 +1,11 @@
 import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 /**
- * refine-emit.test.ts — unit tests for ADR-0010 phase 2b emitters.
+ * refine-emit.test.ts — a refined kind from its selections to its emitted source.
  *
  * Covers:
  *   - link-refine path + selection validation
  *   - types.ts per-form Config namespace emission
- *   - factories.ts per-form factory emission
- *   - ir.ts per-form key attachment
+ *   - the builder namespace's forms, mounted on the kind's own builder
  *
  * Builds a tiny synthetic grammar with a single refined kind, pushes
  * it through the pipeline, and inspects emitted source text.
@@ -414,40 +413,35 @@ describe('types emitter — per-form namespace sugar', () => {
 	});
 });
 
-describe('factories emitter — per-form factory emission', () => {
-	it('emits a factory per form alongside the base factory', () => {
-		const { factoriesSrc } = runPipeline([
-			{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
-			{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
-		]);
-		expect(factoriesSrc).toMatch(/export function buildIfaceBody\(/);
-		expect(factoriesSrc).toMatch(/export function buildIfaceBodyCurly\(/);
-		expect(factoriesSrc).toMatch(/export function buildIfaceBodyFlow\(/);
+const CURLY_AND_FLOW: RefineForm[] = [
+	{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
+	{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
+];
+
+const PRESETS = [
+	"const ifaceBody$curly: Overlay.Routes<Builders>['ifaceBody$curly'] = K.ifaceBody$curly($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.Lbrace, closing: TSKindId.Rbrace });",
+	"const ifaceBody$flow: Overlay.Routes<Builders>['ifaceBody$flow'] = K.ifaceBody$flow($at('buildIfaceBody'), TSKindId.IfaceBody, { opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace });"
+];
+
+describe('builder namespace — a refined kind carries its forms', () => {
+	it("sets each form's literals on the kind's own builder, and no raw builder is emitted per form", () => {
+		const { factoriesSrc, wiring } = runPipeline(CURLY_AND_FLOW);
+		expect(factoriesSrc.match(/export function buildIfaceBody\w*/g)).toEqual(['export function buildIfaceBody']);
+		for (const preset of PRESETS) expect(wiring).toContain(preset);
 	});
 
-	it('stamps the selected literal into _<name> storage', () => {
-		const { factoriesSrc } = runPipeline([
-			{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
-			{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
-		]);
-		expect(factoriesSrc).toMatch(/buildIfaceBodyCurly[\s\S]*_opening = TSKindId\.Lbrace as const;[\s\S]*_closing = TSKindId\.Rbrace as const;/);
-		expect(factoriesSrc).toMatch(/buildIfaceBodyFlow[\s\S]*_opening = TSKindId\.LbracePipe as const;[\s\S]*_closing = TSKindId\.PipeRbrace as const;/);
+	it("mounts each form on the kind's entry", () => {
+		const { wiring } = runPipeline(CURLY_AND_FLOW);
+		expect(wiring).toContain(
+			"const ifaceBody: Overlay.Routes<Builders>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: ifaceBody$curly, flow: ifaceBody$flow } as const));"
+		);
+		expect(wiring).toContain(
+			"readonly ifaceBody: Builders['buildIfaceBody'] & { readonly curly: Overlay.Routes<Builders>['ifaceBody$curly']; readonly flow: Overlay.Routes<Builders>['ifaceBody$flow'] };"
+		);
+		expect(wiring).toContain('ifaceBody: ifaceBody');
 	});
 
-	it('does not emit a $variant tag (UntypedNode round-trips through readUntypedNode)', () => {
-		const { factoriesSrc } = runPipeline([{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } }]);
-		// Pull out just the curly function body and assert no $variant.
-		const match = factoriesSrc.match(/export function buildIfaceBodyCurly[\s\S]*?\n\}/);
-		expect(match).toBeTruthy();
-		expect(match![0]).not.toContain('$variant');
-	});
-
-	it('types the per-form factory parameter with the narrowed Config', () => {
-		const { factoriesSrc } = runPipeline([{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } }]);
-		expect(factoriesSrc).toMatch(/export function buildIfaceBodyCurly\(config\??: T\.IfaceBody\.Curly\.Config\)[^\n]*\n\s*currentHandle\(\)\?\.admit\?\.\(TSKindId\.IfaceBody, \[config\], \[\]\);/);
-	});
-
-	it('emitAll keeps refine form factories in the real generation path', async () => {
+	it('emitAll keeps the forms in the real generation path', async () => {
 		const body = "seq(field('opening', choice('{', '{|')), field('closing', choice('}', '|}')))";
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', rules: `source: ($) => repeat($.iface_body), iface_body: ($) => ${body}` },
@@ -457,25 +451,8 @@ describe('factories emitter — per-form factory emission', () => {
 		const nodeMap = assemble(AssembleCtx.from(normalized));
 		stampConfigFacts(nodeMap.nodes.values());
 		deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
-		const { factories } = emitAll({ generatedIdTables: normalized.generatedIdTables, grammar: 'synth', nodeMap, joins: NO_JOINS });
-		expect(factories).toMatch(/export function buildIfaceBodyCurly\(/);
-		expect(factories).toMatch(/export function buildIfaceBodyFlow\(/);
+		const { builderNamespaceFiles } = emitAll({ generatedIdTables: normalized.generatedIdTables, grammar: 'synth', nodeMap, joins: NO_JOINS });
+		const files = Object.values(builderNamespaceFiles).join('\n');
+		for (const preset of PRESETS) expect(files).toContain(preset);
 	}, 60_000);
-});
-
-describe('builder namespace — a refined kind carries its form factories', () => {
-	it("attaches each form factory to the parent's builder module entry, typed by the form factory itself", () => {
-		const { wiring } = runPipeline([
-			{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
-			{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
-		]);
-		expect(wiring).toContain("import * as F from '../raw.js';");
-		expect(wiring).toContain(
-			"const ifaceBody: Overlay.Routes<Builders>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
-		);
-		expect(wiring).toContain(
-			"readonly ifaceBody: Builders['buildIfaceBody'] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"
-		);
-		expect(wiring).toContain('ifaceBody: ifaceBody');
-	});
 });

@@ -2,6 +2,7 @@
 import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
+import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 
 export {
@@ -300,10 +301,32 @@ export const numberFloatLeadingPoint$seated: Seat<
 	'exponent'
 > = K.numberFloatLeadingPoint$branch(F.buildNumberFloatLeadingPoint);
 
+export const objectType$seated: Seat<
+	T.ObjectType.BuildArgs,
+	ReturnType<typeof F.buildObjectType>
+> = K.objectType$$default(
+	F.buildObjectType,
+	F.buildObjectTypeContent,
+	TSKindId.ObjectTypeContent,
+	TSKindId.ObjectType,
+	{}
+);
+
 export const formalParametersElementsReceiver$seated: Seat<
 	T.FormalParametersElementsReceiver.BuildArgs,
 	ReturnType<typeof F.buildFormalParametersElementsReceiver>
 > = K.formalParametersElementsReceiver$formalParametersElementsReceiverGroup(
 	F.buildFormalParametersElementsReceiver,
 	F.buildFormalParametersElementsReceiverGroup
+);
+
+export const interfaceBody$seated: Seat<
+	T.InterfaceBody.BuildArgs,
+	ReturnType<typeof F.buildInterfaceBody>
+> = K.interfaceBody$$default(
+	F.buildInterfaceBody,
+	F.buildObjectTypeContent,
+	TSKindId.ObjectTypeContent,
+	TSKindId.InterfaceBody,
+	{}
 );

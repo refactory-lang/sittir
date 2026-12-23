@@ -2,12 +2,14 @@
 //! of its listed children that are no unit, on every fixture of five
 //! grammars, and finding the first or last child of a record that keeps no
 //! run reads its list's first or last item, not the items past it: the arena
-//! is read as often for a list of 200 items as for one of 100.
+//! is read as often for a list of 200 items as for one of 100. The unit at a
+//! record's edge (`Nodes::edge_unit`) is the first or last of its listed
+//! children, read as cheaply.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{Address, ArenaError, ArenaRead, ChunkKind, HydrateNode, RunNodes, RunTable, TextRef};
+use sittir_core::arena::{Address, ArenaError, ArenaRead, ChunkKind, HydrateNode, NodeSite, RunNodes, RunTable, TextRef};
 use sittir_core::engine::{Engine, EngineGrammar};
-use sittir_core::nodes::{Nodes, Step, Visit};
+use sittir_core::nodes::{Kid, Nodes, Step, Visit};
 use sittir_core::options::{ResolvedOptions, Side};
 use sittir_core::types::{KindId, NodeIndex};
 use sittir_parity_tests::fixture_sources;
@@ -147,6 +149,65 @@ fn every_nodes_first_and_last_child_are_its_listings_first_and_last_that_are_no_
     assert!(asked.iter().all(|&asked| asked > 0), "{asked:?}");
 }
 
+/// Asserts the unit each record's edge gives is the first child its listing
+/// gives, or the last but the extras and `ERROR`s listed after the children
+/// its cells name, over every fixture of `name` and `sources`, the edges
+/// asked of a navigation of their own: how many edges give one.
+fn edge_units_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[&str]) -> usize {
+    let mut engine = Engine::new(grammar, options()).expect("an engine");
+    let mut found = 0;
+    for source in fixture_sources(name).into_iter().chain(sources.iter().map(|&source| source.to_owned())) {
+        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}")).root else { continue };
+        let built = engine.written().built();
+        let (listing, edges) = (RunTable::default(), RunTable::default());
+        let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &listing, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut alone = RunNodes::holding(&*built, source.as_bytes(), root, &edges, <G as EngineGrammar>::read_shape()).expect("its root");
+        for index in met(&mut nodes) {
+            let Some(NodeSite::Record(at)) = nodes.site(index) else { continue };
+            let record = alone.index_of(at).expect("the record");
+            let holder = alone.kid(record);
+            for side in [Side::Before, Side::After] {
+                let placed = alone.edge(record, side);
+                let Some(unit) = alone.edge_unit(&holder, side, placed) else { continue };
+                let kids = nodes.kids(index);
+                let site = alone.site(unit.index);
+                let listed = kids.iter().position(|kid| nodes.site(kid.index) == site).unwrap_or_else(|| panic!("{name} {source:?}: {site:?} is a child of {index:?}"));
+                assert_eq!(Kid { index: kids[listed].index, ..unit }, kids[listed], "{name} {source:?}: the unit at the edge of {index:?}, {side:?}");
+                assert!(nodes.is_unit(kids[listed].index), "{name} {source:?}: {site:?} is a unit");
+                assert!(if side == Side::Before { listed == 0 } else { kids[listed + 1..].iter().all(Kid::entry) }, "{name} {source:?}: {site:?} is at the edge of {index:?}, {side:?}");
+                found += 1;
+            }
+        }
+        assert_eq!((nodes.refused(), alone.refused()), (None, None), "{name} {source:?}");
+    }
+    found
+}
+
+#[test]
+fn a_unit_at_an_edge_is_its_listings_first_or_last_child() {
+    let found = [
+        edge_units_are_the_listings::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &["type A = Vec<u8>;", "type A = (i8, u8);", "fn f() { g(true, x); }"]),
+        edge_units_are_the_listings::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &["let x: A<number>;", "type A = [string, number];"]),
+        edge_units_are_the_listings::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults, &["f(None, True)\n"]),
+    ];
+    assert!(found.iter().all(|&found| found > 0), "{found:?}");
+}
+
+#[test]
+fn a_separator_after_a_list_s_last_unit_stands_at_the_edge_in_its_place() {
+    let unit_at_the_end = |source: &str| {
+        let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
+        let root = engine.parse_records::<sittir_typescript::render::AnyNode>(source).expect("a parse").root.expect("a root");
+        let built = engine.written().built();
+        let table = RunTable::default();
+        let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+        let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == sittir_typescript::render::kind_ids::TYPES).expect("the type arguments");
+        let placed = nodes.edge(types.index, Side::After);
+        nodes.edge_unit(&types, Side::After, placed).is_some()
+    };
+    assert_eq!((unit_at_the_end("let x: A<number>;"), unit_at_the_end("let x: A<number,>;")), (true, false));
+}
+
 /// The arena reads finding the child on `side` of the call's arguments
 /// takes, in `fn f() { g(a0, a1, …); }` with `n` arguments.
 fn edge_argument_reads(n: usize, side: Side) -> u64 {
@@ -164,6 +225,57 @@ fn edge_argument_reads(n: usize, side: Side) -> u64 {
     let item = if side == Side::Before { 0 } else { n - 1 };
     assert_eq!(&source.as_bytes()[edge.start as usize..edge.end as usize], format!("a{item}").as_bytes());
     counted.reads.get() - before
+}
+
+/// The arena reads finding the unit on `side` of a list of `n` types takes.
+fn edge_unit_reads(n: usize, side: Side) -> u64 {
+    let source = format!("let x: A<{}>;\n", vec!["number"; n].join(", "));
+    let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
+    let root = engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let built = engine.written().built();
+    let counted = Counted { arena: &*built, reads: Cell::new(0) };
+    let table = RunTable::default();
+    let mut nodes = RunNodes::holding(&counted, source.as_bytes(), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == sittir_typescript::render::kind_ids::TYPES).expect("the type arguments");
+    let placed = nodes.edge(types.index, side);
+    let before = counted.reads.get();
+    nodes.edge_unit(&types, side, placed).expect("a unit at the edge");
+    counted.reads.get() - before
+}
+
+#[test]
+fn the_unit_at_a_list_s_edge_reads_the_arena_alike_at_any_list_length() {
+    for side in [Side::Before, Side::After] {
+        let (hundred, two_hundred) = (edge_unit_reads(100, side), edge_unit_reads(200, side));
+        assert_eq!(two_hundred, hundred, "{side:?}: {hundred} reads at 100 types, {two_hundred} at 200");
+    }
+}
+
+/// How many nodes a navigation that asks only for the unit on `side` of a
+/// list of `n` types with a comment among them has met: the list's record
+/// keeps its run.
+fn nodes_met_for_an_edge_unit(n: usize, side: Side) -> u32 {
+    let source = format!("let x: A<{}, /* c */ T, {}>;\n", vec!["number"; n].join(", "), vec!["number"; n].join(", "));
+    let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
+    let root = engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let built = engine.written().built();
+    let (listing, asked) = (RunTable::default(), RunTable::default());
+    let shape = <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape();
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &listing, shape).expect("its root");
+    let types = met(&mut nodes).into_iter().find(|&index| nodes.kid(index).grammar == sittir_typescript::render::kind_ids::TYPES).and_then(|index| nodes.site(index)).expect("the type arguments");
+    let NodeSite::Record(at) = types else { panic!("{types:?} is a record") };
+    let mut alone = RunNodes::holding(&*built, source.as_bytes(), root, &asked, shape).expect("its root");
+    let list = alone.index_of(at).expect("the list");
+    let holder = alone.kid(list);
+    let placed = alone.edge(list, side);
+    alone.edge_unit(&holder, side, placed).expect("a unit at the edge").index.0
+}
+
+#[test]
+fn the_unit_at_the_edge_of_a_list_with_a_comment_inside_is_met_alone() {
+    for side in [Side::Before, Side::After] {
+        assert_eq!(nodes_met_for_an_edge_unit(200, side), nodes_met_for_an_edge_unit(100, side), "{side:?}");
+    }
 }
 
 #[test]

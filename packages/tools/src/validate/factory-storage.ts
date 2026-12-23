@@ -244,7 +244,7 @@ function compareNodeStorage(
 		if (key === '$type') continue;
 		seen.add(key);
 		const ev = storageValueOf(expected, key);
-		if (!actualKeys.has(key)) {
+		if (!actualKeys.has(key) || storageValueOf(actual, key) === undefined) {
 			if (isEmptyStorageValue(ev)) continue;
 			return `${path || 'root'}.${key}: missing on factory output`;
 		}

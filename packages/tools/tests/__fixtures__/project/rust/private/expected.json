@@ -1,0 +1,15 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.rs",
+			"sites": [
+				{ "label": "a, declared", "text": "a", "at": [4, 5], "declares": "a" },
+				{ "label": "secret, declared", "text": "secret", "at": [15, 21], "declares": "secret" },
+				{ "label": "main, declared", "text": "main", "at": [33, 37], "declares": "main" },
+				{ "label": "a, in the path", "text": "a", "at": [46, 47], "uses": "a" },
+				{ "label": "secret, called from outside a", "text": "secret", "at": [49, 55], "unresolved": "inaccessible" }
+			]
+		}
+	]
+}

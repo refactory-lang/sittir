@@ -1,0 +1,11 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.py",
+			"sites": [
+				{ "label": "load, called", "text": "load", "at": [17, 21], "unresolved": "missing-context" }
+			]
+		}
+	]
+}

@@ -35047,8 +35047,10 @@ export namespace Ordering {
 			>;
 			readonly $snapshot: () => Snapshot<T.Ordering['$type']>;
 		}
-		export type BuildArgs = [config: T.Ordering.Ascending.Config];
-		export type LooseArgs = [config: T.Ordering.Ascending.Config];
+		export type BuildArgs = [value: T.Ordering.Ascending.Config['expression']];
+		export type LooseArgs = [
+			value: OmitEach<T.Ordering.LooseConfig, 'direction'>['expression'] | OmitEach<T.Ordering.LooseConfig, 'direction'>
+		];
 	}
 	export namespace Descending {
 		export type Config = Omit<ConfigFor<TSKindId.Ordering>, 'direction'>;
@@ -35068,8 +35070,10 @@ export namespace Ordering {
 			>;
 			readonly $snapshot: () => Snapshot<T.Ordering['$type']>;
 		}
-		export type BuildArgs = [config: T.Ordering.Descending.Config];
-		export type LooseArgs = [config: T.Ordering.Descending.Config];
+		export type BuildArgs = [value: T.Ordering.Descending.Config['expression']];
+		export type LooseArgs = [
+			value: OmitEach<T.Ordering.LooseConfig, 'direction'>['expression'] | OmitEach<T.Ordering.LooseConfig, 'direction'>
+		];
 	}
 	/** No default form: every form field is required. */ export type Config = ConfigFor<TSKindId.Ordering>;
 	export interface Bound extends BoundOf<T.Ordering, BoundByKindId>, NodeMethodsOf, HoldsSource {

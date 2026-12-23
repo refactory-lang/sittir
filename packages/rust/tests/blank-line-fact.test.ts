@@ -36,6 +36,25 @@ describe.each(['object', 'arena'] as const)('a rebuilt list writes one blank lin
 		expect(root.$with.statements(b, a, c).$render()).toBe('b();\na(); // t\n\nc();\n');
 	});
 
+	it.each([
+		['fn f() { g(a, // c\n\n  b); }', 'a, // c\n\nb'],
+		['fn f() { g(true, /* c */\n\n  b); }', 'true, /* c */\n\nb'],
+		['fn f() { g(true,\n\n  // c\n  b); }', 'true,\n\n// c\nb'],
+		['fn f() { g(a /* t */,\n\n  b); }', 'a /* t */,\n\nb'],
+		['fn f() { g(a // t\n\n  , b); }', 'a // t\n,\n\nb'],
+		['fn f() { g(a /// t\n\n  , b); }', 'a /// t\n,\n\nb']
+	])('where the source has it, before or after a comment beside the comma, in %j', async (source, expected) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const [args] = engine.parse(source).$query().$descendants.ofType(rust.kinds.Arguments);
+		expect(args!.$with.elements([...args!.elements()!]).$render()).toBe(`(${expected})`);
+	});
+
+	it.each(['a(); /// t\nb();\n', 'a(); /// t\n\nb();\n', 'a(); /// t\n\n\nb();\n'])('as many as the source has after a trailing comment whose own text ends its line, in %j', async (source) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const root = engine.parse(source) as any;
+		expect(root.$with.statements(...root.statements()).$render()).toBe(source);
+	});
+
 	it('and none after an item and its trailing comment once the item is last', async () => {
 		using engine = await createEngine(rust, { nodeStorage });
 		const root = engine.parse('a(); // t\n\nb();\n') as any;
