@@ -535,7 +535,10 @@ function judgeValidSyntaxWitnesses(
 			if (cause === 'rejects-valid-syntax') return upstreamRejects(grammar, upstreamParser, witness.text) ? undefined : "upstream's parser reads its text without an error";
 			const { read, nodeText } = witness as Partial<MisreadWitness>;
 			if (read !== undefined && nodeText !== undefined) return 'it names both a kind upstream reads it as and the text of a node';
-			if (nodeText !== undefined) return nodeText.length > 0 && witness.text.includes(nodeText) ? undefined : `its text holds no '${nodeText}'`;
+			if (nodeText !== undefined) {
+				if (nodeText.length === 0 || !witness.text.includes(nodeText)) return `its text holds no '${nodeText}'`;
+				return witness.text.indexOf(nodeText) === witness.text.lastIndexOf(nodeText) ? undefined : `its text holds '${nodeText}' at more than one place`;
+			}
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as, nor the text of a node upstream lacks';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
 			if (upstream.rules[read] === undefined && !Object.values(upstream.rules).some((rule) => showsByAlias(rule, read))) return `upstream shows no kind '${read}'`;

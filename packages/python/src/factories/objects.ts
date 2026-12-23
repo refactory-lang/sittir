@@ -2563,10 +2563,10 @@ export function objectWithStatement$with$body(this: WithMembers, ...args: unknow
 	return callSetter(this, 'body', args);
 }
 
-export function buildWithItem<V extends Admit<T.Expression | T.AsPattern>>(
+export function buildWithItem<V extends Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WithItem, 'value'>>
 ): T.WithItem.Bound;
-export function buildWithItem(value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
+export function buildWithItem(value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>): T.WithItem.Bound {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -2596,7 +2596,7 @@ function buildWithItem$with(node: Held, setter: string, args: readonly unknown[]
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.AsPattern>>) =>
+			return applySetter(args, (value: Admit<NonNullable<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>) =>
 				rebuilt(node, handle, () => buildWithItem(value))
 			);
 	}

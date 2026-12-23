@@ -316,7 +316,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[374, '_simple_statements'],
+	[375, '_simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -371,7 +371,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[373, '_simple_pattern'],
+	[374, '_simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -499,55 +499,55 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'case_list_pattern'],
 	[316, 'case_tuple_pattern'],
 	[317, 'case_parenthesized_pattern'],
-	[320, 'type_param_type_var'],
-	[321, 'type_param_type_var_tuple'],
-	[322, 'type_param_param_spec'],
-	[324, 'parenthesized_pattern'],
-	[325, 'names'],
-	[326, 'constructor_declaration'],
-	[328, 'block_class_declaration'],
-	[329, 'suite_block_class_declaration'],
-	[330, 'decorated_definition_class_declaration'],
-	[331, 'module_repeat1'],
-	[332, 'import_prefix_repeat1'],
-	[333, '_import_list_repeat1'],
-	[334, '_match_block_repeat1'],
-	[335, 'try_statement_repeat1'],
-	[336, 'global_statement_repeat1'],
-	[337, 'decorated_definition_repeat1'],
-	[338, 'expression_list_repeat1'],
-	[339, 'union_pattern_repeat1'],
-	[340, '_parameters_repeat1'],
-	[341, '_patterns_repeat1'],
-	[342, 'comparison_operator_repeat1'],
-	[343, 'pattern_list_repeat1'],
-	[344, 'union_type_repeat1'],
-	[345, '_collection_elements_repeat1'],
-	[346, 'for_in_clause_repeat1'],
-	[347, 'concatenated_string_repeat1'],
-	[348, 'string_repeat1'],
-	[349, 'string_content_repeat1'],
-	[350, 'format_specifier_repeat1'],
-	[351, 'simple_statements_elements_repeat1'],
-	[352, 'with_clause_with_items_repeat1'],
-	[353, 'types_repeat1'],
-	[354, 'argument_list_elements_repeat1'],
-	[355, 'list_pattern_case_patterns_repeat1'],
-	[356, 'dict_pattern_elements_repeat1'],
-	[357, 'subscripts_repeat1'],
-	[358, 'dictionary_elements_repeat1'],
-	[359, 'type_params_items_repeat1'],
-	[360, '_tuple_pattern_elements_repeat1'],
-	[361, 'case_pattern_list_repeat1'],
-	[362, '_tuple_elements_repeat1'],
-	[363, 'case_tuple_pattern_elements_repeat1'],
-	[364, '_print_arguments_repeat1'],
-	[365, 'class_pattern_arguments_repeat1'],
-	[366, 'comprehension_clauses_repeat1'],
-	[367, 'except_clause_exception_list_repeat1'],
-	[370, 'as_pattern_target'],
-	[371, 'format_expression'],
-	[372, 'method_declaration'],
+	[321, 'type_param_type_var'],
+	[322, 'type_param_type_var_tuple'],
+	[323, 'type_param_param_spec'],
+	[325, 'parenthesized_pattern'],
+	[326, 'names'],
+	[327, 'constructor_declaration'],
+	[329, 'block_class_declaration'],
+	[330, 'suite_block_class_declaration'],
+	[331, 'decorated_definition_class_declaration'],
+	[332, 'module_repeat1'],
+	[333, 'import_prefix_repeat1'],
+	[334, '_import_list_repeat1'],
+	[335, '_match_block_repeat1'],
+	[336, 'try_statement_repeat1'],
+	[337, 'global_statement_repeat1'],
+	[338, 'decorated_definition_repeat1'],
+	[339, 'expression_list_repeat1'],
+	[340, 'union_pattern_repeat1'],
+	[341, '_parameters_repeat1'],
+	[342, '_patterns_repeat1'],
+	[343, 'comparison_operator_repeat1'],
+	[344, 'pattern_list_repeat1'],
+	[345, 'union_type_repeat1'],
+	[346, '_collection_elements_repeat1'],
+	[347, 'for_in_clause_repeat1'],
+	[348, 'concatenated_string_repeat1'],
+	[349, 'string_repeat1'],
+	[350, 'string_content_repeat1'],
+	[351, 'format_specifier_repeat1'],
+	[352, 'simple_statements_elements_repeat1'],
+	[353, 'with_clause_with_items_repeat1'],
+	[354, 'types_repeat1'],
+	[355, 'argument_list_elements_repeat1'],
+	[356, 'list_pattern_case_patterns_repeat1'],
+	[357, 'dict_pattern_elements_repeat1'],
+	[358, 'subscripts_repeat1'],
+	[359, 'dictionary_elements_repeat1'],
+	[360, 'type_params_items_repeat1'],
+	[361, '_tuple_pattern_elements_repeat1'],
+	[362, 'case_pattern_list_repeat1'],
+	[363, '_tuple_elements_repeat1'],
+	[364, 'case_tuple_pattern_elements_repeat1'],
+	[365, '_print_arguments_repeat1'],
+	[366, 'class_pattern_arguments_repeat1'],
+	[367, 'comprehension_clauses_repeat1'],
+	[368, 'except_clause_exception_list_repeat1'],
+	[371, 'as_pattern_target'],
+	[372, 'format_expression'],
+	[373, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -690,7 +690,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[374, 'simple_statements'],
+	[375, 'simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -745,7 +745,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[373, 'simple_pattern'],
+	[374, 'simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -873,55 +873,55 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'case_list_pattern'],
 	[316, 'case_tuple_pattern'],
 	[317, 'case_parenthesized_pattern'],
-	[320, 'type_param_type_var'],
-	[321, 'type_param_type_var_tuple'],
-	[322, 'type_param_param_spec'],
-	[324, 'parenthesized_pattern'],
-	[325, 'names'],
-	[326, 'constructor_declaration'],
-	[328, 'block_class_declaration'],
-	[329, 'suite_block_class_declaration'],
-	[330, 'decorated_definition_class_declaration'],
-	[331, 'module_repeat1'],
-	[332, 'import_prefix_repeat1'],
-	[333, '_import_list_repeat1'],
-	[334, '_match_block_repeat1'],
-	[335, 'try_statement_repeat1'],
-	[336, 'global_statement_repeat1'],
-	[337, 'decorated_definition_repeat1'],
-	[338, 'expression_list_repeat1'],
-	[339, 'union_pattern_repeat1'],
-	[340, '_parameters_repeat1'],
-	[341, '_patterns_repeat1'],
-	[342, 'comparison_operator_repeat1'],
-	[343, 'pattern_list_repeat1'],
-	[344, 'union_type_repeat1'],
-	[345, '_collection_elements_repeat1'],
-	[346, 'for_in_clause_repeat1'],
-	[347, 'concatenated_string_repeat1'],
-	[348, 'string_repeat1'],
-	[349, 'string_content_repeat1'],
-	[350, 'format_specifier_repeat1'],
-	[351, 'simple_statements_elements_repeat1'],
-	[352, 'with_clause_with_items_repeat1'],
-	[353, 'types_repeat1'],
-	[354, 'argument_list_elements_repeat1'],
-	[355, 'list_pattern_case_patterns_repeat1'],
-	[356, 'dict_pattern_elements_repeat1'],
-	[357, 'subscripts_repeat1'],
-	[358, 'dictionary_elements_repeat1'],
-	[359, 'type_params_items_repeat1'],
-	[360, '_tuple_pattern_elements_repeat1'],
-	[361, 'case_pattern_list_repeat1'],
-	[362, '_tuple_elements_repeat1'],
-	[363, 'case_tuple_pattern_elements_repeat1'],
-	[364, '_print_arguments_repeat1'],
-	[365, 'class_pattern_arguments_repeat1'],
-	[366, 'comprehension_clauses_repeat1'],
-	[367, 'except_clause_exception_list_repeat1'],
-	[370, 'as_pattern_target'],
-	[371, 'format_expression'],
-	[372, 'method_declaration'],
+	[321, 'type_param_type_var'],
+	[322, 'type_param_type_var_tuple'],
+	[323, 'type_param_param_spec'],
+	[325, 'parenthesized_pattern'],
+	[326, 'names'],
+	[327, 'constructor_declaration'],
+	[329, 'block_class_declaration'],
+	[330, 'suite_block_class_declaration'],
+	[331, 'decorated_definition_class_declaration'],
+	[332, 'module_repeat1'],
+	[333, 'import_prefix_repeat1'],
+	[334, '_import_list_repeat1'],
+	[335, '_match_block_repeat1'],
+	[336, 'try_statement_repeat1'],
+	[337, 'global_statement_repeat1'],
+	[338, 'decorated_definition_repeat1'],
+	[339, 'expression_list_repeat1'],
+	[340, 'union_pattern_repeat1'],
+	[341, '_parameters_repeat1'],
+	[342, '_patterns_repeat1'],
+	[343, 'comparison_operator_repeat1'],
+	[344, 'pattern_list_repeat1'],
+	[345, 'union_type_repeat1'],
+	[346, '_collection_elements_repeat1'],
+	[347, 'for_in_clause_repeat1'],
+	[348, 'concatenated_string_repeat1'],
+	[349, 'string_repeat1'],
+	[350, 'string_content_repeat1'],
+	[351, 'format_specifier_repeat1'],
+	[352, 'simple_statements_elements_repeat1'],
+	[353, 'with_clause_with_items_repeat1'],
+	[354, 'types_repeat1'],
+	[355, 'argument_list_elements_repeat1'],
+	[356, 'list_pattern_case_patterns_repeat1'],
+	[357, 'dict_pattern_elements_repeat1'],
+	[358, 'subscripts_repeat1'],
+	[359, 'dictionary_elements_repeat1'],
+	[360, 'type_params_items_repeat1'],
+	[361, '_tuple_pattern_elements_repeat1'],
+	[362, 'case_pattern_list_repeat1'],
+	[363, '_tuple_elements_repeat1'],
+	[364, 'case_tuple_pattern_elements_repeat1'],
+	[365, '_print_arguments_repeat1'],
+	[366, 'class_pattern_arguments_repeat1'],
+	[367, 'comprehension_clauses_repeat1'],
+	[368, 'except_clause_exception_list_repeat1'],
+	[371, 'as_pattern_target'],
+	[372, 'format_expression'],
+	[373, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -2779,23 +2779,22 @@ export interface WithStatement {
 
 export interface WithItem {
 	readonly $type: TSKindId.WithItem;
-	readonly _value: Expression | AsPattern;
+	readonly _value: Exclude<Expression, NamedExpression> | AsPattern;
 	readonly __slotNames__?: {
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
 		readonly value:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
-			| Expression
-			| AsPattern;
+			| (Exclude<Expression, NamedExpression> | AsPattern);
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly value: SlotHint<NonNullable<T.Expression | T.AsPattern>>;
+		readonly value: SlotHint<NonNullable<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>;
 	};
-	readonly value: () => Expression | AsPattern;
+	readonly value: () => Exclude<Expression, NamedExpression> | AsPattern;
 }
 
 export interface FunctionDefinition {
@@ -5192,7 +5191,7 @@ export interface WithClauseWithItems {
 		readonly _item: 'items';
 	};
 	readonly __inputHints__?: {
-		readonly item: NonEmptyArray<Expression | AsPattern>;
+		readonly item: NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 	};
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
@@ -5207,7 +5206,7 @@ export interface WithClauseWithItems {
 			}
 		>;
 	};
-	readonly items: () => NonEmptyArray<Expression | AsPattern>;
+	readonly items: () => NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 }
 
 export interface Types {
@@ -6203,7 +6202,7 @@ export interface WithClauseBare {
 		readonly _item: 'items';
 	};
 	readonly __inputHints__?: {
-		readonly item: NonEmptyArray<Expression | AsPattern>;
+		readonly item: NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 	};
 	readonly __wrapperHints__?: {
 		readonly item: WithItem;
@@ -6218,7 +6217,7 @@ export interface WithClauseBare {
 			}
 		>;
 	};
-	readonly items: () => NonEmptyArray<Expression | AsPattern>;
+	readonly items: () => NonEmptyArray<Exclude<Expression, NamedExpression> | AsPattern>;
 }
 
 export interface WithClauseParen {
@@ -6228,7 +6227,7 @@ export interface WithClauseParen {
 		readonly _with_items: 'withItems';
 	};
 	readonly __inputHints__?: {
-		readonly with_items: readonly (Expression | AsPattern)[];
+		readonly with_items: readonly (Exclude<Expression, NamedExpression> | AsPattern)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly with_items: WithClauseWithItems;
@@ -6245,7 +6244,7 @@ export interface WithClauseParen {
 			}
 		>;
 	};
-	readonly withItems: () => readonly (Expression | AsPattern)[];
+	readonly withItems: () => readonly (Exclude<Expression, NamedExpression> | AsPattern)[];
 }
 
 export interface SuiteInline {
@@ -15803,7 +15802,7 @@ export namespace WithItem {
 	}
 	export type Loose = LooseFor<TSKindId.WithItem>;
 	export type LooseConfig = LooseConfigFor<TSKindId.WithItem>;
-	export type BuildArgs = [value: Admit<T.Expression | T.AsPattern>];
+	export type BuildArgs = [value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>];
 	export type LooseArgs = [value: T.WithItem.Loose];
 	export type Kind = TSKindId.WithItem;
 }

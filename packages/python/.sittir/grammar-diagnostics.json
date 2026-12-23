@@ -112,6 +112,45 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between expression, _expression_without_named on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "expression",
+          "_expression_without_named"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "expression"
+        ],
+        [
+          "_expression_without_named",
+          "expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'with'",
+          "'('",
+          "primary_expression"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "expression",
+          "_expression_without_named"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between expression_statement, expression_statement_tuple on ';' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -436,53 +475,6 @@
         "interpretations": [
           "tuple_pattern",
           "tuple"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "python",
-    "message": "conflict between with_item, _tuple_elements on ',' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "with_item",
-          "_tuple_elements"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "with_item"
-        ],
-        [
-          "_tuple_elements"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'with'",
-          "'('",
-          "expression"
-        ],
-        "lookahead": "','",
-        "interpretations": [
-          "with_item",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements"
         ]
       }
     }

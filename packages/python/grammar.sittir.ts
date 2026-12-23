@@ -167,6 +167,9 @@ const STAR_OPERAND_MISREAD = [
 	{ text: 'y = *a | b, z\n', form: ['*', { symbol: 'binary_operator' }], kind: 'list_splat', read: 'binary_operator' },
 	{ text: 'B[*a | c]\n', form: ['*', { symbol: 'binary_operator' }], kind: 'list_splat', read: 'binary_operator' }
 ] as const;
+const WITH_TUPLE_MISREAD = [
+	{ text: 'with (x := a, b):\n    pass\n', form: [{ symbol: 'named_expression' }, ',', { symbol: 'expression' }], kind: 'tuple', nodeText: '(x := a, b)' }
+] as const;
 const MATCH_SUBJECT_WITNESSES = [{ text: 'match *[a], b:\n    case c:\n        pass\n', form: ['*', { symbol: 'list' }], kind: 'list_splat' }] as const;
 
 const MAPPING_KEY_PRODUCTION =
@@ -604,12 +607,13 @@ export default grammar(enrich(base), wire({
 		expression_list: { 'item:': ($) => choice($.expression, $.list_splat) },
 		subscripts: { 'subscript:': ($) => choice($.expression, $.slice, $.list_splat) },
 
-		with_item: { 0: ($) => field('value', choice($.expression, $.as_pattern)) },
-
-		with_clause: {
-			0: variant('bare', { default: true }),
-			1: variant('paren')
-		},
+		with_clause: [
+			{ '1/0': () => prec.dynamic(1, '(') },
+			{
+				0: variant('bare', { default: true }),
+				1: variant('paren')
+			}
+		],
 
 		// See docs/python-grammar-sittir-glossary.md::_suite
 		_suite: { 0: variant('inline'), 1: variant('block', { default: true }), 2: variant('empty') }
@@ -641,6 +645,9 @@ export default grammar(enrich(base), wire({
 			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
 		),
 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
+		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
+			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
+		),
 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
 		expression: reauthored('accepts-invalid-syntax', AS_OUTSIDE_WITH_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('as_pattern')) })),
 		primary_expression: reauthored('misreads-valid-syntax', STAR_OPERAND_MISREAD, ($, original) => edit(original, { '.': narrow.except(match('list_splat_pattern')) })),

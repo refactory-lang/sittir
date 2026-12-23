@@ -34809,7 +34809,7 @@
                 "_value": {
                   "$type": 207,
                   "_alias": {
-                    "$type": 370,
+                    "$type": 371,
                     "_content": {
                       "$text": "b",
                       "$type": 1
@@ -34923,7 +34923,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "b",
                   "$type": 1
@@ -34965,7 +34965,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "b",
                 "$type": 1
@@ -35002,7 +35002,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "b",
             "$type": 1
@@ -35035,7 +35035,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "b",
           "$type": 1
@@ -35065,7 +35065,7 @@
     "expectedOutput": "b",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "b",
         "$type": 1
@@ -55712,7 +55712,7 @@
                         "$type": 258,
                         "_elements": [
                           {
-                            "$type": 371,
+                            "$type": 372,
                             "_debug": false,
                             "_expression": {
                               "$type": 225,
@@ -55731,7 +55731,7 @@
                             "$type": 65
                           },
                           {
-                            "$type": 371,
+                            "$type": 372,
                             "_debug": false,
                             "_expression": {
                               "$type": 225,
@@ -55909,7 +55909,7 @@
                         "$type": 258,
                         "_elements": [
                           {
-                            "$type": 371,
+                            "$type": 372,
                             "_conversion": {
                               "$text": "!r",
                               "$type": 66
@@ -55933,7 +55933,7 @@
                             "$type": 65
                           },
                           {
-                            "$type": 371,
+                            "$type": 372,
                             "_debug": false,
                             "_expression": {
                               "$text": "precision",
@@ -56098,7 +56098,7 @@
                     "$type": 258,
                     "_elements": [
                       {
-                        "$type": 371,
+                        "$type": 372,
                         "_debug": false,
                         "_expression": {
                           "$type": 225,
@@ -56117,7 +56117,7 @@
                         "$type": 65
                       },
                       {
-                        "$type": 371,
+                        "$type": 372,
                         "_debug": false,
                         "_expression": {
                           "$type": 225,
@@ -56367,7 +56367,7 @@
                     "$type": 258,
                     "_elements": [
                       {
-                        "$type": 371,
+                        "$type": 372,
                         "_conversion": {
                           "$text": "!r",
                           "$type": 66
@@ -56391,7 +56391,7 @@
                         "$type": 65
                       },
                       {
-                        "$type": 371,
+                        "$type": 372,
                         "_debug": false,
                         "_expression": {
                           "$text": "precision",
@@ -56549,7 +56549,7 @@
                   "$type": 258,
                   "_elements": [
                     {
-                      "$type": 371,
+                      "$type": 372,
                       "_debug": false,
                       "_expression": {
                         "$type": 225,
@@ -56568,7 +56568,7 @@
                       "$type": 65
                     },
                     {
-                      "$type": 371,
+                      "$type": 372,
                       "_debug": false,
                       "_expression": {
                         "$type": 225,
@@ -56806,7 +56806,7 @@
                   "$type": 258,
                   "_elements": [
                     {
-                      "$type": 371,
+                      "$type": 372,
                       "_conversion": {
                         "$text": "!r",
                         "$type": 66
@@ -56830,7 +56830,7 @@
                       "$type": 65
                     },
                     {
-                      "$type": 371,
+                      "$type": 372,
                       "_debug": false,
                       "_expression": {
                         "$text": "precision",
@@ -56977,7 +56977,7 @@
               "$type": 258,
               "_elements": [
                 {
-                  "$type": 371,
+                  "$type": 372,
                   "_debug": false,
                   "_expression": {
                     "$type": 225,
@@ -56996,7 +56996,7 @@
                   "$type": 65
                 },
                 {
-                  "$type": 371,
+                  "$type": 372,
                   "_debug": false,
                   "_expression": {
                     "$type": 225,
@@ -57210,7 +57210,7 @@
               "$type": 258,
               "_elements": [
                 {
-                  "$type": 371,
+                  "$type": 372,
                   "_conversion": {
                     "$text": "!r",
                     "$type": 66
@@ -57234,7 +57234,7 @@
                   "$type": 65
                 },
                 {
-                  "$type": 371,
+                  "$type": 372,
                   "_debug": false,
                   "_expression": {
                     "$text": "precision",
@@ -57374,7 +57374,7 @@
             "$type": 258,
             "_elements": [
               {
-                "$type": 371,
+                "$type": 372,
                 "_debug": false,
                 "_expression": {
                   "$type": 225,
@@ -57393,7 +57393,7 @@
                 "$type": 65
               },
               {
-                "$type": 371,
+                "$type": 372,
                 "_debug": false,
                 "_expression": {
                   "$type": 225,
@@ -57595,7 +57595,7 @@
             "$type": 258,
             "_elements": [
               {
-                "$type": 371,
+                "$type": 372,
                 "_conversion": {
                   "$text": "!r",
                   "$type": 66
@@ -57619,7 +57619,7 @@
                 "$type": 65
               },
               {
-                "$type": 371,
+                "$type": 372,
                 "_debug": false,
                 "_expression": {
                   "$text": "precision",
@@ -57740,7 +57740,7 @@
         "$type": 258,
         "_elements": [
           {
-            "$type": 371,
+            "$type": 372,
             "_debug": false,
             "_expression": {
               "$type": 225,
@@ -57759,7 +57759,7 @@
             "$type": 65
           },
           {
-            "$type": 371,
+            "$type": 372,
             "_debug": false,
             "_expression": {
               "$type": 225,
@@ -57901,7 +57901,7 @@
         "$type": 258,
         "_elements": [
           {
-            "$type": 371,
+            "$type": 372,
             "_conversion": {
               "$text": "!r",
               "$type": 66
@@ -57925,7 +57925,7 @@
             "$type": 65
           },
           {
-            "$type": 371,
+            "$type": 372,
             "_debug": false,
             "_expression": {
               "$text": "precision",
@@ -58011,7 +58011,7 @@
       "$type": 258,
       "_elements": [
         {
-          "$type": 371,
+          "$type": 372,
           "_debug": false,
           "_expression": {
             "$type": 225,
@@ -58030,7 +58030,7 @@
           "$type": 65
         },
         {
-          "$type": 371,
+          "$type": 372,
           "_debug": false,
           "_expression": {
             "$type": 225,
@@ -58122,7 +58122,7 @@
       "$type": 258,
       "_elements": [
         {
-          "$type": 371,
+          "$type": 372,
           "_conversion": {
             "$text": "!r",
             "$type": 66
@@ -58146,7 +58146,7 @@
           "$type": 65
         },
         {
-          "$type": 371,
+          "$type": 372,
           "_debug": false,
           "_expression": {
             "$text": "precision",
@@ -58174,7 +58174,7 @@
     "expectedOutput": "{c.d}",
     "grammar": "python",
     "input": {
-      "$type": 371,
+      "$type": 372,
       "_debug": false,
       "_expression": {
         "$type": 225,
@@ -58207,7 +58207,7 @@
     "expectedOutput": "{d.e}",
     "grammar": "python",
     "input": {
-      "$type": 371,
+      "$type": 372,
       "_debug": false,
       "_expression": {
         "$type": 225,
@@ -58240,7 +58240,7 @@
     "expectedOutput": "{width + padding !r}",
     "grammar": "python",
     "input": {
-      "$type": 371,
+      "$type": 372,
       "_conversion": {
         "$text": "!r",
         "$type": 66
@@ -58278,7 +58278,7 @@
     "expectedOutput": "{precision}",
     "grammar": "python",
     "input": {
-      "$type": 371,
+      "$type": 372,
       "_debug": false,
       "_expression": {
         "$text": "precision",
@@ -155573,7 +155573,7 @@
               {
                 "$type": 136,
                 "_names": {
-                  "$type": 325,
+                  "$type": 326,
                   "_delimiter": 0,
                   "_name": [
                     {
@@ -155605,7 +155605,7 @@
               {
                 "$type": 136,
                 "_names": {
-                  "$type": 325,
+                  "$type": 326,
                   "_delimiter": 0,
                   "_name": [
                     {
@@ -155644,7 +155644,7 @@
               {
                 "$type": 136,
                 "_names": {
-                  "$type": 325,
+                  "$type": 326,
                   "_delimiter": 0,
                   "_name": [
                     {
@@ -155703,7 +155703,7 @@
           {
             "$type": 136,
             "_names": {
-              "$type": 325,
+              "$type": 326,
               "_delimiter": 0,
               "_name": [
                 {
@@ -155753,7 +155753,7 @@
           {
             "$type": 136,
             "_names": {
-              "$type": 325,
+              "$type": 326,
               "_delimiter": 0,
               "_name": [
                 {
@@ -155810,7 +155810,7 @@
           {
             "$type": 136,
             "_names": {
-              "$type": 325,
+              "$type": 326,
               "_delimiter": 0,
               "_name": [
                 {
@@ -155865,7 +155865,7 @@
         {
           "$type": 136,
           "_names": {
-            "$type": 325,
+            "$type": 326,
             "_delimiter": 0,
             "_name": [
               {
@@ -155912,7 +155912,7 @@
         {
           "$type": 136,
           "_names": {
-            "$type": 325,
+            "$type": 326,
             "_delimiter": 0,
             "_name": [
               {
@@ -155966,7 +155966,7 @@
         {
           "$type": 136,
           "_names": {
-            "$type": 325,
+            "$type": 326,
             "_delimiter": 0,
             "_name": [
               {
@@ -156016,7 +156016,7 @@
     "input": {
       "$type": 136,
       "_names": {
-        "$type": 325,
+        "$type": 326,
         "_delimiter": 0,
         "_name": [
           {
@@ -156057,7 +156057,7 @@
     "input": {
       "$type": 136,
       "_names": {
-        "$type": 325,
+        "$type": 326,
         "_delimiter": 0,
         "_name": [
           {
@@ -156105,7 +156105,7 @@
     "input": {
       "$type": 136,
       "_names": {
-        "$type": 325,
+        "$type": 326,
         "_delimiter": 0,
         "_name": [
           {
@@ -156151,7 +156151,7 @@
     "expectedOutput": "a, b",
     "grammar": "python",
     "input": {
-      "$type": 325,
+      "$type": 326,
       "_delimiter": 0,
       "_name": [
         {
@@ -156189,7 +156189,7 @@
     "expectedOutput": "b.c as d",
     "grammar": "python",
     "input": {
-      "$type": 325,
+      "$type": 326,
       "_delimiter": 0,
       "_name": [
         {
@@ -156234,7 +156234,7 @@
     "expectedOutput": "a.b.c",
     "grammar": "python",
     "input": {
-      "$type": 325,
+      "$type": 326,
       "_delimiter": 0,
       "_name": [
         {
@@ -175186,7 +175186,7 @@
                 "_value": {
                   "$type": 207,
                   "_alias": {
-                    "$type": 370,
+                    "$type": 371,
                     "_content": {
                       "$text": "b",
                       "$type": 1
@@ -175246,7 +175246,7 @@
                   "_value": {
                     "$type": 207,
                     "_alias": {
-                      "$type": 370,
+                      "$type": 371,
                       "_content": {
                         "$text": "d",
                         "$type": 1
@@ -175298,7 +175298,7 @@
                   "_value": {
                     "$type": 207,
                     "_alias": {
-                      "$type": 370,
+                      "$type": 371,
                       "_content": {
                         "$text": "e",
                         "$type": 1
@@ -175385,7 +175385,7 @@
                 "_value": {
                   "$type": 207,
                   "_alias": {
-                    "$type": 370,
+                    "$type": 371,
                     "_content": {
                       "$text": "f",
                       "$type": 1
@@ -175402,7 +175402,7 @@
                 "_value": {
                   "$type": 207,
                   "_alias": {
-                    "$type": 370,
+                    "$type": 371,
                     "_content": {
                       "$text": "h",
                       "$type": 1
@@ -175473,7 +175473,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "b",
                   "$type": 1
@@ -175544,7 +175544,7 @@
               "_value": {
                 "$type": 207,
                 "_alias": {
-                  "$type": 370,
+                  "$type": 371,
                   "_content": {
                     "$text": "d",
                     "$type": 1
@@ -175596,7 +175596,7 @@
               "_value": {
                 "$type": 207,
                 "_alias": {
-                  "$type": 370,
+                  "$type": 371,
                   "_content": {
                     "$text": "e",
                     "$type": 1
@@ -175701,7 +175701,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "f",
                   "$type": 1
@@ -175718,7 +175718,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "h",
                   "$type": 1
@@ -175760,7 +175760,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "b",
                 "$type": 1
@@ -175801,7 +175801,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "f",
                 "$type": 1
@@ -175818,7 +175818,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "h",
                 "$type": 1
@@ -175855,7 +175855,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "b",
             "$type": 1
@@ -175890,7 +175890,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "d",
             "$type": 1
@@ -175960,7 +175960,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "e",
             "$type": 1
@@ -176030,7 +176030,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "f",
             "$type": 1
@@ -176065,7 +176065,7 @@
       "_value": {
         "$type": 207,
         "_alias": {
-          "$type": 370,
+          "$type": 371,
           "_content": {
             "$text": "h",
             "$type": 1
@@ -176098,7 +176098,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "b",
           "$type": 1
@@ -176130,7 +176130,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "d",
           "$type": 1
@@ -176197,7 +176197,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "e",
           "$type": 1
@@ -176264,7 +176264,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "f",
           "$type": 1
@@ -176296,7 +176296,7 @@
     "input": {
       "$type": 207,
       "_alias": {
-        "$type": 370,
+        "$type": 371,
         "_content": {
           "$text": "h",
           "$type": 1
@@ -176326,7 +176326,7 @@
     "expectedOutput": "b",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "b",
         "$type": 1
@@ -176351,7 +176351,7 @@
     "expectedOutput": "d",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "d",
         "$type": 1
@@ -176376,7 +176376,7 @@
     "expectedOutput": "e",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "e",
         "$type": 1
@@ -176401,7 +176401,7 @@
     "expectedOutput": "f",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "f",
         "$type": 1
@@ -176426,7 +176426,7 @@
     "expectedOutput": "h",
     "grammar": "python",
     "input": {
-      "$type": 370,
+      "$type": 371,
       "_content": {
         "$text": "h",
         "$type": 1
@@ -176974,7 +176974,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "d",
                   "$type": 1
@@ -177026,7 +177026,7 @@
             "_value": {
               "$type": 207,
               "_alias": {
-                "$type": 370,
+                "$type": 371,
                 "_content": {
                   "$text": "e",
                   "$type": 1
@@ -177103,7 +177103,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "d",
                 "$type": 1
@@ -177155,7 +177155,7 @@
           "_value": {
             "$type": 207,
             "_alias": {
-              "$type": 370,
+              "$type": 371,
               "_content": {
                 "$text": "e",
                 "$type": 1
@@ -186660,12 +186660,12 @@
         {
           "$type": 179,
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
-                  "$type": 372,
+                  "$type": 373,
                   "_async": false,
                   "_body": {
                     "$type": 309,
@@ -186723,9 +186723,9 @@
             "$type": 182
           },
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
                   "$type": 135,
@@ -186761,12 +186761,12 @@
             }
           },
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
-                  "$type": 372,
+                  "$type": 373,
                   "_async": false,
                   "_body": {
                     "$type": 309,
@@ -186847,9 +186847,9 @@
             }
           },
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
                   "$type": 135,
@@ -186902,9 +186902,9 @@
             }
           },
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
                   "$type": 135,
@@ -186947,12 +186947,12 @@
     "input": {
       "$type": 179,
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
-              "$type": 372,
+              "$type": 373,
               "_async": false,
               "_body": {
                 "$type": 309,
@@ -187028,9 +187028,9 @@
         "$type": 182
       },
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
               "$type": 135,
@@ -187084,12 +187084,12 @@
         }
       },
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
-              "$type": 372,
+              "$type": 373,
               "_async": false,
               "_body": {
                 "$type": 309,
@@ -187188,9 +187188,9 @@
         }
       },
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
               "$type": 135,
@@ -187261,9 +187261,9 @@
         }
       },
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
               "$type": 135,
@@ -187302,12 +187302,12 @@
     "expectedOutput": "def b(self):\n    return c\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
-            "$type": 372,
+            "$type": 373,
             "_async": false,
             "_body": {
               "$type": 309,
@@ -187373,9 +187373,9 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
             "$type": 135,
@@ -187409,12 +187409,12 @@
     "expectedOutput": "def method1(self):\n    return\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
-            "$type": 372,
+            "$type": 373,
             "_async": false,
             "_body": {
               "$type": 309,
@@ -187476,9 +187476,9 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
             "$type": 135,
@@ -187512,9 +187512,9 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
             "$type": 135,
@@ -187548,10 +187548,10 @@
     "expectedOutput": "def b(self):\n  return c\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
-          "$type": 372,
+          "$type": 373,
           "_async": false,
           "_body": {
             "$type": 309,
@@ -187616,7 +187616,7 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
           "$type": 135,
@@ -187649,10 +187649,10 @@
     "expectedOutput": "def method1(self):\n  return\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
-          "$type": 372,
+          "$type": 373,
           "_async": false,
           "_body": {
             "$type": 309,
@@ -187713,7 +187713,7 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
           "$type": 135,
@@ -187746,7 +187746,7 @@
     "expectedOutput": "pass\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
           "$type": 135,
@@ -187779,7 +187779,7 @@
     "expectedOutput": "def b(self):\n  return c\n",
     "grammar": "python",
     "input": {
-      "$type": 372,
+      "$type": 373,
       "_async": false,
       "_body": {
         "$type": 309,
@@ -187842,7 +187842,7 @@
     "expectedOutput": "def method1(self):\n  return\n",
     "grammar": "python",
     "input": {
-      "$type": 372,
+      "$type": 373,
       "_async": false,
       "_body": {
         "$type": 309,
@@ -188923,12 +188923,12 @@
             }
           },
           "_body": {
-            "$type": 329,
+            "$type": 330,
             "_block_class_declaration": {
-              "$type": 328,
+              "$type": 329,
               "_statements": [
                 {
-                  "$type": 372,
+                  "$type": 373,
                   "_async": false,
                   "_body": {
                     "$type": 309,
@@ -189010,12 +189010,12 @@
         }
       },
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
-              "$type": 372,
+              "$type": 373,
               "_async": false,
               "_body": {
                 "$type": 309,
@@ -189143,12 +189143,12 @@
     "expectedOutput": "def d():\n    e\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
-            "$type": 372,
+            "$type": 373,
             "_async": false,
             "_body": {
               "$type": 309,
@@ -189204,10 +189204,10 @@
     "expectedOutput": "def d():\n  e\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
-          "$type": 372,
+          "$type": 373,
           "_async": false,
           "_body": {
             "$type": 309,
@@ -189262,7 +189262,7 @@
     "expectedOutput": "def d():\n  e\n",
     "grammar": "python",
     "input": {
-      "$type": 372,
+      "$type": 373,
       "_async": false,
       "_body": {
         "$type": 309,
@@ -189538,9 +189538,9 @@
           "_definition": {
             "$type": 179,
             "_body": {
-              "$type": 329,
+              "$type": 330,
               "_block_class_declaration": {
-                "$type": 328,
+                "$type": 329,
                 "_statements": [
                   {
                     "$_layout": {
@@ -189550,7 +189550,7 @@
                         ]
                       }
                     },
-                    "$type": 330,
+                    "$type": 331,
                     "_decorator": [
                       {
                         "$type": 184,
@@ -189611,7 +189611,7 @@
                       }
                     ],
                     "_definition": {
-                      "$type": 372,
+                      "$type": 373,
                       "_async": false,
                       "_body": {
                         "$type": 309,
@@ -189647,7 +189647,7 @@
                     }
                   },
                   {
-                    "$type": 330,
+                    "$type": 331,
                     "_decorator": [
                       {
                         "$type": 184,
@@ -189664,7 +189664,7 @@
                       }
                     ],
                     "_definition": {
-                      "$type": 372,
+                      "$type": 373,
                       "_async": true,
                       "_body": {
                         "$type": 309,
@@ -189820,9 +189820,9 @@
       "_definition": {
         "$type": 179,
         "_body": {
-          "$type": 329,
+          "$type": 330,
           "_block_class_declaration": {
-            "$type": 328,
+            "$type": 329,
             "_statements": [
               {
                 "$_layout": {
@@ -189832,7 +189832,7 @@
                     ]
                   }
                 },
-                "$type": 330,
+                "$type": 331,
                 "_decorator": [
                   {
                     "$type": 184,
@@ -189893,7 +189893,7 @@
                   }
                 ],
                 "_definition": {
-                  "$type": 372,
+                  "$type": 373,
                   "_async": false,
                   "_body": {
                     "$type": 309,
@@ -189929,7 +189929,7 @@
                 }
               },
               {
-                "$type": 330,
+                "$type": 331,
                 "_decorator": [
                   {
                     "$type": 184,
@@ -189946,7 +189946,7 @@
                   }
                 ],
                 "_definition": {
-                  "$type": 372,
+                  "$type": 373,
                   "_async": true,
                   "_body": {
                     "$type": 309,
@@ -190519,9 +190519,9 @@
     "input": {
       "$type": 179,
       "_body": {
-        "$type": 329,
+        "$type": 330,
         "_block_class_declaration": {
-          "$type": 328,
+          "$type": 329,
           "_statements": [
             {
               "$_layout": {
@@ -190531,7 +190531,7 @@
                   ]
                 }
               },
-              "$type": 330,
+              "$type": 331,
               "_decorator": [
                 {
                   "$type": 184,
@@ -190592,7 +190592,7 @@
                 }
               ],
               "_definition": {
-                "$type": 372,
+                "$type": 373,
                 "_async": false,
                 "_body": {
                   "$type": 309,
@@ -190628,7 +190628,7 @@
               }
             },
             {
-              "$type": 330,
+              "$type": 331,
               "_decorator": [
                 {
                   "$type": 184,
@@ -190645,7 +190645,7 @@
                 }
               ],
               "_definition": {
-                "$type": 372,
+                "$type": 373,
                 "_async": true,
                 "_body": {
                   "$type": 309,
@@ -190707,9 +190707,9 @@
     "expectedOutput": "@d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g\n",
     "grammar": "python",
     "input": {
-      "$type": 329,
+      "$type": 330,
       "_block_class_declaration": {
-        "$type": 328,
+        "$type": 329,
         "_statements": [
           {
             "$_layout": {
@@ -190719,7 +190719,7 @@
                 ]
               }
             },
-            "$type": 330,
+            "$type": 331,
             "_decorator": [
               {
                 "$type": 184,
@@ -190780,7 +190780,7 @@
               }
             ],
             "_definition": {
-              "$type": 372,
+              "$type": 373,
               "_async": false,
               "_body": {
                 "$type": 309,
@@ -190816,7 +190816,7 @@
             }
           },
           {
-            "$type": 330,
+            "$type": 331,
             "_decorator": [
               {
                 "$type": 184,
@@ -190833,7 +190833,7 @@
               }
             ],
             "_definition": {
-              "$type": 372,
+              "$type": 373,
               "_async": true,
               "_body": {
                 "$type": 309,
@@ -190890,7 +190890,7 @@
     "expectedOutput": "@d(1)\n@e[2].f.g\ndef f():\n  g\n\n@f()\nasync def f():\n  g\n",
     "grammar": "python",
     "input": {
-      "$type": 328,
+      "$type": 329,
       "_statements": [
         {
           "$_layout": {
@@ -190900,7 +190900,7 @@
               ]
             }
           },
-          "$type": 330,
+          "$type": 331,
           "_decorator": [
             {
               "$type": 184,
@@ -190961,7 +190961,7 @@
             }
           ],
           "_definition": {
-            "$type": 372,
+            "$type": 373,
             "_async": false,
             "_body": {
               "$type": 309,
@@ -190997,7 +190997,7 @@
           }
         },
         {
-          "$type": 330,
+          "$type": 331,
           "_decorator": [
             {
               "$type": 184,
@@ -191014,7 +191014,7 @@
             }
           ],
           "_definition": {
-            "$type": 372,
+            "$type": 373,
             "_async": true,
             "_body": {
               "$type": 309,
@@ -191070,7 +191070,7 @@
     "expectedOutput": "@d(1)\n@e[2].f.g\ndef f():\n  g\n",
     "grammar": "python",
     "input": {
-      "$type": 330,
+      "$type": 331,
       "_decorator": [
         {
           "$type": 184,
@@ -191131,7 +191131,7 @@
         }
       ],
       "_definition": {
-        "$type": 372,
+        "$type": 373,
         "_async": false,
         "_body": {
           "$type": 309,
@@ -191185,7 +191185,7 @@
     "expectedOutput": "@f()\nasync def f():\n  g\n",
     "grammar": "python",
     "input": {
-      "$type": 330,
+      "$type": 331,
       "_decorator": [
         {
           "$type": 184,
@@ -191202,7 +191202,7 @@
         }
       ],
       "_definition": {
-        "$type": 372,
+        "$type": 373,
         "_async": true,
         "_body": {
           "$type": 309,
@@ -191528,7 +191528,7 @@
     "expectedOutput": "def f():\n  g\n",
     "grammar": "python",
     "input": {
-      "$type": 372,
+      "$type": 373,
       "_async": false,
       "_body": {
         "$type": 309,
@@ -191581,7 +191581,7 @@
     "expectedOutput": "async def f():\n  g\n",
     "grammar": "python",
     "input": {
-      "$type": 372,
+      "$type": 373,
       "_async": true,
       "_body": {
         "$type": 309,
@@ -201037,7 +201037,7 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 320,
+                        "$type": 321,
                         "_name": {
                           "$text": "T",
                           "$type": 1
@@ -201112,7 +201112,7 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 322,
+                        "$type": 323,
                         "_name": {
                           "$text": "P",
                           "$type": 1
@@ -201187,7 +201187,7 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 321,
+                        "$type": 322,
                         "_name": {
                           "$text": "Ts",
                           "$type": 1
@@ -201265,7 +201265,7 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 320,
+                        "$type": 321,
                         "_bounds": {
                           "$type": 230,
                           "_content": {
@@ -201340,7 +201340,7 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 320,
+                        "$type": 321,
                         "_bounds": {
                           "$type": 230,
                           "_content": {
@@ -201505,7 +201505,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 320,
+                    "$type": 321,
                     "_name": {
                       "$text": "T",
                       "$type": 1
@@ -201598,7 +201598,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 322,
+                    "$type": 323,
                     "_name": {
                       "$text": "P",
                       "$type": 1
@@ -201691,7 +201691,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 321,
+                    "$type": 322,
                     "_name": {
                       "$text": "Ts",
                       "$type": 1
@@ -201787,7 +201787,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 320,
+                    "$type": 321,
                     "_bounds": {
                       "$type": 230,
                       "_content": {
@@ -201880,7 +201880,7 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 320,
+                    "$type": 321,
                     "_bounds": {
                       "$type": 230,
                       "_content": {
@@ -202038,7 +202038,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 320,
+                  "$type": 321,
                   "_name": {
                     "$text": "T",
                     "$type": 1
@@ -202128,7 +202128,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 322,
+                  "$type": 323,
                   "_name": {
                     "$text": "P",
                     "$type": 1
@@ -202218,7 +202218,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 321,
+                  "$type": 322,
                   "_name": {
                     "$text": "Ts",
                     "$type": 1
@@ -202311,7 +202311,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 320,
+                  "$type": 321,
                   "_bounds": {
                     "$type": 230,
                     "_content": {
@@ -202401,7 +202401,7 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 320,
+                  "$type": 321,
                   "_bounds": {
                     "$type": 230,
                     "_content": {
@@ -202548,7 +202548,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 320,
+              "$type": 321,
               "_name": {
                 "$text": "T",
                 "$type": 1
@@ -202622,7 +202622,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 322,
+              "$type": 323,
               "_name": {
                 "$text": "P",
                 "$type": 1
@@ -202696,7 +202696,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 321,
+              "$type": 322,
               "_name": {
                 "$text": "Ts",
                 "$type": 1
@@ -202773,7 +202773,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 320,
+              "$type": 321,
               "_bounds": {
                 "$type": 230,
                 "_content": {
@@ -202847,7 +202847,7 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 320,
+              "$type": 321,
               "_bounds": {
                 "$type": 230,
                 "_content": {
@@ -204268,7 +204268,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 320,
+            "$type": 321,
             "_name": {
               "$text": "T",
               "$type": 1
@@ -204302,7 +204302,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 322,
+            "$type": 323,
             "_name": {
               "$text": "P",
               "$type": 1
@@ -204336,7 +204336,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 321,
+            "$type": 322,
             "_name": {
               "$text": "Ts",
               "$type": 1
@@ -204370,7 +204370,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 320,
+            "$type": 321,
             "_bounds": {
               "$type": 230,
               "_content": {
@@ -204411,7 +204411,7 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 320,
+            "$type": 321,
             "_bounds": {
               "$type": 230,
               "_content": {
@@ -204463,7 +204463,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 320,
+          "$type": 321,
           "_name": {
             "$text": "T",
             "$type": 1
@@ -204494,7 +204494,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 322,
+          "$type": 323,
           "_name": {
             "$text": "P",
             "$type": 1
@@ -204525,7 +204525,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 321,
+          "$type": 322,
           "_name": {
             "$text": "Ts",
             "$type": 1
@@ -204556,7 +204556,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 320,
+          "$type": 321,
           "_bounds": {
             "$type": 230,
             "_content": {
@@ -204594,7 +204594,7 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 320,
+          "$type": 321,
           "_bounds": {
             "$type": 230,
             "_content": {
@@ -204641,7 +204641,7 @@
     "expectedOutput": "T",
     "grammar": "python",
     "input": {
-      "$type": 320,
+      "$type": 321,
       "_name": {
         "$text": "T",
         "$type": 1
@@ -204666,7 +204666,7 @@
     "expectedOutput": "T: Hashable",
     "grammar": "python",
     "input": {
-      "$type": 320,
+      "$type": 321,
       "_bounds": {
         "$type": 230,
         "_content": {
@@ -204698,7 +204698,7 @@
     "expectedOutput": "T: (int, str)",
     "grammar": "python",
     "input": {
-      "$type": 320,
+      "$type": 321,
       "_bounds": {
         "$type": 230,
         "_content": {
@@ -204743,7 +204743,7 @@
     "expectedOutput": "**P",
     "grammar": "python",
     "input": {
-      "$type": 322,
+      "$type": 323,
       "_name": {
         "$text": "P",
         "$type": 1
@@ -204768,7 +204768,7 @@
     "expectedOutput": "*Ts",
     "grammar": "python",
     "input": {
-      "$type": 321,
+      "$type": 322,
       "_name": {
         "$text": "Ts",
         "$type": 1
@@ -204915,21 +204915,21 @@
                             "_delimiter": 0,
                             "_item": [
                               {
-                                "$type": 320,
+                                "$type": 321,
                                 "_name": {
                                   "$text": "T2",
                                   "$type": 1
                                 }
                               },
                               {
-                                "$type": 321,
+                                "$type": 322,
                                 "_name": {
                                   "$text": "Ts2",
                                   "$type": 1
                                 }
                               },
                               {
-                                "$type": 322,
+                                "$type": 323,
                                 "_name": {
                                   "$text": "P2",
                                   "$type": 1
@@ -205118,21 +205118,21 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 320,
+                  "$type": 321,
                   "_name": {
                     "$text": "T",
                     "$type": 1
                   }
                 },
                 {
-                  "$type": 321,
+                  "$type": 322,
                   "_name": {
                     "$text": "Ts",
                     "$type": 1
                   }
                 },
                 {
-                  "$type": 322,
+                  "$type": 323,
                   "_name": {
                     "$text": "P",
                     "$type": 1
@@ -205189,21 +205189,21 @@
                         "_delimiter": 0,
                         "_item": [
                           {
-                            "$type": 320,
+                            "$type": 321,
                             "_name": {
                               "$text": "T2",
                               "$type": 1
                             }
                           },
                           {
-                            "$type": 321,
+                            "$type": 322,
                             "_name": {
                               "$text": "Ts2",
                               "$type": 1
                             }
                           },
                           {
-                            "$type": 322,
+                            "$type": 323,
                             "_name": {
                               "$text": "P2",
                               "$type": 1
@@ -205392,21 +205392,21 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 320,
+              "$type": 321,
               "_name": {
                 "$text": "T",
                 "$type": 1
               }
             },
             {
-              "$type": 321,
+              "$type": 322,
               "_name": {
                 "$text": "Ts",
                 "$type": 1
               }
             },
             {
-              "$type": 322,
+              "$type": 323,
               "_name": {
                 "$text": "P",
                 "$type": 1
@@ -205441,21 +205441,21 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 320,
+            "$type": 321,
             "_name": {
               "$text": "T",
               "$type": 1
             }
           },
           {
-            "$type": 321,
+            "$type": 322,
             "_name": {
               "$text": "Ts",
               "$type": 1
             }
           },
           {
-            "$type": 322,
+            "$type": 323,
             "_name": {
               "$text": "P",
               "$type": 1
@@ -205489,21 +205489,21 @@
         "_delimiter": 0,
         "_item": [
           {
-            "$type": 320,
+            "$type": 321,
             "_name": {
               "$text": "T2",
               "$type": 1
             }
           },
           {
-            "$type": 321,
+            "$type": 322,
             "_name": {
               "$text": "Ts2",
               "$type": 1
             }
           },
           {
-            "$type": 322,
+            "$type": 323,
             "_name": {
               "$text": "P2",
               "$type": 1
@@ -205535,21 +205535,21 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 320,
+          "$type": 321,
           "_name": {
             "$text": "T",
             "$type": 1
           }
         },
         {
-          "$type": 321,
+          "$type": 322,
           "_name": {
             "$text": "Ts",
             "$type": 1
           }
         },
         {
-          "$type": 322,
+          "$type": 323,
           "_name": {
             "$text": "P",
             "$type": 1
@@ -205580,21 +205580,21 @@
       "_delimiter": 0,
       "_item": [
         {
-          "$type": 320,
+          "$type": 321,
           "_name": {
             "$text": "T2",
             "$type": 1
           }
         },
         {
-          "$type": 321,
+          "$type": 322,
           "_name": {
             "$text": "Ts2",
             "$type": 1
           }
         },
         {
-          "$type": 322,
+          "$type": 323,
           "_name": {
             "$text": "P2",
             "$type": 1
@@ -205621,7 +205621,7 @@
     "expectedOutput": "T",
     "grammar": "python",
     "input": {
-      "$type": 320,
+      "$type": 321,
       "_name": {
         "$text": "T",
         "$type": 1
@@ -205646,7 +205646,7 @@
     "expectedOutput": "T2",
     "grammar": "python",
     "input": {
-      "$type": 320,
+      "$type": 321,
       "_name": {
         "$text": "T2",
         "$type": 1
@@ -205671,7 +205671,7 @@
     "expectedOutput": "*Ts",
     "grammar": "python",
     "input": {
-      "$type": 321,
+      "$type": 322,
       "_name": {
         "$text": "Ts",
         "$type": 1
@@ -205696,7 +205696,7 @@
     "expectedOutput": "*Ts2",
     "grammar": "python",
     "input": {
-      "$type": 321,
+      "$type": 322,
       "_name": {
         "$text": "Ts2",
         "$type": 1
@@ -205721,7 +205721,7 @@
     "expectedOutput": "**P",
     "grammar": "python",
     "input": {
-      "$type": 322,
+      "$type": 323,
       "_name": {
         "$text": "P",
         "$type": 1
@@ -205746,7 +205746,7 @@
     "expectedOutput": "**P2",
     "grammar": "python",
     "input": {
-      "$type": 322,
+      "$type": 323,
       "_name": {
         "$text": "P2",
         "$type": 1
@@ -205815,21 +205815,21 @@
                       "_delimiter": 0,
                       "_item": [
                         {
-                          "$type": 320,
+                          "$type": 321,
                           "_name": {
                             "$text": "T2",
                             "$type": 1
                           }
                         },
                         {
-                          "$type": 321,
+                          "$type": 322,
                           "_name": {
                             "$text": "Ts2",
                             "$type": 1
                           }
                         },
                         {
-                          "$type": 322,
+                          "$type": 323,
                           "_name": {
                             "$text": "P2",
                             "$type": 1
@@ -206044,21 +206044,21 @@
                     "_delimiter": 0,
                     "_item": [
                       {
-                        "$type": 320,
+                        "$type": 321,
                         "_name": {
                           "$text": "T2",
                           "$type": 1
                         }
                       },
                       {
-                        "$type": 321,
+                        "$type": 322,
                         "_name": {
                           "$text": "Ts2",
                           "$type": 1
                         }
                       },
                       {
-                        "$type": 322,
+                        "$type": 323,
                         "_name": {
                           "$text": "P2",
                           "$type": 1
@@ -206269,21 +206269,21 @@
                 "_delimiter": 0,
                 "_item": [
                   {
-                    "$type": 320,
+                    "$type": 321,
                     "_name": {
                       "$text": "T2",
                       "$type": 1
                     }
                   },
                   {
-                    "$type": 321,
+                    "$type": 322,
                     "_name": {
                       "$text": "Ts2",
                       "$type": 1
                     }
                   },
                   {
-                    "$type": 322,
+                    "$type": 323,
                     "_name": {
                       "$text": "P2",
                       "$type": 1
@@ -206508,21 +206508,21 @@
               "_delimiter": 0,
               "_item": [
                 {
-                  "$type": 320,
+                  "$type": 321,
                   "_name": {
                     "$text": "T2",
                     "$type": 1
                   }
                 },
                 {
-                  "$type": 321,
+                  "$type": 322,
                   "_name": {
                     "$text": "Ts2",
                     "$type": 1
                   }
                 },
                 {
-                  "$type": 322,
+                  "$type": 323,
                   "_name": {
                     "$text": "P2",
                     "$type": 1
@@ -206739,21 +206739,21 @@
           "_delimiter": 0,
           "_item": [
             {
-              "$type": 320,
+              "$type": 321,
               "_name": {
                 "$text": "T2",
                 "$type": 1
               }
             },
             {
-              "$type": 321,
+              "$type": 322,
               "_name": {
                 "$text": "Ts2",
                 "$type": 1
               }
             },
             {
-              "$type": 322,
+              "$type": 323,
               "_name": {
                 "$text": "P2",
                 "$type": 1

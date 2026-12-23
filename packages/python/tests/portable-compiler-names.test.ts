@@ -164,6 +164,16 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y38', 'x = {k: a if c else b}\n', 'element.pair', { value: { $path: 'expression.conditional', consequence: 'a', condition: 'c', alternative: 'b' } }, []],
 	['Y38', 'x = {**a for a in b}\n', 'expression.comprehension.map', { body: { $path: 'element.spread.map', expression: 'a' } }, []],
 	['Y38', '*a, b = c\n', 'pattern.element.spread', { pattern: 'a' }, []],
+	['Y38', 'with (x := a, b):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: [{ $path: 'expression.assignment', left: 'x', right: 'a' }, 'b'] } }] }, []],
+	['Y38', 'with (b, x := a):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['b', { $path: 'expression.assignment', left: 'x', right: 'a' }] } }] }, []],
+	['Y38', 'with (x := a,):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: [{ $path: 'expression.assignment', left: 'x', right: 'a' }] } }] }, []],
+	['Y38', 'with (a, *b):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['a', { $path: 'element.spread', expression: 'b' }] } }] }, []],
+	['Y38', 'with (a,) as c:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['a'] }, target: 'c' }] }, []],
+	['Y38', 'def f():\n    with (yield a, b):\n        pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.parenthesized', expression: { $path: 'expression.yield' } } }] }, []],
+	['Y38', 'with (a, b) as c:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['a', 'b'] }, target: 'c' }] }, []],
+	['Y38', 'with (a, b)[0]:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.subscript', object: { $path: 'expression.collection.tuple', elements: ['a', 'b'] } } }] }, []],
+	['Y38', 'with (b, x := a) as d:\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.collection.tuple', elements: ['b', { $path: 'expression.assignment', left: 'x', right: 'a' }] }, target: 'd' }] }, []],
+	['Y38', 'with (x := a):\n    pass\n', 'statement.resource', { resources: [{ $path: 'element.resource', value: { $path: 'expression.parenthesized', expression: { $path: 'expression.assignment', left: 'x', right: 'a' } } }] }, []],
 	['Y38', 'def f(*args: *a.b):\n    pass\n', 'type.rest', { type: { $path: 'expression.member', object: 'a', property: 'b' } }, []]
 ];
 
@@ -191,11 +201,17 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y38', 'f"{*[a]}"\n'],
 	['Y38', 'match *a:\n    case b:\n        pass\n'],
 	['Y38', 'x = (*a)\n'],
-	['Y38', 'x = [a if b]\n']
+	['Y38', 'x = [a if b]\n'],
+	['Y38', 'with x := a:\n    pass\n'],
+	['Y38', 'with (x := a, b as c):\n    pass\n'],
+	['Y38', 'with (a as b, x := c):\n    pass\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
 	['Y20', 'with (a as b, c as d):\n    pass\n', 'statement.resource', { resources: [{ value: 'a', target: 'b' }, { value: 'c', target: 'd' }] }, 'with a as b, c as d:\n    pass\n'],
+	['Y38', 'with (open(p)):\n    pass\n', 'statement.resource', { resources: [{ value: { $path: 'expression.call', callee: 'open' } }] }, 'with open(p):\n    pass\n'],
+	['Y38', 'with (\n    a if b else c\n):\n    pass\n', 'statement.resource', { resources: [{ value: { $path: 'expression.conditional' } }] }, 'with a if b else c:\n    pass\n'],
+	['Y38', 'with (a,):\n    pass\n', 'statement.resource', { resources: [{ value: 'a' }] }, 'with a:\n    pass\n'],
 	['D15', 'from m import (x as y, z)\n', 'declaration.import.specifier', { export: { $path: 'identifier.qualified', name: 'x' }, name: 'y' }, 'from m import x as y, z\n']
 ];
 

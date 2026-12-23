@@ -390,11 +390,12 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form, nodeText: '*tuple[int]' })).toEqual([]);
 	});
 
-	it('is a mismatch when the witness names both a read and a node, or a node its text does not hold', () => {
+	it('is a mismatch when the witness names both a read and a node, or a node its text does not hold at one place', () => {
 		for (const [witness, message] of [
 			[{ form, read: 'subscript', nodeText: '*tuple[int]' }, 'names both a kind upstream reads it as and the text of a node'],
 			[{ form, nodeText: '*list[int]' }, "holds no '*list[int]'"],
-			[{ form, nodeText: '' }, "holds no ''"]
+			[{ form, nodeText: '' }, "holds no ''"],
+			[{ form, nodeText: 'tuple' }, "holds 'tuple' at more than one place"]
 		] as const) {
 			const ds = check(witness);
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);

@@ -63,6 +63,25 @@ would fail to compile.
 				// '(' ... ')'. Split per variant so each owns its template.
 ```
 
+`with (a):` can be read as the parenthesized form holding `a`, or as the bare
+form holding `(a)`. CPython's `with_stmt` tries `'(' ','.with_item+ ','? ')'`
+first, and its tree has `a` itself as the resource, so the parenthesized form
+has a dynamic precedence of 1 and wins wherever both fit, as it does for
+`with (a, b):` over a tuple. The bare form keeps parentheses the other can't
+hold: `(x := a)`, `(a) as t`, `(a), b` and `(a).b`.
+
+### `with_item` (`packages/python/grammar.sittir.ts`)
+
+The resource is CPython's `expression`, which has no `:=`. Upstream takes any
+`expression` of its own, `named_expression` included, so
+`with (x := a, b):`, one resource that is a tuple, read as two resources, and
+`with x := a:` was taken. The item holds `_expression_without_named`, a copy of
+upstream's `expression` without that arm, which keeps `as_pattern`.
+
+At `(a` the parser can't yet tell an item from a tuple's element, so
+`expression` and the copy are one declared conflict, in place of the one
+between `with_item` and `_tuple_elements`.
+
 ### `keyword_identifier` (`packages/python/grammar.sittir.ts`, `rules`)
 
 Upstream lets four soft and Python 2 words, and `type` and `match`, stand where

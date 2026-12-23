@@ -79,10 +79,11 @@ describe('python dynamic precedence', () => {
 		]);
 	});
 
-	it('blocks once a carried value goes missing', () => {
+	it('blocks once a value a rule nobody authored carries goes missing', () => {
 		const records = python.derivationRecords!;
 		const { with_item: _dropped, ...dynamicPrecedence } = records.dynamicPrecedence;
-		const lost = dynamicPrecedenceRecords({ ...python, derivationRecords: { ...records, dynamicPrecedence } });
+		const { with_item: _cause, ...ruleCauses } = python.ruleCauses!;
+		const lost = dynamicPrecedenceRecords({ ...python, ruleCauses, derivationRecords: { ...records, dynamicPrecedence } });
 		expect(lost.filter((record) => record.code === 'conflict-dynamic-precedence-lost').map((record) => record.ownerKind)).toEqual(['with_item']);
 	});
 });

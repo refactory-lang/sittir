@@ -34,6 +34,40 @@
     ]
   },
   {
+    "type": "_expression_without_named",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "as_pattern",
+        "named": true
+      },
+      {
+        "type": "boolean_operator",
+        "named": true
+      },
+      {
+        "type": "comparison_operator",
+        "named": true
+      },
+      {
+        "type": "conditional_expression",
+        "named": true
+      },
+      {
+        "type": "lambda_expression",
+        "named": true
+      },
+      {
+        "type": "not_operator",
+        "named": true
+      },
+      {
+        "type": "primary_expression",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_pattern_without_splat",
     "named": true,
     "subtypes": [
@@ -5188,11 +5222,7 @@
         "required": true,
         "types": [
           {
-            "type": "as_pattern",
-            "named": true
-          },
-          {
-            "type": "expression",
+            "type": "_expression_without_named",
             "named": true
           }
         ]

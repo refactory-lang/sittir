@@ -1,8 +1,9 @@
 {
-	"grammarHash": "c450d7926e6640079fd0dd026e9725c52e9517a4b1eb95220631010724ee08b1",
+	"grammarHash": "7381a87dbccc7cfe203c29fabcf54b4213b70fdaadd7f231b29fc1c7771ea2f9",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["binary_operator","union_type"]},"step":"default","sourceChains":[["binary_operator"],["union_type"]],"conflict":{"symbolSequence":["pattern","':'","primary_expression","'|'","primary_expression"],"lookahead":"':'","interpretations":["union_type_repeat1","binary_operator"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["except_clause_exception_as","except_clause_exception_list"]},"step":"default","sourceChains":[["except_clause_exception_as","except_clause_exception","except_clause"],["except_clause_exception_list","except_clause_exception","except_clause"]],"conflict":{"symbolSequence":["'try'","':'","suite_inline","'except'","expression"],"lookahead":"':'","interpretations":["except_clause_exception_as","except_clause_exception_list"]}},
+		{"resolution":{"kind":"AddConflict","symbols":["expression","_expression_without_named"]},"step":"default","sourceChains":[["expression"],["_expression_without_named","expression"]],"conflict":{"symbolSequence":["'with'","'('","primary_expression"],"lookahead":"','","interpretations":["expression","_expression_without_named"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["expression_statement","expression_statement_tuple"]},"step":"default","sourceChains":[["expression_statement"],["expression_statement_tuple","expression_statement"]],"conflict":{"symbolSequence":["expression"],"lookahead":"';'","interpretations":["expression_statement","expression_statement_tuple"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["list_pattern","list"]},"step":"upstream-declared","sourceChains":[["list_pattern"],["list"]],"conflict":{"symbolSequence":["'['","']'"],"lookahead":"','","interpretations":["list_pattern","list"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["list_splat_pattern","primary_expression"]},"step":"upstream-declared","sourceChains":[["list_splat_pattern"],["primary_expression"]],"conflict":{"symbolSequence":["'*'","'match'"],"lookahead":"','","interpretations":["primary_expression","list_splat_pattern"]}},
@@ -11,11 +12,10 @@
 		{"resolution":{"kind":"AddConflict","symbols":["primary_expression","_pattern_without_splat"]},"step":"upstream-declared","sourceChains":[["primary_expression"],["_pattern_without_splat","pattern"]],"conflict":{"symbolSequence":["'('","'match'"],"lookahead":"')'","interpretations":["primary_expression","_pattern_without_splat"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["primary_expression","generic_type"]},"step":"default","sourceChains":[["primary_expression"],["generic_type"]],"conflict":{"symbolSequence":["pattern","':'","'type'"],"lookahead":"'['","interpretations":["primary_expression","generic_type"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["primary_expression","print_statement_plain"]},"step":"upstream-declared","sourceChains":[["primary_expression"],["print_statement_plain","print_statement"]],"conflict":{"symbolSequence":["'print'"],"lookahead":"'('","interpretations":["primary_expression","print_statement_plain"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["tuple_pattern","tuple"]},"step":"upstream-declared","sourceChains":[["tuple_pattern"],["tuple"]],"conflict":{"symbolSequence":["'('","')'"],"lookahead":"','","interpretations":["tuple_pattern","tuple"]}},
-		{"resolution":{"kind":"AddConflict","symbols":["with_item","_tuple_elements"]},"step":"default","sourceChains":[["with_item"],["_tuple_elements"]],"conflict":{"symbolSequence":["'with'","'('","expression"],"lookahead":"','","interpretations":["with_item","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements"]}}
+		{"resolution":{"kind":"AddConflict","symbols":["tuple_pattern","tuple"]},"step":"upstream-declared","sourceChains":[["tuple_pattern"],["tuple"]],"conflict":{"symbolSequence":["'('","')'"],"lookahead":"','","interpretations":["tuple_pattern","tuple"]}}
 	],
 	"bound": {
-		"grammarHash": "074a653cbdc2bb50e346a160be1246ac23e35a3328fd92813f1ef32da9a8993c",
+		"grammarHash": "39e1f08a917a92d0a02360cff82ed9954a91015a18822a19e45da56b72716409",
 		"resolutions": []
 	}
 }

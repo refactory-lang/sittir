@@ -16240,7 +16240,7 @@ function viewWithStatement(data: RecordPosition, tree: TreeHandle): T.WithStatem
 }
 
 function viewWithItem$value(this: RecordHandle) {
-	return viewSlot<T.Expression | T.AsPattern>(this, 2);
+	return viewSlot<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>(this, 2);
 }
 function viewWithItem(data: RecordPosition, tree: TreeHandle): T.WithItem.Parsed {
 	const node = {
@@ -19611,7 +19611,7 @@ function viewWithClauseWithItems$items(this: RecordHandle) {
 		viewSlots<T.WithItem>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.AsPattern>(this, 2);
+				return viewSlot<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>(this, 2);
 			}
 		],
 		true
@@ -21892,7 +21892,7 @@ function viewWithClauseBare$items(this: RecordHandle) {
 		viewSlots<T.WithItem>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.AsPattern>(this, 2);
+				return viewSlot<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>(this, 2);
 			}
 		],
 		true
@@ -21972,7 +21972,7 @@ function viewWithClauseParen$withItems(this: RecordHandle) {
 				return viewSlots<T.WithItem>(this, 2, true);
 			},
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.AsPattern>(this, 2);
+				return viewSlot<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>(this, 2);
 			}
 		],
 		true

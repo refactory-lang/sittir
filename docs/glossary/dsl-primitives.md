@@ -258,7 +258,9 @@ itself, no kind tells them apart: python's `a ^ b & c` is a `binary_operator`
 in a `binary_operator` either way. The witness then names `nodeText` in place of
 `read`, the text of the node of `kind` that must stand, `b & c`, and the witness
 test asks that the grammar's own parser has a node of `kind` with exactly that
-text and upstream's has none. A witness gives one of the two, never both.
+text and upstream's has none. The text stands at one place in the witness, so
+the two parsers are asked about one occurrence. A witness gives one of the two,
+never both.
 
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar

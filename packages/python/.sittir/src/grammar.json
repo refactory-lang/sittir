@@ -1574,17 +1574,8 @@
             "type": "FIELD",
             "name": "value",
             "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "as_pattern"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_expression_without_named"
             },
             "annotations": {
               "fieldSource": "override"
@@ -9957,8 +9948,12 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "("
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "STRING",
+            "value": "("
+          }
         },
         {
           "type": "FIELD",
@@ -10456,6 +10451,79 @@
           }
         ]
       }
+    },
+    "_expression_without_named": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comparison_operator",
+          "annotations": {
+            "variant": "comparison",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "not_operator",
+          "annotations": {
+            "variant": "not",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "boolean_operator",
+          "annotations": {
+            "variant": "boolean",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "lambda",
+            "annotations": {
+              "variant": "lambda",
+              "variantOf": "expression",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "lambda_expression"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "primary_expression",
+          "annotations": {
+            "variant": "primary",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional_expression",
+          "annotations": {
+            "variant": "conditional",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "as_pattern",
+          "annotations": {
+            "variant": "as",
+            "variantOf": "expression",
+            "definedBy": "enrich"
+          }
+        }
+      ]
     },
     "type_param_type_var": {
       "type": "SEQ",
@@ -11171,6 +11239,10 @@
       "except_clause_exception_list"
     ],
     [
+      "expression",
+      "_expression_without_named"
+    ],
+    [
       "expression_statement",
       "expression_statement_tuple"
     ],
@@ -11205,10 +11277,6 @@
     [
       "tuple_pattern",
       "tuple"
-    ],
-    [
-      "with_item",
-      "_tuple_elements"
     ]
   ],
   "precedences": [],
@@ -11325,6 +11393,7 @@
     "with_clause",
     "_suite",
     "_pattern_without_splat",
+    "_expression_without_named",
     "_annotation_expression",
     "_compound_statement_class_definition",
     "_statement_class_definition",

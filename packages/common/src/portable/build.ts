@@ -932,13 +932,16 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				if (open.length === 0) throw new Error(`portable build: ${structure.$path}: ${name} has no route beside the other slots`);
 				const offered = open.map(({ candidate }) => candidate);
 				const divided = offered.length > 1 ? offered.find((route) => route.split !== undefined && structure[route.split] !== undefined) : undefined;
-				const whole = divided === undefined ? furthest(open.filter(({ candidate }) => admits(candidate, value)))?.candidate : undefined;
+				const short = (route: PortableSlotRoute, items: unknown): boolean => !emptyList(items) && tooFew(route, items);
+				const fitting = divided === undefined ? open.filter(({ candidate }) => admits(candidate, value)) : [];
+				const whole = (furthest(fitting.filter(({ candidate }) => !short(candidate, value))) ?? furthest(fitting))?.candidate;
 				const parts =
 					divided !== undefined
 						? splitAt(offered, divided, value as readonly unknown[], structure[divided.split!] as number, structure.$path, name)
 						: whole === undefined
 							? (splitAcross(offered, value) ?? refuseValue(structure.$path, name, value, offered))
 							: [[whole, value] as const];
+				for (const [route, items] of parts) if (short(route, items)) throw tooFewError(`portable build: ${structure.$path}: ${name}`, route.minimum!);
 				for (const [route, items] of parts) {
 					const lists = listed.filter(([, steps]) => sameRoute(steps.list!, route.steps));
 					const delimiter = lists.length === 0 ? undefined : lists.reduce((bits, [, steps]) => bits | steps.delimiter!, 0);

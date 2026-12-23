@@ -3023,10 +3023,10 @@ function withWithStatement(node: object, setter: string, args: readonly unknown[
 	throw new Error(`with_statement has no $with.${setter}`);
 }
 
-export function buildWithItem<V extends Admit<T.Expression | T.AsPattern>>(
+export function buildWithItem<V extends Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WithItem, 'value'>>
 ): T.WithItem.Bound;
-export function buildWithItem(value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
+export function buildWithItem(value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>): T.WithItem.Bound {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -3040,7 +3040,10 @@ export function buildWithItem(value: Admit<T.Expression | T.AsPattern>): T.WithI
 	});
 }
 
-function buildWithItem$patch(source: object, value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
+function buildWithItem$patch(
+	source: object,
+	value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>
+): T.WithItem.Bound {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -3057,7 +3060,7 @@ function withWithItem(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.AsPattern>>) =>
+			return applySetter(args, (value: Admit<NonNullable<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>) =>
 				rebuilt(node, handle, () => buildWithItem$patch(node, value))
 			);
 	}
@@ -22425,18 +22428,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: withCaseListPattern,
 		316: withCaseTuplePattern,
 		317: withCaseParenthesizedPattern,
-		320: withTypeParamTypeVar,
-		321: withTypeParamTypeVarTuple,
-		322: withTypeParamParamSpec,
-		324: withParenthesizedPattern,
-		325: withNames,
-		326: withConstructorDeclaration,
-		328: withBlockClassDeclaration,
-		329: withSuiteBlockClassDeclaration,
-		330: withDecoratedDefinitionClassDeclaration,
-		370: withAsPatternTarget,
-		371: withFormatExpression,
-		372: withMethodDeclaration
+		321: withTypeParamTypeVar,
+		322: withTypeParamTypeVarTuple,
+		323: withTypeParamParamSpec,
+		325: withParenthesizedPattern,
+		326: withNames,
+		327: withConstructorDeclaration,
+		329: withBlockClassDeclaration,
+		330: withSuiteBlockClassDeclaration,
+		331: withDecoratedDefinitionClassDeclaration,
+		371: withAsPatternTarget,
+		372: withFormatExpression,
+		373: withMethodDeclaration
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -22609,18 +22612,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: 3,
 		316: 3,
 		317: 3,
-		320: 4,
-		321: 3,
+		321: 4,
 		322: 3,
-		324: 3,
+		323: 3,
 		325: 3,
-		326: 7,
-		328: 3,
+		326: 3,
+		327: 7,
 		329: 3,
-		330: 4,
-		370: 3,
-		371: 6,
-		372: 8
+		330: 3,
+		331: 4,
+		371: 3,
+		372: 6,
+		373: 8
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -22793,18 +22796,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: 2,
 		316: 2,
 		317: 2,
-		320: 2,
 		321: 2,
 		322: 2,
-		324: 2,
+		323: 2,
 		325: 2,
-		326: 3,
-		328: 2,
+		326: 2,
+		327: 3,
 		329: 2,
 		330: 2,
-		370: 2,
-		371: 3,
-		372: 3
+		331: 2,
+		371: 2,
+		372: 3,
+		373: 3
 	}),
 	places: Object.freeze({
 		72: [[2, false, '_content']],
@@ -23312,38 +23315,38 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: [[2, false, '_elements']],
 		316: [[2, false, '_elements']],
 		317: [[2, false, '_pattern']],
-		320: [
+		321: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		321: [[2, false, '_name']],
 		322: [[2, false, '_name']],
-		324: [[2, false, '_pattern']],
-		325: [
+		323: [[2, false, '_name']],
+		325: [[2, false, '_pattern']],
+		326: [
 			[2, true, '_name'],
 			['side', true, false]
 		],
-		326: [
+		327: [
 			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
 			[6, false, '_body']
 		],
-		328: [[2, true, '_statements']],
-		329: [[2, false, '_block_class_declaration']],
-		330: [
+		329: [[2, true, '_statements']],
+		330: [[2, false, '_block_class_declaration']],
+		331: [
 			[2, true, '_decorator'],
 			[3, false, '_definition']
 		],
-		370: [[2, false, '_content']],
-		371: [
+		371: [[2, false, '_content']],
+		372: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		372: [
+		373: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
