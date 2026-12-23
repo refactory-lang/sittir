@@ -647,3 +647,6 @@ The export subpaths of `pkg` that the sources under `sourceDir` name (`moduleSpe
 
 One gap for each published subpath that nothing forwards.
 
+### `packages/tools/src/read-stdin.ts::readStdin`
+
+All of standard input, read to its end, as UTF-8 text.

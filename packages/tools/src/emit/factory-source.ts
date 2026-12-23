@@ -839,6 +839,7 @@ export function printFactorySource(
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { requireGrammarModule } from '../grammar-internals.ts';
+import { readStdin } from '../read-stdin.ts';
 import {
 	buildReadHandle,
 	loadKindNameFromId,
@@ -1188,7 +1189,7 @@ export async function run(opts: EmitFactorySourceOptions): Promise<number> {
 		throw new Error('emit-factory-source: give exactly one of --file and --source');
 	}
 	const named = opts.file !== undefined && opts.file !== STDIN_FILE ? resolve(opts.file) : undefined;
-	const source = opts.source ?? readFileSync(named ?? 0, 'utf8');
+	const source = opts.source ?? (named === undefined ? await readStdin() : readFileSync(named, 'utf8'));
 	const exportName = opts.exportName ?? (named ? `rebuild${pascalCase(basename(named).replace(/\.[^.]+$/, ''))}` : DEFAULT_EXPORT);
 	const printed = await emitFactorySourceText(opts.grammar, source, exportName, opts);
 	if (opts.out) writeFileSync(resolve(opts.out), printed);

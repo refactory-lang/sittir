@@ -386,7 +386,7 @@ function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonl
 	return { items: [...imports, ...items] };
 }
 
-const VOCABULARY_IMPORTS = [
+const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'AnyUntypedNode',
 	'ConfigOf',
 	'LooseConfigOf',
@@ -400,8 +400,8 @@ const VOCABULARY_IMPORTS = [
 	'TriviaFlanks',
 	'NonEmptyArray',
 	'TwoOrMoreArray',
-	'BooleanKeyword as BaseBooleanKeyword',
-	'CountedKeyword as BaseCountedKeyword',
+	{ name: 'BooleanKeyword', local: 'BaseBooleanKeyword' },
+	{ name: 'CountedKeyword', local: 'BaseCountedKeyword' },
 	'Bitflag',
 	'KindEnum',
 	'NodeOfNamespaces',
@@ -445,10 +445,7 @@ const VOCABULARY_IMPORTS = [
 	'SetterRefusesEmpty'
 ];
 
-const vocabularySpecifiers = VOCABULARY_IMPORTS.map((specifier): ImportSpecifierInput => {
-	const [name, local] = specifier.split(' as ');
-	return local === undefined ? { name: name! } : { name: name!, local };
-}) as [ImportSpecifierInput, ...ImportSpecifierInput[]];
+const vocabularySpecifiers = VOCABULARY_IMPORTS.map((specifier): ImportSpecifierInput => (typeof specifier === 'string' ? { name: specifier } : specifier)) as [ImportSpecifierInput, ...ImportSpecifierInput[]];
 
 function surfacedEmptyForms(config: EmitTypesConfig): readonly (readonly [node: AssembledNode, empty: EmptyForm])[] {
 	return [...emptyForms(config)].flatMap(([kind, empty]) => {
