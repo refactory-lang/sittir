@@ -54,6 +54,13 @@ describe.each(['object', 'arena'] as const)('a union or an intersection type in 
 		expect(bare.$with.types(named('A'), named('C'), named('D')).$render()).toBe(`A ${operator} C ${operator} D`);
 	});
 
+	it.each(forms)('%s keeps its comments and blank lines ahead of the operator when it is edited', (_name, kind, operator) => {
+		const list = readList(`type T =\n\t${operator} A\n\n\t// c\n\t${operator} B // d\n\n\t${operator} C;\n`, kind);
+		const edited = list.$with.types(...list.types(), named('D')).$render();
+		expect(edited).toBe(`${operator} A\n\n// c\n${operator} B // d\n\n${operator} C ${operator} D`);
+		expect(readList(`type T = ${edited};\n`, kind).types()).toHaveLength(4);
+	});
+
 	it('reads the leading operator across comments and line breaks', () => {
 		const led = readList('type T =\n\t// first\n\t| A\n\t| B;\n', 'OrTypeExpression');
 		expect(led.delimiter).toBe(Delimiter.Leading);
