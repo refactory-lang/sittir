@@ -1056,8 +1056,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const inline = built.scalar !== undefined || hasFallback || routes.some((route) => route.requires !== undefined) || joinedNames.size > 0;
 		let touchedBy: ReturnType<typeof section> | undefined;
 		let erredHere = false;
-		if (inline) touchedBy = section(allNames, body, routeMembers, absent, true);
-		else {
+		if (inline) {
+			touchedBy = section(allNames, body, routeMembers, absent, true);
+			body.push(constant('erredHere', call(value('takeErred'))));
+		} else {
 			for (const name of allNames) {
 				rootFacts = [];
 				rootKindNow = arm.kind;
@@ -1169,7 +1171,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				)
 			)
 		);
-		if (erredHere || touchedBy !== undefined) body.push(when(erredHere ? id('erredHere') : erredCheck(touchedBy!), ret(keep(reason('error')))));
+		if (erredHere || touchedBy !== undefined) body.push(when(touchedBy === undefined ? id('erredHere') : or([id('erredHere'), erredCheck(touchedBy)]), ret(keep(reason('error')))));
 		const readKeys = new Set([...routes.map((route) => route.steps[0]!.key), ...built.presets.map((preset) => preset.steps[0]!.key), ...(Array.isArray(built.numeric) ? built.numeric : built.numeric === undefined ? [] : Object.values(built.numeric).filter((key): key is string => typeof key === 'string'))]);
 		const candidates = (input.querySlots[arm.kind] ?? []).map(([accessor]) => accessor).filter((accessor) => !readKeys.has(accessor) && !arm.tested.base.includes(accessor));
 		if (candidates.length > 0) {

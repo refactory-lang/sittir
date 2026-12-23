@@ -9205,11 +9205,13 @@ const type_pointer$159 = (
 					: type_c1 !== undefined
 						? type_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.pointer',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			fallback_touched,
 			asList(type0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))

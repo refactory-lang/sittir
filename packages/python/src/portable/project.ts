@@ -8461,6 +8461,7 @@ const clause_catch$165 = (
 					: statements_c1 !== undefined
 						? statements_s1
 						: undefined;
+	const erredHere = takeErred();
 	const node_group = node.group();
 	const flags = keywordItems(node_group, '*', 8).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['group']
@@ -8473,6 +8474,7 @@ const clause_catch$165 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			type0_0,
 			type0_1,
@@ -9575,12 +9577,14 @@ const element_resource$169 = (
 						? value_s0
 						: undefined;
 	const target_seated = target_value === undefined ? undefined : slotValue(target_value, seat57, false, false, false);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'element.resource',
 		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) }),
 		...(target_seated === undefined ? {} : { target: read(target_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			value0_0,
 			target0_0,
@@ -11225,12 +11229,14 @@ const expression_lambda$219 = (
 					: body_c1 !== undefined
 						? body_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.lambda',
 		...(parameters_seated === undefined ? {} : { parameters: read(parameters_seated, carried, 1) }),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			fallback_touched,
 			asList(parameters0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds15(kind)))
@@ -11607,6 +11613,7 @@ const literal_number_float$101 = (
 	const imaginary_value = presentValue(imaginary0_0);
 	const imaginary_seated =
 		imaginary_value === undefined ? undefined : slotValue(imaginary_value, seat122, false, false, false);
+	const erredHere = takeErred();
 	const node_integer = node.integer();
 	const node_fraction = node.fraction();
 	const node_exponent = node.exponent();
@@ -11624,7 +11631,7 @@ const literal_number_float$101 = (
 		$value: scalar,
 		...(imaginary_seated === undefined ? {} : { imaginary: read(imaginary_seated, carried, 2) })
 	};
-	if (erredIn([])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([])) return kept(node, { reason: 'error' }, carried);
 	const node_marker = node.marker();
 	const unread = lostIn(node_marker, false, meaningFacets) ? 'marker' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
@@ -11643,6 +11650,7 @@ const literal_number_float_leading_point$102 = (
 	const imaginary_value = presentValue(imaginary0_0);
 	const imaginary_seated =
 		imaginary_value === undefined ? undefined : slotValue(imaginary_value, seat123, false, false, false);
+	const erredHere = takeErred();
 	const node_integer = node.integer();
 	const node_fraction = node.fraction();
 	const node_exponent = node.exponent();
@@ -11660,7 +11668,7 @@ const literal_number_float_leading_point$102 = (
 		$value: scalar,
 		...(imaginary_seated === undefined ? {} : { imaginary: read(imaginary_seated, carried, 2) })
 	};
-	if (erredIn([])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([])) return kept(node, { reason: 'error' }, carried);
 	const node_marker = node.marker();
 	const unread = lostIn(node_marker, false, meaningFacets) ? 'marker' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
@@ -11679,6 +11687,7 @@ const literal_number_float_scientific$103 = (
 	const imaginary_value = presentValue(imaginary0_0);
 	const imaginary_seated =
 		imaginary_value === undefined ? undefined : slotValue(imaginary_value, seat124, false, false, false);
+	const erredHere = takeErred();
 	const node_integer = node.integer();
 	const node_exponent = node.exponent();
 	const node_exponentSign = node.exponentSign();
@@ -11695,7 +11704,7 @@ const literal_number_float_scientific$103 = (
 		$value: scalar,
 		...(imaginary_seated === undefined ? {} : { imaginary: read(imaginary_seated, carried, 2) })
 	};
-	if (erredIn([])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([])) return kept(node, { reason: 'error' }, carried);
 	const node_marker = node.marker();
 	const unread = lostIn(node_marker, false, meaningFacets) ? 'marker' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
@@ -12772,11 +12781,12 @@ const pattern_rest$206 = (
 					: pattern_c1 !== undefined
 						? pattern_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'pattern.rest',
 		...(pattern_seated === undefined ? {} : { pattern: read(pattern_seated, carried, 1) })
 	};
-	if (erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const pattern_rest$301 = (
@@ -12844,11 +12854,12 @@ const pattern_rest_map$207 = (
 					: pattern_c1 !== undefined
 						? pattern_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'pattern.rest.map',
 		...(pattern_seated === undefined ? {} : { pattern: read(pattern_seated, carried, 1) })
 	};
-	if (erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const pattern_rest_map$302 = (
@@ -12995,6 +13006,7 @@ const pattern_tuple_bare$223 = (
 					: elements_c1 !== undefined
 						? elements_s1
 						: undefined;
+	const erredHere = takeErred();
 	const flags =
 		[node].some((item0: any) => delimitersOf(item0).some((flag0: any) => (flag0 & 2) !== 0)) &&
 		presentItems(node_elements).length >= 2
@@ -13005,7 +13017,7 @@ const pattern_tuple_bare$223 = (
 		...(flags.length === 0 ? {} : { $flags: flags }),
 		elements: elements_seated === undefined ? [] : read(elements_seated, carried, 1)
 	};
-	if (erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const pattern_tuple_bare$281 = (

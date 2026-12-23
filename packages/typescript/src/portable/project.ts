@@ -11794,6 +11794,7 @@ const clause_catch$233 = (
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat10, false, true, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.catch',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
@@ -11801,6 +11802,7 @@ const clause_catch$233 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			name0_0,
 			type0_0,
@@ -12110,12 +12112,14 @@ const clause_import_names$200 = (
 						: undefined;
 	const default_seated =
 		default_value === undefined ? undefined : slotValue(default_value, seat24, false, false, false);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'clause.import.names',
 		specifiers: specifiers_seated === undefined ? [] : read(specifiers_seated, carried, 1),
 		...(default_seated === undefined ? {} : { default: read(default_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			specifiers0_0,
 			specifiers0_1,
@@ -12471,6 +12475,7 @@ const declaration_function$252 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = [
 		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -12489,6 +12494,7 @@ const declaration_function$252 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -12600,6 +12606,7 @@ const declaration_function$250 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
@@ -12615,6 +12622,7 @@ const declaration_function$250 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -12719,6 +12727,7 @@ const declaration_function_signature$304 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
@@ -12733,6 +12742,7 @@ const declaration_function_signature$304 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -13545,6 +13555,7 @@ const declaration_member_method$466 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -13588,6 +13599,7 @@ const declaration_member_method$466 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -13715,6 +13727,7 @@ const declaration_member_method_private$466 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -13758,6 +13771,7 @@ const declaration_member_method_private$466 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -13883,6 +13897,7 @@ const declaration_member_method_protected$466 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -13926,6 +13941,7 @@ const declaration_member_method_protected$466 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14051,6 +14067,7 @@ const declaration_member_method_public$466 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -14094,6 +14111,7 @@ const declaration_member_method_public$466 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14208,6 +14226,7 @@ const declaration_member_method_signature$469 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -14250,6 +14269,7 @@ const declaration_member_method_signature$469 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14362,6 +14382,7 @@ const declaration_member_method_signature_abstract$472 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_override = node.override();
 	const node_optional = node.optional();
 	const node_generator = node.generator();
@@ -14392,6 +14413,7 @@ const declaration_member_method_signature_abstract$472 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14502,6 +14524,7 @@ const declaration_member_method_signature_abstract_private$472 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_override = node.override();
 	const node_optional = node.optional();
 	const node_generator = node.generator();
@@ -14532,6 +14555,7 @@ const declaration_member_method_signature_abstract_private$472 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14640,6 +14664,7 @@ const declaration_member_method_signature_abstract_protected$472 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_override = node.override();
 	const node_optional = node.optional();
 	const node_generator = node.generator();
@@ -14670,6 +14695,7 @@ const declaration_member_method_signature_abstract_protected$472 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14778,6 +14804,7 @@ const declaration_member_method_signature_abstract_public$472 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_override = node.override();
 	const node_optional = node.optional();
 	const node_generator = node.generator();
@@ -14808,6 +14835,7 @@ const declaration_member_method_signature_abstract_public$472 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -14916,6 +14944,7 @@ const declaration_member_method_signature_private$469 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -14958,6 +14987,7 @@ const declaration_member_method_signature_private$469 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -15072,6 +15102,7 @@ const declaration_member_method_signature_protected$469 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -15114,6 +15145,7 @@ const declaration_member_method_signature_protected$469 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -15228,6 +15260,7 @@ const declaration_member_method_signature_public$469 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_static = node.static();
 	const node_override = node.override();
 	const node_readonly = node.readonly();
@@ -15270,6 +15303,7 @@ const declaration_member_method_signature_public$469 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -16861,6 +16895,7 @@ const declaration_member_signature_call$371 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.member.signature.call',
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
@@ -16869,6 +16904,7 @@ const declaration_member_signature_call$371 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -17932,6 +17968,7 @@ const declaration_type_class$315 = (
 					: implements_c1 !== undefined
 						? implements_s1
 						: undefined;
+	const erredHere = takeErred();
 	const flags = ['abstract'];
 	const structure0 = {
 		$path: 'declaration.type.class',
@@ -17944,6 +17981,7 @@ const declaration_type_class$315 = (
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			extends0_0,
 			extends0_1,
@@ -18044,6 +18082,7 @@ const declaration_type_class$247 = (
 					: implements_c1 !== undefined
 						? implements_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'declaration.type.class',
 		decorators: decorators_seated === undefined ? [] : read(decorators_seated, carried, 1),
@@ -18054,6 +18093,7 @@ const declaration_type_class$247 = (
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			extends0_0,
 			extends0_1,
@@ -20076,6 +20116,7 @@ const expression_class$246 = (
 					: implements_c1 !== undefined
 						? implements_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.class',
 		decorators: decorators_seated === undefined ? [] : read(decorators_seated, carried, 1),
@@ -20086,6 +20127,7 @@ const expression_class$246 = (
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			extends0_0,
 			extends0_1,
@@ -20250,6 +20292,7 @@ const expression_function$251 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = [
 		...(keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
@@ -20268,6 +20311,7 @@ const expression_function$251 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -20373,6 +20417,7 @@ const expression_function$249 = (
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
 	const statements_seated =
 		statements_value === undefined ? undefined : slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
@@ -20388,6 +20433,7 @@ const expression_function$249 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -20567,6 +20613,7 @@ const expression_lambda$253 = (
 			: Array.isArray(statements_value) && statements_value.length === 0
 				? statements_value
 				: slotValue(statements_value, seat11, true, true, true);
+	const erredHere = takeErred();
 	const node_async = node.async();
 	const flags = keywordItems(node_async, 'async', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
@@ -20581,6 +20628,7 @@ const expression_lambda$253 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -21207,12 +21255,13 @@ const identifier_qualified$245 = (
 					: name_c1 !== undefined
 						? name_s1
 						: undefined;
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'identifier.qualified',
 		...(qualifier_seated === undefined ? {} : { qualifier: read(qualifier_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
-	if (erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([fallback_touched])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const identifier_qualified$320 = (
@@ -22281,6 +22330,7 @@ const statement_export$436 = (
 					: source_c1 !== undefined && exportClause_has2
 						? source_s1
 						: undefined;
+	const erredHere = takeErred();
 	const node_typeOnly = node.typeOnly();
 	const flags = keywordItems(node_typeOnly, 'type', 7).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['typeOnly']
@@ -22291,7 +22341,7 @@ const statement_export$436 = (
 		...(exportClause_seated === undefined ? {} : { exportClause: read(exportClause_seated, carried, 1) }),
 		...(source_seated === undefined ? {} : { source: read(source_seated, carried, 1) })
 	};
-	if (erredIn([exportClause0_0, exportClause1_0, source0_0, source1_0]))
+	if (erredHere || erredIn([exportClause0_0, exportClause1_0, source0_0, source1_0]))
 		return kept(node, { reason: 'error' }, carried);
 	const node_terminator = node.terminator();
 	const unread =
@@ -22432,6 +22482,7 @@ const statement_import$199 = (
 	const source_seated = source_value === undefined ? undefined : slotValue(source_value, seat260, false, false, false);
 	const importClause_seated =
 		importClause_value === undefined ? undefined : slotValue(importClause_value, seat261, false, false, false);
+	const erredHere = takeErred();
 	const node_typeKeyword = node.typeKeyword();
 	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
 		? ['typeOnly']
@@ -22444,7 +22495,7 @@ const statement_import$199 = (
 		...(source_seated === undefined ? {} : { source: read(source_seated, carried, 1) }),
 		...(importClause_seated === undefined ? {} : { importClause: read(importClause_seated, carried, 1) })
 	};
-	if (erredIn([source0_0, importClause0_0])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([source0_0, importClause0_0])) return kept(node, { reason: 'error' }, carried);
 	const node_terminator = node.terminator();
 	const unread =
 		lostIn(node_typeKeyword, true, meaningFacets) && !flags.includes('typeOnly')
@@ -22534,6 +22585,7 @@ const statement_import_typeof$199 = (
 	const source_seated = source_value === undefined ? undefined : slotValue(source_value, seat260, false, false, false);
 	const importClause_seated =
 		importClause_value === undefined ? undefined : slotValue(importClause_value, seat261, false, false, false);
+	const erredHere = takeErred();
 	const flags = presentItems(node_typeKeyword).some((item0: any) => valueText(item0, fixedText) === 'type')
 		? ['typeOnly']
 		: [];
@@ -22545,7 +22597,7 @@ const statement_import_typeof$199 = (
 		...(source_seated === undefined ? {} : { source: read(source_seated, carried, 1) }),
 		...(importClause_seated === undefined ? {} : { importClause: read(importClause_seated, carried, 1) })
 	};
-	if (erredIn([source0_0, importClause0_0])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([source0_0, importClause0_0])) return kept(node, { reason: 'error' }, carried);
 	const node_terminator = node.terminator();
 	const unread = lostIn(node_terminator, false, meaningFacets) ? 'terminator' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
@@ -22958,6 +23010,7 @@ const type_function$384 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'type.function',
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
@@ -22966,6 +23019,7 @@ const type_function$384 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,
@@ -23052,6 +23106,7 @@ const type_function_constructor$346 = (
 						: undefined;
 	const receiver_seated =
 		receiver_value === undefined ? undefined : slotValue(receiver_value, seat39, false, false, false);
+	const erredHere = takeErred();
 	const node_abstract = node.abstract();
 	const flags = keywordItems(node_abstract, 'abstract', 133).some(
 		(item0: any) => valueText(item0, fixedText) !== undefined
@@ -23067,6 +23122,7 @@ const type_function_constructor$346 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			parameters0_0,
 			parameters0_1,

@@ -69,7 +69,51 @@ const show = (value: unknown): string => inspect(value, { depth: 6, breakLength:
 
 const member = (text: string): string => `class C:\n${text}`;
 
-const RECOVERY_CASES: Readonly<Record<string, readonly string[]>> = { rust: ['fn f(#[a] #[b] x: i32) { }\n'] };
+const EXTRA_SOURCES: Readonly<Record<string, readonly string[]>> = {
+	rust: [
+		'fn f(#[a] #[b] x: i32) { }\n',
+		'fn f() { g(1, $); }\n',
+		'enum E { A, $ }\n',
+		'struct S(u8, $);\n',
+		'fn f(a: u8, $) {}\n',
+		'struct S { a: u8, $ }\n',
+		'fn f() { [1, $]; }\n',
+		'fn f() { (1, $); }\n',
+		'fn f() { S { a: 1, $ }; }\n',
+		'fn f() { let (a, $) = b; }\n',
+		'fn f<T, $>() {}\n',
+		'use a::{b, $};\n',
+		'fn f() { match a { b => 1, $ } }\n'
+	],
+	python: [
+		'f(1, $)\n',
+		'[1, $]\n',
+		'(1, $)\n',
+		'{1, $}\n',
+		'{a: 1, $}\n',
+		'def f(a, $):\n    pass\n',
+		'import a, $\n',
+		'from a import b, $\n',
+		'global a, $\n',
+		'class C(A, $):\n    pass\n'
+	],
+	typescript: [
+		'b: for (;;) { x; }\n',
+		'b: for (const a of c) { x; }\n',
+		'b: while (y) { x; }\n',
+		'b: do { x; } while (y);\n',
+		'f(1, $);\n',
+		'f(1, ));\n',
+		'[1, $];\n',
+		'({ a: 1, $ });\n',
+		'function f(a, $) {}\n',
+		'import { a, $ } from "b";\n',
+		'enum E { A, $ }\n',
+		'let a = 1, $;\n',
+		'let a: [b, $];\n',
+		'interface I { a: b; $ }\n'
+	]
+};
 
 const GETTER_CASES = [
 	member('    @property\n    def x(self):\n        return 1\n'),
@@ -231,7 +275,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
 		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
 		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(RECOVERY_CASES[grammar] ?? []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
+		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(EXTRA_SOURCES[grammar] ?? []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });

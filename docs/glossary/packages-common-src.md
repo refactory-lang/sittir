@@ -2255,7 +2255,7 @@ A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
 
 ### `packages/common/src/portable/project-values.ts::opened`
 
-The values a container holds, given what its first accessor read: each further accessor is applied to what was reached, item by item over a list, keeping an item that does not have it. A container that read nothing is returned as it is.
+The values a container holds, given what its first accessor read: each further accessor is applied to what was reached, item by item over a list, keeping an item that does not have it. A node replaced by what was read from it is checked with `erred` and, erred, marked (`markErred`): a list's own parse error sits in the trivia of its list node, which nothing else sees once the node is replaced by its items. A node that stays as its own item is not marked, since it is kept or read by itself. A container that read nothing is returned as it is.
 
 ### `packages/common/src/portable/project-values.ts::leafText`
 
@@ -2335,7 +2335,7 @@ A structure with the holes of a flag's template filled from the text a slot hold
 
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
-A structure with the slots a container holds for its element added: each held list read item by item, the positions a placed fact took left out.
+A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
 
 ### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
 

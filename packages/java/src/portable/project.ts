@@ -6714,6 +6714,7 @@ const expression_call_member$192 = (
 			: Array.isArray(typeArguments_value) && typeArguments_value.length === 0
 				? typeArguments_value
 				: slotValue(typeArguments_value, seat100, true, true, false);
+	const erredHere = takeErred();
 	const structure0 = {
 		$path: 'expression.call.member',
 		...(function_seated === undefined ? {} : { function: read(function_seated, carried, 1) }),
@@ -6721,6 +6722,7 @@ const expression_call_member$192 = (
 		...(typeArguments_seated === undefined ? {} : { typeArguments: read(typeArguments_seated, carried, 1) })
 	};
 	if (
+		erredHere ||
 		erredIn([
 			typeArguments0_0,
 			asList(arguments0_0).filter((at: any) => valueKinds(at).some((kind: number) => kind === 193)),
@@ -7508,6 +7510,7 @@ const literal_number_integer_binary$4 = (
 	const suffix0_0 = node_suffix;
 	const suffix_value = presentValue(suffix0_0);
 	const suffix_seated = suffix_value === undefined ? undefined : slotValue(suffix_value, seat139, false, false, false);
+	const erredHere = takeErred();
 	const node_prefix = node.prefix();
 	const node_content = node.content();
 	const scalar = integerFrom(
@@ -7523,7 +7526,7 @@ const literal_number_integer_binary$4 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
-	if (erredIn([])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_number_integer_hex$2 = (
@@ -7550,6 +7553,7 @@ const literal_number_integer_octal$3 = (
 	const suffix0_0 = node_suffix;
 	const suffix_value = presentValue(suffix0_0);
 	const suffix_seated = suffix_value === undefined ? undefined : slotValue(suffix_value, seat140, false, false, false);
+	const erredHere = takeErred();
 	const node_prefix = node.prefix();
 	const node_content = node.content();
 	const scalar = integerFrom(
@@ -7565,7 +7569,7 @@ const literal_number_integer_octal$3 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
-	if (erredIn([])) return kept(node, { reason: 'error' }, carried);
+	if (erredHere || erredIn([])) return kept(node, { reason: 'error' }, carried);
 	return structure0;
 };
 const literal_string$330 = (

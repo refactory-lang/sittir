@@ -85,7 +85,14 @@ export const presentItems = (value: unknown): readonly unknown[] => asList(value
 export const keywordItems = (value: unknown, keyword: string, kind: number | undefined): readonly PresentKeyword[] =>
 	asList(value).flatMap((item) => (item === true ? [new PresentKeyword(keyword, kind)] : []));
 
-const followed = (at: unknown, read: (node: unknown) => unknown): unknown => (Array.isArray(at) ? at.flatMap((each) => asList(read(each) ?? each)) : (read(at) ?? at));
+const dropped = (node: unknown, held: unknown): unknown => {
+	if (held === undefined) return node;
+	if (hasKind(node) && erred(node)) markErred(node);
+	return held;
+};
+
+const followed = (at: unknown, read: (node: unknown) => unknown): unknown =>
+	Array.isArray(at) ? at.flatMap((each) => asList(dropped(each, read(each)))) : dropped(at, read(at));
 
 export const opened = (item: unknown, first: unknown, many: boolean, ...reads: readonly ((node: unknown) => unknown)[]): unknown =>
 	first === undefined || first === null ? (many ? [] : undefined) : reads.reduce(followed, first);
@@ -194,7 +201,7 @@ export const withHeld = (
 ): Readonly<Record<string, unknown>> => {
 	if (held === undefined) return structure;
 	const added = held.flatMap(([name, value]) =>
-		name in structure || value === undefined ? [] : [[name, asList(value).filter((_, position) => taken?.[name]?.includes(position) !== true).map(read)] as const]
+		name in structure || value === undefined ? [] : [[name, Array.isArray(value) ? value.filter((_, position) => taken?.[name]?.includes(position) !== true).map(read) : read(value)] as const]
 	);
 	return added.length === 0 ? structure : { ...structure, ...Object.fromEntries(added) };
 };
