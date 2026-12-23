@@ -366,20 +366,22 @@ function withImportDeclaration(node: object, setter: string, args: readonly unkn
 
 export function buildImportSpec<
 	NameSlot extends T.ImportSpec.Config['name'],
-	PathSlot extends T.ImportSpec.Config['path']
->(config: RefusingConfig<T.ImportSpec.Config, { name: NameSlot; path: PathSlot }, T.ImportSpec>): T.ImportSpec.Bound;
+	ModuleSlot extends T.ImportSpec.Config['module']
+>(
+	config: RefusingConfig<T.ImportSpec.Config, { name: NameSlot; module: ModuleSlot }, T.ImportSpec>
+): T.ImportSpec.Bound;
 export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [config]);
 	const _name = kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name);
-	const _path = config.path;
+	const _module = config.module;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_spec', { name: _name, path: _path });
+	if (handle !== undefined) admitChildren(handle, 'import_spec', { name: _name, module: _module });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpec as const, { _name, _path });
+	handle?.verifyStored?.(TSKindId.ImportSpec as const, { _name, _module });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportSpec as const);
 		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _path);
+		storeCell(arena, record, 3, _module);
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpec.Bound;
 	});
@@ -388,28 +390,28 @@ export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound
 function buildImportSpec$patch(source: object, config: T.ImportSpec.Config): T.ImportSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [config]);
 	const _name = kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name);
-	const _path = config.path;
+	const _module = config.module;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_spec', { name: _name, path: _path });
+	if (handle !== undefined) admitChildren(handle, 'import_spec', { name: _name, module: _module });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpec as const, { _name, _path });
+	handle?.verifyStored?.(TSKindId.ImportSpec as const, { _name, _module });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpec as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, carriedSlot(source, 'path', _path));
+		patchCell(arena, record, 3, carriedSlot(source, 'module', _module));
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpec.Bound;
 	});
 }
 function buildImportSpec$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.ImportSpec.Config>] | ['path', Partial<T.ImportSpec.Config>]
+	...[slot, input]: ['name', Partial<T.ImportSpec.Config>] | ['module', Partial<T.ImportSpec.Config>]
 ): T.ImportSpec.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
-			case 'path':
+			case 'module':
 				return buildImportSpec$patch(source, { ...(inputs.config as T.ImportSpec.Config), ...input });
 		}
 	}
@@ -426,16 +428,16 @@ function buildImportSpec$set(
 				_name
 			) as unknown as T.ImportSpec.Bound;
 		}
-		case 'path': {
+		case 'module': {
 			const config = input;
-			const _path = config.path;
+			const _module = config.module;
 			return setSlot(
 				source,
 				TSKindId.ImportSpec as const,
 				'import_spec',
 				1,
-				'path',
-				_path
+				'module',
+				_module
 			) as unknown as T.ImportSpec.Bound;
 		}
 	}
@@ -447,9 +449,9 @@ function withImportSpec(node: object, setter: string, args: readonly unknown[]):
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpec.Config>['name']>) =>
 				rebuilt(node, handle, () => buildImportSpec$set(node, 'name', { name: value }))
 			);
-		case 'path':
+		case 'module':
 			return applySetter(args, (value: Admit<T.RawStringLiteral | T.InterpretedStringLiteral>) =>
-				rebuilt(node, handle, () => buildImportSpec$set(node, 'path', { path: value }))
+				rebuilt(node, handle, () => buildImportSpec$set(node, 'module', { module: value }))
 			);
 	}
 	throw new Error(`import_spec has no $with.${setter}`);
@@ -11576,7 +11578,7 @@ function _buildImportSpecs(
 	currentHandle()?.admit?.(TSKindId.ImportSpecs, elements);
 	const _mapped = elements.map(
 		(e): T.ImportSpec =>
-			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }) as T.ImportSpec
+			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }) as T.ImportSpec
 	);
 	const _item = _mapped;
 	const _separator = options.separator;
@@ -11601,7 +11603,7 @@ function _buildImportSpecs$patch(
 	currentHandle()?.admit?.(TSKindId.ImportSpecs, elements);
 	const _mapped = elements.map(
 		(e): T.ImportSpec =>
-			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }) as T.ImportSpec
+			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }) as T.ImportSpec
 	);
 	const _item = _mapped;
 	const _separator = options.separator;
@@ -11647,7 +11649,7 @@ function _buildImportSpecs$set(
 				(e): T.ImportSpec =>
 					toElement(e, {
 						make: buildImportSpec,
-						wrapper: { kind: TSKindId.ImportSpec, content: 'path' }
+						wrapper: { kind: TSKindId.ImportSpec, content: 'module' }
 					}) as T.ImportSpec
 			);
 			const _item = _mapped;
@@ -11686,7 +11688,7 @@ function withImportSpecs(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () =>
 					elementsWith(
 						args,
-						{ slot: 'items', make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } },
+						{ slot: 'items', make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } },
 						(...vs: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>) =>
 							typeof vs[0] === 'object' &&
 							vs[0] !== null &&
@@ -13773,7 +13775,7 @@ function withImportSpecListGroup(node: object, setter: string, args: readonly un
 									kind: TSKindId.ImportSpecs as const,
 									optional: false,
 									make: buildImportSpecs,
-									element: { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }
+									element: { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }
 								},
 								(value: Admit<NonNullable<T.ImportSpecListGroup.Config>['importSpecs']>) =>
 									buildImportSpecListGroup$set(node, 'importSpecs', { importSpecs: value })
@@ -16811,7 +16813,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		134: [[2, false, '_content']],
 		135: [
 			[2, false, '_name'],
-			[3, false, '_path']
+			[3, false, '_module']
 		],
 		137: [[2, false, '_import_spec_list_group']],
 		139: [[2, false, '_content']],

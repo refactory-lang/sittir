@@ -27,20 +27,20 @@ describe('a width breaks the lists of a built node that do not fit', () => {
 		expect(rs.render(call(), { layout: { width: 12 }, argumentsElements: { item: { delimiter: Delimiter.None } } }).toString()).toBe('send(\n    alpha,\n    beta\n)');
 	});
 
-	it('adds no separator to a one-element tuple type or pattern, which would make it a tuple', () => {
+	it('keeps the comma of a one-element tuple type or pattern when it breaks, without which it would read as parenthesized', () => {
 		const tupleType = rs.build.tupleType(rs.build.identifier('S'));
 		const tuplePattern = rs.build.tuplePattern(rs.build.identifier('a'));
 
-		expect(rs.render(tupleType, { layout: { width: 1 } }).toString()).toBe('(\n    S\n)');
-		expect(rs.render(tuplePattern, { layout: { width: 1 } }).toString()).toBe('(\n    a\n)');
+		expect(rs.render(tupleType, { layout: { width: 1 } }).toString()).toBe('(\n    S,\n)');
+		expect(rs.render(tuplePattern, { layout: { width: 1 } }).toString()).toBe('(\n    a,\n)');
 	});
 
 	it('adds no separator to a struct literal or pattern, whose base or rest forbids one', () => {
 		const value = rs.build.structExpression({
-			name: rs.build.identifier('S'),
+			type: rs.build.identifier('S'),
 			body: rs.build.fieldInitializerList(rs.build.fieldInitializer({ name: rs.build.identifier('a'), value: rs.build.identifier('x') }), rs.build.baseFieldInitializer(rs.build.identifier('b')))
 		});
-		const pattern = rs.build.structPattern({ type: rs.build.identifier('S'), fields: [rs.build.fieldPatternShorthand({ name: rs.build.identifier('a') }), rs.build.remainingFieldPattern] });
+		const pattern = rs.build.structPattern({ type: rs.build.identifier('S'), fields: [rs.build.fieldPatternShorthand({ member: rs.build.identifier('a') }), rs.build.remainingFieldPattern] });
 
 		expect(rs.render(value, { layout: { width: 1 } }).toString()).toMatch(/\.\.b\n\s*\}$/);
 		expect(rs.render(pattern, { layout: { width: 1 } }).toString()).toMatch(/\.\.\n\s*\}$/);
@@ -48,7 +48,7 @@ describe('a width breaks the lists of a built node that do not fit', () => {
 
 	it('adds no separator after a base when a comment already broke the list, without a width', () => {
 		const parsed: any = rs.parse('fn f(b: S) -> S {\n    S {\n        a: 1, // why\n        ..b\n    }\n}\n').statements()[0];
-		const value = rs.build.structExpression({ name: rs.build.identifier('S'), body: rs.build.fieldInitializerList(...(parsed.body().trailingExpression().body() as never[])) });
+		const value = rs.build.structExpression({ type: rs.build.identifier('S'), body: rs.build.fieldInitializerList(...(parsed.body().trailingExpression().body() as never[])) });
 
 		expect(rs.render(value).toString()).toBe('S { a: 1, // why\n..b }');
 	});

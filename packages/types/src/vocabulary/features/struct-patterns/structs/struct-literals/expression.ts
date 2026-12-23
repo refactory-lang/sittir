@@ -7,10 +7,10 @@ export namespace Expression {
 			// claimed by r
 			readonly $path: K;
 			readonly fields: Slot<G, K, 'fields', V.Element.Struct.Base<G> | V.Element.Struct.Field<G>>[];
-			readonly name: Slot<
+			readonly type: Slot<
 				G,
 				K,
-				'name',
+				'type',
 				| V.Identifier<G>
 				| V.Type.Any<G>
 				| V.Identifier.Any<G>

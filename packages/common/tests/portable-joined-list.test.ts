@@ -3,7 +3,7 @@ import type { PortableBuildTable, PortableSlotRoute } from '@sittir/types';
 import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
-import { builtReadsAs, classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { builtReadsAs, classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader } from '../src/portable/read.ts';
 import { sharedEngine } from '../src/testing.ts';
 
@@ -11,21 +11,6 @@ const engine = await sharedEngine(() => createEngine(rust, { api: 'strict' }));
 const rows = engine.portable!;
 
 const PATH = 'declaration.type.type_alias.associated';
-
-const withPredicatesInBounds = (table: PortableBuildTable): PortableBuildTable => {
-	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
-	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
-	const bounds: PortableSlotRoute = {
-		name: 'bounds',
-		steps: [{ key: 'whereClause', builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
-		multiple: false,
-		list: true,
-		seats: [{ at: seat.at, kinds: seat.kinds, many: true }]
-	};
-	const row = table.paths[PATH]!;
-	const arms = row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds : route)) }));
-	return { ...table, paths: { ...table.paths, [PATH]: { ...row, arms } } };
-};
 
 const undeclared = ({ name, steps, multiple, seats }: PortableSlotRoute): PortableSlotRoute => ({ name, steps, multiple, seats });
 
@@ -42,13 +27,13 @@ const runtimeOf = (table: PortableBuildTable) => ({
 		table,
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),
-		flagHolds: (value, flag) => flagHolds(rows, value, flag),
-		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+		modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 		otherTested: (node, path) => otherTested(rows, node, path),
-		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+		modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 	}),
 	build: portableBuilder({
 		language: rust.name,
@@ -59,13 +44,13 @@ const runtimeOf = (table: PortableBuildTable) => ({
 	})
 });
 
-const joinedTable = withPredicatesInBounds(await (await rust.load()).portableBuild!());
+const joinedTable = await (await rust.load()).portableBuild!();
 const { read, build } = runtimeOf(joinedTable);
 
 const BOTH = 'trait T {\n    type Item: Debug where Self: Sized;\n}\n';
 const BOUND = 'trait T {\n    type Item: Debug;\n}\n';
 const PREDICATE = 'trait T {\n    type Item where Self: Sized;\n}\n';
-const predicate = { $path: 'clause.where.predicate', left: 'Self', bounds: ['Sized'] };
+const predicate = { $path: 'element.predicate', bounded: 'Self', bounds: ['Sized'] };
 const memberOf = (file: unknown): Record<string, unknown> => (file as { statements: readonly { members: readonly Record<string, unknown>[] }[] }).statements[0]!.members[0]!;
 const rendered = (structure: unknown): string => String(engine.render(build(structure as never) as never));
 

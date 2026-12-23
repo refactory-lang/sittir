@@ -17,7 +17,7 @@ describe('gaps between coordinates', () => {
 		const rebuilt = body.$with.statements(
 			...body.statements(),
 			tsStrict.build.expressionStatement(
-				tsStrict.build.callExpression.call({ function: tsStrict.build.identifier('d'), arguments: tsStrict.build.arguments() }),
+				tsStrict.build.callExpression.call({ callee: tsStrict.build.identifier('d'), arguments: tsStrict.build.arguments() }),
 				{ terminator: ts.kinds.Semi }
 			)
 		);

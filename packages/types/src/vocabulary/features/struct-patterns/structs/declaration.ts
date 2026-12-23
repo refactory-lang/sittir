@@ -19,12 +19,10 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter<G>
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>
 			>[];
-			readonly whereClause?: Slot<G, K, 'whereClause', V.Clause.Where<G>>;
 		}
 	}
 }

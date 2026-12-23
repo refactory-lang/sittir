@@ -2128,12 +2128,12 @@ enum ts_field_identifiers {
   field_label = 24,
   field_left = 25,
   field_length = 26,
-  field_name = 27,
-  field_operand = 28,
-  field_operator = 29,
-  field_package = 30,
-  field_parameters = 31,
-  field_path = 32,
+  field_module = 27,
+  field_name = 28,
+  field_operand = 29,
+  field_operator = 30,
+  field_package = 31,
+  field_parameters = 32,
   field_receiver = 33,
   field_result = 34,
   field_return_type = 35,
@@ -2179,12 +2179,12 @@ static const char * const ts_field_names[] = {
   [field_label] = "label",
   [field_left] = "left",
   [field_length] = "length",
+  [field_module] = "module",
   [field_name] = "name",
   [field_operand] = "operand",
   [field_operator] = "operator",
   [field_package] = "package",
   [field_parameters] = "parameters",
-  [field_path] = "path",
   [field_receiver] = "receiver",
   [field_result] = "result",
   [field_return_type] = "return_type",
@@ -2338,7 +2338,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [1] =
     {field_elements, 0},
   [2] =
-    {field_path, 0},
+    {field_module, 0},
   [3] =
     {field_name, 0},
   [4] =
@@ -2379,8 +2379,8 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_expression, 0},
     {field_expression, 1, .inherited = true},
   [25] =
+    {field_module, 1},
     {field_name, 0},
-    {field_path, 1},
   [27] =
     {field_name, 0},
     {field_name, 1},

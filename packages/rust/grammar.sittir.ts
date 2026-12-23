@@ -10,6 +10,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { SymbolRule } from '@sittir/model/grammar-json';
+import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 
 import {
 	field,
@@ -24,12 +25,14 @@ import {
 	preference,
 	reauthored,
 	refine,
+	reserved,
 	replace,
 	edit,
 	copy,
 	narrow,
 	match,
 	vocabulary,
+	tupleElements,
 	enrich,
 	wire
 } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -62,6 +65,26 @@ const STRUCT_PATTERN_TURBOFISH_WITNESSES = [
 		text: 'fn g(b: S<i32>) { let S::<i32> { .. } = b; }\n',
 		form: [{ symbol: 'generic_type_with_turbofish' }, '{', { symbol: 'remaining_field_pattern' }, '}'],
 		kind: 'struct_pattern'
+	}
+] as const;
+
+const STRUCT_PATH_PRODUCTION =
+	'Rust reference StructPattern: PathInExpression `{` StructPatternElements? `}`, and PathExprSegment: PathIdentSegment ( `::` GenericArgs )?. A segment takes its generic arguments after `::`, so rustc refuses `E<u8>::V { x }` ("generic args in patterns require the turbofish syntax")';
+
+const STRUCT_PATTERN_GENERIC_PATH_WITNESSES = [
+	{
+		text: 'fn f(e: E<u8>) -> u8 { match e { E<u8>::V { x } => x } }\n',
+		form: [{ symbol: 'scoped_type_identifier' }, '{', { symbol: 'field_pattern' }, '}'],
+		kind: 'struct_pattern',
+		production: STRUCT_PATH_PRODUCTION
+	}
+] as const;
+
+const STRUCT_EXPRESSION_QUALIFIED_PATH_WITNESSES = [
+	{
+		text: 'fn f() -> S<u8> { <Q as Tr>::A { x: 1 } }\n',
+		form: [{ symbol: 'scoped_type_identifier' }, { symbol: 'field_initializer_list' }],
+		kind: 'struct_expression'
 	}
 ] as const;
 
@@ -120,7 +143,18 @@ const REF_OPERAND_WITNESSES = [
 	{ text: 'fn f() { match Some(1) { ref Some(a) => 0, _ => 1 }; }\n', form: ['ref', { symbol: 'tuple_struct_pattern' }], kind: 'ref_pattern', production: BINDING_MODE_PRODUCTION }
 ] as const;
 
-const bindingModeOperands = ($: Readonly<Record<string, SymbolRule<string>>>) => [$.identifier, $.captured_pattern] as const;
+const BINDING_GAP_MEANING =
+	"rustc reads a binding's modes, its name and its subpattern as one identifier pattern (PatKind::Binding; syn's PatIdent{by_ref, mutability, ident, subpat}), where upstream nests `ref`, `mut` and `@` as patterns that each hold the next";
+
+const MUT_BINDING_GAP = [
+	{ text: 'fn f() { match t { mut x @ Some(_) => 0, _ => 1 }; }\n', form: [{ symbol: 'mutable_specifier' }, { symbol: 'captured_pattern' }], kind: 'mut_pattern', meaning: BINDING_GAP_MEANING }
+] as const;
+
+const REF_BINDING_GAP = [
+	{ text: 'fn f() { match t { ref mut x => 0 }; }\n', form: ['ref', { symbol: 'mut_pattern' }], kind: 'ref_pattern', meaning: BINDING_GAP_MEANING }
+] as const;
+
+const bindingName = ($: Readonly<Record<string, SymbolRule<string>>>) => seq(field('name', $.identifier), optional($._binding_subpattern));
 
 const REFERENCE_PATTERN_PRODUCTION =
 	'Rust reference ReferencePattern: ( `&` | `&&` ) `mut`? PatternWithoutRange. The pattern after `&` is neither an or-pattern nor a range pattern; rustc rejects `&1..=2` as a range pattern of ambiguous interpretation';
@@ -136,6 +170,175 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break -1; } }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
 	{ text: 'fn f() { loop { break |x| x; } }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
+] as const;
+
+const PARENTHESIZED_PATTERN_GAP = [
+	{
+		text: 'fn f() { let (a) = t; }\n',
+		form: ['(', { symbol: '_pattern' }, ')'],
+		kind: 'tuple_pattern',
+		meaning:
+			"rustc reads `(p)` as a parenthesized pattern (PatKind::Paren), which binds as `p` does, and only `(p,)` and `(..)` as one-element tuple patterns (PatKind::Tuple); upstream's tuple_pattern takes both, so `(p)` reads as a tuple and a one-element tuple pattern's comma is optional to the writer"
+	}
+] as const;
+
+const TUPLE_PATTERN_ITEM_MISREAD = [
+	{ text: 'fn f() { let (|x| x, 1) = t; }\n', form: ['|', { symbol: 'identifier' }, '|', { symbol: 'identifier' }], kind: 'or_pattern', read: 'closure_expression' }
+] as const;
+
+const OR_PATTERN_CASES_GAP = [
+	{
+		text: 'fn f() { match x { A | B | C => {} } }\n',
+		form: [{ symbol: '_pattern' }, '|', { symbol: '_pattern' }],
+		kind: 'or_pattern',
+		meaning:
+			'rustc holds an or-pattern as one list of cases (PatKind::Or), as syn does (PatOr.cases), and a leading `|` changes nothing (`| A | B` is `A | B`, `| A` is `A`); tree-sitter nests binary or_patterns to the left and reads a leading `|` as an or_pattern of its own'
+	}
+] as const;
+
+const QUALIFIED_SELF_GAP = [
+	{
+		text: 'fn f() { <T as Tr>::f(); }\n',
+		form: ['<', { symbol: 'qualified_type' }, '>'],
+		kind: 'bracketed_type',
+		meaning:
+			'syn holds a qualified self as one node, its trait optional (QSelf: `<T>::f` and `<T as Tr>::f`), as rustc does (QSelf { ty, position }); tree-sitter splits `<T as Tr>` across bracketed_type and a qualified_type inside it'
+	}
+] as const;
+
+const TRAIT_OBJECT_BOUNDS_MEANING =
+	'rustc holds a trait object as one list of bounds after an optional `dyn` (TyKind::TraitObject(bounds, syntax)), an impl type as one list after `impl` (TyKind::ImplTrait(bounds)), and a `?Trait` alone in a type position as a trait object of that one bound; tree-sitter nests `+` to the left, binds `dyn` and `impl` to the first bound, and holds a lone `?Trait` as the bound itself';
+
+const TRAIT_OBJECT_BOUNDS_GAP = {
+	bare: [{ text: 'type A = B + C + ?Sized;\n', form: [{ symbol: '_type' }, '+', { symbol: '_type' }], kind: 'bounded_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	dynamic: [{ text: 'type A = Box<dyn B + C>;\n', form: ['dyn', { symbol: 'generic_type' }], kind: 'dynamic_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	abstract: [{ text: 'fn f() -> impl B + C {}\n', form: ['impl', { symbol: 'bounded_type' }], kind: 'abstract_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }],
+	relaxed: [{ text: 'type A = &?Sized;\n', form: [{ symbol: 'removed_trait_bound' }], kind: '_type', meaning: TRAIT_OBJECT_BOUNDS_MEANING }]
+} as const;
+
+const PARENTHESIZED_TYPE_MEANING =
+	"rustc reads `(T)` as a parenthesized type (TyKind::Paren), as syn does (Type::Paren), and only `(T,)` as a one-element tuple (TyKind::Tup); upstream's tuple_type takes both, so `(T)` reads as a tuple and a one-element tuple's comma is optional to the writer";
+
+const PARENTHESIZED_TYPE_GAP = [{ text: 'type A = (B);\n', form: ['(', { symbol: '_type' }, ')'], kind: 'tuple_type', meaning: PARENTHESIZED_TYPE_MEANING }] as const;
+
+const ARRAY_TYPE_MEANING =
+	"rustc reads `[T]` as a slice type (TyKind::Slice) and `[T; N]` as an array type (TyKind::Array), as syn does (Type::Slice, Type::Array); upstream's array_type takes both, its length optional";
+
+const ARRAY_TYPE_GAP = [{ text: 'type A = [u8];\n', form: ['[', { symbol: '_type' }, ']'], kind: 'array_type', meaning: ARRAY_TYPE_MEANING }] as const;
+
+const PARENTHESIZED_BOUND_PRODUCTION =
+	'Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses, so a parenthesized bound holds one trait path; rustc refuses `dyn (&B)` ("expected a trait, found type"), `dyn (\'a)` ("lifetime bounds may not be parenthesized") and a tuple before `+` (E0178 "expected a path on the left-hand side of `+`")';
+
+const PARENTHESIZED_BOUND_WITNESSES = {
+	dynamic: [{ text: 'type A = Box<dyn (&B) + C>;\n', form: ['dyn', { symbol: 'tuple_type' }], kind: 'dynamic_type', production: PARENTHESIZED_BOUND_PRODUCTION }],
+	bare: [{ text: 'type A = (B, C) + D;\n', form: [{ symbol: 'tuple_type' }, '+', { symbol: '_type' }], kind: 'bounded_type', production: PARENTHESIZED_BOUND_PRODUCTION }]
+} as const;
+
+const TRAIT_BOUND_PRODUCTION =
+	"Rust reference TraitBound: `?`? ForLifetimes? TypePath, or the same in parentheses. `?` and `for<...>` each take one trait path, so a `+` after either starts the next bound, and rustc refuses `??Sized` (\"expected a trait, found type\") and `for<'a> ?Sized` (\"`for<...>` binder not allowed with `?` trait polarity modifier\")";
+
+const QUALIFIED_SELF_TRAIT_PRODUCTION =
+	'Rust reference QualifiedPathType: `<` Type ( `as` TypePath )? `>`. The trait after `as` is a path, so rustc refuses `<B as ?Sized>` ("expected identifier, found `?`")';
+
+const TRAIT_BOUND_WITNESSES = {
+	relaxed: [{ text: 'fn f<T: ??Sized>() {}\n', form: ['?', { symbol: 'removed_trait_bound' }], kind: 'removed_trait_bound', production: TRAIT_BOUND_PRODUCTION }],
+	higherRanked: [
+		{ text: "fn f<T>() where T: for<'a> ?Sized {}\n", form: ['for', { symbol: 'type_parameters' }, { symbol: 'removed_trait_bound' }], kind: 'higher_ranked_trait_bound', production: TRAIT_BOUND_PRODUCTION },
+		{ text: "type A = Box<dyn for<'a> &'a u8>;\n", form: ['for', { symbol: 'type_parameters' }, { symbol: 'reference_type' }], kind: 'higher_ranked_trait_bound', production: TRAIT_BOUND_PRODUCTION }
+	],
+	qualifiedSelf: [{ text: 'type A = <B as ?Sized>::X;\n', form: ['<', { symbol: 'qualified_type' }, '>'], kind: 'bracketed_type', production: QUALIFIED_SELF_TRAIT_PRODUCTION }]
+} as const;
+
+const BOUND_LIST_GAP = [
+	{
+		text: 'fn f<T: ?Sized + Send>() {}\n',
+		form: [':', { symbol: '_type' }, '+', { symbol: '_type' }],
+		kind: 'trait_bounds',
+		meaning:
+			'rustc holds a bound list as GenericBounds, each `?Trait` in it a bound (GenericBound::Trait with polarity Maybe), never a trait object; tree-sitter reaches a `?Trait` in a bound list through its type choice'
+	}
+] as const;
+
+const BOUND_FN_POINTER_WITNESSES = [
+	{
+		text: 'fn f<T: fn(u8)>() {}\n',
+		form: [':', { symbol: 'function_type' }],
+		kind: 'trait_bounds',
+		production:
+			'Rust reference TypeParamBound: Lifetime | TraitBound | UseBound, a TraitBound naming a TypePath (`Fn(u8)` is one); a fn pointer type is no path, and rustc refuses it as a bound ("expected identifier, found keyword `fn`")'
+	}
+] as const;
+
+const BARE_HIGHER_RANKED_WITNESSES = [
+	{ text: "type A = for<'a> Tr<'a>;\n", form: [{ symbol: 'higher_ranked_trait_bound' }], kind: 'bounded_type' },
+	{ text: "type A = for<'a> Tr<'a> + Send;\n", form: [{ symbol: 'higher_ranked_trait_bound' }, '+', { symbol: '_type_identifier' }], kind: 'bounded_type' }
+] as const;
+
+const FUNCTION_TYPE_BINDER_WITNESSES = [
+	{ text: 'type F = for<T> fn(T);\n', form: ['for', { symbol: 'type_parameters' }, 'fn', { symbol: 'parameters' }], kind: 'function_type' },
+	{ text: "type F = for<'a: 'b> fn(&'a u8);\n", form: ['for', { symbol: 'type_parameters' }, 'fn', { symbol: 'parameters' }], kind: 'function_type' }
+] as const;
+
+const BINDERS_MEANING =
+	"rustc reads two binders: a bound's `for<...>` binds over one trait path (PolyTraitRef), so `for<'a> Fn(&'a u8)` in a type position is a trait object of that one higher-ranked bound (TyKind::TraitObject), while a fn pointer's `for<...>` is the pointer's own generic parameters (BareFnTy.generic_params) and a where predicate's is the predicate's, over any type (WhereBoundPredicate.bound_generic_params; syn's PredicateType.lifetimes). tree-sitter holds the trait form's binder as a fn pointer's, and a where predicate's as a higher-ranked trait bound";
+
+const FUNCTION_TYPE_BINDER_GAP = [
+	{ text: "type F = for<'a> Fn(&'a u8);\n", form: [{ symbol: 'for_lifetimes' }, { symbol: '_type_identifier' }, { symbol: 'parameters' }], kind: 'function_type', meaning: BINDERS_MEANING }
+] as const;
+
+const WHERE_BINDER_GAP = [
+	{ text: "fn f() where for<'a> F: Fn(&'a u8) {}\n", form: [{ symbol: 'higher_ranked_trait_bound' }, { symbol: 'trait_bounds' }], kind: 'where_predicate', meaning: BINDERS_MEANING }
+] as const;
+
+const WHERE_ANY_TYPE_WITNESSES = [
+	{ text: 'fn f() where fn(u8): Copy {}\n', form: [{ symbol: 'function_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' },
+	{ text: 'fn f<T>() where dyn A: Copy {}\n', form: [{ symbol: 'dynamic_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' }
+] as const;
+
+const PRIMITIVE_TYPE_NAME_MISREAD = [
+	{ text: '#[self(i32)]\nfn f() {}\n', form: ['i32'], kind: 'identifier', read: 'primitive_type' }
+] as const;
+
+const EXTERN_CRATE_SELF_MISREAD = [
+	{ text: 'extern crate self as x;\n', form: ['extern', { symbol: 'crate' }, { symbol: 'self' }, 'as', { symbol: 'identifier' }, ';'], kind: 'self', read: 'identifier' }
+] as const;
+
+const KEYWORD_AS_IDENTIFIER =
+	"Rust reference Identifiers: an identifier is IDENTIFIER_OR_KEYWORD except a strict or reserved keyword, and a label's or lifetime's name is one too, `'static` aside (rustc: expected identifier, found keyword; labels and lifetimes cannot use keyword names)";
+
+const RESERVED_KEYWORD_WITNESSES = [
+	{ text: 'let fn = 1;\n', form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER },
+	{ text: "'fn: loop {}\n", form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER },
+	{ text: "fn f<'fn>() {}\n", form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER }
+] as const;
+
+const STRICT_KEYWORDS = ['as', 'break', 'const', 'continue', 'crate', 'else', 'enum', 'extern', 'false', 'fn', 'for', 'if', 'impl', 'in', 'let', 'loop', 'match', 'mod', 'move', 'mut', 'pub', 'ref', 'return', 'self', 'static', 'struct', 'super', 'trait', 'true', 'type', 'unsafe', 'use', 'where', 'while', 'yield'] as const;
+
+const METAVARIABLE_OUTSIDE_MACRO =
+	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
+
+const TYPE_METAVARIABLE_WITNESSES = [
+	{ text: 'type T = $x;\n', form: [{ symbol: 'metavariable' }], kind: '_type', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const EXPRESSION_METAVARIABLE_WITNESSES = [
+	{ text: 'fn f() { $f(); }\n', form: [{ symbol: 'metavariable' }, { symbol: 'arguments' }], kind: 'call_expression', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const PATH_METAVARIABLE_WITNESSES = [
+	{ text: 'use $p::a;\n', form: [{ symbol: 'metavariable' }, '::', { symbol: 'identifier' }], kind: 'scoped_identifier', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const FUNCTION_NAME_METAVARIABLE_WITNESSES = [
+	{ text: 'fn $f() {}\n', form: ['fn', { symbol: 'metavariable' }, { symbol: 'parameters' }, { symbol: 'block' }], kind: 'function_item', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const SIGNATURE_NAME_METAVARIABLE_WITNESSES = [
+	{ text: 'trait T { fn $f(); }\n', form: ['fn', { symbol: 'metavariable' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const TYPE_PARAMETER_METAVARIABLE_WITNESSES = [
+	{ text: 'fn f<$t>() {}\n', form: ['<', { symbol: 'metavariable' }, '>'], kind: 'type_parameters', production: METAVARIABLE_OUTSIDE_MACRO }
 ] as const;
 
 const RANGE_END_MISREAD = [
@@ -175,15 +378,47 @@ const FUNCTION_TYPE_QUALIFIER_WITNESSES = [
 	{ text: 'type F = extern "C" unsafe fn();\n', form: FUNCTION_TYPE_FORM, kind: 'function_type', production: FUNCTION_TYPE_QUALIFIERS_PRODUCTION }
 ] as const;
 
+const IMPLEMENTATION_PRODUCTION =
+	'Rust reference Implementation: InherentImpl is `impl` GenericParams? Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`, and TraitImpl is `unsafe`? `impl` GenericParams? `!`? TypePath `for` Type WhereClause? `{` InnerAttribute* AssociatedItem* `}`. An impl always has a body; rustc rejects `impl X;` with "expected `{}`, found `;`"';
+
+const IMPL_BODY_WITNESSES = [
+	{ text: 'impl X;\n', form: ['impl', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
+	{ text: 'impl Send for X;\n', form: ['impl', { symbol: '_type_identifier' }, 'for', { symbol: '_type' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION },
+	{
+		text: 'unsafe impl<T> !Send for X;\n',
+		form: ['unsafe', 'impl', { symbol: 'type_parameters' }, '!', { symbol: '_type_identifier' }, 'for', { symbol: '_type' }, ';'],
+		kind: 'impl_item',
+		production: IMPLEMENTATION_PRODUCTION
+	},
+	{ text: 'impl<T> X where T: Copy;\n', form: ['impl', { symbol: 'type_parameters' }, { symbol: '_type' }, { symbol: 'where_clause' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION }
+] as const;
+
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('unsafe', 'unsafe')), optional(field('extern', $.extern_modifier))] as const;
 
 const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
 
+const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
+	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait_form)] as const;
+
+const orKeyword =
+	(word: (typeof STRICT_KEYWORDS)[number]) =>
+	($: Readonly<Record<string, SymbolRule<string>>>, member: any): any =>
+		choice(member, alias(word, $.identifier));
+
+const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
+	const item = field('item', $._trait_object_bound);
+	return seq(item, more(seq('+', item)));
+};
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
+	reserved: {
+		global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => [...STRICT_KEYWORDS]),
+		tokens: () => []
+	},
 	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
 
 	groups: {
@@ -223,9 +458,8 @@ export default grammar(enrich(base), wire({
 			'item:/separator/","/after': preference('newline'),
 			'item:/delimiter': preference('Delimiter.Trailing')
 		},
-		// One element is a parenthesized type or pattern, and a comma after it
-		// makes a tuple.
-		types: { 'item:/delimiter': preference('Delimiter.None') },
+		// One element is a parenthesized pattern, and a comma after it makes a
+		// tuple.
 		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
 		// rustc refuses a comma after a struct literal's base and after a struct
 		// pattern's rest, which are the last element of these lists.
@@ -279,11 +513,14 @@ export default grammar(enrich(base), wire({
 		},
 
 		struct_pattern: { '"{"/before': preference('space') },
-		or_pattern_binary: { '"|"/after': preference('space') },
+		or_pattern_elements: { 'item:/separator/"|"/before': preference('space'), 'item:/separator/"|"/after': preference('space') },
+		or_pattern_list: { 'leading_vert:': preference('blank'), '"|"/after': preference('space') },
 		or_pattern_prefix: { '"|"/after': preference('space') },
 		_let_chain: { '"&&"/after': preference('space') },
-		array_expression_semi: { '";"/after': preference('space') },
+		array_expression_repeat: { '";"/after': preference('space') },
 		captured_pattern: { '"@"/after': preference('space') },
+		mut_pattern: { '"@"/after': preference('space') },
+		ref_pattern: { '"@"/after': preference('space') },
 		negative_literal: { '"-"/after': preference('tight') },
 		parameters_elements_receiver_group: { '","/after': preference('space') },
 		struct_pattern_elements: {
@@ -312,7 +549,7 @@ export default grammar(enrich(base), wire({
 			'statements:/(enum_item)/after': preference('blankline'),
 			'statements:/(_)/run/after': preference('blank'),
 			'statements:/(attribute_item)/run/after': preference('blank'),
-			'statements:/(impl_item_body)/after': preference('blankline'),
+			'statements:/(impl_item)/after': preference('blankline'),
 			'statements:/(trait_item)/after': preference('blankline'),
 			'statements:/(mod_item_inline)/after': preference('blankline'),
 			'statements:/(attribute_item)/after': preference('newline')
@@ -322,13 +559,16 @@ export default grammar(enrich(base), wire({
 		removed_trait_bound: { '"?"/after': preference('tight') },
 		type_parameters: { before: preference('tight') },
 		lifetime: { after: preference('space') },
-		bounded_type: { '"+"/after': preference('space') },
+		bounded_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
+		dynamic_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
+		abstract_type_elements: { 'item:/separator/"+"/before': preference('space'), 'item:/separator/"+"/after': preference('space') },
 		trait_bounds: { before: preference('tight') },
 		pointer_type_const: { '"*"/after': preference('tight') },
 		pointer_type_mut: { '"*"/after': preference('tight') },
 		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
-		token_tree_paren: { before: preference('tight') },
+		paren_token_tree_macro: { before: preference('tight') },
+		macro_rules: { 'item:/separator/";"/after': preference('newline') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },
@@ -365,6 +605,8 @@ export default grammar(enrich(base), wire({
 			'field_declaration_list/"}"/before': 'body/after',
 			'enum_variant_list/"{"/after': 'body/before',
 			'enum_variant_list/"}"/before': 'body/after',
+			'macro_rules/item:/start': 'body/before',
+			'macro_rules/item:/end': 'body/after',
 			'argument/attribute_item:/separator': 'gap/separator',
 			'attributed_element/attribute_item:/separator': 'gap/separator',
 			'attributed_enum_variant/attribute_item:/separator': 'gap/separator',
@@ -383,7 +625,6 @@ export default grammar(enrich(base), wire({
 
 	edits: {
 		comment: { 0: arm.default },
-		bracketed_type: { 1: field('type') },
 		else_clause: { 1: field('body') },
 		generic_pattern: { 0: field('name') },
 		integer_literal: {
@@ -432,20 +673,16 @@ export default grammar(enrich(base), wire({
 
 		token_repetition: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		token_repetition_pattern: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		field_initializer_list: {
 			1: field('initializers')
-		},
-
-		tuple_pattern: {
-			1: field('elements')
 		},
 
 		// A closure's untyped parameter is a pattern, which says nothing of its
@@ -459,9 +696,6 @@ export default grammar(enrich(base), wire({
 		],
 		struct_pattern: {
 			2: field('fields')
-		},
-		trait_bounds: {
-			1: field('bounds')
 		},
 		use_bounds: {
 			2: field('bounds')
@@ -485,15 +719,10 @@ export default grammar(enrich(base), wire({
 		},
 
 
-		attribute: [{ 0: field('path') }, { '1/0': variant('input') }, { 1: field('input') }],
+		attribute: [{ 0: field('path') }, { 'path:': orKeyword('unsafe') }, { '1/0': variant('input') }, { 1: field('input') }],
 
 		block: {
 			3: field('trailing_expression')
-		},
-
-		bounded_type: {
-			0: field('left'),
-			2: field('right')
 		},
 
 		_let_chain: {
@@ -525,8 +754,7 @@ export default grammar(enrich(base), wire({
 		// sub-factory.
 		impl_item: [
 			{ '3/0/0/0': variant('positive_clause'), '3/0/0/1': variant('negative_clause') },
-			{ '3/0/0/0': arm.default },
-			{ '6/0': variant('body'), '6/1': variant('semi') }
+			{ '3/0/0/0': arm.default }
 		],
 
 		visibility_modifier: [
@@ -542,7 +770,8 @@ export default grammar(enrich(base), wire({
 			{ '0': alias('crate_visibility_modifier') }
 		],
 
-		function_type: { '1/0/0': variant('trait_form'), '1/0/1': variant('fn_form') },
+		function_type: { 0: variant('trait_form'), 1: variant('fn_form') },
+		where_predicate: { 0: variant('lifetime'), 1: variant('type_bound', { default: true }) },
 
 		gen_block: {
 			2: field('body')
@@ -566,15 +795,6 @@ export default grammar(enrich(base), wire({
 		token_binding_pattern: {
 			2: field('fragment')
 		},
-
-		or_pattern: [
-			{
-				'0/0': field('left'),
-				'0/2': field('right'),
-				'1/1': field('right')
-			},
-			{ '0': variant('binary'), '1': variant('prefix') }
-		],
 
 		pointer_type: {
 			'1/0': variant('const'),
@@ -653,7 +873,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		extern_modifier: { '1/0': field('abi') },
-		lifetime: { 1: field('name') },
+		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
 		label: { 1: field('name') },
 		captured_pattern: { 0: field('name') },
 		base_field_initializer: { 1: field('value') },
@@ -728,7 +948,9 @@ export default grammar(enrich(base), wire({
 
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
-		_path: { '0': alias('self_module') }
+		_path: { '0': alias('self_module') },
+
+		_type: { '(macro_invocation)': alias('macro_type') }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],
@@ -737,13 +959,118 @@ export default grammar(enrich(base), wire({
 			'_pattern',
 			'impl_item',
 			'reference_expression'
-		],
-		'portable-kind-unclaimed': ['impl_item_negative_clause', 'impl_item_positive_clause']
+		]
 	},
 	rules: {
 		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),
 
+		_or_pattern_elements: vocabulary(($) => {
+			const item = field('item', $._pattern_no_top_alt);
+			return prec.left(-2, seq(item, repeat1(seq('|', item))));
+		}),
+		or_pattern: reauthored('semantic-gap', OR_PATTERN_CASES_GAP, ($) =>
+			prec.left(
+				-2,
+				choice(
+					variant('list', seq(optional(field('leading_vert', '|')), field('elements', alias($._or_pattern_elements, $.or_pattern_elements)))),
+					variant('prefix', seq('|', field('pattern', $._pattern_no_top_alt)))
+				)
+			)
+		),
+
 		_pattern_no_top_alt: vocabulary(($) => choice($._pattern_without_range, $.range_pattern)),
+
+		_binding_subpattern: vocabulary(($) => seq('@', field('pattern', $._pattern_no_top_alt))),
+
+		bracketed_type: reauthored(
+			[
+				['semantic-gap', QUALIFIED_SELF_GAP],
+				['accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.qualifiedSelf]
+			],
+			($) => seq('<', field('type', $._type), optional($._bracketed_type_optional1), '>')
+		),
+		_bracketed_type_optional1: vocabulary(($) => seq('as', field('trait', $._bound_type))),
+		removed_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.relaxed, ($, original) => edit(original, { 'type:': $._bound_type })),
+		higher_ranked_trait_bound: reauthored('accepts-invalid-syntax', TRAIT_BOUND_WITNESSES.higherRanked, ($, original) => edit(original, { 'type:': choice(...traitPaths($)) })),
+
+		// rustc reads a `+` after Fn-sugar's return as the next bound, never inside the return type.
+		_trait_object_bound: vocabulary(($) =>
+			prec(
+				-1,
+				choice(
+					$.lifetime,
+					$.use_bounds,
+					$.higher_ranked_trait_bound,
+					$.removed_trait_bound,
+					...traitPaths($),
+					prec.dynamic(-1, alias(edit(copy('parenthesized_type'), { 'type:': choice(...traitPaths($), $.bounded_type) }), $.parenthesized_trait_bound))
+				)
+			)
+		),
+		_dynamic_type_elements: vocabulary(($) => traitObjectBounds($)),
+		_abstract_type_elements: vocabulary(($) => traitObjectBounds($)),
+		_bounded_type_elements: vocabulary(($) =>
+			prec.left(-1, choice(traitObjectBounds($, repeat1), field('item', $.removed_trait_bound), field('item', $.higher_ranked_trait_bound)))
+		),
+		bounded_type: reauthored(
+			[
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.bare],
+				['rejects-valid-syntax', BARE_HIGHER_RANKED_WITNESSES],
+				['accepts-invalid-syntax', PARENTHESIZED_BOUND_WITNESSES.bare]
+			],
+			($) => prec.left(-1, field('elements', alias($._bounded_type_elements, $.bounded_type_elements)))
+		),
+		dynamic_type: reauthored(
+			[
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.dynamic],
+				['accepts-invalid-syntax', PARENTHESIZED_BOUND_WITNESSES.dynamic]
+			],
+			($) => seq('dyn', field('elements', alias($._dynamic_type_elements, $.dynamic_type_elements)))
+		),
+		parenthesized_type: vocabulary(($) => seq('(', field('type', $._type), ')')),
+		_tuple_type_elements: vocabulary(($) => tupleElements(field('item', $._type))),
+		array_type: reauthored('semantic-gap', ARRAY_TYPE_GAP, ($) => seq('[', field('element', $._type), ';', field('length', $._expression), ']')),
+		slice_type: vocabulary(($) => seq('[', field('element', $._type), ']')),
+		tuple_type: reauthored('semantic-gap', PARENTHESIZED_TYPE_GAP, ($) => seq('(', field('elements', alias($._tuple_type_elements, $.tuple_type_elements)), ')')),
+		abstract_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.abstract, ($) =>
+			seq('impl', field('elements', alias($._abstract_type_elements, $.abstract_type_elements)))
+		),
+		_bound_type: vocabulary(() =>
+			edit(copy('_type', { name: '_bound_type' }), {
+				'.': narrow.except(match('bounded_type'), match('removed_trait_bound'), match('metavariable'), match('function_type_fn_form'))
+			})
+		),
+		trait_bounds: reauthored(
+			[
+				['semantic-gap', BOUND_LIST_GAP],
+				['accepts-invalid-syntax', BOUND_FN_POINTER_WITNESSES]
+			],
+			($) => {
+				const bound = field('bounds', choice($._bound_type, $.lifetime, $.higher_ranked_trait_bound, $.removed_trait_bound));
+				return seq(':', bound, repeat(seq('+', bound)));
+			}
+		),
+
+		_function_type_fn_form_optional1: vocabulary(($) => seq('for', field('type_parameters', $.type_parameters))),
+
+		// A `for<...>` that opens a predicate binds over the predicate, as
+		// rustc reads it, so where a fn pointer's own binder could take it
+		// (`where for<'a> fn(&'a u8): Copy`) the predicate's parse wins. A
+		// lifetime's predicate (`'a: 'b`) takes no binder: rustc refuses
+		// `for<'a> 'b: 'c`.
+		where_predicate: reauthored(
+			[
+				['semantic-gap', WHERE_BINDER_GAP],
+				['rejects-valid-syntax', WHERE_ANY_TYPE_WITNESSES]
+			],
+			($, original) =>
+				choice(
+					seq(field('left', $.lifetime), original.members[1]),
+					seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), field('left', $._type), original.members[1])
+				)
+		),
+
+		extern_crate_declaration: reauthored('misreads-valid-syntax', EXTERN_CRATE_SELF_MISREAD, ($, original) => edit(original, { 'name:': choice($.identifier, $.self) })),
 
 		// The wildcard `_` is a bare literal alternative of the `_pattern`
 		// supertype choice, so it is one of PatternWithoutRange's arms. At multi-valued list positions (`sepBy(',',
@@ -754,17 +1081,42 @@ export default grammar(enrich(base), wire({
 		// gives it a real node, so every `_pattern` list position round-trips
 		// without render-side heuristics.
 		_pattern_without_range: vocabulary(() =>
-			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
-				'.': narrow.except(match('or_pattern'), match('range_pattern')),
-				'-1': alias('wildcard_pattern')
-			})
+			edit(
+				copy.base('_pattern', { name: '_pattern_without_range' }),
+				{
+					'.': narrow.except(match('or_pattern'), match('range_pattern')),
+					'-1': alias('wildcard_pattern'),
+					'(macro_invocation)': alias('macro_pattern'),
+					'(const_block)': alias('const_pattern')
+				},
+				{
+					'.': ($, member) =>
+						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
+				}
+			)
+		),
+
+		_pattern_without_rest: vocabulary({ serves: 'tuple_pattern' }, ($) =>
+			choice(edit(copy('_pattern_without_range', { name: '_pattern_without_range_or_rest' }), { '.': narrow.except(match('remaining_field_pattern')) }), $.range_pattern, $.or_pattern)
 		),
 
 		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
 
-		mut_pattern: reauthored('accepts-invalid-syntax', MUT_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($))))),
+		mut_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', MUT_OPERAND_WITNESSES],
+				['semantic-gap', MUT_BINDING_GAP]
+			],
+			($, original) => replace(original, '1', bindingName($))
+		),
 
-		ref_pattern: reauthored('accepts-invalid-syntax', REF_OPERAND_WITNESSES, ($, original) => replace(original, '1', field('pattern', choice(...bindingModeOperands($), $.mut_pattern)))),
+		ref_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', REF_OPERAND_WITNESSES],
+				['semantic-gap', REF_BINDING_GAP]
+			],
+			($, original) => replace(original, '1', seq(optional($.mutable_specifier), bindingName($)))
+		),
 
 		variadic_parameter: reauthored('accepts-invalid-syntax', VARIADIC_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0/0', $._pattern_no_top_alt)),
 
@@ -772,16 +1124,58 @@ export default grammar(enrich(base), wire({
 
 		reference_pattern: reauthored('accepts-invalid-syntax', REFERENCE_OPERAND_WITNESSES, ($, original) => replace(original, '2', field('pattern', $._pattern_without_range))),
 
-		function_item: reauthored('accepts-invalid-syntax', FUNCTION_QUALIFIER_WITNESSES, ($, original) => seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2))),
-
-		function_signature_item: reauthored('accepts-invalid-syntax', FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ($, original) =>
-			seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2))
+		tuple_pattern: reauthored(
+			[
+				['misreads-valid-syntax', TUPLE_PATTERN_ITEM_MISREAD],
+				['semantic-gap', PARENTHESIZED_PATTERN_GAP]
+			],
+			($) =>
+				seq(
+					'(',
+					optional(
+						field(
+							'elements',
+							edit(
+								copy('tuple_pattern_elements'),
+								{
+									0: ($$) => seq(field('item', $$._pattern), ','),
+									'1/0': ($$) => seq(field('item', $$._pattern), ','),
+									2: ($$) => optional(field('item', $$._pattern))
+								},
+								{ '.': ($$, list) => choice(list, field('item', $$.remaining_field_pattern)) }
+							)
+						)
+					),
+					')'
+				)
 		),
 
-		function_type: reauthored('accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES, ($, original) => replace(original, '1/0/1/0', seq(...fnPointerQualifiers($)))),
+		function_type: reauthored(
+			[
+				['accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES],
+				['rejects-valid-syntax', FUNCTION_TYPE_BINDER_WITNESSES],
+				['semantic-gap', FUNCTION_TYPE_BINDER_GAP]
+			],
+			($) => {
+				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
+				return choice(
+					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
+					seq(optional($._function_type_fn_form_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
+				);
+			}
+		),
 
-		struct_pattern: reauthored('rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES, ($, original) =>
-			replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier, $.generic_type_with_turbofish)))
+		struct_pattern: reauthored(
+			[
+				['rejects-valid-syntax', STRUCT_PATTERN_TURBOFISH_WITNESSES],
+				['accepts-invalid-syntax', STRUCT_PATTERN_GENERIC_PATH_WITNESSES]
+			],
+			($, original) =>
+				replace(original, '0', field('type', choice($._type_identifier, $.scoped_type_identifier_in_expression_position, $.generic_type_with_turbofish)))
+		),
+
+		scoped_type_identifier_in_expression_position: reauthored('rejects-valid-syntax', STRUCT_EXPRESSION_QUALIFIED_PATH_WITNESSES, ($, original) =>
+			replace(original, '0', field('path', optional(choice($._path, $.generic_type_with_turbofish, $.bracketed_type))))
 		),
 
 		_token_tree_punctuation: vocabulary(($) =>
@@ -833,13 +1227,17 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		// The first seven base alternatives stay; the punctuation choice
-		// becomes a reference to the `_token_tree_punctuation` rule shown
-		// as `token_tree_punctuation`, and the keyword literals become one
+		// The first six base alternatives stay. The identifier takes any word,
+		// since a token tree holds keywords as words, so the seventh, a primitive
+		// type's name, needs no arm of its own; the punctuation choice becomes a
+		// reference to the `_token_tree_punctuation` rule shown as
+		// `token_tree_punctuation`, and the keyword literals become one
 		// `_token_keywords` reference.
-		_non_special_token: reauthored('alias-shape', ($, original) =>
+		_non_special_token: reauthored([['alias-shape'], ['misreads-valid-syntax', PRIMITIVE_TYPE_NAME_MISREAD]], ($, original) =>
 			choice(
-				...original.members.slice(0, 7),
+				original.members[0],
+				reserved('tokens', original.members[1]),
+				...original.members.slice(2, 6),
 				prec.right(0, alias($._token_tree_punctuation, $.token_tree_punctuation)),
 				$._token_keywords
 			)
@@ -900,7 +1298,7 @@ export default grammar(enrich(base), wire({
 			seq(
 				'[',
 				choice(
-					variant('semi', seq(field('element', $._expression), ';', field('length', $._expression))),
+					variant('repeat', seq(field('element', $._expression), ';', field('length', $._expression))),
 					variant('list', seq(optional(field('elements', alias($._array_expression_list_elements, $.array_expression_list_elements)))), { default: true })
 				),
 				']'
@@ -926,15 +1324,34 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
+		_type: reauthored(
+			[
+				['accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES],
+				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.relaxed]
+			],
+			($, original) => choice(...edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) }).members, $.slice_type, $.parenthesized_type)
+		),
+		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>
+			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+		),
+		function_signature_item: reauthored('accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES], ($, original) =>
+			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+		),
+		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
+			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
+		),
+
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
-		impl_item: reauthored('alias-shape', ($) =>
+		impl_item: reauthored([['alias-shape'], ['accepts-invalid-syntax', IMPL_BODY_WITNESSES]], ($) =>
 			seq(
 				optional(field('unsafe', $._impl_item_unsafe_marker)),
 				'impl',
 				optional(field('type_parameters', $.type_parameters)),
 				optional(
 					field(
-						'trait_clause',
+						'trait',
 						choice(
 							seq(field('trait', choice($._type_identifier, $.scoped_type_identifier, $.generic_type)), 'for'),
 							seq('!', field('trait', choice($._type_identifier, $.scoped_type_identifier, $.generic_type)), 'for')
@@ -943,7 +1360,7 @@ export default grammar(enrich(base), wire({
 				),
 				field('type', $._type),
 				optional(field('where_clause', $.where_clause)),
-				choice(field('body', $.declaration_list), ';')
+				field('body', $.declaration_list)
 			)
 		)
 	},

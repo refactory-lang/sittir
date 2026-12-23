@@ -23,7 +23,7 @@ const renamesWith = async (held: string): Promise<readonly FieldRename[]> => {
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
 	const facts = await readBindings('(dotted) @identifier.qualified\n(dotted object: (_) @qualifier property: (_) @name)\n');
 	const routes = resolveRoutes({ grammar: 'demo', bindings: facts, model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
-	const { report } = deriveGrammarBindings({ file: 'x', facts, base: raw, layerRules: raw.rules, wordMatcher: undefined, vocabSlots: new Map(), shortened: new Set(), routes, model });
+	const { report } = deriveGrammarBindings({ file: 'x', facts, base: raw, layerRules: raw.rules, wordMatcher: undefined, vocabSlots: new Map(), naming: { shortened: new Set(), subNamespaces: new Set() }, routes, model });
 	return report.fieldRenames;
 };
 

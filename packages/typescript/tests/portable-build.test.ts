@@ -10,7 +10,7 @@ describe('the portable build through the strict table', () => {
 	it("reads a function's, a method's, a constructor's and an accessor's block as their statements, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const fn = firstOf('function f() { x(); }');
-		expect(fn).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.call', function: 'x' }] });
+		expect(fn).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.call', callee: 'x' }] });
 		expect(fn).not.toHaveProperty('body');
 		expect(render(runtime.build(fn as never))).toBe('function f() {\n  x();\n}');
 		expect(firstOf('function* g() { yield 1; }')).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.yield' }] });
@@ -18,9 +18,20 @@ describe('the portable build through the strict table', () => {
 		expect(members.map((member) => [member.$path, (member.statements as readonly unknown[] | undefined)?.length, 'body' in member])).toEqual([
 			['declaration.member.constructor', 1, false],
 			['declaration.member.method', 1, false],
-			['declaration.member.property.getter', 1, false],
-			['declaration.member.property.setter', 1, false]
+			['declaration.member.accessor.getter', 1, false],
+			['declaration.member.accessor.setter', 1, false]
 		]);
+	});
+	it.each(['arena', 'object'] as const)("reads a setter's one parameter as its parameter, its trailing comma or none alike, and builds the preference's form, in %s storage", async (nodeStorage) => {
+		using engine = await createEngine(typescript, { api: 'strict', nodeStorage });
+		const portable = await portableRuntime(engine);
+		const readOf = (source: string): Readonly<Record<string, unknown>> => (portable.read(engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
+		const read = readOf('class C {\n  set p(v,) {}\n}');
+		const [setter] = read.members as readonly Readonly<Record<string, unknown>>[];
+		expect(setter).toMatchObject({ $path: 'declaration.member.accessor.setter', parameter: { $path: 'declaration.parameter', name: 'v' } });
+		expect(setter).not.toHaveProperty('parameters');
+		expect(read).toEqual(readOf('class C {\n  set p(v) {}\n}'));
+		expect(String(engine.render(portable.build(read as never) as never))).toBe('class C {\n  set p(v) {}\n}');
 	});
 	it("reads an if's and an else's bare statement and block alike as their statements, the else's in the if's alternative, an else's bare if included, and builds them in blocks, but for an else holding one if", () => {
 		const ifOf = (source: string): unknown => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly unknown[] }).statements[0];
@@ -28,8 +39,8 @@ describe('the portable build through the strict table', () => {
 		expect(bare).toEqual(ifOf('if (a) { x(); } else { y(); }'));
 		expect(bare).toMatchObject({
 			$path: 'statement.if',
-			statements: [{ $path: 'expression.call', function: 'x' }],
-			alternative: [{ $path: 'expression.call', function: 'y' }]
+			statements: [{ $path: 'expression.call', callee: 'x' }],
+			alternative: [{ $path: 'expression.call', callee: 'y' }]
 		});
 		expect(render(runtime.build(bare as never))).toBe('if (a) {\n  x();\n} else {\n  y();\n}');
 		expect(ifOf('if (a) {} else if (b) {}')).toEqual(ifOf('if (a) {} else { if (b) {} }'));
@@ -40,7 +51,7 @@ describe('the portable build through the strict table', () => {
 		const loopOf = (source: string): unknown => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly unknown[] }).statements[0];
 		const bare = loopOf('while (a) x();');
 		expect(bare).toEqual(loopOf('while (a) { x(); }'));
-		expect(bare).toMatchObject({ $path: 'statement.loop.while', statements: [{ $path: 'expression.call', function: 'x' }] });
+		expect(bare).toMatchObject({ $path: 'statement.loop.while', statements: [{ $path: 'expression.call', callee: 'x' }] });
 		expect(render(runtime.build(bare as never))).toBe('while (a) {\n  x();\n}');
 		expect(render(runtime.build({ $path: 'statement.loop.do_while', condition: { $path: 'expression.parenthesized', expression: 'a' }, statements: [] }))).toBe('do {} while (a);');
 	});
@@ -50,10 +61,10 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('builds the bare construct refinement without parentheses, and the construct call with parentheses from its arguments, which it needs as a call does', () => {
-		expect(render(runtime.build({ $path: 'expression.call.construct.bare', function: 'X' }))).toBe('new X');
-		expect(render(runtime.build({ $path: 'expression.call.construct', function: 'X', arguments: [] }))).toBe('new X()');
-		expect(() => runtime.build({ $path: 'expression.call.construct', function: 'X' })).toThrow('it needs arguments');
-		expect(() => runtime.build({ $path: 'expression.call', function: 'f' })).toThrow('it needs arguments');
+		expect(render(runtime.build({ $path: 'expression.call.construct.bare', callee: 'X' }))).toBe('new X');
+		expect(render(runtime.build({ $path: 'expression.call.construct', callee: 'X', arguments: [] }))).toBe('new X()');
+		expect(() => runtime.build({ $path: 'expression.call.construct', callee: 'X' })).toThrow('it needs arguments');
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f' })).toThrow('it needs arguments');
 	});
 
 	it("routes an in expression's operands through the form its operator preset mounts, not the holder's own operand slots", () => {
@@ -61,23 +72,23 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('takes the export form whose slot seats the clause given: a namespace export through the namespace form', () => {
-		const source = { $path: 'literal.string', elements: ['m'] };
-		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', moduleExportName: 'ns' }, source }))).toBe('export * as ns from "m";');
+		const module = { $path: 'literal.string', elements: ['m'] };
+		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', name: 'ns' }, module }))).toBe('export * as ns from "m";');
 	});
 
-	it('builds an export from a module through the form that takes the clause and the source together, in either order, and refuses the source alone', () => {
-		const source = { $path: 'literal.string', elements: ['m'] };
-		const exportClause = { $path: 'clause.export', exportSpecifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
-		for (const structure of [{ $path: 'statement.export', source, exportClause }, { $path: 'statement.export', exportClause, source }]) {
+	it('builds an export from a module through the form that takes the clause and the module together, in either order, and refuses the module alone', () => {
+		const module = { $path: 'literal.string', elements: ['m'] };
+		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
+		for (const structure of [{ $path: 'statement.export', module, exportClause }, { $path: 'statement.export', exportClause, module }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');
-			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, source });
+			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, module });
 		}
-		expect(() => runtime.build({ $path: 'statement.export', source })).toThrow('statement.export builds this structure (slots source); it needs exportClause');
+		expect(() => runtime.build({ $path: 'statement.export', module })).toThrow('statement.export builds this structure (slots module); it needs exportClause');
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {
-		const declaration = { $path: 'declaration.type.class', name: 'C', members: [], decorators: [] };
+		const declaration = { $path: 'declaration.type.class', name: 'C', members: [], attributes: [] };
 		for (const [path, text] of [['statement.export', 'export class C {}'], ['statement.export.default', 'export default class C {}']] as const) {
 			const built = runtime.build({ $path: path, declaration });
 			expect(render(built)).toBe(text);
@@ -85,11 +96,11 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("writes a member access's dot when the optional chain flag is unset, and gives a flag's preset builder the member's text", () => {
+	it("writes a member access's dot when the optional chain modifier is unset, and gives a modifier's preset builder the member's text", () => {
 		const member = { $path: 'expression.member', object: 'a', property: 'b' };
 		expect(render(runtime.build(member))).toBe('a.b');
-		expect(render(runtime.build({ ...member, $flags: ['optionalChain'] }))).toBe('a?.b');
-		expect(render(runtime.build({ ...member, $flags: ['privateName'] }))).toBe('a.#b');
+		expect(render(runtime.build({ ...member, $modifiers: ['optionalChain'] }))).toBe('a?.b');
+		expect(render(runtime.build({ ...member, $modifiers: ['privateName'] }))).toBe('a.#b');
 	});
 
 	it('builds a number $value by its type at literal.number, a hex integer through its numeric slot, and a boolean by its declared value', () => {
@@ -123,5 +134,13 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'clause.catch', name: 'e', statements: [] }))).toBe('catch (e) {}');
 		const declaration = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
 		expect(render(runtime.build({ $path: 'statement.export', declaration }))).toBe('export function f() {}');
+	});
+
+	it.each([
+		{ $path: 'attribute', path: 'bar', typeArguments: [], arguments: [] },
+		{ $path: 'attribute', path: 'bar', arguments: [], typeArguments: [] },
+		{ $path: 'attribute', typeArguments: [], arguments: [], path: 'bar' }
+	])('builds a decorator call from an empty list of type arguments wherever the list is stated: %j', (structure) => {
+		expect(render(runtime.build(structure as never))).toBe('@bar()');
 	});
 });

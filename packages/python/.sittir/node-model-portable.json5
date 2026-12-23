@@ -1,6 +1,42 @@
 {
   "grammar": "python",
   "kinds": {
+    "_dotted_name_key_value_pattern": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "_dotted_name_key_value_pattern",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_dotted_name_key_value_pattern",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "_named_expression_lhs": {
       "container": {
         "slot": "identifier",
@@ -16,7 +52,6 @@
         "slot": "content",
         "kinds": [
           "class_pattern",
-          "splat_pattern",
           "union_pattern",
           "case_list_pattern",
           "case_tuple_pattern",
@@ -31,7 +66,27 @@
           "simple_pattern_negative",
           "complex_pattern",
           "dotted_name",
-          "wildcard_pattern"
+          "wildcard_pattern",
+          "case_parenthesized_pattern"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "_simple_pattern_key_value_pattern": {
+      "container": {
+        "slot": "content",
+        "kinds": [
+          "string",
+          "concatenated_string",
+          "true",
+          "false",
+          "none",
+          "integer",
+          "float",
+          "simple_pattern_negative",
+          "complex_pattern",
+          "_dotted_name_key_value_pattern"
         ],
         "terminals": [],
         "list": false
@@ -48,10 +103,10 @@
       }
     },
     "aliased_import": {
-      "vocab": "clause.import.alias",
+      "vocab": "declaration.import.specifier",
       "read": [
         {
-          "vocab": "clause.import.alias",
+          "vocab": "declaration.import.specifier",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -60,6 +115,17 @@
       ],
       "slots": [
         {
+          "name": "export",
+          "route": "slot",
+          "slot": "export",
+          "path": [
+            {
+              "owner": "aliased_import",
+              "slot": "export"
+            }
+          ]
+        },
+        {
           "name": "name",
           "route": "slot",
           "slot": "name",
@@ -67,17 +133,6 @@
             {
               "owner": "aliased_import",
               "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "rename",
-          "route": "slot",
-          "slot": "rename",
-          "path": [
-            {
-              "owner": "aliased_import",
-              "slot": "rename"
             }
           ]
         }
@@ -169,7 +224,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "303": 0
+                  "302": 0
                 }
               }
             },
@@ -182,7 +237,7 @@
                   1
                 ],
                 "slots": {
-                  "303": 0
+                  "302": 0
                 }
               }
             }
@@ -237,7 +292,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "304": 0
+                  "303": 0
                 }
               }
             },
@@ -250,7 +305,7 @@
                   1
                 ],
                 "slots": {
-                  "304": 0
+                  "303": 0
                 }
               }
             }
@@ -305,7 +360,7 @@
                 "op": "match",
                 "pattern": "^[A-Z][A-Z_0-9]*$",
                 "slots": {
-                  "305": 0
+                  "304": 0
                 }
               }
             },
@@ -318,7 +373,7 @@
                   1
                 ],
                 "slots": {
-                  "305": 0
+                  "304": 0
                 }
               }
             }
@@ -384,7 +439,7 @@
                 "op": "match",
                 "pattern": "^__(?<property>.*[^_]_?)$",
                 "slots": {
-                  "226": 1
+                  "225": 1
                 }
               }
             }
@@ -452,7 +507,7 @@
                 "op": "eq",
                 "text": "+=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -477,7 +532,7 @@
                 "op": "eq",
                 "text": "-=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -502,7 +557,7 @@
                 "op": "eq",
                 "text": "*=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -527,7 +582,7 @@
                 "op": "eq",
                 "text": "/=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -552,7 +607,7 @@
                 "op": "eq",
                 "text": "//=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -577,7 +632,7 @@
                 "op": "eq",
                 "text": "%=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -602,7 +657,7 @@
                 "op": "eq",
                 "text": "**=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -627,7 +682,7 @@
                 "op": "eq",
                 "text": "@=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -652,7 +707,7 @@
                 "op": "eq",
                 "text": "&=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -677,7 +732,7 @@
                 "op": "eq",
                 "text": "|=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -702,7 +757,7 @@
                 "op": "eq",
                 "text": "^=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -727,7 +782,7 @@
                 "op": "eq",
                 "text": "<<=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -752,7 +807,7 @@
                 "op": "eq",
                 "text": ">>=",
                 "slots": {
-                  "222": 1
+                  "221": 1
                 }
               }
             }
@@ -850,7 +905,8 @@
         "slot": "elements",
         "kinds": [
           "pattern",
-          "case_pattern"
+          "case_pattern",
+          "splat_pattern_list"
         ],
         "terminals": [],
         "list": true
@@ -878,7 +934,7 @@
                 "op": "eq",
                 "text": "<<",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -903,7 +959,7 @@
                 "op": "eq",
                 "text": ">>",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -928,7 +984,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -953,7 +1009,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -978,7 +1034,7 @@
                 "op": "eq",
                 "text": "*",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1003,7 +1059,7 @@
                 "op": "eq",
                 "text": "/",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1028,7 +1084,7 @@
                 "op": "eq",
                 "text": "%",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1053,7 +1109,7 @@
                 "op": "eq",
                 "text": "//",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1078,7 +1134,7 @@
                 "op": "eq",
                 "text": "**",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1103,7 +1159,7 @@
                 "op": "eq",
                 "text": "@",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1128,7 +1184,7 @@
                 "op": "eq",
                 "text": "&",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1153,7 +1209,7 @@
                 "op": "eq",
                 "text": "|",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1178,7 +1234,7 @@
                 "op": "eq",
                 "text": "^",
                 "slots": {
-                  "214": 1
+                  "213": 1
                 }
               }
             }
@@ -1348,7 +1404,7 @@
                 "op": "eq",
                 "text": "and",
                 "slots": {
-                  "213": 1
+                  "212": 1
                 }
               }
             }
@@ -1373,7 +1429,7 @@
                 "op": "eq",
                 "text": "or",
                 "slots": {
-                  "213": 1
+                  "212": 1
                 }
               }
             }
@@ -1450,10 +1506,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  226
+                  225
                 ],
                 "slots": {
-                  "229": 0
+                  "228": 0
                 }
               }
             }
@@ -1469,13 +1525,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "call",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -1493,10 +1549,10 @@
       ]
     },
     "case_as_pattern": {
-      "vocab": "pattern.as",
+      "vocab": "pattern.declaration.variable",
       "read": [
         {
-          "vocab": "pattern.as",
+          "vocab": "pattern.declaration.variable",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1639,10 +1695,10 @@
       ]
     },
     "case_list_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1671,6 +1727,39 @@
         "list": false
       }
     },
+    "case_parenthesized_pattern": {
+      "vocab": "pattern.expression.parenthesized",
+      "read": [
+        {
+          "vocab": "pattern.expression.parenthesized",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "pattern",
+          "route": "slot",
+          "slot": "pattern",
+          "path": [
+            {
+              "owner": "case_parenthesized_pattern",
+              "slot": "pattern"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "pattern",
+        "kinds": [
+          "case_pattern"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
     "case_pattern": {
       "container": {
         "slot": "content",
@@ -1684,10 +1773,10 @@
       }
     },
     "case_pattern_list": {
-      "vocab": "pattern.tuple.bare",
+      "vocab": "pattern.expression.collection.tuple.bare",
       "read": [
         {
-          "vocab": "pattern.tuple.bare",
+          "vocab": "pattern.expression.collection.tuple.bare",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1715,23 +1804,24 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
         "slot": "elements",
         "kinds": [
-          "case_pattern"
+          "case_pattern",
+          "splat_pattern_list"
         ],
         "terminals": [],
         "list": true
       }
     },
     "case_tuple_pattern": {
-      "vocab": "pattern.tuple",
+      "vocab": "pattern.expression.collection.tuple",
       "read": [
         {
-          "vocab": "pattern.tuple",
+          "vocab": "pattern.expression.collection.tuple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1754,10 +1844,21 @@
       "container": {
         "slot": "elements",
         "kinds": [
-          "list_pattern_case_patterns"
+          "case_tuple_pattern_elements"
         ],
         "terminals": [],
         "list": false
+      }
+    },
+    "case_tuple_pattern_elements": {
+      "container": {
+        "slot": "item",
+        "kinds": [
+          "case_pattern",
+          "splat_pattern_list"
+        ],
+        "terminals": [],
+        "list": true
       }
     },
     "chevron": {
@@ -1973,12 +2074,12 @@
           "via": [
             {
               "field": "arguments",
-              "kind": "list_pattern_case_patterns",
+              "kind": "class_pattern_arguments",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "list_pattern_case_patterns",
+          "parent": "class_pattern_arguments",
           "slot": "item",
           "multiple": false,
           "path": [
@@ -1987,7 +2088,7 @@
               "slot": "arguments"
             },
             {
-              "owner": "list_pattern_case_patterns",
+              "owner": "class_pattern_arguments",
               "slot": "item"
             }
           ]
@@ -1998,12 +2099,12 @@
           "via": [
             {
               "field": "arguments",
-              "kind": "list_pattern_case_patterns",
+              "kind": "class_pattern_arguments",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "list_pattern_case_patterns",
+          "parent": "class_pattern_arguments",
           "slot": "item",
           "multiple": false,
           "path": [
@@ -2012,12 +2113,22 @@
               "slot": "arguments"
             },
             {
-              "owner": "list_pattern_case_patterns",
+              "owner": "class_pattern_arguments",
               "slot": "item"
             }
           ]
         }
       ]
+    },
+    "class_pattern_arguments": {
+      "container": {
+        "slot": "item",
+        "kinds": [
+          "case_pattern"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "collection_elements": {
       "container": {
@@ -2059,7 +2170,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2085,7 +2196,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2111,7 +2222,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2137,7 +2248,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2163,7 +2274,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2189,7 +2300,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2215,7 +2326,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2241,7 +2352,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2267,7 +2378,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2293,7 +2404,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2319,7 +2430,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2345,7 +2456,7 @@
               "via": [
                 {
                   "slots": {
-                    "218": 1
+                    "217": 1
                   },
                   "anchor": "only"
                 }
@@ -2770,17 +2881,10 @@
       ]
     },
     "complex_pattern": {
-      "vocab": "pattern.complex",
+      "vocab": "pattern.expression.binary.arithmetic",
       "read": [
         {
-          "vocab": "pattern.complex",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "pattern.complex.add",
+          "vocab": "pattern.expression.binary.arithmetic.add",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -2798,14 +2902,14 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "197": 2
+                  "196": 2
                 }
               }
             }
           ]
         },
         {
-          "vocab": "pattern.complex.subtract",
+          "vocab": "pattern.expression.binary.arithmetic.subtract",
           "toplevel": true,
           "within": [],
           "pins": [
@@ -2823,20 +2927,27 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "197": 2
+                  "196": 2
                 }
               }
             }
           ]
+        },
+        {
+          "vocab": "pattern.expression.binary.arithmetic",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
         }
       ],
       "covered": [
         {
-          "path": "pattern.complex",
+          "path": "pattern.expression.binary.arithmetic",
           "cases": 2,
           "refinements": [
-            "pattern.complex.add",
-            "pattern.complex.subtract"
+            "pattern.expression.binary.arithmetic.add",
+            "pattern.expression.binary.arithmetic.subtract"
           ]
         }
       ],
@@ -2864,17 +2975,17 @@
           ]
         },
         {
-          "name": "sign",
+          "name": "negative",
           "route": "presence",
           "via": [],
           "token": "-",
           "path": [
             {
               "owner": "complex_pattern",
-              "slot": "sign"
+              "slot": "negative"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -3006,10 +3117,91 @@
       ]
     },
     "constructor_declaration": {
-      "vocab": "declaration.member.constructor",
+      "vocab": "declaration.function",
       "read": [
         {
           "vocab": "declaration.member.constructor",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "327": 2
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3027,7 +3219,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "typeParameters",
@@ -3061,6 +3253,13 @@
               "slot": "return_type"
             }
           ]
+        },
+        {
+          "name": "name",
+          "route": "kind",
+          "kind": "__init___keyword",
+          "path": null,
+          "spelled": true
         },
         {
           "name": "statements",
@@ -3119,6 +3318,109 @@
             {
               "owner": "suite_inline",
               "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "doc",
+          "route": "nested",
+          "via": [
+            {
+              "field": "item",
+              "kind": "expression_statement",
+              "after": null,
+              "anchor": "first"
+            },
+            {
+              "field": null,
+              "kind": "simple_statements_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "simple_statements",
+              "after": null,
+              "anchor": "first"
+            },
+            {
+              "field": null,
+              "kind": "block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "body",
+              "kind": "suite_block",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "expression_statement",
+          "slot": "content",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "constructor_declaration",
+              "slot": "body"
+            },
+            {
+              "owner": "suite_block",
+              "slot": "block"
+            },
+            {
+              "owner": "block",
+              "slot": "statements",
+              "anchor": "first"
+            },
+            {
+              "owner": "_simple_statements",
+              "slot": "statements"
+            },
+            {
+              "owner": "simple_statements_elements",
+              "slot": "item",
+              "anchor": "first"
+            },
+            {
+              "owner": "expression_statement",
+              "slot": "content"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "constructor_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
             }
           ]
         }
@@ -3223,10 +3525,10 @@
       }
     },
     "default_parameter": {
-      "vocab": "declaration.parameter.defaulted",
+      "vocab": "declaration.parameter",
       "read": [
         {
-          "vocab": "declaration.parameter.defaulted",
+          "vocab": "declaration.parameter",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3271,7 +3573,7 @@
       ],
       "slots": [
         {
-          "name": "expressions",
+          "name": "targets",
           "route": "slot",
           "slot": "expressions",
           "path": [
@@ -3293,10 +3595,10 @@
       }
     },
     "dict_pattern": {
-      "vocab": "pattern.map",
+      "vocab": "pattern.expression.collection.map",
       "read": [
         {
-          "vocab": "pattern.map",
+          "vocab": "pattern.expression.collection.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3330,7 +3632,7 @@
         "slot": "item",
         "kinds": [
           "key_value_pattern",
-          "splat_pattern"
+          "splat_pattern_dictionary"
         ],
         "terminals": [],
         "list": true
@@ -3450,10 +3752,10 @@
       }
     },
     "dictionary_splat_pattern": {
-      "vocab": "pattern.rest.map",
+      "vocab": "pattern.element.spread.map",
       "read": [
         {
-          "vocab": "pattern.rest.map",
+          "vocab": "pattern.element.spread.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3838,7 +4140,7 @@
               "slot": "group"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "type",
@@ -4042,13 +4344,24 @@
           ]
         },
         {
-          "name": "inClauses",
+          "name": "globals",
           "route": "slot",
-          "slot": "in_clause",
+          "slot": "globals",
           "path": [
             {
               "owner": "exec_statement",
-              "slot": "in_clause"
+              "slot": "globals"
+            }
+          ]
+        },
+        {
+          "name": "locals",
+          "route": "slot",
+          "slot": "locals",
+          "path": [
+            {
+              "owner": "exec_statement",
+              "slot": "locals"
             }
           ]
         }
@@ -4086,13 +4399,14 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
         "slot": "elements",
         "kinds": [
-          "expression"
+          "expression",
+          "list_splat"
         ],
         "terminals": [],
         "list": true
@@ -4131,7 +4445,7 @@
                     "op": "count",
                     "min": 2,
                     "slots": {
-                      "306": 0
+                      "305": 0
                     }
                   },
                   {
@@ -4165,13 +4479,14 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
         "slot": "elements",
         "kinds": [
-          "expression"
+          "expression",
+          "list_splat"
         ],
         "terminals": [],
         "list": true
@@ -4297,7 +4612,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "target",
@@ -4331,7 +4646,7 @@
               "slot": "trailing_comma"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -4357,7 +4672,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "target",
@@ -4556,27 +4871,27 @@
               "slot": "debug"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
-          "name": "typeConversion",
+          "name": "conversion",
           "route": "slot",
-          "slot": "type_conversion",
+          "slot": "conversion",
           "path": [
             {
               "owner": "format_expression",
-              "slot": "type_conversion"
+              "slot": "conversion"
             }
           ]
         },
         {
-          "name": "formatSpecifier",
+          "name": "formatSpec",
           "route": "slot",
-          "slot": "format_specifier",
+          "slot": "format_spec",
           "path": [
             {
               "owner": "format_expression",
-              "slot": "format_specifier"
+              "slot": "format_spec"
             }
           ]
         }
@@ -4638,7 +4953,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -4884,10 +5199,10 @@
       ]
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.nullable",
+          "vocab": "type.expression.instantiation.nullable",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4899,7 +5214,7 @@
                 "op": "eq",
                 "text": "Optional",
                 "slots": {
-                  "233": 0
+                  "232": 0
                 }
               }
             },
@@ -4908,7 +5223,7 @@
               "via": [
                 {
                   "slots": {
-                    "233": 1
+                    "232": 1
                   }
                 },
                 {
@@ -4918,7 +5233,7 @@
                 },
                 {
                   "slots": {
-                    "268": 0
+                    "266": 0
                   },
                   "anchor": "only"
                 }
@@ -4926,7 +5241,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  231
+                  230
                 ],
                 "self": true
               }
@@ -4934,7 +5249,7 @@
           ]
         },
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4943,13 +5258,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -5287,13 +5602,13 @@
       ],
       "slots": [
         {
-          "name": "moduleName",
+          "name": "module",
           "route": "slot",
-          "slot": "module_name",
+          "slot": "module",
           "path": [
             {
               "owner": "import_from_statement",
-              "slot": "module_name"
+              "slot": "module"
             }
           ]
         },
@@ -5530,27 +5845,63 @@
               "slot": "debug"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
-          "name": "typeConversion",
+          "name": "conversion",
           "route": "slot",
-          "slot": "type_conversion",
+          "slot": "conversion",
           "path": [
             {
               "owner": "interpolation",
-              "slot": "type_conversion"
+              "slot": "conversion"
             }
           ]
         },
         {
-          "name": "formatSpecifier",
+          "name": "formatSpec",
           "route": "slot",
-          "slot": "format_specifier",
+          "slot": "format_spec",
           "path": [
             {
               "owner": "interpolation",
-              "slot": "format_specifier"
+              "slot": "format_spec"
+            }
+          ]
+        }
+      ]
+    },
+    "key_value_pattern": {
+      "vocab": "pattern.element.pair",
+      "read": [
+        {
+          "vocab": "pattern.element.pair",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "key",
+          "route": "slot",
+          "slot": "key",
+          "path": [
+            {
+              "owner": "key_value_pattern",
+              "slot": "key"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "key_value_pattern",
+              "slot": "value"
             }
           ]
         }
@@ -5569,13 +5920,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "parameter",
           "route": "slot",
-          "slot": "name",
+          "slot": "parameter",
           "path": [
             {
               "owner": "keyword_argument",
-              "slot": "name"
+              "slot": "parameter"
             }
           ]
         },
@@ -5593,10 +5944,10 @@
       ]
     },
     "keyword_pattern": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5605,13 +5956,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "member",
           "route": "slot",
-          "slot": "name",
+          "slot": "member",
           "path": [
             {
               "owner": "keyword_pattern",
-              "slot": "name"
+              "slot": "member"
             }
           ]
         },
@@ -5780,10 +6131,10 @@
       ]
     },
     "list_pattern": {
-      "vocab": "pattern.list",
+      "vocab": "pattern.expression.collection.list",
       "read": [
         {
-          "vocab": "pattern.list",
+          "vocab": "pattern.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5816,7 +6167,8 @@
       "container": {
         "slot": "item",
         "kinds": [
-          "case_pattern"
+          "case_pattern",
+          "splat_pattern_list"
         ],
         "terminals": [],
         "list": true
@@ -5856,10 +6208,10 @@
       }
     },
     "list_splat_pattern": {
-      "vocab": "pattern.rest",
+      "vocab": "pattern.element.spread",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5963,7 +6315,7 @@
       ]
     },
     "method_declaration": {
-      "vocab": "declaration.member.method",
+      "vocab": "declaration.function",
       "read": [
         {
           "vocab": "declaration.member.method",
@@ -5978,7 +6330,7 @@
               "via": [
                 {
                   "slots": {
-                    "321": 0
+                    "331": 0
                   }
                 },
                 {
@@ -5991,7 +6343,7 @@
                 "op": "eq",
                 "text": "typing",
                 "slots": {
-                  "226": 0
+                  "225": 0
                 }
               }
             },
@@ -6000,7 +6352,7 @@
               "via": [
                 {
                   "slots": {
-                    "321": 0
+                    "331": 0
                   }
                 },
                 {
@@ -6013,35 +6365,34 @@
                 "op": "eq",
                 "text": "override",
                 "slots": {
-                  "226": 1
+                  "225": 1
                 }
               }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.member.method",
-          "toplevel": false,
-          "within": [
-            "decorated_definition_class_declaration"
-          ],
-          "pins": [],
-          "test": [
+            },
             {
-              "up": 1,
+              "up": 0,
               "via": [
                 {
                   "slots": {
-                    "321": 0
+                    "373": 3
                   }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
                 }
               ],
               "plan": {
                 "op": "eq",
-                "text": "staticmethod",
-                "slots": {
-                  "184": 0
-                }
+                "text": "self",
+                "self": true
               }
             }
           ]
@@ -6059,7 +6410,7 @@
               "via": [
                 {
                   "slots": {
-                    "321": 0
+                    "331": 0
                   }
                 }
               ],
@@ -6070,11 +6421,207 @@
                   "184": 0
                 }
               }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
             }
           ]
         },
         {
-          "vocab": "declaration.member.property.getter",
+          "vocab": "declaration.member.accessor.setter",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "and",
+                "of": [
+                  {
+                    "op": "count",
+                    "min": 2,
+                    "slots": {
+                      "197": 0
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "of": {
+                      "op": "count",
+                      "min": 3,
+                      "slots": {
+                        "197": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "331": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "184": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "setter",
+                "slots": {
+                  "225": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "not",
+                "of": {
+                  "op": "is",
+                  "types": [
+                    263,
+                    262
+                  ],
+                  "slots": {
+                    "197": 0
+                  }
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.accessor.getter",
           "toplevel": false,
           "within": [
             "decorated_definition_class_declaration"
@@ -6086,7 +6633,7 @@
               "via": [
                 {
                   "slots": {
-                    "321": 0
+                    "331": 0
                   }
                 }
               ],
@@ -6103,7 +6650,7 @@
               "via": [
                 {
                   "slots": {
-                    "359": 3
+                    "373": 3
                   }
                 },
                 {
@@ -6113,7 +6660,7 @@
                 },
                 {
                   "slots": {
-                    "198": 0
+                    "197": 0
                   },
                   "anchor": "only"
                 }
@@ -6129,14 +6676,14 @@
               "via": [
                 {
                   "slots": {
-                    "359": 3
+                    "373": 3
                   }
                 }
               ],
               "plan": {
                 "op": "is",
                 "types": [
-                  198
+                  197
                 ],
                 "slots": {
                   "171": 0
@@ -6148,7 +6695,7 @@
               "via": [
                 {
                   "slots": {
-                    "359": 3
+                    "373": 3
                   }
                 },
                 {
@@ -6158,7 +6705,7 @@
                 },
                 {
                   "slots": {
-                    "198": 0
+                    "197": 0
                   },
                   "anchor": "only"
                 }
@@ -6174,7 +6721,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.setter",
+          "vocab": "declaration.member.method.class",
           "toplevel": false,
           "within": [
             "decorated_definition_class_declaration"
@@ -6186,21 +6733,197 @@
               "via": [
                 {
                   "slots": {
-                    "321": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "184": 0
+                    "331": 0
                   }
                 }
               ],
               "plan": {
                 "op": "eq",
-                "text": "setter",
+                "text": "classmethod",
                 "slots": {
-                  "226": 1
+                  "184": 0
                 }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "cls",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "331": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "staticmethod",
+                "slots": {
+                  "184": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
               }
             }
           ]
@@ -6218,8 +6941,34 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "359": 1
+                  "373": 1
                 }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
               }
             }
           ],
@@ -6232,7 +6981,99 @@
           }
         },
         {
-          "vocab": "declaration.member.constructor",
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^__.*__$",
+                "slots": {
+                  "373": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  197
+                ],
+                "slots": {
+                  "171": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "373": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "171": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "197": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.special",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6242,9 +7083,9 @@
               "via": [],
               "plan": {
                 "op": "eq",
-                "text": "__init__",
+                "text": "__new__",
                 "slots": {
-                  "359": 1
+                  "373": 1
                 }
               }
             }
@@ -6260,24 +7101,55 @@
               "up": 0,
               "via": [],
               "plan": {
-                "op": "match",
-                "pattern": "^__(?<stem>.*)__$",
+                "op": "eq",
+                "text": "__init_subclass__",
                 "slots": {
-                  "359": 1
+                  "373": 1
                 }
               }
             }
-          ],
-          "template": {
-            "target": "name",
-            "template": "__${string}__",
-            "holes": [
-              "stem"
-            ]
-          }
+          ]
         },
         {
-          "vocab": "declaration.member.method",
+          "vocab": "declaration.member.method.special",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "__class_getitem__",
+                "slots": {
+                  "373": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.constructor",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "__init__",
+                "slots": {
+                  "373": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6295,7 +7167,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "async",
@@ -6307,7 +7179,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "name",
@@ -6501,6 +7373,78 @@
               "slot": "content"
             }
           ]
+        },
+        {
+          "name": "parameter",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
+            }
+          ]
+        },
+        {
+          "name": "parameters",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "parameters_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "parameters",
+              "kind": "parameters",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "parameters_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "parameters"
+            },
+            {
+              "owner": "parameters",
+              "slot": "elements"
+            },
+            {
+              "owner": "parameters_elements",
+              "slot": "item",
+              "anchor": "rest"
+            }
+          ]
         }
       ]
     },
@@ -6578,11 +7522,47 @@
         "slot": "name",
         "kinds": [
           "dotted_name",
-          "aliased_import"
+          "namespace_import_declaration"
         ],
         "terminals": [],
         "list": true
       }
+    },
+    "namespace_import_declaration": {
+      "vocab": "declaration.import.namespace",
+      "read": [
+        {
+          "vocab": "declaration.import.namespace",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "module",
+          "route": "slot",
+          "slot": "module",
+          "path": [
+            {
+              "owner": "namespace_import_declaration",
+              "slot": "module"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "namespace_import_declaration",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
     },
     "none": {
       "vocab": "literal.null",
@@ -6779,6 +7759,39 @@
         }
       ]
     },
+    "parenthesized_pattern": {
+      "vocab": "pattern.expression.parenthesized",
+      "read": [
+        {
+          "vocab": "pattern.expression.parenthesized",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "pattern",
+          "route": "slot",
+          "slot": "pattern",
+          "path": [
+            {
+              "owner": "parenthesized_pattern",
+              "slot": "pattern"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "pattern",
+        "kinds": [
+          "_pattern_without_splat"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
     "pass_statement": {
       "vocab": "statement.empty",
       "read": [
@@ -6793,10 +7806,10 @@
       "slots": []
     },
     "pattern_list": {
-      "vocab": "pattern.tuple.bare",
+      "vocab": "pattern.expression.collection.tuple.bare",
       "read": [
         {
-          "vocab": "pattern.tuple.bare",
+          "vocab": "pattern.expression.collection.tuple.bare",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6824,7 +7837,7 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -6926,7 +7939,7 @@
           ]
         },
         {
-          "name": "trailingComma",
+          "name": "suppressNewline",
           "route": "delimiter",
           "delimiter": 2,
           "path": [
@@ -6935,7 +7948,7 @@
               "slot": "arguments"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -6963,7 +7976,7 @@
           ]
         },
         {
-          "name": "trailingComma",
+          "name": "suppressNewline",
           "route": "delimiter",
           "delimiter": 2,
           "path": [
@@ -6972,7 +7985,7 @@
               "slot": "arguments"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
@@ -7033,13 +8046,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "module",
           "route": "slot",
-          "slot": "name",
+          "slot": "module",
           "path": [
             {
               "owner": "relative_import",
-              "slot": "name"
+              "slot": "module"
             }
           ]
         },
@@ -7264,10 +8277,10 @@
       }
     },
     "splat_pattern_dictionary": {
-      "vocab": "pattern.rest.map",
+      "vocab": "pattern.element.spread.map",
       "read": [
         {
-          "vocab": "pattern.rest.map",
+          "vocab": "pattern.element.spread.map",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7286,13 +8299,21 @@
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "pattern",
+        "kinds": [
+          "identifier"
+        ],
+        "terminals": [],
+        "list": false
+      }
     },
     "splat_pattern_list": {
-      "vocab": "pattern.rest",
+      "vocab": "pattern.element.spread",
       "read": [
         {
-          "vocab": "pattern.rest",
+          "vocab": "pattern.element.spread",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7354,7 +8375,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[tT]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7365,7 +8386,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7376,7 +8397,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7395,7 +8416,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[fF]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7406,7 +8427,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7417,7 +8438,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7436,7 +8457,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[bB]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7447,7 +8468,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7458,7 +8479,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7477,7 +8498,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[tT]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7488,7 +8509,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7507,7 +8528,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[tT]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7518,7 +8539,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7537,7 +8558,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[fF]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7548,7 +8569,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7567,7 +8588,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[fF]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7578,7 +8599,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7597,7 +8618,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[bB]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7608,7 +8629,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7627,7 +8648,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[bB]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7638,7 +8659,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7657,7 +8678,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             },
@@ -7668,7 +8689,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7687,7 +8708,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[tT]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7706,7 +8727,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[fF]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7725,7 +8746,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[bB]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7744,7 +8765,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[rR]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7763,7 +8784,7 @@
                 "op": "match",
                 "pattern": "^[a-zA-Z]*[uU]",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7782,7 +8803,7 @@
                 "op": "match",
                 "pattern": "\"\"\"|'''",
                 "slots": {
-                  "253": 0
+                  "252": 0
                 }
               }
             }
@@ -7835,71 +8856,6 @@
         }
       ],
       "slots": []
-    },
-    "subjects": {
-      "read": [
-        {
-          "vocab": "expression.collection.tuple.bare",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "or",
-                "of": [
-                  {
-                    "op": "count",
-                    "min": 2,
-                    "slots": {
-                      "266": 0
-                    }
-                  },
-                  {
-                    "op": "delimiter",
-                    "delimiter": 2
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "slots": [
-        {
-          "name": "elements",
-          "route": "slot",
-          "slot": "elements",
-          "path": [
-            {
-              "owner": "subjects",
-              "slot": "elements"
-            }
-          ]
-        },
-        {
-          "name": "trailingComma",
-          "route": "delimiter",
-          "delimiter": 2,
-          "items": {
-            "owner": "subjects",
-            "slot": "elements"
-          },
-          "path": null,
-          "flag": true
-        }
-      ],
-      "container": {
-        "slot": "elements",
-        "kinds": [
-          "expression"
-        ],
-        "terminals": [],
-        "list": false,
-        "refined": true
-      }
     },
     "subscript": {
       "vocab": "expression.subscript",
@@ -7955,7 +8911,7 @@
                     "op": "count",
                     "min": 2,
                     "slots": {
-                      "272": 0
+                      "270": 0
                     }
                   },
                   {
@@ -7989,14 +8945,15 @@
             "slot": "elements"
           },
           "path": null,
-          "flag": true
+          "modifier": true
         }
       ],
       "container": {
         "slot": "elements",
         "kinds": [
           "expression",
-          "slice"
+          "slice",
+          "list_splat"
         ],
         "terminals": [],
         "list": false,
@@ -8373,10 +9330,10 @@
       }
     },
     "tuple_pattern": {
-      "vocab": "pattern.tuple",
+      "vocab": "pattern.expression.collection.tuple",
       "read": [
         {
-          "vocab": "pattern.tuple",
+          "vocab": "pattern.expression.collection.tuple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8419,7 +9376,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "expression",
+          "_annotation_expression",
           "splat_type",
           "generic_type",
           "union_type",
@@ -8623,10 +9580,10 @@
       }
     },
     "typed_default_parameter": {
-      "vocab": "declaration.parameter.typed_default",
+      "vocab": "declaration.parameter",
       "read": [
         {
-          "vocab": "declaration.parameter.typed_default",
+          "vocab": "declaration.parameter",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8670,10 +9627,10 @@
       ]
     },
     "typed_parameter": {
-      "vocab": "declaration.parameter.typed",
+      "vocab": "declaration.parameter",
       "read": [
         {
-          "vocab": "declaration.parameter.typed",
+          "vocab": "declaration.parameter",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8737,7 +9694,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "215": 0
+                  "214": 0
                 }
               }
             }
@@ -8762,7 +9719,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "215": 0
+                  "214": 0
                 }
               }
             }
@@ -8787,7 +9744,7 @@
                 "op": "eq",
                 "text": "~",
                 "slots": {
-                  "215": 0
+                  "214": 0
                 }
               }
             }
@@ -8827,10 +9784,10 @@
       ]
     },
     "union_pattern": {
-      "vocab": "pattern.or",
+      "vocab": "pattern.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "pattern.or",
+          "vocab": "pattern.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8839,34 +9796,47 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "patterns",
           "route": "slot",
-          "slot": "left",
+          "slot": "patterns",
           "path": [
             {
               "owner": "union_pattern",
-              "slot": "left"
-            }
-          ]
-        },
-        {
-          "name": "right",
-          "route": "slot",
-          "slot": "right",
-          "path": [
-            {
-              "owner": "union_pattern",
-              "slot": "right"
+              "slot": "patterns"
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "patterns",
+        "kinds": [
+          "class_pattern",
+          "union_pattern",
+          "case_list_pattern",
+          "case_tuple_pattern",
+          "dict_pattern",
+          "string",
+          "concatenated_string",
+          "true",
+          "false",
+          "none",
+          "integer",
+          "float",
+          "simple_pattern_negative",
+          "complex_pattern",
+          "dotted_name",
+          "wildcard_pattern",
+          "case_parenthesized_pattern"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "union_type": {
-      "vocab": "type.union",
+      "vocab": "type.expression.binary.logical.or",
       "read": [
         {
-          "vocab": "type.union",
+          "vocab": "type.expression.binary.logical.or",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8875,28 +9845,27 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "types",
           "route": "slot",
-          "slot": "left",
+          "slot": "types",
           "path": [
             {
               "owner": "union_type",
-              "slot": "left"
-            }
-          ]
-        },
-        {
-          "name": "right",
-          "route": "slot",
-          "slot": "right",
-          "path": [
-            {
-              "owner": "union_type",
-              "slot": "right"
+              "slot": "types"
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "types",
+        "kinds": [
+          "primary_expression",
+          "generic_type",
+          "member_type"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "while_statement": {
       "vocab": "statement.loop.while",
@@ -9199,7 +10168,7 @@
       "container": {
         "slot": "value",
         "kinds": [
-          "expression"
+          "_expression_without_named"
         ],
         "terminals": [],
         "list": false
@@ -9227,7 +10196,7 @@
               "slot": "async"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "resources",
@@ -9320,7 +10289,7 @@
                   313
                 ],
                 "slots": {
-                  "225": 0
+                  "224": 0
                 }
               }
             }
@@ -9395,27 +10364,27 @@
       },
       {
         "depth": 2,
-        "paths": 71,
-        "kinds": 70,
+        "paths": 64,
+        "kinds": 64,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 69,
-        "kinds": 60,
-        "refinements": 38
+        "paths": 71,
+        "kinds": 59,
+        "refinements": 34
       },
       {
         "depth": 4,
-        "paths": 66,
-        "kinds": 20,
-        "refinements": 30
+        "paths": 77,
+        "kinds": 29,
+        "refinements": 34
       },
       {
         "depth": 5,
-        "paths": 9,
-        "kinds": 7,
-        "refinements": 9
+        "paths": 14,
+        "kinds": 12,
+        "refinements": 12
       },
       {
         "depth": 6,

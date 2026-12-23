@@ -23,6 +23,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -7873,7 +7874,8 @@ export function coerceToFinallyClause<const I extends T.FinallyClause.Loose | un
 export function coerceToFinallyClause(input?: undefined): ReturnType<typeof F.buildFinallyClause>;
 
 export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.buildFinallyClause> {
-	if (args.length > 1) return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.FinallyClause, TSKindId.Block))
+		return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.FinallyClause.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FinallyClause))
 		return input as unknown as ReturnType<typeof F.buildFinallyClause>;
@@ -7906,7 +7908,8 @@ export function coerceToUnsafeStatement<const I extends T.UnsafeStatement.Loose 
 export function coerceToUnsafeStatement(input?: undefined): ReturnType<typeof F.buildUnsafeStatement>;
 
 export function coerceToUnsafeStatement(...args: unknown[]): ReturnType<typeof F.buildUnsafeStatement> {
-	if (args.length > 1) return F.buildUnsafeStatement(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.UnsafeStatement, TSKindId.Block))
+		return F.buildUnsafeStatement(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.UnsafeStatement.Loose | undefined;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'block', TSKindId.UnsafeStatement))
 		currentHandle()?.admit?.(TSKindId.UnsafeStatement, [input], undefined, true);
@@ -15451,7 +15454,7 @@ export function coerceToDeclarationListBodyWithBody(
 export function coerceToDeclarationListBodyWithBody(
 	...args: unknown[]
 ): ReturnType<typeof F.buildDeclarationListBodyWithBody> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.DeclarationListBodyWithBody, TSKindId.DeclarationList))
 		return F.buildDeclarationListBodyWithBody(
 			coerceToDeclarationList(...(args as Parameters<typeof coerceToDeclarationList>))
 		);

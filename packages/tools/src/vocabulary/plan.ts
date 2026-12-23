@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, HOST_NAMESPACES, isKind, lineageOf, namePaths, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -22,8 +22,9 @@ export interface Plan {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly shared: ReadonlyMap<string, Feature>;
 	readonly owned: ReadonlyMap<string, ReadonlyMap<string, Owned>>;
-	readonly flags: ReadonlyMap<string, ReadonlyMap<string, Feature | undefined>>;
+	readonly modifiers: ReadonlyMap<string, ReadonlyMap<string, Feature | undefined>>;
 	readonly levels: ReadonlyMap<string, readonly string[]>;
+	readonly crossings: readonly string[];
 	readonly issues: readonly string[];
 	readonly notes: readonly string[];
 }
@@ -49,6 +50,9 @@ export function closure(name: string, features: ReadonlyMap<string, Feature>): S
 	visit(name);
 	return out;
 }
+
+const extending = (descendant: Feature | undefined, ancestor: Feature | undefined, features: ReadonlyMap<string, Feature>): boolean =>
+	descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
 
 export function plan(source: VocabularySource): Plan {
 	const issues: string[] = [];
@@ -116,6 +120,7 @@ export function plan(source: VocabularySource): Plan {
 	const flags = new Map([...kinds.keys()].map((path) => [path, flagsOf(path, lines, declarations, owned)] as const));
 	const flagsAt = flagsAtOf(kinds, flags);
 	issues.push(...flagSegments(kinds, flagsAt));
+	issues.push(...flagOwners(declarations, owned, lines, features));
 	issues.push(...synonymCollisions(source.synonyms, kinds, declarations, lines, flagsAt));
 	for (const [path, slots] of owned) {
 		for (const [name, o] of slots) {
@@ -126,11 +131,9 @@ export function plan(source: VocabularySource): Plan {
 				if (by === o.feature || (by === undefined && list.every((d) => d.gated))) continue;
 				const declaring = by ?? kinds.get(other)?.feature;
 				const declarer = by?.name ?? `the kind, which ${owner(declaring)} adds,`;
-				const extending = (descendant: Feature | undefined, ancestor: Feature | undefined): boolean =>
-					descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
-				if (lines.get(other)?.includes(path) && !extending(declaring, o.feature))
+				if (lines.get(other)?.includes(path) && !extending(declaring, o.feature, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which inherits it, without extending ${o.feature.name}`);
-				if (lines.get(path)?.includes(other) && !extending(o.feature, declaring))
+				if (lines.get(path)?.includes(other) && !extending(o.feature, declaring, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which it inherits from, and ${o.feature.name} does not extend ${owner(declaring)}`);
 			}
 		}
@@ -146,6 +149,7 @@ export function plan(source: VocabularySource): Plan {
 
 	const aliases = declaredAliases(source);
 	issues.push(...aliasIssues(aliases, kinds));
+	const crossings = crossingsOf(aliases, declarations, namePaths(declaredKinds.map(({ d }) => d)));
 	const levelArms = levels([...kinds.values()], aliases);
 	const shared = new Map<string, Feature>();
 	for (const feature of features.values()) {
@@ -158,7 +162,7 @@ export function plan(source: VocabularySource): Plan {
 		}
 	}
 
-	return { features, kinds, aliases, shared, owned, flags, levels: levelArms, issues, notes };
+	return { features, kinds, aliases, shared, owned, modifiers: flags, levels: levelArms, crossings, issues, notes };
 }
 
 const topSegment = (path: string): string => path.replace(/\..*$/, '');
@@ -168,6 +172,12 @@ const lastPathSegment = (path: string): string => path.slice(path.lastIndexOf('.
 function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<string, Kind>): string[] {
 	const out: string[] = [];
 	const holds = (at: string): boolean => [...kinds.keys()].some((path) => path.startsWith(`${at}.`));
+	const names = (namespace: string, segment: string): boolean =>
+		[...kinds.keys()].some((path) => path.startsWith(`${namespace}.`) && path.slice(namespace.length + 1).split('.').includes(segment));
+	const mayDepart = (alias: VocabularyAlias): boolean => {
+		const [root, segment] = [topSegment(alias.path), lastPathSegment(alias.target)];
+		return (SUB_GRAMMARS.has(root) && topSegment(alias.target) === root) || names(alias.path.slice(0, alias.path.lastIndexOf('.')), segment);
+	};
 	const ownerOf = (alias: VocabularyAlias): string => alias.feature ?? 'the base';
 	const seen = new Map<string, VocabularyAlias>();
 	for (const alias of aliases) {
@@ -180,13 +190,35 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 			out.push(`${alias.path}: its target ${alias.target} is neither a kind nor a namespace`);
 			continue;
 		}
-		if (lastPathSegment(alias.path) !== lastPathSegment(alias.target)) out.push(`${alias.path}: an alias path is its namespace and its target's last segment, and its target is ${alias.target}`);
+		if (lastPathSegment(alias.path) !== lastPathSegment(alias.target) && !mayDepart(alias)) out.push(`${alias.path}: an alias path is its namespace and its target's last segment, and its target is ${alias.target}`);
 		const named = alias.targetName.replace(/\.Any$/, '');
 		const expected = holds(alias.target) ? `${named}.Any` : named;
 		if (alias.targetName !== expected) out.push(`${alias.path}: its target is written V.${alias.targetName}; write V.${expected}, which covers what lies beneath ${alias.target}`);
 		if ([alias.target, ...aliasTargets(alias.target, aliases)].some((at) => under(alias.path, at))) out.push(`${alias.path}: the alias to ${alias.target} closes a cycle; inclusion is a DAG`);
 	}
 	return out;
+}
+
+const levelOf = (path: string): string | undefined => {
+	const root = topSegment(path);
+	return HOST_NAMESPACES.has(root) ? 'host' : SUB_GRAMMARS.has(root) ? root : undefined;
+};
+
+function crossingsOf(aliases: readonly VocabularyAlias[], declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>, pathOf: (name: string) => string): string[] {
+	const out: string[] = [];
+	for (const alias of aliases) {
+		const at = levelOf(alias.path);
+		const to = levelOf(alias.target);
+		if (at !== undefined && to !== undefined && at !== to) out.push(`${alias.path}: its target ${alias.target} lies across a sub-grammar boundary`);
+	}
+	for (const [path, byName] of declarations) {
+		for (const [name, list] of byName) {
+			const spelled = list.flatMap(({ slot }) => slot.references.filter((reference) => !lastPathSegment(reference).startsWith(ANY_WITH)));
+			const roots = [...new Set(spelled.map((reference) => topSegment(pathOf(reference))))].filter((root) => levelOf(root) !== undefined).sort(byCodepoint);
+			if (new Set(roots.map(levelOf)).size > 1) out.push(`${path}.${name}: its type spells kinds of ${roots.slice(0, -1).join(', ')} and ${roots.at(-1)} outside an AnyWith type`);
+		}
+	}
+	return out.sort(byCodepoint);
 }
 
 function restatedAt(path: string, lines: ReadonlyMap<string, readonly string[]>, declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>): string[] {
@@ -274,7 +306,7 @@ function flagsOf(
 		for (const [name, list] of declarations.get(line) ?? []) {
 			if (seen.has(name)) continue;
 			seen.add(name);
-			if (list.some((d) => d.slot.flag)) flags.set(name, owned.get(line)?.get(name)?.feature);
+			if (list.some((d) => d.slot.modifier)) flags.set(name, owned.get(line)?.get(name)?.feature);
 		}
 	}
 	return flags;
@@ -293,13 +325,36 @@ function flagsAtOf(kinds: ReadonlyMap<string, Kind>, flags: ReadonlyMap<string, 
 	};
 }
 
+function flagOwners(
+	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
+	owned: ReadonlyMap<string, ReadonlyMap<string, Owned>>,
+	lines: ReadonlyMap<string, readonly string[]>,
+	features: ReadonlyMap<string, Feature>
+): string[] {
+	const holders = new Map<string, Map<string, Feature | undefined>>();
+	for (const [path, byName] of declarations)
+		for (const [name, list] of byName) {
+			if (!list.some((d) => d.slot.modifier)) continue;
+			const at = holders.get(name) ?? new Map<string, Feature | undefined>();
+			holders.set(name, at.set(path, owned.get(path)?.get(name)?.feature ?? list.find((d) => !d.gated)?.by));
+		}
+	const beneathOnly = (path: string, above: string): boolean => path !== above && under(path, above) && lines.get(path)?.includes(above) !== true;
+	return [...holders].flatMap(([name, at]) =>
+		[...at].flatMap(([path, by]) =>
+			[...at]
+				.filter(([above, aboveBy]) => beneathOnly(path, above) && by !== aboveBy && !extending(by, aboveBy, features))
+				.map(([above, aboveBy]) => `${path}: ${owner(by)} declares the modifier ${name}, and ${owner(aboveBy)} declares it at ${above}, above it`)
+		)
+	);
+}
+
 function flagSegments(kinds: ReadonlyMap<string, Kind>, flagsAt: (prefix: string) => ReadonlySet<string>): string[] {
 	const out = new Set<string>();
 	for (const path of kinds.keys()) {
 		const segments = path.split('.');
 		for (const [i, segment] of segments.entries()) {
 			const prefix = segments.slice(0, i).join('.');
-			if (i > 0 && flagsAt(prefix).has(segment)) out.add(`${prefix}.${segment}: ${segment} is a flag of ${prefix}`);
+			if (i > 0 && flagsAt(prefix).has(segment)) out.add(`${prefix}.${segment}: ${segment} is a modifier of ${prefix}`);
 		}
 	}
 	return [...out];
@@ -312,7 +367,7 @@ function synonymCollisions(
 	kinds: ReadonlyMap<string, Kind>,
 	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
 	lines: ReadonlyMap<string, readonly string[]>,
-	flagsAt: (prefix: string) => ReadonlySet<string>
+	modifiersAt: (prefix: string) => ReadonlySet<string>
 ): string[] {
 	const out: string[] = [];
 	const children = pathChildren(kinds.keys());
@@ -321,7 +376,7 @@ function synonymCollisions(
 	const spelling = (owner: string, word: string): void => {
 		if (!SEGMENT.test(word)) out.push(`${owner}: the synonym ${word} is not spelled as a segment, in lower case with its words joined by _`);
 	};
-	const flagSynonyms = (flag: string): readonly string[] => synonyms.flags.get(flag) ?? [];
+	const flagSynonyms = (flag: string): readonly string[] => synonyms.modifiers.get(flag) ?? [];
 	for (const [level, table] of synonyms.levels) {
 		for (const [canonical, words] of table) {
 			for (const word of words) spelling(`${level}.${canonical}`, word);
@@ -330,37 +385,37 @@ function synonymCollisions(
 			for (const position of positions) {
 				const parent = position.slice(0, position.lastIndexOf('.'));
 				const siblings = [...(children.get(parent) ?? [])].filter((sibling) => sibling !== canonical);
-				const flags = [...flagsAt(parent)];
+				const flags = [...modifiersAt(parent)];
 				for (const word of words) {
 					if (siblings.includes(word)) out.push(`${position}: the synonym ${word} is the sibling segment ${parent}.${word}`);
 					for (const sibling of siblings.filter((other) => byCodepoint(canonical, other) < 0 && table.get(other)?.includes(word) === true))
 						out.push(`${position}: the synonym ${word} is also a synonym of the sibling ${parent}.${sibling}`);
-					for (const flag of flags.filter((name) => camel(word) === name)) out.push(`${position}: the synonym ${word} is the flag ${flag}, which ${parent} has`);
+					for (const flag of flags.filter((name) => camel(word) === name)) out.push(`${position}: the synonym ${word} is the modifier ${flag}, which ${parent} has`);
 					for (const flag of flags.filter((name) => flagSynonyms(name).includes(word)))
-						out.push(`${position}: the synonym ${word} is a synonym of the flag ${flag}, which ${parent} has`);
+						out.push(`${position}: the synonym ${word} is a synonym of the modifier ${flag}, which ${parent} has`);
 				}
 			}
 		}
 	}
-	const allFlags = new Set([...kinds.keys()].flatMap((path) => [...flagsAt(path)]));
-	for (const [flag, words] of synonyms.flags) {
-		if (!allFlags.has(flag)) out.push(`#${flag}: the flags' synonyms name it, and no kind has it as a flag`);
-		const holders = [...kinds.keys()].filter((path) => flagsAt(path).has(flag));
+	const allFlags = new Set([...kinds.keys()].flatMap((path) => [...modifiersAt(path)]));
+	for (const [flag, words] of synonyms.modifiers) {
+		if (!allFlags.has(flag)) out.push(`#${flag}: the modifiers' synonyms name it, and no kind has it as a modifier`);
+		const holders = [...kinds.keys()].filter((path) => modifiersAt(path).has(flag));
 		for (const word of words) {
 			spelling(`#${flag}`, word);
-			if (allFlags.has(camel(word))) out.push(`#${flag}: the synonym ${word} is the flag ${camel(word)}`);
-			for (const [other, theirs] of synonyms.flags)
-				if (byCodepoint(flag, other) < 0 && theirs.includes(word)) out.push(`#${flag}: the synonym ${word} is also a synonym of the flag ${other}`);
+			if (allFlags.has(camel(word))) out.push(`#${flag}: the synonym ${word} is the modifier ${camel(word)}`);
+			for (const [other, theirs] of synonyms.modifiers)
+				if (byCodepoint(flag, other) < 0 && theirs.includes(word)) out.push(`#${flag}: the synonym ${word} is also a synonym of the modifier ${other}`);
 			const slotHolders = holders.filter(
 				(holder) => camel(word) !== flag && (lines.get(holder) ?? []).some((at) => declarations.get(at)?.has(camel(word)) === true)
 			);
-			if (slotHolders.length > 0) out.push(`#${flag}: the synonym ${word} is a slot of ${slotHolders.join(', ')}, which have the flag`);
+			if (slotHolders.length > 0) out.push(`#${flag}: the synonym ${word} is a slot of ${slotHolders.join(', ')}, which have the modifier`);
 			const beneath = [...children].flatMap(([parent, segments]) =>
-				!flagsAt(parent).has(flag)
+				!modifiersAt(parent).has(flag)
 					? []
 					: [...segments].filter((child) => child === word || synonyms.levels.get(topSegment(parent))?.get(child)?.includes(word) === true).map((child) => `${parent}.${child}`)
 			);
-			if (beneath.length > 0) out.push(`#${flag}: the synonym ${word} spells ${beneath.join(', ')}, beneath kinds that have the flag`);
+			if (beneath.length > 0) out.push(`#${flag}: the synonym ${word} spells ${beneath.join(', ')}, beneath kinds that have the modifier`);
 		}
 	}
 	return out;

@@ -188,7 +188,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			{ joins: NO_JOINS }
 		).nodeRs.contents;
 
-		expect(emitted).toContain('leading: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written.if_asked(node.delimiter()),');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 		expect(emitted).toMatch(/let member_separator: fn\(KindId\) -> &'static str = \|kind\| match kind \{ KindId\(3\) => ",", KindId\(4\) => ";", _ => [^}]+ \};/);
 		expect(emitted).toContain('token: node.separator_kind().map_or(');
@@ -224,7 +224,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).toContain('_ => ";" };');
 	});
 
-	it('hardcodes leading: true for a mandatory leading flank while trailing still reads the wire-captured optional flank', () => {
+	it('always writes a mandatory leading flank while trailing still reads the wire-captured optional flank', () => {
 		const rule: SeparatedListElementRule = {
 			type: SYMBOL,
 			name: 'member',
@@ -240,7 +240,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			{ joins: NO_JOINS }
 		).nodeRs.contents;
 
-		expect(emitted).toContain('leading: true,');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 		// A 'mandatory' flank has no per-instance capture — no leading_sep field.
 		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
@@ -262,7 +262,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			{ joins: NO_JOINS }
 		).nodeRs.contents;
 
-		expect(emitted).toContain('leading: false,');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 		expect(emitted).toMatch(/token: ",",/);
 		expect(emitted).not.toContain('separator: match node.separator_kind');
@@ -284,7 +284,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			{ joins: NO_JOINS }
 		).nodeRs.contents;
 
-		expect(emitted).toContain('leading: false,');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 	});
 
@@ -304,7 +304,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			{ joins: NO_JOINS }
 		).nodeRs.contents;
 
-		expect(emitted).toContain('leading: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::Written.if_asked(node.delimiter()),');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
@@ -320,7 +320,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 
 		expect(emitted).not.toContain('pub delimiter:');
 		expect(emitted).not.toContain('pub separator_kind:');
-		expect(emitted).toContain('leading: false,');
+		expect(emitted).toContain('leading: ::sittir_core::view::Leading::No,');
 		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 		expect(emitted).not.toContain('separator: match node.separator_kind');
 	});

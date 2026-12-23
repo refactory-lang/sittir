@@ -12,7 +12,7 @@ export const COMPOSITIONS = 'compositions.ts';
 export const compositionOf = (grammar: string): string => `${grammarDisplayName(grammar)}Features`;
 export const FEATURES = 'features';
 export const FLAG = 'Flag';
-export const FLAGGED = 'Flagged';
+export const FLAGGED = 'Modified';
 export const TEXT = 'Text';
 export const TEXTS = 'texts';
 export const TEXT_PATHS = 'TextPaths';
@@ -28,7 +28,7 @@ export interface DeclaredSlot {
 	readonly optional: boolean;
 	readonly type: string;
 	readonly arity?: SlotArity;
-	readonly flag: boolean;
+	readonly modifier: boolean;
 	readonly references: readonly string[];
 	readonly literals: readonly string[];
 	readonly keys?: readonly string[];
@@ -83,7 +83,7 @@ export type SynonymTable = ReadonlyMap<string, readonly string[]>;
 
 export interface Synonyms {
 	readonly levels: ReadonlyMap<string, SynonymTable>;
-	readonly flags: SynonymTable;
+	readonly modifiers: SynonymTable;
 }
 
 export interface VocabularySource {
@@ -106,7 +106,7 @@ export type SlotArity = 'list' | 'either';
 export interface VocabularySlot {
 	readonly optional: boolean;
 	readonly arity?: SlotArity;
-	readonly flag: boolean;
+	readonly modifier: boolean;
 	readonly slot?: true;
 	readonly features?: readonly string[];
 	readonly excluded?: true;
@@ -138,7 +138,8 @@ export interface Vocabulary {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly namespaces: ReadonlySet<string>;
 	readonly shortened: ReadonlySet<string>;
-	readonly flags: ReadonlySet<string>;
+	readonly subNamespaces: ReadonlySet<string>;
+	readonly modifiers: ReadonlySet<string>;
 	readonly synonyms: Synonyms;
 	slots(path: string): ReadonlyMap<string, VocabularySlot>;
 	featuresOf(composition: string): ReadonlySet<string>;
@@ -202,13 +203,13 @@ export async function readVocabularySource(dir: string): Promise<VocabularySourc
 			if (d.qname === TEXT_PATHS) texts.push(...(d.slots.find((slot) => slot.name === TEXTS)?.keys ?? []));
 		}
 	}
-	if (flags.length > 1) throw new Error(`vocabulary: ${FLAG}${SYNONYMS} is declared ${flags.length} times; the flags have one table`);
+	if (flags.length > 1) throw new Error(`vocabulary: ${FLAG}${SYNONYMS} is declared ${flags.length} times; the modifiers have one table`);
 	const root = join(dir, FEATURES);
 	return {
 		kinds,
 		aliases,
 		modules,
-		synonyms: { levels, flags: flags[0] === undefined ? new Map() : synonymTable(flags[0]) },
+		synonyms: { levels, modifiers: flags[0] === undefined ? new Map() : synonymTable(flags[0]) },
 		features: existsSync(root) ? await readFeatures(dir, sources) : [],
 		compositions,
 		texts: texts.sort(byCodepoint)
@@ -369,17 +370,29 @@ export function vocabularyShortened(paths: Iterable<string>, membersOf: (path: s
 	return new Set([...vocabularyNamespaces(kinds)].filter(unique));
 }
 
+export const HOST_NAMESPACES: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
+
+export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
+
+export function vocabularySubNamespaces(kinds: Iterable<string>): ReadonlySet<string> {
+	const paths = [...kinds].map((path) => path.split('.'));
+	const top = new Set(paths.map(([head = '']) => head));
+	return new Set(paths.flatMap(([root = '', segment = '', ...beneath]) => (SUB_GRAMMARS.has(root) && top.has(segment) && beneath.length > 0 ? [`${root}.${segment}`] : [])));
+}
+
+export type BoundNaming = Pick<Vocabulary, 'shortened' | 'subNamespaces'>;
+
 export interface BoundNameCollision {
 	readonly name: string;
 	readonly kind: string;
 	readonly other: string;
 }
 
-export function boundNameCollisions(kinds: Iterable<string>, shortened: ReadonlySet<string>): readonly BoundNameCollision[] {
-	const shortens = (path: string): boolean => boundKindName(path, false, shortened) !== boundKindName(path, false, new Set());
+export function boundNameCollisions(kinds: Iterable<string>, naming: BoundNaming): readonly BoundNameCollision[] {
+	const shortens = (path: string): boolean => boundKindName(path, false, naming) !== boundKindName(path, false, { ...naming, shortened: new Set() });
 	const holders = new Map<string, string[]>();
 	for (const path of [...kinds].sort(byCodepoint)) {
-		const name = boundKindName(path, false, shortened);
+		const name = boundKindName(path, false, naming);
 		(holders.get(name) ?? holders.set(name, []).get(name)!).push(path);
 	}
 	return [...holders].flatMap(([name, paths]) => {
@@ -397,7 +410,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const featureOf = new Map(source.features.flatMap((feature) => feature.stubs.filter(isKind).map((stub) => [stub.qname, feature.name] as const)));
 	const pathByName = new Map(declared.map((d) => [d.qname, d.path]));
 	const slotted = (m: DeclaredSlot): { readonly slot?: true } => (m.slotted === true ? { slot: true } : {});
-	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, { optional: m.optional, ...(m.arity === undefined ? {} : { arity: m.arity }), flag: m.flag, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(m.type === NEVER ? { excluded: true as const } : {}) }]))]));
+	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, { optional: m.optional, ...(m.arity === undefined ? {} : { arity: m.arity }), modifier: m.modifier, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(m.type === NEVER ? { excluded: true as const } : {}) }]))]));
 	for (const feature of source.features)
 		for (const stub of feature.stubs) {
 			const slots = own.get(stub.qname);
@@ -405,7 +418,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			for (const m of stub.slots) {
 				const held = slots.get(m.name);
 				const features = held === undefined ? [feature.name] : held.features === undefined ? undefined : [...held.features, feature.name];
-				slots.set(m.name, { optional: m.optional || held?.optional === true, ...((m.arity ?? held?.arity) === undefined ? {} : { arity: m.arity ?? held?.arity }), flag: m.flag, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(features === undefined ? {} : { features }), ...(m.type === NEVER ? { excluded: true as const } : {}) });
+				slots.set(m.name, { optional: m.optional || held?.optional === true, ...((m.arity ?? held?.arity) === undefined ? {} : { arity: m.arity ?? held?.arity }), modifier: m.modifier, ...slotted(m), ...scalarOf(m.type), ...textOf(m), ...(features === undefined ? {} : { features }), ...(m.type === NEVER ? { excluded: true as const } : {}) });
 			}
 		}
 	for (const d of declared)
@@ -429,9 +442,10 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			}
 		return all;
 	};
-	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.flag ? [name] : []))));
+	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.modifier ? [name] : []))));
 	const namespaces = vocabularyNamespaces(kinds.keys());
 	const shortened = vocabularyShortened(kinds.keys(), (path) => (kinds.has(path) ? slotsWithin(undefined)(path).keys() : []));
+	const subNamespaces = vocabularySubNamespaces(kinds.keys());
 	const featuresOf = composedFeatures(source);
 	const aliases = declaredAliases(source);
 	const view = (composed: ReadonlySet<string> | undefined): Vocabulary => ({
@@ -439,7 +453,8 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		aliases: composed === undefined ? aliases : aliases.filter((alias) => alias.feature === undefined || composed.has(alias.feature)),
 		namespaces,
 		shortened,
-		flags,
+		subNamespaces,
+		modifiers: flags,
 		synonyms: source.synonyms,
 		slots: slotsWithin(composed),
 		featuresOf,
@@ -448,29 +463,29 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	return view(undefined);
 }
 
-export const declaredFlags = (vocabulary: Vocabulary, path: string): readonly string[] =>
-	vocabulary.kinds.has(path) ? [...vocabulary.slots(path)].flatMap(([name, slot]) => (slot.flag ? [name] : [])) : [];
+export const declaredModifiers = (vocabulary: Vocabulary, path: string): readonly string[] =>
+	vocabulary.kinds.has(path) ? [...vocabulary.slots(path)].flatMap(([name, slot]) => (slot.modifier ? [name] : [])) : [];
 
-export function flagSegment(vocabulary: Vocabulary, path: string): { readonly parent: string; readonly flag: string } | undefined {
+export function modifierSegment(vocabulary: Vocabulary, path: string): { readonly parent: string; readonly modifier: string } | undefined {
 	const cut = path.lastIndexOf('.');
 	if (cut < 0) return undefined;
 	const parent = path.slice(0, cut);
 	const flag = camel(path.slice(cut + 1));
-	if (!declaredFlags(vocabulary, parent).includes(flag)) return undefined;
-	if (vocabulary.kinds.has(path)) throw new Error(`bindings: ${path} is a vocabulary kind and also ${parent}'s flag ${flag}; one name names one thing`);
-	return { parent, flag };
+	if (!declaredModifiers(vocabulary, parent).includes(flag)) return undefined;
+	if (vocabulary.kinds.has(path)) throw new Error(`bindings: ${path} is a vocabulary kind and also ${parent}'s modifier ${flag}; one name names one thing`);
+	return { parent, modifier: flag };
 }
 
 const flagsSpelledBy = (vocabulary: Vocabulary, path: string, written: string): string[] =>
 	[...vocabulary.slots(path)].flatMap(([name, slot]) =>
-		slot.flag && vocabulary.synonyms.flags.get(name)?.some((synonym) => camel(synonym) === camel(written)) === true ? [name] : []
+		slot.modifier && vocabulary.synonyms.modifiers.get(name)?.some((synonym) => camel(synonym) === camel(written)) === true ? [name] : []
 	);
 
 export function canonicalPaths(vocabulary: Vocabulary): (path: string) => string {
 	const children = pathChildren(vocabulary.kinds.keys());
 	const segmentAt = (level: string, at: string, segment: string, last: boolean): string | undefined => {
 		const path = `${at}.${segment}`;
-		if (children.get(at)?.has(segment) === true || (last && flagSegment(vocabulary, path) !== undefined)) return segment;
+		if (children.get(at)?.has(segment) === true || (last && modifierSegment(vocabulary, path) !== undefined)) return segment;
 		const table = vocabulary.synonyms.levels.get(level);
 		const spelled = [
 			...[...(children.get(at) ?? [])].filter((child) => table?.get(child)?.includes(segment) === true),
@@ -493,8 +508,8 @@ export function canonicalPaths(vocabulary: Vocabulary): (path: string) => string
 
 const flagResolved = (vocabulary: Vocabulary, claims: readonly ClaimFact[]): ClaimFact[] =>
 	claims.map((claim) => {
-		const segment = flagSegment(vocabulary, claim.vocab);
-		return segment === undefined ? claim : { ...claim, vocab: segment.parent, flag: segment.flag };
+		const segment = modifierSegment(vocabulary, claim.vocab);
+		return segment === undefined ? claim : { ...claim, vocab: segment.parent, modifier: segment.modifier };
 	});
 
 const declares = (vocabulary: Vocabulary, paths: readonly string[], name: string): boolean =>
@@ -506,8 +521,8 @@ function canonicalCapture(vocabulary: Vocabulary, paths: readonly string[], name
 	const flags = [...new Set(spelled.map(([, flag]) => flag))];
 	const [first] = spelled;
 	if (slotPath !== undefined && first !== undefined)
-		throw new Error(`bindings: ${owner}'s capture @${name} is a slot at ${slotPath} and spells the flag ${first[1]} at ${first[0]}; one name names one thing`);
-	if (flags.length > 1) throw new Error(`bindings: ${owner}'s capture @${name} spells the flags ${flags.join(' and ')}; a synonym spells one flag`);
+		throw new Error(`bindings: ${owner}'s capture @${name} is a slot at ${slotPath} and spells the modifier ${first[1]} at ${first[0]}; one name names one thing`);
+	if (flags.length > 1) throw new Error(`bindings: ${owner}'s capture @${name} spells the modifiers ${flags.join(' and ')}; a synonym spells one modifier`);
 	return slotPath !== undefined ? name : (flags[0] ?? name);
 }
 
@@ -517,7 +532,7 @@ export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, mode
 		const vocab = canonical(claim.vocab);
 		return vocab === claim.vocab ? claim : { ...claim, vocab };
 	});
-	const reads = readsByKind(model, flagResolved(vocabulary, claims), vocabulary.shortened);
+	const reads = readsByKind(model, flagResolved(vocabulary, claims), vocabulary);
 	const vocabs = kindVocabs(model, reads, refinedContainers(model, reads, facts.containers));
 	const readable = capturePaths(model, reads);
 	const attached = slotTargets(model, reads);
@@ -557,24 +572,24 @@ export function canonicalFacts(facts: BindingFacts, vocabulary: Vocabulary, mode
 	};
 }
 
-export function resolveFlags(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
+export function resolveModifiers(facts: BindingFacts, vocabulary: Vocabulary, model: SlotModel): BindingFacts {
 	const claims = flagResolved(vocabulary, facts.claims);
-	const pathsOf = slotTargets(model, readsByKind(model, claims, vocabulary.shortened));
+	const pathsOf = slotTargets(model, readsByKind(model, claims, vocabulary));
 	return {
 		...facts,
 		claims,
-		flagsByPath: new Map([...new Set(claims.map((claim) => claim.vocab))].map((path) => [path, new Set(declaredFlags(vocabulary, path))])),
+		modifiersByPath: new Map([...new Set(claims.map((claim) => claim.vocab))].map((path) => [path, new Set(declaredModifiers(vocabulary, path))])),
 		slots: facts.slots.map((slot) => {
 			if (!isNamedSlot(slot)) return slot;
 			const declared = pathsOf(slot).flatMap((path) => {
 				const found = vocabulary.slots(path).get(camel(slot.name));
-				return found === undefined ? [] : [[path, found.flag] as const];
+				return found === undefined ? [] : [[path, found.modifier] as const];
 			});
 			const flagAt = declared.find(([, flag]) => flag);
 			const dataAt = declared.find(([, flag]) => !flag);
 			if (flagAt !== undefined && dataAt !== undefined)
-				throw new Error(`bindings: ${slot.owner}'s capture @${slot.name} is a flag at ${flagAt[0]} and data at ${dataAt[0]}; one name names one thing`);
-			return flagAt === undefined ? slot : { ...slot, flag: true };
+				throw new Error(`bindings: ${slot.owner}'s capture @${slot.name} is a modifier at ${flagAt[0]} and data at ${dataAt[0]}; one name names one thing`);
+			return flagAt === undefined ? slot : { ...slot, modifier: true };
 		})
 	};
 }

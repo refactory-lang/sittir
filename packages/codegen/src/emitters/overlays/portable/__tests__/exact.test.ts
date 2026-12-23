@@ -13,9 +13,11 @@ vi.mock('../typed.ts', async (importOriginal) => {
 });
 
 let exact: ExactSlots;
+let python: ExactSlots;
 
 beforeAll(async () => {
 	exact = await exactOf('rust');
+	python = await exactOf('python');
 }, SHARED_HOOK_MS);
 
 const setIn = (slots: ExactSlots, path: string, slot: string) => {
@@ -47,19 +49,13 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 
 describe('exactSlotsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
-		expect(setAt('declaration.function', 'name').kinds).toEqual(['identifier', 'identifier.metavariable']);
+		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
-	it('puts an unclaimed kind in unmapped and never in raw', () => {
-		const set = setAt('declaration.extension', 'traitClause');
-		expect(set.unmapped).toContain('rust:impl_item_negative_clause');
-		expect(set.raw.map((arm) => arm.kind)).not.toContain('impl_item_negative_clause');
-	});
-
-	it('makes a kind with a flag no arm builds a raw arm with reason flags, in the per-kind group', () => {
-		const arm = setAt('type.array', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
-		expect(arm?.reasons).toContain('flags');
-		expect(rawGroupOf(['flags'])).toBe('kind');
+	it('makes a kind with a modifier no arm builds a raw arm with reason modifiers, in the per-kind group', () => {
+		const arm = setAt('type.expression.collection.list.sized', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
+		expect(arm?.reasons).toContain('modifiers');
+		expect(rawGroupOf(['modifiers'])).toBe('kind');
 	});
 
 	it('gives no preset reason to a preset its read entry pins: a visibility, an operator', () => {
@@ -89,15 +85,15 @@ describe('exactSlotsOf', () => {
 		expect(reasonsAt(carried, path, slot, kind)).toContain('preset');
 	}, 30_000);
 
-	it("narrows a slot to the kinds its claim's tests guarantee: a conformance's trait clause is the positive one, which implements reads, so the slot holds nothing", () => {
-		const set = setAt('declaration.extension.conformance', 'traitClause');
-		expect([...set.kinds, ...set.unmapped, ...set.raw.map((arm) => arm.kind)]).toEqual([]);
+	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
 		const typescript = await exactOf('typescript');
 		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
-		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.list', 'pattern.object']);
+		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.expression.collection.list', 'pattern.expression.collection.object']);
 	}, 180_000);
 
 	it('puts a raw arm whose reasons are all decided per value in the per-value group', () => {
@@ -123,7 +119,7 @@ describe('exactSlotsOf, python', () => {
 
 	it("takes a slot's set from its read routes where no claim's level declares the slot: a constant's value", () => {
 		const set = setIn(python, 'declaration.constant', 'value');
-		expect(set.unmapped).toEqual(['python:as_pattern']);
+		expect(set.unmapped).toEqual([]);
 		expect(set.kinds).toContain('declaration.variable');
 	});
 
@@ -145,9 +141,15 @@ describe('exactSlotsOf, typescript', () => {
 		expect(kinds).not.toContain('export_statement_default_declaration');
 	});
 
+	it('puts an unclaimed kind in unmapped and never in raw', () => {
+		const set = setIn(typescript, 'clause.extends', 'types');
+		expect(set.unmapped).toContain('typescript:extends_clause_single');
+		expect(set.raw.map((arm) => arm.kind)).not.toContain('extends_clause_single');
+	});
+
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {
 		expect(setIn(typescript, 'identifier.qualified', 'name').raw).toEqual([]);
 		expect(setIn(typescript, 'statement.labeled', 'label').raw).toEqual([]);
-		expect(reasonsAt(typescript, 'identifier.qualified', 'qualifier', 'type_query_call_expression_in_type_annotation')).toEqual(['unread']);
+		expect(reasonsAt(typescript, 'declaration.function', 'returnType', 'mapped_type')).toEqual(['unread']);
 	});
 });

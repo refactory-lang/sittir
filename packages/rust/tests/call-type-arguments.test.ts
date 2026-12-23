@@ -23,12 +23,12 @@ describe("a turbofish call's type arguments are the call's member", () => {
 		['f::<T>()', 'expression.call', 'f'],
 		['x.f::<T>()', 'expression.call.member', member],
 		['a::f::<T>()', 'expression.call.qualified', qualified]
-	] as const)('reads %s as %s, its function the callee before the turbofish', (source, path, callee) => {
-		expect(expressionOf(source)).toMatchObject({ $path: path, function: callee, typeArguments: [argument('T')] });
+	] as const)('reads %s as %s, its callee before the turbofish', (source, path, callee) => {
+		expect(expressionOf(source)).toMatchObject({ $path: path, callee, typeArguments: [argument('T')] });
 	});
 
 	it('reads a call with no turbofish with no type arguments, and an uncalled turbofish as an instantiation', () => {
-		expect(expressionOf('x.f()')).toMatchObject({ $path: 'expression.call.member', function: member, typeArguments: [] });
+		expect(expressionOf('x.f()')).toMatchObject({ $path: 'expression.call.member', callee: member, typeArguments: [] });
 		expect(expressionOf('f::<T>')).toMatchObject({ $path: 'expression.instantiation', function: 'f', typeArguments: [argument('T')] });
 	});
 
@@ -37,17 +37,17 @@ describe("a turbofish call's type arguments are the call's member", () => {
 	});
 
 	it('builds the turbofish form when type arguments are given, and the plain form when they are absent or empty', () => {
-		expect(render(runtime.build({ $path: 'expression.call', function: 'f', arguments: [], typeArguments: [argument('T')] } as never))).toBe('f::<T>()');
-		expect(render(runtime.build({ $path: 'expression.call.member', function: member, arguments: [], typeArguments: [argument('T')] } as never))).toBe('x.f::<T>()');
-		expect(render(runtime.build({ $path: 'expression.call.qualified', function: qualified, arguments: [], typeArguments: [argument('T')] } as never))).toBe('a::f::<T>()');
-		expect(render(runtime.build({ $path: 'expression.call', function: 'f', arguments: [] } as never))).toBe('f()');
-		expect(render(runtime.build({ $path: 'expression.call.member', function: member, arguments: [], typeArguments: [] } as never))).toBe('x.f()');
+		expect(render(runtime.build({ $path: 'expression.call', callee: 'f', arguments: [], typeArguments: [argument('T')] } as never))).toBe('f::<T>()');
+		expect(render(runtime.build({ $path: 'expression.call.member', callee: member, arguments: [], typeArguments: [argument('T')] } as never))).toBe('x.f::<T>()');
+		expect(render(runtime.build({ $path: 'expression.call.qualified', callee: qualified, arguments: [], typeArguments: [argument('T')] } as never))).toBe('a::f::<T>()');
+		expect(render(runtime.build({ $path: 'expression.call', callee: 'f', arguments: [] } as never))).toBe('f()');
+		expect(render(runtime.build({ $path: 'expression.call.member', callee: member, arguments: [], typeArguments: [] } as never))).toBe('x.f()');
 	});
 
 	it("refuses a callee another call path owns, and a macro's type arguments, which no route seats", () => {
 		const typed = { arguments: [], typeArguments: [argument('T')] };
-		expect(() => runtime.build({ $path: 'expression.call', function: member, ...typed } as never)).toThrow(/no rust form of expression.member sits in/);
-		expect(() => runtime.build({ $path: 'expression.call.member', function: 'f', ...typed } as never)).toThrow(/function has no route that seats the text "f"/);
-		expect(() => runtime.build({ $path: 'expression.call.macro', function: 'm', ...typed } as never)).toThrow(/macro_invocation has no slot typeArguments/);
+		expect(() => runtime.build({ $path: 'expression.call', callee: member, ...typed } as never)).toThrow(/no rust form of expression.member sits in/);
+		expect(() => runtime.build({ $path: 'expression.call.member', callee: 'f', ...typed } as never)).toThrow(/callee has no route that seats the text "f"/);
+		expect(() => runtime.build({ $path: 'expression.call.macro', callee: 'm', ...typed } as never)).toThrow(/macro_invocation has no slot typeArguments/);
 	});
 });

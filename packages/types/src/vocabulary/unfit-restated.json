@@ -16,5 +16,44 @@
 	},
 	"literal.number.negative": {
 		"$value": "literal.number.negative: it has no $value, its value holds the number it negates, outside literal.number's number | bigint."
+	},
+	"macro.identifier.metavariable.block": {
+		"$value": "macro.identifier.metavariable.block: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.expression": {
+		"$value": "macro.identifier.metavariable.expression: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.identifier": {
+		"$value": "macro.identifier.metavariable.identifier: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.item": {
+		"$value": "macro.identifier.metavariable.item: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.lifetime": {
+		"$value": "macro.identifier.metavariable.lifetime: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.literal": {
+		"$value": "macro.identifier.metavariable.literal: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.meta": {
+		"$value": "macro.identifier.metavariable.meta: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.path": {
+		"$value": "macro.identifier.metavariable.path: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.pattern": {
+		"$value": "macro.identifier.metavariable.pattern: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.statement": {
+		"$value": "macro.identifier.metavariable.statement: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.token_tree": {
+		"$value": "macro.identifier.metavariable.token_tree: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.type": {
+		"$value": "macro.identifier.metavariable.type: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
+	},
+	"macro.identifier.metavariable.visibility": {
+		"$value": "macro.identifier.metavariable.visibility: it has no $value, its name holds its text, outside macro.identifier.metavariable's string."
 	}
 }

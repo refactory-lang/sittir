@@ -10,7 +10,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
+import upstreamGrammar from 'tree-sitter-python/src/grammar.json' with { type: 'json' };
 import {
 	role,
 	field,
@@ -26,7 +26,12 @@ import {
 	vocabulary,
 	enrich,
 	wire,
-	edit
+	copy,
+	edit,
+	narrow,
+	match,
+	reserved,
+	tupleElements
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const ANY_CASE_EITHER_ORDER = { case: true, order: true } as const;
@@ -50,12 +55,8 @@ const STRING_QUOTES = { '"': { singleLine: true }, "'": { singleLine: true }, '"
 const STRING_ESCAPE = { escape: '\\' } as const;
 
 const comprehensionClauses = rule('comprehension_clauses', ($) =>
-	field('content', repeat1(choice($.for_in_clause, $.if_clause)))
+	seq(field('content', $.for_in_clause), repeat(field('content', choice($.for_in_clause, $.if_clause))))
 );
-
-function tupleElements(element: AuthoringRule) {
-	return seq(seq(element, ','), repeat(seq(element, ',')), optional(element));
-}
 
 const MATCH_BLOCK_WITNESSES = [
 	{
@@ -64,6 +65,40 @@ const MATCH_BLOCK_WITNESSES = [
 		kind: 'match_statement',
 		production: 'CPython match_stmt: "match" subject_expr \':\' NEWLINE INDENT case_block+ DEDENT'
 	}
+] as const;
+
+const EXEC_PRODUCTION = 'Python 2 exec_stmt: `exec` expr [`in` test [`,` test]]: an exec takes at most a globals and a locals mapping';
+const EXEC_WITNESSES = [
+	{ text: 'exec code in a, b, c\n', form: ['exec', { symbol: 'identifier' }, 'in', { symbol: 'expression' }, ',', { symbol: 'expression' }, ',', { symbol: 'expression' }], kind: 'exec_statement', production: EXEC_PRODUCTION }
+] as const;
+
+const SPLAT_PRODUCTION =
+	'Python match statement (PEP 634): a star pattern `*name` is only an element of a sequence pattern, and a double-star pattern `**name` only the last entry of a mapping pattern (CPython: invalid syntax)';
+const SPLAT_OUTSIDE_SEQUENCE_WITNESSES = [
+	{ text: 'match x:\n    case C(*a):\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case [**a]:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case *a:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {"k": *a}:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case *a | b:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION }
+] as const;
+const WITH_PARENTHESES = ($: any, member: any) => choice(member, $.parenthesized_pattern);
+const caseTupleElements = ($: any) => tupleElements(field('item', choice($.case_pattern, $.splat_pattern_list)));
+const PARENTHESIZED_PATTERN_GAP = [
+	{ text: '(x) = y\n', form: ['(', { symbol: 'pattern' }, ')'], kind: 'tuple_pattern', meaning: 'Binds the entire value, rather than unpacking a one-element tuple.' },
+	{
+		text: 'match x:\n    case (a):\n        pass\n',
+		form: ['(', { symbol: 'pattern' }, ')'],
+		kind: 'tuple_pattern',
+		meaning: 'Matches what the pattern inside it matches, rather than a one-element sequence, which takes its comma.'
+	}
+] as const;
+const DOUBLE_STAR_WILDCARD_WITNESSES = [
+	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
+] as const;
+const SPLAT_IN_MAPPING_WITNESSES = [
+	{ text: 'match x:\n    case {*a}: pass\n', form: ['{', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {**a, "k": v}: pass\n', form: ['{', { symbol: 'splat_pattern' }, ',', { symbol: '_key_value_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {**a, **b}: pass\n', form: ['{', { symbol: 'splat_pattern' }, ',', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION }
 ] as const;
 
 const ASSERT_PRODUCTION = 'Python assert_stmt: `assert` expression [`,` expression]: an assert takes its condition and at most one message';
@@ -110,6 +145,53 @@ const CLASS_TYPE_PARAMS_WITNESSES = [
 	}
 ] as const;
 
+const UNION_TYPE_MEANING =
+	'CPython evaluates `|` between types to one types.UnionType, whose `__args__` hold every member in order (`int | list[str] | None` holds three), whichever of them is a name, a subscription or None; tree-sitter reads the operator as a binary expression wherever a name or None comes first, and nests binary union_types to the left';
+const ANNOTATION_UNION_GAP = [{ text: 'x: int | None\n', form: [{ symbol: 'expression' }], kind: 'type', meaning: UNION_TYPE_MEANING }] as const;
+const UNION_TYPES_GAP = [
+	{ text: 'x: list[str] | dict[str, int] | None\n', form: [{ symbol: 'type' }, '|', { symbol: 'type' }], kind: 'union_type', meaning: UNION_TYPE_MEANING }
+] as const;
+const UPSTREAM_BITWISE_OR = 14;
+const UPSTREAM_BITWISE_AND = 15;
+const UPSTREAM_XOR = 16;
+const UPSTREAM_CALL = 22;
+const BITWISE_RANKS: Readonly<Record<number, number>> = { [UPSTREAM_BITWISE_AND]: UPSTREAM_XOR, [UPSTREAM_XOR]: UPSTREAM_BITWISE_AND };
+
+const BITWISE_ORDER_MISREAD = [
+	{ text: 'a ^ b & c\n', form: [{ symbol: 'identifier' }, '&', { symbol: 'identifier' }], kind: 'binary_operator', nodeText: 'b & c' },
+	{ text: 'a & b ^ c\n', form: [{ symbol: 'identifier' }, '&', { symbol: 'identifier' }], kind: 'binary_operator', nodeText: 'a & b' }
+] as const;
+const AWAIT_OPERAND_MISREAD = [{ text: 'async def f():\n    await a ** b\n', form: ['await', { symbol: 'identifier' }], kind: 'binary_operator', read: 'await' }] as const;
+const STAR_OPERAND_MISREAD = [
+	{ text: 'y = *a.b, z\n', form: ['*', { symbol: 'attribute' }], kind: 'list_splat', read: 'attribute' },
+	{ text: 'y = *a | b, z\n', form: ['*', { symbol: 'binary_operator' }], kind: 'list_splat', read: 'binary_operator' },
+	{ text: 'B[*a | c]\n', form: ['*', { symbol: 'binary_operator' }], kind: 'list_splat', read: 'binary_operator' }
+] as const;
+const WITH_TUPLE_MISREAD = [
+	{ text: 'with (x := a, b):\n    pass\n', form: [{ symbol: 'named_expression' }, ',', { symbol: 'expression' }], kind: 'tuple', nodeText: '(x := a, b)' }
+] as const;
+const MATCH_SUBJECT_WITNESSES = [{ text: 'match *[a], b:\n    case c:\n        pass\n', form: ['*', { symbol: 'list' }], kind: 'list_splat' }] as const;
+
+const MAPPING_KEY_PRODUCTION =
+	'CPython key_value_pattern: (literal_expr | attr) ":" pattern; attr: name_or_attr "." NAME: a key is a literal or a dotted name, never a capture, the wildcard or another pattern (CPython: invalid syntax)';
+const mappingKeyWitness = (key: string, form: string | { readonly symbol: string }) =>
+	({ text: `match x:\n    case {${key}: v}:\n        pass\n`, form: ['{', form, ':', { symbol: 'case_pattern' }, '}'], kind: 'dict_pattern', production: MAPPING_KEY_PRODUCTION }) as const;
+const MAPPING_KEY_WITNESSES = [
+	mappingKeyWitness('_', '_'),
+	mappingKeyWitness('[1]', { symbol: '_list_pattern' }),
+	mappingKeyWitness('(1, 2)', { symbol: '_tuple_pattern' }),
+	mappingKeyWitness('1 | 2', { symbol: 'union_pattern' }),
+	mappingKeyWitness('C()', { symbol: 'class_pattern' }),
+	mappingKeyWitness('{}', { symbol: 'dict_pattern' })
+] as const;
+
+const SUBSCRIPTED_ANNOTATION_WITNESSES = [
+	{ text: 'x: A[int][str]\n', form: [{ symbol: 'primary_expression' }, '[', { symbol: 'expression' }, ']'], kind: 'subscript' },
+	{ text: 'x: A[int](3)\n', form: [{ symbol: 'primary_expression' }, { symbol: 'argument_list' }], kind: 'call' },
+	{ text: 'x: A[int] + B\n', form: [{ symbol: 'primary_expression' }, '+', { symbol: 'primary_expression' }], kind: 'binary_operator' },
+	{ text: 'x: A[int] if B else C\n', form: [{ symbol: 'expression' }, 'if', { symbol: 'expression' }, 'else', { symbol: 'expression' }], kind: 'conditional_expression' }
+] as const;
+
 const SPLAT_TYPE_PRODUCTION = 'CPython starred_expression: "*" expression; star_annotation: ":" star_expression; no type takes "**"';
 
 const SPLAT_TYPE_WITNESSES = [
@@ -118,6 +200,7 @@ const SPLAT_TYPE_WITNESSES = [
 	{ text: 'x: Callable[**P, int]\n', form: ['**', { symbol: 'identifier' }], kind: 'splat_type', production: SPLAT_TYPE_PRODUCTION }
 ] as const;
 
+const MEMBER_TYPE_MISREAD = [{ text: 'x: A[int] | B[int].C\n', form: [{ symbol: 'type' }, '|', { symbol: 'type' }], kind: 'union_type', read: 'member_type' }] as const;
 const SPLAT_TYPE_MISREAD = [
 	{ text: 'x: tuple[int, *tuple[str, ...]]\n', form: ['*', { symbol: 'generic_type' }], kind: 'splat_type', read: 'subscript' },
 	{ text: 'def f(*args: *tuple[int, ...]): pass\n', form: ['*', { symbol: 'generic_type' }], kind: 'splat_type', read: 'subscript' }
@@ -148,9 +231,21 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const AS_BINDING_PRODUCTION =
+	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
+
+const AS_OUTSIDE_WITH_WITNESSES = [
+	{ text: 'x = a as b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'as_pattern' }], kind: 'assignment', production: AS_BINDING_PRODUCTION },
+	{ text: 'f(a as b)\n', form: ['(', { symbol: 'as_pattern' }, ')'], kind: 'argument_list', production: AS_BINDING_PRODUCTION }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
+	reserved: {
+		global: ($, previous) => previous ?? [],
+		pattern_capture_target: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_'])
+	},
 	supertypes: ($, previous) => [...(previous ?? []), $._statement!],
 	externals: ($, prev) => {
 		role($._indent, 'indent');
@@ -267,8 +362,8 @@ export default grammar(enrich(base), wire({
 		keyword_pattern: { '"="/before': preference('tight'), '"="/after': preference('tight') },
 		slice: { '":"/before': preference('tight'), '":"/after': preference('tight') },
 		except_clause: { 'group:/before': preference('tight'), 'group:/after': preference('space') },
-		rest_pattern: { '"*"/after': preference('tight') },
-		map_rest_pattern: { '"**"/after': preference('tight') },
+		spread_pattern: { '"*"/after': preference('tight') },
+		map_spread_pattern: { '"**"/after': preference('tight') },
 		list_splat: { '"*"/after': preference('tight') },
 		dictionary_splat: { '"**"/after': preference('tight') },
 		splat_type: { '"*"/after': preference('tight') },
@@ -282,10 +377,10 @@ export default grammar(enrich(base), wire({
 		comprehension_clauses: { 'content:/separator': preference('space') },
 		comparison_operator: { 'comparators:/separator': preference('space') },
 		concatenated_string: { 'string:/separator': preference('space') },
-		union_pattern: { '"|"/after': preference('space') },
-		union_type: { '"|"/after': preference('space') },
+		union_pattern: { 'simple_pattern:/separator': preference('space') },
+		union_type: { 'type:/separator': preference('space') },
 		simple_pattern_negative: { '"-"/after': preference('tight') },
-		complex_pattern: { 'sign:/after': preference('tight') },
+		complex_pattern: { 'negative:/after': preference('tight') },
 		chevron: { '">>"/after': preference('space'), after: preference('tight') },
 
 		_labels: {
@@ -305,10 +400,10 @@ export default grammar(enrich(base), wire({
 		// See docs/python-grammar-sittir-glossary.md::case_pattern
 		case_pattern: { 0: alias('case_as_pattern') },
 		// See docs/python-grammar-sittir-glossary.md::comprehension_clauses
-		list_comprehension: [{ 2: comprehensionClauses }, { 2: field('clauses') }],
-		dictionary_comprehension: [{ 2: comprehensionClauses }, { 2: field('clauses') }],
-		set_comprehension: [{ 2: comprehensionClauses }, { 2: field('clauses') }],
-		generator_expression: [{ 2: comprehensionClauses }, { 2: field('clauses') }],
+		list_comprehension: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		dictionary_comprehension: [{ 1: ($) => field('body', choice($.pair, $.dictionary_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		set_comprehension: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		generator_expression: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
 		integer: {
 			'0/0/0/0': field('radix_prefix'),
 			'0/1/0/0': field('radix_prefix'),
@@ -385,8 +480,10 @@ export default grammar(enrich(base), wire({
 
 		class_pattern: {
 			0: field('name'),
-			2: field('arguments')
+			2: ($) => field('arguments', optional($.class_pattern_arguments))
 		},
+
+		list_pattern_case_patterns: { 'item:': ($) => choice($.case_pattern, $.splat_pattern_list) },
 
 		comparison_operator: {
 			0: field('left'),
@@ -394,7 +491,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		complex_pattern: {
-			0: field('sign'),
+			0: field('negative'),
 			1: field('real'),
 			2: field('operator'),
 			3: field('imaginary')
@@ -406,10 +503,12 @@ export default grammar(enrich(base), wire({
 			4: field('alternative')
 		},
 
+		pattern: { '.': WITH_PARENTHESES },
+
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
 		_simple_pattern: [
-			{ '11': ($) => choice($.integer, $.float, seq('-', field('value', choice($.integer, $.float)))) },
-			{ '11/2': variant('negative') }
+			{ '10': ($) => choice($.integer, $.float, seq('-', field('value', choice($.integer, $.float)))) },
+			{ '10/2': variant('negative') }
 		],
 
 		constrained_type: {
@@ -432,10 +531,6 @@ export default grammar(enrich(base), wire({
 			{ 2: field('exception'), 4: field('body') }
 		],
 
-		exec_statement: {
-			2: field('in_clause')
-		},
-
 		for_in_clause: {
 			'5/0': field('trailing_comma')
 		},
@@ -448,6 +543,10 @@ export default grammar(enrich(base), wire({
 			0: field('name')
 		},
 
+		import_statement: {
+			'(names)/name:/(aliased_import)': ($) => alias(copy('aliased_import'), $.namespace_import_declaration)
+		},
+		_aliased_import_import_statement: { 0: field('module'), 2: field('name') },
 		// See docs/python-grammar-sittir-glossary.md::import_from_statement
 		import_from_statement: [
 			{ '3/2': alias('parenthesized_import_list') }
@@ -465,22 +564,13 @@ export default grammar(enrich(base), wire({
 			2: field('value')
 		},
 
-		member_type: {
-			0: field('base_type'),
-			2: field('name')
-		},
-
 		slice: {
 			0: field('start'),
 			2: field('stop'),
 			3: field('step')
 		},
 
-		splat_pattern: {
-			'0/0': variant('list'),
-			'0/1': variant('dictionary'),
-			1: field('name')
-		},
+		splat_pattern: { 0: variant('list'), 1: variant('dictionary') },
 
 		string: {
 			1: field('content')
@@ -491,11 +581,6 @@ export default grammar(enrich(base), wire({
 			3: field('except_clauses')
 		},
 
-		union_type: {
-			0: field('left'),
-			2: field('right')
-		},
-
 		relative_import: { 0: field('level'), '1/0': field('name') },
 		global_statement: { 1: field('names') },
 		nonlocal_statement: { 1: field('names') },
@@ -503,7 +588,6 @@ export default grammar(enrich(base), wire({
 			0: ($) => field('qualifier', optional(seq($.dotted_name, '.'))),
 			1: ($) => field('name', $.identifier)
 		},
-		union_pattern: { 0: field('left'), 1: ($) => seq('|', field('right', $._simple_pattern)) },
 		if_statement: [
 			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
 			{ '4/0/0/0': arm.default }
@@ -513,18 +597,23 @@ export default grammar(enrich(base), wire({
 			{ '3/1/0/0/0': arm.default }
 		],
 		if_clause: { 1: field('condition') },
-		await: { 1: field('expression') },
 
 		assignment: { '1/0': variant('eq'), '1/1': variant('type'), '1/2': variant('typed') },
 
 		expression_statement: {
 			1: variant('tuple')
 		},
+		expression_statement_tuple: { 'item:': ($) => choice($.expression, $.list_splat) },
+		expression_list: { 'item:': ($) => choice($.expression, $.list_splat) },
+		subscripts: { 'subscript:': ($) => choice($.expression, $.slice, $.list_splat) },
 
-		with_clause: {
-			0: variant('bare', { default: true }),
-			1: variant('paren')
-		},
+		with_clause: [
+			{ '1/0': () => prec.dynamic(1, '(') },
+			{
+				0: variant('bare', { default: true }),
+				1: variant('paren')
+			}
+		],
 
 		// See docs/python-grammar-sittir-glossary.md::_suite
 		_suite: { 0: variant('inline'), 1: variant('block', { default: true }), 2: variant('empty') }
@@ -538,16 +627,16 @@ export default grammar(enrich(base), wire({
 		],
 		'rule-reauthored-without-cause': [
 			'_simple_pattern',
-			'list_splat_pattern',
 			'print_statement'
-		],
-		'portable-kind-unclaimed': ['as_pattern', 'key_value_pattern']
+		]
 	},
 	rules: {
 		integer: reauthored('semantic-gap', LEGACY_OCTAL_WITNESSES, ($, original) => {
 			const [hex, octal, binary, decimal] = original.content.members;
 			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
 		}),
+		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
+		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
 			seq('assert', field('condition', $.expression), optional($._assert_statement_optional1))
 		),
@@ -555,7 +644,17 @@ export default grammar(enrich(base), wire({
 		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
 			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
 		),
+		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
+		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
+			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
+		),
 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
+		expression: reauthored('accepts-invalid-syntax', AS_OUTSIDE_WITH_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('as_pattern')) })),
+		primary_expression: reauthored('misreads-valid-syntax', STAR_OPERAND_MISREAD, ($, original) => edit(original, { '.': narrow.except(match('list_splat_pattern')) })),
+		binary_operator: reauthored('misreads-valid-syntax', BITWISE_ORDER_MISREAD, ($, original) =>
+			choice(...original.members.map((arm: any) => (arm.value in BITWISE_RANKS ? prec.left(BITWISE_RANKS[arm.value]!, arm.content) : arm)))
+		),
+		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
 		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) => choice($.expression, $.expression_list, $.pattern_list, $.yield)),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })
@@ -578,22 +677,35 @@ export default grammar(enrich(base), wire({
 		type_params_items: vocabulary(($) =>
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))
 		),
+		type: reauthored('semantic-gap', ANNOTATION_UNION_GAP, ($, original) =>
+			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern')) })), ...original.members.slice(1))
+		),
+		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
+			const type = field('type', choice($.primary_expression, $.generic_type, $.member_type));
+			return prec.right(seq(type, repeat1(prec.dynamic(1, prec.left(UPSTREAM_BITWISE_OR, seq('|', type))))));
+		}),
+		member_type: reauthored('misreads-valid-syntax', MEMBER_TYPE_MISREAD, ($, original) => edit(original, { 0: field('base_type', choice($.generic_type, $.member_type)), 2: field('name') })),
 		splat_type: reauthored(
 			[
 				['accepts-invalid-syntax', SPLAT_TYPE_WITNESSES],
 				['misreads-valid-syntax', SPLAT_TYPE_MISREAD]
 			],
-			($) => prec(1, seq('*', field('type', choice($.identifier, $.generic_type))))),
+			($) => prec(1, seq('*', field('type', choice($.primary_expression, $.generic_type, $.member_type))))),
 		type_alias_statement: reauthored('accepts-invalid-syntax', TYPE_ALIAS_WITNESSES, ($) =>
 			prec.dynamic(1, seq('type', field('name', $.identifier), optional(field('type_parameters', $.type_params)), '=', field('value', $.type)))
 		),
+		generic_type: reauthored('rejects-valid-syntax', SUBSCRIPTED_ANNOTATION_WITNESSES, ($, original) => prec.dynamic(1, original.content)),
 		_tuple_pattern_elements: vocabulary(($) => tupleElements(field('item', $.pattern))),
 		tuple_pattern: reauthored(
 			'semantic-gap',
-			[{ text: '(x) = y\n', form: ['(', { symbol: 'pattern' }, ')'], kind: 'tuple_pattern', meaning: 'Binds the entire value, rather than unpacking a one-element tuple (#550).' }],
+			PARENTHESIZED_PATTERN_GAP,
 			($, original) => edit(original, { 1: field('elements', optional(alias($._tuple_pattern_elements, $.tuple_pattern_elements))) })
 		),
-		case_pattern_list: vocabulary(($) => tupleElements(field('item', $.case_pattern))),
+		_pattern_without_splat: vocabulary({ serves: 'tuple_pattern' }, () =>
+			edit(copy.base('pattern', { name: '_pattern_without_splat' }), { '.': narrow.except(match('list_splat_pattern')) }, { '.': WITH_PARENTHESES })
+		),
+		parenthesized_pattern: vocabulary({ serves: 'tuple_pattern' }, ($) => edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: field('pattern', $._pattern_without_splat) })),
+		case_pattern_list: vocabulary(($) => caseTupleElements($)),
 		case_clause: reauthored(
 			'semantic-gap',
 			[
@@ -620,8 +732,6 @@ export default grammar(enrich(base), wire({
 			[{ text: '(a)', form: ['(', { symbol: 'expression' }, ')'], kind: 'parenthesized_expression' }],
 			($) => seq('(', optional(field('elements', alias($._tuple_elements, $.tuple_elements))), ')')
 		),
-		// See docs/python-grammar-sittir-glossary.md::list_splat_pattern
-		list_splat_pattern: reauthored('alias-shape', ($, original) => prec.dynamic(-1, original)),
 
 		// See docs/python-grammar-sittir-glossary.md::string_content
 		string_content: reauthored('alias-shape', ($) =>
@@ -642,8 +752,7 @@ export default grammar(enrich(base), wire({
 
 		// See docs/python-grammar-sittir-glossary.md::format_specifier
 		// See docs/python-grammar-sittir-glossary.md::case_tuple_pattern
-		case_tuple_pattern: vocabulary(($) => seq('(', optional(field('elements', $.list_pattern_case_patterns)), ')')),
-		case_list_pattern: vocabulary(($) => seq('[', optional(field('elements', $.list_pattern_case_patterns)), ']')),
+		case_tuple_pattern_elements: vocabulary(($) => caseTupleElements($)),
 
 		_print_arguments: vocabulary(($) =>
 			seq(field('item', $.expression), repeat(seq(',', field('item', $.expression))), optional(','))
@@ -658,15 +767,14 @@ export default grammar(enrich(base), wire({
 		// See docs/python-grammar-sittir-glossary.md::print_statement
 		print_statement: reauthored('alias-shape', ($) => choice($.print_statement_chevron, $.print_statement_plain)),
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
-		_simple_pattern: reauthored('alias-shape', ($) =>
+		_simple_pattern: reauthored([['alias-shape'], ['accepts-invalid-syntax', SPLAT_OUTSIDE_SEQUENCE_WITNESSES]], ($) =>
 			prec(
 				1,
 				choice(
 					$.class_pattern,
-					$.splat_pattern,
 					$.union_pattern,
-					$.case_list_pattern,
-					$.case_tuple_pattern,
+					alias(edit(copy('_list_pattern', { name: 'case_list_pattern' }), { 1: ($$) => optional(field('elements', $$.list_pattern_case_patterns)) }), $.case_list_pattern),
+					alias(edit(copy('_tuple_pattern', { name: 'case_tuple_pattern' }), { 1: ($$) => optional(field('elements', $$.case_tuple_pattern_elements)) }), $.case_tuple_pattern),
 					$.dict_pattern,
 					$.string,
 					$.concatenated_string,
@@ -676,11 +784,37 @@ export default grammar(enrich(base), wire({
 					seq(optional('-'), choice($.integer, $.float)),
 					$.complex_pattern,
 					$.dotted_name,
-					alias($._wildcard_pattern, $.wildcard_pattern)
+					alias($._wildcard_pattern, $.wildcard_pattern),
+					alias(edit(copy('_tuple_pattern', { name: 'case_parenthesized_pattern' }), { 1: ($$) => field('pattern', $$.case_pattern) }), $.case_parenthesized_pattern)
 				)
 			)
 		),
 
-		_wildcard_pattern: vocabulary(($) => '_')
+		_wildcard_pattern: vocabulary(($) => '_'),
+
+		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
+		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => {
+			const pair = alias($._key_value_pattern, $.key_value_pattern);
+			return edit(original, { 'elements:/0': repeat(seq(field('item', pair), ',')), 'elements:/1': field('item', choice(pair, $.splat_pattern_dictionary)) });
+		}),
+		_key_value_pattern: reauthored('accepts-invalid-syntax', MAPPING_KEY_WITNESSES, ($, original) =>
+			edit(original, {
+				'key:': edit(copy('_simple_pattern'), {
+					12: edit(copy('dotted_name'), { 0: ($$) => field('qualifier', seq($$.dotted_name, '.')) }),
+					'.': narrow.except(
+						match('class_pattern'),
+						match('union_pattern'),
+						match('case_list_pattern'),
+						match('case_tuple_pattern'),
+						match('case_parenthesized_pattern'),
+						match('dict_pattern'),
+						match('wildcard_pattern')
+					)
+				})
+			})
+		),
+		splat_pattern: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, ($) =>
+			choice(seq('*', field('name', choice($.identifier, '_'))), seq('**', field('name', reserved('pattern_capture_target', $.identifier))))
+		)
 	}
 }));

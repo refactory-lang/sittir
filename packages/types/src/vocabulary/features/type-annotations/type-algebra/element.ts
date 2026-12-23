@@ -16,7 +16,7 @@ export namespace Element {
 	}
 	export interface Tuple<G extends GrammarMap, K extends Under<'element.tuple'> = 'element.tuple'> extends SubKindOf<V.Element<G, K>> {
 		readonly $path: K;
-		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Rest<G>>;
+		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Element.Spread<G>>;
 		// t only
 		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		// t only
@@ -25,7 +25,7 @@ export namespace Element {
 		export interface Member<G extends GrammarMap, K extends Under<'element.tuple.member'> = 'element.tuple.member'> extends SubKindOf<V.Element.Tuple<G, K>, 'name' | 'type'> {
 			// claimed by t
 			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Rest<G>>;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Element.Spread<G>>;
 			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 		export namespace Member {

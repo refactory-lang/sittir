@@ -120,7 +120,7 @@ export const spelledToken = (item: unknown, kind: number, text: string): unknown
 export type PortableCarry =
 	| { readonly reason: 'unclaimed' | 'scalar' | 'text' | 'preset' | 'opaque' | 'readOnly' }
 	| { readonly reason: 'error' }
-	| { readonly reason: 'flags'; readonly flags: readonly string[] }
+	| { readonly reason: 'modifiers'; readonly modifiers: readonly string[] }
 	| { readonly reason: 'unread'; readonly slot: string };
 
 export type PortableCarried = (node: { readonly $type: number }, carry: PortableCarry) => void;
@@ -301,7 +301,7 @@ export const lostIn = (items: unknown, numbered: boolean, meaning: Readonly<Reco
 export class Carrying {
 	constructor(
 		readonly element: { readonly $type: number },
-		readonly flags: readonly string[]
+		readonly modifiers: readonly string[]
 	) {}
 }
 

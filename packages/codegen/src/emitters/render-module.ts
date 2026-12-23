@@ -774,9 +774,11 @@ function separatorTextFn(
 	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
 }
 
-function leadingExprOf(mode: ListDelimiters['leadingDelimiter']): string {
-	if (mode === 'optional') return 'node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING))';
-	return mode === 'mandatory' ? 'true' : 'false';
+const LEADING = '::sittir_core::view::Leading';
+
+function leadingExprOf(mode: ListDelimiters['leadingDelimiter'], written: `${typeof LEADING}::${'Written' | 'OpensItems'}`): string {
+	if (mode === 'optional') return `${written}.if_asked(node.delimiter())`;
+	return mode === 'mandatory' ? written : `${LEADING}::No`;
 }
 
 const TRAILING_ALWAYS = '::sittir_core::view::Trailing::Always';
@@ -843,10 +845,13 @@ function buildTypedTemplateBody(
 		if (f.view === 'list' || f.multiple) {
 			const items = f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS';
 			const nodeStorage = storageNodeOf(node);
-			const delimiters = listDelimitersOf(slotByStorage.get(f.storageName), nodeStorage);
+			const listSlot = slotByStorage.get(f.storageName);
+			const delimiters = listDelimitersOf(listSlot, nodeStorage);
 			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const leadingExpr = leadingExprOf(delimiters.leadingDelimiter);
+			const opensItems = listSlot?.singleElementNeedsLeading === true;
+			const leadingOption = leadingExprOf(delimiters.leadingDelimiter, opensItems ? `${LEADING}::OpensItems` : `${LEADING}::Written`);
+			const leadingExpr = opensItems ? `if ::sittir_core::view::SlotItems::count(&${items}) == 1 { ${LEADING}::OpensItems } else { ${leadingOption} }` : leadingOption;
 			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
 			const loneWithoutSeparator =

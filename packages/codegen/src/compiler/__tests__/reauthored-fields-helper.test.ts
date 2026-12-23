@@ -15,14 +15,14 @@ const judge = (upstream: unknown, kept: unknown) => judgeFields(fieldContentsOf(
 describe('the reauthored-field guard', () => {
 	it('reads a new field over the same content as a rename', () => {
 		const verdict = judge(field('argument', sym('expression')), field('item', { ...sym('expression'), id: 'x' }, 'other'));
-		expect(verdict).toEqual({ renamed: ['argument -> item'], dropped: [], unfielded: [] });
+		expect(verdict).toEqual({ renamed: ['argument -> item'], dropped: [], unfielded: [], refused: [] });
 	});
 
 	it('accounts for a field whose content stays bare where an authored patch removed the label', () => {
 		const upstream = field('declaration', sym('declaration'));
 		const bare = new Set([JSON.stringify(sym('declaration'))]);
 		const verdict = judgeFields(fieldContentsOf(upstream), fieldContentsOf(sym('declaration')), bare);
-		expect(verdict).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
+		expect(verdict).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'], refused: [] });
 	});
 
 	describe('a field whose content stays bare as a named copy', () => {
@@ -33,7 +33,7 @@ describe('the reauthored-field guard', () => {
 		};
 
 		it('is accounted for when the copy is made from the upstream content', () => {
-			expect(judgeCopy(sym('_declaration_without_using'), { _declaration_without_using: 'declaration' })).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
+			expect(judgeCopy(sym('_declaration_without_using'), { _declaration_without_using: 'declaration' })).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'], refused: [] });
 		});
 
 		it('is dropped when the copy is made from other content', () => {
@@ -62,7 +62,7 @@ describe('the reauthored-field guard', () => {
 
 		it('is a rename when a cause narrows its content', () => {
 			const kept = { type: 'SEQ', members: [sym('mutable_specifier'), field('name', sym('_pattern_no_top_alt'))] };
-			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }])).toEqual({ renamed: ['pattern -> name'], dropped: [], unfielded: [] });
+			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }])).toEqual({ renamed: ['pattern -> name'], dropped: [], unfielded: [], refused: [] });
 		});
 
 		it('is dropped when the reauthored rule holds no field of the new name', () => {
@@ -85,11 +85,26 @@ describe('the reauthored-field guard', () => {
 
 		it('is a rename when the destination holds its content', () => {
 			const right = field('right', { type: 'CHOICE', members: [sym('_type'), sym('record_pattern')] });
-			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), right] })).toEqual({ renamed: ['pattern -> right'], dropped: [], unfielded: [] });
+			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), right] })).toEqual({ renamed: ['pattern -> right'], dropped: [], unfielded: [], refused: [] });
 		});
 
 		it('is dropped when the destination holds other content', () => {
 			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), field('right', sym('_type'))] }).dropped).toEqual(['pattern']);
+		});
+	});
+
+	describe('a field the reauthored rule refuses by an invalid-syntax witness', () => {
+		const str = (value: string) => ({ type: 'STRING', value });
+		const upstream = { type: 'SEQ', members: [field('sign', { type: 'CHOICE', members: [str('-'), str('+')] }), str('readonly'), field('type', sym('type'))] };
+		const judgeRefused = (forms: readonly (readonly (string | { readonly symbol: string })[])[]) =>
+			judgeFields(fieldContentsOf(upstream), fieldContentsOf(field('type', sym('type'))), new Set(), new Map(), new Set(), forms);
+
+		it('is refused when the witnesses show every leaf of its content', () => {
+			expect(judgeRefused([['-', 'readonly', { symbol: 'type' }], ['+', 'readonly', { symbol: 'type' }]])).toEqual({ renamed: [], dropped: [], unfielded: [], refused: ['sign'] });
+		});
+
+		it('is dropped when the witnesses show only part of its content', () => {
+			expect(judgeRefused([['-', 'readonly', { symbol: 'type' }]]).dropped).toEqual(['sign']);
 		});
 	});
 

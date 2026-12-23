@@ -10,7 +10,7 @@ describe('a query of a node typed as a union', () => {
 			const annotated = declarator.type()!;
 			if (typeof annotated === 'number') throw new Error('the annotation reads as a keyword');
 			const generics = [...engine.query(annotated).$descendants.ofType(engine.kinds.GenericType)];
-			expect(generics.map((generic) => [generic.$type, generic.name().$type])).toEqual([[engine.kinds.GenericType, engine.kinds.Identifier]]);
+			expect(generics.map((generic) => [generic.$type, generic.type().$type])).toEqual([[engine.kinds.GenericType, engine.kinds.Identifier]]);
 		});
 	}
 });

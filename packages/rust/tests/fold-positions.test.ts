@@ -9,7 +9,7 @@ type Engine = Awaited<ReturnType<typeof open>>;
 
 const pathsOf = ({ build: ir, kinds: { QualifiedIdentifier: $type } }: Engine) => {
 	const generic = ir.genericType({ type: 'Vec', typeArguments: ir.typeArguments(ir.identifier('T')) });
-	const bracketed = ir.bracketedType('T');
+	const bracketed = ir.bracketedType({ type: 'T' });
 	return {
 		'x::Y': () => ir.qualifiedIdentifier({ qualifier: 'x', name: 'Y' }),
 		'x::super': () => ir.qualifiedIdentifier({ qualifier: 'x', name: 'super' }),
@@ -19,7 +19,7 @@ const pathsOf = ({ build: ir, kinds: { QualifiedIdentifier: $type } }: Engine) =
 		'node x::y, ::Y': () => ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: 'x', name: 'y' }), name: 'Y' }),
 		'config x::y, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'y' }, name: 'Y' }),
 		'config x::super, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'super' }, name: 'Y' }),
-		'config <Vec<T>>::I, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: ir.bracketedType(generic), name: 'I' }, name: 'Y' }),
+		'config <Vec<T>>::I, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: ir.bracketedType({ type: generic }), name: 'I' }, name: 'Y' }),
 		'configs four deep over x': () =>
 			ir.qualifiedIdentifier({
 				qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: 'x', name: 'a' }, name: 'b' }, name: 'c' }, name: 'd' },
@@ -73,14 +73,14 @@ const placesOf = ({ build: ir }: Engine) => ({
 	use: (path: unknown) => ir.useDeclaration({ argument: path as never }),
 	call: (path: unknown) => ir.callExpression({ function: path as never, arguments: ir.arguments() }),
 	field: (path: unknown) => ir.fieldDeclaration({ name: 'a', type: path as never }),
-	struct: (path: unknown) => ir.structExpression({ name: path as never, body: ir.fieldInitializerList() })
+	struct: (path: unknown) => ir.structExpression({ type: path as never, body: ir.fieldInitializerList() })
 });
 
 interface Places {
 	use: T.UseDeclaration.LooseConfig['argument'];
 	call: T.CallExpression.LooseConfig['function'];
 	field: T.FieldDeclaration.LooseConfig['type'];
-	struct: T.StructExpression.LooseConfig['name'];
+	struct: T.StructExpression.LooseConfig['type'];
 }
 type Paths = ReturnType<typeof pathsOf>;
 type Grid = { readonly [G in keyof Paths]: { readonly [P in keyof Places]: [ReturnType<Paths[G]>] extends [Places[P]] ? true : false } };
@@ -90,7 +90,7 @@ const GRID: Grid = {
 	'x::Y': ANYWHERE,
 	'x::super': { use: true, call: true, field: false, struct: false },
 	'Vec<T>::Y': { use: false, call: false, field: true, struct: false },
-	'<T>::Y': { use: true, call: true, field: true, struct: false },
+	'<T>::Y': ANYWHERE,
 	'<T>::super': { use: true, call: true, field: false, struct: false },
 	'node x::y, ::Y': ANYWHERE,
 	'config x::y, ::Y': ANYWHERE,

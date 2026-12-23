@@ -26,7 +26,7 @@ const rustFunctions = rustNodes.ofType(portable.kinds.declaration.function);
 export type RustFunctions = Expect<Equals<Item<typeof rustFunctions>['$type'], typeof rs.kinds.FunctionItem | typeof rs.kinds.FunctionSignatureItem>>;
 
 const pythonFunctions = pythonNodes.ofType(portable.kinds.declaration.function);
-export type PythonFunctions = Expect<Equals<Item<typeof pythonFunctions>['$type'], typeof py.kinds.FunctionDefinition>>;
+export type PythonFunctions = Expect<Equals<Item<typeof pythonFunctions>['$type'], typeof py.kinds.FunctionDefinition | typeof py.kinds.MethodDeclaration | typeof py.kinds.ConstructorDeclaration>>;
 
 const pythonPublicImports = pythonNodes.ofType(portable.kinds.statement.import.public);
 export type PythonPublicImports = Expect<Equals<Item<typeof pythonPublicImports>, never>>;

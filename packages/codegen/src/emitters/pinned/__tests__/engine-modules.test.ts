@@ -93,13 +93,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			})
 		);
 		for (const line of [
-			"import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from './portable/index.js';\n",
+			"import { rows, queryModifiers, querySlotModifiers, type PortableIs, type PortableKinds } from './portable/index.js';\n",
 			"import { buildBlockComment } from './factories/raw.js';\n",
 			"import { comment } from './factories/coerce.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
 			'rootKinds: Object.freeze([1, 2]),',
 			'portableBuild: () => import(',
-			'querySlotFlags\n'
+			'querySlotModifiers\n'
 		])
 			expect(text).toContain(line);
 	});

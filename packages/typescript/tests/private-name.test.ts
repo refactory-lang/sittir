@@ -11,9 +11,9 @@ const carriesOf = (source: string): string[] => {
 };
 const roundTrip = (source: string): string => String(runtime.engine.render(runtime.build(runtime.read(runtime.engine.parse(source, { errors: 'throw' })) as never) as never));
 
-describe('a private name reads as its content, and its flag writes the #', () => {
-	it('reads this.#bar as a member whose property is bar, flagged privateName', () => {
-		expect(JSON.stringify(runtime.read(runtime.engine.parse('this.#bar;\n', { errors: 'throw' })))).toContain('{"$path":"expression.member","$flags":["privateName"],"object":"this","property":"bar"}');
+describe('a private name reads as its content, and its modifier writes the #', () => {
+	it('reads this.#bar as a member whose property is bar, with the modifier privateName', () => {
+		expect(JSON.stringify(runtime.read(runtime.engine.parse('this.#bar;\n', { errors: 'throw' })))).toContain('{"$path":"expression.member","$modifiers":["privateName"],"object":"this","property":"bar"}');
 	});
 
 	it.each(['this.#bar = 1;\n', 'class A {\n  #x = 1;\n  #m() {}\n  get #g() {\n    return 1;\n  }\n}\n'])('reads %j with nothing carried, and builds it back as written', (source) => {

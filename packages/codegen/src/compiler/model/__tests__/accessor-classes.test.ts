@@ -3,10 +3,38 @@ import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { leadEffectsOf } from '../../../dsl/verbs/effects.ts';
 import { accessorClassClashes } from '../accessor-classes.ts';
+import { assemblePredicted, predictedRawGrammarOf } from '../../../__tests__/helpers/linked.ts';
 
 const COMPILE_TIMEOUT = 120_000;
+const S = (value: string) => ({ type: 'STRING', value });
+const sym = (name: string) => ({ type: 'SYMBOL', name });
+const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
+const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
+const repeat = (content: unknown) => ({ type: 'REPEAT', content });
+
+const clashesBesideAList = (wrapped: unknown): readonly string[] =>
+	accessorClassClashes(
+		assemblePredicted(
+			predictedRawGrammarOf({
+				source: repeat(choice(sym('holder'), sym('outer'))),
+				holder: { type: 'SEQ', members: [S('h'), field('items', repeat(sym('item')))] },
+				outer: { type: 'SEQ', members: [S('o'), field('items', sym('wrapper'))] },
+				wrapper: wrapped,
+				label: { type: 'PATTERN', value: '[A-Z]+' },
+				item: { type: 'PATTERN', value: '[a-z]+' }
+			})
+		).nodeMap
+	).map((clash) => clash.name);
 
 describe('accessor value classes', () => {
+	it('takes a single node that holds a list and a keyword as a wrapper of the list', () => {
+		expect(clashesBesideAList({ type: 'SEQ', members: [field('mode', choice(S('with'), S('assert'))), S('{'), field('elements', repeat(sym('item'))), S('}')] })).toEqual([]);
+	});
+
+	it('still flags a single node that holds a list and another node', () => {
+		expect(clashesBesideAList({ type: 'SEQ', members: [field('name', sym('label')), S('{'), field('elements', repeat(sym('item'))), S('}')] })).toEqual(['items']);
+	});
+
 	it.each([
 		['rust', 'parameters_elements_receiver', ['elements', 'parameters'], []],
 		['typescript', 'formal_parameters_elements_receiver', ['declarators', 'elements'], ['declarators']]

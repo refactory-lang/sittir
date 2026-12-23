@@ -24,12 +24,12 @@ export const variadic: In<'declaration.type_parameter.variadic'> = { $path: 'dec
 // @ts-expect-error a variadic type parameter takes no bounds
 export const boundedVariadic: In<'declaration.type_parameter.variadic'> = { $path: 'declaration.type_parameter.variadic', name: parameterName, bounds: [bound] };
 // @ts-expect-error a variadic type parameter is never const
-export const constVariadic: In<'declaration.type_parameter.variadic'> = { $path: 'declaration.type_parameter.variadic', name: parameterName, $flags: ['const'] };
+export const constVariadic: In<'declaration.type_parameter.variadic'> = { $path: 'declaration.type_parameter.variadic', name: parameterName, $modifiers: ['const'] };
 export const parameters: In<'declaration.type_parameter.parameters'> = { $path: 'declaration.type_parameter.parameters', name: parameterName };
 // @ts-expect-error a parameter-list type parameter takes no bounds
 export const boundedParameters: In<'declaration.type_parameter.parameters'> = { $path: 'declaration.type_parameter.parameters', name: parameterName, bounds: [bound] };
 // @ts-expect-error a parameter-list type parameter is never const
-export const constParameters: In<'declaration.type_parameter.parameters'> = { $path: 'declaration.type_parameter.parameters', name: parameterName, $flags: ['const'] };
+export const constParameters: In<'declaration.type_parameter.parameters'> = { $path: 'declaration.type_parameter.parameters', name: parameterName, $modifiers: ['const'] };
 
 export const textName: In<'declaration.constant'> = { $path: 'declaration.constant', name: 'x', value };
 

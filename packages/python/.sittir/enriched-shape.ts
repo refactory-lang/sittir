@@ -2742,10 +2742,17 @@ export const pythonEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'SYMBOL',
-							name: 'list_pattern_case_patterns',
+							type: 'FIELD',
+							name: 'case_patterns',
+							content: {
+								type: 'SYMBOL',
+								name: 'list_pattern_case_patterns',
+								annotations: {
+									symbolSource: 'group-lift'
+								}
+							},
 							annotations: {
-								symbolSource: 'group-lift'
+								fieldSource: 'enriched'
 							}
 						},
 						{

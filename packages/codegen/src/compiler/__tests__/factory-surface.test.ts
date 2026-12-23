@@ -83,9 +83,9 @@ describe('child factory surface classification', () => {
 		expect(classifyFactoryShape(nodeMap.nodes.get('gen_block')!, nodeMap)).toBe('config');
 		expect(classifyFactoryShape(nodeMap.nodes.get('reference_pattern')!, nodeMap)).toBe('config');
 		// Marker-free single-field kinds keep the ergonomic direct shape
-		// (mut_pattern's `mut` is determined — grammar-fixed template text).
+		// (reference_expression_mut's `mut` is determined — grammar-fixed template text).
 		expect(classifyFactoryShape(nodeMap.nodes.get('await_expression')!, nodeMap)).toBe('direct');
-		expect(classifyFactoryShape(nodeMap.nodes.get('mut_pattern')!, nodeMap)).toBe('direct');
+		expect(classifyFactoryShape(nodeMap.nodes.get('reference_expression_mut')!, nodeMap)).toBe('direct');
 	});
 
 	it('has no sole slot when markers sit beside the payload', () => {

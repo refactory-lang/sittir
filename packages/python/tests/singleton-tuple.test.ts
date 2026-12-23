@@ -12,7 +12,9 @@ describe('singleton tuple patterns', () => {
 	it.each(['(x,) = y\n', '() = y\n', '(x, y) = z\n', '(a, b, c) = xs\n'])('preserves the parsed form of %s', (source) =>
 		expect(py.parse(source, { errors: 'throw' }).$render().toString()).toBe(source)
 	);
-	it('rejects an uncommaed singleton tuple pattern', () => {
-		expect(() => py.parse('(x) = y\n', { errors: 'throw' })).toThrow();
+	it('reads a target in parentheses without a comma as parentheses, never as a tuple', () => {
+		const root = py.parse('(x) = y\n', { errors: 'throw' }).$query() as unknown as { $descendants: { ofType(kind: number): Iterable<unknown> } };
+		expect([...root.$descendants.ofType(py.kinds.TuplePattern)]).toEqual([]);
+		expect([...root.$descendants.ofType(py.kinds.ParenthesizedPattern)]).toHaveLength(1);
 	});
 });

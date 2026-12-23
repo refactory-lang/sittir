@@ -20,7 +20,16 @@
 (method_declaration) @declaration.member.method
 (method_declaration type_parameters: (_) @typeParameters)
 (method_declaration type: (_) @returnType)
-(method_declaration (modifiers "static" @static))
+(method_declaration (modifiers "final" @final))
+(method_declaration (modifiers "synchronized" @synchronized))
+(method_declaration (modifiers "strictfp" @strictfp))
+((method_declaration (modifiers "static")) @declaration.member.method.static)
+((method_declaration (modifiers "public" "static")) @declaration.member.method.static.public)
+((method_declaration (modifiers "static" "public")) @declaration.member.method.static.public)
+((method_declaration (modifiers "private" "static")) @declaration.member.method.static.private)
+((method_declaration (modifiers "static" "private")) @declaration.member.method.static.private)
+((method_declaration (modifiers "protected" "static")) @declaration.member.method.static.protected)
+((method_declaration (modifiers "static" "protected")) @declaration.member.method.static.protected)
 ((method_declaration (modifiers "abstract") !body) @declaration.member.method.signature.abstract)
 (interface_body (method_declaration !body) @declaration.member.method.signature)
 (constructor_declaration) @declaration.member.constructor
@@ -91,9 +100,9 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (method_invocation) @expression.call
-(method_invocation (identifier) @function)
+(method_invocation (identifier) @callee)
 (method_invocation (method_invocation_arm object: (_))) @expression.call.member
-(method_invocation (method_invocation_arm) @function)
+(method_invocation (method_invocation_arm) @callee)
 (method_invocation (method_invocation_arm type_arguments: (_) @typeArguments))
 (field_access) @expression.member
 (field_access field: (_) @property)
@@ -105,6 +114,7 @@
 (qualified_this) @expression.member
 (qualified_this field: (this) @property)
 (method_reference) @expression.member_reference
+(method_reference name: (_) @method)
 (method_reference . (_) @object)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
@@ -166,7 +176,7 @@
 (record_pattern) @pattern.expression.call.construct
 (type_pattern) @declaration.variable
 ((type_pattern final: "final") @declaration.variable.constant)
-(record_pattern_component) @pattern.struct.field
+(record_pattern_component) @pattern.element.struct.field
 (underscore_pattern) @pattern.wildcard
 
 ; ── type ───────────────────────────────────────────────────────────────────────
@@ -181,8 +191,9 @@
 ((floating_point_type) @type.primitive.floating.float64 (#eq? @type.primitive.floating.float64 "double"))
 (boolean_type) @type.primitive.boolean
 (void_type) @type.primitive.void
-(array_type) @type.array
-(generic_type) @type.generic
+(array_type) @type.expression.collection.list
+(generic_type) @type.expression.instantiation
+(generic_type (_) @type type_arguments: (type_arguments (_) @typeArguments))
 (modifiers) @modifier
 
 ; ── literal ────────────────────────────────────────────────────────────────────
@@ -214,7 +225,14 @@
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
 (annotation) @attribute
+(annotation name: (_) @path)
+(annotation arguments: (annotation_argument_list (_) @arguments))
 (marker_annotation) @attribute
+(marker_annotation name: (_) @path)
+(element_value_pair) @argument.named
+(element_value_pair key: (_) @parameter value: (_) @value)
+(element_value_array_initializer) @expression.collection.list
+(element_value_array_initializer (element_values item: (_) @elements))
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (line_comment) @comment.line

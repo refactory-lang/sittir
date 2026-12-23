@@ -1,7 +1,7 @@
 {
-	"python": 20,
+	"python": 17,
 	"regex": 0,
-	"rust": 745,
-	"scm": 509,
+	"rust": 731,
+	"scm": 480,
 	"typescript": 82
 }

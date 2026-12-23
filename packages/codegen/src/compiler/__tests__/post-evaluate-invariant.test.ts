@@ -187,6 +187,8 @@ describe('post-evaluate invariant', () => {
 				// options emitters to admit the `width` option.
 				'layout',
 				'undeclaredRules',
+				'reservedCauses',
+				'undeclaredReserved',
 				'whitespaceCollisions',
 				// Every site edit by owner, path and placeholder form — read by the
 				// patch-site labelling and the override census.

@@ -63,6 +63,25 @@ would fail to compile.
 				// '(' ... ')'. Split per variant so each owns its template.
 ```
 
+`with (a):` can be read as the parenthesized form holding `a`, or as the bare
+form holding `(a)`. CPython's `with_stmt` tries `'(' ','.with_item+ ','? ')'`
+first, and its tree has `a` itself as the resource, so the parenthesized form
+has a dynamic precedence of 1 and wins wherever both fit, as it does for
+`with (a, b):` over a tuple. The bare form keeps parentheses the other can't
+hold: `(x := a)`, `(a) as t`, `(a), b` and `(a).b`.
+
+### `with_item` (`packages/python/grammar.sittir.ts`)
+
+The resource is CPython's `expression`, which has no `:=`. Upstream takes any
+`expression` of its own, `named_expression` included, so
+`with (x := a, b):`, one resource that is a tuple, read as two resources, and
+`with x := a:` was taken. The item holds `_expression_without_named`, a copy of
+upstream's `expression` without that arm, which keeps `as_pattern`.
+
+At `(a` the parser can't yet tell an item from a tuple's element, so
+`expression` and the copy are one declared conflict, in place of the one
+between `with_item` and `_tuple_elements`.
+
 ### `keyword_identifier` (`packages/python/grammar.sittir.ts`, `rules`)
 
 Upstream lets four soft and Python 2 words, and `type` and `match`, stand where
@@ -237,21 +256,35 @@ fields the `async` position as `field('async', SYMBOL(_kw_async))`,
 as it does for `for_statement`, `function_definition`, and `with_statement`;
 the one authored entry fields the trailing comma at `5/0`.
 
-### `splat_pattern` (`packages/python/grammar.sittir.ts:343`)
+### `splat_pattern` (`packages/python/grammar.sittir.ts`, `edits` and `rules`)
 
-```text
-				// splat_pattern: base is `seq(choice('*', '**'), choice($.identifier, '_'))`.
-				// Position 1 is one semantic slot — "what's being splatted" —
-				// that can be a real identifier OR the `_` discard marker; the
-				// prior override only field-named the `_` arm (`'1/1'`), leaving
-				// the `$.identifier` arm unnamed. Both then derived the SAME
-				// kind-derived storageName ('identifier'), a storagename-
-				// collision whose last-write-wins merge silently dropped the
-				// `_` value. Field-naming the WHOLE choice (not one arm) makes
-				// this the same-name-both-positions "genuinely one combined
-				// slot" case: one named `identifier` slot unioning both values,
-				// same convention as `argument_list`'s naked-choice `1: field(...)` above.
-```
+Upstream's `splat_pattern` is `seq(choice('*', '**'), choice($.identifier, '_'))`:
+one rule for the sequence rest `*name` and the mapping rest `**name`. The layer
+reauthors it as two forms, `seq('*', field('name', choice($.identifier, '_')))`
+and `seq('**', field('name', reserved('pattern_capture_target', $.identifier)))`,
+and the `edits:` entry makes each form a variant (`list`, `dictionary`), so each
+is its own kind with its own name slot.
+
+The cause is `accepts-invalid-syntax`. CPython's `double_star_pattern` is
+`'**' pattern_capture_target`, a name that is never `_`; `star_pattern` takes a
+capture target or the wildcard. Upstream parses `case {**_}:`, and
+`DOUBLE_STAR_WILDCARD_WITNESSES` pins both that it does and that this layer
+refuses it.
+
+The refusal is tree-sitter's reserved-word mechanism. `_` matches the `word`
+rule (`identifier`), so a bare `$.identifier` after `**` lexes `_` as a name.
+The `reserved:` config declares `pattern_capture_target`: upstream's `global`
+keywords, read from upstream's `src/grammar.json`, plus `_`. Inside
+`reserved('pattern_capture_target', …)` the lexer takes `_` as the keyword
+token, which has no action there, so the parse errors. A reserved context
+replaces the `global` set rather than adding to it, so the set carries the
+keywords too; without them `case {**if}:` would parse. Declaring any set in
+`reserved:` drops every set it does not declare, so `global` is declared as
+`($, previous) => previous`.
+
+Removing the reauthor re-admits `{**_}`; removing the keywords from
+`pattern_capture_target` admits `{**if}`; removing the `global` line drops
+every keyword reservation outside the context.
 
 ### `type_alias_statement` (`packages/python/grammar.sittir.ts:369`)
 
@@ -387,7 +420,7 @@ as enrich would derive them for a list whose element is a choice: the kind is
 slot `elements`.
 
 One upstream reading changes: `(*a)`, which is not valid Python, was a tuple of
-one splat and is now a parenthesized expression.
+one splat and is refused.
 
 ### `set` (`packages/python/grammar.sittir.ts:503`)
 
@@ -423,10 +456,11 @@ one splat and is now a parenthesized expression.
 				// (KNOWN_ISSUES).
 				//
 				// The full `_simple_pattern` reconstruction (base body verbatim except
-				// arms 3/4) is deliberate: a numeric-key transform would flat-broadcast
-				// across the choice. Arm ORDER must stay identical — the patches
-				// entry `_simple_pattern: [..., { '11': variant('negative') }]` composes
-				// on top of this body and addresses the negative-literal arm by index.
+				// arms 3/4, without `splat_pattern`, which only the sequence and
+				// mapping lists hold, and with `case_parenthesized_pattern` last) is deliberate: a numeric-key transform would
+				// flat-broadcast across the choice. Arm ORDER must stay identical — the
+				// patches entry `_simple_pattern: [{ '10': … }, { '10/2': variant('negative') }]`
+				// composes on top of this body and addresses the negative-literal arm by index.
 ```
 
 ```text
@@ -523,18 +557,13 @@ text arm beneath it.
 				// `parentIsOptionalSeq`, see the `set`/`collection_elements` note above) —
 				// so rule() declares it as a REAL visible rule at the clause position
 				// (index 2) of all four comprehension kinds.
-				// Body is `repeat1(choice(...))`, NOT the base's
-				// `seq($.for_in_clause, repeat(choice(...)))`: the seq shape derives
-				// TWO slots (position-0 `for_in_clause` + the repeat as `content`),
-				// but the native reader can only fill ONE bucket from the flat
-				// children, and the generated render fn papers over the missing
-				// slot by feeding BOTH template slots the same buffer — duplicating
-				// every clause on deep render (`(x for x in y for x in y)`).
-				// repeat1 is a deliberate, slight acceptance-widening (a leading
-				// if_clause becomes grammatical to the override parser; base
-				// rejects it) — it can't reject anything the base accepts, so no
-				// override-parser ERROR regressions are possible from it.
-				// The repeat is FIELDED so the native read keys every clause into
+				// The first clause is a `for`, as in the base. The leading `if` a
+				// plain repeat would take is no comprehension, and it costs valid
+				// source: after `{k: a`, the parser reads the `if` of
+				// `{k: a if c else b}` as a clause and errors at `else`.
+				// The first clause and the repeat share one field, so they are one
+				// list slot.
+				// Each clause is FIELDED so the native read keys every clause into
 				// one `_content` array in cursor order — an unnamed union repeat
 				// buckets children per kind and the wrap's merge cannot preserve
 				// cross-kind order (a `for … if … for …` clause chain would
@@ -612,14 +641,16 @@ to sit on the body for `print` to read as a name where upstream reads it so
 				// `parenthesized_import_list` child.
 ```
 
-### `splat_type` (`packages/python/grammar.sittir.ts:227`)
+### `splat_type` (`packages/python/grammar.sittir.ts`)
 
-```text
-					// Same star position as splat_pattern above — the choice of
-					// '*'/'**' is the operator, not a second 'identifier' (the
-					// duplicate name merged both positions into one slot and
-					// dropped the star from renders).
-```
+`*T` as an annotation. CPython takes it on a `*args` parameter
+(`*args: *Ts`) and as an item of a type's arguments (`tuple[int, *Ts]`). The
+operand is what a union's member is: a `primary_expression`, an `A[int]` or an
+`A[int].B`. Upstream's `**` form is dropped, since no annotation takes one.
+
+It stays an arm of `type`, as upstream has it, so `x: *a` is taken and CPython
+refuses it. Beside `type` in the two slots that take it, it would leave each
+with two kinds, and the slot would no longer read through the `type` wrapper.
 
 ### `_suite` (`packages/python/grammar.sittir.ts:268`)
 
@@ -634,23 +665,48 @@ to sit on the body for `print` to read as a name where upstream reads it so
 				// being dropped by emitChoice's union-slot routing.
 ```
 
-### `list_splat_pattern` (`packages/python/grammar.sittir.ts:625`)
+### `primary_expression` (`packages/python/grammar.sittir.ts`)
 
-Upstream reaches `list_splat_pattern` two ways: as a pattern, and through
-`primary_expression`'s last arm, which aliases it to `list_splat`. Enrich drops
-that alias, so a text upstream shows as `list_splat` either way has two kinds
-here (`rest_pattern` and `list_splat`), and the parser has to choose between
-them. `prec.dynamic(-1)` on the rule's own body makes `rest_pattern` the last
-resort on either route:
+A starred expression is not an operand. CPython takes one as an item of a list
+of values (a tuple with or without parentheses, a display, a call's arguments,
+a subscript), as a comprehension's body, and alone only in a subscript
+(`B[*a]`). Upstream instead ends `primary_expression` with
+`list_splat_pattern`, shown as `list_splat`. That arm takes only a name, an
+attribute or a subscript, and binds before any operator, so `y = *a.b, z` read
+`(*a).b`, `y = *a | b, z` read `(*a) | b`, `y = *[a], z` was refused, and
+`1 + *a`, `if *a:` and `y = *a` were taken.
 
-- a `list_splat` wins wherever it applies, so `f(*a)`, `(*a, *b)` and
-  `[*a, *b]` read `list_splat`, and a built `list_splat` reads back as itself;
-- an expression list and a pattern list holding the same starred items cost
-  the same, so `x = *a, *b` reads `expression_list`, as upstream does.
+`primary_expression` drops the arm, and the lists of values and a
+comprehension's body take `list_splat`. `list_splat_pattern` stays a pattern,
+so a star is a `list_splat` where values stand and a `spread_pattern` where
+targets do.
 
-A penalty on `primary_expression`'s arm alone would make every pattern reading
-outrank its expression twin; a bonus on `list_splat` adds up across a tuple and
-outranks the call a `print(...)` line is.
+The operand is upstream's, any `expression`, in every place. CPython takes that
+in a call and a comprehension, and only what binds as tightly as `|` elsewhere,
+so `y = *a or b, c` is taken and CPython refuses it. A narrower star for those
+places would be a second type for one kind, written out at every slot that
+holds it, and the package's types then recurse too deeply to compile.
+
+### `match_statement` (`packages/python/grammar.sittir.ts`)
+
+The subject is what every other list of values is, an `expression` or an
+`expression_list`. Upstream writes a comma-separated list of its own there,
+whose one item needs no comma, so it would take `match *a:`, which CPython
+refuses.
+
+### `binary_operator` (`packages/python/grammar.sittir.ts`)
+
+CPython ranks the bitwise operators `|`, `^`, `&` from loosest to tightest.
+Upstream has `^` above `&`, so `a ^ b & c` read `(a ^ b) & c`, another value
+than python computes. The two arms trade ranks; the others are upstream's.
+
+### `await` (`packages/python/grammar.sittir.ts`)
+
+CPython's `await_primary` is `'await' primary`, tighter than `**`. Upstream
+gives it the rank of a unary operator, so `await a ** b` read
+`await (a ** b)`. It takes the rank of a call. Its operand is still a
+`primary_expression`, so `await -a` and `await await a` are taken, which
+CPython refuses.
 
 ### `string_content` (`packages/python/grammar.sittir.ts:282`)
 
@@ -706,15 +762,14 @@ provokes. Each stays because
 deleting it makes the output worse or breaks generation; the floor only
 shrinks.
 
-- `list_splat_pattern` (declared `'alias-shape'`, unverified: no detector): without it a built `list_splat`
-  in a tuple reads back as `rest_pattern`, and read-render-parse and built-render-parse each lose a case.
-  missing detector: 'alias-shape' ← an upstream alias enrich drops, leaving two kinds where upstream shows one.
 - `string_content` (declared `'alias-shape'`, unverified: no detector): upstream's arms `_string_content` and
   `_not_escape_sequence` are hidden, so the repeated `elements` slot never sees a node and the reader throws;
   the rule aliases them to the visible `string_fragment` / `not_escape_sequence`. Without it read-render-parse,
   factory-storage and ir-storage all regress. missing detector: 'alias-shape' ← a repeated slot whose
   every arm is a hidden terminal.
 - `_simple_pattern` (declared `'alias-shape'`, unverified: no detector): without it `from` loses a case.
+  Its second cause, `accepts-invalid-syntax`, is witnessed: a star or double-star pattern is no case pattern
+  of its own (PEP 634), so `*name` sits only in the sequence lists and `**name` only in the mapping list.
   missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 - `patch-without-cause` on `list_comprehension`, `dictionary_comprehension`,
   `set_comprehension` and `generator_expression`: their
@@ -729,7 +784,19 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 
 ### `tuple_pattern` (`packages/python/grammar.sittir.ts`)
 
-The `semantic-gap` override uses `edit(original, …)` to replace only the optional middle of the upstream sequence. A singleton pattern requires its comma and builds as `(x,)`. The parser rejects `(x) = y`, per the maintainer's #550 decision; it still accepts empty and multi-element tuple patterns. The upstream witness records that `(x) = y` binds the whole value, rather than unpacking a tuple. Tuple expressions reuse the same element construction in `_tuple_elements`, with their existing separate `parenthesized_expression` kind.
+The `semantic-gap` override uses `edit(original, …)` to replace only the optional middle of the upstream sequence. A singleton pattern requires its comma and builds as `(x,)`, so `(x)` is a `parenthesized_pattern`. The witnesses record what upstream's one kind hides: `(x) = y` binds the whole value, rather than unpacking a tuple, and `case (a):` matches what `a` matches, rather than a one-element sequence. Tuple expressions reuse the same element construction in `_tuple_elements`, with their existing separate `parenthesized_expression` kind.
+
+### `parenthesized_pattern`, `case_parenthesized_pattern` (`packages/python/grammar.sittir.ts`)
+
+A pattern in parentheses, which means what the pattern inside it means: the first on an assignment, loop or comprehension target, the second in a case clause. Each holds one `pattern`. They are two kinds because the two contexts have separate pattern rules, as `tuple_pattern` and `case_tuple_pattern` do.
+
+### `_aliased_import_import_statement` (`packages/python/grammar.sittir.ts`)
+
+`a.b as c` in an `import` statement: a copy of `aliased_import`, with `module` and `name` for its two fields. In a `from` statement the same text names one export of a module, so the two are separate kinds. A capture in `bindings.scm` renames its kind's field in the parser, so one kind could not hold `module` in one place and `export` in the other. The copy is shown under its bound name, since the bindings can't rename a kind this layer makes.
+
+### `_pattern_without_splat` (`packages/python/grammar.sittir.ts`)
+
+`pattern` without its star form, for the inside of parentheses: CPython refuses `(*a) = c`. It costs one parser conflict with `primary_expression`, since at `(a` the parser can't yet tell a target from an expression.
 
 ### `tupleElements` (`packages/python/grammar.sittir.ts`)
 

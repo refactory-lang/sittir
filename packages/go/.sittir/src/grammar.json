@@ -174,10 +174,13 @@
         },
         {
           "type": "FIELD",
-          "name": "path",
+          "name": "module",
           "content": {
             "type": "SYMBOL",
             "name": "_string_literal"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]

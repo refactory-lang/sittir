@@ -332,7 +332,7 @@ export namespace Expression {
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined })).toEqual(['declaration.public is refined by Declaration.Function.Any, which is not a kind']);
 	});
 
-	it('reports a path segment that is also a flag of the path before it', async () => {
+	it('reports a path segment that is also a modifier of the path before it', async () => {
 		const statics = feature('methods/statics', 'export interface Statics extends Methods {\n\treadonly statics: true;\n}', {
 			'declaration.ts': `export namespace Declaration {
 	export namespace Method {
@@ -343,7 +343,7 @@ export namespace Expression {
 }
 `
 		});
-		expect(await issues({ ...CLEAN, ...statics })).toEqual(['declaration.method.static: static is a flag of declaration.method']);
+		expect(await issues({ ...CLEAN, ...statics })).toEqual(['declaration.method.static: static is a modifier of declaration.method']);
 	});
 
 	it('reports a kind in a namespace no base file declares', async () => {
@@ -351,16 +351,17 @@ export namespace Expression {
 	});
 });
 
+const kindOf = (name: string, path: string, parent: string, slots: readonly string[] = []): string =>
+	`export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> extends SubKindOf<V.${parent}<G>> {\n\treadonly $path: K;\n${slots.map((slot) => `\treadonly ${slot};\n`).join('')}}`;
+const alias = (name: string, target: string): string => `export type ${name}<G extends GrammarMap> = V.${target}<G>;`;
+
 describe('aliases', () => {
-	const kindOf = (name: string, path: string, parent: string): string =>
-		`export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> extends SubKindOf<V.${parent}<G>> {\n\treadonly $path: K;\n}`;
 	const BASE = {
 		'expression.ts': `export interface Expression<G extends GrammarMap, K extends Under<'expression'> = 'expression'> {\n\treadonly $path: K;\n}\nexport namespace Expression {\n${kindOf('Call', 'expression.call', 'Expression')}\n}\n`,
 		'statement.ts': `export interface Statement<G extends GrammarMap, K extends Under<'statement'> = 'statement'> {\n\treadonly $path: K;\n}\nexport namespace Statement {\n${kindOf('If', 'statement.if', 'Statement')}\n${kindOf('Block', 'statement.block', 'Statement')}\nexport namespace Block {\n${kindOf('Async', 'statement.block.async', 'Statement.Block')}\n}\n}\n`
 	};
 	const owned = (name: string, stub: string): Record<string, string> =>
 		feature(name.toLowerCase(), `export interface ${name} {\n\treadonly ${name.toLowerCase()}: true;\n}`, { 'expression.ts': `export namespace Expression {\n${stub}\n}\n` });
-	const alias = (name: string, target: string): string => `export type ${name}<G extends GrammarMap> = V.${target}<G>;`;
 	const issuesOf = (...stubs: readonly string[]): Promise<readonly string[]> => issues({ ...BASE, ...owned('Valued', stubs.join('\n')) });
 
 	it('reads an alias with its path, target and owner, and puts it in the level above it', async () => {
@@ -419,6 +420,126 @@ describe('aliases', () => {
 	});
 });
 
+describe('the sub-grammar boundaries', () => {
+	const root = (name: string, members: readonly string[]): string => {
+		const path = name.toLowerCase();
+		return `export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> {\n\treadonly $path: K;\n}\nexport namespace ${name} {\n${members.join('\n')}\n}\n`;
+	};
+	const beneath = (name: string, members: readonly string[]): string => `export namespace ${name} {\n${members.join('\n')}\n}`;
+	const expression = (...slots: readonly string[]): string =>
+		root('Expression', [
+			kindOf('Call', 'expression.call', 'Expression'),
+			beneath('Call', [kindOf('Macro', 'expression.call.macro', 'Expression.Call')]),
+			kindOf('Member', 'expression.member', 'Expression'),
+			kindOf('Assignment', 'expression.assignment', 'Expression', slots)
+		]);
+	const pattern = (...members: readonly string[]): string => root('Pattern', [kindOf('Rest', 'pattern.element.spread', 'Pattern'), ...members]);
+	const ROOTS = {
+		'clause.ts': root('Clause', [kindOf('Bounds', 'clause.bounds', 'Clause'), beneath('Bounds', [kindOf('Removed', 'clause.bounds.removed', 'Clause.Bounds')])]),
+		'expression.ts': expression(),
+		'identifier.ts': root('Identifier', [kindOf('Qualified', 'identifier.qualified', 'Identifier')]),
+		'pattern.ts': pattern(),
+		'type.ts': root('Type', [kindOf('Array', 'type.expression.collection.list', 'Type')])
+	};
+	const crossings = async (files: Readonly<Record<string, string>>): Promise<readonly string[]> => plan(await readVocabularySource(vocabulary({ ...ROOTS, ...files }))).crossings;
+
+	it('reports an alias whose target lies across a sub-grammar boundary, and not an alias of identifier beneath pattern', async () => {
+		expect(await crossings({ 'pattern.ts': pattern(alias('Member', 'Expression.Member'), alias('Identifier', 'Identifier.Any')) })).toEqual([
+			'pattern.member: its target expression.member lies across a sub-grammar boundary'
+		]);
+	});
+
+	it('reports a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an AnyWith type', async () => {
+		expect(await crossings({ 'expression.ts': expression('left: V.Expression.Any<G> | V.Pattern.Any<G>') })).toEqual([
+			'expression.assignment.left: its type spells kinds of expression and pattern outside an AnyWith type'
+		]);
+		expect(await crossings({ 'expression.ts': expression('right: V.Expression.Call.Macro<G> | V.Type.Any<G>') })).toEqual([
+			'expression.assignment.right: its type spells kinds of expression and type outside an AnyWith type'
+		]);
+	});
+
+	it('leaves a slot typed by an AnyWith type, and one that mixes a sub-grammar with a namespace of no level', async () => {
+		expect(await crossings({ 'expression.ts': expression('left: V.Pattern.AnyWithExpression<G>') })).toEqual([]);
+		expect(await crossings({ 'expression.ts': expression('right: V.Clause.Bounds.Removed<G> | V.Type.Any<G>') })).toEqual([]);
+	});
+});
+
+describe('a name an alias takes in place of its target’s last segment', () => {
+	const root = (name: string, members: readonly string[]): string => {
+		const path = name.toLowerCase();
+		return `export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> {\n\treadonly $path: K;\n}\nexport namespace ${name} {\n${members.join('\n')}\n}\n`;
+	};
+	const beneath = (name: string, members: readonly string[]): string => `export namespace ${name} {\n${members.join('\n')}\n}`;
+	const files = (aliases: Readonly<Record<string, readonly string[]>>): Record<string, string> => ({
+		'declaration.ts': root('Declaration', [
+			kindOf('Function', 'declaration.function', 'Declaration'),
+			beneath('Type', [kindOf('Class', 'declaration.type.class', 'Declaration')]),
+			...(aliases['declaration'] ?? [])
+		]),
+		'expression.ts': root('Expression', [kindOf('Function', 'expression.function', 'Expression'), kindOf('Class', 'expression.class', 'Expression'), ...(aliases['expression'] ?? [])]),
+		'pattern.ts': root('Pattern', [kindOf('Rest', 'pattern.element.spread', 'Pattern'), ...(aliases['pattern'] ?? [])]),
+		'statement.ts': root('Statement', [kindOf('If', 'statement.if', 'Statement'), beneath('Switch', [kindOf('Type', 'statement.switch.type', 'Statement')])]),
+		'type.ts': root('Type', [kindOf('Rest', 'type.rest', 'Type'), beneath('Expression', [kindOf('Or', 'type.expression.or', 'Type')]), ...(aliases['type'] ?? [])])
+	});
+	const planOf = async (aliases: Readonly<Record<string, readonly string[]>>) => plan(await readVocabularySource(vocabulary(files(aliases))));
+
+	it("may be the construct's own word where alias and target lie in one sub-grammar", async () => {
+		expect((await planOf({ type: [alias('Union', 'Type.Expression.Or')] })).issues).toEqual([]);
+	});
+
+	it.each([
+		['a kind beneath the namespace', 'FunctionExpression', 'Expression.Function'],
+		['a kind deeper beneath it', 'ClassExpression', 'Expression.Class'],
+		['a namespace beneath it', 'TypeSwitch', 'Statement.Switch.Type']
+	])("may depart where the target's last segment names %s", async (_, name, target) => {
+		expect((await planOf({ declaration: [alias(name, target)] })).issues).toEqual([]);
+	});
+
+	it('is reported where nothing beneath the namespace has the segment, another alias included', async () => {
+		const departs = expect.stringContaining('expression.choice: an alias path is its namespace');
+		expect((await planOf({ expression: [alias('Choice', 'Statement.If')] })).issues).toContainEqual(departs);
+		expect((await planOf({ expression: [alias('If', 'Statement.If'), alias('Choice', 'Statement.If')] })).issues).toContainEqual(departs);
+	});
+
+	it('leaves an alias between two sub-grammars reported, whatever its last word', async () => {
+		expect((await planOf({ pattern: [alias('Remaining', 'Type.Rest')] })).crossings).toEqual(['pattern.remaining: its target type.rest lies across a sub-grammar boundary']);
+	});
+});
+
+describe('one owner of a modifier, in a kind and the kinds beneath it', () => {
+	const INNER = feature('inner', 'export interface Inner {\n\treadonly inner: true;\n}', {
+		'declaration.ts': `export namespace Declaration {
+	export namespace Function {
+		export interface Inner<G extends GrammarMap, K extends Under<'declaration.function.inner'> = 'declaration.function.inner'> extends SubKindOf<V.Declaration<G>> {
+			readonly $path: K;
+		}
+	}
+}
+`
+	});
+	const flagged = (name: string, at: string, parent = ''): Record<string, string> =>
+		feature(name.toLowerCase(), `export interface ${name}${parent === '' ? '' : ` extends ${parent}`} {\n\treadonly ${name.toLowerCase()}: true;\n}`, {
+			'declaration.ts': `export namespace Declaration {\n${at.replace('FLAG', 'readonly default?: Flag;')}\n}\n`
+		});
+	const onFunction = 'export interface Function<G extends GrammarMap> {\n\tFLAG\n}';
+	const onInner = 'export namespace Function {\nexport interface Inner<G extends GrammarMap> {\n\tFLAG\n}\n}';
+	const onMethod = 'export interface Method<G extends GrammarMap> {\n\tFLAG\n}';
+
+	it('reports two, one on a kind and one on a kind beneath it, naming both', async () => {
+		expect(await issues({ ...CLEAN, ...INNER, ...flagged('Exports', onFunction), ...flagged('Specializations', onInner) })).toEqual([
+			'declaration.function.inner: Specializations declares the modifier default, and Exports declares it at declaration.function, above it'
+		]);
+	});
+
+	it('leaves a feature that extends the owner, which restates the one modifier', async () => {
+		expect(await issues({ ...CLEAN, ...INNER, ...flagged('Exports', onFunction), ...flagged('Specializations', onInner, 'Exports') })).toEqual([]);
+	});
+
+	it('leaves two owners on kinds apart from each other', async () => {
+		expect(await issues({ ...CLEAN, ...flagged('Exports', onFunction), ...flagged('Specializations', onMethod) })).toEqual([]);
+	});
+});
+
 describe('the synonym collision rule', () => {
 	const synonyms = (levels: string, flags = ''): Promise<readonly string[]> =>
 		issues({
@@ -438,24 +559,24 @@ describe('the synonym collision rule', () => {
 		]);
 	});
 
-	it("reports a segment's synonym that is a flag of its parent or a kind above it, or that flag's synonym", async () => {
-		expect(await synonyms("\treadonly getter: 'static';\n")).toEqual(['declaration.method.getter: the synonym static is the flag static, which declaration.method has']);
+	it("reports a segment's synonym that is a modifier of its parent or a kind above it, or that modifier's synonym", async () => {
+		expect(await synonyms("\treadonly getter: 'static';\n")).toEqual(['declaration.method.getter: the synonym static is the modifier static, which declaration.method has']);
 		expect(await synonyms("\treadonly getter: 'shared';\n", "\treadonly static: 'shared';\n")).toEqual([
-			'declaration.method.getter: the synonym shared is a synonym of the flag static, which declaration.method has',
-			'#static: the synonym shared spells declaration.method.getter, beneath kinds that have the flag'
+			'declaration.method.getter: the synonym shared is a synonym of the modifier static, which declaration.method has',
+			'#static: the synonym shared spells declaration.method.getter, beneath kinds that have the modifier'
 		]);
 	});
 
-	it("reports a flag's synonym that is a flag or another flag's synonym", async () => {
-		expect(await synonyms('', "\treadonly static: 'async';\n")).toEqual(['#static: the synonym async is the flag async']);
-		expect(await synonyms('', "\treadonly async: 'shared';\n\treadonly static: 'shared';\n")).toEqual(['#async: the synonym shared is also a synonym of the flag static']);
+	it("reports a modifier's synonym that is a modifier or another modifier's synonym", async () => {
+		expect(await synonyms('', "\treadonly static: 'async';\n")).toEqual(['#static: the synonym async is the modifier async']);
+		expect(await synonyms('', "\treadonly async: 'shared';\n\treadonly static: 'shared';\n")).toEqual(['#async: the synonym shared is also a synonym of the modifier static']);
 	});
 
-	it("reports a flag's synonym that is a slot of a kind with the flag, or a segment or synonym beneath one", async () => {
+	it("reports a modifier's synonym that is a slot of a kind with the modifier, or a segment or synonym beneath one", async () => {
 		expect(await synonyms('', "\treadonly static: 'accessor';\n")).toEqual([
-			'#static: the synonym accessor is a slot of declaration.method, declaration.method.getter, which have the flag'
+			'#static: the synonym accessor is a slot of declaration.method, declaration.method.getter, which have the modifier'
 		]);
-		expect(await synonyms('', "\treadonly static: 'getter';\n")).toEqual(['#static: the synonym getter spells declaration.method.getter, beneath kinds that have the flag']);
+		expect(await synonyms('', "\treadonly static: 'getter';\n")).toEqual(['#static: the synonym getter spells declaration.method.getter, beneath kinds that have the modifier']);
 	});
 
 	it('reports a synonym not spelled as a segment', async () => {
@@ -488,7 +609,7 @@ export interface DeclarationSynonyms {
 		expect(await issues({ ...CLEAN, 'declaration.ts': prefixes })).toEqual(['declaration.port: the synonym slot is the sibling segment declaration.slot']);
 	});
 
-	it('counts a flag a refinement inherits through RefinedBy as a flag the refinement has', async () => {
+	it('counts a modifier a refinement inherits through RefinedBy as a modifier the refinement has', async () => {
 		const refined = DECLARATION.replace(
 			'\t}\n}\n',
 			`\t}
@@ -513,12 +634,12 @@ export interface DeclarationSynonyms {
 `
 		);
 		expect(await issues({ ...CLEAN, 'declaration.ts': refined, 'utils.ts': "export interface FlagSynonyms {\n\treadonly sealed: 'inner';\n}\n" })).toEqual([
-			'declaration.function.marked.inner: the synonym sealed is the flag sealed, which declaration.function.marked has',
-			'#sealed: the synonym inner spells declaration.function.marked.inner, beneath kinds that have the flag'
+			'declaration.function.marked.inner: the synonym sealed is the modifier sealed, which declaration.function.marked has',
+			'#sealed: the synonym inner spells declaration.function.marked.inner, beneath kinds that have the modifier'
 		]);
 	});
 
-	it("checks a flag's synonym against segments beneath every position the flag applies at, a prefix-only one included", async () => {
+	it("checks a modifier's synonym against segments beneath every position the modifier applies at, a prefix-only one included", async () => {
 		const prefixed = DECLARATION.replace('\t\treadonly parameters: readonly unknown[];\n', '\t\treadonly parameters: readonly unknown[];\n\t\treadonly pure?: Flag;\n').replace(
 			'\t}\n}\n',
 			`\t}
@@ -533,14 +654,14 @@ export interface DeclarationSynonyms {
 `
 		);
 		expect(await issues({ ...CLEAN, 'declaration.ts': prefixed, 'utils.ts': "export interface FlagSynonyms {\n\treadonly pure: 'inner';\n}\n" })).toEqual([
-			'#pure: the synonym inner spells declaration.function.port.inner, beneath kinds that have the flag'
+			'#pure: the synonym inner spells declaration.function.port.inner, beneath kinds that have the modifier'
 		]);
 	});
 
-	it('reports a table entry with no position: a segment the level does not have, or a flag no kind has', async () => {
+	it('reports a table entry with no position: a segment the level does not have, or a modifier no kind has', async () => {
 		expect(await synonyms("\treadonly closure: 'lambda';\n", "\treadonly shared: 'common';\n")).toEqual([
 			'declaration: the synonyms of closure have no position, since closure is no segment of the level',
-			"#shared: the flags' synonyms name it, and no kind has it as a flag"
+			"#shared: the modifiers' synonyms name it, and no kind has it as a modifier"
 		]);
 	});
 });

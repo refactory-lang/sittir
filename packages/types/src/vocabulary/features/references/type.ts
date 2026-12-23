@@ -1,10 +1,15 @@
 import type { GrammarMap } from '../../map.ts';
 import type { Flag, Under } from '../../utils.ts';
 export namespace Type {
-	export interface Pointer<G extends GrammarMap, K extends Under<'type.pointer'> = 'type.pointer'> {
-		readonly writable?: Flag;
-	}
-	export interface Reference<G extends GrammarMap, K extends Under<'type.reference'> = 'type.reference'> {
-		readonly exclusive?: Flag;
+	export namespace Expression {
+		export interface Reference<G extends GrammarMap, K extends Under<'type.expression.reference'> = 'type.expression.reference'> {
+			readonly exclusive?: Flag;
+		}
+		export namespace Reference {
+			export interface Raw<G extends GrammarMap, K extends Under<'type.expression.reference.raw'> = 'type.expression.reference.raw'> {
+				readonly exclusive?: never;
+				readonly writable?: Flag;
+			}
+		}
 	}
 }

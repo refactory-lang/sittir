@@ -1,5 +1,5 @@
 import type { SittirRuleFn } from '@sittir/model/wire';
-import { renameRefs, type AliasSite, type CopyEffect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
+import { renameRefs, type AliasSite, type CopyEffect, type Effect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
 import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoicesWithin, withHoistedAnnotation } from '../annotations.ts';
 import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
@@ -2657,7 +2657,8 @@ function applyWireVisibleExternalsRewrite(rules: Record<string, RuleFn>, context
 export function unmatchedGroupPatterns(
 	rules: Readonly<Record<string, { readonly type: string }>>,
 	baseRules: Readonly<Record<string, unknown>>,
-	context: Pick<WireContext, 'authoredRuleNames' | 'groupRules'>
+	context: Pick<WireContext, 'authoredRuleNames' | 'groupRules'>,
+	effects: readonly Effect[]
 ): string[] {
 	const complex = (name: string): boolean => Object.hasOwn(rules, name) && isComplexBody(rules[name]!);
 	const groups = [...context.groupRules.keys()].filter(complex);
@@ -2665,6 +2666,11 @@ export function unmatchedGroupPatterns(
 	const patterns = new Set([...[...context.authoredRuleNames].filter((name) => name.startsWith('_') && !Object.hasOwn(baseRules, name) && complex(name)), ...groups]);
 	const held = new Set<string>();
 	for (const [name, body] of Object.entries(rules)) if (!patterns.has(name)) symbolNames(body, held);
+	const sources = new Map(effects.flatMap((effect) => (effect.kind === 'copy' ? [[effect.copy, effect.source] as const] : [])));
+	for (const name of held) {
+		const source = sources.get(name);
+		if (source !== undefined) held.add(source);
+	}
 	return groups.filter((name) => !held.has(name));
 }
 
