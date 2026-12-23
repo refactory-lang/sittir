@@ -1359,15 +1359,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     /// Writes a held seam's text as ordinary text and clears the held rank.
     /// A line break the text before it already ended with counts toward a
-    /// breaking seam: the seam writes one fewer.
-    fn flush_seam(&mut self) {
+    /// breaking seam: the seam writes one fewer. Returns whether the gap, as
+    /// its neighbours let it stand, breaks the line.
+    fn flush_seam(&mut self) -> bool {
         let own_gap = std::mem::take(&mut self.own_gap);
         let trivia = self.seam_strength == SeamStrength::Trivia;
         let dropped = self.held_seam_dropped();
         let line_end = self.line_end_held.take();
         self.flushed_template = None;
         if self.seam.take().is_none() {
-            return;
+            return false;
         }
         let token = self.seam_token.take().is_some();
         let root = std::mem::replace(&mut self.seam_is_root, false);
@@ -1376,23 +1377,24 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.seam_is_join = false;
         let mut payload = self.take_payload();
         if dropped {
-            return;
+            return false;
         }
         if !token && !root && line_end.is_none() {
             let kept = payload.set.and(self.trailing_accepts);
             if kept.is_empty() {
-                return;
+                return false;
             }
             if !kept.has(payload.pick) {
                 payload.pick = kept.narrowest();
             }
             payload.set = kept;
         }
-        if self.last == Some('\n') && payload.pick.breaks() {
+        let breaks = payload.pick.breaks();
+        if self.last == Some('\n') && breaks {
             payload.pick = payload.pick.without_first_break();
             payload.set = payload.pick;
             if payload.pick.is_empty() {
-                return;
+                return true;
             }
         }
         if template {
@@ -1402,6 +1404,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let between_items = !self.open_lists.is_empty() && self.note_list_gap(text, own_gap, trivia || line_end.is_some());
         let facts = O::LAYS_OUT.then_some(GapFacts { explicit: self.seam_explicit, between_items });
         self.write_as(text.as_bytes(), facts);
+        breaks
     }
 
     /// Tells the innermost watched list about the gap `text`, and returns
@@ -1728,9 +1731,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.write_deferred(true);
         }
         self.meet_text_break(s);
-        let seam_held = self.seam.is_some() && self.seam_pick != LayoutKinds::TIGHT;
-        self.flush_seam();
-        if std::mem::take(&mut self.indent_lazy) && seam_held {
+        let breaks = self.flush_seam();
+        if std::mem::take(&mut self.indent_lazy) && breaks {
             self.indent_pending = true;
         }
         self.join_at = join;
@@ -2958,8 +2960,27 @@ mod sink_tests {
         };
         assert_eq!(after_an_escape(None), "{\n  \"\\\nb\n}");
         assert_eq!(after_an_escape(Some(K::TIGHT)), "{\n  \"\\\nb\n}");
+        assert_eq!(after_an_escape(Some(K::SPACE)), "{\n  \"\\\n b\n}");
         assert_eq!(after_an_escape(Some(K::NEWLINE)), "{\n  \"\\\n  b\n}");
         assert_eq!(after_an_escape(Some(K::BLANKLINE)), "{\n  \"\\\n\n  b\n}");
+    }
+
+    #[test]
+    fn a_line_break_the_text_before_it_refuses_starts_no_indented_line() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let after = |trailing: K| {
+            run(|w| {
+                w.indent();
+                w.text("(").unwrap();
+                w.leaf_edges(K::TIGHT, trailing);
+                w.text("a\n").unwrap();
+                w.seam(K(K::NEWLINE.0 | K::BLANKLINE.0));
+                w.text("b").unwrap();
+                w.dedent(K::NONE);
+            })
+        };
+        assert_eq!(after(K::ALL), "(a\n  b");
+        assert_eq!(after(K::TIGHT), "(a\nb");
     }
 
     #[test]

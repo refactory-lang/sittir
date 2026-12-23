@@ -458,6 +458,7 @@ fn a_line_after_a_token_s_line_break_starts_inside_a_token_only_where_text_goes_
     assert_eq!(rust("mod m {\n/// c\nfn f() {}\n//! d\n/** e\nf */\nfn g() { h(\"a\\\nb\"); }\n}\n"), ["f */", "b\"); }"], "comments, and a string's escaped line break");
     let python = |source| lines_inside_tokens::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, source);
     assert_eq!(python("x = f\"\"\"a\n{b}\n\"\"\"\ny = \\\n1\n"), ["{b}", "\"\"\""], "an interpolated string, and a continued line");
+    assert_eq!(python("x = f\"\"\"a\\\n {b}\"\"\"\n"), [" {b}\"\"\""], "a string piece after an escaped line break, starting with a space");
 }
 
 #[test]
