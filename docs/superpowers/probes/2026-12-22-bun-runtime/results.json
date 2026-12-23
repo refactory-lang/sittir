@@ -1,61 +1,1498 @@
 {
-  "system": {"platform": "linux", "arch": "x64", "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"},
-  "binaryBytes": {"launcher": 190523920, "aot": 113900496},
+  "system": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+  },
+  "binaryBytes": {
+    "bytecode": 197929488,
+    "aot": 113605584
+  },
   "compat": {
-    "node": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2, "scope": {"idle": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterDispose": 0}, "retry": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterRejectedRender": 0, "identifierAfterClose": "handle", "afterDispose": 0}}},
-    "bun": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2, "scope": {"idle": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterDispose": 0}, "retry": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterRejectedRender": 0, "identifierAfterClose": "handle", "afterDispose": 0}}},
-    "aot": {"cases": {"rust": [208, 1, 229, 348, 427, 232, 1, null, 312, 179, 394, 275, 1, 276, 353, 429, 1, 179, 394, 275, 1, 276, 353, 429, 1], "typescript": [437, 250, 1, 290, 388, 329, 262, 1, 335, null, 329, 262, 1, 335, null, 212, 226, 408, 1, 1, null, null], "python": [170, 1, 171, 198, 1, 1, 310, 185, 135, 265, 150, 214, 1, 1], "regex": [53, 78, 62, 51, 52, 53, 78, 12, 53, 78, 12, 78, 12, 68], "scm": [61, 5, 39, 6]}, "workers": 2, "scope": {"idle": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterDispose": 0}, "retry": {"exposesWords": true, "sameView": true, "words": 1024, "aliasBytes": 4, "afterScope": 4, "afterRejectedRender": 0, "identifierAfterClose": "handle", "afterDispose": 0}}}
+    "node": {
+      "cases": {
+        "rust": [
+          208,
+          1,
+          229,
+          348,
+          427,
+          232,
+          1,
+          null,
+          312,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1
+        ],
+        "typescript": [
+          437,
+          250,
+          1,
+          290,
+          388,
+          329,
+          262,
+          1,
+          335,
+          null,
+          329,
+          262,
+          1,
+          335,
+          null,
+          212,
+          226,
+          408,
+          1,
+          1,
+          null,
+          null
+        ],
+        "python": [
+          170,
+          1,
+          171,
+          198,
+          1,
+          1,
+          310,
+          185,
+          135,
+          265,
+          150,
+          214,
+          1,
+          1
+        ],
+        "regex": [
+          53,
+          78,
+          62,
+          51,
+          52,
+          53,
+          78,
+          12,
+          53,
+          78,
+          12,
+          78,
+          12,
+          68
+        ],
+        "scm": [
+          61,
+          5,
+          39,
+          6
+        ]
+      },
+      "workers": 2,
+      "scope": {
+        "idle": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterDispose": 0
+        },
+        "retry": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterRejectedRender": 0,
+          "identifierAfterClose": "handle",
+          "afterDispose": 0
+        }
+      }
+    },
+    "bun": {
+      "cases": {
+        "rust": [
+          208,
+          1,
+          229,
+          348,
+          427,
+          232,
+          1,
+          null,
+          312,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1
+        ],
+        "typescript": [
+          437,
+          250,
+          1,
+          290,
+          388,
+          329,
+          262,
+          1,
+          335,
+          null,
+          329,
+          262,
+          1,
+          335,
+          null,
+          212,
+          226,
+          408,
+          1,
+          1,
+          null,
+          null
+        ],
+        "python": [
+          170,
+          1,
+          171,
+          198,
+          1,
+          1,
+          310,
+          185,
+          135,
+          265,
+          150,
+          214,
+          1,
+          1
+        ],
+        "regex": [
+          53,
+          78,
+          62,
+          51,
+          52,
+          53,
+          78,
+          12,
+          53,
+          78,
+          12,
+          78,
+          12,
+          68
+        ],
+        "scm": [
+          61,
+          5,
+          39,
+          6
+        ]
+      },
+      "workers": 2,
+      "scope": {
+        "idle": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterDispose": 0
+        },
+        "retry": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterRejectedRender": 0,
+          "identifierAfterClose": "handle",
+          "afterDispose": 0
+        }
+      }
+    },
+    "bytecode": {
+      "cases": {
+        "rust": [
+          208,
+          1,
+          229,
+          348,
+          427,
+          232,
+          1,
+          null,
+          312,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1
+        ],
+        "typescript": [
+          437,
+          250,
+          1,
+          290,
+          388,
+          329,
+          262,
+          1,
+          335,
+          null,
+          329,
+          262,
+          1,
+          335,
+          null,
+          212,
+          226,
+          408,
+          1,
+          1,
+          null,
+          null
+        ],
+        "python": [
+          170,
+          1,
+          171,
+          198,
+          1,
+          1,
+          310,
+          185,
+          135,
+          265,
+          150,
+          214,
+          1,
+          1
+        ],
+        "regex": [
+          53,
+          78,
+          62,
+          51,
+          52,
+          53,
+          78,
+          12,
+          53,
+          78,
+          12,
+          78,
+          12,
+          68
+        ],
+        "scm": [
+          61,
+          5,
+          39,
+          6
+        ]
+      },
+      "workers": 2,
+      "scope": {
+        "idle": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterDispose": 0
+        },
+        "retry": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterRejectedRender": 0,
+          "identifierAfterClose": "handle",
+          "afterDispose": 0
+        }
+      }
+    },
+    "aot": {
+      "cases": {
+        "rust": [
+          208,
+          1,
+          229,
+          348,
+          427,
+          232,
+          1,
+          null,
+          312,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1,
+          179,
+          394,
+          275,
+          1,
+          276,
+          353,
+          429,
+          1
+        ],
+        "typescript": [
+          437,
+          250,
+          1,
+          290,
+          388,
+          329,
+          262,
+          1,
+          335,
+          null,
+          329,
+          262,
+          1,
+          335,
+          null,
+          212,
+          226,
+          408,
+          1,
+          1,
+          null,
+          null
+        ],
+        "python": [
+          170,
+          1,
+          171,
+          198,
+          1,
+          1,
+          310,
+          185,
+          135,
+          265,
+          150,
+          214,
+          1,
+          1
+        ],
+        "regex": [
+          53,
+          78,
+          62,
+          51,
+          52,
+          53,
+          78,
+          12,
+          53,
+          78,
+          12,
+          78,
+          12,
+          68
+        ],
+        "scm": [
+          61,
+          5,
+          39,
+          6
+        ]
+      },
+      "workers": 2,
+      "scope": {
+        "idle": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterDispose": 0
+        },
+        "retry": {
+          "exposesWords": true,
+          "sameView": true,
+          "words": 1024,
+          "aliasBytes": 4,
+          "afterScope": 4,
+          "afterRejectedRender": 0,
+          "identifierAfterClose": "handle",
+          "afterDispose": 0
+        }
+      }
+    }
   },
   "lifetime": {
-    "node": {"runtime": "node", "version": "24.24.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 0, "byGCCheckpoint": 128, "ok": true}, {"scenario": "transfer", "exported": 1, "freed": 1, "beforeCleanup": 1, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 1, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 1, "byWorkerExit": 1, "ok": true}], "ok": true},
-    "bun": {"runtime": "bun", "version": "1.5.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 128, "byGCCheckpoint": 128, "ok": true}, {"scenario": "transfer", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 0, "byWorkerExit": 1, "ok": true}], "ok": true},
-    "aot": {"runtime": "bun", "version": "1.5.0", "napi": "10", "results": [{"scenario": "detach", "exported": 128, "freed": 128, "insideDetach": 128, "byGCCheckpoint": 128, "ok": true}, {"scenario": "transfer", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "shutdown", "exported": 1, "freed": 1, "beforeCleanup": 0, "ok": true}, {"scenario": "worker", "exported": 1, "freed": 1, "beforeCleanup": 0, "byWorkerExit": 1, "ok": true}], "ok": true}
+    "node": {
+      "runtime": "node",
+      "version": "24.24.0",
+      "napi": "10",
+      "results": [
+        {
+          "scenario": "detach",
+          "exported": 128,
+          "freed": 128,
+          "insideDetach": 0,
+          "byGCCheckpoint": 128,
+          "ok": true
+        },
+        {
+          "scenario": "transfer",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 1,
+          "ok": true
+        },
+        {
+          "scenario": "shutdown",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 1,
+          "ok": true
+        },
+        {
+          "scenario": "worker",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 1,
+          "byWorkerExit": 1,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "bun": {
+      "runtime": "bun",
+      "version": "1.5.0",
+      "napi": "10",
+      "results": [
+        {
+          "scenario": "detach",
+          "exported": 128,
+          "freed": 128,
+          "insideDetach": 128,
+          "byGCCheckpoint": 128,
+          "ok": true
+        },
+        {
+          "scenario": "transfer",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "shutdown",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "worker",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "byWorkerExit": 1,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "bytecode": {
+      "runtime": "bun",
+      "version": "1.5.0",
+      "napi": "10",
+      "results": [
+        {
+          "scenario": "detach",
+          "exported": 128,
+          "freed": 128,
+          "insideDetach": 128,
+          "byGCCheckpoint": 128,
+          "ok": true
+        },
+        {
+          "scenario": "transfer",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "shutdown",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "worker",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "byWorkerExit": 1,
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    "aot": {
+      "runtime": "bun",
+      "version": "1.5.0",
+      "napi": "10",
+      "results": [
+        {
+          "scenario": "detach",
+          "exported": 128,
+          "freed": 128,
+          "insideDetach": 128,
+          "byGCCheckpoint": 128,
+          "ok": true
+        },
+        {
+          "scenario": "transfer",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "shutdown",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "ok": true
+        },
+        {
+          "scenario": "worker",
+          "exported": 1,
+          "freed": 1,
+          "beforeCleanup": 0,
+          "byWorkerExit": 1,
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
   },
   "cliCasesPerStorage": 10,
   "cliMs": {
-    "node": [228.74, 207.79, 312.4, 274.67, 615.63, 297.76, 297.01, 246.99, 266.25, 324.82, 360.23, 264.01, 265.32, 224.47, 229.13],
-    "bun": [249.39, 259.28, 232.4, 257.18, 269.06, 208.52, 237.82, 274.47, 244.13, 186.65, 236.45, 168.18, 182.83, 246.62, 304.65],
-    "aot": [27.68, 40.81, 25.12, 43.57, 45.13, 34.79, 41.77, 40.2, 37.4, 26.1, 35.92, 42.98, 26.89, 36.54, 27.14],
-    "launcher": [227.55, 178.78, 233.81, 320.01, 189.87, 277.95, 237.96, 277.59, 231.26, 220.91, 239.34, 213.46, 344.5, 232.5, 169.63]
+    "node": [
+      215.97,
+      196.9,
+      195.02,
+      194.9,
+      198.8,
+      191.74,
+      191.74,
+      192.34,
+      208.89,
+      201.1,
+      205.17,
+      198.46,
+      195.15,
+      226.94,
+      213.56
+    ],
+    "bun": [
+      140.65,
+      133.69,
+      127.17,
+      129.33,
+      135.95,
+      130.93,
+      129.14,
+      132.76,
+      149.1,
+      130.28,
+      125.78,
+      136.51,
+      155.15,
+      139.76,
+      138.54
+    ],
+    "bytecode": [
+      50.79,
+      53.45,
+      53.57,
+      51.93,
+      52.72,
+      52.46,
+      52.81,
+      50.76,
+      52.47,
+      52.75,
+      50.84,
+      61.61,
+      57.05,
+      59.44,
+      68.24
+    ],
+    "aot": [
+      23.91,
+      24.06,
+      23.16,
+      22.62,
+      23.48,
+      22.48,
+      22.71,
+      24.01,
+      23.94,
+      22.75,
+      24.49,
+      22.05,
+      24.05,
+      24.36,
+      32.27
+    ]
   },
-  "emptyCacheAotMs": [47.08, 42.87, 32.64, 32.22, 31.36, 28.27, 28.58, 31.64, 51.38, 31.5, 44.84],
+  "emptyCacheMs": {
+    "bytecode": [
+      99.86,
+      95.26,
+      73.63,
+      74.75,
+      81.89,
+      81.18,
+      81.68,
+      86.02,
+      89.21,
+      92.07,
+      80.71
+    ],
+    "aot": [
+      36.59,
+      37.52,
+      36.91,
+      38.11,
+      36.73,
+      33.43,
+      37.29,
+      45.61,
+      37.87,
+      39.91,
+      35.36
+    ]
+  },
   "medians": {
-    "launcher": {"cliMs": 232.5},
-    "node": {"cliMs": 266.25, "arena": {"us": {"parse": 2195.23, "read": 762.26, "query": 1223.51, "buildRender": 53.2, "editRender": 370.43, "parseEditRender": 2853.64}, "rssMiB": {"afterWork": 111.9, "after200": 120.8}}, "object": {"us": {"parse": 935.45, "read": 2419.39, "query": 2401, "buildRender": 78.98, "editRender": 1961.71, "parseEditRender": 3216.9}, "rssMiB": {"afterWork": 204.3, "after200": 206.1}}},
-    "bun": {"cliMs": 244.13, "arena": {"us": {"parse": 2290.16, "read": 734.41, "query": 1456.87, "buildRender": 177.65, "editRender": 623.64, "parseEditRender": 2958.75}, "rssMiB": {"afterWork": 93.2, "after200": 89.4}}, "object": {"us": {"parse": 1082.06, "read": 2425.02, "query": 2046.79, "buildRender": 109.91, "editRender": 1521.15, "parseEditRender": 3624.59}, "rssMiB": {"afterWork": 184.3, "after200": 182.7}}},
-    "aot": {"cliMs": 36.54, "emptyCacheMs": 32.22, "arena": {"us": {"parse": 2405.8, "read": 576.24, "query": 1462.84, "buildRender": 23.84, "editRender": 247.61, "parseEditRender": 2374.97}, "rssMiB": {"afterWork": 71.6, "after200": 71.9}}, "object": {"us": {"parse": 1087.18, "read": 2573.77, "query": 1846.66, "buildRender": 21.47, "editRender": 1879.95, "parseEditRender": 3034.2}, "rssMiB": {"afterWork": 173, "after200": 172.9}}}
+    "aot": {
+      "cliMs": 23.91,
+      "emptyCacheMs": 37.29,
+      "arena": {
+        "us": {
+          "parse": 2090.09,
+          "read": 478.56,
+          "query": 1045.81,
+          "buildRender": 16.46,
+          "editRender": 212.14,
+          "parseEditRender": 2144.18
+        },
+        "rssMiB": {
+          "afterWork": 54.9,
+          "after200": 55.1
+        }
+      },
+      "object": {
+        "us": {
+          "parse": 733.83,
+          "read": 1912.48,
+          "query": 1320.96,
+          "buildRender": 17.98,
+          "editRender": 1263.56,
+          "parseEditRender": 1989.56
+        },
+        "rssMiB": {
+          "afterWork": 156.5,
+          "after200": 156.6
+        }
+      }
+    },
+    "node": {
+      "cliMs": 198.46,
+      "arena": {
+        "us": {
+          "parse": 2038.1,
+          "read": 669.72,
+          "query": 1266.28,
+          "buildRender": 89.45,
+          "editRender": 359.15,
+          "parseEditRender": 2648.65
+        },
+        "rssMiB": {
+          "afterWork": 132.4,
+          "after200": 133.9
+        }
+      },
+      "object": {
+        "us": {
+          "parse": 777.9,
+          "read": 2282.76,
+          "query": 1564.31,
+          "buildRender": 84.95,
+          "editRender": 1337.11,
+          "parseEditRender": 2116.99
+        },
+        "rssMiB": {
+          "afterWork": 225.7,
+          "after200": 226.2
+        }
+      }
+    },
+    "bun": {
+      "cliMs": 133.69,
+      "arena": {
+        "us": {
+          "parse": 2067.7,
+          "read": 526.21,
+          "query": 1223.3,
+          "buildRender": 114.78,
+          "editRender": 461.49,
+          "parseEditRender": 2338.32
+        },
+        "rssMiB": {
+          "afterWork": 93.3,
+          "after200": 89.9
+        }
+      },
+      "object": {
+        "us": {
+          "parse": 811.01,
+          "read": 1982.38,
+          "query": 1663.86,
+          "buildRender": 96.25,
+          "editRender": 1382.18,
+          "parseEditRender": 2163.97
+        },
+        "rssMiB": {
+          "afterWork": 185.4,
+          "after200": 186.8
+        }
+      }
+    },
+    "bytecode": {
+      "cliMs": 52.75,
+      "emptyCacheMs": 81.89,
+      "arena": {
+        "us": {
+          "parse": 2000.73,
+          "read": 556.91,
+          "query": 1223.2,
+          "buildRender": 125.45,
+          "editRender": 398.83,
+          "parseEditRender": 2401.11
+        },
+        "rssMiB": {
+          "afterWork": 86.1,
+          "after200": 85.1
+        }
+      },
+      "object": {
+        "us": {
+          "parse": 763.01,
+          "read": 1780.33,
+          "query": 1498.3,
+          "buildRender": 94.99,
+          "editRender": 1360.92,
+          "parseEditRender": 2121.05
+        },
+        "rssMiB": {
+          "afterWork": 185.5,
+          "after200": 181.8
+        }
+      }
+    }
   },
   "samples": [
-    {"host": "node", "storage": "arena", "us": {"parse": 2090.78, "read": 762.26, "query": 1257.72, "buildRender": 51.75, "editRender": 350.58, "parseEditRender": 3269.53}, "rssMiB": {"afterWork": 112, "after200": 121.7}},
-    {"host": "bun", "storage": "arena", "us": {"parse": 2252.55, "read": 567.36, "query": 1214.74, "buildRender": 140.92, "editRender": 398.3, "parseEditRender": 2499.35}, "rssMiB": {"afterWork": 93.4, "after200": 86.7}},
-    {"host": "aot", "storage": "arena", "us": {"parse": 2039.61, "read": 497.59, "query": 1057.72, "buildRender": 19.04, "editRender": 218.6, "parseEditRender": 2374.97}, "rssMiB": {"afterWork": 71.6, "after200": 71.9}},
-    {"host": "node", "storage": "object", "us": {"parse": 1581.41, "read": 3298.08, "query": 2429.91, "buildRender": 54.97, "editRender": 2034.86, "parseEditRender": 3216.9}, "rssMiB": {"afterWork": 204.2, "after200": 203.7}},
-    {"host": "bun", "storage": "object", "us": {"parse": 1288.09, "read": 2425.02, "query": 2046.79, "buildRender": 149.14, "editRender": 1797.69, "parseEditRender": 3624.59}, "rssMiB": {"afterWork": 183.9, "after200": 183.7}},
-    {"host": "aot", "storage": "object", "us": {"parse": 816.33, "read": 1923.28, "query": 1400.1, "buildRender": 21.47, "editRender": 1287.55, "parseEditRender": 2184.67}, "rssMiB": {"afterWork": 173, "after200": 136.1}},
-    {"host": "bun", "storage": "object", "us": {"parse": 908.33, "read": 3050.53, "query": 1570.13, "buildRender": 109.91, "editRender": 1381.59, "parseEditRender": 2926.89}, "rssMiB": {"afterWork": 186.7, "after200": 181.6}},
-    {"host": "aot", "storage": "object", "us": {"parse": 1137.86, "read": 2573.77, "query": 3462.84, "buildRender": 81.18, "editRender": 1879.95, "parseEditRender": 3034.2}, "rssMiB": {"afterWork": 173, "after200": 172.9}},
-    {"host": "node", "storage": "object", "us": {"parse": 834.4, "read": 2419.39, "query": 2401, "buildRender": 57.2, "editRender": 1508.97, "parseEditRender": 2661.42}, "rssMiB": {"afterWork": 204.8, "after200": 206.6}},
-    {"host": "bun", "storage": "arena", "us": {"parse": 2257.85, "read": 908.65, "query": 2525.78, "buildRender": 229.77, "editRender": 812.74, "parseEditRender": 3526.27}, "rssMiB": {"afterWork": 90.6, "after200": 89.4}},
-    {"host": "aot", "storage": "arena", "us": {"parse": 2918.18, "read": 1495.57, "query": 1718.76, "buildRender": 38.9, "editRender": 247.61, "parseEditRender": 3213.99}, "rssMiB": {"afterWork": 71.7, "after200": 72}},
-    {"host": "node", "storage": "arena", "us": {"parse": 2322.09, "read": 803.69, "query": 1206.8, "buildRender": 65.05, "editRender": 370.43, "parseEditRender": 2853.64}, "rssMiB": {"afterWork": 112.2, "after200": 121.5}},
-    {"host": "aot", "storage": "arena", "us": {"parse": 2405.8, "read": 498.67, "query": 1782.71, "buildRender": 23.84, "editRender": 208.61, "parseEditRender": 2291.51}, "rssMiB": {"afterWork": 71.6, "after200": 71.9}},
-    {"host": "node", "storage": "arena", "us": {"parse": 2195.23, "read": 737.05, "query": 1216.14, "buildRender": 53.2, "editRender": 401.38, "parseEditRender": 2644.82}, "rssMiB": {"afterWork": 111.9, "after200": 112.7}},
-    {"host": "bun", "storage": "arena", "us": {"parse": 2312.5, "read": 734.41, "query": 1456.87, "buildRender": 150.51, "editRender": 1474.63, "parseEditRender": 2690.9}, "rssMiB": {"afterWork": 93.4, "after200": 90.7}},
-    {"host": "aot", "storage": "object", "us": {"parse": 1163.32, "read": 2610.12, "query": 1952.58, "buildRender": 27.96, "editRender": 1903.79, "parseEditRender": 4991.77}, "rssMiB": {"afterWork": 172.8, "after200": 172.9}},
-    {"host": "node", "storage": "object", "us": {"parse": 1027.58, "read": 2640.93, "query": 1658.75, "buildRender": 78.98, "editRender": 1961.71, "parseEditRender": 3646.98}, "rssMiB": {"afterWork": 204.7, "after200": 205.2}},
-    {"host": "bun", "storage": "object", "us": {"parse": 933.2, "read": 1956.97, "query": 1598.57, "buildRender": 86.14, "editRender": 1411.31, "parseEditRender": 5019.46}, "rssMiB": {"afterWork": 180.5, "after200": 182.7}},
-    {"host": "node", "storage": "object", "us": {"parse": 935.45, "read": 2411.87, "query": 3047.11, "buildRender": 104.65, "editRender": 2179.65, "parseEditRender": 4213.7}, "rssMiB": {"afterWork": 204.3, "after200": 206.1}},
-    {"host": "bun", "storage": "object", "us": {"parse": 1082.06, "read": 1984.06, "query": 2335.96, "buildRender": 87.9, "editRender": 1521.15, "parseEditRender": 2852.06}, "rssMiB": {"afterWork": 184.3, "after200": 184.8}},
-    {"host": "aot", "storage": "object", "us": {"parse": 974.64, "read": 2023.57, "query": 1362.48, "buildRender": 21.14, "editRender": 1376.51, "parseEditRender": 2258.21}, "rssMiB": {"afterWork": 172.9, "after200": 172.9}},
-    {"host": "node", "storage": "arena", "us": {"parse": 2107.78, "read": 734.54, "query": 1223.51, "buildRender": 68.44, "editRender": 350.92, "parseEditRender": 2590.01}, "rssMiB": {"afterWork": 111.7, "after200": 113.6}},
-    {"host": "bun", "storage": "arena", "us": {"parse": 2290.16, "read": 693.47, "query": 1409.82, "buildRender": 207.58, "editRender": 388.92, "parseEditRender": 2958.75}, "rssMiB": {"afterWork": 93.2, "after200": 90.8}},
-    {"host": "aot", "storage": "arena", "us": {"parse": 2209.45, "read": 576.24, "query": 1099.97, "buildRender": 19.3, "editRender": 462.82, "parseEditRender": 2336.03}, "rssMiB": {"afterWork": 71.6, "after200": 71.8}},
-    {"host": "bun", "storage": "arena", "us": {"parse": 3084.24, "read": 876.95, "query": 1661.81, "buildRender": 177.65, "editRender": 623.64, "parseEditRender": 3337.66}, "rssMiB": {"afterWork": 89, "after200": 86.1}},
-    {"host": "aot", "storage": "arena", "us": {"parse": 2927.13, "read": 655.37, "query": 1462.84, "buildRender": 25, "editRender": 304.01, "parseEditRender": 3297.89}, "rssMiB": {"afterWork": 71.5, "after200": 72}},
-    {"host": "node", "storage": "arena", "us": {"parse": 2581.33, "read": 944.56, "query": 1668.76, "buildRender": 51.24, "editRender": 454.65, "parseEditRender": 5146.41}, "rssMiB": {"afterWork": 111.3, "after200": 120.8}},
-    {"host": "bun", "storage": "object", "us": {"parse": 1243.63, "read": 2633.32, "query": 2097.98, "buildRender": 114.71, "editRender": 2109.11, "parseEditRender": 4248.23}, "rssMiB": {"afterWork": 184.4, "after200": 182.1}},
-    {"host": "aot", "storage": "object", "us": {"parse": 1087.18, "read": 2597.04, "query": 1846.66, "buildRender": 16.62, "editRender": 2343.54, "parseEditRender": 3069.43}, "rssMiB": {"afterWork": 173.1, "after200": 173.1}},
-    {"host": "node", "storage": "object", "us": {"parse": 886.39, "read": 2360.59, "query": 2097.19, "buildRender": 93.15, "editRender": 1700.46, "parseEditRender": 3177.66}, "rssMiB": {"afterWork": 204.1, "after200": 206.2}}
+    {
+      "host": "node",
+      "storage": "arena",
+      "us": {
+        "parse": 2125.67,
+        "read": 665.54,
+        "query": 1266.28,
+        "buildRender": 79.42,
+        "editRender": 359.15,
+        "parseEditRender": 2454.89
+      },
+      "rssMiB": {
+        "afterWork": 130.5,
+        "after200": 131.3
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "arena",
+      "us": {
+        "parse": 2066.68,
+        "read": 477.52,
+        "query": 1171.91,
+        "buildRender": 106.87,
+        "editRender": 395.84,
+        "parseEditRender": 2278.72
+      },
+      "rssMiB": {
+        "afterWork": 93.3,
+        "after200": 89.5
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "arena",
+      "us": {
+        "parse": 2210.34,
+        "read": 572.8,
+        "query": 1166.6,
+        "buildRender": 125.45,
+        "editRender": 398.83,
+        "parseEditRender": 2310.64
+      },
+      "rssMiB": {
+        "afterWork": 87,
+        "after200": 85.6
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "arena",
+      "us": {
+        "parse": 1821.31,
+        "read": 466.82,
+        "query": 989.51,
+        "buildRender": 16.24,
+        "editRender": 212.14,
+        "parseEditRender": 2167.48
+      },
+      "rssMiB": {
+        "afterWork": 54.9,
+        "after200": 55.1
+      }
+    },
+    {
+      "host": "node",
+      "storage": "object",
+      "us": {
+        "parse": 772.64,
+        "read": 2282.76,
+        "query": 1564.31,
+        "buildRender": 85.68,
+        "editRender": 1328.81,
+        "parseEditRender": 2116.99
+      },
+      "rssMiB": {
+        "afterWork": 225.7,
+        "after200": 226.2
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "object",
+      "us": {
+        "parse": 806.65,
+        "read": 1730.86,
+        "query": 1462.07,
+        "buildRender": 96.25,
+        "editRender": 1305.75,
+        "parseEditRender": 2102.29
+      },
+      "rssMiB": {
+        "afterWork": 184.9,
+        "after200": 186.8
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "object",
+      "us": {
+        "parse": 753.8,
+        "read": 1737.88,
+        "query": 1447.15,
+        "buildRender": 97.76,
+        "editRender": 1384.64,
+        "parseEditRender": 2121.05
+      },
+      "rssMiB": {
+        "afterWork": 184.5,
+        "after200": 180.5
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "object",
+      "us": {
+        "parse": 724.73,
+        "read": 1912.48,
+        "query": 1311.28,
+        "buildRender": 17.98,
+        "editRender": 1233.97,
+        "parseEditRender": 1985.11
+      },
+      "rssMiB": {
+        "afterWork": 156.9,
+        "after200": 156.8
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "object",
+      "us": {
+        "parse": 946.16,
+        "read": 2151.33,
+        "query": 1663.86,
+        "buildRender": 88.47,
+        "editRender": 1382.18,
+        "parseEditRender": 2268.52
+      },
+      "rssMiB": {
+        "afterWork": 185.5,
+        "after200": 187.1
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "object",
+      "us": {
+        "parse": 763.01,
+        "read": 1702.87,
+        "query": 1428.53,
+        "buildRender": 89.9,
+        "editRender": 1262.28,
+        "parseEditRender": 1992.22
+      },
+      "rssMiB": {
+        "afterWork": 185.6,
+        "after200": 183
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "object",
+      "us": {
+        "parse": 741.46,
+        "read": 1888.02,
+        "query": 1326.1,
+        "buildRender": 27.51,
+        "editRender": 1204.52,
+        "parseEditRender": 1949.32
+      },
+      "rssMiB": {
+        "afterWork": 156.5,
+        "after200": 156.6
+      }
+    },
+    {
+      "host": "node",
+      "storage": "object",
+      "us": {
+        "parse": 771.15,
+        "read": 2202.49,
+        "query": 1492.93,
+        "buildRender": 84.95,
+        "editRender": 1342.24,
+        "parseEditRender": 2078.58
+      },
+      "rssMiB": {
+        "afterWork": 225.5,
+        "after200": 227.9
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "arena",
+      "us": {
+        "parse": 1896.47,
+        "read": 526.21,
+        "query": 1366.36,
+        "buildRender": 114.78,
+        "editRender": 494.27,
+        "parseEditRender": 2338.32
+      },
+      "rssMiB": {
+        "afterWork": 94.2,
+        "after200": 90.9
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "arena",
+      "us": {
+        "parse": 2025.25,
+        "read": 557.72,
+        "query": 1219.13,
+        "buildRender": 129.99,
+        "editRender": 401.64,
+        "parseEditRender": 2394.85
+      },
+      "rssMiB": {
+        "afterWork": 85.9,
+        "after200": 85
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "arena",
+      "us": {
+        "parse": 1871.31,
+        "read": 486.41,
+        "query": 1045.81,
+        "buildRender": 16.46,
+        "editRender": 201.76,
+        "parseEditRender": 2144.18
+      },
+      "rssMiB": {
+        "afterWork": 55.1,
+        "after200": 55.2
+      }
+    },
+    {
+      "host": "node",
+      "storage": "arena",
+      "us": {
+        "parse": 2293.63,
+        "read": 669.72,
+        "query": 1489.43,
+        "buildRender": 104.28,
+        "editRender": 398.38,
+        "parseEditRender": 2661.71
+      },
+      "rssMiB": {
+        "afterWork": 132.4,
+        "after200": 134
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "arena",
+      "us": {
+        "parse": 1920.69,
+        "read": 434.62,
+        "query": 1223.2,
+        "buildRender": 111.35,
+        "editRender": 343.58,
+        "parseEditRender": 2401.11
+      },
+      "rssMiB": {
+        "afterWork": 87.1,
+        "after200": 84.6
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "arena",
+      "us": {
+        "parse": 2090.09,
+        "read": 461.08,
+        "query": 992.19,
+        "buildRender": 15.9,
+        "editRender": 214.65,
+        "parseEditRender": 2077.09
+      },
+      "rssMiB": {
+        "afterWork": 54.9,
+        "after200": 55.3
+      }
+    },
+    {
+      "host": "node",
+      "storage": "arena",
+      "us": {
+        "parse": 2038.1,
+        "read": 723.77,
+        "query": 1278.52,
+        "buildRender": 89.45,
+        "editRender": 369.89,
+        "parseEditRender": 2681.93
+      },
+      "rssMiB": {
+        "afterWork": 131.6,
+        "after200": 133.4
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "arena",
+      "us": {
+        "parse": 2074.86,
+        "read": 485.42,
+        "query": 1252.89,
+        "buildRender": 118.45,
+        "editRender": 468.99,
+        "parseEditRender": 2483.37
+      },
+      "rssMiB": {
+        "afterWork": 94.3,
+        "after200": 89.9
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "object",
+      "us": {
+        "parse": 772.32,
+        "read": 1918.25,
+        "query": 1515.61,
+        "buildRender": 126.7,
+        "editRender": 1360.92,
+        "parseEditRender": 2077.03
+      },
+      "rssMiB": {
+        "afterWork": 185.7,
+        "after200": 181.8
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "object",
+      "us": {
+        "parse": 756.27,
+        "read": 2091.6,
+        "query": 1368.75,
+        "buildRender": 27.83,
+        "editRender": 1347.34,
+        "parseEditRender": 2192.17
+      },
+      "rssMiB": {
+        "afterWork": 156.5,
+        "after200": 156.5
+      }
+    },
+    {
+      "host": "node",
+      "storage": "object",
+      "us": {
+        "parse": 804.99,
+        "read": 2251.43,
+        "query": 1483.44,
+        "buildRender": 85.06,
+        "editRender": 1337.11,
+        "parseEditRender": 2271.82
+      },
+      "rssMiB": {
+        "afterWork": 225.8,
+        "after200": 225.6
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "object",
+      "us": {
+        "parse": 811.01,
+        "read": 1824.88,
+        "query": 1424.14,
+        "buildRender": 84.59,
+        "editRender": 1313.72,
+        "parseEditRender": 2137.43
+      },
+      "rssMiB": {
+        "afterWork": 185,
+        "after200": 186.8
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "object",
+      "us": {
+        "parse": 729.38,
+        "read": 1877.7,
+        "query": 1303.78,
+        "buildRender": 16.38,
+        "editRender": 1263.56,
+        "parseEditRender": 1989.56
+      },
+      "rssMiB": {
+        "afterWork": 156.4,
+        "after200": 156.5
+      }
+    },
+    {
+      "host": "node",
+      "storage": "object",
+      "us": {
+        "parse": 822.09,
+        "read": 2502.66,
+        "query": 1619.13,
+        "buildRender": 54.19,
+        "editRender": 1319.95,
+        "parseEditRender": 2103.11
+      },
+      "rssMiB": {
+        "afterWork": 226.3,
+        "after200": 227.7
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "object",
+      "us": {
+        "parse": 777.72,
+        "read": 1982.38,
+        "query": 1860.71,
+        "buildRender": 102.58,
+        "editRender": 1475.56,
+        "parseEditRender": 2163.97
+      },
+      "rssMiB": {
+        "afterWork": 185.4,
+        "after200": 185.6
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "object",
+      "us": {
+        "parse": 760.79,
+        "read": 1780.33,
+        "query": 1498.3,
+        "buildRender": 94.99,
+        "editRender": 1277.28,
+        "parseEditRender": 2259.43
+      },
+      "rssMiB": {
+        "afterWork": 184.3,
+        "after200": 181
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "arena",
+      "us": {
+        "parse": 2239.67,
+        "read": 478.56,
+        "query": 1085.72,
+        "buildRender": 17.04,
+        "editRender": 204.49,
+        "parseEditRender": 2110.04
+      },
+      "rssMiB": {
+        "afterWork": 54.6,
+        "after200": 54.9
+      }
+    },
+    {
+      "host": "node",
+      "storage": "arena",
+      "us": {
+        "parse": 1944.95,
+        "read": 626.3,
+        "query": 1121.55,
+        "buildRender": 95.74,
+        "editRender": 345.69,
+        "parseEditRender": 2648.65
+      },
+      "rssMiB": {
+        "afterWork": 132.8,
+        "after200": 134.2
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "arena",
+      "us": {
+        "parse": 2067.7,
+        "read": 575.37,
+        "query": 1141.57,
+        "buildRender": 122.56,
+        "editRender": 411.44,
+        "parseEditRender": 2362.73
+      },
+      "rssMiB": {
+        "afterWork": 90.3,
+        "after200": 89.9
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "arena",
+      "us": {
+        "parse": 1981.95,
+        "read": 538.22,
+        "query": 1365.31,
+        "buildRender": 111.19,
+        "editRender": 354.67,
+        "parseEditRender": 2489.67
+      },
+      "rssMiB": {
+        "afterWork": 86.1,
+        "after200": 85.3
+      }
+    },
+    {
+      "host": "node",
+      "storage": "arena",
+      "us": {
+        "parse": 1937.65,
+        "read": 722.1,
+        "query": 1172.14,
+        "buildRender": 81.7,
+        "editRender": 355.36,
+        "parseEditRender": 2517.89
+      },
+      "rssMiB": {
+        "afterWork": 132.5,
+        "after200": 133.9
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "arena",
+      "us": {
+        "parse": 2089.06,
+        "read": 615.32,
+        "query": 1223.3,
+        "buildRender": 111.66,
+        "editRender": 461.49,
+        "parseEditRender": 2303.97
+      },
+      "rssMiB": {
+        "afterWork": 92.6,
+        "after200": 90.1
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "arena",
+      "us": {
+        "parse": 2000.73,
+        "read": 556.91,
+        "query": 1371.12,
+        "buildRender": 178.73,
+        "editRender": 431.4,
+        "parseEditRender": 2423.26
+      },
+      "rssMiB": {
+        "afterWork": 85.8,
+        "after200": 85.1
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "arena",
+      "us": {
+        "parse": 3124.45,
+        "read": 919.57,
+        "query": 1171.48,
+        "buildRender": 17.91,
+        "editRender": 216.4,
+        "parseEditRender": 2288.81
+      },
+      "rssMiB": {
+        "afterWork": 54.5,
+        "after200": 54.8
+      }
+    },
+    {
+      "host": "node",
+      "storage": "object",
+      "us": {
+        "parse": 777.9,
+        "read": 2324.43,
+        "query": 1580.8,
+        "buildRender": 68.27,
+        "editRender": 1442.06,
+        "parseEditRender": 2278.4
+      },
+      "rssMiB": {
+        "afterWork": 224.9,
+        "after200": 225
+      }
+    },
+    {
+      "host": "bun",
+      "storage": "object",
+      "us": {
+        "parse": 846.88,
+        "read": 2451.4,
+        "query": 1686.15,
+        "buildRender": 108.51,
+        "editRender": 1424.67,
+        "parseEditRender": 2220.01
+      },
+      "rssMiB": {
+        "afterWork": 187,
+        "after200": 185
+      }
+    },
+    {
+      "host": "bytecode",
+      "storage": "object",
+      "us": {
+        "parse": 801.86,
+        "read": 2088.72,
+        "query": 1600.94,
+        "buildRender": 89.14,
+        "editRender": 1482.69,
+        "parseEditRender": 2290.53
+      },
+      "rssMiB": {
+        "afterWork": 185.5,
+        "after200": 182.8
+      }
+    },
+    {
+      "host": "aot",
+      "storage": "object",
+      "us": {
+        "parse": 733.83,
+        "read": 2210.04,
+        "query": 1320.96,
+        "buildRender": 16.25,
+        "editRender": 1269.21,
+        "parseEditRender": 2020.74
+      },
+      "rssMiB": {
+        "afterWork": 156.8,
+        "after200": 156.9
+      }
+    }
   ],
-  "workload": {"functions": 64, "bytes": 2486, "warmup": 15, "repetitions": 60}
+  "workload": {
+    "functions": 64,
+    "bytes": 2486,
+    "warmup": 15,
+    "repetitions": 60
+  }
 }
