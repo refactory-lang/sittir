@@ -205,12 +205,22 @@ describe('depth is one fact per position', () => {
 		expect(item.$with.body(edited).$render()).toBe(union);
 	});
 
-	it("lays out a macro body and a call whose opener opens no template depth with the options' gaps", async () => {
+	it("lays out a macro's rules one to a line, and a call whose opener opens no template depth with the options' gaps", async () => {
 		for (const [source, expected] of [
-			['macro_rules! m {\n    () => {};\n    (x) => {};\n}', 'macro_rules! m {() => {}; (x) => {};}'],
+			['macro_rules! m {() => {}; (x) => {};}', 'macro_rules! m {\n    () => {};\n    (x) => {};\n}'],
+			['macro_rules! m {() => {}}', 'macro_rules! m {\n    () => {}\n}'],
+			['macro_rules! m(() => {}; (x) => (y););', 'macro_rules! m(\n    () => {};\n    (x) =>(y);\n);'],
+			['macro_rules! m[() => {}; [x] => [y]];', 'macro_rules! m[\n    () => {};\n    [x] => [y]\n];'],
+			['macro_rules! m {}', 'macro_rules! m {}'],
 			['fn f() {\n    add(\n        1i32,\n        2i32\n    );\n}', 'fn f() {\n    add(1i32, 2i32);\n}']
 		]) {
 			expect(await copy('rust', rust.parse(`${source}\n`).statements()[0])).toBe(expected);
+		}
+	});
+
+	it("spaces an or-pattern's leading vert from the pattern after it, whatever that pattern opens with", async () => {
+		for (const source of ['fn f() {\n    match x {\n        | [a] | [b] => c,\n    }\n}', 'fn f() {\n    match x {\n        | A | B => c,\n    }\n}']) {
+			expect(await copy('rust', rust.parse(`${source}\n`).statements()[0])).toBe(source);
 		}
 	});
 

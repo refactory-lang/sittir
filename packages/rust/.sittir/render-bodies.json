@@ -5704,7 +5704,8 @@
 						}
 					]
 				}
-			]
+			],
+			"padded": true
 		},
 		{
 			"kind": "slot",

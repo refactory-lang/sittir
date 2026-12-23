@@ -123700,7 +123700,7 @@
     "wrappedText": "fn _f() { mac! {\n// one\n/* two */\n} }"
   },
   {
-    "expectedOutput": "\nmacro_rules! say_hello {() =>(println!(\"Hello!\");)}\n\nmacro_rules! four {() => {1 + 3};}\n\nmacro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}\n\nmacro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}\n\nmacro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}\n\nmacro_rules! empty[() => {};];\n",
+    "expectedOutput": "\nmacro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}\n\nmacro_rules! four {\n    () => {1 + 3};\n}\n\nmacro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}\n\nmacro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}\n\nmacro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}\n\nmacro_rules! empty[\n    () => {};\n];\n",
     "grammar": "rust",
     "input": {
       "$errors": [],
@@ -124196,16 +124196,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content)))) tokens: (non_special_token (token_tree_punctuation)))))) statements: (macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (brace_token_tree_macro tokens: (non_special_token (integer_literal_decimal)) tokens: (non_special_token (token_tree_punctuation)) tokens: (non_special_token (integer_literal_decimal)))))) statements: (macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable)))) item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable)))))) statements: (macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (bracket_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) separator: (token_repetition_pattern_text))) separator: (token_repetition_pattern_text))) transcriber: (brace_token_tree_macro tokens: (token_repetition tokens: (token_repetition tokens: (metavariable) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable) separator: (token_repetition_pattern_text)) separator: (token_repetition_pattern_text)))))) statements: (macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) separator: (token_repetition_pattern_text))) transcriber: (brace_token_tree_macro tokens: (token_repetition tokens: (metavariable) separator: (token_repetition_pattern_text)))))) statements: (macro_definition_bracket name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (brace_token_tree_macro)))))",
-    "expectedSourceOut": "\nmacro_rules! say_hello {() =>(println!(\"Hello!\");)}\n\nmacro_rules! four {() => {1 + 3};}\n\nmacro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}\n\nmacro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}\n\nmacro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}\n\nmacro_rules! empty[() => {};];\n",
+    "expectedSourceOut": "\nmacro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}\n\nmacro_rules! four {\n    () => {1 + 3};\n}\n\nmacro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}\n\nmacro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}\n\nmacro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}\n\nmacro_rules! empty[\n    () => {};\n];\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nmacro_rules! say_hello {\n    () => (\n        println!(\"Hello!\");\n    )\n}\n\nmacro_rules! four {\n    () => {1 + 3};\n}\n\nmacro_rules! foo {\n    (x => $e:expr) => (println!(\"mode X: {}\", $e));\n    (y => $e:expr) => (println!(\"mode Y: {}\", $e))\n}\n\nmacro_rules! o_O {\n    (\n      $($x:expr; [ $( $y:expr ),* ]);*\n    ) => {\n      $($($x + $e),*),*\n    }\n}\n\nmacro_rules! zero_or_one {\n    ($($e:expr),?) => {\n        $($e),?\n    };\n}\n\nmacro_rules! empty [\n    () => {};\n];\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nmacro_rules! say_hello {() =>(println!(\"Hello!\");)}\n\nmacro_rules! four {() => {1 + 3};}\n\nmacro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}\n\nmacro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}\n\nmacro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}\n\nmacro_rules! empty[() => {};];\n"
+    "wrappedText": "\nmacro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}\n\nmacro_rules! four {\n    () => {1 + 3};\n}\n\nmacro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}\n\nmacro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}\n\nmacro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}\n\nmacro_rules! empty[\n    () => {};\n];\n"
   },
   {
-    "expectedOutput": "macro_rules! say_hello {() =>(println!(\"Hello!\");)}",
+    "expectedOutput": "macro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}",
     "grammar": "rust",
     "input": {
       "$type": 422,
@@ -124275,16 +124275,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content)))) tokens: (non_special_token (token_tree_punctuation))))))",
-    "expectedSourceOut": "macro_rules! say_hello {() =>(println!(\"Hello!\");)}",
+    "expectedSourceOut": "macro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_brace",
     "sourceIn": "macro_rules! say_hello {\n    () => (\n        println!(\"Hello!\");\n    )\n}",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! say_hello {() =>(println!(\"Hello!\");)}"
+    "wrappedText": "macro_rules! say_hello {\n    () =>(println!(\"Hello!\");)\n}"
   },
   {
-    "expectedOutput": "macro_rules! four {() => {1 + 3};}",
+    "expectedOutput": "macro_rules! four {\n    () => {1 + 3};\n}",
     "grammar": "rust",
     "input": {
       "$type": 422,
@@ -124336,16 +124336,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (brace_token_tree_macro tokens: (non_special_token (integer_literal_decimal)) tokens: (non_special_token (token_tree_punctuation)) tokens: (non_special_token (integer_literal_decimal))))))",
-    "expectedSourceOut": "macro_rules! four {() => {1 + 3};}",
+    "expectedSourceOut": "macro_rules! four {\n    () => {1 + 3};\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_brace",
     "sourceIn": "macro_rules! four {\n    () => {1 + 3};\n}",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! four {() => {1 + 3};}"
+    "wrappedText": "macro_rules! four {\n    () => {1 + 3};\n}"
   },
   {
-    "expectedOutput": "macro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}",
+    "expectedOutput": "macro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}",
     "grammar": "rust",
     "input": {
       "$type": 422,
@@ -124511,16 +124511,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable)))) item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable))))))",
-    "expectedSourceOut": "macro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}",
+    "expectedSourceOut": "macro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_brace",
     "sourceIn": "macro_rules! foo {\n    (x => $e:expr) => (println!(\"mode X: {}\", $e));\n    (y => $e:expr) => (println!(\"mode Y: {}\", $e))\n}",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! foo {(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))}"
+    "wrappedText": "macro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}"
   },
   {
-    "expectedOutput": "macro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}",
+    "expectedOutput": "macro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}",
     "grammar": "rust",
     "input": {
       "$type": 422,
@@ -124632,16 +124632,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (bracket_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) separator: (token_repetition_pattern_text))) separator: (token_repetition_pattern_text))) transcriber: (brace_token_tree_macro tokens: (token_repetition tokens: (token_repetition tokens: (metavariable) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable) separator: (token_repetition_pattern_text)) separator: (token_repetition_pattern_text))))))",
-    "expectedSourceOut": "macro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}",
+    "expectedSourceOut": "macro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_brace",
     "sourceIn": "macro_rules! o_O {\n    (\n      $($x:expr; [ $( $y:expr ),* ]);*\n    ) => {\n      $($($x + $e),*),*\n    }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! o_O {($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}}"
+    "wrappedText": "macro_rules! o_O {\n    ($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}\n}"
   },
   {
-    "expectedOutput": "macro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}",
+    "expectedOutput": "macro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}",
     "grammar": "rust",
     "input": {
       "$type": 422,
@@ -124708,13 +124708,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_brace name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (token_repetition_pattern tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier)) separator: (token_repetition_pattern_text))) transcriber: (brace_token_tree_macro tokens: (token_repetition tokens: (metavariable) separator: (token_repetition_pattern_text))))))",
-    "expectedSourceOut": "macro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}",
+    "expectedSourceOut": "macro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_brace",
     "sourceIn": "macro_rules! zero_or_one {\n    ($($e:expr),?) => {\n        $($e),?\n    };\n}",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! zero_or_one {($($e:expr),?) => {$($e),?};}"
+    "wrappedText": "macro_rules! zero_or_one {\n    ($($e:expr),?) => {$($e),?};\n}"
   },
   {
     "expectedOutput": "() =>(println!(\"Hello!\");)",
@@ -124843,7 +124843,7 @@
     "wrappedText": "macro_rules! foo {\n    () => {1 + 3};\n}"
   },
   {
-    "expectedOutput": "(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))",
+    "expectedOutput": "(x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))",
     "grammar": "rust",
     "input": {
       "$type": 339,
@@ -125002,13 +125002,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_rules item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable)))) item: (macro_rule matcher: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (token_binding_pattern name: (metavariable) fragment: (fragment_specifier))) transcriber: (paren_token_tree_macro tokens: (non_special_token (identifier)) tokens: (non_special_token (token_tree_punctuation)) tokens: (paren_token_tree_macro tokens: (non_special_token (string_literal string_open: (string_open) elements: (string_content))) tokens: (non_special_token (token_tree_punctuation)) tokens: (metavariable)))))",
-    "expectedSourceOut": "(x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))",
+    "expectedSourceOut": "(x => $e:expr) =>(println!(\"mode X: {}\", $e));\n    (y => $e:expr) =>(println!(\"mode Y: {}\", $e))",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_rules",
     "sourceIn": "(x => $e:expr) => (println!(\"mode X: {}\", $e));\n    (y => $e:expr) => (println!(\"mode Y: {}\", $e))",
     "wrappedOffset": 23,
-    "wrappedText": "macro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));(y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}"
+    "wrappedText": "macro_rules! foo {\n    (x => $e:expr) =>(println!(\"mode X: {}\", $e));\n        (y => $e:expr) =>(println!(\"mode Y: {}\", $e))\n}"
   },
   {
     "expectedOutput": "($($x:expr; [$($y:expr),*]);*) => {$($($x + $e),*),*}",
@@ -127759,7 +127759,7 @@
     "wrappedText": "macro_rules! _m { () => {\n      $($e),?\n    } }"
   },
   {
-    "expectedOutput": "macro_rules! empty[() => {};];",
+    "expectedOutput": "macro_rules! empty[\n    () => {};\n];",
     "grammar": "rust",
     "input": {
       "$type": 421,
@@ -127792,13 +127792,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(macro_definition_bracket name: (identifier) (macro_rules item: (macro_rule matcher: (paren_token_tree_macro) transcriber: (brace_token_tree_macro))))",
-    "expectedSourceOut": "macro_rules! empty[() => {};];",
+    "expectedSourceOut": "macro_rules! empty[\n    () => {};\n];",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "macro_definition_bracket",
     "sourceIn": "macro_rules! empty [\n    () => {};\n];",
     "wrappedOffset": 0,
-    "wrappedText": "macro_rules! empty[() => {};];"
+    "wrappedText": "macro_rules! empty[\n    () => {};\n];"
   },
   {
     "expectedOutput": "\nmatch x {\n  Some(x) => \"some\",\n  std::None() => \"none\"\n}\n",

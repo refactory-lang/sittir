@@ -510,7 +510,7 @@ export default grammar(enrich(base), wire({
 
 		struct_pattern: { '"{"/before': preference('space') },
 		or_pattern_elements: { 'item:/separator/"|"/before': preference('space'), 'item:/separator/"|"/after': preference('space') },
-		or_pattern_list: { 'leading_vert:': preference('blank') },
+		or_pattern_list: { 'leading_vert:': preference('blank'), '"|"/after': preference('space') },
 		or_pattern_prefix: { '"|"/after': preference('space') },
 		_let_chain: { '"&&"/after': preference('space') },
 		array_expression_semi: { '";"/after': preference('space') },
@@ -564,6 +564,7 @@ export default grammar(enrich(base), wire({
 		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
 		paren_token_tree_macro: { before: preference('tight') },
+		macro_rules: { 'item:/separator/";"/after': preference('newline') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },
@@ -600,6 +601,8 @@ export default grammar(enrich(base), wire({
 			'field_declaration_list/"}"/before': 'body/after',
 			'enum_variant_list/"{"/after': 'body/before',
 			'enum_variant_list/"}"/before': 'body/after',
+			'macro_rules/item:/start': 'body/before',
+			'macro_rules/item:/end': 'body/after',
 			'argument/attribute_item:/separator': 'gap/separator',
 			'attributed_element/attribute_item:/separator': 'gap/separator',
 			'attributed_enum_variant/attribute_item:/separator': 'gap/separator',
