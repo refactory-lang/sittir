@@ -146,7 +146,7 @@ The runner matches portable paths and slots on project contributions. An ordinar
   - A changed list is edited as the draft's array on its holder. A surviving item keeps its compatible bytes and comments. A removed item takes its own comments with it. Rebuilding the list regenerates its gaps from the render options and preserves a blank line following an item. The approved list exception allows rewriting the owner's range ([Calls](#calls)).
   - A changed value kept in a node's path or its `$modifiers` (an operator, an access level, a modifier keyword) is set in place at the token that spells it. A rename sets an identifier's own text, keyed by the identifier, which has one holder. A replaced range may name a node's own token beside a slot or a side (the user, 2026-12-10: "Yes, in place").
 - **A set follows the portable slot's route.** If the route needs a container missing in the source, build it through the same seat a build uses. A Python function gaining a return type is one example.
-- **Find all matches in tree order before applying any edit.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence whose visibility the project checks again.
+- **Find all matches in tree order before applying any edit.** Capture the routes while the input is live. Compose edits from the inside out. Returning an inner occurrence as given carries its staged edit, moving it moves that edit, and dropping it drops the edit. Two identical siblings have different routes. Copying one into a second place creates a distinct occurrence. Apply the [project copy rules](2026-12-22-project-context-design.md#copying-project-syntax) before checking visibility.
 
 ### Names
 
@@ -155,12 +155,13 @@ Every selection is interpreted in a project. Admit contributions with `project.a
 | Question | Project API |
 | --- | --- |
 | Which target does this declaration or usage denote? | `node.$reference` |
+| Which declarations contribute to this symbol in the selected roles? | `project.findDeclarations(node)` |
 | Where does that name occur as a reference? | `project.findReferences(node)` |
 | Which references occur inside this subtree? | `project.findReferences(node, { in: subtree })` |
 | Which names come from outside this subtree? | `project.freeNames(subtree)` |
 | Why is the selected name unresolved? | `project.unresolved(node)` |
 
-Read [`$reference`](2026-12-22-project-phase1-calls.md) directly from the selected name node. The field holds an opaque project address or `undefined`. Reject an unresolved selection with its diagnostic before comparing addresses. A detached node or draft has no field. Native declaration sites and alias links stay internal.
+Read [`$reference`](2026-12-22-project-phase1-calls.md) directly from the selected name node. The field holds an opaque project address or `undefined`. Reject an unresolved selection with its diagnostic before comparing addresses. A detached node or draft has no field. `findDeclarations` includes the selected declaration and any other contributing declarations in its roles. The native records and alias links stay internal.
 
 Give `findReferences` a current declaration or usage node. The result is a `readonly Usage[]` in project order. Each usage records one reference occurrence with its `at` node, `reads` and `writes`. Read the address on `at.$reference`. The optional `in` includes the selected subtree root and its descendants, even across nested scopes. It excludes other contributions in the same scope. A declaration alone contributes no usage. A write that also declares a name contributes one.
 
@@ -168,9 +169,9 @@ Compare two current, resolved addresses with `===`. The selected node supplies t
 
 `project.find(name, { in: scope, namespace })` gives declarations in the selected semantic scope. The project's resolver checks proposed names internally in every affected namespace at the declaration and wherever the new name will be visible. Recheck the staged program for capture in either direction and report both sites. When renaming `x` to `y` in `const y = 1; function f(x) { return x + y; }`, every renamed reference could reach the new parameter, yet the unchanged `y` would also start reading it. Refuse that rename.
 
-A compatible node fills a project builder slot as syntax. When the node does not fit as syntax and its target kind fits the slot, the builder records a reference, as in `extends: model` for a class declaration. Supply [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) explicitly to request the name even when the expression fits. For example, passing a named function expression as a callee preserves the whole expression. Passing its `$reference` asks for its name and requires a placement where that name is accessible. A new function declaration can supply a provisional address before placement. Reading the field creates no usage. Check namespace, receiver and access at each placement. Only surviving references need a spelling.
+A compatible node fills a project builder slot as syntax. Preserve the target of a resolved identifier and every resolved name inside an expression. A copied function refers to its own copied parameter. Only a spelling with no prior target binds at the destination. When the node does not fit as syntax and its target kind fits the slot, the builder records a reference, as in `extends: model` for a class declaration. Supply [`RefTo<K>`](2026-12-22-project-context-design.md#typed-references) explicitly to request the name even when the expression fits. For example, passing a named function expression as a callee preserves the whole expression. Passing its `$reference` asks for its name and requires a placement where that name is accessible. A new function declaration can supply a provisional address before placement. Reading the field creates no usage. Check namespace, receiver and access at each placement. Only surviving references need a spelling.
 
-A successful legal merge preserves an admitted address when one exists. Merging independent provisional addresses together publishes a fresh common address. Each saved provisional address stays unchanged and remains valid in compatible builder slots through a private redirect while the target is live and unambiguous. Reacquire nodes and rebuild address-keyed collections after a merge.
+A successful legal merge preserves an admitted address when one exists. For a new symbol, keep the first provisional address in input and tree order. Each saved provisional address stays unchanged. Later addresses remain valid for compatible builder inputs through private redirects while the target is live and unambiguous. Reacquire nodes and rebuild address-keyed collections after a merge.
 
 A rename preserves identity. An explicit replacement of a single usage can introduce a new target for that occurrence alone. Deleting one declaration preserves the address of every surviving role. Losing the last declaration supporting a role retires that target unless an independent source remains. A later declaration cannot revive a retired target. Across isolated projects and reparsed outputs, follow explicit site correspondence instead of comparing addresses.
 
@@ -196,7 +197,7 @@ The JavaScript runner uses portable paths in both storages through the project's
 
 **Input.** A current declaration or usage node in the project and a new name.
 
-1. Select the name and its roles. Combine the project’s internal declaration sites with `project.findReferences(node)`. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
+1. Select the name and its roles. Combine `project.findDeclarations(node)` with `project.findReferences(node)`. A Python assignment can both declare and write one binding. Edit each occurrence once, even when both lists contain it. A later Rust `let` with the same spelling creates another binding. Follow module links for exported names, distinguishing an imported target from its local alias.
 2. It refuses when any of these hold:
    - a declaration is `external` or a member;
    - a reference in the declaration's scope is `dynamic`;
