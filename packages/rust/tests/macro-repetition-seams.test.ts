@@ -35,4 +35,13 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('a macro_rules t
 			)
 		).toBe('$($a:expr $b:ident)?');
 	});
+
+	it('holds a parenthesized group of a pattern to the token before it, and spaces a bracketed or a braced one', () => {
+		const x = build.tokenBindingPattern({ name: build.metavariable('x'), fragment: rust.kinds.IdentKeyword });
+		const y = build.tokenBindingPattern({ name: build.metavariable('y'), fragment: rust.kinds.ExprKeyword });
+		const after = (group: object): string => rendered(build.tokenRepetitionPattern({ tokens: [x, group as never], kleene: '*' }));
+		expect(after(build.tokenTreePattern.paren(y))).toBe('$($x:ident($y:expr))*');
+		expect(after(build.tokenTreePattern.bracket(y))).toBe('$($x:ident [$y:expr])*');
+		expect(after(build.tokenTreePattern.brace(y))).toBe('$($x:ident {$y:expr})*');
+	});
 });
