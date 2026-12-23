@@ -156905,12 +156905,12 @@ const literal_boolean_true$282 = (input: PathInput<TypeScriptMap, 'literal.boole
 	return 282;
 };
 const literal_null$284 = (input: PathInput<TypeScriptMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
 	return 284;
 };
 const literal_null_undefined$109 = (input: PathInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null.undefined', unroutedSlot);
 	return 109;
 };

@@ -46,7 +46,7 @@ const unrouted = (owner: string, slot: string): never => {
 };
 const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined => typeof input === 'object' && input !== null ? Object.entries(input).find((entry) => entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0]))?.[0] : undefined;
 const statement_pass$1 = (input: PathInput<PythonMap, 'statement.pass'>): ReturnType<typeof b.passStatement> => {
-  const unroutedSlot = unroutedIn(input, []);
+  const unroutedSlot = unroutedIn(input, ['$value']);
   if (unroutedSlot !== undefined) return unrouted('statement.pass', unroutedSlot);
   return b.passStatement();
 };

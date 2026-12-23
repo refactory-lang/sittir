@@ -444,7 +444,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -512,7 +513,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['object', 'property']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -554,7 +556,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -566,7 +569,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -681,7 +685,8 @@ export const build: PortableBuildTable = {
 							value: 'default',
 							list: true
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 231,
@@ -832,7 +837,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['labels']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1031,7 +1037,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['group']
@@ -1092,7 +1099,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1135,7 +1143,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -1180,7 +1189,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['moduleExportName']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1266,7 +1276,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -1363,7 +1374,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -1401,7 +1413,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['types']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1445,7 +1458,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['types']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1507,7 +1521,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['types']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1563,7 +1578,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['attributeKind', 'object']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1697,7 +1713,8 @@ export const build: PortableBuildTable = {
 					owners: [[0], [1, 2]],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -1739,7 +1756,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1797,7 +1815,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'source']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -1853,7 +1872,8 @@ export const build: PortableBuildTable = {
 							absent: ['alias'],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 420,
@@ -1930,7 +1950,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['alias', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -1997,7 +2018,8 @@ export const build: PortableBuildTable = {
 							absent: ['alias'],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 420,
@@ -2084,7 +2106,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['alias', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -2210,7 +2233,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -2248,8 +2272,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -2287,8 +2310,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -2306,8 +2328,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -2345,8 +2366,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -2395,7 +2415,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['body']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -2759,7 +2780,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 250,
@@ -3118,7 +3140,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['async', 'generator']
@@ -3381,7 +3404,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['async', 'generator']
@@ -3523,7 +3547,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -3674,7 +3699,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -3825,7 +3851,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -3976,7 +4003,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -4053,7 +4081,8 @@ export const build: PortableBuildTable = {
 							absent: ['value'],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 325,
@@ -4166,7 +4195,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -4518,7 +4548,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -4891,7 +4922,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -5264,7 +5296,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -5637,7 +5670,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -5862,7 +5896,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -6097,7 +6132,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -6332,7 +6368,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -6567,7 +6604,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: [
@@ -7069,7 +7107,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['default', 'static', 'async', 'computed', 'generator', 'privateName', 'override', 'readonly', 'optional']
@@ -7571,7 +7610,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['default', 'static', 'async', 'computed', 'generator', 'privateName', 'override', 'readonly', 'optional']
@@ -8073,7 +8113,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['default', 'static', 'async', 'computed', 'generator', 'privateName', 'override', 'readonly', 'optional']
@@ -8575,7 +8616,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['default', 'static', 'async', 'computed', 'generator', 'privateName', 'override', 'readonly', 'optional']
@@ -8969,7 +9011,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['static', 'async', 'override', 'readonly', 'optional', 'default', 'computed', 'generator', 'privateName']
@@ -9321,7 +9364,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['override', 'optional', 'static', 'async', 'readonly', 'default', 'computed', 'generator', 'privateName']
@@ -9683,7 +9727,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['override', 'optional', 'static', 'async', 'readonly', 'default', 'computed', 'generator', 'privateName']
@@ -10045,7 +10090,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['override', 'optional', 'static', 'async', 'readonly', 'default', 'computed', 'generator', 'privateName']
@@ -10407,7 +10453,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['override', 'optional', 'static', 'async', 'readonly', 'default', 'computed', 'generator', 'privateName']
@@ -10811,7 +10858,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['static', 'async', 'override', 'readonly', 'optional', 'default', 'computed', 'generator', 'privateName']
@@ -11215,7 +11263,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['static', 'async', 'override', 'readonly', 'optional', 'default', 'computed', 'generator', 'privateName']
@@ -11619,7 +11668,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['static', 'async', 'override', 'readonly', 'optional', 'default', 'computed', 'generator', 'privateName']
@@ -11883,7 +11933,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -12188,7 +12239,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -12503,7 +12555,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -12818,7 +12871,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -13133,7 +13187,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -13407,7 +13462,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -13681,7 +13737,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -13955,7 +14012,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -14210,7 +14268,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -14475,7 +14534,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -14740,7 +14800,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -15005,7 +15066,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -15280,7 +15342,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -15472,7 +15535,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -15674,7 +15738,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -15876,7 +15941,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16078,7 +16144,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16220,7 +16287,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16372,7 +16440,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16524,7 +16593,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16676,7 +16746,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -16882,7 +16953,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -17098,7 +17170,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -17314,7 +17387,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -17530,7 +17604,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -17686,7 +17761,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -17852,7 +17928,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -18018,7 +18095,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -18184,7 +18262,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'parameters']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed', 'privateName', 'override', 'static', 'definite']
@@ -18403,7 +18482,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -18546,7 +18626,8 @@ export const build: PortableBuildTable = {
 							]
 						}
 					},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['abstract']
@@ -18822,7 +18903,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['indexType', 'name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['readonly']
@@ -19050,7 +19132,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['mappedTypeClause', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['readonly']
@@ -19165,7 +19248,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -19308,7 +19392,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -19451,7 +19536,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -19535,7 +19621,8 @@ export const build: PortableBuildTable = {
 							required: ['name', 'type']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -19754,7 +19841,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 485,
@@ -19932,7 +20020,8 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[487, 'receiver']]
+					holders: [[487, 'receiver']],
+					valueless: true
 				},
 				{
 					kind: 329,
@@ -20143,7 +20232,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 456,
@@ -20315,7 +20405,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[455, 'parameter']]
+					holders: [[455, 'parameter']],
+					valueless: true
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -20545,7 +20636,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 485,
@@ -20733,7 +20825,8 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[487, 'receiver']]
+					holders: [[487, 'receiver']],
+					valueless: true
 				},
 				{
 					kind: 329,
@@ -20954,7 +21047,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 456,
@@ -21136,7 +21230,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[455, 'parameter']]
+					holders: [[455, 'parameter']],
+					valueless: true
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -21366,7 +21461,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 485,
@@ -21554,7 +21650,8 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[487, 'receiver']]
+					holders: [[487, 'receiver']],
+					valueless: true
 				},
 				{
 					kind: 329,
@@ -21775,7 +21872,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 456,
@@ -21957,7 +22055,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[455, 'parameter']]
+					holders: [[455, 'parameter']],
+					valueless: true
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -22187,7 +22286,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 485,
@@ -22375,7 +22475,8 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[487, 'receiver']]
+					holders: [[487, 'receiver']],
+					valueless: true
 				},
 				{
 					kind: 329,
@@ -22596,7 +22697,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[388, 'items']]
+					holders: [[388, 'items']],
+					valueless: true
 				},
 				{
 					kind: 456,
@@ -22778,7 +22880,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[455, 'parameter']]
+					holders: [[455, 'parameter']],
+					valueless: true
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -22952,7 +23055,8 @@ export const build: PortableBuildTable = {
 							]
 						}
 					},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -23333,7 +23437,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['members', 'name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 247,
@@ -23709,7 +23814,8 @@ export const build: PortableBuildTable = {
 							required: ['members', 'name']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['abstract']
@@ -23800,7 +23906,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['members', 'name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['const']
@@ -23958,7 +24065,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -24075,7 +24183,8 @@ export const build: PortableBuildTable = {
 							required: ['name', 'value']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -24196,7 +24305,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['const']
@@ -24303,7 +24413,8 @@ export const build: PortableBuildTable = {
 						[450, 'declarators'],
 						[451, 'declarators'],
 						[452, 'declarators']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 449,
@@ -24364,7 +24475,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [[217, 'target']],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 210,
@@ -24429,7 +24541,8 @@ export const build: PortableBuildTable = {
 						[212, 'statements'],
 						[314, 'content']
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 452,
@@ -24489,7 +24602,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					holders: [[216, 'initializer']]
+					holders: [[216, 'initializer']],
+					valueless: true
 				},
 				{
 					kind: 443,
@@ -24637,7 +24751,8 @@ export const build: PortableBuildTable = {
 						[450, 'declarators'],
 						[451, 'declarators'],
 						[452, 'declarators']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 401,
@@ -24687,7 +24802,8 @@ export const build: PortableBuildTable = {
 						[447, 'declarators'],
 						[448, 'declarators'],
 						[449, 'declarators']
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['async', 'disposable', 'definite']
@@ -24740,7 +24856,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [[217, 'target']],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 209,
@@ -24786,7 +24903,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 450,
@@ -24832,7 +24950,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					holders: [[216, 'initializer']]
+					holders: [[216, 'initializer']],
+					valueless: true
 				}
 			],
 			flags: ['async', 'disposable', 'definite']
@@ -24963,7 +25082,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 401,
@@ -24998,7 +25118,8 @@ export const build: PortableBuildTable = {
 						[447, 'declarators'],
 						[448, 'declarators'],
 						[449, 'declarators']
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['async', 'disposable', 'definite']
@@ -25051,7 +25172,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [[217, 'target']],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 209,
@@ -25097,7 +25219,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 450,
@@ -25143,7 +25266,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					holders: [[216, 'initializer']]
+					holders: [[216, 'initializer']],
+					valueless: true
 				}
 			],
 			flags: ['async', 'disposable', 'definite']
@@ -25186,7 +25310,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					holders: [[217, 'target']]
+					holders: [[217, 'target']],
+					valueless: true
 				},
 				{
 					kind: 208,
@@ -25223,7 +25348,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 451,
@@ -25260,7 +25386,8 @@ export const build: PortableBuildTable = {
 							required: ['declarators']
 						}
 					],
-					holders: [[216, 'initializer']]
+					holders: [[216, 'initializer']],
+					valueless: true
 				}
 			],
 			flags: ['async', 'disposable', 'definite']
@@ -25392,7 +25519,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['key', 'value']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed']
@@ -25453,7 +25581,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25513,7 +25642,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25607,7 +25737,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25701,7 +25832,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25794,7 +25926,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25890,7 +26023,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -25982,7 +26116,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26074,7 +26209,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26166,7 +26302,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26258,7 +26395,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26350,7 +26488,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26442,7 +26581,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26534,7 +26674,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26626,7 +26767,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26718,7 +26860,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26810,7 +26953,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26902,7 +27046,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -26994,7 +27139,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27086,7 +27232,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27178,7 +27325,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27238,7 +27386,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27352,7 +27501,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27462,7 +27612,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27572,7 +27723,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27682,7 +27834,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27792,7 +27945,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -27902,7 +28056,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28012,7 +28167,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28122,7 +28278,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28232,7 +28389,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28342,7 +28500,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28452,7 +28611,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28562,7 +28722,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28672,7 +28833,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28782,7 +28944,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -28892,7 +29055,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29002,7 +29166,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29112,7 +29277,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29222,7 +29388,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29332,7 +29499,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29442,7 +29610,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29543,7 +29712,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29653,7 +29823,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29763,7 +29934,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['count', 'operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29873,7 +30045,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['count', 'operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -29983,7 +30156,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['count', 'operand']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -30157,7 +30331,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 426,
@@ -30328,7 +30503,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30500,7 +30676,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30618,7 +30795,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['function']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30631,7 +30809,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30787,7 +30966,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30864,7 +31044,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['arguments', 'function']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -30966,7 +31147,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -31085,7 +31267,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -31145,7 +31328,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -31246,7 +31430,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -31624,7 +31809,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['members']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -31681,7 +31867,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -31720,7 +31907,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -31862,7 +32050,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['alternative', 'condition', 'consequence']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -32223,7 +32412,8 @@ export const build: PortableBuildTable = {
 							flag: 'generator',
 							set: true
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 249,
@@ -32579,7 +32769,8 @@ export const build: PortableBuildTable = {
 							flag: 'generator',
 							set: false
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['async', 'generator']
@@ -32698,7 +32889,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['function', 'typeArguments']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 358,
@@ -32794,7 +32986,8 @@ export const build: PortableBuildTable = {
 							required: ['function', 'typeArguments']
 						}
 					],
-					holders: [[359, 'expression']]
+					holders: [[359, 'expression']],
+					valueless: true
 				}
 			]
 		},
@@ -32854,7 +33047,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['debug']
@@ -33218,7 +33412,8 @@ export const build: PortableBuildTable = {
 							]
 						}
 					},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['async']
@@ -33341,7 +33536,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['object', 'property']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['privateName', 'optionalChain']
@@ -33358,8 +33554,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'import.meta'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 445,
@@ -33370,8 +33565,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'new.target'
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -33411,7 +33605,8 @@ export const build: PortableBuildTable = {
 							absent: ['type'],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 421,
@@ -33528,7 +33723,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -33590,7 +33786,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expressions']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -33706,7 +33903,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['index', 'object']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['optionalChain']
@@ -33780,7 +33978,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -33849,7 +34048,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -33918,7 +34118,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -33987,7 +34188,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -34056,7 +34258,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -34125,7 +34328,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -34194,7 +34398,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -34272,7 +34477,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 431,
@@ -34340,7 +34546,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['prefix']
@@ -34414,7 +34621,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 431,
@@ -34482,7 +34690,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['argument']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['prefix']
@@ -34539,7 +34748,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -34622,7 +34832,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -34757,7 +34968,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -34779,8 +34991,7 @@ export const build: PortableBuildTable = {
 						[195, 'name'],
 						[195, 'alias'],
 						[420, 'name']
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 1,
@@ -34793,8 +35004,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -34877,7 +35087,8 @@ export const build: PortableBuildTable = {
 						[356, 'object'],
 						[358, 'function'],
 						[359, 'expression']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 336,
@@ -35102,7 +35313,8 @@ export const build: PortableBuildTable = {
 						[394, 'items'],
 						[413, 'type'],
 						[414, 'indexType']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 245,
@@ -35169,7 +35381,8 @@ export const build: PortableBuildTable = {
 						[317, 'name'],
 						[319, 'value'],
 						[320, 'qualifier']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 320,
@@ -35403,7 +35616,8 @@ export const build: PortableBuildTable = {
 						[394, 'items'],
 						[413, 'type'],
 						[414, 'indexType']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -35415,7 +35629,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -35427,7 +35642,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -35442,8 +35658,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					takesValue: true
+					when: []
 				}
 			]
 		},
@@ -35458,8 +35673,7 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: [],
-					takesValue: true
+					when: []
 				}
 			]
 		},
@@ -35473,7 +35687,7 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					takesValue: true
+					valueless: true
 				}
 			]
 		},
@@ -35487,7 +35701,7 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					takesValue: true
+					valueless: true
 				}
 			]
 		},
@@ -35516,8 +35730,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 147,
@@ -35540,8 +35753,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 146,
@@ -35564,8 +35776,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 148,
@@ -35588,8 +35799,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 144,
@@ -35613,8 +35823,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				},
 				{
 					kind: 138,
@@ -35638,8 +35847,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				},
 				{
 					kind: 142,
@@ -35662,8 +35870,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 145,
@@ -35687,8 +35894,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				},
 				{
 					kind: 139,
@@ -35709,8 +35915,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				},
 				{
 					kind: 140,
@@ -35730,8 +35935,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				},
 				{
 					kind: 141,
@@ -35752,8 +35956,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				},
 				{
 					kind: 143,
@@ -35776,8 +35979,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -35809,8 +36011,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				}
 			],
 			builds: {
@@ -35839,8 +36040,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				}
 			],
 			builds: {
@@ -35870,8 +36070,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['marker'],
-					takesValue: true
+					options: ['marker']
 				}
 			],
 			builds: {
@@ -35898,8 +36097,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -35927,8 +36125,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -35956,8 +36153,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -35985,8 +36181,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -36014,8 +36209,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -36044,8 +36238,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				}
 			],
 			builds: {
@@ -36074,8 +36267,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				}
 			],
 			builds: {
@@ -36104,8 +36296,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					options: ['radixPrefix'],
-					takesValue: true
+					options: ['radixPrefix']
 				},
 				{
 					kind: 142,
@@ -36124,8 +36315,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			builds: {
@@ -36174,7 +36364,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -36239,7 +36430,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['pattern']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -36257,8 +36449,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -36276,8 +36467,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -36321,7 +36511,8 @@ export const build: PortableBuildTable = {
 							value: 429,
 							default: true
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 430,
@@ -36359,7 +36550,8 @@ export const build: PortableBuildTable = {
 							variant: 'string',
 							value: 430
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -36398,8 +36590,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -36437,7 +36628,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36455,8 +36647,7 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['$value']
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 99,
@@ -36470,8 +36661,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					holders: [[429, 'elements']],
-					takesValue: true
+					holders: [[429, 'elements']]
 				},
 				{
 					kind: 100,
@@ -36485,8 +36675,7 @@ export const build: PortableBuildTable = {
 							required: ['$value']
 						}
 					],
-					holders: [[430, 'elements']],
-					takesValue: true
+					holders: [[430, 'elements']]
 				}
 			]
 		},
@@ -36502,8 +36691,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'public'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 34,
@@ -36514,8 +36702,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'private'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 35,
@@ -36526,8 +36713,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'protected'
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -36539,7 +36725,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36551,7 +36738,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36563,7 +36751,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36656,7 +36845,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -36705,7 +36895,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36744,7 +36935,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -36827,7 +37019,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -36950,7 +37143,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['key', 'value']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['computed']
@@ -36993,7 +37187,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['pattern']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -37103,7 +37298,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -37142,7 +37338,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -37181,7 +37378,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -37195,7 +37393,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -37207,7 +37406,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -37268,7 +37468,8 @@ export const build: PortableBuildTable = {
 							required: ['value']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 425,
@@ -37306,7 +37507,8 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				},
 				{
 					kind: 437,
@@ -37372,7 +37574,8 @@ export const build: PortableBuildTable = {
 							absent: ['exportClause', 'name', 'source', 'value'],
 							required: ['declaration']
 						}
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 436,
@@ -37511,7 +37714,8 @@ export const build: PortableBuildTable = {
 							required: ['exportClause']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -37587,7 +37791,8 @@ export const build: PortableBuildTable = {
 							required: ['source']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -37747,7 +37952,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -38221,7 +38427,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['condition', 'statements']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -38341,7 +38548,8 @@ export const build: PortableBuildTable = {
 						}
 					},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -38408,7 +38616,8 @@ export const build: PortableBuildTable = {
 							required: ['name', 'value']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -38539,7 +38748,8 @@ export const build: PortableBuildTable = {
 						}
 					},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			],
 			flags: ['typeOnly']
@@ -38672,7 +38882,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['body', 'label']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -39019,7 +39230,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['condition', 'initializer', 'statements']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -39257,7 +39469,8 @@ export const build: PortableBuildTable = {
 							required: ['condition', 'statements']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -39576,7 +39789,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['iterable', 'statements', 'target']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['async']
@@ -39896,7 +40110,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['iterable', 'statements', 'target']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['async']
@@ -40134,7 +40349,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['condition', 'statements']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -40191,7 +40407,8 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: [],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -40319,7 +40536,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['body', 'object']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -40383,7 +40601,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['cases', 'value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -40444,7 +40663,8 @@ export const build: PortableBuildTable = {
 							required: ['expression']
 						}
 					],
-					options: ['terminator']
+					options: ['terminator'],
+					valueless: true
 				}
 			]
 		},
@@ -40680,7 +40900,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -40740,7 +40961,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -40923,7 +41145,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['alternative', 'consequence', 'left', 'right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -40935,7 +41158,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -41127,7 +41351,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['returnType']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41334,7 +41559,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			],
 			flags: ['abstract']
@@ -41435,7 +41661,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'typeArguments']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41484,7 +41711,8 @@ export const build: PortableBuildTable = {
 						[355, 'object'],
 						[356, 'object'],
 						[359, 'expression']
-					]
+					],
+					valueless: true
 				},
 				{
 					kind: 337,
@@ -41598,7 +41826,8 @@ export const build: PortableBuildTable = {
 						[394, 'items'],
 						[413, 'type'],
 						[414, 'indexType']
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41658,7 +41887,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41742,7 +41972,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41844,7 +42075,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41889,7 +42121,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -41990,7 +42223,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['indexType', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42050,7 +42284,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42138,7 +42373,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['closing', 'opening']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42198,7 +42434,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42258,7 +42495,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42354,7 +42592,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['name', 'type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42399,7 +42638,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['value']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42415,8 +42655,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'any'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 40,
@@ -42427,8 +42666,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'number'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 41,
@@ -42439,8 +42677,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'boolean'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 42,
@@ -42451,8 +42688,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'string'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 43,
@@ -42463,8 +42699,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'symbol'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 124,
@@ -42475,8 +42710,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'unique symbol'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 78,
@@ -42487,8 +42721,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'void'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 125,
@@ -42499,8 +42732,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'unknown'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 126,
@@ -42511,8 +42743,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'never'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 45,
@@ -42523,8 +42754,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'object'
 						}
-					],
-					takesValue: true
+					]
 				}
 			]
 		},
@@ -42536,7 +42766,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42548,7 +42779,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42560,7 +42792,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42572,7 +42805,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42584,7 +42818,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42600,8 +42835,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'symbol'
 						}
-					],
-					takesValue: true
+					]
 				},
 				{
 					kind: 124,
@@ -42612,8 +42846,7 @@ export const build: PortableBuildTable = {
 						{
 							text: 'unique symbol'
 						}
-					],
-					takesValue: true
+					]
 				}
 			],
 			flags: ['unique']
@@ -42626,7 +42859,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42638,7 +42872,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42650,7 +42885,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42695,7 +42931,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['expression']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42755,7 +42992,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42767,7 +43005,8 @@ export const build: PortableBuildTable = {
 					slots: [],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42827,7 +43066,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['type']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		},
@@ -42865,7 +43105,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -42933,7 +43174,8 @@ export const build: PortableBuildTable = {
 					],
 					presets: [],
 					flags: {},
-					when: []
+					when: [],
+					valueless: true
 				}
 			]
 		},
@@ -43035,7 +43277,8 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['right']
 						}
-					]
+					],
+					valueless: true
 				}
 			]
 		}

@@ -105259,12 +105259,12 @@ const literal_boolean_true$68 = (input: PathInput<PythonMap, 'literal.boolean.tr
 	return 68;
 };
 const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.ellipsis', unroutedSlot);
 	return 63;
 };
 const literal_null$70 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
 	return 70;
 };

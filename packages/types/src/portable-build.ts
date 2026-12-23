@@ -248,15 +248,14 @@ export interface PortableDecimalParts {
  * writes the affix its path stands for. The `facts` an arm's container spells, in the order the bindings declare them, are its path or flags it reads only through that container; a build puts each one's item in it.
  * `options` names the options of the arm's kind, the slots a preference binds: a structure never states one, since the build writes each from its
  * preference default and the built node's `$with` changes it.
- * `takesValue` marks an arm that reads a structure's `$value`; a build refuses one given to any other arm, as it refuses a slot the arm
- * does not route.
+ * `valueless` marks an arm that reads no `$value`; a build refuses one given to it, as it refuses a slot the arm does not route.
  */
 export interface PortableBuildArm {
 	readonly kind: number;
 	readonly builder?: string;
 	readonly mounted?: PortableMount & { readonly holder: number };
 	readonly seated?: PortableCallShape;
-	readonly takesValue?: true;
+	readonly valueless?: true;
 	readonly scalar?: 'integer' | 'float' | 'bigint';
 	readonly numeric?: readonly string[] | PortableDecimalParts;
 	/** No value this arm reads can be told from an earlier arm's by its slot, so a read keeps the parsed node instead of a value that would rebuild as the other arm. */

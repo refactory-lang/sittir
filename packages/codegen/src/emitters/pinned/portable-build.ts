@@ -1667,7 +1667,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const routed = new Set([...arm.slots.map((slot) => slot.name), ...(arm.template?.holes ?? []), ...Object.values(arm.flags).flatMap((step) => step.template?.holes ?? []), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm)]);
 		const placed = new Set([...Object.keys(arm.flags), ...arm.when.flatMap((test) => ('flag' in test && test.set ? [test.flag] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])]);
 		return [
-			constant('unroutedSlot', call(id(uses('unroutedIn')), value, t.array(...[...routed, ...(arm.takesValue === true ? ['$value'] : [])].sort().map(str)))),
+			constant('unroutedSlot', call(id(uses('unroutedIn')), value, t.array(...[...routed, ...(arm.valueless === true ? [] : ['$value'])].sort().map(str)))),
 			when(binary(id('unroutedSlot'), '!==', id('undefined')), ret(call(id(uses('unrouted')), str(path), id('unroutedSlot')))),
 			...[...(input.flags[path] ?? [])]
 				.filter((flag) => !placed.has(flag))

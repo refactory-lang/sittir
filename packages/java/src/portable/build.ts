@@ -33225,12 +33225,12 @@ const identifier_super$116 = (input: PathInput<JavaMap, 'identifier.super', 'sup
 	return 116;
 };
 const literal_boolean_false$6 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 6;
 };
 const literal_boolean_true$5 = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 5;
 };
@@ -33249,7 +33249,7 @@ const literal_class$186 = (input: PathInput<JavaMap, 'literal.class', 'class'>):
 	return b.classLiteral(literal_class$186_type(input.type));
 };
 const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
-	const unroutedSlot = unroutedIn(input, ['$value']);
+	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.null', unroutedSlot);
 	return 16;
 };

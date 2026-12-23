@@ -1949,13 +1949,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const takesValue = (path: string, arm: PortableBuildArm): boolean =>
 		takesTextValue(unstamped, arm) ||
 		arm.scalar !== undefined ||
-		arm.literal !== undefined ||
+		arm.literal?.value !== undefined ||
 		unstamped.values?.[path] !== undefined ||
 		arm.when.some((test) => 'text' in test || 'literal' in test || ('spelled' in test && test.spelled === '$value'));
 	const table: PortableBuildTable = {
 		...unstamped,
 		paths: Object.fromEntries(
-			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => (takesValue(path, arm) ? { ...arm, takesValue: true as const } : arm)) }])
+			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => (takesValue(path, arm) ? arm : { ...arm, valueless: true as const })) }])
 		)
 	};
 	const structuralKinds = new Map<number, string>();
