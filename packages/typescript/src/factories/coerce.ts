@@ -18,8 +18,6 @@ import type {
 	RefusingInput,
 	CoercedSpelling,
 	WithSpelling,
-	SupertypeSurface,
-	FoldRead,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -13862,19 +13860,7 @@ export function resolveQualifiedIdentifier_name(
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.QualifiedIdentifier,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.QualifiedIdentifier;
-			readonly qualifier: () => FoldRead<I extends { readonly qualifier: infer X } ? X : undefined, {}, T.Identifier>;
-			readonly name: () => FoldRead<I extends { readonly name: infer X } ? X : undefined, {}, T.Identifier>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildQualifiedIdentifier>
->;
+): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
 export function coerceToQualifiedIdentifier(
 	input: T.QualifiedIdentifier.Loose

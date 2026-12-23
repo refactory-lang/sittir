@@ -36,7 +36,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -48,7 +48,6 @@ import {
 	AssembledEnum,
 	AssembledKeyword,
 	AssembledPunctuation,
-	isKindIdStored,
 	isNodeRef,
 	storageKindOfRef,
 	storageNodeOf
@@ -160,7 +159,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;';
 
@@ -654,7 +653,7 @@ function emitBranchFrom(
 				: inputParams(spelledInput, [options]),
 		returnType
 	});
-	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', param: 'I' }, nodeMap, kindEntries) : undefined;
 	const omittedType = spelledTypeWith(predefinedType('undefined'));
 	const possiblyOmittedType = spelledTypeWith(unionType([supplied, predefinedType('undefined')]));
 	const publicOverloads: readonly Signature[] =
@@ -886,7 +885,7 @@ function emitRestParamFromResolver(
 	const foldBuilt =
 		node === undefined || canonical === undefined
 			? undefined
-			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
+			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: unwrapConfigKey !== undefined }, nodeMap, kindEntries);
 	const seat = (body: readonly string[]): CoercerBlock =>
 		foldBuilt === undefined
 			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
@@ -1147,14 +1146,6 @@ interface KindInterner {
 	(kinds: readonly string[]): string;
 	readonly site: (refused: ReadonlyMap<string, string>) => string;
 	readonly members: (pairs: readonly (readonly [string, number])[]) => string;
-}
-
-function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
-	const leaves = slotResolverKinds(slot, nodeMap).leafKinds.flatMap((kind) => {
-		const leaf = nodeMap.nodes.get(kind);
-		return leaf === undefined || isKindIdStored(leaf) ? [] : [`T.${leaf.typeName}`];
-	});
-	return leaves.length === 0 ? undefined : leaves.join(' | ');
 }
 
 function buildSingleKindFastPath(

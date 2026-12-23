@@ -8678,6 +8678,10 @@ The kind discriminant of each literal member of a kind-enum or mixed-enum slot: 
 
 The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
 
+### `packages/codegen/src/emitters/shared.ts::storedLeafTextEntries`
+
+The text → discriminant rows of one leaf kind stored as a kind id: its one text when it is fixed, or an enum's member texts, by the rows `kindEnumTextEntries` gives a slot that holds the enum. A leaf a slot reaches through a supertype is no arm of its own, so its texts are not among that slot's rows.
+
 ### `packages/codegen/src/emitters/shared.ts::kindEnumSpelledEntries`
 
 `kindEnumTextEntries` without the layout rows: the rows that carry a text a caller may spell. The loose text table and the keyword table read it, so no layout text survives in a slot's own enum; a refine form's pinned literal reads the complete rows, because it selects a stored kind rather than a caller's spelling; the slot's empty default still names the layout kind's id.
@@ -8701,6 +8705,12 @@ The slot's keyword-arm rows: `kindEnumTextEntries` filtered to `keyword`. The si
 ### `packages/codegen/src/emitters/factories.ts::seatedKeywordTexts`
 
 The keyword-arm texts a slot refuses as a word's text: the texts of `keywordArmTextEntries` when the slot's text leaves include the grammar's word kind, else none. A slot whose word leaf cannot be seated has nothing to confuse with its keyword arms. `wordSiteOf` adds them to the slot's site.
+
+On a fold's slot it keeps only the keywords that every kind under the fold refuses, read from the slots stamped under it (`foldedSlots`). The builder does not know which grammar kind it builds, so it can't refuse a text that is a word in one of them: in python's `rest_pattern`, `_` is the wildcard in a case pattern and a plain name in a parameter. A kind whose slot seats no word takes no text there, so it is not counted. The rest go to `foldKeywordEntries`.
+
+### `packages/codegen/src/emitters/factories.ts::foldKeywordEntries`
+
+The keyword rows of a fold's slot that `seatedKeywordTexts` leaves out: the keywords only some kinds under the fold refuse. The node type carries them with their kind ids (`__foldKeywords__`), so a node narrowed to one of those kinds refuses its own.
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageFromValueExpr`
 
@@ -12455,10 +12465,6 @@ Whether a type text has ` | ` outside every bracket pair, the test `parenthesize
 
 `const F`, the strict builders seen through `PlainBuilders`, over the namespace import `RawBuilders`. A coercer has refused an untyped node at its own signature before it calls a strict builder, and its inner helpers type their results from the builder's parameters, which the builders' own generic overloads would leave untyped.
 
-### `packages/codegen/src/emitters/from.ts::stringLeafTypesOf`
-
-The leaves a text value at a slot builds, as a union of `T.` type names, or `undefined` when text builds none: the slot's resolver leaf kinds (`slotResolverKinds`, the kinds `_resolveOne` tries for text) less those stored as kind ids (`isKindIdStored`), since a keyword's fixed text reads through the fold read's keyword arm and no other text builds it. A fold's loose builder reads a text slot value as this union.
-
 ### `packages/codegen/src/emitters/from.ts::takesNumber`
 
 Whether any of a slot's resolved kinds has a number shape (`kindNumberShape`), which makes the slot a number taker. In such a slot a bare number is a number, so `storedFieldCall` does not admit a fixed token's bare kind id there.
@@ -13375,8 +13381,18 @@ Returns an interface's input-hint members, each present only when some slot has 
 - `__wrapperHints__`: the wrapper a hoisted slot also admits.
 - `__looseHints__`: the loose widening.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
+- `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
+- `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).
 
-The words table comes from `wordSiteOf`, the same site map the run-time check reads. Unlike the other three it is keyed by the slot's key (`propertyName`), the name every surface looks it up by: config key, setter name and loose key alike.
+The words table comes from `wordSiteOf`, the same site map the run-time check reads. Unlike the hints, the three tables are keyed by the slot's key (`propertyName`), the name every surface looks it up by: config key, setter name and loose key alike.
+
+### `packages/codegen/src/emitters/types.ts::emitFoldFacts`
+
+Writes `FoldFacts` in the grammar's internal types module when the grammar has folds: its nodes by kind id, its leaves' scalars, and per fold what text builds at each slot (`foldSlotType`). Every fold builder's return type names it. It is one table for the grammar because a fold's config may hold another fold's config, whose slots are read in turn, and it is internal because no caller names it.
+
+### `packages/codegen/src/emitters/types.ts::foldSlotType`
+
+What text builds at one slot of a fold, as the generated resolver decides it (`compiler/model/bare-text.ts::slotTextKinds`). `texts` maps each keyword or enum member's text to its kind id, and a text a keyword branch claims to that branch's kind. `leaf` is the union of the leaves other text builds, or `never` where other text goes to a compound kind's coercer. A slot that reads through its wrapper is described by the last slot of the chain, the one its accessor returns.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -14508,17 +14524,17 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 
 The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
 
-### `packages/codegen/src/emitters/factories.ts::FoldSlotRead`
+### `packages/codegen/src/emitters/factories.ts::foldSlotsOf`
 
-One slot of a fold builder's built type: the slot, the type expression its value is read from (`param`), and, for a list read through `FoldItems`, whether the arguments may lead with options and the key a lone config holds the items under.
+The slots a fold's builder gives values for, in the order its config lists them: the config's slots, or a list's one item slot. Empty for a kind that is no fold. `foldBuiltType` and the emitted `FoldFacts` table both read it, so a builder names no slot the table lacks.
 
-### `packages/codegen/src/emitters/factories.ts::LooseFoldInput`
+### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-The input shape of a fold's loose builder, which decides where each slot's value comes from: `config`, a config object read slot by slot; `value`, a wrapper's bare value or the config holding it under the slot's name; `items`, a list builder's rest arguments, with the list slot, whether options may lead them, and the key of the lone config the generated builder unwraps.
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config; `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
 
-### `packages/codegen/src/emitters/factories.ts::looseFoldBuiltType`
+### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
-The exact return type of a fold's loose builder for its input type parameter, wrapped in `FoldBuilt`; `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. Each slot reads through `FoldRead`, or `FoldItems` for a list, with the keyword texts `foldBuiltType` gives the strict builder and, for text, the leaves the caller's `stringRead` names. A config input's slot is read with `infer`, so an omitted optional slot reads as `undefined`; a wrapper reads a node or text input as the value itself, else the value under the slot's name. A list builder hands back a node of its own kind given alone or after an options object, so `FoldBuilt` reads what it was given through `FoldGiven`. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body cannot produce a type that depends on its input.
+The return type of a fold's builder, strict or loose, or `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. It writes only how the input is put as a config of the fold's slots (`FoldInput`) and names the grammar's `FoldFacts` for the rest, so what a slot builds from text or a scalar has one source for every builder. A fold that holds its own kind is flagged (`holdsOwnKind`), since its builder takes a node of that kind as the slot's value. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body can't produce a type that depends on its input.
 
 ### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
 

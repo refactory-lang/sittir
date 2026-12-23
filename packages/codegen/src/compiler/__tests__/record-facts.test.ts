@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compileGrammar, type Compilation } from '../compile.ts';
 import { grammarPackage } from '../../grammars.ts';
-import type { AssembledList } from '../model/node-map.ts';
+import { slotTextKinds } from '../model/bare-text.ts';
+import { storageNodeOf, type AssembledList } from '../model/node-map.ts';
 
 describe("the record's facts, on the compiled python model", () => {
 	let python: Compilation;
@@ -20,6 +21,12 @@ describe("the record's facts, on the compiled python model", () => {
 		const through = [...python.nodeMap.nodes.values()].filter((node) => node.textLeavesThrough.length > 0);
 		expect(accepts.length).toBeGreaterThan(0);
 		expect(through.length).toBeGreaterThan(0);
+	});
+
+	it('says a text builds the wrapper that takes it, not the leaf the wrapper holds', () => {
+		const [content] = storageNodeOf(python.nodeMap.nodes.get('case_pattern')!).slots;
+		expect(python.nodeMap.nodes.get('_simple_pattern')!.textLeavesThrough).toContain('wildcard_pattern');
+		expect(slotTextKinds(content!, new Set(['wildcard_pattern']), python.nodeMap)).toEqual({ leaves: ['_simple_pattern'], keywords: [], arm: undefined });
 	});
 
 	it('holds a list\'s default delimiter on the list', () => {
