@@ -19,7 +19,7 @@ import type {
 } from '@sittir/types';
 import { decimalSpelling } from '../number.ts';
 import { hasKind } from './classify.ts';
-import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind } from './facts.ts';
+import { builtSlots, builtSteps, isNumberSlots, leafSeatOf, literalValueIs, partIs, readsEmptyWhenAbsent, seatHolds, seatSets, spelledValueIs, spells, tableSeats, takesOneAfterFirst, takesTextValue, textIsOneOf, tokenKind, statedTextOf } from './facts.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, reachApart, readsWhole } from '@sittir/model/portable-seats';
 import { vocabularyPathFeatures } from './vocabulary-paths.ts';
@@ -178,7 +178,7 @@ function spellSlot(path: string, structure: object, template: PortableTemplate):
 	let at = 0;
 	const text = template.pattern.replaceAll('${string}', () => {
 		const hole = template.holes[at++]!;
-		const filled = (structure as Readonly<Record<string, unknown>>)[hole];
+		const filled = statedTextOf((structure as Readonly<Record<string, unknown>>)[hole]);
 		if (typeof filled !== 'string') throw new Error(`portable build: ${path} spells ${template.slot} from ${hole}, which is missing`);
 		return filled;
 	});
@@ -190,7 +190,7 @@ export function respelled<T extends object>(path: string, input: T, templates: R
 	const given = input as Readonly<Record<string, unknown>> & { readonly $flags?: readonly string[] };
 	const out: Record<string, unknown> = { ...given };
 	for (const [flag, template] of Object.entries(templates)) {
-		const text = given[template.slot];
+		const text = statedTextOf(given[template.slot]);
 		if (given.$flags?.includes(flag) === true) {
 			for (const hole of template.holes) delete out[hole];
 			out[template.slot] = spellSlot(path, given, template);

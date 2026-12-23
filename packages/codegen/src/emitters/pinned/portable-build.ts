@@ -38,7 +38,7 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
-const VALUE_HELPERS = ['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'textIsOneOf'];
+const VALUE_HELPERS = ['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'respelled', 'spelledValueIs', 'statedTextOf', 'textIsOneOf'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -1415,7 +1415,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		if (arm.template !== undefined) {
 			const { slot, match } = arm.template;
-			const unspelled = not(call(dot(regexOf(t, { source: match, flags: 'u' }), 'test'), dot(input(), slot)));
+			const stated = call(id('String'), call(id(uses('statedTextOf')), dot(input(), slot)));
+			const unspelled = not(call(dot(regexOf(t, { source: match, flags: 'u' }), 'test'), stated));
 			const refusal = raise(str(`portable build: the ${path} name in ${slot} does not read as ${path}`));
 			const missing = when(binary(dot(input(), slot), '===', id('undefined')), ret(call(id(uses('missing')), str(`${path}.${slot}`))));
 			return [missing, when(unspelled, refusal), ...armBody(path, { ...arm, template: undefined }, input)];

@@ -2377,6 +2377,10 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
 
+### `packages/common/src/portable/facts.ts::statedTextOf`
+
+The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
+
 ### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
 
 Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.

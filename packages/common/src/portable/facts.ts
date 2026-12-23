@@ -16,7 +16,7 @@ export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { read
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
-const statedTextOf = (value: unknown): unknown => {
+export const statedTextOf = (value: unknown): unknown => {
 	if (typeof value !== 'object' || value === null) return value;
 	if ('$value' in value) return value.$value;
 	const text = '$text' in value ? value.$text : undefined;

@@ -14,7 +14,7 @@ import type {
 	SplatPatternList
 } from '../types-internal.js';
 import type { LambdaExpression as Built$LambdaExpression } from '../types.js';
-import { decimalSpelling, respelled } from '@sittir/common/portable/utils';
+import { decimalSpelling, respelled, statedTextOf } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is PythonNode => isAnyNode(value);
@@ -103966,7 +103966,7 @@ const declaration_member_method_special$359 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (input.name === undefined) return missing('declaration.member.method.special.name');
-	if (!/^__(?<stem>.*)__$/u.test(input.name))
+	if (!/^__(?<stem>.*)__$/u.test(String(statedTextOf(input.name))))
 		throw new Error(
 			'portable build: the declaration.member.method.special name in name does not read as declaration.member.method.special'
 		);
