@@ -1052,7 +1052,7 @@ fn lookups<G: EngineGrammar, B: Backing<G>>(tree: &B) -> Lookups<'_, G, B> {
 }
 
 fn lookups_over<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: Navigation<'t>) -> Lookups<'t, G, B> {
-    Lookups { tree, nodes, apart: HashMap::default(), ids: HashMap::default(), entries: EntryCursor::default(), answers_alone: false, grammar: std::marker::PhantomData }
+    Lookups { tree, nodes, apart: HashMap::default(), unbroken: NodeIndex::ROOT..NodeIndex::ROOT, ids: HashMap::default(), entries: EntryCursor::default(), answers_alone: false, grammar: std::marker::PhantomData }
 }
 
 impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
@@ -2080,10 +2080,12 @@ struct Lookups<'t, G: EngineGrammar, B: Backing<G>> {
     /// Each child of a node one of whose children's leading side was asked,
     /// by its index: for an item of a list slot, the blank-line kind the
     /// source sets it apart with (`list_slots::list_items`); none for any
-    /// other child, for an item set apart with none, and for every child of
-    /// a node whose bytes hold no blank line (`LineTable::holds_blank_line`),
-    /// whose children are not routed.
+    /// other child and for an item set apart with none.
     apart: HashMap<NodeIndex, Option<crate::layout_kinds::LayoutKinds>, crate::heap::IndexState>,
+    /// The nodes under the last holder asked about whose bytes hold no blank
+    /// line (`LineTable::holds_blank_line`), none of which the source sets
+    /// apart from another.
+    unbroken: std::ops::Range<NodeIndex>,
     /// The index the call gave each node it was asked about by its id.
     ids: HashMap<crate::types::NodeId, NodeIndex, crate::heap::IndexState>,
     /// Where the call's frames stand in the tree's entry starts.
@@ -2151,6 +2153,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         if self.answers_alone && self.tree.forget_met() {
             crate::heap::emptied(&mut self.ids);
             crate::heap::emptied(&mut self.apart);
+            self.unbroken = NodeIndex::ROOT..NodeIndex::ROOT;
         }
     }
 
@@ -2348,9 +2351,14 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// `index` apart from it with, the node an item of a list slot
     /// (`list_slots::list_items`) or the element at the trailing edge of the
     /// wrapper that item is (`SurfaceKinds::exposes_in_place`), its holder routed
-    /// once for all its children, and none when the holder's bytes hold no
-    /// blank line (`LineTable::holds_blank_line`).
+    /// once for all its children. A holder whose bytes hold no blank line
+    /// (`LineTable::holds_blank_line`) is not routed, and answers for every
+    /// node under it (`unbroken`), but for a wrapper, whose own edge may be
+    /// its list's.
     fn routed_apart(&mut self, index: NodeIndex) -> Option<crate::layout_kinds::LayoutKinds> {
+        if self.unbroken.contains(&index) {
+            return None;
+        }
         if !self.apart.contains_key(&index) {
             let wrappers = self.tree.grammar().surface_kinds().wrappers;
             let mut item = index;
@@ -2363,8 +2371,13 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             };
             let tree = self.tree;
             let at = self.nodes.kid(parent);
-            let routed = if tree.lines().holds_blank_line(at.span()) == Some(false) { None } else { tree.grammar().slot_routes(&mut self.nodes, &at) };
-            if let Some(routed) = routed {
+            if tree.lines().holds_blank_line(at.span()) == Some(false) {
+                if !wrappers.contains(&at.grammar) {
+                    self.unbroken = at.index + 1..at.index + at.count;
+                }
+                return None;
+            }
+            if let Some(routed) = tree.grammar().slot_routes(&mut self.nodes, &at) {
                 self.apart.extend(routed.children.iter().map(|child| (child.index, None)));
                 for (item, kind) in crate::list_slots::list_items(&routed, tree.source().as_bytes()) {
                     let mut at = item;
@@ -2394,12 +2407,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// (`SurfaceKinds::has_inside`).
     fn placement_side(&mut self, index: NodeIndex, side: TriviaSide, layout: bool) -> Vec<SideEntry<G::Trivia>> {
         let tree = self.tree;
-        if side == TriviaSide::Inner && self.kid(index).is_some_and(|kid| !tree.grammar().surface_kinds().has_inside(kid.grammar)) {
-            return Vec::new();
-        }
         let Some(table) = tree.cover_side(&mut self.nodes, index, side) else { return Vec::new() };
         let assigned = table.side(index, side);
-        if assigned.is_empty() {
+        if assigned.is_empty() || side == TriviaSide::Inner && self.kid(index).is_some_and(|kid| !tree.grammar().surface_kinds().has_inside(kid.grammar)) {
             return Vec::new();
         }
         let ctx = tree.read_ctx();

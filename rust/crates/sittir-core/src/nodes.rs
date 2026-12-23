@@ -395,12 +395,8 @@ impl<'t> TreeNodes<'t> {
         let moved = crate::read::goto_from_noting_top(cursor, NodeIndex::ROOT, index);
         self.work.cursor_climbs(moved.climbed);
         self.work.sibling_steps(moved.stepped);
-        if moved.top && index != NodeIndex::ROOT {
-            cursor.goto_parent();
-            if crate::read::offset_of(cursor) != 0 {
-                self.work.root_descents(1);
-            }
-            crate::read::goto_from(cursor, NodeIndex::ROOT, index);
+        if moved.top && cursor.depth() > 1 {
+            self.work.root_descents(1);
         }
         cursor
     }
