@@ -2,6 +2,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [
@@ -11,16 +12,47 @@ const GENERIC_TYPE_MISREAD = [
 export default grammar(enrich(base), wire({
 	resolutions,
 	options: {
-		indent: preference('    '),
+		indent: preference('\t'),
+		body: { before: preference('indent'), after: preference('dedent') },
+		_: {
+			...sharedPunctuation,
+			'":"/before': preference('tight')
+		},
+		pointer_type: { '"*"/after': preference('tight') },
+		unary_expression: { 'operator:/after': preference('tight') },
 		const_declaration_arm: { 'const_spec:/separator/kind': preference('source_file_text') },
 		field_declarations: { 'item:/separator/kind': preference('source_file_text') },
 		import_specs: { 'item:/separator/kind': preference('source_file_text') },
 		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
 		special_argument_list_group: { 'trailing_comma:': preference('blank') },
-		statements: { 'item:/separator/kind': preference('source_file_text') },
+		statements: { 'item:/separator/kind': preference('source_file_text'), before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
 		type_declaration_elements: { 'item:/separator/kind': preference('source_file_text') },
-		var_spec_list: { 'var_spec:/separator/kind': preference('source_file_text') }
+		var_spec_list: { 'var_spec:/separator/kind': preference('source_file_text') },
+		index_expression: { '"["/before': preference('tight') },
+		slice_expression: { '"["/before': preference('tight'), '":"/after': preference('tight') },
+		map_type: { '"["/before': preference('tight') },
+		slice_type: { '"]"/after': preference('tight') },
+		array_type: { '"]"/after': preference('tight') },
+		literal_value: { before: preference('tight'), '"{"/after': preference('tight'), '"}"/before': preference('tight') },
+		func_literal: { '"func"/after': preference('tight') },
+		inc_statement: { '"++"/before': preference('tight') },
+		dec_statement: { '"--"/before': preference('tight') },
+		expression_case: { '":"/after': preference('newline') },
+		default_case: { '":"/after': preference('newline') },
+		type_case: { '":"/after': preference('newline') },
+		function_type: { '"func"/after': preference('tight') },
+		expression_switch_statement: { '"{"/after': preference('newline'), '"}"/before': preference('newline') },
+		type_switch_statement: { '"{"/after': preference('newline'), '"}"/before': preference('newline') },
+		_labels: {
+			'expression_case/":"/after': 'body/before',
+			'default_case/":"/after': 'body/before',
+			'type_case/":"/after': 'body/before',
+			'import_spec_list/"("/after': 'body/before',
+			'import_spec_list/")"/before': 'body/after',
+			'field_declaration_list/"{"/after': 'body/before',
+			'field_declaration_list/"}"/before': 'body/after'
+		}
 	},
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['int_literal_arm1', 'int_literal_arm4', 'int_literal_arm5'],

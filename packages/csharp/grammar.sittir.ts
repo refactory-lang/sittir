@@ -6,6 +6,7 @@ import { replaceSymbols } from '../codegen/src/dsl/rule-patterns.ts';
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/model/grammar-json';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, enrich, field, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
@@ -37,7 +38,58 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	word: ($) => $.identifier,
 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
-	options: { indent: preference('    ') },
+	options: {
+		indent: preference('    '),
+		body: { before: preference('indent'), after: preference('dedent') },
+		gap: { separator: preference('newline') },
+		_: {
+			...sharedPunctuation,
+		},
+		prefix_unary_expression: { '"!"/after': preference('tight'), '"&"/after': preference('tight'), '"+"/after': preference('tight'), '"++"/after': preference('tight'), '"-"/after': preference('tight'), '"--"/after': preference('tight'), '"^"/after': preference('tight'), '"~"/after': preference('tight'),  },
+		postfix_unary_expression: { '"!"/before': preference('tight'), '"++"/before': preference('tight'), '"--"/before': preference('tight') },
+		type_argument_list: { before: preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
+		block: { before: preference('newline') },
+		declaration_list: { before: preference('newline') },
+		for_statement: { '"("/before': preference('space') },
+		if_statement: { '"("/before': preference('space'), '"else"/before': preference('newline') },
+		foreach_statement: { '"("/before': preference('space') },
+		while_statement: { '"("/before': preference('space') },
+		do_statement: { '"("/before': preference('space') },
+		switch_statement: { '"("/before': preference('space') },
+		lock_statement: { '"("/before': preference('space') },
+		using_statement: { '"("/before': preference('space') },
+		fixed_statement: { '"("/before': preference('space') },
+		implicit_object_creation_expression: { '"new"/after': preference('tight') },
+		array_rank_specifier: { before: preference('tight') },
+		bracketed_argument_list: { before: preference('tight') },
+		nullable_type: { '"?"/before': preference('tight') },
+		argument: { '":"/before': preference('tight') },
+		class_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		struct_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		interface_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		record_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		enum_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		method_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		constructor_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		property_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		field_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		event_field_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		indexer_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		operator_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		delegate_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		implicit_array_creation_expression: { '"new"/after': preference('tight') },
+		_labels: {
+			'block/"{"/after': 'body/before',
+			'block/"}"/before': 'body/after',
+			'declaration_list/"{"/after': 'body/before',
+			'declaration_list/"}"/before': 'body/after',
+			'switch_body/"{"/after': 'body/before',
+			'switch_body/"}"/before': 'body/after',
+			'block/statements:/separator': 'gap/separator',
+			'compilation_unit/top_level_items:/separator': 'gap/separator',
+			'declaration_list/declarations:/separator': 'gap/separator'
+		}
+	},
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['identifier'],
 		'unclassifiable-shape': ['interpolated_string_expression', 'lambda_expression', 'parameter', 'recursive_pattern'],

@@ -3,6 +3,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule } from '@sittir/model/grammar-json';
+import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
@@ -211,7 +212,45 @@ const RESERVED_WORD_WITNESSES = [
 export default grammar(enrich(base), wire({
 	resolutions,
 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_WORD_WITNESSES, () => [...RESERVED_WORDS]) },
-	options: { indent: preference('    ') },
+	options: {
+		indent: preference('    '),
+		body: { before: preference('indent'), after: preference('dedent') },
+		gap: { separator: preference('newline') },
+		_: {
+			...sharedPunctuation,
+			'"@"/after': preference('tight'),
+			'"::"/before': preference('tight'),
+			'"::"/after': preference('tight')
+		},
+		unary_expression: { 'operator:/after': preference('tight') },
+		update_expression_prefix: { 'operator:/after': preference('tight') },
+		update_expression_postfix: { 'operator:/before': preference('tight') },
+		type_arguments: { '"<"/after': preference('tight'), '">"/before': preference('tight'), before: preference('tight') },
+		for_statement: { '"("/before': preference('space') },
+		enhanced_for_statement: { '"("/before': preference('space') },
+		catch_clause: { '"("/before': preference('space') },
+		modifiers: { 'elements:/(marker_annotation)/after': preference('newline'), 'elements:/(annotation)/after': preference('newline') },
+		enum_constants: { '_/separator/","/after': preference('newline') },
+		switch_block_statement_group: { 'switch_label:/separator/":"/before': preference('tight'), 'switch_label:/separator/":"/after': preference('newline') },
+		_labels: {
+			'constructor_body/"{"/after': 'body/before',
+			'constructor_body/"}"/before': 'body/after',
+			'enum_body/"{"/after': 'body/before',
+			'enum_body/"}"/before': 'body/after',
+			'constructor_body/statements:/separator': 'gap/separator',
+			'switch_block/content:/separator': 'gap/separator',
+			'switch_block_statement_group/statements:/separator': 'gap/separator',
+			'block/"{"/after': 'body/before',
+			'block/"}"/before': 'body/after',
+			'class_body/"{"/after': 'body/before',
+			'class_body/"}"/before': 'body/after',
+			'switch_block/"{"/after': 'body/before',
+			'switch_block/"}"/before': 'body/after',
+			'block/statements:/separator': 'gap/separator',
+			'program/toplevel_statements:/separator': 'gap/separator',
+			'class_body/class_body_declarations:/separator': 'gap/separator'
+		}
+	},
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
 		'unclassifiable-shape': ['cast_expression'],
