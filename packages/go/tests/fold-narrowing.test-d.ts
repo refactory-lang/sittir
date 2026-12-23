@@ -7,10 +7,11 @@
  */
 
 import go from '../src/index.ts';
-import type { FieldDeclarationArm, PointerType } from '../src/types.ts';
+import type { FieldDeclarationArm, Identifier, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
 import { createEngine } from '@sittir/common';
 
 const engine = await createEngine(go);
+const strict = await createEngine(go, { api: 'strict' });
 
 export function anEmbeddedFieldTakesAPointerToATypeName(): void {
 	const ir = engine.build;
@@ -70,4 +71,44 @@ export function aSetterOnAnEmbeddedPointerKeepsWhatItIsGiven(
 	built.$with.type('x');
 	const wide: PointerType.Bound[] = [built, free, free.$with.type(name)];
 	void wide;
+}
+
+type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+function expectTrue<_T extends true>(): void {}
+
+export function aPointerGivenAsAConfigReadsAsTheNodeItBuilds(): void {
+	const ir = engine.build;
+	const { PointerType: $type, SliceType } = engine.kinds;
+	const own = ir.pointerType({ $type, type: 'T' });
+	expectTrue<Equals<ReturnType<typeof own.type>, Identifier.Bound>>();
+	ir.fieldDeclarationArm(own);
+	const deep = ir.pointerType({ type: { $type, type: { $type, type: 'T' } } });
+	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.type>['type']>['type']>, Identifier.Bound>>();
+	const slice = ir.pointerType({ $type: SliceType, element: 'T' });
+	expectTrue<Equals<ReturnType<typeof slice.type>, SliceTypeNode.Bound>>();
+	// @ts-expect-error a pointer to a slice is no embedded field
+	ir.fieldDeclarationArm(slice);
+	const wide: PointerType.Bound[] = [own, deep, slice];
+	void wide;
+}
+
+export function aStrictPointerReadsTheNodeItIsGiven(): void {
+	const ir = strict.build;
+	const { PointerType: $type } = strict.kinds;
+	const name = ir.identifier('T');
+	const deep = ir.pointerType(ir.pointerType(ir.pointerType(name)));
+	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.type>['type']>['type']>, Identifier.Bound>>();
+	// @ts-expect-error the strict surface takes the value, not a config of its own kind
+	ir.pointerType({ $type, type: name });
+}
+
+export function anyInputABuilderTakesBuildsItsKind(input: PointerType.Loose, strictArgs: PointerType.BuildArgs): void {
+	const wide: PointerType.Bound[] = [engine.build.pointerType(input), strict.build.pointerType(...strictArgs)];
+	void wide;
+}
+
+export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
+	engine.build.fieldDeclarationArm(engine.build.pointerType({ type: unchecked }));
+	engine.build.fieldDeclarationArm(engine.build.pointerType(unchecked));
+	strict.build.fieldDeclarationArm(strict.build.pointerType(unchecked));
 }

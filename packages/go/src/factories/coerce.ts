@@ -15,8 +15,7 @@ import type {
 	PlainBuilders,
 	RefuseUndeclared,
 	RefusingInput,
-	SupertypeSurface,
-	FoldRead,
+	FoldGiven,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -2215,22 +2214,7 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
 	input: I & RefuseUndeclared<I, T.PointerType.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.PointerType,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.PointerType;
-			readonly type: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly type: infer X } ? X : I,
-				{},
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildPointerType>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.PointerType, 'type', true>, TSKindId.PointerType, T.FoldFacts>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);

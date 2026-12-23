@@ -316,6 +316,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 115,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -348,6 +349,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -407,6 +409,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -470,6 +473,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 281, 287],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 113,
 									tokens: {
 										super: 281
 									},
@@ -496,6 +500,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 114,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -538,6 +543,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 116,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -610,6 +616,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -651,6 +658,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -708,6 +716,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 50,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -762,6 +771,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -803,6 +813,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -863,6 +874,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 240, 244],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 49,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -899,6 +911,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -966,6 +979,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -1007,6 +1021,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1061,6 +1076,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 65,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -1161,6 +1177,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 59,
 									tokens: {
 										default: 9
 									},
@@ -1206,6 +1223,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 60,
 									tokens: {
 										default: 9
 									},
@@ -1233,6 +1251,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 61,
 									tokens: {
 										default: 9
 									},
@@ -1293,6 +1312,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 60,
 									tokens: {
 										default: 9
 									},
@@ -1320,6 +1340,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 61,
 									tokens: {
 										default: 9
 									},
@@ -1428,6 +1449,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 320, 352],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1475,6 +1497,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -1632,6 +1655,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 51,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1723,6 +1747,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 53,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1765,6 +1790,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 52,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1823,6 +1849,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1874,6 +1901,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 54,
 									tokens: {
 										default: 9
 									},
@@ -1900,6 +1928,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -1957,6 +1986,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2018,6 +2048,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 9, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 54,
 									tokens: {
 										default: 9
 									},
@@ -2044,6 +2075,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2111,6 +2143,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 62,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2137,6 +2170,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -2179,6 +2213,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 64,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -2417,6 +2452,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2480,6 +2516,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -2661,6 +2698,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -2702,6 +2740,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2776,6 +2815,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -2839,6 +2879,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -3020,6 +3061,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -3061,6 +3103,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3141,6 +3184,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3205,6 +3249,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -3454,6 +3499,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -3495,6 +3541,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3595,6 +3642,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -3636,6 +3684,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3746,6 +3795,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -3787,6 +3837,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -3897,6 +3948,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -3938,6 +3990,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -4014,6 +4067,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4086,6 +4140,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4133,6 +4188,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 13,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4194,6 +4250,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -4242,6 +4299,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4314,6 +4372,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -4364,6 +4423,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4557,6 +4617,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -4605,6 +4666,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4677,6 +4739,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -4727,6 +4790,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -4930,6 +4994,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -4978,6 +5043,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5050,6 +5116,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -5100,6 +5167,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5303,6 +5371,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -5351,6 +5420,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5423,6 +5493,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -5473,6 +5544,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5689,6 +5761,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5740,6 +5813,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -5914,6 +5988,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -5965,6 +6040,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -6149,6 +6225,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -6200,6 +6277,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -6384,6 +6462,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -6435,6 +6514,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -6619,6 +6699,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -6701,6 +6782,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -6882,6 +6964,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -6923,6 +7006,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -7111,6 +7195,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -7193,6 +7278,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -7374,6 +7460,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -7415,6 +7502,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -7613,6 +7701,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -7695,6 +7784,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -7876,6 +7966,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -7917,6 +8008,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -8115,6 +8207,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -8197,6 +8290,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -8378,6 +8472,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -8419,6 +8514,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -8617,6 +8713,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -8700,6 +8797,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -9011,6 +9109,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -9094,6 +9193,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -9363,6 +9463,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -9446,6 +9547,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -9725,6 +9827,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -9808,6 +9911,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -10087,6 +10191,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -10170,6 +10275,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -10449,6 +10555,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -10532,6 +10639,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -10853,6 +10961,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -10936,6 +11045,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -11257,6 +11367,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -11340,6 +11451,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -11648,6 +11760,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -11696,6 +11809,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -11747,6 +11861,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -11797,6 +11912,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -11925,6 +12041,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -11975,6 +12092,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -12061,6 +12179,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12102,6 +12221,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -12230,6 +12350,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12280,6 +12401,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -12366,6 +12488,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12407,6 +12530,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -12545,6 +12669,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12595,6 +12720,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -12681,6 +12807,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12722,6 +12849,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -12860,6 +12988,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -12910,6 +13039,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -12996,6 +13126,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13037,6 +13168,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -13162,6 +13294,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -13210,6 +13343,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13261,6 +13395,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -13311,6 +13446,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13436,6 +13572,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -13484,6 +13621,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13535,6 +13673,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -13585,6 +13724,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13710,6 +13850,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -13758,6 +13899,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13809,6 +13951,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -13859,6 +14002,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -13997,6 +14141,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14083,6 +14228,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14124,6 +14270,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -14252,6 +14399,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14338,6 +14486,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14379,6 +14528,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -14517,6 +14667,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14603,6 +14754,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14644,6 +14796,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -14782,6 +14935,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14868,6 +15022,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -14909,6 +15064,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -15034,6 +15190,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -15082,6 +15239,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15133,6 +15291,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -15183,6 +15342,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15322,6 +15482,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15372,6 +15533,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -15514,6 +15676,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15564,6 +15727,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -15716,6 +15880,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15766,6 +15931,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -15918,6 +16084,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -15968,6 +16135,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -16120,6 +16288,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16262,6 +16431,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16414,6 +16584,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16566,6 +16737,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16718,6 +16890,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16768,6 +16941,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -16924,6 +17098,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -16974,6 +17149,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -17140,6 +17316,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -17190,6 +17367,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -17356,6 +17534,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -17406,6 +17585,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -17572,6 +17752,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -17728,6 +17909,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -17894,6 +18076,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -18060,6 +18243,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -18248,6 +18432,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18467,6 +18652,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18590,6 +18776,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 32,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -18616,6 +18803,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18661,6 +18849,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18696,6 +18885,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 34,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18731,6 +18921,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 35,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18766,6 +18957,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18889,6 +19081,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18924,6 +19117,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 34,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18959,6 +19153,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 35,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -18994,6 +19189,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -19095,6 +19291,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -19136,6 +19333,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19187,6 +19385,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 245, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19234,6 +19433,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -19275,6 +19475,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19330,6 +19531,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 245, 274, 429, 430],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19377,6 +19579,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -19418,6 +19621,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19473,6 +19677,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19499,6 +19704,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -19563,6 +19769,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19599,6 +19806,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19637,6 +19845,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -19687,6 +19896,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -19777,6 +19987,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19815,6 +20026,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -19865,6 +20077,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -19955,6 +20168,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -19988,6 +20202,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20026,6 +20241,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -20076,6 +20292,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -20166,6 +20383,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20202,6 +20420,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20240,6 +20459,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -20344,6 +20564,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20380,6 +20601,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20418,6 +20640,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -20468,6 +20691,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -20568,6 +20792,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20606,6 +20831,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -20656,6 +20882,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -20756,6 +20983,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20789,6 +21017,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -20827,6 +21056,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -20877,6 +21107,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -20977,6 +21208,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21013,6 +21245,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21051,6 +21284,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -21165,6 +21399,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21201,6 +21436,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21239,6 +21475,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -21289,6 +21526,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -21389,6 +21627,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21427,6 +21666,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -21477,6 +21717,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -21577,6 +21818,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21610,6 +21852,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21648,6 +21891,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -21698,6 +21942,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -21798,6 +22043,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21834,6 +22080,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -21872,6 +22119,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -21986,6 +22234,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22022,6 +22271,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22060,6 +22310,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -22110,6 +22361,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -22210,6 +22462,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22248,6 +22501,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -22298,6 +22552,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -22398,6 +22653,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22431,6 +22687,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22469,6 +22726,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -22519,6 +22777,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -22619,6 +22878,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22655,6 +22915,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22693,6 +22954,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -22807,6 +23069,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -22845,6 +23108,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -22895,6 +23159,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -22981,6 +23246,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23010,6 +23276,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23114,6 +23381,7 @@ export const build: PortableBuildTable = {
 															kinds: [1, 287, 288, 305],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 5,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23235,6 +23503,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -23289,6 +23558,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -23356,6 +23626,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23385,6 +23656,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23489,6 +23761,7 @@ export const build: PortableBuildTable = {
 															kinds: [1, 287, 288, 305],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 5,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23610,6 +23883,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -23664,6 +23938,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -23732,6 +24007,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23823,6 +24099,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23885,6 +24162,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 320, 352],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -23980,6 +24258,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -24039,6 +24318,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -24097,6 +24377,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -24146,6 +24427,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 26,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -24219,6 +24501,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -24250,6 +24533,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -24506,6 +24790,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -24538,6 +24823,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -24588,6 +24874,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -24654,6 +24941,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -24880,6 +25168,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -24930,6 +25219,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25299,6 +25589,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25346,6 +25637,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 67,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25420,6 +25712,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 66,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25478,6 +25771,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -25535,6 +25829,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 293],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -25566,6 +25861,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -25629,6 +25925,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -25660,6 +25957,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -25727,6 +26025,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -25761,6 +26060,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 86,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25820,6 +26120,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -25848,6 +26149,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -25912,6 +26214,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -25940,6 +26243,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26004,6 +26308,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26032,6 +26337,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26096,6 +26402,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26124,6 +26431,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26188,6 +26496,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26216,6 +26525,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26280,6 +26590,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26308,6 +26619,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26372,6 +26684,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26400,6 +26713,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26464,6 +26778,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26492,6 +26807,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26556,6 +26872,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26584,6 +26901,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26648,6 +26966,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26676,6 +26995,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26740,6 +27060,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26768,6 +27089,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26832,6 +27154,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26860,6 +27183,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -26924,6 +27248,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -26952,6 +27277,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27016,6 +27342,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -27044,6 +27371,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27108,6 +27436,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 235, 260, 261, 301, 421, 422],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -27136,6 +27465,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27205,6 +27535,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 97,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27269,6 +27600,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27310,6 +27642,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27379,6 +27712,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27420,6 +27754,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27489,6 +27824,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27530,6 +27866,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27599,6 +27936,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27640,6 +27978,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27709,6 +28048,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27750,6 +28090,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27819,6 +28160,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27860,6 +28202,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27929,6 +28272,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -27970,6 +28314,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28039,6 +28384,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28080,6 +28426,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28149,6 +28496,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28190,6 +28538,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28259,6 +28608,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28300,6 +28650,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28369,6 +28720,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28410,6 +28762,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28479,6 +28832,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28520,6 +28874,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28589,6 +28944,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28630,6 +28986,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28699,6 +29056,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28740,6 +29098,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28809,6 +29168,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28850,6 +29210,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28919,6 +29280,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -28960,6 +29322,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29029,6 +29392,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29070,6 +29434,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29139,6 +29504,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29180,6 +29546,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29249,6 +29616,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29290,6 +29658,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29359,6 +29728,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29400,6 +29770,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29469,6 +29840,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 79,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29510,6 +29882,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 80,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29570,6 +29943,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29611,6 +29985,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29680,6 +30055,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29721,6 +30097,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29790,6 +30167,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29831,6 +30209,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29900,6 +30279,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -29941,6 +30321,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30009,6 +30390,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30054,6 +30436,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30112,6 +30495,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30179,6 +30563,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										import: 198,
 										'import.meta': 446,
@@ -30225,6 +30610,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30283,6 +30669,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30355,6 +30742,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 76,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30400,6 +30788,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30459,6 +30848,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30527,6 +30917,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 76,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30572,6 +30963,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30679,6 +31071,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30737,6 +31130,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30814,6 +31208,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 75,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30892,6 +31287,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 105,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -30931,6 +31327,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 106,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -30993,6 +31390,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 110,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31043,6 +31441,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -31112,6 +31511,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 109,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31172,6 +31572,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 107,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31211,6 +31612,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 108,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -31274,6 +31676,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -31304,6 +31707,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 112,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -31409,6 +31813,7 @@ export const build: PortableBuildTable = {
 															kinds: [1, 287, 288, 305],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 5,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -31530,6 +31935,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -31584,6 +31990,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -31652,6 +32059,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 104,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31704,6 +32112,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 268, 294, 295, 466, 467, 468],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 103,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -31747,6 +32156,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 87,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31788,6 +32198,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 88,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31829,6 +32240,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 89,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -31885,6 +32297,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 96,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -31949,6 +32362,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -32130,6 +32544,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -32171,6 +32586,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -32241,6 +32657,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 95,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -32305,6 +32722,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -32486,6 +32904,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -32527,6 +32946,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -32607,6 +33027,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 111,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -32652,6 +33073,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -32715,6 +33137,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 355, 356],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 142,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -32747,6 +33170,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -32821,6 +33245,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 100,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -32882,6 +33307,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 93,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -32932,6 +33358,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 94,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -33039,6 +33466,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -33128,6 +33556,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33169,6 +33598,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -33246,6 +33676,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 90,
 									tokens: {
 										import: 198,
 										'import.meta': 446,
@@ -33431,6 +33862,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 101,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33476,6 +33908,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -33554,6 +33987,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 102,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33615,6 +34049,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 91,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33656,6 +34091,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 92,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33736,6 +34172,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33805,6 +34242,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33874,6 +34312,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -33943,6 +34382,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34012,6 +34452,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34081,6 +34522,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34150,6 +34592,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34224,6 +34667,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34292,6 +34736,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 83,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34366,6 +34811,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34434,6 +34880,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 83,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34509,6 +34956,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 98,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34573,6 +35021,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 99,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34686,6 +35135,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -34727,6 +35177,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -34812,6 +35263,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 280, 355, 356, 357],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 140,
 									tokens: {
 										this: 280
 									},
@@ -34838,6 +35290,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 108],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 141,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -34909,6 +35362,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 108],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 143,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -35115,6 +35569,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 245],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 153,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -35138,6 +35593,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 154,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -35182,6 +35638,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 245],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 155,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -35205,6 +35662,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 156,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36548,6 +37006,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36582,6 +37041,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 121,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -36643,6 +37103,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36687,6 +37148,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 242, 293, 296],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 117,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36725,6 +37187,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 240, 244],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 118,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36753,6 +37216,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 119,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -36824,6 +37288,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -36870,6 +37335,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36932,6 +37398,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 120,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -36992,6 +37459,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -37033,6 +37501,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37085,6 +37554,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 47,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37124,6 +37594,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 48,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37193,6 +37664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 45,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -37244,6 +37716,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 46,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37288,6 +37761,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37575,6 +38049,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 287, 288, 305],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37660,6 +38135,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 44,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -37768,6 +38244,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -37809,6 +38286,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37875,6 +38353,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -37916,6 +38395,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -37991,6 +38471,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38033,6 +38514,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38096,6 +38578,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38138,6 +38621,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38323,6 +38807,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 57,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38346,6 +38831,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 245],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 58,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38521,6 +39007,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38557,6 +39044,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38598,6 +39086,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38658,6 +39147,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									tokens: {
 										';': 228,
 										'import.meta': 446,
@@ -38700,6 +39190,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										';': 228,
 										'import.meta': 446,
@@ -38743,6 +39234,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38802,6 +39294,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38843,6 +39336,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -38898,6 +39392,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -38940,6 +39435,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39039,6 +39535,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39080,6 +39577,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39135,6 +39633,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39177,6 +39676,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39242,6 +39742,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39276,6 +39777,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39335,6 +39837,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39376,6 +39879,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39431,6 +39935,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39473,6 +39978,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39562,6 +40068,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 109, 240, 244, 260, 261, 301],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39596,6 +40103,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39655,6 +40163,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39696,6 +40205,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39751,6 +40261,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39793,6 +40304,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -39917,6 +40429,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -39958,6 +40471,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -40013,6 +40527,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40055,6 +40570,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -40121,6 +40637,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40204,6 +40721,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40245,6 +40763,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -40369,6 +40888,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 43,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40464,6 +40984,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40505,6 +41026,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -40570,6 +41092,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -40611,6 +41134,7 @@ export const build: PortableBuildTable = {
 															kinds: [1],
 															leaf: 'identifier',
 															texts: [1],
+															wordSite: 0,
 															pattern: {
 																source:
 																	'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -40664,6 +41188,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 127,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -40724,6 +41249,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 133,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -40765,6 +41291,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 134,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -40806,6 +41333,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 135,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -40847,6 +41375,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 136,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -40952,6 +41481,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 129,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41144,6 +41674,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 130,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41316,6 +41847,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 320],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 122,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -41348,6 +41880,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41470,6 +42003,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									tokens: {
 										'import.meta': 446,
 										'new.target': 445,
@@ -41582,6 +42116,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 150,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41639,6 +42174,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 137,
 									pattern: {
 										source:
 											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
@@ -41666,6 +42202,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 138,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41727,6 +42264,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 125,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41768,6 +42306,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 126,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41873,6 +42412,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 131,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41914,6 +42454,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 132,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -41974,6 +42515,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 152,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42122,6 +42664,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 147,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42182,6 +42725,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 149,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42239,6 +42783,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 39, 40, 41, 42, 43, 45, 78, 124, 125, 126, 280, 368],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 144,
 									tokens: {
 										any: 39,
 										boolean: 41,
@@ -42278,6 +42823,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 145,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42335,6 +42881,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 280, 353],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 151,
 									tokens: {
 										this: 280
 									},
@@ -42619,6 +43166,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 280, 355, 356, 357, 358],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 139,
 									tokens: {
 										this: 280
 									},
@@ -42667,6 +43215,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 146,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42739,6 +43288,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 148,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42843,6 +43393,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 128,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42906,6 +43457,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 123,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -42947,6 +43499,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 124,
 									tokens: {
 										'*': 365,
 										any: 39,
@@ -43104,5 +43657,1010 @@ export const build: PortableBuildTable = {
 	],
 	folds: {
 		'245': [320]
-	}
+	},
+	wordSites: [
+		{
+			site: 'LabeledStatement.label',
+			words: 0
+		},
+		{
+			site: 'ExpressionStatement.expression',
+			words: 0
+		},
+		{
+			site: 'FunctionDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'TypeAnnotation.type',
+			words: 1
+		},
+		{
+			site: 'GeneratorFunctionDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'Decorator.expression',
+			words: 1
+		},
+		{
+			site: 'ClassDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'ImplementsClause.types',
+			words: 1
+		},
+		{
+			site: 'AbstractClassDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'InterfaceDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'ExtendsTypeClause.types',
+			words: 1
+		},
+		{
+			site: 'EnumDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'ComputedPropertyName.expression',
+			words: 0
+		},
+		{
+			site: 'EnumAssignment.value',
+			words: 0
+		},
+		{
+			site: 'TypeAliasDeclaration.name',
+			words: 1
+		},
+		{
+			site: 'TypeAliasDeclaration.value',
+			words: 1
+		},
+		{
+			site: 'PublicFieldDefinitionPlain.value',
+			words: 0
+		},
+		{
+			site: 'PublicFieldDefinitionAccessor.value',
+			words: 0
+		},
+		{
+			site: 'VariableDeclaratorPlain.name',
+			words: 1
+		},
+		{
+			site: 'VariableDeclaratorPlain.value',
+			words: 0
+		},
+		{
+			site: 'VariableDeclaratorDefinite.name',
+			words: 1
+		},
+		{
+			site: 'LhsExpression.content',
+			words: 2
+		},
+		{
+			site: 'RequiredParameter.value',
+			words: 0
+		},
+		{
+			site: 'ReceiverParameterDeclaration.value',
+			words: 0
+		},
+		{
+			site: 'OptionalParameter.value',
+			words: 0
+		},
+		{
+			site: 'TypeParameter.name',
+			words: 1
+		},
+		{
+			site: 'Constraint.type',
+			words: 1
+		},
+		{
+			site: 'AmbientDeclarationModule.name',
+			words: 1
+		},
+		{
+			site: 'AmbientDeclarationModule.type',
+			words: 1
+		},
+		{
+			site: 'InternalModule.name',
+			words: 1
+		},
+		{
+			site: 'Module.name',
+			words: 1
+		},
+		{
+			site: 'FunctionSignature.name',
+			words: 1
+		},
+		{
+			site: 'IndexSignatureColon.name',
+			words: 0
+		},
+		{
+			site: 'IndexSignatureColon.indexType',
+			words: 1
+		},
+		{
+			site: 'OmittingTypeAnnotation.type',
+			words: 1
+		},
+		{
+			site: 'AddingTypeAnnotation.type',
+			words: 1
+		},
+		{
+			site: 'OptingTypeAnnotation.type',
+			words: 1
+		},
+		{
+			site: 'ForStatement.initializer',
+			words: 0
+		},
+		{
+			site: 'ForStatement.condition',
+			words: 0
+		},
+		{
+			site: 'ForStatement.increment',
+			words: 0
+		},
+		{
+			site: 'ForInStatement.iterable',
+			words: 0
+		},
+		{
+			site: 'ForBinding.name',
+			words: 1
+		},
+		{
+			site: 'ReturnStatement.expression',
+			words: 0
+		},
+		{
+			site: 'ThrowStatement.expression',
+			words: 0
+		},
+		{
+			site: 'ExportStatementDefaultDeclarationDefaultKwValue.value',
+			words: 0
+		},
+		{
+			site: 'ExportStatementEqualsExport.value',
+			words: 0
+		},
+		{
+			site: 'ExportStatementNamespaceExport.name',
+			words: 1
+		},
+		{
+			site: 'BreakStatement.label',
+			words: 1
+		},
+		{
+			site: 'ContinueStatement.label',
+			words: 1
+		},
+		{
+			site: 'CatchClauseGroup.parameter',
+			words: 1
+		},
+		{
+			site: 'SwitchCase.labels',
+			words: 0
+		},
+		{
+			site: 'ImportClauseDefaultImport.identifier',
+			words: 1
+		},
+		{
+			site: 'ImportRequireClause.name',
+			words: 1
+		},
+		{
+			site: 'NamespaceImport.name',
+			words: 1
+		},
+		{
+			site: 'ImportSpecifierAs.name',
+			words: 3
+		},
+		{
+			site: 'ImportSpecifierAs.alias',
+			words: 1
+		},
+		{
+			site: 'ImportSpecifierName.name',
+			words: 1
+		},
+		{
+			site: 'ImportAlias.name',
+			words: 1
+		},
+		{
+			site: 'ImportAlias.value',
+			words: 1
+		},
+		{
+			site: 'NamespaceExport.moduleExportName',
+			words: 3
+		},
+		{
+			site: 'ExportSpecifier.name',
+			words: 3
+		},
+		{
+			site: 'ExportSpecifier.alias',
+			words: 3
+		},
+		{
+			site: 'MappedTypeClause.name',
+			words: 1
+		},
+		{
+			site: 'MappedTypeClause.type',
+			words: 1
+		},
+		{
+			site: 'MappedTypeClause.alias',
+			words: 1
+		},
+		{
+			site: 'DefaultType.type',
+			words: 1
+		},
+		{
+			site: 'SpreadElement.expression',
+			words: 0
+		},
+		{
+			site: 'Pair.value',
+			words: 0
+		},
+		{
+			site: 'TupleParameter.name',
+			words: 1
+		},
+		{
+			site: 'OptionalTupleParameter.name',
+			words: 1
+		},
+		{
+			site: 'TemplateType.type',
+			words: 1
+		},
+		{
+			site: 'CallExpressionCall.function',
+			words: 4
+		},
+		{
+			site: 'Types.items',
+			words: 1
+		},
+		{
+			site: 'Arguments.elements',
+			words: 0
+		},
+		{
+			site: 'CallExpressionMember.function',
+			words: 0
+		},
+		{
+			site: 'CallExpressionTemplateCall.function',
+			words: 0
+		},
+		{
+			site: 'NewExpression.function',
+			words: 0
+		},
+		{
+			site: 'BinaryExpressionDefault.left',
+			words: 0
+		},
+		{
+			site: 'BinaryExpressionDefault.right',
+			words: 0
+		},
+		{
+			site: 'BinaryExpressionIn.left',
+			words: 0
+		},
+		{
+			site: 'BinaryExpressionIn.right',
+			words: 0
+		},
+		{
+			site: 'UnaryExpression.argument',
+			words: 0
+		},
+		{
+			site: 'UpdateExpressionPrefix.argument',
+			words: 0
+		},
+		{
+			site: 'UpdateExpressionPostfix.argument',
+			words: 0
+		},
+		{
+			site: 'AugmentedAssignmentExpression.left',
+			words: 0
+		},
+		{
+			site: 'AugmentedAssignmentExpression.right',
+			words: 0
+		},
+		{
+			site: 'AssignmentExpression.right',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.condition',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.consequence',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.alternative',
+			words: 0
+		},
+		{
+			site: 'MemberExpression.object',
+			words: 4
+		},
+		{
+			site: 'SubscriptExpression.object',
+			words: 0
+		},
+		{
+			site: 'SubscriptExpression.index',
+			words: 0
+		},
+		{
+			site: 'ArrowFunction.body',
+			words: 0
+		},
+		{
+			site: 'ArrowFunctionParameter.parameter',
+			words: 0
+		},
+		{
+			site: 'FunctionExpression.name',
+			words: 1
+		},
+		{
+			site: 'GeneratorFunction.name',
+			words: 1
+		},
+		{
+			site: 'AwaitExpression.expression',
+			words: 0
+		},
+		{
+			site: 'YieldExpression.expression',
+			words: 0
+		},
+		{
+			site: 'YieldExpressionDelegate.expression',
+			words: 0
+		},
+		{
+			site: 'TemplateSubstitution.expression',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedExpressionTyped.expression',
+			words: 0
+		},
+		{
+			site: 'SequenceExpression.expressions',
+			words: 0
+		},
+		{
+			site: 'Object.properties',
+			words: 1
+		},
+		{
+			site: 'Array.elements',
+			words: 0
+		},
+		{
+			site: 'AsExpression.expression',
+			words: 0
+		},
+		{
+			site: 'AsExpression.type',
+			words: 5
+		},
+		{
+			site: 'SatisfiesExpression.expression',
+			words: 0
+		},
+		{
+			site: 'SatisfiesExpression.type',
+			words: 1
+		},
+		{
+			site: 'NonNullExpression.expression',
+			words: 0
+		},
+		{
+			site: 'TypeAssertion.expression',
+			words: 0
+		},
+		{
+			site: 'InstantiationExpression.function',
+			words: 0
+		},
+		{
+			site: 'Class.name',
+			words: 1
+		},
+		{
+			site: 'DecoratorMemberExpression.object',
+			words: 6
+		},
+		{
+			site: 'DecoratorMemberExpression.property',
+			words: 1
+		},
+		{
+			site: 'DecoratorCallExpression.function',
+			words: 1
+		},
+		{
+			site: 'DecoratorParenthesizedExpression.expression',
+			words: 1
+		},
+		{
+			site: 'ObjectPattern.properties',
+			words: 1
+		},
+		{
+			site: 'ObjectAssignmentPattern.left',
+			words: 1
+		},
+		{
+			site: 'ObjectAssignmentPattern.right',
+			words: 0
+		},
+		{
+			site: 'RestPattern.lhsExpression',
+			words: 2
+		},
+		{
+			site: 'AssignmentPattern.right',
+			words: 0
+		},
+		{
+			site: 'GenericType.name',
+			words: 1
+		},
+		{
+			site: 'UnionType.left',
+			words: 1
+		},
+		{
+			site: 'UnionType.right',
+			words: 1
+		},
+		{
+			site: 'IntersectionType.left',
+			words: 1
+		},
+		{
+			site: 'IntersectionType.right',
+			words: 1
+		},
+		{
+			site: 'ArrayType.type',
+			words: 1
+		},
+		{
+			site: 'TupleTypeMembers.items',
+			words: 1
+		},
+		{
+			site: 'FunctionType.returnType',
+			words: 1
+		},
+		{
+			site: 'ConstructorType.type',
+			words: 1
+		},
+		{
+			site: 'LookupType.type',
+			words: 1
+		},
+		{
+			site: 'LookupType.indexType',
+			words: 1
+		},
+		{
+			site: 'ConditionalType.left',
+			words: 1
+		},
+		{
+			site: 'ConditionalType.right',
+			words: 1
+		},
+		{
+			site: 'ConditionalType.consequence',
+			words: 1
+		},
+		{
+			site: 'ConditionalType.alternative',
+			words: 1
+		},
+		{
+			site: 'InferType.name',
+			words: 1
+		},
+		{
+			site: 'InferType.type',
+			words: 1
+		},
+		{
+			site: 'TypeQuery.expression',
+			words: 7
+		},
+		{
+			site: 'TypeQueryMemberExpression.object',
+			words: 7
+		},
+		{
+			site: 'TypeQueryMemberExpression.property',
+			words: 1
+		},
+		{
+			site: 'TypeQueryInstantiationExpression.function',
+			words: 8
+		},
+		{
+			site: 'TypeQueryMemberExpressionInTypeAnnotation.property',
+			words: 1
+		},
+		{
+			site: 'TypePredicate.name',
+			words: 9
+		},
+		{
+			site: 'TypePredicate.type',
+			words: 1
+		},
+		{
+			site: 'ReadonlyType.type',
+			words: 1
+		},
+		{
+			site: 'OptionalType.type',
+			words: 1
+		},
+		{
+			site: 'RestType.type',
+			words: 1
+		},
+		{
+			site: 'ParenthesizedType.type',
+			words: 1
+		},
+		{
+			site: 'IndexTypeQuery.type',
+			words: 1
+		},
+		{
+			site: 'Asserts.value',
+			words: 7
+		},
+		{
+			site: 'FlowMaybeType.type',
+			words: 1
+		},
+		{
+			site: 'NestedIdentifier.qualifier',
+			words: 1
+		},
+		{
+			site: 'NestedIdentifier.name',
+			words: 1
+		},
+		{
+			site: 'NestedTypeIdentifier.qualifier',
+			words: 1
+		},
+		{
+			site: 'NestedTypeIdentifier.name',
+			words: 1
+		}
+	],
+	slotWords: [
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word',
+			undefined: 109
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 9,
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 198,
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 68,
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 281,
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 280,
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 198,
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 'is a reserved word',
+			while: 'is a reserved word',
+			with: 'is a reserved word'
+		},
+		{
+			break: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			class: 'is a reserved word',
+			const: 'is a reserved word',
+			continue: 'is a reserved word',
+			debugger: 'is a reserved word',
+			default: 'is a reserved word',
+			delete: 'is a reserved word',
+			do: 'is a reserved word',
+			else: 'is a reserved word',
+			export: 'is a reserved word',
+			extends: 'is a reserved word',
+			false: 'is a reserved word',
+			finally: 'is a reserved word',
+			for: 'is a reserved word',
+			function: 'is a reserved word',
+			if: 'is a reserved word',
+			import: 'is a reserved word',
+			in: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			new: 'is a reserved word',
+			null: 'is a reserved word',
+			return: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			this: 280,
+			throw: 'is a reserved word',
+			true: 'is a reserved word',
+			try: 'is a reserved word',
+			typeof: 'is a reserved word',
+			var: 'is a reserved word',
+			void: 78,
+			while: 'is a reserved word',
+			with: 'is a reserved word',
+			any: 39,
+			number: 40,
+			boolean: 41,
+			string: 42,
+			symbol: 43,
+			unknown: 125,
+			never: 126,
+			object: 45
+		}
+	]
 };
